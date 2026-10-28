@@ -1,0 +1,20 @@
+{
+  "latestTilesetOnly": true,
+  "tileCount": 181,
+  "usedBaseTiles": 121,
+  "checkedWorldChunks": 90,
+  "oldTilesetReferencesInMap": 0,
+  "tankFrames": 20,
+  "tankClips": 10,
+  "tankPixelChecks": {
+    "passed": true,
+    "checks": {
+      "framePixelChecks": 20,
+      "clipReferenceChecks": 10,
+      "uniqueMapFrames": 16
+    },
+    "scope": "Pixel/data integrity only; new generated animation remains a visual candidate.",
+    "cocosSceneVerified": false
+  },
+  "cocosScenePlaybackVerified": false
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC 重装机兵 · 战斗素材</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11151c;color:#e6eaf2;font:15px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px}h1{font-size:26px}p{line-height:1.7;color:#b8c2d4}.notice{border-left:3px solid #e6b354;background:#28251e;padding:12px 16px}button,select,input{font:inherit}button,select{background:#253044;color:#edf1f8;border:1px solid #46546c;border-radius:6px;padding:8px;margin:3px;cursor:pointer}button:hover{background:#354662}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.stage{margin:16px 0;min-height:270px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:auto;background-color:#252936;background-image:linear-gradient(45deg,#313746 25%,transparent 25%),linear-gradient(-45deg,#313746 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#313746 75%),linear-gradient(-45deg,transparent 75%,#313746 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}canvas{image-rendering:pixelated;flex-shrink:0}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.sound{padding:14px;background:#1c2432;border:1px solid #354054;border-radius:8px}audio{width:100%;margin-top:8px}small{color:#9daec8}.toolbar{position:sticky;top:0;background:#11151cf0;padding:8px 0;z-index:1}.err{color:#ffb4b4}a{color:#83c6ff}.raw{max-width:100%;image-rendering:pixelated}h2{margin-top:30px}
+</style><main>
+<h1>FC 重装机兵 · 战斗素材</h1>
+<p id="summary">主炮爆炸效果与音效</p>
+<p class="notice">网站完整攻击图集已下载，下方可查看整张原图。逐帧播放器中的 2 组是已核对时序的主炮命中动画，不代表原图只有两种爆炸。其他分组尚未逐一拆帧及核对播放顺序。</p>
+<h2>网上下载的完整攻击图集</h2>
+<p>原站 Attack Animation · sveoxhy · 1600 × 2432 PNG，保留全部像素、标注和署名。包含多组爆炸及其他攻击画面。滚动查看整张图，或打开原图放大。</p>
+<div class="controls"><label>原图显示 <select id="sheetScale"><option value="fit">适应宽度</option><option value="1" selected>原始大小</option><option value="2">放大 2 倍</option></select></label><a href="downloads/metal-max-attack-animation.png" target="_blank">打开完整原图</a> · <a href="downloads/metal-max-attack-animation.png" download>下载 PNG</a> · <a href="downloads/download-manifest.json">下载记录与来源</a></div>
+<div style="overflow:auto;max-height:720px;background:#000;border:1px solid #46546c;margin-top:12px"><img id="downloadedSheet" src="downloads/metal-max-attack-animation.png" width="1600" height="2432" style="display:block;max-width:none;image-rendering:pixelated" alt="网站下载的完整攻击动画原始图集，包含全部分组和原作者标注"></div>
+<h2>特效逐帧</h2><div class="controls"><label>动作 <select id="action"></select></label><button id="play">暂停</button><button id="step">单步</button><button id="restart">从头播放</button><label>速度 <select id="speed"><option value=".25">25%</option><option value=".5">50%</option><option value="1" selected>100%</option><option value="2">200%</option></select></label><label><input id="loop" type="checkbox" checked>循环预览</label><label>缩放 <select id="scale"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>×</label><label>背景 <select id="bg"><option value="checker">透明棋盘</option><option value="#111318">深色</option><option value="#647a3c">草地</option><option value="#b49759">沙地</option></select></label></div>
+<div id="stage" class="stage"><canvas id="canvas" width="96" height="96"></canvas></div><p id="status" aria-live="polite"></p>
+<label>检查任意原版帧 <select id="rawFrame"><option value="">跟随动作</option></select></label>
+<h2>全部编号音效</h2><p>点击单个播放器试听，不自动播放声音。编号来自原声档案，不能直接当作 FC 内部音效 ID。</p><div class="toolbar"><button id="stopAudio">停止全部音效</button><label>筛选编号 <input id="filter" placeholder="例如 01 或 53" size="12"></label><span id="count"></span></div><div id="sounds" class="list"></div>
+<h2>命中帧总览</h2><p>01 为普通爆炸，27 为大型爆炸。标签显示帧序号与实际持续时间；相邻相同画面合并保留时长，最后一帧透明，用于清除效果。</p><img class="raw" src="effects/effects-review.png" alt="主炮命中帧及持续时间"><h2>原版动作引擎画面对照</h2><p>测试武器调用选中的主炮命中效果；切换动作时同步切换对照图。提取帧的不透明像素已与游戏画面逐像素比对。</p><img id="engineReference" class="raw" style="width:512px" src="references/engine-frame-12856.png" alt="原生动画器重放主炮命中效果的游戏画面"><p><a href="README.md">资源说明与 Cocos 使用方法</a> · <a href="manifest.json">完整清单和来源</a></p></main>
+<script>
+const data=__MANIFEST__;
+const $=id=>document.getElementById(id), byId=new Map(data.frames.map(f=>[f.id,f]));
+$('summary').textContent=`完整网上攻击图集已保存 · ${data.animations.length} 组已核对的主炮命中动画 · ${data.sounds.length} 个编号音效`;
+$('sheetScale').onchange=()=>{const image=$('downloadedSheet'),s=$('sheetScale').value;image.style.width=s==='fit'?'100%':`${1600*Number(s)}px`;image.style.height='auto';};$('sheetScale').onchange();
+const atlas=new Image();let ready=false, playing=true, index=0, elapsed=0, last=0;
+const [width,height]=data.frameCanvas;$('canvas').width=width;$('canvas').height=height;
+const ctx=$('canvas').getContext('2d');ctx.imageSmoothingEnabled=false;
+for(const a of data.animations)$('action').add(new Option(a.label,a.id));
+for(const f of data.frames)$('rawFrame').add(new Option(f.id,f.id));
+const action=()=>data.animations.find(a=>a.id===$('action').value);
+function draw(){const a=action(),spec=a.frames[index],key=$('rawFrame').value||spec.frame,f=byId.get(key);ctx.clearRect(0,0,width,height);if(ready)ctx.drawImage(atlas,...f.rect,0,0,width,height);$('status').textContent=`${a.label} · 帧 ${index+1}/${a.frames.length} · ${key} · ${f.durationMs.toFixed(1)} ms · ${playing?'播放中':'已暂停'} · 原生演出时序`;$('play').textContent=playing?'暂停':'播放';if($('engineReference').getAttribute('src')!==a.referenceImage)$('engineReference').src=a.referenceImage;}
+function reset(){index=0;elapsed=0;last=performance.now();draw();}
+atlas.onload=()=>{ready=true;draw()};atlas.onerror=()=>{$('status').textContent='图集读取失败：请保留 effects 文件夹。';$('status').className='err'};atlas.src=data.atlas;
+$('play').onclick=()=>{playing=!playing;elapsed=0;last=performance.now();draw()};
+$('step').onclick=()=>{playing=false;elapsed=0;index=(index+1)%action().frames.length;draw()};
+$('restart').onclick=()=>{playing=true;$('rawFrame').value='';reset()};$('action').onchange=()=>{$('rawFrame').value='';playing=true;reset()};
+$('rawFrame').onchange=()=>{if($('rawFrame').value)playing=false;elapsed=0;draw()};
+$('speed').onchange=()=>{elapsed=0;last=performance.now()};
+$('scale').onchange=()=>{const s=Number($('scale').value);$('canvas').style.width=`${width*s}px`;$('canvas').style.height=`${height*s}px`};$('scale').onchange();
+$('bg').onchange=()=>{const bg=$('bg').value;$('stage').style.backgroundImage=bg==='checker'?'':'none';$('stage').style.backgroundColor=bg==='checker'?'#252936':bg};
+function tick(time){const dt=Math.min(time-last,250);last=time;if(playing&&ready){elapsed+=dt*Number($('speed').value);while(elapsed>=action().frames[index].durationMs){elapsed-=action().frames[index].durationMs;if(index+1<action().frames.length)index++;else if($('loop').checked)index=0;else{playing=false;elapsed=0;break;}}draw();}requestAnimationFrame(tick);}requestAnimationFrame(tick);
+for(const s of data.sounds){const card=document.createElement('div');card.className='sound';card.dataset.key=s.id;const label=document.createElement('strong');label.textContent=`${s.id} · ${s.durationSeconds.toFixed(2)} 秒`;card.append(label,document.createElement('br'));const note=document.createElement('small');note.textContent='原版用途：待对照';card.append(note);const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=s.file;audio.addEventListener('play',()=>document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()}));audio.addEventListener('error',()=>{note.textContent='读取失败，请检查相邻 audio 文件夹';note.className='err'});card.append(audio);$('sounds').append(card);}
+$('stopAudio').onclick=()=>document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0});
+$('filter').oninput=()=>{let n=0;document.querySelectorAll('.sound').forEach(c=>{c.hidden=!c.dataset.key.includes($('filter').value.trim());if(!c.hidden)n++});$('count').textContent=`${n} / ${data.sounds.length}`};$('filter').oninput();draw();
+</script></html>

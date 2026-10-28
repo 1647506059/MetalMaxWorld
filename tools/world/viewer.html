@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>锈河地区 · 连续世界走查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111b19;color:#e9e3cc;font:14px 'Microsoft YaHei',sans-serif}header{height:64px;padding:12px 20px;display:flex;align-items:center;gap:20px;border-bottom:1px solid #34473d}h1{font-size:19px;margin:0}header small{color:#a2b7a7}main{display:grid;grid-template-columns:1fr 286px;height:calc(100vh - 64px)}#stage{position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;cursor:grab}aside{padding:18px;background:#1a2823;overflow:auto;border-left:1px solid #34473d}button{font:inherit;color:#e9e3cc;background:#2c4237;border:1px solid #52644a;border-radius:5px;padding:9px 12px;cursor:pointer}button:hover{background:#405b47}button:disabled{opacity:.5;cursor:wait}.row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}h2{font-size:14px;color:#eac87d;margin:22px 0 10px}p{line-height:1.7;color:#adbfae;margin:10px 0}.stats{display:grid;grid-template-columns:76px 1fr;gap:9px;font-variant-numeric:tabular-nums}.stats span:nth-child(odd){color:#92a895}#message{position:absolute;left:18px;bottom:18px;max-width:680px;padding:12px 16px;background:#14251deb;border:1px solid #7b8e66;border-radius:6px;line-height:1.6;pointer-events:none}#mini{width:100%;image-rendering:pixelated;border:1px solid #52644a;cursor:crosshair}label{display:block;line-height:2.1;color:#b7c8b6}#loading{color:#edc177;margin-left:auto}#tooltip{position:absolute;left:14px;top:12px;padding:7px 10px;background:#14251de0;border-radius:4px;color:#c7d6c2}a{color:#e5c987}@media(max-width:760px){main{grid-template-columns:1fr 225px}aside{padding:12px}header small{display:none}}
+</style></head><body>
+<header><h1>锈河地区 · 十倍面积扩展</h1><small id="world-size">《重装机兵》原版图块</small><span id="loading" role="status">正在读取地图…</span></header>
+<main><div id="stage"><canvas id="map" tabindex="0" aria-label="连续世界地图，可使用方向键或WASD移动"></canvas><div id="tooltip">全局坐标</div><div id="message" role="status">正在准备首区…</div></div>
+<aside><div class="stats"><span>全局位置</span><strong id="position">—</strong><span>所在分块</span><strong id="chunk">—</strong><span>已加载块</span><strong id="loaded">0</strong><span>移动方式</span><strong id="travel">战车 2×2</strong><span>剧情标记</span><strong id="news">尚未遇见镇民</strong></div>
+<div class="row"><button id="mode">下车步行</button><button id="follow">跟随角色</button><button id="fit">全图</button></div>
+<label><input id="grid" type="checkbox"> 显示分块边界</label><label><input id="collision" type="checkbox"> 显示通行阻挡</label>
+<div class="row"><button id="route">自动走查回家主路</button><button id="grove">疏林试走</button><button id="merchant">营地对话与交易</button></div>
+<h2>地图导航</h2><div class="row" id="locations"><button data-poi="46,41">旧桥水面</button><button data-poi="30,30">北岸回收厂</button><button data-poi="68,48">锈河镇</button><button data-poi="18,73">聚落遗址</button></div>
+<img id="mini" src="/overview.png" alt="首区总览，点击定位视野">
+<p>WASD / 方向键移动，拖动地图查看，滚轮缩放。野外跨块保留位置；城镇使用独立场景入口。</p><p>小树林下车步行，大树林不可进入。战车停在原地，返回停车点才能上车。</p><p>外侧暗区表示尚未制作的相邻地区。接入相邻分块后，可以沿道路继续扩展。</p><p><a href="/chunks.png" target="_blank">查看分块图</a> · <a href="/report.json" target="_blank">验证记录</a></p>
+</aside></main>
+<dialog id="merchant-dialog" aria-label="砂舟商人营地" style="width:min(900px,95vw);max-height:90vh;overflow:auto;background:#1a2823;color:#e9e3cc;border:1px solid #c3a46a;border-radius:8px;padding:22px">
+<button id="merchant-close" style="float:right">关闭营地</button><h1>砂舟商人营地</h1>
+<p>回家后场景走查 · 独立演示钱包初始 3500 G。购买记录只保存在本浏览器走查中，与正式游戏存档分开；物品使用与装备装配待接入。</p>
+<div class="row" id="merchant-actors"></div><p id="merchant-line"></p><div class="row" id="merchant-options"></div>
+<section id="merchant-goods" hidden><h2>货架 · <span id="merchant-wallet"></span></h2><div id="merchant-products"></div><h2>已购背包</h2><p id="merchant-inventory"></p></section>
+<p id="merchant-result" role="status"></p><p><a href="/camp-concept.png" target="_blank">营地初版设计图</a> · <a href="/camp-characters.png" target="_blank">人物设定板</a></p>
+</dialog>
+<script src="/world-grid.js"></script><script src="/merchant-trade.js"></script><script src="/character-player.js"></script><script src="/tile-animation.js"></script><script src="/viewer.js"></script><script src="/merchant-ui.js"></script></body></html>

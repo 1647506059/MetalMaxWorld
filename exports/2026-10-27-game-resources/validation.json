@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": {
+    "atlasFramePixelMatches": 194,
+    "tileNearest2xMatches": 803,
+    "validAnimationClips": 68,
+    "mapDependencyMatches": 736,
+    "worldChunkHashMatches": 90,
+    "readablePngs": 2322,
+    "sourceCopyMatches": 1042
+  },
+  "actorCount": 11,
+  "runtimeFrameCount": 194,
+  "clipCount": 68,
+  "tilesets": [
+    {
+      "id": "world_r01",
+      "count": 181,
+      "index": "game/assets/resources/tiles/world_r01/tiles.json"
+    },
+    {
+      "id": "fc_original",
+      "count": 411,
+      "index": "game/assets/resources/tiles/fc_original/tiles.json"
+    },
+    {
+      "id": "village_forest",
+      "count": 211,
+      "index": "game/assets/resources/tiles/village_forest/tiles.json"
+    }
+  ],
+  "cocosScenePlaybackVerified": false
+}
