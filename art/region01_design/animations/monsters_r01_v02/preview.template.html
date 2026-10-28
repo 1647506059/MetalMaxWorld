@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首区怪物 v02 · 动作预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b18;color:#e9e1c4;font:15px 'Microsoft YaHei',sans-serif}main{max-width:1320px;margin:0 auto;padding:28px 22px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}h1{font-size:25px;margin:0 0 8px}p{color:#a8bbaa;line-height:1.6;margin:8px 0}.badge{padding:8px 12px;border:1px solid #576e55;border-radius:5px;color:#e6c77f;white-space:nowrap}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;background:#1b2b24;border:1px solid #3d5444;border-radius:8px;margin:20px 0}button,select{font:inherit;background:#2b4335;color:#eee4c8;border:1px solid #61745a;border-radius:5px;padding:8px 12px;cursor:pointer}button:hover{background:#3d5942}label{display:flex;align-items:center;gap:8px;color:#bdccba}input[type=range]{width:115px;accent-color:#d6ac61}input[type=checkbox]{accent-color:#d6ac61}#state{font-variant-numeric:tabular-nums;color:#e6c77f}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#1a2922;border:1px solid #405642;border-radius:8px;overflow:hidden}.card h2{font-size:15px;margin:0;padding:11px 14px;border-bottom:1px solid #405642;display:flex;justify-content:space-between;align-items:center}.card h2 small{color:#91a78f;font-size:11px;font-weight:400}.card canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.card p{font-size:12px;padding:0 14px;margin:8px 0 12px}.links{margin:18px 0}.links a{color:#e6c77f;text-decoration:none;margin-right:14px}.links a:hover{text-decoration:underline}footer{margin-top:18px;color:#899e8d;font-size:13px;line-height:1.7}@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){main{padding:18px 12px}.cards{grid-template-columns:1fr}header{display:block}.badge{display:inline-block;margin-top:8px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>首区怪物 v02 · 动作预览</h1><p>六只怪物同屏逐帧播放。待机循环两帧；攻击查看起势、攻击和回位。攻击预览可循环播放，游戏元数据仍标记为一次性动作。</p></div><div class="badge">透明 PNG · 右向 · 无射出物</div></header>
+<div class="toolbar">
+<label>动作 <select id="action"><option value="idle">待机 · 2 帧</option><option value="attack">攻击 · 4 帧</option></select></label>
+<button id="play">暂停</button><button id="step">单步</button><button id="restart">从头播放</button>
+<label>速度 <input id="speed" type="range" min="25" max="200" step="25" value="100"><span id="speed-label">100%</span></label>
+<label>攻击循环预览 <input id="loop-attack" type="checkbox" checked></label>
+<label>底色 <select id="background"><option value="checker">透明棋盘</option><option value="grass">草地</option><option value="sand">沙地</option><option value="dark">深色</option></select></label>
+<span id="state" role="status">正在读取素材…</span>
+</div>
+<section class="cards" id="cards" aria-label="六只怪物动作预览"></section>
+<div class="links">
+<a href="animation-contact-sheet.png" target="_blank">查看四姿势接触表</a>
+<a href="monsters-r01-v02-atlas.png" target="_blank">打开透明图集</a>
+</div>
+<footer>透明棋盘可用于检查轮廓切边。暂停后按“单步”逐帧检查；背景切换不会改动透明 PNG。攻击循环仅用于预览，正式播放规则见元数据。</footer>
+</main>
+<script>
+const DATA=__MONSTER_DATA__;
+const atlas=new Image();atlas.src=DATA.atlas;
+const names={r01_scrap_ant:'拾铁巨蚁',r01_acid_killer_bug:'酸囊杀人虫',r01_boiler_snail:'锅壳蜗牛',r01_pipe_cannon:'断管生物炮',r01_h07:'失控试验体 H-07',r01_rivet_jaw:'铆牙'};
+const cards=new Map();let action='idle',phase=0,running=true,last=0,elapsed=0;
+const $=id=>document.getElementById(id);
+function makeCards(){const root=$('cards');for(const monster of DATA.monsters){const card=document.createElement('article');card.className='card';card.innerHTML=`<h2>${names[monster.id]||monster.name}<small>${monster.id}</small></h2><canvas width="360" height="220" aria-label="${monster.name}动画预览"></canvas><p class="pose"></p>`;root.append(card);cards.set(monster.id,{monster,canvas:card.querySelector('canvas'),pose:card.querySelector('.pose')});}}
+function paintBackground(ctx,w,h){const bg=$('background').value;if(bg==='checker'){for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16){ctx.fillStyle=((x/16+y/16)%2)?'#484b4b':'#343738';ctx.fillRect(x,y,16,16);}return;}ctx.fillStyle={grass:'#79b830',sand:'#fed18e',dark:'#15211b'}[bg];ctx.fillRect(0,0,w,h);}
+function frameFor(monster){const clip=monster.clips[action];const frameId=clip.frames[phase];return {clip,frameId,record:monster.frames.find(frame=>frame.id===frameId)};}
+function render(){if(!atlas.complete||!atlas.naturalWidth)return;for(const {monster,canvas,pose} of cards.values()){const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;paintBackground(ctx,canvas.width,canvas.height);const {clip,frameId,record}=frameFor(monster);const r=record.rect;const scale=Math.min((canvas.width-36)/r.width,(canvas.height-40)/r.height,2.2);const w=Math.round(r.width*scale),h=Math.round(r.height*scale);const x=Math.floor((canvas.width-w)/2),y=canvas.height-18-h;ctx.drawImage(atlas,r.x,r.y,r.width,r.height,x,y,w,h);const poseNames=action==='idle'?['待机 A','待机 B']:['攻击前置','攻击起势','攻击动作','回位'];pose.textContent=`${poseNames[phase]} · ${clip.durationsMs[phase]} ms`;}}
+function reset(){phase=0;elapsed=0;render();}
+function advance(){const list=DATA.monsters[0].clips[action];phase++;if(phase>=list.frames.length){phase=0;if(action==='attack'&&!$('loop-attack').checked){running=false;$('play').textContent='播放';}}render();}
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'暂停':'播放';};
+$('step').onclick=()=>{running=false;$('play').textContent='播放';advance();};
+$('restart').onclick=()=>{running=true;$('play').textContent='暂停';reset();};
+$('action').onchange=()=>{action=$('action').value;reset();};
+$('loop-attack').onchange=()=>{if(action==='attack')reset();};
+$('background').onchange=render;
+$('speed').oninput=()=>{$('speed-label').textContent=$('speed').value+'%';};
+function animate(now){const delta=last?Math.min(now-last,100):0;last=now;if(running&&atlas.complete){elapsed+=delta*Number($('speed').value)/100;const duration=DATA.monsters[0].clips[action].durationsMs[phase];while(elapsed>=duration){elapsed-=duration;advance();if(!running)break;}}$('state').textContent=`${action==='idle'?'待机':'攻击'} 第 ${phase+1} 帧 / ${DATA.monsters[0].clips[action].frames.length} 帧`;requestAnimationFrame(animate);}
+makeCards();atlas.onload=()=>{reset();requestAnimationFrame(animate);};
+</script></body></html>

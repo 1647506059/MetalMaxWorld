@@ -1,0 +1,70 @@
+{
+  "safeZones": [],
+  "eventObjects": [
+    {
+      "id": "facility.r01.father",
+      "x": 8,
+      "y": 19,
+      "width": 1,
+      "height": 1,
+      "kind": "facility",
+      "label": "父亲修理铺",
+      "text": "交互入口已定位；服务规则由 ECS 命令系统实现。",
+      "storyEventId": "R01_HOME"
+    },
+    {
+      "id": "facility.r01.equipment",
+      "x": 7,
+      "y": 10,
+      "width": 1,
+      "height": 1,
+      "kind": "facility",
+      "label": "人物装备店",
+      "text": "交互入口已定位；服务规则由 ECS 命令系统实现。"
+    },
+    {
+      "id": "facility.r01.tools",
+      "x": 17,
+      "y": 9,
+      "width": 1,
+      "height": 1,
+      "kind": "facility",
+      "label": "商品工具店",
+      "text": "交互入口已定位；服务规则由 ECS 命令系统实现。"
+    },
+    {
+      "id": "facility.r01.vehicle",
+      "x": 29,
+      "y": 19,
+      "width": 1,
+      "height": 1,
+      "kind": "facility",
+      "label": "战车店",
+      "text": "交互入口已定位；服务规则由 ECS 命令系统实现。"
+    },
+    {
+      "id": "facility.r01.guild",
+      "x": 29,
+      "y": 10,
+      "width": 1,
+      "height": 1,
+      "kind": "facility",
+      "label": "赏金猎人公会",
+      "text": "交互入口已定位；服务规则由 ECS 命令系统实现。"
+    }
+  ],
+  "encounterRules": [],
+  "actorFootprint": {
+    "walk": [
+      1,
+      1
+    ],
+    "drive": [
+      2,
+      2
+    ]
+  },
+  "coordinates": "top-left tile origin, x east, y south",
+  "encounterPolicy": "safeZones exclude random encounters; enable encounter zones only after runtime encounter implementation and R01_HOME",
+  "renderPolicy": "visible-enemy spriteKey is a dynamic entity; never bake it into the tile ground or respawn resolved IDs"
+}

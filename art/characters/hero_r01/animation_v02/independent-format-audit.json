@@ -1,0 +1,219 @@
+{
+  "passed": true,
+  "scope": "Read-only file/format QA; no Cocos Editor import or anatomy approval is implied.",
+  "manifestCount": 1,
+  "frameCount": 24,
+  "clipCount": 8,
+  "gifCount": 9,
+  "cocosClipCount": 0,
+  "errors": [],
+  "warnings": [],
+  "manifests": [
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\hero-r01.animations.json",
+      "frameCount": 24,
+      "clipCount": 8,
+      "nativeScaleMatches": 24,
+      "individualAtlasMatches": 24,
+      "declaredPivots": [
+        [
+          0.5,
+          1
+        ]
+      ],
+      "clips": [
+        {
+          "name": "escape.down.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            892,
+            660,
+            952
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.down.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            496
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.left.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1020,
+            1044,
+            868
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.left.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            288
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.right.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            972,
+            756,
+            832
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.right.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            444
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.up.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            584,
+            608,
+            628
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.up.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            516
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        }
+      ]
+    }
+  ],
+  "gifs": [
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-down-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-down-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-left-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-left-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-right-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-right-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-up-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-up-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\hero-r01-four-directions-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    }
+  ],
+  "cocos": []
+}

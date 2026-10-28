@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "frameCount": 24,
+  "clipCount": 8,
+  "nativeSize": [
+    32,
+    32
+  ],
+  "runtimeSize": [
+    64,
+    64
+  ],
+  "binaryAlpha": true,
+  "footBaseline": 32,
+  "clips": [
+    {
+      "clip": "down.walk",
+      "frames": 4,
+      "unique": 4,
+      "lowerBodyUnique": 4
+    },
+    {
+      "clip": "down.idle",
+      "frames": 2,
+      "unique": 2,
+      "lowerBodyUnique": 2
+    },
+    {
+      "clip": "left.walk",
+      "frames": 4,
+      "unique": 4,
+      "lowerBodyUnique": 4
+    },
+    {
+      "clip": "left.idle",
+      "frames": 2,
+      "unique": 2,
+      "lowerBodyUnique": 2
+    },
+    {
+      "clip": "right.walk",
+      "frames": 4,
+      "unique": 4,
+      "lowerBodyUnique": 4
+    },
+    {
+      "clip": "right.idle",
+      "frames": 2,
+      "unique": 2,
+      "lowerBodyUnique": 2
+    },
+    {
+      "clip": "up.walk",
+      "frames": 4,
+      "unique": 4,
+      "lowerBodyUnique": 4
+    },
+    {
+      "clip": "up.idle",
+      "frames": 2,
+      "unique": 2,
+      "lowerBodyUnique": 2
+    }
+  ],
+  "limitations": [
+    "Imagegen-derived poses require final human visual review for stylistic micro-jitter.",
+    "Only escape costume is rebuilt; no lab/home/combat/boarding clips.",
+    "Cocos .anim import not supplied or verified."
+  ]
+}

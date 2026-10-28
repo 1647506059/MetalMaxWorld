@@ -1,0 +1,9 @@
+Use case: precise-object-edit. Edit the attached transparent A-He 4x3 sprite sheet. EXACTLY two cells may change: ROW 1 COLUMN 3 (left.walk.2) and ROW 2 COLUMN 3 (right.walk.2). Keep EVERY OTHER CELL unchanged. In these two cells keep head, yellow headscarf, face, torso, parcel-holding arm, teal apron and forward-swinging free hand unchanged. Change ONLY THE TWO LEGS AND BOOTS below the apron.
+
+The model has repeatedly drawn the same leading leg. We need an unambiguous VISUAL REVERSAL OF LEG DEPTH, not a foot lift:
+- In ROW1 COLUMN3 the FRONT boot on the LEFT must belong to the FAR leg and must be DEEP DARK BROWN (clearly shadowed). That dark leg connects behind the near thigh to the front-left planted boot.
+- In ROW1 COLUMN3 the BACK boot on the RIGHT must belong to the NEAR leg and must be WARM LIGHT BROWN (lit foreground). This LIGHT near leg connects continuously from the visible outer hip, travels diagonally backward to the RIGHT, and overlaps/occludes the dark forward far thigh at the crotch. Light boot behind, dark boot ahead.
+- In ROW2 COLUMN3 the FRONT boot on the RIGHT is DEEP DARK BROWN FAR leg. The BACK boot on the LEFT is WARM LIGHT BROWN NEAR leg. Light near thigh visibly crosses IN FRONT OF the dark far thigh at the hip.
+Both boots are low at the ground contact baseline. DO NOT lift the back foot to simulate a different phase. Do not return to the same light-front/dark-back arrangement shown in column1. Column1 is light FRONT leg. Column3 must be light BACK leg. The leg overlap at the pelvis MUST reverse.
+
+Use the existing brown palette but choose clearly different light and dark swatches already present. No new colors, no extra limbs, no labels, no background, no grid, no shadow. Preserve alpha transparency and the full 4x3 sprite-sheet layout.

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tiles": 411,
+  "checks": [
+    "Every native PNG is 16x16; every runtime PNG is an exact 2x pixel-block publication",
+    "All tile PNGs use only the 16-color art palette plus transparent alpha",
+    "Alpha values are binary 0/255, without soft edges",
+    "Every packed atlas pixel matches its individual runtime tile",
+    "World and town gameplay arrays, portals, spawns and events equal the authored map",
+    "View manifests reference the separate FC atlas directory"
+  ]
+}

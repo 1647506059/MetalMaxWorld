@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.logic.json",
+  "compilerOptions": { "rootDir": ".", "outDir": ".preview-build", "lib": ["ES2019", "DOM"] },
+  "include": [
+    "assets/scripts/game/simulation/**/*.ts",
+    "assets/scripts/game/application/**/*.ts",
+    "assets/scripts/game/content/**/*.ts",
+    "assets/scripts/game/infrastructure/browser/**/*.ts",
+    "assets/scripts/game/presentation/browser/**/*.ts",
+    "tools/preview/entry.ts",
+    "tools/preview/entry.v1.ts"
+  ]
+}

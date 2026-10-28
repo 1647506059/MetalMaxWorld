@@ -1,0 +1,110 @@
+{
+  "source": "../../enemies-r01-approved-v01.png",
+  "sourceSha256": "2cd82cea832d14ca738b7cf8ea8de2516114487f624b1bd22ad15c7afd1df055",
+  "preservation": "Visible output RGB values are copied exactly from the approved reference. Connected warm paper, card frame/text, isolated near-stock backing within ant and cannon art, and near-stock pixels only inside H-07's inter-leg region are alpha 0. Character-palette pixels and original proportions are preserved; no redraw, smoothing, palette changes, or scaling in individual masters.",
+  "contactSheet": "approved-idle-masters-contact-sheet.png (native-size dark/light comparison)",
+  "masters": [
+    {
+      "id": "r01_scrap_ant",
+      "name": "拾铁巨蚁",
+      "sourceRect": [
+        11,
+        69,
+        159,
+        153
+      ],
+      "output": "masters/r01_scrap_ant-idle-master.png",
+      "size": [
+        163,
+        82
+      ],
+      "visiblePixels": 6595,
+      "method": "original source RGB retained; connected stock, near-stock paper islands (ant/cannon), H-07 inter-leg paper ROI, label and card areas made transparent; tiny detached islands removed; no redraw/resampling"
+    },
+    {
+      "id": "r01_acid_killer_bug",
+      "name": "酸囊杀人虫",
+      "sourceRect": [
+        168,
+        69,
+        313,
+        153
+      ],
+      "output": "masters/r01_acid_killer_bug-idle-master.png",
+      "size": [
+        158,
+        82
+      ],
+      "visiblePixels": 6694,
+      "method": "original source RGB retained; connected stock, near-stock paper islands (ant/cannon), H-07 inter-leg paper ROI, label and card areas made transparent; tiny detached islands removed; no redraw/resampling"
+    },
+    {
+      "id": "r01_boiler_snail",
+      "name": "锅壳蜗牛",
+      "sourceRect": [
+        323,
+        67,
+        470,
+        155
+      ],
+      "output": "masters/r01_boiler_snail-idle-master.png",
+      "size": [
+        161,
+        87
+      ],
+      "visiblePixels": 8387,
+      "method": "original source RGB retained; connected stock, near-stock paper islands (ant/cannon), H-07 inter-leg paper ROI, label and card areas made transparent; tiny detached islands removed; no redraw/resampling"
+    },
+    {
+      "id": "r01_pipe_cannon",
+      "name": "断管生物炮",
+      "sourceRect": [
+        11,
+        199,
+        158,
+        306
+      ],
+      "output": "masters/r01_pipe_cannon-idle-master.png",
+      "size": [
+        163,
+        95
+      ],
+      "visiblePixels": 7562,
+      "method": "original source RGB retained; connected stock, near-stock paper islands (ant/cannon), H-07 inter-leg paper ROI, label and card areas made transparent; tiny detached islands removed; no redraw/resampling"
+    },
+    {
+      "id": "r01_h07",
+      "name": "失控试验体 H-07",
+      "sourceRect": [
+        168,
+        183,
+        313,
+        309
+      ],
+      "output": "masters/r01_h07-idle-master.png",
+      "size": [
+        137,
+        126
+      ],
+      "visiblePixels": 7044,
+      "method": "original source RGB retained; connected stock, near-stock paper islands (ant/cannon), H-07 inter-leg paper ROI, label and card areas made transparent; tiny detached islands removed; no redraw/resampling"
+    },
+    {
+      "id": "r01_rivet_jaw",
+      "name": "铆牙",
+      "sourceRect": [
+        323,
+        189,
+        470,
+        307
+      ],
+      "output": "masters/r01_rivet_jaw-idle-master.png",
+      "size": [
+        163,
+        118
+      ],
+      "visiblePixels": 12800,
+      "method": "original source RGB retained; connected stock, near-stock paper islands (ant/cannon), H-07 inter-leg paper ROI, label and card areas made transparent; tiny detached islands removed; no redraw/resampling"
+    }
+  ]
+}

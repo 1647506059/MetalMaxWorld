@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-28",
+  "version": "r01.playable.1",
+  "automatedTests": { "passed": 46, "failed": 0, "newGameplayTests": 10, "newCocosContractTests": 3 },
+  "logicBoundary": { "passed": true, "files": 18 },
+  "creatorDeclarations": { "version": "3.8.8", "passed": true, "projectTypeScriptFiles": 54 },
+  "projectTypecheck": true,
+  "legacyPreviewRegression": true,
+  "sceneSerialization": true,
+  "mapSourceAndRoutes": true,
+  "uiLifecycleRegression": true,
+  "actualBrowser": {
+    "url": "http://127.0.0.1:4210/",
+    "homeRest": true,
+    "randomEncounter": true,
+    "battleActionsChecked": ["Defend", "Item:repair", "Attack:main", "Attack:personal"],
+    "outcome": "victory",
+    "returnPoint": { "x": 70, "y": 42 },
+    "hp": 80,
+    "sp": 91,
+    "ammo": 10,
+    "gold": 28,
+    "experience": 24,
+    "graceSteps": 6,
+    "saveMoveLoadRestoredPositionAndRewards": true,
+    "screenshots": ["battle.png", "exploration.png"]
+  },
+  "creatorRuntimeVerified": false,
+  "creatorRuntimeReason": "No online Creator project instance was reported by the connected editor bridge. Static checks and engine doubles are not runtime verification."
+}

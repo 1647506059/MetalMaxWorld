@@ -1,0 +1,46 @@
+{
+  "version": "merchant.animations.1",
+  "nativeSize": [
+    32,
+    32
+  ],
+  "runtimeSize": [
+    64,
+    64
+  ],
+  "logicalFootprint": [
+    1,
+    1
+  ],
+  "characters": [
+    {
+      "key": "shazhou",
+      "name": "砂舟",
+      "manifest": "shazhou/animations.json",
+      "atlas": "shazhou/atlas.png",
+      "preview": "shazhou/preview.gif",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "key": "guard",
+      "name": "老栓",
+      "manifest": "guard/animations.json",
+      "atlas": "guard/atlas.png",
+      "preview": "guard/preview.gif",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "key": "assistant",
+      "name": "阿禾",
+      "manifest": "assistant/animations.json",
+      "atlas": "assistant/atlas.png",
+      "preview": "assistant/preview.gif",
+      "frames": 28,
+      "clips": 9
+    }
+  ],
+  "totalFrames": 84,
+  "totalClips": 27
+}

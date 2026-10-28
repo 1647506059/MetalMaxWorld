@@ -1,0 +1,900 @@
+{
+  "passed": true,
+  "scope": "Read-only file/format QA; no Cocos Editor import or anatomy approval is implied.",
+  "manifestCount": 4,
+  "frameCount": 108,
+  "clipCount": 35,
+  "gifCount": 39,
+  "cocosClipCount": 0,
+  "errors": [],
+  "warnings": [],
+  "manifests": [
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\hero-r01.animations.json",
+      "frameCount": 24,
+      "clipCount": 8,
+      "nativeScaleMatches": 24,
+      "individualAtlasMatches": 24,
+      "declaredPivots": [
+        [
+          0.5,
+          1
+        ]
+      ],
+      "clips": [
+        {
+          "name": "escape.down.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            892,
+            660,
+            952
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.down.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            496
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.left.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1020,
+            1044,
+            868
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.left.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            288
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.right.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            972,
+            756,
+            832
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.right.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            444
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.up.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            584,
+            608,
+            628
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "escape.up.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            516
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        }
+      ]
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\animations.json",
+      "frameCount": 28,
+      "clipCount": 9,
+      "nativeScaleMatches": 28,
+      "individualAtlasMatches": 28,
+      "declaredPivots": [
+        [
+          0.5,
+          1
+        ]
+      ],
+      "clips": [
+        {
+          "name": "down.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            988,
+            980,
+            928
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "left.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1112,
+            1000,
+            944
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "right.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1152,
+            1060,
+            1160
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "up.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            956,
+            1008,
+            964
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "down.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            904
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "up.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            848
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "left.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            784
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "right.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            864
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "down.sort",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1256,
+            1644,
+            1660
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        }
+      ]
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\animations.json",
+      "frameCount": 28,
+      "clipCount": 9,
+      "nativeScaleMatches": 28,
+      "individualAtlasMatches": 28,
+      "declaredPivots": [
+        [
+          0.5,
+          1
+        ]
+      ],
+      "clips": [
+        {
+          "name": "down.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            964,
+            1280,
+            1044
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "left.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            964,
+            1068,
+            1036
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "right.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1032,
+            1076,
+            1100
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "up.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1056,
+            1152,
+            1204
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "down.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            1132
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "up.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            1156
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "left.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            812
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "right.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            908
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "down.inspect",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1344,
+            1588,
+            1564
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        }
+      ]
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\animations.json",
+      "frameCount": 28,
+      "clipCount": 9,
+      "nativeScaleMatches": 28,
+      "individualAtlasMatches": 28,
+      "declaredPivots": [
+        [
+          0.5,
+          1
+        ]
+      ],
+      "clips": [
+        {
+          "name": "down.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1088,
+            1076,
+            1040
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "left.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1164,
+            1124,
+            1104
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "right.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1216,
+            1100,
+            1212
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "up.walk",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1376,
+            1356,
+            1396
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "down.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            936
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "up.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            784
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "left.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            984
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "right.idle",
+          "frames": 2,
+          "uniqueVisibleFrames": 2,
+          "adjacentChangedPixels": [
+            960
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        },
+        {
+          "name": "down.weigh",
+          "frames": 4,
+          "uniqueVisibleFrames": 4,
+          "adjacentChangedPixels": [
+            1432,
+            1400,
+            1488
+          ],
+          "contentBottomSpanPx": 0,
+          "note": "Content bbox variation is reported, not treated as anchor failure."
+        }
+      ]
+    }
+  ],
+  "gifs": [
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-down-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-down-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-left-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-left-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-right-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-right-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-up-idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        480,
+        480
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\gifs\\hero-r01-up-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\characters\\hero_r01\\animation_v02\\hero-r01-four-directions-walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\down.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\down.sort.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\down.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\left.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\left.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\right.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\right.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\up.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\gifs\\up.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\assistant\\preview.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\down.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\down.inspect.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\down.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\left.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\left.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\right.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\right.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\up.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\gifs\\up.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\guard\\preview.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\down.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\down.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\down.weigh.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\left.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\left.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\right.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\right.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\up.idle.gif",
+      "frames": 2,
+      "uniqueFrames": 2,
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\gifs\\up.walk.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": 0
+    },
+    {
+      "file": "art\\merchant_camp\\characters\\animations_v01\\shazhou\\preview.gif",
+      "frames": 4,
+      "uniqueFrames": 4,
+      "durationsMs": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "loop": 0
+    }
+  ],
+  "cocos": []
+}

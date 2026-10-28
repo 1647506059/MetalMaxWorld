@@ -1,0 +1,17 @@
+{
+  "matchedOpaquePixels": 19642,
+  "totalOpaquePixels": 19642,
+  "hardwareFrames": 64,
+  "animations": {
+    "cannon-hit-01": {
+      "opaquePixels": 7701,
+      "gameFrames": 32,
+      "outputFrames": 12
+    },
+    "cannon-hit-27": {
+      "opaquePixels": 11941,
+      "gameFrames": 32,
+      "outputFrames": 21
+    }
+  }
+}

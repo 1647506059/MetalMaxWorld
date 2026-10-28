@@ -1,0 +1,632 @@
+{
+  "version": 1,
+  "style": "hard-edge pixel clusters; nearest-neighbor only",
+  "transparency": "RGBA alpha 0/255",
+  "direction": "enemy faces right",
+  "species": [
+    {
+      "id": "r01_scrap_ant",
+      "name": "拾铁巨蚁",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00.png",
+            "idle_01.png"
+          ],
+          "loop": true,
+          "frameDurationMs": 420
+        },
+        "attack": {
+          "frames": [
+            "attack_00.png",
+            "attack_01.png",
+            "attack_02.png",
+            "attack_03.png"
+          ],
+          "loop": false,
+          "frameDurationMs": 120
+        },
+        "atlas": "r01_scrap_ant-atlas.png",
+        "frameSize": [
+          64,
+          48
+        ]
+      },
+      "frames": {
+        "idle_00.png": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01.png": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00.png": {
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01.png": {
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_02.png": {
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_03.png": {
+          "x": 320,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "atlas": "r01_scrap_ant-atlas.png"
+    },
+    {
+      "id": "r01_acid_killer_bug",
+      "name": "酸囊杀人虫",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00.png",
+            "idle_01.png"
+          ],
+          "loop": true,
+          "frameDurationMs": 420
+        },
+        "attack": {
+          "frames": [
+            "attack_00.png",
+            "attack_01.png",
+            "attack_02.png",
+            "attack_03.png"
+          ],
+          "loop": false,
+          "frameDurationMs": 120
+        },
+        "atlas": "r01_acid_killer_bug-atlas.png",
+        "frameSize": [
+          64,
+          48
+        ]
+      },
+      "frames": {
+        "idle_00.png": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01.png": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00.png": {
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01.png": {
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_02.png": {
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_03.png": {
+          "x": 320,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "atlas": "r01_acid_killer_bug-atlas.png"
+    },
+    {
+      "id": "r01_boiler_snail",
+      "name": "锅壳蜗牛",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00.png",
+            "idle_01.png"
+          ],
+          "loop": true,
+          "frameDurationMs": 420
+        },
+        "attack": {
+          "frames": [
+            "attack_00.png",
+            "attack_01.png",
+            "attack_02.png"
+          ],
+          "loop": false,
+          "frameDurationMs": 120
+        },
+        "atlas": "r01_boiler_snail-atlas.png",
+        "frameSize": [
+          64,
+          48
+        ]
+      },
+      "frames": {
+        "idle_00.png": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01.png": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00.png": {
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01.png": {
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_02.png": {
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "atlas": "r01_boiler_snail-atlas.png"
+    },
+    {
+      "id": "r01_pipe_cannon",
+      "name": "断管生物炮",
+      "nativeSize": [
+        64,
+        48
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00.png",
+            "idle_01.png"
+          ],
+          "loop": true,
+          "frameDurationMs": 420
+        },
+        "attack": {
+          "frames": [
+            "attack_00.png",
+            "attack_01.png",
+            "attack_02.png",
+            "attack_03.png"
+          ],
+          "loop": false,
+          "frameDurationMs": 120
+        },
+        "atlas": "r01_pipe_cannon-atlas.png",
+        "frameSize": [
+          64,
+          48
+        ]
+      },
+      "frames": {
+        "idle_00.png": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01.png": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00.png": {
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01.png": {
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_02.png": {
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_03.png": {
+          "x": 320,
+          "y": 0,
+          "w": 64,
+          "h": 48,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "atlas": "r01_pipe_cannon-atlas.png"
+    },
+    {
+      "id": "r01_h07",
+      "name": "失控试验体 H-07",
+      "nativeSize": [
+        64,
+        80
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00.png",
+            "idle_01.png"
+          ],
+          "loop": true,
+          "frameDurationMs": 420
+        },
+        "attack": {
+          "frames": [
+            "attack_00.png",
+            "attack_01.png",
+            "attack_02.png",
+            "attack_03.png"
+          ],
+          "loop": false,
+          "frameDurationMs": 120
+        },
+        "atlas": "r01_h07-atlas.png",
+        "frameSize": [
+          64,
+          80
+        ]
+      },
+      "frames": {
+        "idle_00.png": {
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 80,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01.png": {
+          "x": 64,
+          "y": 0,
+          "w": 64,
+          "h": 80,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00.png": {
+          "x": 128,
+          "y": 0,
+          "w": 64,
+          "h": 80,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01.png": {
+          "x": 192,
+          "y": 0,
+          "w": 64,
+          "h": 80,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_02.png": {
+          "x": 256,
+          "y": 0,
+          "w": 64,
+          "h": 80,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_03.png": {
+          "x": 320,
+          "y": 0,
+          "w": 64,
+          "h": 80,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "atlas": "r01_h07-atlas.png"
+    },
+    {
+      "id": "r01_rivet_jaw",
+      "name": "铆牙",
+      "nativeSize": [
+        96,
+        64
+      ],
+      "footAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00.png",
+            "idle_01.png"
+          ],
+          "loop": true,
+          "frameDurationMs": 420
+        },
+        "attack": {
+          "frames": [
+            "attack_00.png",
+            "attack_01.png",
+            "attack_02.png",
+            "attack_03.png"
+          ],
+          "loop": false,
+          "frameDurationMs": 120
+        },
+        "atlas": "r01_rivet_jaw-atlas.png",
+        "frameSize": [
+          96,
+          64
+        ]
+      },
+      "frames": {
+        "idle_00.png": {
+          "x": 0,
+          "y": 0,
+          "w": 96,
+          "h": 64,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01.png": {
+          "x": 96,
+          "y": 0,
+          "w": 96,
+          "h": 64,
+          "durationMs": 420,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00.png": {
+          "x": 192,
+          "y": 0,
+          "w": 96,
+          "h": 64,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01.png": {
+          "x": 288,
+          "y": 0,
+          "w": 96,
+          "h": 64,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_02.png": {
+          "x": 384,
+          "y": 0,
+          "w": 96,
+          "h": 64,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_03.png": {
+          "x": 480,
+          "y": 0,
+          "w": 96,
+          "h": 64,
+          "durationMs": 120,
+          "anchor": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "atlas": "r01_rivet_jaw-atlas.png"
+    }
+  ]
+}

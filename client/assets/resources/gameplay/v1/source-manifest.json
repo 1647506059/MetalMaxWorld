@@ -1,0 +1,56 @@
+{
+  "version": "r01.playable.1",
+  "world": "world.r01.area10.5.playable.1",
+  "chunks": 90,
+  "atlases": {
+    "world": "overworld_fc",
+    "town": "wasteland_r01"
+  },
+  "assets": [
+    {
+      "file": "world-atlas.png",
+      "source": "client/assets/maps/world_r01_streamed/overworld_fc.png",
+      "sha256": "7506d6f88b9f9d28869ca2e1f555bb952aaffbf8d6f3c083f551038a530bf177"
+    },
+    {
+      "file": "town-atlas.png",
+      "source": "client/assets/maps/r01_fc/wasteland_r01.png",
+      "sha256": "aa3da830e76a88a460a3847918bff8093b9d15610e40348e07eea99c18a52563"
+    },
+    {
+      "file": "hero-atlas.png",
+      "source": "art/characters/hero_r01/animation_v02/hero-r01-atlas.png",
+      "sha256": "39ba96007ccd3fef216f10ab2c5436edaddbec89b787a1837bdb7076d70fdb81"
+    },
+    {
+      "file": "hero-animations.json",
+      "source": "art/characters/hero_r01/animation_v02/hero-r01.animations.json",
+      "sha256": "e6e8e804860f21821d61bac09eabbec874f8bd284d57b1ca795ce88954cba325"
+    },
+    {
+      "file": "tank-map-atlas.png",
+      "source": "art/region01_design/animations/tank_r01_v02/tank-r01-v02-map-atlas.png",
+      "sha256": "8a19c8077da8a7c65a79d67f81db93bff2b1675bfe8358184fee46acf14d4752"
+    },
+    {
+      "file": "tank-battle-atlas.png",
+      "source": "art/region01_design/animations/tank_r01_v02/tank-r01-v02-battle-atlas.png",
+      "sha256": "d8b30d666b5ea03d9c781ef73ad280c86e3e5a76b0b1dfed3065844a83d13a7d"
+    },
+    {
+      "file": "tank-animations.json",
+      "source": "art/region01_design/animations/tank_r01_v02/tank-r01-v02.animations.json",
+      "sha256": "8b4aef081c904d32fc0ea05f3554f34646cb16e4170a116d6cebeee7739df0a3"
+    },
+    {
+      "file": "monsters-atlas.png",
+      "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png",
+      "sha256": "0a1d8b052ed14e9cb6576391652c047f86b89202d64a26d44967dc4b32d232eb"
+    },
+    {
+      "file": "monsters-animations.json",
+      "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json",
+      "sha256": "0b6a78867dc563363e78d2e20f139d074dd267a4ea3e5b199a7395b5e03fc3a2"
+    }
+  ]
+}

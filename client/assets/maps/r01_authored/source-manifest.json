@@ -1,0 +1,10 @@
+{
+  "contentVersion": "r01.authored.1",
+  "authoritative": "TMJ + TSJ + atlas PNG; TMX/TSX are generated compatibility outputs",
+  "sha256": {
+    "Town_RustRiver.tmj": "8133635d34903a587a58b22bd0507720b01f62b46935e23e8e322ca468643d29",
+    "wasteland_r01.png": "20e112069b3151744390e682c1f23b5a8c16adb1d8fa6a362973c79d279a4d4d",
+    "wasteland_r01.tsj": "119071e4d934d70a14acb4a6d6b24d293a569eaf32b5d9e4f025acede09dffd8",
+    "World_R01.tmj": "17693822e4cc42ad8356a1943badd0e868b5e988ba3f611fc759563431cdb0f2"
+  }
+}

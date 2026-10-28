@@ -1,0 +1,31 @@
+<div class="counter">
+    <div>
+        <label>选择目录</label>
+        <ui-file type="directory" protocols="project" value="project://assets"
+            @confirm="onFileFolder($event.target.value)"></ui-file>
+    </div>
+    <div>
+        <label>选择文件类型</label>
+        <ui-select v-model="astcType" @confirm="onAstcType($event.target.value)">
+            <option value="pac">pac</option>
+            <option value="png">png</option>
+            <option value="jpg">jpg</option>
+        </ui-select>
+    </div>
+    <div>
+        <ui-checkbox value="filterAtlas" ref="checkbox" @confirm="onFilterAtlas($event.target.value)">
+            <ui-label tooltip="受自动图集影响的图片资源不受影响" value="过滤自动图集"></ui-label>
+        </ui-checkbox>
+    </div>
+    <div>
+        <label>选择压缩纹理</label>
+        <ui-select :value="astcId" @confirm="onAstcId($event.target.value)">
+            <option v-for="(astc,key) in astcs" :key="key" :value="astc.id">{{ astc.name +":" + astc.id }}</option>
+        </ui-select>
+    </div>
+
+    <div>
+        <ui-button class="blue" @click="onSubAstc">设置对应压缩格式</ui-button>
+        <ui-button class="red" @click="onSubAstcClear">清除纹理压缩</ui-button>
+    </div>
+</div>

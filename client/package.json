@@ -1,0 +1,50 @@
+{
+    "name": "MetalMaxWorld",
+    "type": "3d",
+    "version": "unknow",
+    "uuid": "d0555cef-1042-4336-956a-1b3b3f459abd",
+    "creator": {
+        "version": "3.8.8"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "verify:ui-export": "node tools/verify-ui-export.cjs",
+        "verify:ui-core": "node tools/verify-ui-core.cjs",
+        "typecheck:logic": "tsc -p tsconfig.logic.json --noEmit",
+        "typecheck:creator": "node tools/typecheck-creator.cjs",
+        "build:logic": "tsc -p tsconfig.logic.json",
+        "test:logic": "npm run build:logic && node --test tests/logic.test.cjs",
+        "test:adapters": "node --test tests/cocos-port.test.cjs",
+        "check:logic-boundaries": "node tools/check-logic-boundaries.cjs",
+        "export:maps": "node tools/export-maps.cjs",
+        "verify:maps": "node tools/export-maps.cjs --check",
+        "verify:scenes": "node tools/verify-scenes.cjs",
+        "verify:preview": "node tools/verify-preview.cjs",
+        "preview:ecs": "node tools/preview.cjs",
+        "preview:v1": "node tools/preview.cjs --v1",
+        "export:v1": "node tools/export-v1-content.cjs",
+        "test:v1": "npm run export:v1 && npm run build:logic && node --test tests/v1-*.test.cjs",
+        "test": "npm run build:logic && node --test tests/*.test.cjs"
+    },
+    "dependencies": {
+        "fire-fs": "^0.2.4",
+        "fire-path": "^0.1.9",
+        "fontmin": "^1.1.0",
+        "fs-extra": "^11.2.0",
+        "vue": "^3.1.4",
+        "lodash": "^4.17.10",
+        "node-uuid": "^1.4.8",
+        "plist": "^3.0.1",
+        "xmldom": "^0.1.27",
+        "js-confuser": "^2.0.0",
+        "shelljs": "^0.8.5",
+        "terser": "^5.37.0"
+    },
+    "devDependencies": {
+        "typescript": "~5.4.5"
+    },
+    "pink": {
+        "uuid": "aadf444a-d8d7-4114-9e29-695a5d2cdfbd",
+        "version": "1.127.0"
+    }
+}

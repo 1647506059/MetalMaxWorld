@@ -1,0 +1,236 @@
+{
+  "sourceGridSize": [
+    1448,
+    1086
+  ],
+  "equalCellSize": [
+    362,
+    362
+  ],
+  "frames": [
+    {
+      "row": 1,
+      "col": 1,
+      "cell": [
+        0,
+        0,
+        362,
+        362
+      ],
+      "alphaBBoxInCell": [
+        82,
+        45,
+        303,
+        355
+      ],
+      "width": 221,
+      "height": 310
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "cell": [
+        362,
+        0,
+        724,
+        362
+      ],
+      "alphaBBoxInCell": [
+        111,
+        45,
+        284,
+        351
+      ],
+      "width": 173,
+      "height": 306
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "cell": [
+        724,
+        0,
+        1086,
+        362
+      ],
+      "alphaBBoxInCell": [
+        75,
+        45,
+        306,
+        356
+      ],
+      "width": 231,
+      "height": 311
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "cell": [
+        1086,
+        0,
+        1448,
+        362
+      ],
+      "alphaBBoxInCell": [
+        111,
+        45,
+        268,
+        351
+      ],
+      "width": 157,
+      "height": 306
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "cell": [
+        0,
+        362,
+        362,
+        724
+      ],
+      "alphaBBoxInCell": [
+        76,
+        27,
+        296,
+        328
+      ],
+      "width": 220,
+      "height": 301
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "cell": [
+        362,
+        362,
+        724,
+        724
+      ],
+      "alphaBBoxInCell": [
+        92,
+        28,
+        264,
+        328
+      ],
+      "width": 172,
+      "height": 300
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "cell": [
+        724,
+        362,
+        1086,
+        724
+      ],
+      "alphaBBoxInCell": [
+        67,
+        27,
+        297,
+        328
+      ],
+      "width": 230,
+      "height": 301
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "cell": [
+        1086,
+        362,
+        1448,
+        724
+      ],
+      "alphaBBoxInCell": [
+        120,
+        27,
+        271,
+        328
+      ],
+      "width": 151,
+      "height": 301
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "cell": [
+        0,
+        724,
+        362,
+        1086
+      ],
+      "alphaBBoxInCell": [
+        90,
+        8,
+        276,
+        324
+      ],
+      "width": 186,
+      "height": 316
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "cell": [
+        362,
+        724,
+        724,
+        1086
+      ],
+      "alphaBBoxInCell": [
+        90,
+        9,
+        271,
+        324
+      ],
+      "width": 181,
+      "height": 315
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "cell": [
+        724,
+        724,
+        1086,
+        1086
+      ],
+      "alphaBBoxInCell": [
+        90,
+        9,
+        271,
+        324
+      ],
+      "width": 181,
+      "height": 315
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "cell": [
+        1086,
+        724,
+        1448,
+        1086
+      ],
+      "alphaBBoxInCell": [
+        89,
+        9,
+        273,
+        324
+      ],
+      "width": 184,
+      "height": 315
+    }
+  ],
+  "visualChecks": [
+    "12 sprites; row1 all left and row2 all right; row3 left left right right",
+    "Walk cols2/4 have clear close-leg passing silhouettes, cols1/3 contact silhouettes",
+    "Gray hair, forehead goggles, beard, olive suit, rolled sleeves, waist pouches and boots retained",
+    "Idle broad torso matches walk build; no old thin idle body",
+    "Optional right.walk.2 repair has stronger opposite-arm pose but should be normalized to same head/body proportions before integration"
+  ],
+  "formalAssetsModified": false
+}

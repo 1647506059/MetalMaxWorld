@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归途 · 动画 01</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #171a16; color: #efe5c8; }
+  body { margin: 0 auto; padding: 24px; max-width: 1080px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p { color: #b6b39e; line-height: 1.6; }
+  h2 { font-size: 17px; margin: 24px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; }
+  figure { margin: 0; padding: 10px; border: 1px solid #49483c; border-radius: 8px; background: #272b22; text-align: center; }
+  img { display: block; width: 128px; height: 128px; margin: 0 auto 8px; object-fit: contain; image-rendering: pixelated; background-color: #728347; background-image: linear-gradient(45deg,#849758 25%,transparent 25%),linear-gradient(-45deg,#849758 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#849758 75%),linear-gradient(-45deg,transparent 75%,#849758 75%); background-size: 16px 16px; background-position: 0 0,0 8px,8px -8px,-8px 0; }
+  figcaption { font-size: 13px; }
+  .contact { width: min(100%, 360px); height: auto; background: transparent; }
+  code { color:#d6c98b; }
+</style>
+<body>
+  <h1>归途 · 首车动画 01</h1>
+  <p>大地图四向分别绘制，32×32 原生 / 64×64 工程；履带与轮毂随行驶循环。另附朝左战斗侧视主炮开火与独立火光层。初始版本副炮座为空；升级版只增加 20mm 机关炮。</p>
+  <h2>初始状态 · 单主炮，副炮位空</h2>
+  <p>待机</p>
+  <div class="grid">
+    <figure><img src="initial-up-idle.gif" alt="上待机"><figcaption>上 · 待机</figcaption></figure>
+    <figure><img src="initial-down-idle.gif" alt="下待机"><figcaption>下 · 待机</figcaption></figure>
+    <figure><img src="initial-left-idle.gif" alt="左待机"><figcaption>左 · 待机</figcaption></figure>
+    <figure><img src="initial-right-idle.gif" alt="右待机"><figcaption>右 · 待机</figcaption></figure>
+  </div>
+  <p>行驶</p>
+  <div class="grid">
+    <figure><img src="initial-up-drive.gif" alt="上行驶"><figcaption>上 · 行驶</figcaption></figure>
+    <figure><img src="initial-down-drive.gif" alt="下行驶"><figcaption>下 · 行驶</figcaption></figure>
+    <figure><img src="initial-left-drive.gif" alt="左行驶"><figcaption>左 · 行驶</figcaption></figure>
+    <figure><img src="initial-right-drive.gif" alt="右行驶"><figcaption>右 · 行驶</figcaption></figure>
+  </div>
+  <h2>安装 20mm 机关炮</h2>
+  <p>待机</p>
+  <div class="grid">
+    <figure><img src="autocannon-up-idle.gif" alt="上待机加装"><figcaption>上 · 待机</figcaption></figure>
+    <figure><img src="autocannon-down-idle.gif" alt="下待机加装"><figcaption>下 · 待机</figcaption></figure>
+    <figure><img src="autocannon-left-idle.gif" alt="左待机加装"><figcaption>左 · 待机</figcaption></figure>
+    <figure><img src="autocannon-right-idle.gif" alt="右待机加装"><figcaption>右 · 待机</figcaption></figure>
+  </div>
+  <p>行驶</p>
+  <div class="grid">
+    <figure><img src="autocannon-up-drive.gif" alt="上行驶加装"><figcaption>上 · 行驶</figcaption></figure>
+    <figure><img src="autocannon-down-drive.gif" alt="下行驶加装"><figcaption>下 · 行驶</figcaption></figure>
+    <figure><img src="autocannon-left-drive.gif" alt="左行驶加装"><figcaption>左 · 行驶</figcaption></figure>
+    <figure><img src="autocannon-right-drive.gif" alt="右行驶加装"><figcaption>右 · 行驶</figcaption></figure>
+  </div>
+  <h2>帧布局接触表</h2>
+  <figure><img class="contact" src="tank-r01-animation-contact-sheet.png" alt="动画接触表"><figcaption>初始与升级套装的 16 个循环</figcaption></figure>
+  <h2>战斗侧视 · 朝左</h2>
+  <p>原生 96×64 / 工程 192×128。开火循环包含后坐；火光作为独立图层按帧表事件叠加。</p>
+  <div class="grid">
+    <figure><img src="battle-initial-fire.gif" alt="初始战车主炮开火"><figcaption>初始 · 主炮开火</figcaption></figure>
+    <figure><img src="battle-autocannon-fire.gif" alt="升级战车主炮开火"><figcaption>20mm 升级 · 主炮开火</figcaption></figure>
+  </div>
+  <figure><img class="contact" src="tank-r01-battle-contact-sheet.png" alt="战斗姿态接触表"><figcaption>战斗侧视待机和开火姿态</figcaption></figure>
+  <p>受击与死亡演出留待后续战斗动画阶段制作。</p>
+</body>
+</html>

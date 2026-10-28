@@ -1,0 +1,26 @@
+本任务由用户指定的 PinK 内 Codex 扩展执行，沿用其中当前的模型与权限设置。若由 PinK 默认 Copilot、Deepseek 或其他助手收到，请停止，不执行本任务、不修改项目；交由 Codex 继续。
+
+请立即开始实现，不要停留在重新制定方案。
+
+项目仓库：E:\MmSpace\metal-max-world
+实际客户端：E:\MmSpace\metal-max-world\client
+所有现有文件、项目 UUID、已迁入的 UI 框架和九个插件都需要保留；不新建 client/client，不恢复多渠道或广告支付 SDK，不提交或推送 Git。
+
+先读取以下本地文件：
+E:\MmSpace\metal-max-world\docs\PinK分阶段实施清单.md
+E:\MmSpace\metal-max-world\docs\程序方案ECS与PinK.md
+E:\MmSpace\metal-max-world\docs\瓦片大地图制作约定.md
+E:\MmSpace\metal-max-world\docs\原创版设计基线.md
+E:\MmSpace\metal-max-world\docs\世界观与主角设定.md
+E:\MmSpace\metal-max-world\docs\第一区域剧情与玩法流程.md
+E:\MmSpace\metal-max-world\art\v0.1\README.md
+
+首批按清单的阶段 0、1、2 顺序工作：核对引擎版本，建立完全独立于 Cocos 的纯 TypeScript ECS 和 application，再制作可编辑瓦片大地图和独立城镇场景，打通从工厂出口沿路移动、进入镇子、返回大地图的可运行闭环。地图布局、瓦片拼接、碰撞、入口和同源逻辑导出由开发侧完成，不留给用户手工拼接。初期允许标记清楚的占位资源。
+
+目标为 Creator 3.8.8。现有 package.json 声明 3.8.8，但生成类型声明指向 Cocos 4.0 beta，请核实实际 PinK 引擎并记录。不要改 temp 缓存掩盖问题，不擅自升级工程目标。如果此差异阻塞编辑器验证，继续实现不依赖引擎的 ECS、地图源、导出和测试，并清楚列出编辑器阻塞原因。
+
+逻辑层不得直接或间接导入 cc、cc/env、Cocos Node、UI 管理器或引擎工具。状态修改经过命令和系统；表现消费快照和事件。使用稳定业务 ID、可保存随机数状态及可恢复快照。main 负责启动和常驻应用；进入 Town_RustRiver 必须创建新的城镇场景实例，GameWorld 保留。World_R01 出镇返回门外安全点，处理过期回调、重复请求与加载失败恢复。不要每次换场景重复初始化全局 UI。
+
+后续阶段的接口必须遵守：实际成功移动距离才触发暗雷，特殊怪可见；战斗独立场景，敌左我右、底部指令日志状态、区域背景不同；人物和战车分开，玩家只具有额外驾驶天赋。首区独行，初车仅主炮和必要行驶组件，SP 为初始上限 20%，副炮位空。H-07 固定掉落一门可装配的 20mm 机关炮，安装不回血、结算不重复发奖。人物与战车用帧动画，特效用帧和粒子。不要实施 archive 的旧世界观。
+
+立刻从读取文件和创建第一份逻辑代码开始，持续完成首批，不要只返回一份新计划。保留现有 UI 验证脚本，并运行适当的纯逻辑测试、依赖边界检查、typecheck、verify:ui-core、verify:ui-export；实际可用时运行预览。完成后更新实施清单文末的执行记录，列出新增文件、启动方式、实际测试、预览状态和剩余问题。未运行的检查必须写明未验证，不把类型检查通过等同于游戏已可运行。

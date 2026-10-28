@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "tiles": 211,
+  "objectTemplates": 17,
+  "checks": [
+    "16px native PNGs and 32px runtime PNGs match the existing 16-color art palette",
+    "Every published pixel is an exact integer pixel block; alpha is 0 or 255",
+    "Atlas interiors and all 1px extruded borders match individual tile PNGs",
+    "All 16 orthogonal forest edge masks and four inner corners are included",
+    "Village gate has an open center cell; tree canopy and trunk layers are separate",
+    "Native Tiled TMJ and TMX rendering exactly matches the generated demonstration map"
+  ],
+  "cocosPreview": "not performed",
+  "aiDirectionImage": "not generated; image_gen returned HTTP 429"
+}

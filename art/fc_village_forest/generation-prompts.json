@@ -1,0 +1,25 @@
+{
+  "mode": "built-in image_gen attempted; existing native pixel recipes extended for delivered engine assets",
+  "imageRequest": {
+    "prompt": "Use case: stylized-concept.\nAsset type: original transparent game environment sprite sheet, an expansion to an existing FC/NES-style post-apocalyptic RPG tileset.\nImage 1 is STYLE REFERENCE ONLY: match its coarse square pixels, black contours, warm cream/tan walls, rusty red and blue roofs, simple silhouettes and limited console-like palette. This is a new asset sheet; do not retain its shops or redraw the reference objects.\nPrimary request: matching VILLAGES, HOUSES AND FORESTS for an original game inspired by FIRST-generation Famicom Metal Max, not the SNES remake or modern HD pixel art.\nComposition: 4 columns x 4 rows, 16 isolated assets total, centered in evenly spaced cells with generous transparent clearance. Each subject complete and inside its cell. Genuine transparent background with alpha, no drawn checkerboard, no floor, no labels, letters, numbers, menus or watermark.\nCoarse pixel discipline: buildings and larger assets designed on only 32x32 logical pixels, small assets 16x16, uniformly enlarged with hard square pixels. A house is about 24-30 large pixel blocks across, not 100 tiny blocks. Each asset only a few solid colors, no microtexture, gradients, soft shadows or antialiasing. Top-down early JRPG view with a small south-facing facade and visible roof. No isometric diamond projection.\nStrict row-major subjects:\nRow 1: a compact three-house overworld village landmark; a small fenced four-house settlement landmark; a modest rusty-red corrugated-roof village home; a weathered blue metal-roof home.\nRow 2: a small wooden hut with simple tan roof; a gray stone house with flat blue-gray roof; an abandoned cottage with partly broken roof; a small circular village well with a simple wooden canopy.\nRow 3: a broad rounded green tree with visible brown trunk; a conical dark-green pine; a leafless gnarled tree; a low green bush cluster.\nRow 4: a dense joined broadleaf treetop cluster for a forest interior; a forest edge cluster with a clear grassy side; a forest outer corner cluster with curved stepped canopy; a simple short wooden fence with a gate.\nForests use vivid grassy green, very dark green and near-black silhouette pixels, matching bright green classic 8-bit overworlds. Homes retain the reference's warm tan, rusty red and clear blue palette. No fantasy castles, magical plants, characters, tanks, monster sprites or UI. Original designs only.",
+    "reference": "art/region01_fc/ai-direction/fc-props-sheet-v02.png",
+    "transparent_background": true,
+    "status": "failed",
+    "error": "HTTP 429 Too Many Requests",
+    "output": null
+  },
+  "deliveredAssets": {
+    "method": "Original native pixel recipe extension, same 16-color palette as art/region01_fc",
+    "source": "tools/maps/build_fc_village_forest.py",
+    "nativeTileSize": [
+      16,
+      16
+    ],
+    "runtimeTileSize": [
+      32,
+      32
+    ],
+    "tileCount": 211,
+    "objectTemplateCount": 17
+  }
+}

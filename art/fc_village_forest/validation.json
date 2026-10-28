@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tiles": 211,
+  "checks": [
+    "South gate reaches the forest clearing on foot",
+    "Vehicles cannot enter the foot-only forest path and clearing",
+    "All house-front interaction cells are reachable",
+    "Pixel atlas and individual PNGs are checked separately"
+  ],
+  "cocosPreview": "not performed",
+  "role": "asset layout demonstration, not a new story region"
+}

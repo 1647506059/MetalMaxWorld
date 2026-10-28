@@ -1,0 +1,23 @@
+{
+  "asset": "merchant-camp-concept-v01.png",
+  "status": "review concept; not a game-ready tilemap or original game reconstruction",
+  "mode": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Asset type: first review concept board for a 2D top-down wasteland RPG merchant tent camp. Input images are STYLE REFERENCES ONLY, not edit targets: existing project original FC Metal Max tile atlas and seven roadside stop compositions. Create an ORIGINAL tent camp design compatible with their strict pixel proportions and bright limited FC/NES palette, NOT a claim to reproduce a specific original game location. Main request: a readable, practical top-down merchant caravan camp at a desert/woodland road edge, with walkable customer aisles, a curved dirt-road spur, a vehicle parking apron for a 2x2-tile starter tank OUTSIDE the tent pedestrian area, and clear entrance/exit. Main camp contains one large ochre/cream striped A-frame merchant tent with open front and wooden sales counter, one smaller faded red sleeping tent, a compact gray canvas supply shelter, wooden equipment display racks, 3-4 crates, water barrels, a small cooling campfire, and only three tiny human NPC map sprites (merchant, caravan guard, young helper). Small woodland edge on one side, open sand on the road side. Display one distinctive blue equipment case on the main sales counter as a visual hint of uncommon next-region goods; no futuristic holograms. Composition: a polished landscape design sheet, about 75 percent occupied by the actual playable overhead camp layout on a uniform 16px logical tile grid; the remaining 25 percent shows three enlarged tent/front-counter/parking detail swatches. Title exactly: '荒原商人营地 · 初版'. Only short labels: '商人帐篷', '战车停靠', '步行入口', '货物棚'. Pixel-art only, hard square nearest-neighbor edges, simple flat 3-4 colors per object, black/dark brown outlines, green grass #79ca10, pale sand #fed18e, amber canvas, cream cloth, dark brown wood, restrained blue accents. Buildings and characters are scaled like FC overworld icons; humans about one tile high, tank two tiles wide. Tent silhouettes should be unmistakable with visible canvas folds, poles and guy ropes; do not reuse identical twin log cabins. Avoid photorealism, 3D, isometric perspective, painterly rendering, antialiasing, soft lighting, gradients, high detail modern pixel art, logos, watermarks, UI dialogue boxes, tiny unreadable text, and falsely attributing this new camp to the original game.",
+  "referenceImages": [
+    "art/world_r01_streamed/overworld-tiles.png",
+    "art/world_r01_streamed/World_R01.waystation-styles.png"
+  ],
+  "design": [
+    "ochre/cream main merchant tent with front counter",
+    "red sleeping tent and gray supply shelter",
+    "2x2 vehicle parking outside pedestrian camp",
+    "curved road spur and clear walk-in entrance",
+    "merchant, caravan guard and helper silhouettes",
+    "blue goods case suggests uncommon next-region stock"
+  ],
+  "limitations": [
+    "Illustrated review board uses denser detail than the strict original FC runtime atlas; runtime assets require tile simplification.",
+    "NPC sprites on this camp board are scale/context references; dedicated character sheets should define final character identities.",
+    "Original-game tent location is user-provided reference intent, not independently verified provenance."
+  ]
+}

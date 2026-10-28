@@ -1,0 +1,35 @@
+{
+    "package_version": 2,
+    "name": "gench",
+    "version": "1.0.0",
+    "description": "提取预制体中 Label 组件的中文到 i18n label 配置",
+    "author": "Cocos Creator",
+    "main": "main.js",
+    "contributions": {
+        "menu": [
+            {
+                "path": "i18n:menu.extension",
+                "label": "提取预制体 Label 中文 (GenCh)",
+                "message": "gench"
+            }
+        ],
+        "assets": {
+            "menu": {
+                "methods": "./main.js",
+                "assetMenu": "onAssetMenu"
+            }
+        },
+        "shortcuts": [
+            {
+                "message": "gench",
+                "win": "F3"
+            }
+        ],
+        "messages": {
+            "gench": {
+                "methods": ["gench"]
+            }
+        }
+    },
+    "dependencies": {}
+}

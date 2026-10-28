@@ -1,0 +1,65 @@
+{
+  "shazhou": {
+    "file": "art/merchant_camp/characters/side-animation-review/shazhou/shazhou-side-corrected-source.png",
+    "artReview": [
+      "Contact and passing poses alternate; near/far trouser shading and opposing arms distinguish the two contacts.",
+      "Satchel stays at the anatomical left hip; right-facing view occludes the far-side bag.",
+      "Head and costume follow the accepted design."
+    ]
+  },
+  "guard": {
+    "file": "art/merchant_camp/characters/side-animation-review/guard/guard-side-source-v02.png",
+    "overrides": {
+      "left.walk.2": {
+        "file": "art/merchant_camp/characters/side-animation-review/guard/left-walk-2-opposite-contact.png",
+        "bodyBounds": [
+          284,
+          153,
+          1049,
+          1206
+        ]
+      },
+      "right.walk.2": {
+        "file": "art/merchant_camp/characters/side-animation-review/guard/right-walk-2-opposite-contact.png",
+        "bodyBounds": [
+          255,
+          93,
+          1043,
+          1175
+        ]
+      }
+    },
+    "artReview": [
+      "Both contact-B poses separately regenerated: near leg behind, far leg in front, and opposite arm swing.",
+      "Passing poses gather the legs below the body; goggles, gray hair, tool belt and broad workwear retained."
+    ]
+  },
+  "assistant": {
+    "file": "art/merchant_camp/characters/side-animation-review/assistant/assistant-side-source-v02.png",
+    "overrides": {
+      "left.walk.2": {
+        "file": "art/merchant_camp/characters/side-animation-review/assistant/assistant-side-source-v04.png",
+        "sourceCell": [
+          724,
+          0,
+          1086,
+          362
+        ]
+      },
+      "right.walk.2": {
+        "file": "art/merchant_camp/characters/side-animation-review/assistant/assistant-side-source-v04.png",
+        "sourceCell": [
+          724,
+          362,
+          1086,
+          724
+        ]
+      }
+    },
+    "artReview": [
+      "Contact-B dark far leg advances and light near leg moves backward; free hand counter-swings.",
+      "Original accepted passing and idle sources retained; parcel stays held steadily in front.",
+      "Yellow scarf, black hair and teal apron retained."
+    ]
+  }
+}

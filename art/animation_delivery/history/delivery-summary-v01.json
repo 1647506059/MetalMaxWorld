@@ -1,0 +1,37 @@
+{
+  "nativeFrameCount": 108,
+  "clipCount": 35,
+  "characters": [
+    {
+      "name": "主角",
+      "frames": 24,
+      "clips": 8
+    },
+    {
+      "name": "砂舟",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "name": "老栓",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "name": "阿禾",
+      "frames": 28,
+      "clips": 9
+    }
+  ],
+  "nativeSize": [
+    32,
+    32
+  ],
+  "displaySize": [
+    64,
+    64
+  ],
+  "cocosEditorVerified": false,
+  "cocosClipFiles": 0,
+  "creatorAdapter": "client/assets/scripts/game/infrastructure/cocos/CharacterAnimationLoader.ts"
+}

@@ -1,0 +1,37 @@
+{
+  "version": "merchant.animations.2",
+  "nativeSize": [
+    32,
+    32
+  ],
+  "runtimeSize": [
+    64,
+    64
+  ],
+  "characters": [
+    {
+      "key": "shazhou",
+      "name": "砂舟",
+      "manifest": "shazhou/animations.json",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "key": "guard",
+      "name": "老栓",
+      "manifest": "guard/animations.json",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "key": "assistant",
+      "name": "阿禾",
+      "manifest": "assistant/animations.json",
+      "frames": 28,
+      "clips": 9
+    }
+  ],
+  "totalFrames": 84,
+  "totalClips": 27,
+  "scope": "36 side poses corrected; all other original frames preserved"
+}

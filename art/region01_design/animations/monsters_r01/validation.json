@@ -1,0 +1,362 @@
+{
+  "status": "passed",
+  "monsters": [
+    {
+      "id": "r01_scrap_ant",
+      "size": {
+        "width": 163,
+        "height": 82
+      },
+      "anchor": {
+        "x": 73,
+        "y": 81
+      },
+      "transparentPixels": 6771,
+      "actions": {
+        "idle": {
+          "frameCount": 2,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2
+          ],
+          "loop": true,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "rgbAlphaPixelsChangedFromMaster": [
+            322,
+            389,
+            259
+          ],
+          "loop": false,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      },
+      "gifs": {
+        "idle": {
+          "frameCount": 2,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      }
+    },
+    {
+      "id": "r01_acid_killer_bug",
+      "size": {
+        "width": 158,
+        "height": 82
+      },
+      "anchor": {
+        "x": 71,
+        "y": 81
+      },
+      "transparentPixels": 6262,
+      "actions": {
+        "idle": {
+          "frameCount": 2,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2
+          ],
+          "loop": true,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "rgbAlphaPixelsChangedFromMaster": [
+            861,
+            957,
+            748
+          ],
+          "loop": false,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      },
+      "gifs": {
+        "idle": {
+          "frameCount": 2,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      }
+    },
+    {
+      "id": "r01_boiler_snail",
+      "size": {
+        "width": 161,
+        "height": 87
+      },
+      "anchor": {
+        "x": 72,
+        "y": 86
+      },
+      "transparentPixels": 5620,
+      "actions": {
+        "idle": {
+          "frameCount": 2,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2
+          ],
+          "loop": true,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "rgbAlphaPixelsChangedFromMaster": [
+            439,
+            308,
+            262
+          ],
+          "loop": false,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      },
+      "gifs": {
+        "idle": {
+          "frameCount": 2,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      }
+    },
+    {
+      "id": "r01_pipe_cannon",
+      "size": {
+        "width": 163,
+        "height": 95
+      },
+      "anchor": {
+        "x": 73,
+        "y": 94
+      },
+      "transparentPixels": 7923,
+      "actions": {
+        "idle": {
+          "frameCount": 2,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2
+          ],
+          "loop": true,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "rgbAlphaPixelsChangedFromMaster": [
+            21,
+            927,
+            820
+          ],
+          "loop": false,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      },
+      "gifs": {
+        "idle": {
+          "frameCount": 2,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      }
+    },
+    {
+      "id": "r01_h07",
+      "size": {
+        "width": 137,
+        "height": 126
+      },
+      "anchor": {
+        "x": 60,
+        "y": 125
+      },
+      "transparentPixels": 10218,
+      "actions": {
+        "idle": {
+          "frameCount": 2,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2
+          ],
+          "loop": true,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2154,
+            1767,
+            1729
+          ],
+          "loop": false,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      },
+      "gifs": {
+        "idle": {
+          "frameCount": 2,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      }
+    },
+    {
+      "id": "r01_rivet_jaw",
+      "size": {
+        "width": 163,
+        "height": 118
+      },
+      "anchor": {
+        "x": 73,
+        "y": 117
+      },
+      "transparentPixels": 6434,
+      "actions": {
+        "idle": {
+          "frameCount": 2,
+          "rgbAlphaPixelsChangedFromMaster": [
+            2
+          ],
+          "loop": true,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "rgbAlphaPixelsChangedFromMaster": [
+            1364,
+            1182,
+            1086
+          ],
+          "loop": false,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      },
+      "gifs": {
+        "idle": {
+          "frameCount": 2,
+          "durationsMs": [
+            320,
+            320
+          ]
+        },
+        "attack": {
+          "frameCount": 4,
+          "durationsMs": [
+            100,
+            100,
+            140,
+            180
+          ]
+        }
+      }
+    }
+  ],
+  "atlas": {
+    "frames": 36,
+    "size": [
+      652,
+      1134
+    ]
+  },
+  "clientCopiesIdentical": true,
+  "manualVisualReview": "dark/light idle-master contact sheet and checkerboard action contact sheet inspected; actions are constrained to the approved single-image reference."
+}

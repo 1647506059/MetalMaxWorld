@@ -1,0 +1,31 @@
+{
+  "candidate": "assistant-side-source-v04.png",
+  "grid": [
+    4,
+    3
+  ],
+  "size": [
+    1448,
+    1086
+  ],
+  "takeCells": [
+    {
+      "row": 1,
+      "column": 3,
+      "clipFrame": "left.walk.2",
+      "observed": "Dark forward/far leg planted to left; lighter near thigh and boot trail to right. Free arm swings forward below fixed parcel."
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "clipFrame": "right.walk.2",
+      "observed": "Dark forward/far leg planted to right; lighter near thigh and boot trail to left. Free arm swings forward below fixed parcel."
+    }
+  ],
+  "integrationRecommendation": "Use only the two contact-B cells from v04 for replacement; keep previously approved other source cells. Generative edit cannot guarantee byte-identical unchanged upper-body pixels. Review normalized final 32px gaits before signoff.",
+  "notClaimed": [
+    "This source is not an imported Cocos animation.",
+    "Not a whole-sheet replacement approval.",
+    "No official assets, atlas, manifest or build script changed."
+  ]
+}

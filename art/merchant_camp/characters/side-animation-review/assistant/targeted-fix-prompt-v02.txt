@@ -1,0 +1,11 @@
+Use case: precise-object-edit.
+Edit target: the attached 4-column by 3-row transparent A-He sprite sheet. Keep EXACTLY the same 1448x1086 4x3 grid, character identity, pixel-art scale, yellow headscarf, black short hair, ivory shirt, teal apron, brown trousers/boots, parcel size and same anatomical RIGHT forearm hold. Keep the first TWO columns of rows 1 and 2, and ALL FOUR idle sprites in row 3 unchanged.
+
+Only correct gait phase in the FOUR cells at row1 col3, row1 col4, row2 col3, row2 col4. The current problem is that contact A and contact B look like the same leg is leading, while the two passing frames are too similar. Draw a visibly alternating pair of legs, not cosmetic pixel noise.
+
+ROW 1 col3 remains facing LEFT: make the FAR leg the forward planted leg (boot points left, heel on ground), while the NEAR leg is now trailing behind to the RIGHT, with knee bent and heel visibly lifted. The near trailing boot should be visibly higher than the far planted front boot; reverse the knee and trouser overlap compared with row1 col1. Keep torso/head/parcel fixed.
+ROW 1 col4 remains facing LEFT: make the FAR leg the straight weight-bearing leg directly below the hips; the NEAR leg passes forward with a bent raised knee, with boots close under the body. This must be a narrow closed-leg passing silhouette but have a visible raised bent near knee/boot, different from row1 col2.
+ROW 2 col3 remains facing RIGHT: FAR leg forward planted to the RIGHT; NEAR leg trails behind to the LEFT with heel clearly lifted; opposite knee/boot overlap from row2 col1.
+ROW 2 col4 remains facing RIGHT: FAR leg straight below hips supporting weight; NEAR knee lifted forward and crossing through, boots close, different from row2 col2.
+
+The result must read CONTACT A -> CLOSED PASSING A -> OPPOSITE CONTACT B -> CLOSED PASSING B. Contact poses and passing poses alternate; do NOT spread both legs in every frame. Do NOT move head, scarf, face, body or package to fake gait. No body-scale changes. Opposite directions are independently drawn, not a simple whole-image mirror. Preserve genuine transparency; no text, no grid, no floor/shadows, no checkerboard.

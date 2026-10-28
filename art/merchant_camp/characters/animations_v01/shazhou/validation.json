@@ -1,0 +1,554 @@
+{
+  "passed": true,
+  "nativeFrameCount": 28,
+  "runtimeFrameCount": 28,
+  "clipCount": 9,
+  "alphaLevels": [
+    0,
+    255
+  ],
+  "footBaseline": 31,
+  "clips": {
+    "down.walk": {
+      "frames": 4,
+      "uniqueFrames": 4,
+      "pixelChanges": [
+        272,
+        269,
+        260,
+        285
+      ]
+    },
+    "left.walk": {
+      "frames": 4,
+      "uniqueFrames": 4,
+      "pixelChanges": [
+        291,
+        281,
+        276,
+        295
+      ]
+    },
+    "right.walk": {
+      "frames": 4,
+      "uniqueFrames": 4,
+      "pixelChanges": [
+        304,
+        275,
+        303,
+        271
+      ]
+    },
+    "up.walk": {
+      "frames": 4,
+      "uniqueFrames": 4,
+      "pixelChanges": [
+        344,
+        339,
+        349,
+        349
+      ]
+    },
+    "down.idle": {
+      "frames": 2,
+      "uniqueFrames": 2,
+      "pixelChanges": [
+        234,
+        234
+      ]
+    },
+    "up.idle": {
+      "frames": 2,
+      "uniqueFrames": 2,
+      "pixelChanges": [
+        196,
+        196
+      ]
+    },
+    "left.idle": {
+      "frames": 2,
+      "uniqueFrames": 2,
+      "pixelChanges": [
+        246,
+        246
+      ]
+    },
+    "right.idle": {
+      "frames": 2,
+      "uniqueFrames": 2,
+      "pixelChanges": [
+        240,
+        240
+      ]
+    },
+    "down.weigh": {
+      "frames": 4,
+      "uniqueFrames": 4,
+      "pixelChanges": [
+        358,
+        350,
+        372,
+        310
+      ]
+    }
+  },
+  "sourceExtraction": {
+    "down.walk.0": {
+      "sourceBodyBounds": [
+        57,
+        23,
+        202,
+        223
+      ],
+      "nativeBounds": [
+        6,
+        4,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.walk.1": {
+      "sourceBodyBounds": [
+        285,
+        22,
+        429,
+        223
+      ],
+      "nativeBounds": [
+        6,
+        4,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.walk.2": {
+      "sourceBodyBounds": [
+        517,
+        22,
+        663,
+        223
+      ],
+      "nativeBounds": [
+        6,
+        4,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.walk.3": {
+      "sourceBodyBounds": [
+        747,
+        22,
+        891,
+        223
+      ],
+      "nativeBounds": [
+        6,
+        4,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "left.walk.0": {
+      "sourceBodyBounds": [
+        47,
+        247,
+        199,
+        456
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "left.walk.1": {
+      "sourceBodyBounds": [
+        283,
+        247,
+        430,
+        456
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "left.walk.2": {
+      "sourceBodyBounds": [
+        513,
+        247,
+        659,
+        456
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "left.walk.3": {
+      "sourceBodyBounds": [
+        743,
+        248,
+        888,
+        456
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "right.walk.0": {
+      "sourceBodyBounds": [
+        47,
+        481,
+        201,
+        693
+      ],
+      "nativeBounds": [
+        5,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "right.walk.1": {
+      "sourceBodyBounds": [
+        283,
+        481,
+        431,
+        693
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "right.walk.2": {
+      "sourceBodyBounds": [
+        513,
+        481,
+        663,
+        693
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "right.walk.3": {
+      "sourceBodyBounds": [
+        746,
+        481,
+        897,
+        693
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "up.walk.0": {
+      "sourceBodyBounds": [
+        55,
+        719,
+        199,
+        917
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true,
+      "costumeCorrection": "generated left-hip bag/strap layer, original four-phase boot poses retained"
+    },
+    "up.walk.1": {
+      "sourceBodyBounds": [
+        287,
+        719,
+        428,
+        917
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true,
+      "costumeCorrection": "generated left-hip bag/strap layer, original four-phase boot poses retained"
+    },
+    "up.walk.2": {
+      "sourceBodyBounds": [
+        516,
+        719,
+        658,
+        917
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true,
+      "costumeCorrection": "generated left-hip bag/strap layer, original four-phase boot poses retained"
+    },
+    "up.walk.3": {
+      "sourceBodyBounds": [
+        747,
+        719,
+        888,
+        917
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true,
+      "costumeCorrection": "generated left-hip bag/strap layer, original four-phase boot poses retained"
+    },
+    "down.idle.0": {
+      "sourceBodyBounds": [
+        51,
+        943,
+        199,
+        1140
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.idle.1": {
+      "sourceBodyBounds": [
+        282,
+        943,
+        430,
+        1140
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "up.idle.0": {
+      "sourceBodyBounds": [
+        514,
+        943,
+        659,
+        1140
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "up.idle.1": {
+      "sourceBodyBounds": [
+        747,
+        943,
+        890,
+        1140
+      ],
+      "nativeBounds": [
+        6,
+        5,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "left.idle.0": {
+      "sourceBodyBounds": [
+        50,
+        1166,
+        199,
+        1373
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "left.idle.1": {
+      "sourceBodyBounds": [
+        282,
+        1163,
+        433,
+        1373
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "right.idle.0": {
+      "sourceBodyBounds": [
+        512,
+        1163,
+        664,
+        1373
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "right.idle.1": {
+      "sourceBodyBounds": [
+        747,
+        1163,
+        898,
+        1373
+      ],
+      "nativeBounds": [
+        6,
+        3,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.weigh.0": {
+      "sourceBodyBounds": [
+        25,
+        1395,
+        204,
+        1611
+      ],
+      "nativeBounds": [
+        2,
+        2,
+        27,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.weigh.1": {
+      "sourceBodyBounds": [
+        255,
+        1395,
+        430,
+        1611
+      ],
+      "nativeBounds": [
+        2,
+        2,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.weigh.2": {
+      "sourceBodyBounds": [
+        487,
+        1395,
+        663,
+        1611
+      ],
+      "nativeBounds": [
+        2,
+        2,
+        26,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    },
+    "down.weigh.3": {
+      "sourceBodyBounds": [
+        717,
+        1395,
+        898,
+        1611
+      ],
+      "nativeBounds": [
+        2,
+        2,
+        27,
+        31
+      ],
+      "baselineCorrectionY": 0,
+      "headAligned": true
+    }
+  },
+  "limitations": [
+    "Actual imagegen source gait poses, manually reviewed as first-pass animation.",
+    "No attack, hit, boarding or death animation delivered.",
+    "Cocos-specific .anim import and in-engine playback remain separate integration work."
+  ]
+}

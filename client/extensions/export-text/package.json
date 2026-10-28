@@ -1,0 +1,50 @@
+{
+    "package_version": 2,
+    "name": "export-text",
+    "version": "1.0.0",
+    "main": "src/main.js",
+    "contributions": {
+        "menu": [
+            {
+                "path": "mmtool",
+                "label": "export-text",
+                "message": "export-text",
+                "order": -1
+            },
+            {
+                "path": "mmtool",
+                "label": "import-text",
+                "message": "import-text",
+                "order": -1
+            },
+            {
+                "path": "mmtool",
+                "label": "cut-font",
+                "message": "cut-font",
+                "order": -1
+            }
+        ],
+        "messages": {
+            "export-text": {
+                "methods": [
+                    "export-text"
+                ]
+            },
+            "import-text": {
+                "methods": [
+                    "import-text"
+                ]
+            },
+            "cut-font": {
+                "methods": [
+                    "cut-font"
+                ]
+            }
+        }
+    },
+    "dependencies": {
+        "fire-fs": "^0.2.4",
+        "fire-path": "^0.1.9",
+        "fontmin": "^0.9.9"
+    }
+}

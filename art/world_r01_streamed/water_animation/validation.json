@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "preservedAtlasSlots": 133,
+  "unchangedRuntimeChunks": 90,
+  "frames": 48,
+  "nativeAndScaledPngs": 96,
+  "sequence": [
+    0,
+    1,
+    2,
+    1
+  ],
+  "loopMs": 960,
+  "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+  "backup": "art\\world_r01_streamed\\history\\before-water-animation-20261027-192025.zip",
+  "browserReview": {
+    "differentWaterFramesObserved": true,
+    "staticLandAndBridgeUnchanged": true,
+    "consoleErrors": 0,
+    "captures": [
+      "browser-water-a.png",
+      "browser-water-d.png"
+    ],
+    "note": "Background browser capture can hold a frame until its next rendered update."
+  },
+  "tests": {
+    "passed": 11,
+    "suites": [
+      "tile-animation",
+      "world-grid"
+    ]
+  },
+  "nativeTiledWorldRender": "pixel-identical"
+}

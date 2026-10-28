@@ -1,0 +1,3874 @@
+{
+  "version": 1,
+  "assetDate": "2026-10-27",
+  "rectOrigin": "top-left",
+  "pathBase": "package-root",
+  "pivotConvention": "top-left normalized; Cocos anchor=(x,1-y)",
+  "actors": [
+    {
+      "id": "hero",
+      "name": "主角",
+      "frames": {
+        "escape.down.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 2,
+            "y": 2,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.down.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.down.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 70,
+            "y": 2,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.down.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.down.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 138,
+            "y": 2,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.down.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.down.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 206,
+            "y": 2,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.down.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.down.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 274,
+            "y": 2,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.down.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.down.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 342,
+            "y": 2,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.down.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.left.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 2,
+            "y": 70,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.left.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.left.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 70,
+            "y": 70,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.left.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.left.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 138,
+            "y": 70,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.left.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.left.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 206,
+            "y": 70,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.left.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.left.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 274,
+            "y": 70,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.left.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.left.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 342,
+            "y": 70,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.left.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.right.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 2,
+            "y": 138,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.right.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.right.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 70,
+            "y": 138,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.right.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.right.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 138,
+            "y": 138,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.right.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.right.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 206,
+            "y": 138,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.right.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.right.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 274,
+            "y": 138,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.right.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.right.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 342,
+            "y": 138,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.right.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.up.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 2,
+            "y": 206,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.up.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.up.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 70,
+            "y": 206,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.up.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.up.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 138,
+            "y": 206,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.up.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.up.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 206,
+            "y": 206,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.up.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.up.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 274,
+            "y": 206,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.up.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "escape.up.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/hero/hero-r01-atlas.png",
+          "rect": {
+            "x": 342,
+            "y": 206,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/hero/frames/x2/escape.up.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      },
+      "animations": {
+        "escape.down.walk": {
+          "frames": [
+            "escape.down.walk.0",
+            "escape.down.walk.1",
+            "escape.down.walk.2",
+            "escape.down.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "escape.down.idle": {
+          "frames": [
+            "escape.down.idle.0",
+            "escape.down.idle.1"
+          ],
+          "durationsMs": [
+            480,
+            480
+          ],
+          "loop": true
+        },
+        "escape.left.walk": {
+          "frames": [
+            "escape.left.walk.0",
+            "escape.left.walk.1",
+            "escape.left.walk.2",
+            "escape.left.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "escape.left.idle": {
+          "frames": [
+            "escape.left.idle.0",
+            "escape.left.idle.1"
+          ],
+          "durationsMs": [
+            480,
+            480
+          ],
+          "loop": true
+        },
+        "escape.right.walk": {
+          "frames": [
+            "escape.right.walk.0",
+            "escape.right.walk.1",
+            "escape.right.walk.2",
+            "escape.right.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "escape.right.idle": {
+          "frames": [
+            "escape.right.idle.0",
+            "escape.right.idle.1"
+          ],
+          "durationsMs": [
+            480,
+            480
+          ],
+          "loop": true
+        },
+        "escape.up.walk": {
+          "frames": [
+            "escape.up.walk.0",
+            "escape.up.walk.1",
+            "escape.up.walk.2",
+            "escape.up.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "escape.up.idle": {
+          "frames": [
+            "escape.up.idle.0",
+            "escape.up.idle.1"
+          ],
+          "durationsMs": [
+            480,
+            480
+          ],
+          "loop": true
+        }
+      },
+      "sourceManifest": "game/assets/resources/characters/animation_delivery_v02/hero/animations.json"
+    },
+    {
+      "id": "merchant",
+      "name": "砂舟",
+      "frames": {
+        "down.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/left.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/left.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/left.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/left.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/right.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/right.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/right.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/right.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/up.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/up.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/up.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/up.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/up.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/up.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/left.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/left.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/right.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/right.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.weigh.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.weigh.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.weigh.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.weigh.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.weigh.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.weigh.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.weigh.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/merchant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/merchant/frames/x2/down.weigh.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      },
+      "animations": {
+        "down.walk": {
+          "frames": [
+            "down.walk.0",
+            "down.walk.1",
+            "down.walk.2",
+            "down.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/down.walk.gif"
+        },
+        "left.walk": {
+          "frames": [
+            "left.walk.0",
+            "left.walk.1",
+            "left.walk.2",
+            "left.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/left.walk.gif"
+        },
+        "right.walk": {
+          "frames": [
+            "right.walk.0",
+            "right.walk.1",
+            "right.walk.2",
+            "right.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/right.walk.gif"
+        },
+        "up.walk": {
+          "frames": [
+            "up.walk.0",
+            "up.walk.1",
+            "up.walk.2",
+            "up.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/up.walk.gif"
+        },
+        "down.idle": {
+          "frames": [
+            "down.idle.0",
+            "down.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/down.idle.gif"
+        },
+        "up.idle": {
+          "frames": [
+            "up.idle.0",
+            "up.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/up.idle.gif"
+        },
+        "left.idle": {
+          "frames": [
+            "left.idle.0",
+            "left.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/left.idle.gif"
+        },
+        "right.idle": {
+          "frames": [
+            "right.idle.0",
+            "right.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/right.idle.gif"
+        },
+        "down.weigh": {
+          "frames": [
+            "down.weigh.0",
+            "down.weigh.1",
+            "down.weigh.2",
+            "down.weigh.3"
+          ],
+          "durationsMs": [
+            240,
+            240,
+            240,
+            240
+          ],
+          "loop": true,
+          "gif": "gifs/down.weigh.gif"
+        }
+      },
+      "sourceManifest": "game/assets/resources/characters/animation_delivery_v02/merchant/animations.json"
+    },
+    {
+      "id": "guard",
+      "name": "老栓",
+      "frames": {
+        "down.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/left.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/left.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/left.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/left.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/right.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/right.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/right.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/right.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/up.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/up.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/up.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/up.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/up.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/up.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/left.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/left.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/right.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/right.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.inspect.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.inspect.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.inspect.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.inspect.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.inspect.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.inspect.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.inspect.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/guard/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/guard/frames/x2/down.inspect.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      },
+      "animations": {
+        "down.walk": {
+          "frames": [
+            "down.walk.0",
+            "down.walk.1",
+            "down.walk.2",
+            "down.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/down.walk.gif"
+        },
+        "left.walk": {
+          "frames": [
+            "left.walk.0",
+            "left.walk.1",
+            "left.walk.2",
+            "left.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/left.walk.gif"
+        },
+        "right.walk": {
+          "frames": [
+            "right.walk.0",
+            "right.walk.1",
+            "right.walk.2",
+            "right.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/right.walk.gif"
+        },
+        "up.walk": {
+          "frames": [
+            "up.walk.0",
+            "up.walk.1",
+            "up.walk.2",
+            "up.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/up.walk.gif"
+        },
+        "down.idle": {
+          "frames": [
+            "down.idle.0",
+            "down.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/down.idle.gif"
+        },
+        "up.idle": {
+          "frames": [
+            "up.idle.0",
+            "up.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/up.idle.gif"
+        },
+        "left.idle": {
+          "frames": [
+            "left.idle.0",
+            "left.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/left.idle.gif"
+        },
+        "right.idle": {
+          "frames": [
+            "right.idle.0",
+            "right.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/right.idle.gif"
+        },
+        "down.inspect": {
+          "frames": [
+            "down.inspect.0",
+            "down.inspect.1",
+            "down.inspect.2",
+            "down.inspect.3"
+          ],
+          "durationsMs": [
+            240,
+            240,
+            240,
+            240
+          ],
+          "loop": true,
+          "gif": "gifs/down.inspect.gif"
+        }
+      },
+      "sourceManifest": "game/assets/resources/characters/animation_delivery_v02/guard/animations.json"
+    },
+    {
+      "id": "assistant",
+      "name": "阿禾",
+      "frames": {
+        "down.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 0,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/left.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/left.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/left.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 64,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/left.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/right.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/right.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/right.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 128,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/right.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/up.walk.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/up.walk.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/up.walk.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.walk.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 192,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/up.walk.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/up.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "up.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 256,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/up.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/left.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "left.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/left.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.idle.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/right.idle.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "right.idle.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 320,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/right.idle.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.sort.0": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 0,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.sort.0.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.sort.1": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 64,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.sort.1.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.sort.2": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 128,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.sort.2.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        },
+        "down.sort.3": {
+          "atlas": "game/assets/resources/characters/animation_delivery_v02/assistant/atlas.png",
+          "rect": {
+            "x": 192,
+            "y": 384,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/characters/animation_delivery_v02/assistant/frames/x2/down.sort.3.png",
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      },
+      "animations": {
+        "down.walk": {
+          "frames": [
+            "down.walk.0",
+            "down.walk.1",
+            "down.walk.2",
+            "down.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/down.walk.gif"
+        },
+        "left.walk": {
+          "frames": [
+            "left.walk.0",
+            "left.walk.1",
+            "left.walk.2",
+            "left.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/left.walk.gif"
+        },
+        "right.walk": {
+          "frames": [
+            "right.walk.0",
+            "right.walk.1",
+            "right.walk.2",
+            "right.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/right.walk.gif"
+        },
+        "up.walk": {
+          "frames": [
+            "up.walk.0",
+            "up.walk.1",
+            "up.walk.2",
+            "up.walk.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true,
+          "gif": "gifs/up.walk.gif"
+        },
+        "down.idle": {
+          "frames": [
+            "down.idle.0",
+            "down.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/down.idle.gif"
+        },
+        "up.idle": {
+          "frames": [
+            "up.idle.0",
+            "up.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/up.idle.gif"
+        },
+        "left.idle": {
+          "frames": [
+            "left.idle.0",
+            "left.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/left.idle.gif"
+        },
+        "right.idle": {
+          "frames": [
+            "right.idle.0",
+            "right.idle.1"
+          ],
+          "durationsMs": [
+            500,
+            500
+          ],
+          "loop": true,
+          "gif": "gifs/right.idle.gif"
+        },
+        "down.sort": {
+          "frames": [
+            "down.sort.0",
+            "down.sort.1",
+            "down.sort.2",
+            "down.sort.3"
+          ],
+          "durationsMs": [
+            240,
+            240,
+            240,
+            240
+          ],
+          "loop": true,
+          "gif": "gifs/down.sort.gif"
+        }
+      },
+      "sourceManifest": "game/assets/resources/characters/animation_delivery_v02/assistant/animations.json"
+    },
+    {
+      "id": "tank_r01",
+      "name": "归途战车及炮口火光",
+      "frames": {
+        "initial.up.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 4,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.up.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.up.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 4,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.up.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.up.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.up.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.up.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.up.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.up.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.up.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.up.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.up.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.down.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 140,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.down.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.down.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 140,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.down.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.down.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.down.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.down.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.down.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.down.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.down.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.down.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.down.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.left.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 276,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.left.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.left.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 276,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.left.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.left.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.left.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.left.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.left.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.left.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.left.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.left.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.left.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.right.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 412,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.right.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.right.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 412,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.right.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.right.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.right.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.right.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.right.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.right.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.right.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "initial.right.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/initial.right.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.up.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 4,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.up.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.up.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 4,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.up.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.up.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.up.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.up.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.up.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.up.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.up.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.up.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 72,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.up.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.down.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 140,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.down.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.down.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 140,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.down.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.down.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.down.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.down.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.down.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.down.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.down.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.down.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 208,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.down.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.left.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 276,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.left.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.left.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 276,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.left.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.left.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.left.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.left.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.left.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.left.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.left.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.left.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 344,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.left.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.right.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 412,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.right.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.right.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 412,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.right.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.right.drive.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.right.drive.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.right.drive.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 72,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.right.drive.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.right.drive.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 140,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.right.drive.2.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "autocannon.right.drive.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-atlas.png",
+          "rect": {
+            "x": 208,
+            "y": 480,
+            "w": 64,
+            "h": 64
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/autocannon.right.drive.3.png",
+          "pivotTopLeft": [
+            0.5,
+            0.85
+          ]
+        },
+        "battle.initial.left.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-battle-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 4,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.initial.left.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.initial.left.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-battle-atlas.png",
+          "rect": {
+            "x": 204,
+            "y": 4,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.initial.left.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.initial.left.fire.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-battle-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.initial.left.fire.0.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.initial.left.fire.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-battle-atlas.png",
+          "rect": {
+            "x": 204,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.initial.left.fire.1.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.initial.left.fire.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-battle-atlas.png",
+          "rect": {
+            "x": 404,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.initial.left.fire.2.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.initial.left.fire.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-initial-battle-atlas.png",
+          "rect": {
+            "x": 604,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.initial.left.fire.3.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.autocannon.left.idle.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-battle-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 4,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.autocannon.left.idle.0.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.autocannon.left.idle.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-battle-atlas.png",
+          "rect": {
+            "x": 204,
+            "y": 4,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.autocannon.left.idle.1.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.autocannon.left.fire.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-battle-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.autocannon.left.fire.0.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.autocannon.left.fire.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-battle-atlas.png",
+          "rect": {
+            "x": 204,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.autocannon.left.fire.1.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.autocannon.left.fire.2": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-battle-atlas.png",
+          "rect": {
+            "x": 404,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.autocannon.left.fire.2.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "battle.autocannon.left.fire.3": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-autocannon-battle-atlas.png",
+          "rect": {
+            "x": 604,
+            "y": 140,
+            "w": 192,
+            "h": 128
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/battle.autocannon.left.fire.3.png",
+          "pivotTopLeft": [
+            0.5,
+            1.0
+          ]
+        },
+        "muzzle_flash.0": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-muzzle-flash-atlas.png",
+          "rect": {
+            "x": 4,
+            "y": 4,
+            "w": 32,
+            "h": 24
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/muzzle_flash.0.png",
+          "pivotTopLeft": [
+            0.5,
+            0.5
+          ]
+        },
+        "muzzle_flash.1": {
+          "atlas": "game/assets/resources/vehicles/tank_r01/tank-r01-muzzle-flash-atlas.png",
+          "rect": {
+            "x": 40,
+            "y": 4,
+            "w": 32,
+            "h": 24
+          },
+          "file": "game/assets/resources/vehicles/tank_r01/frames/x2/muzzle_flash.1.png",
+          "pivotTopLeft": [
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "animations": {
+        "initial.up.idle": {
+          "frames": [
+            "initial.up.idle.0",
+            "initial.up.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "initial.up.drive": {
+          "frames": [
+            "initial.up.drive.0",
+            "initial.up.drive.1",
+            "initial.up.drive.2",
+            "initial.up.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "initial.down.idle": {
+          "frames": [
+            "initial.down.idle.0",
+            "initial.down.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "initial.down.drive": {
+          "frames": [
+            "initial.down.drive.0",
+            "initial.down.drive.1",
+            "initial.down.drive.2",
+            "initial.down.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "initial.left.idle": {
+          "frames": [
+            "initial.left.idle.0",
+            "initial.left.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "initial.left.drive": {
+          "frames": [
+            "initial.left.drive.0",
+            "initial.left.drive.1",
+            "initial.left.drive.2",
+            "initial.left.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "initial.right.idle": {
+          "frames": [
+            "initial.right.idle.0",
+            "initial.right.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "initial.right.drive": {
+          "frames": [
+            "initial.right.drive.0",
+            "initial.right.drive.1",
+            "initial.right.drive.2",
+            "initial.right.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "autocannon.up.idle": {
+          "frames": [
+            "autocannon.up.idle.0",
+            "autocannon.up.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "autocannon.up.drive": {
+          "frames": [
+            "autocannon.up.drive.0",
+            "autocannon.up.drive.1",
+            "autocannon.up.drive.2",
+            "autocannon.up.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "autocannon.down.idle": {
+          "frames": [
+            "autocannon.down.idle.0",
+            "autocannon.down.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "autocannon.down.drive": {
+          "frames": [
+            "autocannon.down.drive.0",
+            "autocannon.down.drive.1",
+            "autocannon.down.drive.2",
+            "autocannon.down.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "autocannon.left.idle": {
+          "frames": [
+            "autocannon.left.idle.0",
+            "autocannon.left.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "autocannon.left.drive": {
+          "frames": [
+            "autocannon.left.drive.0",
+            "autocannon.left.drive.1",
+            "autocannon.left.drive.2",
+            "autocannon.left.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "autocannon.right.idle": {
+          "frames": [
+            "autocannon.right.idle.0",
+            "autocannon.right.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "autocannon.right.drive": {
+          "frames": [
+            "autocannon.right.drive.0",
+            "autocannon.right.drive.1",
+            "autocannon.right.drive.2",
+            "autocannon.right.drive.3"
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "battle.initial.left.idle": {
+          "frames": [
+            "battle.initial.left.idle.0",
+            "battle.initial.left.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "battle.initial.left.fire": {
+          "frames": [
+            "battle.initial.left.fire.0",
+            "battle.initial.left.fire.1",
+            "battle.initial.left.fire.2",
+            "battle.initial.left.fire.3"
+          ],
+          "durationsMs": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "loop": false
+        },
+        "battle.autocannon.left.idle": {
+          "frames": [
+            "battle.autocannon.left.idle.0",
+            "battle.autocannon.left.idle.1"
+          ],
+          "durationsMs": [
+            440,
+            440
+          ],
+          "loop": true
+        },
+        "battle.autocannon.left.fire": {
+          "frames": [
+            "battle.autocannon.left.fire.0",
+            "battle.autocannon.left.fire.1",
+            "battle.autocannon.left.fire.2",
+            "battle.autocannon.left.fire.3"
+          ],
+          "durationsMs": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "loop": false
+        },
+        "muzzle_flash": {
+          "frames": [
+            "muzzle_flash.0",
+            "muzzle_flash.1"
+          ],
+          "durationsMs": [
+            60,
+            60
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/vehicles/tank_r01/tank-r01.animations.json",
+      "effectsPlacement": {
+        "battle.initial.left.fire": [
+          {
+            "atFrame": 1,
+            "frame": "muzzle_flash.0",
+            "offset": [
+              1,
+              14
+            ]
+          },
+          {
+            "atFrame": 2,
+            "frame": "muzzle_flash.1",
+            "offset": [
+              0,
+              14
+            ]
+          }
+        ],
+        "battle.autocannon.left.fire": [
+          {
+            "atFrame": 1,
+            "frame": "muzzle_flash.0",
+            "offset": [
+              1,
+              14
+            ]
+          },
+          {
+            "atFrame": 2,
+            "frame": "muzzle_flash.1",
+            "offset": [
+              0,
+              14
+            ]
+          }
+        ]
+      },
+      "anchorNote": "地图锚点取原始 pivot；战斗和特效的规范化预览锚点为本次导出约定，装配偏移以 effectsPlacement 为准。"
+    },
+    {
+      "id": "r01_scrap_ant",
+      "name": "拾铁巨蚁",
+      "frames": {
+        "idle_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 48,
+            "y": 58,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_scrap_ant/idle_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 304,
+            "y": 58,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_scrap_ant/idle_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 560,
+            "y": 58,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_scrap_ant/attack_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 816,
+            "y": 58,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_scrap_ant/attack_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-metadata.json"
+    },
+    {
+      "id": "r01_acid_killer_bug",
+      "name": "酸囊杀人虫",
+      "frames": {
+        "idle_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 48,
+            "y": 220,
+            "w": 160,
+            "h": 92
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_acid_killer_bug/idle_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 92
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 304,
+            "y": 220,
+            "w": 160,
+            "h": 92
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_acid_killer_bug/idle_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 92
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 560,
+            "y": 220,
+            "w": 160,
+            "h": 92
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_acid_killer_bug/attack_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 92
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 816,
+            "y": 220,
+            "w": 160,
+            "h": 92
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_acid_killer_bug/attack_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 92
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-metadata.json"
+    },
+    {
+      "id": "r01_boiler_snail",
+      "name": "锅壳蜗牛",
+      "frames": {
+        "idle_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 48,
+            "y": 378,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_boiler_snail/idle_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 304,
+            "y": 378,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_boiler_snail/idle_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 560,
+            "y": 378,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_boiler_snail/attack_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 816,
+            "y": 378,
+            "w": 160,
+            "h": 94
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_boiler_snail/attack_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 80,
+            "y": 94
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-metadata.json"
+    },
+    {
+      "id": "r01_pipe_cannon",
+      "name": "断管生物炮",
+      "frames": {
+        "idle_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 50,
+            "y": 504,
+            "w": 155,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_pipe_cannon/idle_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 77,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.4967741935483871,
+            "y": 1.0
+          }
+        },
+        "idle_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 306,
+            "y": 504,
+            "w": 155,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_pipe_cannon/idle_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 77,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.4967741935483871,
+            "y": 1.0
+          }
+        },
+        "attack_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 562,
+            "y": 504,
+            "w": 155,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_pipe_cannon/attack_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 77,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.4967741935483871,
+            "y": 1.0
+          }
+        },
+        "attack_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 818,
+            "y": 504,
+            "w": 155,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_pipe_cannon/attack_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 77,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.4967741935483871,
+            "y": 1.0
+          }
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-metadata.json"
+    },
+    {
+      "id": "r01_h07",
+      "name": "失控试验体 H-07",
+      "frames": {
+        "idle_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 59,
+            "y": 664,
+            "w": 138,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_h07/idle_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 69,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 315,
+            "y": 664,
+            "w": 138,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_h07/idle_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 69,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 571,
+            "y": 664,
+            "w": 138,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_h07/attack_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 69,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 827,
+            "y": 664,
+            "w": 138,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_h07/attack_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 69,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-metadata.json"
+    },
+    {
+      "id": "r01_rivet_jaw",
+      "name": "铆牙",
+      "frames": {
+        "idle_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 60,
+            "y": 824,
+            "w": 136,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_rivet_jaw/idle_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 68,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "idle_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 316,
+            "y": 824,
+            "w": 136,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_rivet_jaw/idle_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 68,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_00": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 572,
+            "y": 824,
+            "w": 136,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_rivet_jaw/attack_00.png",
+          "anchorPixelsTopLeft": {
+            "x": 68,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        },
+        "attack_01": {
+          "atlas": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-atlas.png",
+          "rect": {
+            "x": 828,
+            "y": 824,
+            "w": 136,
+            "h": 128
+          },
+          "file": "game/assets/resources/monsters/region01_v02/frames/r01_rivet_jaw/attack_01.png",
+          "anchorPixelsTopLeft": {
+            "x": 68,
+            "y": 128
+          },
+          "pivotTopLeft": {
+            "x": 0.5,
+            "y": 1.0
+          }
+        }
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      },
+      "sourceManifest": "game/assets/resources/monsters/region01_v02/monsters-r01-v02-metadata.json"
+    }
+  ]
+}

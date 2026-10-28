@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-28",
+  "version": "fc-combat.3",
+  "status": "partial-main-cannon-coverage-2-of-3",
+  "readyEffects": [
+    "cannon-hit-01",
+    "cannon-hit-27"
+  ],
+  "pendingEffects": [
+    {
+      "effectId": 5,
+      "reason": "Incorrect graphics in current replay context; not published."
+    }
+  ],
+  "productionFrameCount": 33,
+  "hardwareFrameCount": 66,
+  "comparedGameScreenshots": 64,
+  "matchedOpaquePixels": 19642,
+  "totalOpaquePixels": 19642,
+  "audioCount": 53,
+  "browserChecks": [
+    "v3 menu has ordinary and large explosions",
+    "Large explosion displays its own 21-frame timeline",
+    "Pause and single step advance one frame",
+    "Non-looping mode requested; final transparent frame validated in file verification",
+    "Full downloaded sheet image loaded with natural size 1600 x 2432",
+    "Fit-width selector changes displayed width; original image remains unchanged"
+  ],
+  "unverified": [
+    "Third main cannon effect 05 graphics context",
+    "Full cannon muzzle/projectile",
+    "Character and monster audio assignments",
+    "65-WAV archive",
+    "Creator battle integration"
+  ],
+  "downloadedAttackSheet": {
+    "id": "metal-max-attack-animation",
+    "title": "Attack Animation",
+    "file": "downloads/metal-max-attack-animation.png",
+    "originalFilename": "252912.png",
+    "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/252912/",
+    "sourceMedia": "https://www.spriters-resource.com/media/assets/250/252912.png?updated=1755493620",
+    "uploader": "sveoxhy",
+    "downloadDate": "2026-10-28",
+    "downloadMethod": "Verified in-app browser, original Download link",
+    "format": "PNG",
+    "dimensions": [
+      1600,
+      2432
+    ],
+    "bytes": 209133,
+    "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee",
+    "originalFileUnmodified": true,
+    "containsSourceAnnotations": true,
+    "individualAnimationTimelinesVerified": false
+  }
+}

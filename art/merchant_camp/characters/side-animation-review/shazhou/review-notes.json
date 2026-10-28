@@ -1,0 +1,37 @@
+{
+  "status": "art-review-source",
+  "frames": 12,
+  "layout": {
+    "columns": 4,
+    "rows": 3
+  },
+  "rows": [
+    "left walk: contact A / passing A / contact B / passing B",
+    "right walk: contact A / passing A / contact B / passing B",
+    "left idle 0 / left idle 1 / right idle 0 / right idle 1"
+  ],
+  "source": "shazhou-side-corrected-source.png",
+  "assembly": "Selected unchanged generated pose cells: left contact A from v03 (lighter near forward leg), other cells from v04 (near/far contact B and counter-arm correction). No formal atlas or runtime JSON was changed.",
+  "visualChecks": {
+    "twelveSprites": true,
+    "leftAndRightFacingRows": true,
+    "passingColumnsHaveClosedLegSilhouette": true,
+    "contactColumnsHaveOpenLegSilhouette": true,
+    "contactArmCounterSwing": true,
+    "leftHipBagNearVisibleFarOccluded": true,
+    "costumeIdentityRetained": true,
+    "noBakedGridOrLabels": true
+  },
+  "reviewLimitations": [
+    "Contact A/B leg shading is subtle at final 32px; parent must inspect in playback after extraction.",
+    "Passing A/B body silhouettes are intentionally similar; support-leg shading should be checked at native size."
+  ],
+  "files": [
+    "generation-prompt.txt",
+    "correction-prompt-v02.txt",
+    "correction-prompt-v03.txt",
+    "correction-prompt-v04.txt",
+    "pose-guide.png"
+  ],
+  "formalAssetsChanged": false
+}

@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "nativeFrameCount": 28,
+  "runtimeFrameCount": 28,
+  "clipCount": 9,
+  "correctedSideFrames": 12,
+  "unchangedNonSideFrames": 16,
+  "review": {
+    "source": "art/merchant_camp/characters/side-animation-review/assistant/assistant-side-source-v02.png",
+    "sourceSha256": "d0fc051dfa1a85544bfad2d0e7a805fa99bfe410542525036cb0047e3301ee99",
+    "fixedScale": 0.08626198083067092,
+    "referenceHeight": 27.0,
+    "metrics": {
+      "left.walk.0": {
+        "sourceBounds": [
+          98,
+          49,
+          281,
+          359
+        ],
+        "nativeBounds": [
+          8,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 15,
+        "headWidth": 15
+      },
+      "left.walk.1": {
+        "sourceBounds": [
+          469,
+          48,
+          636,
+          358
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          23,
+          31
+        ],
+        "bootSpan": 7,
+        "headWidth": 14
+      },
+      "left.walk.2": {
+        "sourceBounds": [
+          826,
+          48,
+          1011,
+          358
+        ],
+        "nativeBounds": [
+          7,
+          4,
+          25,
+          31
+        ],
+        "bootSpan": 18,
+        "headWidth": 15,
+        "generatedPoseOverride": {
+          "file": "art/merchant_camp/characters/side-animation-review/assistant/assistant-side-source-v04.png",
+          "sourceCell": [
+            724,
+            0,
+            1086,
+            362
+          ],
+          "sourceSha256": "5d3eeb9974ef1512f4b50ac74e80b82f9a86c3d9793eed66b95f7bb57b9999e6",
+          "scale": 0.08598726114649681
+        }
+      },
+      "left.walk.3": {
+        "sourceBounds": [
+          1194,
+          47,
+          1364,
+          358
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 7,
+        "headWidth": 15
+      },
+      "right.walk.0": {
+        "sourceBounds": [
+          106,
+          387,
+          291,
+          697
+        ],
+        "nativeBounds": [
+          8,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 16,
+        "headWidth": 16
+      },
+      "right.walk.1": {
+        "sourceBounds": [
+          463,
+          386,
+          631,
+          700
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          23,
+          31
+        ],
+        "bootSpan": 8,
+        "headWidth": 14
+      },
+      "right.walk.2": {
+        "sourceBounds": [
+          833,
+          386,
+          1027,
+          700
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          25,
+          31
+        ],
+        "bootSpan": 19,
+        "headWidth": 16,
+        "generatedPoseOverride": {
+          "file": "art/merchant_camp/characters/side-animation-review/assistant/assistant-side-source-v04.png",
+          "sourceCell": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "sourceSha256": "5d3eeb9974ef1512f4b50ac74e80b82f9a86c3d9793eed66b95f7bb57b9999e6",
+          "scale": 0.08333333333333333
+        }
+      },
+      "right.walk.3": {
+        "sourceBounds": [
+          1198,
+          386,
+          1372,
+          700
+        ],
+        "nativeBounds": [
+          8,
+          4,
+          23,
+          31
+        ],
+        "bootSpan": 7,
+        "headWidth": 15
+      },
+      "left.idle.0": {
+        "sourceBounds": [
+          107,
+          732,
+          279,
+          1044
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 10,
+        "headWidth": 15
+      },
+      "left.idle.1": {
+        "sourceBounds": [
+          465,
+          727,
+          636,
+          1044
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 10,
+        "headWidth": 15
+      },
+      "right.idle.0": {
+        "sourceBounds": [
+          834,
+          727,
+          1005,
+          1044
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 10,
+        "headWidth": 15
+      },
+      "right.idle.1": {
+        "sourceBounds": [
+          1198,
+          727,
+          1369,
+          1044
+        ],
+        "nativeBounds": [
+          9,
+          4,
+          24,
+          31
+        ],
+        "bootSpan": 10,
+        "headWidth": 15
+      }
+    },
+    "artReview": [
+      "Contact-B dark far leg advances and light near leg moves backward; free hand counter-swings.",
+      "Original accepted passing and idle sources retained; parcel stays held steadily in front.",
+      "Yellow scarf, black hair and teal apron retained."
+    ]
+  },
+  "editorImportVerified": false
+}

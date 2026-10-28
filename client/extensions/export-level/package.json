@@ -1,0 +1,38 @@
+{
+    "package_version": 2,
+    "version": "1.0.0",
+    "name": "export-level",
+    "description": "i18n:export-level.description",
+    "main": "./src/main.js",
+    "devDependencies": {
+        "@types/node": "^16.11.44",
+        "typescript": "^4.3.4"
+    },
+    "author": "zzq",
+    "editor": ">=3.6.0",
+    "scripts": {
+        "build": "tsc -b",
+        "watch": "tsc -w"
+    },
+    "contributions": {
+        "assets": {
+            "menu": {
+                "methods": "./src/main.js",
+                "assetMenu": "onAssetMenu"
+            }
+        },
+        "messages": {
+            "uitemplate": {
+                "methods": [
+                    "uitemplate"
+                ]
+            }
+        }
+    },
+    "dependencies": {
+        "export-level": "file:",
+        "fire-fs": "^0.2.4",
+        "fire-path": "^0.1.9",
+        "fs-extra": "^11.2.0"
+    }
+}

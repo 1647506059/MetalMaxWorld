@@ -1,0 +1,10 @@
+{
+  "extends": "./temp/tsconfig.cocos.json",
+  "compilerOptions": {
+    "strict": false,
+    "skipLibCheck": true,
+    "lib": ["ES2019", "DOM"]
+  },
+  "include": ["assets/**/*.ts", "ui.d.ts/**/*.d.ts"],
+  "exclude": ["node_modules", "extensions", "library", "temp", "build"]
+}

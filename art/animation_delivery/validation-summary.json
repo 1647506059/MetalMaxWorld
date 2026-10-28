@@ -1,0 +1,57 @@
+{
+  "nativeFrameCount": 108,
+  "clipCount": 35,
+  "characters": [
+    {
+      "name": "主角",
+      "frames": 24,
+      "clips": 8
+    },
+    {
+      "name": "砂舟",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "name": "老栓",
+      "frames": 28,
+      "clips": 9
+    },
+    {
+      "name": "阿禾",
+      "frames": 28,
+      "clips": 9
+    }
+  ],
+  "nativeSize": [
+    32,
+    32
+  ],
+  "displaySize": [
+    64,
+    64
+  ],
+  "cocosEditorVerified": false,
+  "cocosClipFiles": 0,
+  "creatorAdapter": "client/assets/scripts/game/infrastructure/cocos/CharacterAnimationLoader.ts",
+  "validation": {
+    "characterFramesPassed": true,
+    "automatedLogicTests": 26,
+    "creatorVersionTypecheck": "3.8.8 passed",
+    "mapChunks": 90,
+    "mapVerificationPassed": true,
+    "browserAnimationPreview": "passed; walk and three special actions selected",
+    "merchantBrowserPurchase": "short rifle purchased; 3500 -> 2600 G; stock 1 -> 0; item retained after reload",
+    "formalGameWorldTradeIntegrated": false
+  },
+  "revision": "merchant.animations.2",
+  "sideCorrection": {
+    "correctedNativeFrames": 36,
+    "unchangedNpcNativeFrames": 48,
+    "heroPngsUnchanged": 51,
+    "formatAuditPassed": true,
+    "sourceArtReview": "contact, passing, opposite-contact, passing; prop side/holding and head scale reviewed at native32",
+    "browserReview": "left/right walk selected for all three NPCs; corrected v02 download and resource URLs returned 200",
+    "previewScreenshot": "art/merchant_camp/characters/side-animation-review/browser-side-v02.png"
+  }
+}

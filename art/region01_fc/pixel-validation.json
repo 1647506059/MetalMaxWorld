@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "nativeTileSize": [
+    16,
+    16
+  ],
+  "runtimeTileSize": [
+    32,
+    32
+  ],
+  "palette": {
+    "k": [
+      16,
+      16,
+      24,
+      255
+    ],
+    "d": [
+      64,
+      64,
+      80,
+      255
+    ],
+    "m": [
+      128,
+      128,
+      136,
+      255
+    ],
+    "l": [
+      188,
+      188,
+      188,
+      255
+    ],
+    "w": [
+      252,
+      252,
+      240,
+      255
+    ],
+    "s": [
+      248,
+      216,
+      120,
+      255
+    ],
+    "t": [
+      232,
+      184,
+      88,
+      255
+    ],
+    "o": [
+      216,
+      144,
+      56,
+      255
+    ],
+    "b": [
+      136,
+      80,
+      32,
+      255
+    ],
+    "r": [
+      184,
+      48,
+      24,
+      255
+    ],
+    "h": [
+      240,
+      88,
+      24,
+      255
+    ],
+    "g": [
+      64,
+      168,
+      0,
+      255
+    ],
+    "f": [
+      0,
+      80,
+      0,
+      255
+    ],
+    "u": [
+      0,
+      80,
+      248,
+      255
+    ],
+    "c": [
+      112,
+      216,
+      248,
+      255
+    ],
+    "v": [
+      0,
+      112,
+      184,
+      255
+    ],
+    ".": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "paletteColorCount": 16,
+  "alphaLevels": [
+    0,
+    255
+  ],
+  "tileCount": 411,
+  "nativeTileCount": 411,
+  "repeatableTerrainEdges": "sand, water, scrap and grass variants have identical base-color borders",
+  "creation": "New native pixel recipes, with separate unmodified AI-generated direction sheets; no screenshot extraction"
+}

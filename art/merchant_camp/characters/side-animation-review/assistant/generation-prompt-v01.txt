@@ -1,0 +1,20 @@
+Use case: identity-preserve.
+Asset type: production source sprite sheet for A-He, the camp assistant in a 2D FC-era pixel RPG.
+Reference image 1 is ONLY the approved character identity sheet. Use ONLY the right-hand character, 阿禾 / A-He. Do not include the merchant or guard.
+
+Generate a new genuinely transparent PNG sprite sheet with EXACTLY 4 equal columns and EXACTLY 3 equal rows, 12 isolated full-body sprites. Every cell has the same size, same sprite scale, same grounded foot baseline, and wide transparent margins. No text, labels, numbering, grid lines, checkerboard, shadows, floor, or background. Each sprite must read as a native 32x32 pixel character, with crisp square pixel clusters and a small finite FC-inspired palette. Final source may be larger but intended for clean nearest-neighbor reduction to 32px native and 64px display.
+
+Identity invariants: A-He is the SAME young camp assistant from the approved right panel: yellow tied headscarf over short black hair, warm face, ivory rolled-sleeve shirt, teal-green work apron, dark brown trousers, worn brown boots. Do not add a hat, change hairstyle, age, gender presentation, or body proportions. Head, headscarf, face silhouette and torso have exactly the same scale and stable position in WALK and IDLE. No extra characters.
+
+Carried package: a small brown rectangular parcel remains tucked against the front of the upper abdomen, supported by the character's anatomical RIGHT forearm throughout every frame and every direction. It never switches to the left arm, never changes size, never floats, never moves to the back or hip. The anatomical LEFT arm is free and makes only a small natural counter-swing. Left and right profile views are independently drawn with correct near/far arm occlusion, NOT a mechanical whole-sprite mirror. The yellow scarf knot and hair silhouette remain attached to the same anatomy.
+
+EXACT FRAME CONTENTS, reading left to right:
+ROW 1: all four sprites face and walk SCREEN LEFT.
+Cell 1: contact A, near leg forward and far leg back, two boots clearly separated.
+Cell 2: PASSING A, weight-bearing leg vertical UNDER the hips; the other knee bends and passes close to it, boots close together or overlapping. This MUST be a narrow closed-leg silhouette, NOT another spread-leg pose.
+Cell 3: opposite contact B, far leg forward and near leg back; reverse the planted and swinging legs, with distinct knee/boot occlusion from Cell 1.
+Cell 4: PASSING B, the OTHER leg supports the body vertically and the first leg bends through. Again narrow closed-leg silhouette; visibly different knee/boot overlap from Cell 2.
+ROW 2: all four sprites face and walk SCREEN RIGHT; the same complete A-contact / A-passing / B-contact / B-passing gait, independently drawn for that direction. Cells 2 and 4 MUST have legs close under the body, not spread.
+ROW 3: Cell 1 LEFT idle neutral, Cell 2 LEFT idle gentle breath, Cell 3 RIGHT idle neutral, Cell 4 RIGHT idle gentle breath. Feet planted close, same head/body size as walking rows, same parcel/right-arm hold. Breathing is subtle, not a new pose or new character design.
+
+The key deliverable is an anatomically alternating gait, not four same-phase straddled poses. Keep head/scarf/torso stable and articulate the actual knees and boots. No whole-character translation to fake motion. Only the legs and subtle free-arm counter-swing move. Pixel art only, no smooth painting, no 3D, no antialiased blurry outlines. Transparent blank space must separate all 12 cells.

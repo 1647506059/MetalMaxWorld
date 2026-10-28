@@ -1,0 +1,1210 @@
+{
+  "characterId": "npc.r01.merchant.shazhou",
+  "characterName": "砂舟",
+  "version": "merchant.animations.1",
+  "atlasFile": "atlas.png",
+  "displaySize": {
+    "w": 64,
+    "h": 64
+  },
+  "defaultAnimation": "down.idle",
+  "frames": {
+    "down.walk.0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.walk.0.png",
+      "nativeFile": "frames/native/down.walk.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "down",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.walk.1": {
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.walk.1.png",
+      "nativeFile": "frames/native/down.walk.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "down",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.walk.2": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.walk.2.png",
+      "nativeFile": "frames/native/down.walk.2.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "down",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.walk.3": {
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.walk.3.png",
+      "nativeFile": "frames/native/down.walk.3.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "down",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "left.walk.0": {
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.walk.0.png",
+      "nativeFile": "frames/native/left.walk.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "left",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "left.walk.1": {
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.walk.1.png",
+      "nativeFile": "frames/native/left.walk.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "left",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "left.walk.2": {
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.walk.2.png",
+      "nativeFile": "frames/native/left.walk.2.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "left",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "left.walk.3": {
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.walk.3.png",
+      "nativeFile": "frames/native/left.walk.3.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "left",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "right.walk.0": {
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.walk.0.png",
+      "nativeFile": "frames/native/right.walk.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "right",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "right.walk.1": {
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.walk.1.png",
+      "nativeFile": "frames/native/right.walk.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "right",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "right.walk.2": {
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.walk.2.png",
+      "nativeFile": "frames/native/right.walk.2.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "right",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "right.walk.3": {
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.walk.3.png",
+      "nativeFile": "frames/native/right.walk.3.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "right",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "up.walk.0": {
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.walk.0.png",
+      "nativeFile": "frames/native/up.walk.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "up",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "up.walk.1": {
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.walk.1.png",
+      "nativeFile": "frames/native/up.walk.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "up",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "up.walk.2": {
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.walk.2.png",
+      "nativeFile": "frames/native/up.walk.2.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "up",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "up.walk.3": {
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.walk.3.png",
+      "nativeFile": "frames/native/up.walk.3.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 120,
+      "direction": "up",
+      "action": "walk",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.idle.0": {
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.idle.0.png",
+      "nativeFile": "frames/native/down.idle.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "down",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.idle.1": {
+      "frame": {
+        "x": 64,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.idle.1.png",
+      "nativeFile": "frames/native/down.idle.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "down",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "up.idle.0": {
+      "frame": {
+        "x": 128,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.idle.0.png",
+      "nativeFile": "frames/native/up.idle.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "up",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "up.idle.1": {
+      "frame": {
+        "x": 192,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 128,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.idle.1.png",
+      "nativeFile": "frames/native/up.idle.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "up",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "left.idle.0": {
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.idle.0.png",
+      "nativeFile": "frames/native/left.idle.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "left",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "left.idle.1": {
+      "frame": {
+        "x": 64,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.idle.1.png",
+      "nativeFile": "frames/native/left.idle.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "left",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "right.idle.0": {
+      "frame": {
+        "x": 128,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.idle.0.png",
+      "nativeFile": "frames/native/right.idle.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "right",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "right.idle.1": {
+      "frame": {
+        "x": 192,
+        "y": 320,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 160,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.idle.1.png",
+      "nativeFile": "frames/native/right.idle.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 500,
+      "direction": "right",
+      "action": "idle",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.weigh.0": {
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 0,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.weigh.0.png",
+      "nativeFile": "frames/native/down.weigh.0.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 240,
+      "direction": "down",
+      "action": "weigh",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.weigh.1": {
+      "frame": {
+        "x": 64,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 32,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.weigh.1.png",
+      "nativeFile": "frames/native/down.weigh.1.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 240,
+      "direction": "down",
+      "action": "weigh",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.weigh.2": {
+      "frame": {
+        "x": 128,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 64,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.weigh.2.png",
+      "nativeFile": "frames/native/down.weigh.2.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 240,
+      "direction": "down",
+      "action": "weigh",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    },
+    "down.weigh.3": {
+      "frame": {
+        "x": 192,
+        "y": 384,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 96,
+        "y": 192,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.weigh.3.png",
+      "nativeFile": "frames/native/down.weigh.3.png",
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "duration": 240,
+      "direction": "down",
+      "action": "weigh",
+      "nativeFootBaseline": 31,
+      "rotated": false,
+      "trimmed": false
+    }
+  },
+  "animations": {
+    "down.walk": {
+      "frames": [
+        "down.walk.0",
+        "down.walk.1",
+        "down.walk.2",
+        "down.walk.3"
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "gif": "gifs/down.walk.gif"
+    },
+    "left.walk": {
+      "frames": [
+        "left.walk.0",
+        "left.walk.1",
+        "left.walk.2",
+        "left.walk.3"
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "gif": "gifs/left.walk.gif"
+    },
+    "right.walk": {
+      "frames": [
+        "right.walk.0",
+        "right.walk.1",
+        "right.walk.2",
+        "right.walk.3"
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "gif": "gifs/right.walk.gif"
+    },
+    "up.walk": {
+      "frames": [
+        "up.walk.0",
+        "up.walk.1",
+        "up.walk.2",
+        "up.walk.3"
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true,
+      "gif": "gifs/up.walk.gif"
+    },
+    "down.idle": {
+      "frames": [
+        "down.idle.0",
+        "down.idle.1"
+      ],
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": true,
+      "gif": "gifs/down.idle.gif"
+    },
+    "up.idle": {
+      "frames": [
+        "up.idle.0",
+        "up.idle.1"
+      ],
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": true,
+      "gif": "gifs/up.idle.gif"
+    },
+    "left.idle": {
+      "frames": [
+        "left.idle.0",
+        "left.idle.1"
+      ],
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": true,
+      "gif": "gifs/left.idle.gif"
+    },
+    "right.idle": {
+      "frames": [
+        "right.idle.0",
+        "right.idle.1"
+      ],
+      "durationsMs": [
+        500,
+        500
+      ],
+      "loop": true,
+      "gif": "gifs/right.idle.gif"
+    },
+    "down.weigh": {
+      "frames": [
+        "down.weigh.0",
+        "down.weigh.1",
+        "down.weigh.2",
+        "down.weigh.3"
+      ],
+      "durationsMs": [
+        240,
+        240,
+        240,
+        240
+      ],
+      "loop": true,
+      "gif": "gifs/down.weigh.gif"
+    }
+  },
+  "gifs": [
+    "gifs/down.walk.gif",
+    "gifs/left.walk.gif",
+    "gifs/right.walk.gif",
+    "gifs/up.walk.gif",
+    "gifs/down.idle.gif",
+    "gifs/up.idle.gif",
+    "gifs/left.idle.gif",
+    "gifs/right.idle.gif",
+    "gifs/down.weigh.gif"
+  ],
+  "meta": {
+    "app": "metal-max-world imagegen pose extraction",
+    "version": "merchant.animations.1",
+    "image": "atlas.png",
+    "nativeImage": "native-atlas.png",
+    "size": {
+      "w": 256,
+      "h": 448
+    },
+    "nativeFrameSize": {
+      "w": 32,
+      "h": 32
+    },
+    "runtimeFrameSize": {
+      "w": 64,
+      "h": 64
+    },
+    "scale": 2,
+    "pivot": {
+      "x": 0.5,
+      "y": 1
+    },
+    "nativeFootBaseline": 31,
+    "logicalFootprint": {
+      "w": 1,
+      "h": 1
+    },
+    "filter": "nearest",
+    "mipmaps": false,
+    "trim": false,
+    "premultiplyAlpha": false,
+    "sourceImage": "../sources/shazhou-source.png",
+    "sourceImageSha256": "0caa5e5ea584ebc6ba79d687fb4169f5b57c138c62e1a38de703d51a4ee4c079",
+    "designReference": "art/merchant_camp/characters/merchant-characters-v01.png",
+    "sourceMethod": "Built-in imagegen generated 28 separate animation poses from the approved design; alpha-connected complete-body extraction ordered 4x7, fixed-scale nearest native sampling, binary alpha threshold 192, shared 32-color palette, head/foot alignment. No static-image translation used to create gait.",
+    "engineImportStatus": "PNG and JSON ready; Cocos scene playback not yet verified",
+    "costumeCorrection": {
+      "source": "../sources/shazhou-up-bag-correction.png",
+      "sha256": "ed73009dd91253ecedb064e1a5c6c8f889765d89ec2a17e50d92f8563fa25212",
+      "frames": [
+        "up.walk.0",
+        "up.walk.1",
+        "up.walk.2",
+        "up.walk.3"
+      ],
+      "method": "Use corrected generated left-hip bag/strap upper-body layer; retain original four independent boot poses below native y=27. No whole-actor mirroring."
+    }
+  }
+}

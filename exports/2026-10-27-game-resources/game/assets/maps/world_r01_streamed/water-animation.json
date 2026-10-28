@@ -1,0 +1,417 @@
+{
+  "version": "water.r01.1",
+  "source": "https://github.com/MetalMaxRemake/metalmax",
+  "commit": "21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359",
+  "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+  "originalArt": "Crea-Tech / Data East, Metal Max (FC, 1991)",
+  "upstreamDataCredit": "AFoolLove/MetalMaxRe",
+  "sequence": [
+    0,
+    1,
+    2,
+    1
+  ],
+  "durationMs": 240,
+  "loopMs": 960,
+  "timingNote": "240ms per step is this project's chosen presentation cadence; the remake code sequence is verified, not an assertion of measured original-ROM timing.",
+  "coastMask": {
+    "north": 1,
+    "east": 2,
+    "south": 4,
+    "west": 8
+  },
+  "atlas": {
+    "columns": 16,
+    "rows": 3,
+    "margin": 1,
+    "spacing": 2,
+    "order": "row=phase, column=coastMask"
+  },
+  "frames": [
+    {
+      "phase": 0,
+      "coastMask": 0,
+      "gid": 2182,
+      "nativeRgbaSha256": "d04bea9e8bd3d7f20e8d321117985a1eedc166f55d9b6e5f6212baca4675183b",
+      "png16": "water_00_0_16px.png",
+      "png32": "water_00_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 1,
+      "gid": 2185,
+      "nativeRgbaSha256": "e13c18196b1505c1eb77bd7a10a0d0b51275f350a10f63e4e9d7bd27d33c59eb",
+      "png16": "water_01_0_16px.png",
+      "png32": "water_01_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 2,
+      "gid": 2188,
+      "nativeRgbaSha256": "078b88d8bb6ebf46cef524a45dde927f308165dc2694d89417d7f2794e85f6ff",
+      "png16": "water_02_0_16px.png",
+      "png32": "water_02_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 3,
+      "gid": 2191,
+      "nativeRgbaSha256": "08933993acbb1fb92c15a753cca1f10abd123fd20f47fa8a0538f94c72ddd743",
+      "png16": "water_03_0_16px.png",
+      "png32": "water_03_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 4,
+      "gid": 2194,
+      "nativeRgbaSha256": "c9424568dd22d5e38829daa76338dfdc346173fd1f25b42ed582d2b447b0d044",
+      "png16": "water_04_0_16px.png",
+      "png32": "water_04_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 5,
+      "gid": 2197,
+      "nativeRgbaSha256": "bd57325b08a1ee7e81aeeb9636f3bc6ef9ad65fb753fcd2196078ff35dba4d84",
+      "png16": "water_05_0_16px.png",
+      "png32": "water_05_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 6,
+      "gid": 2200,
+      "nativeRgbaSha256": "4cb80f77bb68c54dabfe51b4e201a4ed3aefeb7bd0b20534ca48e59867ee4ed2",
+      "png16": "water_06_0_16px.png",
+      "png32": "water_06_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 7,
+      "gid": 2203,
+      "nativeRgbaSha256": "5d90c26497f4a5b71c03ab6b07e6b7ba2197c918d9dfb0f8988c6e91b9365deb",
+      "png16": "water_07_0_16px.png",
+      "png32": "water_07_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 8,
+      "gid": 2206,
+      "nativeRgbaSha256": "367bb92f67fecb7c52a1bd5ba17c4472ca0e3b8a34d04b5867ec8cde171faa4a",
+      "png16": "water_08_0_16px.png",
+      "png32": "water_08_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 9,
+      "gid": 2209,
+      "nativeRgbaSha256": "d501ffc072253ab7d44d5b440d0886d56e06321c50425a51a227ee07e5b1415d",
+      "png16": "water_09_0_16px.png",
+      "png32": "water_09_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 10,
+      "gid": 2212,
+      "nativeRgbaSha256": "6dac08ba4e2ba7f5c6d10dd93ba13869b7c35a4e883fb430678384c7e68a4743",
+      "png16": "water_10_0_16px.png",
+      "png32": "water_10_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 11,
+      "gid": 2215,
+      "nativeRgbaSha256": "5b76508e8ad3d99734630e0664636c839b28f897d3e9c8a6ff11c637e183e96d",
+      "png16": "water_11_0_16px.png",
+      "png32": "water_11_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 12,
+      "gid": 2218,
+      "nativeRgbaSha256": "06b22b3747c5bbde260913f4f91c0c0dd33a2e7f241eb9045d456d883ff8acf8",
+      "png16": "water_12_0_16px.png",
+      "png32": "water_12_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 13,
+      "gid": 2221,
+      "nativeRgbaSha256": "5d10357a4a1ee5a2685523388271521998ab8709ee0616e0e319abf3334236c6",
+      "png16": "water_13_0_16px.png",
+      "png32": "water_13_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 14,
+      "gid": 2224,
+      "nativeRgbaSha256": "78b37fb3eaf1eb98e566778df869cb8735c7d29a3cddaececcef44a596244381",
+      "png16": "water_14_0_16px.png",
+      "png32": "water_14_0_32px.png"
+    },
+    {
+      "phase": 0,
+      "coastMask": 15,
+      "gid": 2227,
+      "nativeRgbaSha256": "4ce5be8fb5257252967d57bc81b54cb7ea24dcbacf4b75088d2ca8f4abae231b",
+      "png16": "water_15_0_16px.png",
+      "png32": "water_15_0_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 0,
+      "gid": 2183,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e",
+      "png16": "water_00_1_16px.png",
+      "png32": "water_00_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 1,
+      "gid": 2186,
+      "nativeRgbaSha256": "f6653d0aaec5180c8689e399053c29c271bc4cacbcf579065a42509258fd1d6c",
+      "png16": "water_01_1_16px.png",
+      "png32": "water_01_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 2,
+      "gid": 2189,
+      "nativeRgbaSha256": "341879c27ff83faeacc612d56af5438bfac96816fd51af1ccdd094d4667ee110",
+      "png16": "water_02_1_16px.png",
+      "png32": "water_02_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 3,
+      "gid": 2192,
+      "nativeRgbaSha256": "0a9f068b737567c96b6f26d7e142b8b75178e20303e2c76713232b99ef86d49f",
+      "png16": "water_03_1_16px.png",
+      "png32": "water_03_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 4,
+      "gid": 2195,
+      "nativeRgbaSha256": "01ffacb4705937d8538db5efbec008589b25db8c00cbc1f4bc668d2239254033",
+      "png16": "water_04_1_16px.png",
+      "png32": "water_04_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 5,
+      "gid": 2198,
+      "nativeRgbaSha256": "1a3c695da0f69487be29eed965fd0c31848715bd674a99e121da02d790001c83",
+      "png16": "water_05_1_16px.png",
+      "png32": "water_05_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 6,
+      "gid": 2201,
+      "nativeRgbaSha256": "b5524684d9649d6a40ca479550f22e98b75ee0123d7aceb8f3cdb7436280a397",
+      "png16": "water_06_1_16px.png",
+      "png32": "water_06_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 7,
+      "gid": 2204,
+      "nativeRgbaSha256": "3fac59cc6ee174765fa5ef94c289dccf71b22667c895a025a1b70898bbee1516",
+      "png16": "water_07_1_16px.png",
+      "png32": "water_07_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 8,
+      "gid": 2207,
+      "nativeRgbaSha256": "b942ff0b477f71e418ce36f8827b6f3dbc26fccad0d351e27601154e130ba43d",
+      "png16": "water_08_1_16px.png",
+      "png32": "water_08_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 9,
+      "gid": 2210,
+      "nativeRgbaSha256": "3ea0c227def58a41ba4ad7cab8c506f9bd7a2c3ea39ede518ca98e564bd62c09",
+      "png16": "water_09_1_16px.png",
+      "png32": "water_09_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 10,
+      "gid": 2213,
+      "nativeRgbaSha256": "da8d3995e9b55b11f9cecb6c34c6c548112bfb9a7147866aae81317a3d19e425",
+      "png16": "water_10_1_16px.png",
+      "png32": "water_10_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 11,
+      "gid": 2216,
+      "nativeRgbaSha256": "aa28368cd7b660ea73a13ccf9c4d97cf1170b196c7252a27eed1dd21a529e7e9",
+      "png16": "water_11_1_16px.png",
+      "png32": "water_11_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 12,
+      "gid": 2219,
+      "nativeRgbaSha256": "6723011ba39b5a05789c0fe6dfe34947f25e0dcb166d95fdea72e9a4605abb90",
+      "png16": "water_12_1_16px.png",
+      "png32": "water_12_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 13,
+      "gid": 2222,
+      "nativeRgbaSha256": "d3777f5f5714b522b0dbd1ef87b0fca6e78956557bf0769eae1ad0633fe5bab2",
+      "png16": "water_13_1_16px.png",
+      "png32": "water_13_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 14,
+      "gid": 2225,
+      "nativeRgbaSha256": "410a0c3ac9ebeff61fc31afce894ee31ebd61685edd81aeefa47043121fc716c",
+      "png16": "water_14_1_16px.png",
+      "png32": "water_14_1_32px.png"
+    },
+    {
+      "phase": 1,
+      "coastMask": 15,
+      "gid": 2228,
+      "nativeRgbaSha256": "16f9a0618e9b89c9655c9db74b9c232132674589c5941293177117242e4ed608",
+      "png16": "water_15_1_16px.png",
+      "png32": "water_15_1_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 0,
+      "gid": 2184,
+      "nativeRgbaSha256": "a71219cc18aaa8d46b480de8ad4d1946793dc9c58c87d9a4e9daecde24a6aa92",
+      "png16": "water_00_2_16px.png",
+      "png32": "water_00_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 1,
+      "gid": 2187,
+      "nativeRgbaSha256": "dd5529e97704729e070b39989a0ea9ec7b2a4ba2b493b8933c96c307b232aae8",
+      "png16": "water_01_2_16px.png",
+      "png32": "water_01_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 2,
+      "gid": 2190,
+      "nativeRgbaSha256": "0a1325f2a76bdd596ac46949f781354ccbe8294965e0c214e217585c56568dec",
+      "png16": "water_02_2_16px.png",
+      "png32": "water_02_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 3,
+      "gid": 2193,
+      "nativeRgbaSha256": "39933b82d7c923f98eaabf49a174b6b3f65df11abefd87b2ada66c94f69c8366",
+      "png16": "water_03_2_16px.png",
+      "png32": "water_03_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 4,
+      "gid": 2196,
+      "nativeRgbaSha256": "44ca1e1914fa3be722da90e9efbaddb7683eba724b133a81d1c967b697b017c8",
+      "png16": "water_04_2_16px.png",
+      "png32": "water_04_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 5,
+      "gid": 2199,
+      "nativeRgbaSha256": "c33a0fc19ab5935a8abcf7082b704c3bb11834468bfc910ee138388a0f306046",
+      "png16": "water_05_2_16px.png",
+      "png32": "water_05_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 6,
+      "gid": 2202,
+      "nativeRgbaSha256": "cc867ffa971881958b33f4c4f4eccbdb3fa0a9a61f4685fa6e9f78e0bf7c090c",
+      "png16": "water_06_2_16px.png",
+      "png32": "water_06_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 7,
+      "gid": 2205,
+      "nativeRgbaSha256": "52a76d0b9775ffef0b975c1bd9c17ea77c5f7e84185d8e2a11a1b6012eb2bd18",
+      "png16": "water_07_2_16px.png",
+      "png32": "water_07_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 8,
+      "gid": 2208,
+      "nativeRgbaSha256": "3d1e8bd20a2f5b84f9c7bb039fb9a35bf02560e8ecb38fff29b02e24bb01f45b",
+      "png16": "water_08_2_16px.png",
+      "png32": "water_08_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 9,
+      "gid": 2211,
+      "nativeRgbaSha256": "acaec9b6d2e899a34760af7ac5096fdf327a41eab1332346127e26cc667f7d77",
+      "png16": "water_09_2_16px.png",
+      "png32": "water_09_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 10,
+      "gid": 2214,
+      "nativeRgbaSha256": "ea2d7cc026cd822fa35da014aad35602bb4519d613fceed4284ba883d9340e5a",
+      "png16": "water_10_2_16px.png",
+      "png32": "water_10_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 11,
+      "gid": 2217,
+      "nativeRgbaSha256": "d1b1a5d77ba78f31abe97957587b5163b68c7077069c7a65a4366a3736d53b18",
+      "png16": "water_11_2_16px.png",
+      "png32": "water_11_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 12,
+      "gid": 2220,
+      "nativeRgbaSha256": "9925f979cd0df2e1a3f74cb2acd9b24a5707d6c53907d263d32ebf98dccc46a6",
+      "png16": "water_12_2_16px.png",
+      "png32": "water_12_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 13,
+      "gid": 2223,
+      "nativeRgbaSha256": "48d527de2432e1f3d50821038eaf9df341a9f74c38cbcc6b267d545d2eee36c5",
+      "png16": "water_13_2_16px.png",
+      "png32": "water_13_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 14,
+      "gid": 2226,
+      "nativeRgbaSha256": "2aebdf00f4a469ff143fda6e3e36c296b985d677df3e142cb027bceeed5d0d83",
+      "png16": "water_14_2_16px.png",
+      "png32": "water_14_2_32px.png"
+    },
+    {
+      "phase": 2,
+      "coastMask": 15,
+      "gid": 2229,
+      "nativeRgbaSha256": "c44f65d532ac6bee7ba71f95449a3d0c48182e438c71b82e4312d2196e1e8bcf",
+      "png16": "water_15_2_16px.png",
+      "png32": "water_15_2_32px.png"
+    }
+  ],
+  "resourceDirectory": "client/assets/resources/maps/water_r01"
+}

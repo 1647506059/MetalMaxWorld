@@ -1,0 +1,636 @@
+{
+  "type": "world",
+  "onlyShowAdjacentMaps": true,
+  "maps": [
+    {
+      "fileName": "chunk_-3_-3.tmj",
+      "x": -3072,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_-3.tmj",
+      "x": -2048,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_-3.tmj",
+      "x": -1024,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_-3.tmj",
+      "x": 0,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_-3.tmj",
+      "x": 1024,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_-3.tmj",
+      "x": 2048,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_-3.tmj",
+      "x": 3072,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_-3.tmj",
+      "x": 4096,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_-3.tmj",
+      "x": 5120,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_-3.tmj",
+      "x": 6144,
+      "y": -3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_-2.tmj",
+      "x": -3072,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_-2.tmj",
+      "x": -2048,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_-2.tmj",
+      "x": -1024,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_-2.tmj",
+      "x": 0,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_-2.tmj",
+      "x": 1024,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_-2.tmj",
+      "x": 2048,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_-2.tmj",
+      "x": 3072,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_-2.tmj",
+      "x": 4096,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_-2.tmj",
+      "x": 5120,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_-2.tmj",
+      "x": 6144,
+      "y": -2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_-1.tmj",
+      "x": -3072,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_-1.tmj",
+      "x": -2048,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_-1.tmj",
+      "x": -1024,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_-1.tmj",
+      "x": 0,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_-1.tmj",
+      "x": 1024,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_-1.tmj",
+      "x": 2048,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_-1.tmj",
+      "x": 3072,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_-1.tmj",
+      "x": 4096,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_-1.tmj",
+      "x": 5120,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_-1.tmj",
+      "x": 6144,
+      "y": -1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_0.tmj",
+      "x": -3072,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_0.tmj",
+      "x": -2048,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_0.tmj",
+      "x": -1024,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_0.tmj",
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_0.tmj",
+      "x": 1024,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_0.tmj",
+      "x": 2048,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_0.tmj",
+      "x": 3072,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_0.tmj",
+      "x": 4096,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_0.tmj",
+      "x": 5120,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_0.tmj",
+      "x": 6144,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_1.tmj",
+      "x": -3072,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_1.tmj",
+      "x": -2048,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_1.tmj",
+      "x": -1024,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_1.tmj",
+      "x": 0,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_1.tmj",
+      "x": 1024,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_1.tmj",
+      "x": 2048,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_1.tmj",
+      "x": 3072,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_1.tmj",
+      "x": 4096,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_1.tmj",
+      "x": 5120,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_1.tmj",
+      "x": 6144,
+      "y": 1024,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_2.tmj",
+      "x": -3072,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_2.tmj",
+      "x": -2048,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_2.tmj",
+      "x": -1024,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_2.tmj",
+      "x": 0,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_2.tmj",
+      "x": 1024,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_2.tmj",
+      "x": 2048,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_2.tmj",
+      "x": 3072,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_2.tmj",
+      "x": 4096,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_2.tmj",
+      "x": 5120,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_2.tmj",
+      "x": 6144,
+      "y": 2048,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_3.tmj",
+      "x": -3072,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_3.tmj",
+      "x": -2048,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_3.tmj",
+      "x": -1024,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_3.tmj",
+      "x": 0,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_3.tmj",
+      "x": 1024,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_3.tmj",
+      "x": 2048,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_3.tmj",
+      "x": 3072,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_3.tmj",
+      "x": 4096,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_3.tmj",
+      "x": 5120,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_3.tmj",
+      "x": 6144,
+      "y": 3072,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_4.tmj",
+      "x": -3072,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_4.tmj",
+      "x": -2048,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_4.tmj",
+      "x": -1024,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_4.tmj",
+      "x": 0,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_4.tmj",
+      "x": 1024,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_4.tmj",
+      "x": 2048,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_4.tmj",
+      "x": 3072,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_4.tmj",
+      "x": 4096,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_4.tmj",
+      "x": 5120,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_4.tmj",
+      "x": 6144,
+      "y": 4096,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-3_5.tmj",
+      "x": -3072,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-2_5.tmj",
+      "x": -2048,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_-1_5.tmj",
+      "x": -1024,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_0_5.tmj",
+      "x": 0,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_1_5.tmj",
+      "x": 1024,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_2_5.tmj",
+      "x": 2048,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_3_5.tmj",
+      "x": 3072,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_4_5.tmj",
+      "x": 4096,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_5_5.tmj",
+      "x": 5120,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "fileName": "chunk_6_5.tmj",
+      "x": 6144,
+      "y": 5120,
+      "width": 1024,
+      "height": 1024
+    }
+  ]
+}

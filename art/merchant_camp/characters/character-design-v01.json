@@ -1,0 +1,85 @@
+{
+  "version": "merchant.characters.concept.1",
+  "status": "initial-concept-not-animation-sheet",
+  "generationMode": "built-in image_gen",
+  "styleReferences": [
+    "art/characters/hero_r01/hero-r01-design-v01.png",
+    "art/characters/hero_r01/references/fc-map-characters-reference.png",
+    "docs/首区像素美术样式规范.md"
+  ],
+  "characters": [
+    {
+      "id": "npc.r01.merchant.shazhou",
+      "name": "砂舟",
+      "role": "行商",
+      "silhouette": "低檐沙色帽、锈红马甲、褐色库存挎包",
+      "palette": [
+        "沙色",
+        "锈红",
+        "米白",
+        "深橄榄",
+        "褐色"
+      ],
+      "props": [
+        "随身账本",
+        "砝码",
+        "货物挎包"
+      ],
+      "partyMember": false
+    },
+    {
+      "id": "npc.r01.merchant.guard",
+      "name": "老栓",
+      "role": "修理兼护卫",
+      "silhouette": "宽实身形、灰短发、额上护目镜、橄榄工装",
+      "palette": [
+        "橄榄绿",
+        "灰钢",
+        "炭黑",
+        "皮革褐"
+      ],
+      "props": [
+        "紧凑扳手",
+        "工具腰带"
+      ],
+      "partyMember": false
+    },
+    {
+      "id": "npc.r01.merchant.assistant",
+      "name": "阿禾",
+      "role": "营地伙计",
+      "silhouette": "黄头巾、青绿围裙、手持小包裹",
+      "palette": [
+        "赭黄",
+        "青绿",
+        "米白",
+        "深褐"
+      ],
+      "props": [
+        "纸质库存单",
+        "小包裹"
+      ],
+      "ageCategory": "adult",
+      "partyMember": false
+    }
+  ],
+  "deliveryLimitations": [
+    "设计板仅用于外观评审",
+    "小地图方向图为外观研究，非逐帧正式动画",
+    "未作为 Cocos 运行资产接入"
+  ],
+  "prompt": "generation-prompt.txt",
+  "image": "merchant-characters-v01.png",
+  "dimensions": {
+    "width": 1536,
+    "height": 1024
+  },
+  "imageSha256": "5f519712eafa70e38688cd2675ec99fae79c6ad37856439d6dd6ade0590864f7",
+  "visualReview": {
+    "threeCharacters": true,
+    "namesAndRolesReadable": true,
+    "distinctSilhouettesAndPalettes": true,
+    "mapStudiesIncluded": true,
+    "animationReady": false
+  }
+}

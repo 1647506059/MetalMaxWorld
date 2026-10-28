@@ -1,0 +1,94 @@
+{
+  "id": "r01_boiler_snail",
+  "name": "锅壳蜗牛",
+  "nativeSize": [
+    64,
+    48
+  ],
+  "direction": "right",
+  "footAnchor": [
+    0.5,
+    1.0
+  ],
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle_00.png",
+        "idle_01.png"
+      ],
+      "loop": true,
+      "frameDurationMs": 420
+    },
+    "attack": {
+      "frames": [
+        "attack_00.png",
+        "attack_01.png",
+        "attack_02.png"
+      ],
+      "loop": false,
+      "frameDurationMs": 120
+    },
+    "atlas": "r01_boiler_snail-atlas.png",
+    "frameSize": [
+      64,
+      48
+    ]
+  },
+  "frames": {
+    "idle_00.png": {
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 48,
+      "durationMs": 420,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "idle_01.png": {
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 48,
+      "durationMs": 420,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "attack_00.png": {
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 48,
+      "durationMs": 120,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "attack_01.png": {
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 48,
+      "durationMs": 120,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    "attack_02.png": {
+      "x": 256,
+      "y": 0,
+      "w": 64,
+      "h": 48,
+      "durationMs": 120,
+      "anchor": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  }
+}

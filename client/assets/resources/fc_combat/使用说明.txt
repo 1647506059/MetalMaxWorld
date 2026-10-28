@@ -1,0 +1,27 @@
+FC 重装机兵战斗特效与音效 v3
+
+完整说明：项目根目录 art/fc_combat/README.md
+预览试听：项目根目录 art/fc_combat/preview.html
+清单：本目录 manifest.json
+
+网上完整攻击图集已下载（1600 × 2432 PNG）：
+  项目根目录 art/fc_combat/downloads/metal-max-attack-animation.png
+  原站：https://www.spriters-resource.com/nes/metalmax/asset/252912/
+  上传者：sveoxhy。整图含标注和背景，使用前需分组裁切和核对时序。
+  预览页顶部可以查看完整图集；下面两组播放器不是原图的全部效果。
+
+主炮普通爆炸 01：12 帧；主炮大型爆炸 27：21 帧。
+两组各保留 33 个原生引擎帧时长，各约 549 ms，可按动画 ID 选择。
+原表共用的第三类动画 05 仍待正确图块上下文核对，当前未发布。
+帧文件：effects/frames/cannon-hit-01-xx.png、cannon-hit-27-xx.png
+画布：96 × 96，固定命中锚点 (48,48)。最后一帧透明，用于清除效果。
+按 manifest.json 的 durationMs 播放一次，不要统一设为 100 ms 或按内容裁边。
+旧版 188 个 model-xx 图片和四组错误动作已撤出本目录，不再使用。
+
+音效：audio/sfx-01.mp3 至 sfx-53.mp3，原版具体用途尚待对照。
+
+Cocos 无扩展名路径示例：
+  resources.load('fc_combat/audio/sfx-01', AudioClip, ...)
+  resources.load('fc_combat/effects/frames/cannon-hit-01-02/spriteFrame', SpriteFrame, ...)
+
+目前只交付主炮命中部分；炮口、完整弹道、音效绑定及实际战斗接入仍待完成。

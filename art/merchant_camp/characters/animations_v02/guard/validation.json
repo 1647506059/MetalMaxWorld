@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "nativeFrameCount": 28,
+  "runtimeFrameCount": 28,
+  "clipCount": 9,
+  "correctedSideFrames": 12,
+  "unchangedNonSideFrames": 16,
+  "review": {
+    "source": "art/merchant_camp/characters/side-animation-review/guard/guard-side-source-v02.png",
+    "sourceSha256": "ff5f18084f8729b51aab7932ac8e1b38bad355ceb691e1b3d9781fc3b1138c89",
+    "fixedScale": 0.08090614886731391,
+    "referenceHeight": 25.0,
+    "metrics": {
+      "left.walk.0": {
+        "sourceBounds": [
+          82,
+          45,
+          303,
+          356
+        ],
+        "nativeBounds": [
+          8,
+          6,
+          26,
+          31
+        ],
+        "bootSpan": 17,
+        "headWidth": 11
+      },
+      "left.walk.1": {
+        "sourceBounds": [
+          473,
+          44,
+          646,
+          351
+        ],
+        "nativeBounds": [
+          11,
+          6,
+          25,
+          31
+        ],
+        "bootSpan": 9,
+        "headWidth": 11
+      },
+      "left.walk.2": {
+        "sourceBounds": [
+          799,
+          45,
+          1030,
+          356
+        ],
+        "nativeBounds": [
+          8,
+          6,
+          26,
+          31
+        ],
+        "bootSpan": 18,
+        "headWidth": 10,
+        "generatedPoseOverride": {
+          "file": "art/merchant_camp/characters/side-animation-review/guard/left-walk-2-opposite-contact.png",
+          "bodyBounds": [
+            284,
+            153,
+            1049,
+            1206
+          ],
+          "sourceSha256": "7345d809f1023e47eebc77af973e18bb6ea9909b28e4c337d6ad322ec00075d1",
+          "scale": 0.023741690408357077
+        }
+      },
+      "left.walk.3": {
+        "sourceBounds": [
+          1197,
+          45,
+          1354,
+          351
+        ],
+        "nativeBounds": [
+          11,
+          6,
+          24,
+          31
+        ],
+        "bootSpan": 7,
+        "headWidth": 11
+      },
+      "right.walk.0": {
+        "sourceBounds": [
+          76,
+          389,
+          296,
+          690
+        ],
+        "nativeBounds": [
+          6,
+          7,
+          24,
+          31
+        ],
+        "bootSpan": 16,
+        "headWidth": 12
+      },
+      "right.walk.1": {
+        "sourceBounds": [
+          454,
+          389,
+          626,
+          690
+        ],
+        "nativeBounds": [
+          7,
+          7,
+          21,
+          31
+        ],
+        "bootSpan": 9,
+        "headWidth": 11
+      },
+      "right.walk.2": {
+        "sourceBounds": [
+          791,
+          389,
+          1021,
+          690
+        ],
+        "nativeBounds": [
+          6,
+          6,
+          24,
+          31
+        ],
+        "bootSpan": 18,
+        "headWidth": 11,
+        "generatedPoseOverride": {
+          "file": "art/merchant_camp/characters/side-animation-review/guard/right-walk-2-opposite-contact.png",
+          "bodyBounds": [
+            255,
+            93,
+            1043,
+            1175
+          ],
+          "sourceSha256": "9456ef861a7408805a6af26589af61e3ebf43b81ffbd58350f20026b018642ef",
+          "scale": 0.02310536044362292
+        }
+      },
+      "right.walk.3": {
+        "sourceBounds": [
+          1206,
+          389,
+          1357,
+          690
+        ],
+        "nativeBounds": [
+          9,
+          7,
+          21,
+          31
+        ],
+        "bootSpan": 9,
+        "headWidth": 11
+      },
+      "left.idle.0": {
+        "sourceBounds": [
+          90,
+          732,
+          276,
+          1048
+        ],
+        "nativeBounds": [
+          9,
+          5,
+          24,
+          31
+        ],
+        "bootSpan": 12,
+        "headWidth": 11
+      },
+      "left.idle.1": {
+        "sourceBounds": [
+          452,
+          733,
+          633,
+          1048
+        ],
+        "nativeBounds": [
+          9,
+          6,
+          24,
+          31
+        ],
+        "bootSpan": 12,
+        "headWidth": 11
+      },
+      "right.idle.0": {
+        "sourceBounds": [
+          814,
+          733,
+          995,
+          1048
+        ],
+        "nativeBounds": [
+          8,
+          6,
+          23,
+          31
+        ],
+        "bootSpan": 13,
+        "headWidth": 12
+      },
+      "right.idle.1": {
+        "sourceBounds": [
+          1175,
+          733,
+          1359,
+          1048
+        ],
+        "nativeBounds": [
+          8,
+          6,
+          23,
+          31
+        ],
+        "bootSpan": 13,
+        "headWidth": 11
+      }
+    },
+    "artReview": [
+      "Both contact-B poses separately regenerated: near leg behind, far leg in front, and opposite arm swing.",
+      "Passing poses gather the legs below the body; goggles, gray hair, tool belt and broad workwear retained."
+    ]
+  },
+  "editorImportVerified": false
+}

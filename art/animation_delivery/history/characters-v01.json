@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "nativeSize": [
+    32,
+    32
+  ],
+  "displaySize": [
+    64,
+    64
+  ],
+  "logicalFootprint": [
+    1,
+    1
+  ],
+  "characters": [
+    {
+      "id": "hero",
+      "name": "主角",
+      "directory": "art/characters/hero_r01/animation_v02",
+      "manifest": "hero-r01.animations.json"
+    },
+    {
+      "id": "merchant",
+      "name": "砂舟",
+      "directory": "art/merchant_camp/characters/animations_v01/shazhou",
+      "manifest": "animations.json"
+    },
+    {
+      "id": "guard",
+      "name": "老栓",
+      "directory": "art/merchant_camp/characters/animations_v01/guard",
+      "manifest": "animations.json"
+    },
+    {
+      "id": "assistant",
+      "name": "阿禾",
+      "directory": "art/merchant_camp/characters/animations_v01/assistant",
+      "manifest": "animations.json"
+    }
+  ]
+}

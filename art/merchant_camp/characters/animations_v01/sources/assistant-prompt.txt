@@ -1,0 +1,17 @@
+Use case: stylized-concept, asset type: REAL PRODUCTION PIXEL SPRITE ANIMATION SHEET, not a concept board.
+REFERENCE IMAGE: the attached approved three-person design board. Preserve the named character's costume, silhouette, face, hat/headwear, gear and colors exactly, simplify only to 32x32 native pixels. Output only the requested one character.
+CANVAS: transparent RGBA, exactly 1024 pixels wide by 1792 high. Perfect uniform invisible grid of FOUR COLUMNS by SEVEN ROWS, each cell 256x256 pixels. In every cell draw ONE 32x32 native pixel sprite at exactly 8x nearest-neighbor magnification. No gaps between cells; transparent padding belongs inside each cell. NO drawn grid, no text, no labels, no background, no contact sheet decoration, no drop shadows, no floor line, no border.
+Within EACH cell: feet end at native y=30, character center native x=16. Native top-down Famicom JRPG people proportions: large head, compact body, legs and separate boots. Full 32x32 frame with transparent outer padding, do not crop hats or hands. Black/charcoal single-pixel outlines, clean discrete flat palette, hard nearest-neighbor pixel edges. The art must be 32x32 native, NOT a detailed 256px drawing pretending to be pixel art.
+GRID CONTENT by row, left to right:
+Row 1: four walking frames FACING DOWN / toward camera. left contact, passing, right contact, opposite passing.
+Row 2: four walking frames FACING LEFT / profile.
+Row 3: four walking frames FACING RIGHT / profile.
+Row 4: four walking frames FACING UP / away from camera. Back of head and outfit visible; no face.
+Row 5: two down-facing idle frames in columns1-2, then two up-facing idle frames in columns3-4.
+Row 6: two left-facing idle frames in columns1-2, then two right-facing idle frames in columns3-4.
+Row 7: four down-facing special-work action frames described below, a meaningful loop.
+WALKING QUALITY IS ESSENTIAL: distinct leg positions, alternate left and right boot contact and arm counter-swing, visible bent knees on passing frames. Character's head volume and costume stay consistent across frames; do not shift whole identical image to fake walking. Keep foot baseline fixed, body center fixed, no changing scale or changing identity. Side and back poses must be newly drawn views, not front pose copies. All frames equally sized. Do not mirror an asymmetrical strap from one anatomical side to the other.
+TRANSPARENCY: actual alpha outside person, absolutely no checkerboard pattern or colored matte baked in.
+All 28 cells populated with the same character, no extra people, no extra animals, no UI, no photorealism, no smooth rendering or gradients. This is the final separated-frame source for animation extraction.
+CHARACTER IDENTITY AND WORK ACTION:
+Use the RIGHT character in the reference: adult young woman with dark short hair tied in low back knot, ochre-yellow head scarf tied at back, cream rolled-sleeve shirt, muted teal apron, dark brown trousers and brown boots. Small brown belt satchel on anatomical LEFT hip. Slim compact silhouette, scarf and teal apron strongly distinguish her from merchant and mechanic. For walking carry a SMALL parcel held near body with one arm, other arm counter-swings; no giant parcel obscuring feet. For row7 SPECIAL ACTION sort goods: frame1 holds small tan parcel at waist and paper stock slip, frame2 bends elbows to lift parcel to chest, frame3 rotates parcel and checks paper in other hand, frame4 lowers it back to waist. Arms, parcel and paper visibly move while feet stay planted. Not an attack.

@@ -1,0 +1,214 @@
+{
+  "passed": true,
+  "nativeFrameCount": 28,
+  "runtimeFrameCount": 28,
+  "clipCount": 9,
+  "correctedSideFrames": 12,
+  "unchangedNonSideFrames": 16,
+  "review": {
+    "source": "art/merchant_camp/characters/side-animation-review/shazhou/shazhou-side-corrected-source.png",
+    "sourceSha256": "44b3ea13051971651c9ab4132468020bbf8fffd1cad7b7097e9149c3d5d61a05",
+    "fixedScale": 0.08681672025723473,
+    "referenceHeight": 27.0,
+    "metrics": {
+      "left.walk.0": {
+        "sourceBounds": [
+          79,
+          43,
+          315,
+          362
+        ],
+        "nativeBounds": [
+          6,
+          3,
+          26,
+          31
+        ],
+        "bootSpan": 18,
+        "headWidth": 20
+      },
+      "left.walk.1": {
+        "sourceBounds": [
+          432,
+          39,
+          656,
+          352
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          25,
+          31
+        ],
+        "bootSpan": 7,
+        "headWidth": 19
+      },
+      "left.walk.2": {
+        "sourceBounds": [
+          792,
+          39,
+          1019,
+          351
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          26,
+          31
+        ],
+        "bootSpan": 19,
+        "headWidth": 20
+      },
+      "left.walk.3": {
+        "sourceBounds": [
+          1162,
+          39,
+          1382,
+          352
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          25,
+          31
+        ],
+        "bootSpan": 8,
+        "headWidth": 19
+      },
+      "right.walk.0": {
+        "sourceBounds": [
+          72,
+          386,
+          303,
+          698
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          26,
+          31
+        ],
+        "bootSpan": 19,
+        "headWidth": 20
+      },
+      "right.walk.1": {
+        "sourceBounds": [
+          436,
+          386,
+          667,
+          697
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          26,
+          31
+        ],
+        "bootSpan": 6,
+        "headWidth": 20
+      },
+      "right.walk.2": {
+        "sourceBounds": [
+          791,
+          386,
+          1028,
+          697
+        ],
+        "nativeBounds": [
+          5,
+          4,
+          26,
+          31
+        ],
+        "bootSpan": 20,
+        "headWidth": 20
+      },
+      "right.walk.3": {
+        "sourceBounds": [
+          1161,
+          386,
+          1391,
+          696
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          26,
+          31
+        ],
+        "bootSpan": 6,
+        "headWidth": 20
+      },
+      "left.idle.0": {
+        "sourceBounds": [
+          68,
+          730,
+          294,
+          1036
+        ],
+        "nativeBounds": [
+          6,
+          4,
+          26,
+          31
+        ],
+        "bootSpan": 11,
+        "headWidth": 20
+      },
+      "left.idle.1": {
+        "sourceBounds": [
+          432,
+          730,
+          657,
+          1035
+        ],
+        "nativeBounds": [
+          6,
+          5,
+          26,
+          31
+        ],
+        "bootSpan": 10,
+        "headWidth": 20
+      },
+      "right.idle.0": {
+        "sourceBounds": [
+          791,
+          731,
+          1017,
+          1035
+        ],
+        "nativeBounds": [
+          6,
+          5,
+          26,
+          31
+        ],
+        "bootSpan": 10,
+        "headWidth": 20
+      },
+      "right.idle.1": {
+        "sourceBounds": [
+          1155,
+          731,
+          1382,
+          1036
+        ],
+        "nativeBounds": [
+          6,
+          5,
+          26,
+          31
+        ],
+        "bootSpan": 11,
+        "headWidth": 20
+      }
+    },
+    "artReview": [
+      "Contact and passing poses alternate; near/far trouser shading and opposing arms distinguish the two contacts.",
+      "Satchel stays at the anatomical left hip; right-facing view occludes the far-side bag.",
+      "Head and costume follow the accepted design."
+    ]
+  },
+  "editorImportVerified": false
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "previewUrl": "http://127.0.0.1:4186",
+  "observedInitial": {
+    "globalPosition": [
+      30,
+      33
+    ],
+    "chunk": [
+      0,
+      1
+    ],
+    "loadedChunks": 6
+  },
+  "observedAfterHomeRoute": {
+    "globalPosition": [
+      65,
+      51
+    ],
+    "chunk": [
+      2,
+      1
+    ],
+    "fatherNews": true
+  },
+  "observedOverview": {
+    "loadedChunks": 9
+  },
+  "scope": "browser map walkthrough, not a Cocos scene or production game save"
+}

@@ -1,0 +1,559 @@
+{
+  "id": "monsters_r01_v02",
+  "source": "AI-redrawn from the approved region01 monster design board, preserving approved character identities and style cues.",
+  "background": "transparent binary alpha; no baked paper, shadow, or projectile pixels",
+  "direction": "right",
+  "frameCell": {
+    "width": 256,
+    "height": 160
+  },
+  "atlas": "monsters-r01-v02-atlas.png",
+  "monsters": [
+    {
+      "id": "r01_scrap_ant",
+      "name": "拾铁巨蚁",
+      "attackPose": "forward bite",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 48,
+            "y": 58,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 304,
+            "y": 58,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 560,
+            "y": 58,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 816,
+            "y": 58,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "r01_acid_killer_bug",
+      "name": "酸囊杀人虫",
+      "attackPose": "forward bite",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 48,
+            "y": 220,
+            "width": 160,
+            "height": 92
+          },
+          "anchor": {
+            "x": 80,
+            "y": 92
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 304,
+            "y": 220,
+            "width": 160,
+            "height": 92
+          },
+          "anchor": {
+            "x": 80,
+            "y": 92
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 560,
+            "y": 220,
+            "width": 160,
+            "height": 92
+          },
+          "anchor": {
+            "x": 80,
+            "y": 92
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 816,
+            "y": 220,
+            "width": 160,
+            "height": 92
+          },
+          "anchor": {
+            "x": 80,
+            "y": 92
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "r01_boiler_snail",
+      "name": "锅壳蜗牛",
+      "attackPose": "head and eyestalk lunge",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 48,
+            "y": 378,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 304,
+            "y": 378,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 560,
+            "y": 378,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 816,
+            "y": 378,
+            "width": 160,
+            "height": 94
+          },
+          "anchor": {
+            "x": 80,
+            "y": 94
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "r01_pipe_cannon",
+      "name": "断管生物炮",
+      "attackPose": "braced cannon recoil, no projectile",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 50,
+            "y": 504,
+            "width": 155,
+            "height": 128
+          },
+          "anchor": {
+            "x": 77,
+            "y": 128
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 306,
+            "y": 504,
+            "width": 155,
+            "height": 128
+          },
+          "anchor": {
+            "x": 77,
+            "y": 128
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 562,
+            "y": 504,
+            "width": 155,
+            "height": 128
+          },
+          "anchor": {
+            "x": 77,
+            "y": 128
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 818,
+            "y": 504,
+            "width": 155,
+            "height": 128
+          },
+          "anchor": {
+            "x": 77,
+            "y": 128
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "r01_h07",
+      "name": "失控试验体 H-07",
+      "attackPose": "raise weapon into attack pose, no projectile",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 59,
+            "y": 664,
+            "width": 138,
+            "height": 128
+          },
+          "anchor": {
+            "x": 69,
+            "y": 128
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 315,
+            "y": 664,
+            "width": 138,
+            "height": 128
+          },
+          "anchor": {
+            "x": 69,
+            "y": 128
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 571,
+            "y": 664,
+            "width": 138,
+            "height": 128
+          },
+          "anchor": {
+            "x": 69,
+            "y": 128
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 827,
+            "y": 664,
+            "width": 138,
+            "height": 128
+          },
+          "anchor": {
+            "x": 69,
+            "y": 128
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "r01_rivet_jaw",
+      "name": "铆牙",
+      "attackPose": "clamp bite",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 60,
+            "y": 824,
+            "width": 136,
+            "height": 128
+          },
+          "anchor": {
+            "x": 68,
+            "y": 128
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 316,
+            "y": 824,
+            "width": 136,
+            "height": 128
+          },
+          "anchor": {
+            "x": 68,
+            "y": 128
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 572,
+            "y": 824,
+            "width": 136,
+            "height": 128
+          },
+          "anchor": {
+            "x": 68,
+            "y": 128
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 828,
+            "y": 824,
+            "width": 136,
+            "height": 128
+          },
+          "anchor": {
+            "x": 68,
+            "y": 128
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    }
+  ]
+}

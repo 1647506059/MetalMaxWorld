@@ -1,0 +1,34 @@
+{
+  "frame": "left.walk.2",
+  "sheetReplacementCell": [
+    724,
+    0,
+    1086,
+    362
+  ],
+  "sourceCanvas": [
+    1254,
+    1254
+  ],
+  "bodyBBoxAlpha200": [
+    284,
+    153,
+    1049,
+    1206
+  ],
+  "referenceContactABBox": [
+    82,
+    45,
+    303,
+    355
+  ],
+  "referenceCellSize": [
+    362,
+    362
+  ],
+  "nearLeg": "lighter olive thigh/boot behind toward screen-right",
+  "farLeg": "darker thigh/knee connected to planted forward boot on screen-left",
+  "direction": "left",
+  "mirrored": false,
+  "formalAssetsModified": false
+}

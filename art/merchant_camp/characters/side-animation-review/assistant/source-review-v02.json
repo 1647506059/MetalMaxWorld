@@ -1,0 +1,172 @@
+{
+  "selected": "assistant-side-source-v02.png",
+  "generation": "Built-in imagegen; v01 generation plus targeted v02 correction, not procedural redrawing.",
+  "size": [
+    1448,
+    1086
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "cellSize": [
+    362,
+    362
+  ],
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "manualReview": [
+    {
+      "row": 1,
+      "column": 1,
+      "expectedAndObserved": "left contact A: front boot planted, rear leg extended",
+      "bboxAtAlpha128": [
+        97,
+        49,
+        281,
+        359
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "expectedAndObserved": "left passing A: near-vertical legs close under hips",
+      "bboxAtAlpha128": [
+        107,
+        48,
+        275,
+        358
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "expectedAndObserved": "left opposite contact B: trailing near heel raised and knee bent",
+      "bboxAtAlpha128": [
+        102,
+        47,
+        287,
+        358
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "expectedAndObserved": "left passing B: opposite raised bent knee, narrow support stance",
+      "bboxAtAlpha128": [
+        107,
+        47,
+        279,
+        358
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "expectedAndObserved": "right contact A: front boot planted, rear leg extended",
+      "bboxAtAlpha128": [
+        106,
+        24,
+        292,
+        336
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "expectedAndObserved": "right passing A: near-vertical legs close under hips",
+      "bboxAtAlpha128": [
+        100,
+        24,
+        269,
+        338
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "expectedAndObserved": "right opposite contact B: trailing near heel raised and knee bent",
+      "bboxAtAlpha128": [
+        108,
+        24,
+        303,
+        339
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "expectedAndObserved": "right passing B: opposite raised bent knee, narrow support stance",
+      "bboxAtAlpha128": [
+        111,
+        24,
+        287,
+        338
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "expectedAndObserved": "left idle neutral",
+      "bboxAtAlpha128": [
+        107,
+        7,
+        279,
+        321
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "expectedAndObserved": "left idle gentle breath",
+      "bboxAtAlpha128": [
+        103,
+        3,
+        275,
+        321
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "expectedAndObserved": "right idle neutral",
+      "bboxAtAlpha128": [
+        110,
+        3,
+        281,
+        321
+      ],
+      "directionCorrect": true
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "expectedAndObserved": "right idle gentle breath",
+      "bboxAtAlpha128": [
+        112,
+        3,
+        284,
+        321
+      ],
+      "directionCorrect": true
+    }
+  ],
+  "integrationNotes": [
+    "Source only. No official JSON, atlas or build script changed.",
+    "Normalize per-cell subject to common 32px foot anchor during the authorized extraction; raw rows have different transparent top margins.",
+    "Preserve parcel supported by the same anatomical right forearm; left arm is the small swinging free arm.",
+    "No text, grids, ground, shadows or checkerboard are baked in."
+  ]
+}
