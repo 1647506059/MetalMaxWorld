@@ -27,7 +27,6 @@ const fixed = {
     '/character-player.js': ['text/javascript; charset=utf-8',path.join(__dirname,'character-player.js')],
     '/character-index.json': ['application/json',path.join(root,'art/animation_delivery/characters.json')],
     '/animations/': ['text/html; charset=utf-8',path.join(root,'art/animation_delivery/preview.html')],
-    '/animations/character-animations-v01.zip': ['application/zip',path.join(root,'art/animation_delivery/character-animations-v01.zip')],
     '/animations/character-animations-v02.zip': ['application/zip',path.join(root,'art/animation_delivery/character-animations-v02.zip')],
     '/animations/characters-animation-preview.gif': ['image/gif',path.join(root,'art/animation_delivery/characters-animation-preview.gif')],
     '/overview.png': ['image/png', path.join(art, 'World_R01.png')],

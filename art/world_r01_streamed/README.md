@@ -1,8 +1,8 @@
 # 首区无缝世界地图
 
-首区现已按用户要求，直接使用 FC《重装机兵》的原版美术图块重新拼接：**320 × 288 格、10240 × 9216 px、90 个 32 × 32 分块**，总面积为原 96 × 96 格的整整 **10 倍**。原版草地、山脉、圆树、双树、蓝色水面与白色岸线、围栏、建筑和桥梁保持原像素及色板，16 px 原生图块整数倍显示。布局按本项目的工厂、镇民相遇、旧桥、锈河镇和回收场重新安排，全局坐标与剧情对象 ID 保持不变。原有九块 TMJ 逐字节保留；外围新增 81 块及 20 个可驾车抵达的探索地标。
+首区现已按用户要求，直接使用 FC《重装机兵》的原版美术图块重新拼接：**320 × 288 格、10240 × 9216 px、90 个 32 × 32 分块**，总面积为原 96 × 96 格的整整 **10 倍**。原版草地、山脉、圆树、双树、蓝色水面与白色岸线、围栏、建筑和桥梁保持原像素及色板，16 px 原生图块整数倍显示。布局按本项目的工厂、镇民相遇、旧桥、锈河镇和回收场重新安排，全局坐标与剧情对象 ID 保持不变。原有九块的图层、对象与坐标保留；外围新增 81 块及 20 个可驾车抵达的探索地标。资源清理仅移除了90块中未使用的旧图集声明，运行分块内容哈希不变。
 
-当前内容版本为 `world.r01.area10.5`，美术基准为 `world.r01.metal-max-art.3`，已替换此前自画的泛 FC 素材；原版美术属于 Crea-Tech / Data East。像素数据参考 [MetalMaxRemake/metalmax](https://github.com/MetalMaxRemake/metalmax/tree/21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359)，上游数据致谢 AFoolLove/MetalMaxRe。逐块来源与像素哈希见工程目录中的 `original-art-provenance.json`，参考快照见 `references/metal-max-pixels.json`。这次美术重做明确迁移了外圈衔接约定，之前版本的源文件及预览完整保存在 `history/` ZIP 中；后续扩展应使用新的外圈约定。
+当前内容版本为 `world.r01.area10.5`，美术基准为 `world.r01.metal-max-art.3`，已替换此前自画的泛 FC 素材；原版美术属于 Crea-Tech / Data East。像素数据参考 [MetalMaxRemake/metalmax](https://github.com/MetalMaxRemake/metalmax/tree/21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359)，上游数据致谢 AFoolLove/MetalMaxRe。逐块来源与像素哈希见工程目录中的 `original-art-provenance.json`，参考快照见 `references/metal-max-pixels.json`。这次美术重做明确迁移了外圈衔接约定；废弃版本及其 `history` ZIP 已删除，后续扩展使用当前外圈约定。
 
 [打开交互走查](http://127.0.0.1:4187) · [查看分块图](World_R01.chunks.png) · [查看干净全图](World_R01.png)
 
@@ -14,7 +14,7 @@
 
 新增北岭与东北山地、松林带、湖泊、东部旱原、西河村落、南部沙海和绿洲，配套两处跨河连接及外围探索道路。20 个新地标使用现有原版建筑图块，不附带尚未实现的内部场景、任务、敌群或奖励。全区仍属于第一区域，东侧外缘才预留第二地区接口。新地标可在交互走查侧栏直接定位。 新增区域道路采用固定种子的缓弯、3–4 格宽窄变化、断续路肩与少量不阻挡的碎石；路口与桥梁保持连接，内容写入 TMJ 后固定，不随进出地图重新随机。原有九块道路保持不变。
 
-迁移工具为 `tools/world/expand_world_r01.py`，已执行完成，不能当作普通导出命令重复运行。原版完整备份位置、原九块 SHA-256、扩展边界与面积倍数保存在 `world-rules.json.expansion`。普通 Tiled 修改继续使用 `--export`，不运行 `--init` 或美术重拼命令。
+迁移工具为 `tools/world/expand_world_r01.py`，已执行完成，不能当作普通导出命令重复运行。原九块 SHA-256、扩展边界与面积倍数保存在 `world-rules.json.expansion`。旧备份路径仅作为迁移来源记录，`backupRemoved` 标记对应文件已删除。普通 Tiled 修改继续使用 `--export`，不运行 `--init` 或美术重拼命令。
 
 ## 城镇与驿站调整
 
@@ -64,7 +64,7 @@
 | --- | --- |
 | World_R01.world | **权威编辑入口**，用 Tiled 加载整个世界 |
 | chunk_-3_-3.tmj 至 chunk_6_5.tmj | 权威瓦片与对象源，每块 32 × 32 格 |
-| overworld_fc.png / .tsj / .tsx | 本轮正在使用的原版美术图集，保留原像素并附 padding；两套旧资源仍留作兼容 |
+| overworld_fc.png / .tsj / .tsx | 当前唯一大地图图集，保留原像素并附 padding；GID 从 2049 开始，未使用的旧图集与声明已删除 |
 | world-rules.json | 出生点、城镇入口、安全区、遇敌区和扩展接口 |
 | edge-contracts.json | 原首区及扩展后外圈内外各两格的固定衔接约定 |
 | chunk_x_y.tmx | 导出的 Cocos 兼容地图资源 |
@@ -122,7 +122,7 @@ node tools/world/serve_world.cjs
 
 随后打开 `http://127.0.0.1:4187`。支持方向键、WASD、拖动、缩放、分块线、通行标记及自动回家主路走查。
 
-**尚未把新世界替换进 Cocos 的正式场景或旧 GameApplication。** 接入时应在一个野外场景内加载与卸载分块视图，保持 ECS 人物位置和 GameWorld；只有进入 Town_RustRiver 等独立地点才使用 SceneCoordinator。现有小地图表现代码固定使用旧图集，不能直接换 JSON 就视为完成接入。
+**最新世界已接入第一版 GameApplication、浏览器与 Cocos 适配器。** 逻辑一次加载首区，渲染投影可见窗口；进入 Town_RustRiver 等独立地点时使用 SceneCoordinator。按需资源流式加载仍待接入；Creator 编辑器实际运行另行验收，详见[第一版开发文档](../../docs/第一版开发文档ECS与探索战斗.md)。
 
 Cocos 显示时统一全局坐标轴与图层排序；采用左上锚点时，块原点可映射为 `(originX*32,-originY*32)`。树冠、角色和前景的覆盖关系不应由块文件顺序决定。图集采用 nearest 过滤，关闭 mipmap、裁边和自动打包。
 

@@ -19,6 +19,6 @@
 
 `frames/x2/` 为工程透明帧，`frames/native/` 为原生帧，图集和 `tank-r01-v02.animations.json` 同目录。JSON 每帧说明所属图集、矩形、PNG路径和左上原点锚点；地图逻辑占地仍2×2。Cocos 使用左下原点锚点时，转为 `(pivot.x,1-pivot.y)`。固定画布、固定轨道基线和每方向统一缩放由导出流程保证；图片本身来自内置 imagegen，而非旧版代码绘制图块。
 
-新资源已另存至项目 `client/assets/resources/`，没有替换正式场景。该JSON包含地图和战斗两张图集，加载时应读取每帧的 `atlas`，不能使用仅支持一张图集的旧人物加载器直接套用。
+运行时副本位于 `client/assets/resources/vehicles/tank_r01_v02/`，第一版通过 `assets/resources/gameplay/v1/` 导出入口使用这套战车。该JSON包含地图和战斗两张图集，加载时应读取每帧的 `atlas`。
 
 

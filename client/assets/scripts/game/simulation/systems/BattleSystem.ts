@@ -1,4 +1,4 @@
-import { enemies, encounterTables } from '../../content/definitions/BattleDefinition';
+import { enemies, encounterTables, firstTankDefense, firstWeaponPower, earlySmallEnemies } from '../../content/definitions/BattleDefinition';
 import { HERO, INVENTORY, TANK } from '../contracts/Contracts';
 import type { Components, DomainEvent, Snapshot } from '../contracts/Contracts';
 import type { BattleAction, BattleState, BattleUnit } from '../contracts/BattleContracts';
@@ -37,7 +37,7 @@ export function startBattle(ecs: World<Components>, state: GameState, tableId: s
     ecs.set(heroEntity, 'battleUnit', { battleId: id, unitId: HERO, side: 'party', definitionId: 'hero',
         name: driving ? '归途与主角' : '主角', hp: actor.hp + (driving ? vehicle.sp : 0),
         maxHp: actor.maxHp + (driving ? vehicle.maxSp : 0), attack: 16,
-        defense: driving ? 8 : 4, speed: driving ? 10 : 12, guarding: false });
+        defense: driving ? firstTankDefense : 4, speed: driving ? 10 : 12, guarding: false });
     group.enemies.forEach((key, index) => {
         const definition = enemies[key];
         ecs.create({ identity: { persistentId: `${id}.enemy.${index}`, kind: 'enemy', templateId: key },
@@ -51,16 +51,29 @@ export function startBattle(ecs: World<Components>, state: GameState, tableId: s
 }
 
 export function validateAction(ecs: World<Components>, state: GameState, action: BattleAction): string | undefined {
-    if (!action || !['Attack', 'Defend', 'Item', 'Flee'].includes(action.type)) return 'Unknown battle action';
+    if (!action || !['Attack', 'ChangeTravelMode', 'Defend', 'Item', 'Flee'].includes(action.type)) return 'Unknown battle action';
     const battle = state.battle;
     if (!battle || battle.phase !== 'command') return 'Battle is not awaiting a command';
+    const hero = entity(ecs, HERO), tank = entity(ecs, TANK);
+    const driving = ecs.get(hero, 'driver').mode === 'drive';
+    if (action.type === 'ChangeTravelMode') {
+        if (!['walk', 'drive'].includes(action.mode)) return 'Invalid travel mode';
+        if ((action.mode === 'drive') === driving) return 'Already in this travel mode';
+        const position = ecs.get(hero, 'position'), parked = ecs.get(tank, 'position');
+        if (action.mode === 'drive' && (position.mapId !== parked.mapId || position.x !== parked.x || position.y !== parked.y))
+            return 'Return to the parked vehicle to board';
+    }
     if (action.type === 'Attack') {
-        if (!['main', 'personal'].includes(action.weapon)) return 'Unknown weapon';
+        if (!['main', 'secondary', 'special', 'personal'].includes(action.weapon)) return 'Unknown weapon';
         const target = units(ecs, battle).map(e => ecs.get(e, 'battleUnit')).find(u => u.unitId === action.targetId);
         if (!target || target.side !== 'enemy' || target.hp <= 0) return 'Invalid or defeated target';
-        if (action.weapon === 'main') {
-            if (ecs.get(entity(ecs, HERO), 'driver').mode !== 'drive') return 'Main cannon requires boarding';
-            if (ecs.get(entity(ecs, TANK), 'vehicle').ammo <= 0) return 'Main cannon is out of ammunition';
+        if (action.weapon === 'personal' && driving) return 'Personal weapon requires disembarking';
+        if (action.weapon !== 'personal') {
+            if (!driving) return 'Vehicle weapons require boarding';
+            const vehicle = ecs.get(tank, 'vehicle');
+            if (!vehicle[action.weapon === 'main' ? 'mainGun' : action.weapon === 'secondary' ? 'secondaryGun' : 'special']) return 'Weapon is not equipped';
+            if (action.weapon === 'main' && vehicle.ammo <= 0) return 'Main cannon is out of ammunition';
+            if (action.weapon === 'special' && (vehicle.specialAmmo || 0) <= 0) return 'S-E is out of ammunition';
         }
     }
     if (action.type === 'Item') {
@@ -76,7 +89,12 @@ export function validateAction(ecs: World<Components>, state: GameState, action:
 function syncParty(ecs: World<Components>): void {
     const hero = entity(ecs, HERO), actor = ecs.get(hero, 'actor'), vehicle = ecs.get(entity(ecs, TANK), 'vehicle');
     const unit = ecs.get(hero, 'battleUnit');
-    unit.hp = actor.hp + (ecs.get(hero, 'driver').mode === 'drive' ? vehicle.sp : 0);
+    const driving = ecs.get(hero, 'driver').mode === 'drive';
+    unit.name = driving ? '归途与主角' : '主角';
+    unit.hp = actor.hp + (driving ? vehicle.sp : 0);
+    unit.maxHp = actor.maxHp + (driving ? vehicle.maxSp : 0);
+    unit.defense = driving ? firstTankDefense : 4;
+    unit.speed = driving ? 10 : 12;
     ecs.set(hero, 'battleUnit', unit); ecs.flush();
 }
 
@@ -122,18 +140,43 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
     battle.round++;
     note(battle, `第 ${battle.round} 回合`);
     if (action.type === 'Flee') {
-        if (battle.source === 'random' && draw(state, 'battle') < 0.65) { settle(ecs, state, 'fled', emit); return; }
+        if (battle.source === 'random' && draw(state, 'battle') < 0.65) {
+            emit('BattleActionResolved', { battleId: battle.id, kind: 'flee', actorId: HERO, success: true, text: '成功脱离战斗。' });
+            settle(ecs, state, 'fled', emit); return;
+        }
         note(battle, battle.source === 'visible' ? '特殊敌人无法逃跑。' : '逃跑失败！');
+        emit('BattleActionResolved', { battleId: battle.id, kind: 'flee', actorId: HERO, success: false, text: battle.log[battle.log.length - 1] });
     }
     const party = ecs.get(hero, 'battleUnit'); party.guarding = action.type === 'Defend';
     ecs.set(hero, 'battleUnit', party); ecs.flush();
+    if (party.guarding) emit('BattleActionResolved', { battleId: battle.id, kind: 'guard', actorId: HERO,
+        text: '采取防御姿态，本回合受到的伤害减半。' });
     const order = units(ecs, battle).filter(e => ecs.get(e, 'battleUnit').hp > 0).sort((a, b) =>
         ecs.get(b, 'battleUnit').speed - ecs.get(a, 'battleUnit').speed || a - b);
-    const attack = (attacker: BattleUnit, targetEntity: number, power: number): void => {
+    const attack = (attacker: BattleUnit, targetEntity: number, power: number, weapon: string): void => {
         const target = ecs.get(targetEntity, 'battleUnit');
-        if (draw(state, 'battle') < 0.08) { note(battle, `${attacker.name}的攻击未命中。`); return; }
-        let damage = Math.max(1, power - target.defense + Math.floor(draw(state, 'battle') * 5) - 2);
-        if (target.guarding) damage = Math.max(1, Math.floor(damage / 2));
+        const beforeHp = ecs.get(hero, 'actor').hp, beforeSp = ecs.get(tank, 'vehicle').sp;
+        const armored = target.side === 'party' && ecs.get(hero, 'driver').mode === 'drive';
+        const description = (miss: boolean, damage: number): string => miss
+            ? `${attacker.name}的攻击未命中。`
+            : armored && damage === 0 ? `${attacker.name}攻击${target.name}，未能击穿装甲。`
+            : `${attacker.name}攻击${target.name}，造成 ${damage} 伤害。`;
+        const resolved = (miss: boolean, damage: number): void => {
+            emit('BattleActionResolved', { battleId: battle.id, kind: 'attack', actorId: attacker.unitId,
+                targetId: target.unitId, actorName: attacker.name, targetName: target.name, weapon, miss, damage,
+                hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
+                hpDamage: beforeHp - ecs.get(hero, 'actor').hp, spDamage: beforeSp - ecs.get(tank, 'vehicle').sp,
+                targetHp: ecs.get(targetEntity, 'battleUnit').hp,
+                defeated: ecs.get(targetEntity, 'battleUnit').hp <= 0,
+                text: description(miss, damage) });
+        };
+        const overpoweringCannon = attacker.side === 'party' && weapon === 'main' && earlySmallEnemies.includes(target.definitionId);
+        if (draw(state, 'battle') < 0.08 && !overpoweringCannon) { note(battle, `${attacker.name}的攻击未命中。`); resolved(true, 0); return; }
+        // A hit is not necessarily armor penetration. Weak local wildlife
+        // cannot chip SP just because the attack connected.
+        const minimum = armored ? 0 : 1;
+        let damage = Math.max(minimum, power - target.defense + Math.floor(draw(state, 'battle') * 5) - 2);
+        if (target.guarding) damage = Math.max(minimum, Math.floor(damage / 2));
         const totalDamage = damage;
         if (target.side === 'party') {
             const actor = ecs.get(hero, 'actor'), vehicle = ecs.get(tank, 'vehicle');
@@ -141,20 +184,31 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
             actor.hp = Math.max(0, actor.hp - damage);
             ecs.set(hero, 'actor', actor); ecs.set(tank, 'vehicle', vehicle); ecs.flush(); syncParty(ecs);
         } else { target.hp = Math.max(0, target.hp - damage); ecs.set(targetEntity, 'battleUnit', target); ecs.flush(); }
-        note(battle, `${attacker.name}攻击${target.name}，造成 ${totalDamage} 伤害。`);
+        note(battle, description(false, totalDamage));
+        resolved(false, totalDamage);
         if (ecs.get(targetEntity, 'battleUnit').hp <= 0) note(battle, `${target.name}倒下了。`);
     };
     for (const e of order) {
         const unit = ecs.get(e, 'battleUnit');
         if (unit.hp <= 0) continue;
-        if (unit.side === 'enemy') attack(unit, hero, unit.attack);
+        if (unit.side === 'enemy') attack(unit, hero, unit.attack, 'enemy');
         else if (action.type === 'Attack') {
             const target = units(ecs, battle).find(id => ecs.get(id, 'battleUnit').unitId === action.targetId)!;
             if (ecs.get(target, 'battleUnit').hp > 0) {
                 if (action.weapon === 'main') { const vehicle = ecs.get(tank, 'vehicle'); vehicle.ammo--; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); mainFired = true; }
-                attack(unit, target, action.weapon === 'main' ? 29 : 16);
+                if (action.weapon === 'special') { const vehicle = ecs.get(tank, 'vehicle'); vehicle.specialAmmo = (vehicle.specialAmmo || 0) - 1; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); }
+                attack(unit, target, firstWeaponPower[action.weapon], action.weapon);
             }
+        } else if (action.type === 'ChangeTravelMode') {
+            ecs.set(hero, 'driver', { ...ecs.get(hero, 'driver'), mode: action.mode });
+            if (action.mode === 'drive') ecs.set(tank, 'position', ecs.get(hero, 'position'));
+            ecs.flush(); syncParty(ecs);
+            note(battle, action.mode === 'drive' ? '主角登上归途，可以使用战车武器和人物道具。' : '主角下车，可以使用个人武器和人物道具。');
+            emit('BattleActionResolved', { battleId: battle.id, kind: action.mode === 'drive' ? 'board' : 'disembark',
+                actorId: HERO, mode: action.mode, hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
+                text: battle.log[battle.log.length - 1] });
         } else if (action.type === 'Item') {
+            const beforeHp = ecs.get(hero, 'actor').hp, beforeSp = ecs.get(tank, 'vehicle').sp;
             const inventory = ecs.get(inv, 'inventory');
             const index = inventory.items.findIndex(i => i.templateId === `item.${action.itemId}`);
             inventory.items.splice(index, 1); ecs.set(inv, 'inventory', inventory);
@@ -164,6 +218,10 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
                 const vehicle = ecs.get(tank, 'vehicle'); vehicle.sp = Math.min(vehicle.maxSp, vehicle.sp + 35); ecs.set(tank, 'vehicle', vehicle);
             }
             ecs.flush(); syncParty(ecs); note(battle, action.itemId === 'heal' ? '使用应急包，恢复至多40HP。' : '使用维修包，恢复至多35SP。');
+            emit('BattleActionResolved', { battleId: battle.id, kind: action.itemId, actorId: HERO, targetId: HERO,
+                hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
+                value: action.itemId === 'heal' ? ecs.get(hero, 'actor').hp - beforeHp : ecs.get(tank, 'vehicle').sp - beforeSp,
+                text: battle.log[battle.log.length - 1] });
         } else if (action.type === 'Defend') note(battle, '本回合防御，受到的伤害减半。');
         if (ecs.get(hero, 'actor').hp <= 0) { settle(ecs, state, 'defeat', emit); break; }
         if (!units(ecs, battle).some(id => { const u = ecs.get(id, 'battleUnit'); return u.side === 'enemy' && u.hp > 0; })) {

@@ -52,7 +52,10 @@ def save_xml(path,root):
 
 def load_tiles(copy=False):
     G.clear();DEFS.clear();ATLAS.clear()
-    for prefix,folder,original,name,first in [('fc',FC,'wasteland_r01','terrain_fc',1),('vf',VF,'village_forest','village_forest',1025)]:
+    # Current authored chunks use only the overworld atlas. The old palettes
+    # are needed solely when explicitly creating the historical initial layout.
+    legacy = copy or not (OUT/'overworld_fc.tsj').exists()
+    for prefix,folder,original,name,first in ([('fc',FC,'wasteland_r01','terrain_fc',1),('vf',VF,'village_forest','village_forest',1025)] if legacy else []):
         ts=json.loads((folder/(original+'.tsj')).read_text(encoding='utf-8'))
         assert ts['tilecount']<=1024,'Tileset exhausted its reserved GID range'
         if copy:
@@ -80,6 +83,14 @@ def load_tiles(copy=False):
 
 
 def tile_sets():return [{'firstgid':a['firstGid'],'source':a['tsj']} for a in ATLAS]
+
+
+def draft_design():
+    if any(a['id']=='ow' for a in ATLAS):
+        import restyle_world_fc as current
+        current.recipes()
+        return current.Overworld().build()
+    return Design().build()
 
 
 def template(prefix,name):
@@ -492,7 +503,7 @@ def verify():
         assert bounds['width']*bounds['height']==old['width']*old['height']*10
         for name,sha in expansion['originalChunkSha256'].items():
             assert hashlib.sha256((OUT/name).read_bytes()).hexdigest()==sha,'Original chunk modified: '+name
-        checks.append('Exactly 10x authored area (92,160 tiles / 90 chunks); all nine original TMJ sources remain byte-identical')
+        checks.append('Exactly 10x authored area (92,160 tiles / 90 chunks); all nine original TMJ sources match their preserved baseline hashes')
         expansion_objects=[o for o in objects if o['id'].startswith('landmark.r01.expansion.')]
         for obj in expansion_objects:
             if obj['id'].startswith('landmark.r01.expansion.'):
@@ -561,7 +572,7 @@ def verify():
     checks.append('Locked continuation collar includes negative-coordinate west/north and future east/south cells; old chunk coordinates never renumber')
     # Exercise future east and negative-coordinate west drafting without saving a new region.
     fingerprints={p:hashlib.sha256((OUT/p).read_bytes()).hexdigest() for p in sources_manifest['sha256']}
-    design=Design().build()
+    design=draft_design()
     def planned(x,y):return locked.get(f'{x},{y}',design.sample(x,y))
     bounds=manifest['authoredBounds']
     draft_coords=[((bounds['x']+bounds['width'])//SIZE,1),(bounds['x']//SIZE-1,2)]
@@ -582,7 +593,7 @@ def verify():
 def scaffold(cx,cy):
     load_tiles();world,chunks,objects=sources();assert key(cx,cy) not in chunks
     file=OUT/(file_key(cx,cy)+'.tmj');assert not file.exists(),'Draft file already exists'
-    design=Design().build();contracts=json.loads((OUT/'edge-contracts.json').read_text(encoding='utf-8'))['samples']
+    design=draft_design();contracts=json.loads((OUT/'edge-contracts.json').read_text(encoding='utf-8'))['samples']
     def sample(x,y):return contracts.get(f'{x},{y}',design.sample(x,y))
     src=make_chunk(cx,cy,sample,[]);dump(file,src);write_tmx(src,file.with_suffix('.tmx'))
     print(f'Draft {file.name} created with locked connecting tiles. Author it, then add its fixed position to World_R01.world; existing chunks were not changed.')

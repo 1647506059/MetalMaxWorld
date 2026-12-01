@@ -29,18 +29,18 @@
     },
     {
       "file": "tank-map-atlas.png",
-      "source": "art/region01_design/animations/tank_r01_v02/tank-r01-v02-map-atlas.png",
-      "sha256": "8a19c8077da8a7c65a79d67f81db93bff2b1675bfe8358184fee46acf14d4752"
+      "source": "art/region01_design/animations/tank_fc_original/tank-fc-original-map-atlas.png",
+      "sha256": "433d5a86b5debf49b86e4dcb76f767a8b0d6486c48722ced2722f920062dd4dd"
     },
     {
       "file": "tank-battle-atlas.png",
-      "source": "art/region01_design/animations/tank_r01_v02/tank-r01-v02-battle-atlas.png",
-      "sha256": "d8b30d666b5ea03d9c781ef73ad280c86e3e5a76b0b1dfed3065844a83d13a7d"
+      "source": "art/region01_design/animations/tank_fc_original/tank-fc-original-battle-atlas.png",
+      "sha256": "7b7f4c7c480f42f7ddf787eb9dba7c8722a9fd6fa506865c69daf2119e0db13a"
     },
     {
       "file": "tank-animations.json",
-      "source": "art/region01_design/animations/tank_r01_v02/tank-r01-v02.animations.json",
-      "sha256": "8b4aef081c904d32fc0ea05f3554f34646cb16e4170a116d6cebeee7739df0a3"
+      "source": "art/region01_design/animations/tank_fc_original/tank-fc-original.animations.json",
+      "sha256": "eb7908781073377dbfa830003bb1e3452b377e0872ba1f6c858e5db2dd8684f0"
     },
     {
       "file": "monsters-atlas.png",
@@ -51,6 +51,76 @@
       "file": "monsters-animations.json",
       "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json",
       "sha256": "0b6a78867dc563363e78d2e20f139d074dd267a4ea3e5b199a7395b5e03fc3a2"
+    },
+    {
+      "file": "battle-backgrounds.png",
+      "source": "art/battle_r01_v01/battle-backgrounds.png",
+      "sha256": "3eeb7cf1a6d9d4bbc1ebcb20854f3e23474f4b817414f55b989ed7dcc8b8fb95"
+    },
+    {
+      "file": "battle-data.json",
+      "source": "art/battle_r01_v01/battle-data.json",
+      "sha256": "b15023c6da53c9e009e967ea0a72796be88e8c18077dec0cfd4804d83b390d2b"
+    },
+    {
+      "file": "battle-effects.png",
+      "source": "art/fc_combat/effects/fc-effects-atlas.png",
+      "sha256": "409a1750bd41d09ec3ae96577440e52014ce90f476ea42805b4ef841ec5e227d"
+    },
+    {
+      "file": "battle-encounter.mp3",
+      "source": "art/fc_combat/audio/encounter.mp3",
+      "sha256": "f0be683182d353f3f07a04ae30829dc11b108693bce3ec3b5c15587bab7810de"
+    },
+    {
+      "file": "battle-cannon-original.wav",
+      "source": "art/fc_combat/audio/cannon-fire-original.wav",
+      "sha256": "f399432e890da34788238d067f7a740ed108b00d2c96e40a89668b7f504bd5a3"
+    },
+    {
+      "file": "battle-cannon-impact-original.wav",
+      "source": "art/fc_combat/audio/cannon-impact-original.wav",
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d"
+    },
+    {
+      "file": "battle-shot.wav",
+      "source": "art/battle_r01_v01/battle-shot.wav",
+      "sha256": "e1bd6ada9377697022092ff50bb24d14d8680c801d6d36f5a26d8ec9fad4db9a"
+    },
+    {
+      "file": "battle-enemy.wav",
+      "source": "art/battle_r01_v01/battle-enemy.wav",
+      "sha256": "989c04dd22d82e933c07aae610af10dc3866f570e11404fa116610e24d34a7e3"
+    },
+    {
+      "file": "battle-impact.wav",
+      "source": "art/battle_r01_v01/battle-impact.wav",
+      "sha256": "5c77764910259b274892c37c7e33165aadc1ac93690a1337ac6a195c163211c2"
+    },
+    {
+      "file": "battle-guard.wav",
+      "source": "art/battle_r01_v01/battle-guard.wav",
+      "sha256": "beb4afc110e26b09830f734711b95a53bd20e7667ef2be0ea54faa0ea959d1ea"
+    },
+    {
+      "file": "battle-heal.wav",
+      "source": "art/battle_r01_v01/battle-heal.wav",
+      "sha256": "49d1a54280fb7d71e86987d577aacb07014cb1958c87aa67180a1dcaaadfd732"
+    },
+    {
+      "file": "battle-escape.wav",
+      "source": "art/battle_r01_v01/battle-escape.wav",
+      "sha256": "bae371e8303b88f79cf31e54cbc45305272c0bf987cf0d1f7d7a35c1141cbbfc"
+    },
+    {
+      "file": "battle-victory.wav",
+      "source": "art/battle_r01_v01/battle-victory.wav",
+      "sha256": "4ce8af51934014f2481a600f24dde98fc6cf29c6f3a696fd4906fd240a0f2685"
+    },
+    {
+      "file": "battle-defeat.wav",
+      "source": "art/battle_r01_v01/battle-defeat.wav",
+      "sha256": "83707860153d7e529f0d7eab3932934170b88a956a26e991afc6a2f710377bf2"
     }
   ]
 }

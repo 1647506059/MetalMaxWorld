@@ -2,9 +2,6 @@
   "passed": true,
   "rasterizer": "TmxRasterizer 1.0",
   "checks": [
-    "World_R01.tmj: Tiled loads and renders all tile layers; max channel delta vs Pillow 0/255",
-    "World_R01.tmx: Tiled loads and renders all tile layers; max channel delta vs Pillow 0/255",
-    "World_R01: TMJ and TMX native Tiled renders are pixel-identical",
     "Town_RustRiver.tmj: Tiled loads and renders all tile layers; max channel delta vs Pillow 0/255",
     "Town_RustRiver.tmx: Tiled loads and renders all tile layers; max channel delta vs Pillow 0/255",
     "Town_RustRiver: TMJ and TMX native Tiled renders are pixel-identical"

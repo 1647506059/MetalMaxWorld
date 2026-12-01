@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 70,
+  "creatorTypeScriptFiles": 59,
+  "nativeSceneCheckpoints": 7,
+  "nativeExecutable": "client/build/windows/proj/Debug/MetalMaxWorld.exe",
+  "nativeLoadedInputsMatchExport": true,
+  "drivingAnimation": {
+    "first": {
+      "rect": [
+        2,
+        2,
+        64,
+        64
+      ],
+      "y": -32,
+      "clock": 0
+    },
+    "second": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -30,
+      "clock": 131.15500000000065
+    },
+    "parked": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -32,
+      "clock": 131.15500000000065
+    },
+    "onFoot": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -32,
+      "clock": 131.15500000000065
+    },
+    "sourceFrameChanged": true,
+    "suspensionPixels": 2,
+    "parkedStable": true,
+    "animationDidNotChangeWorld": true
+  },
+  "cannonExplosions": [
+    {
+      "round": 2,
+      "miss": false,
+      "defeated": false,
+      "flashingDisabled": false,
+      "visible": 1
+    },
+    {
+      "round": 4,
+      "miss": false,
+      "defeated": true,
+      "flashingDisabled": true,
+      "visible": 1
+    }
+  ],
+  "browserPreviewFullLoop": true,
+  "browserBattleEntry": true,
+  "runtimeExceptions": []
+}

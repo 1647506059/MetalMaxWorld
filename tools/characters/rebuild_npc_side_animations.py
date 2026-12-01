@@ -1,19 +1,17 @@
 """Replace only three NPCs' left/right poses with reviewed generated gait sources.
 
 Input: side-animation-review/accepted-sources.json, keyed shazhou/guard/assistant.
-The old release is read-only; unchanged directions/actions retain their exact PNGs.
+Current non-side frames are the baseline; no discarded release is required.
 """
 from pathlib import Path
 import hashlib
-import importlib.util
 import json
 import statistics
-import shutil
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'art/merchant_camp/characters'
-OLD=BASE/'animations_v01';OUT=BASE/'animations_v02';REVIEW=BASE/'side-animation-review'
+OUT=BASE/'animations_v02';REVIEW=BASE/'side-animation-review'
 FONT='C:/Windows/Fonts/msyh.ttc'
 KEYS=['shazhou','guard','assistant']
 LABELS={'shazhou':'砂舟','guard':'老栓','assistant':'阿禾'}
@@ -61,15 +59,32 @@ def isolate_body(image):
     return result.crop(alpha.getbbox())
 
 
+def pose_bounds(raw,rows=3):
+    """Find complete alpha-connected poses, preserving the reviewed row order."""
+    w,h=raw.size;mask=bytearray(v>=192 for v in raw.getchannel('A').tobytes());parts=[]
+    for i,on in enumerate(mask):
+        if not on:continue
+        mask[i]=0;queue=[i];count=0;x0=w;y0=h;x1=0;y1=0
+        while queue:
+            j=queue.pop();x=j%w;y=j//w;count+=1;x0=min(x0,x);y0=min(y0,y);x1=max(x1,x);y1=max(y1,y)
+            for dx,dy in [(1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,1),(1,-1),(-1,-1)]:
+                xx=x+dx;yy=y+dy
+                if 0<=xx<w and 0<=yy<h:
+                    k=yy*w+xx
+                    if mask[k]:mask[k]=0;queue.append(k)
+        if count>100:parts.append((x0,y0,x1+1,y1+1))
+    assert len(parts)==rows*4,f'Expected {rows*4} complete body components, got {len(parts)}'
+    parts.sort(key=lambda b:(b[1]+b[3])/2)
+    return {(r,c):b for r in range(rows) for c,b in enumerate(sorted(parts[r*4:r*4+4],key=lambda b:b[0]))}
+
+
 def extract(key,source,overrides=None):
-    spec=importlib.util.spec_from_file_location('npc_source_extractor',OLD/'build_npc_animations.py')
-    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    raw=Image.open(source).convert('RGBA');bounds=module.pose_bounds(raw,rows=3)
-    heights=[Image.open(OLD/key/'frames/native'/f'down.walk.{i}.png').getchannel('A').getbbox()[3]-Image.open(OLD/key/'frames/native'/f'down.walk.{i}.png').getchannel('A').getbbox()[1] for i in range(4)]
+    raw=Image.open(source).convert('RGBA');bounds=pose_bounds(raw,rows=3)
+    heights=[Image.open(OUT/key/'frames/native'/f'down.walk.{i}.png').getchannel('A').getbbox()[3]-Image.open(OUT/key/'frames/native'/f'down.walk.{i}.png').getchannel('A').getbbox()[1] for i in range(4)]
     target_height=statistics.median(heights)
     scale=target_height/statistics.median(b[3]-b[1] for b in bounds.values())
     assert max(b[3]-b[1] for b in bounds.values())*scale<=31.5,'Source body-height changes too much: '+key
-    colors=json.loads((OLD/key/'palette.json').read_text(encoding='utf-8'))['colors']
+    colors=json.loads((OUT/key/'palette.json').read_text(encoding='utf-8'))['colors']
     palette=Image.new('P',(1,1));rgb=[tuple(c[:3]) for c in colors];palette.putpalette([v for color in (rgb+[rgb[-1]]*(256-len(rgb))) for v in color])
     poses={};metrics={}
     for r,c,name in names():
@@ -102,10 +117,10 @@ def extract(key,source,overrides=None):
 
 
 def export_character(key,poses,review):
-    old=OLD/key;dest=OUT/key
-    if not dest.exists():shutil.copytree(old,dest)
-    manifest=json.loads((old/'animations.json').read_text(encoding='utf-8'))
-    native=Image.open(old/'native-atlas.png').convert('RGBA');atlas=Image.open(old/'atlas.png').convert('RGBA')
+    dest=OUT/key
+    manifest=json.loads((dest/'animations.json').read_text(encoding='utf-8'))
+    preserved={record[field]:digest(dest/record[field]) for name,record in manifest['frames'].items() if name not in poses for field in ['file','nativeFile']}
+    native=Image.open(dest/'native-atlas.png').convert('RGBA');atlas=Image.open(dest/'atlas.png').convert('RGBA')
     for name,image in poses.items():
         record=manifest['frames'][name];r=record['frame'];nr=record['nativeFrame']
         runtime=image.resize((64,64),Image.Resampling.NEAREST)
@@ -138,7 +153,7 @@ def export_character(key,poses,review):
     unchanged=[]
     for name,record in manifest['frames'].items():
         if name in poses:continue
-        for field in ['file','nativeFile']:assert digest(old/record[field])==digest(dest/record[field]),'Unrelated pose changed: '+key+' '+name
+        for field in ['file','nativeFile']:assert preserved[record[field]]==digest(dest/record[field]),'Unrelated pose changed: '+key+' '+name
         unchanged.append(name)
     dump(dest/'validation.json',{'passed':True,'nativeFrameCount':len(manifest['frames']),'runtimeFrameCount':len(manifest['frames']),'clipCount':len(manifest['animations']),'correctedSideFrames':len(poses),'unchangedNonSideFrames':len(unchanged),'review':review,'editorImportVerified':False})
 
@@ -169,7 +184,7 @@ def main():
         review['artReview']=accepted[key].get('artReview',[]);export_character(key,poses,review)
     dump(OUT/'manifest.json',{'version':'merchant.animations.2','nativeSize':[32,32],'runtimeSize':[64,64],'characters':[{'key':key,'name':LABELS[key],'manifest':key+'/animations.json','frames':28,'clips':9} for key in KEYS],'totalFrames':84,'totalClips':27,'scope':'36 side poses corrected; all other original frames preserved'})
     preview()
-    print('Three characters: 36 side poses corrected; 48 non-side poses preserved. Original release unchanged.')
+    print('Three characters: 36 side poses rebuilt; 48 current non-side poses preserved.')
 
 
 if __name__=='__main__':main()

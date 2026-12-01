@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "tankVersion": "tank.r01.fc-starter.5",
+  "nodeTestsPassed": 63,
+  "creatorTypecheckFiles": 58,
+  "nativeCheckpoints": 7,
+  "runtimeExceptions": 0,
+  "loadedInputsMatchExport": true,
+  "impactDisplay": [
+    288,
+    288
+  ],
+  "previousImpactDisplay": [
+    128,
+    128
+  ],
+  "impactTimingUnchanged": true,
+  "images": [
+    "battle-command.png",
+    "cannon-hit.png",
+    "battle-victory.png"
+  ],
+  "nativeReport": "native-smoke.json",
+  "build": "windows-build.json",
+  "make": "windows-make.json"
+}

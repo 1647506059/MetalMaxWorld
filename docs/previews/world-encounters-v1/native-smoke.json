@@ -1,0 +1,1567 @@
+{
+  "passed": true,
+  "host": "Cocos Creator native JSB",
+  "engineVersion": "3.8.8",
+  "mode": "windows-executable",
+  "data": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\data",
+  "startedAt": "2026-10-29T10:23:32.854Z",
+  "generatedInputs": [
+    {
+      "file": "main.js",
+      "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365"
+    },
+    {
+      "file": "jsb-adapter/web-adapter.js",
+      "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1"
+    },
+    {
+      "file": "assets/main/index.js",
+      "sha256": "ed2094df72ccb9c739a1796bba403664e7defda3e4c777e27419fc42c3be1f0f"
+    }
+  ],
+  "executable": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\proj\\Debug\\MetalMaxWorld.exe",
+  "launchedExecutable": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\proj\\Debug\\MMWNativeSmoke_native_exe_smoke_rUZCX8_77224.exe",
+  "executableSha256": "261d48d6a61e0d31616bb4ef9b9c39915153749a53f4b2ac1e3b3ef53ca40a28",
+  "runDirectory": "E:\\MmSpace\\metal-max-world\\client\\.validation\\creator\\native-exe-smoke-rUZCX8",
+  "writableDirectory": "E:\\MmSpace\\metal-max-world\\client\\.validation\\creator\\native-exe-smoke-rUZCX8\\writable",
+  "logs": {
+    "process": "E:\\MmSpace\\metal-max-world\\client\\.validation\\creator\\native-exe-smoke-rUZCX8\\process.log",
+    "protocolConsole": "E:\\MmSpace\\metal-max-world\\client\\.validation\\creator\\native-exe-smoke-rUZCX8\\console.log",
+    "engine": "E:\\MmSpace\\metal-max-world\\client\\.validation\\creator\\native-exe-smoke-rUZCX8\\engine.log"
+  },
+  "pid": 72724,
+  "debugPort": 6086,
+  "game": {
+    "native": true,
+    "writablePath": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/",
+    "loadedFiles": [
+      {
+        "file": "main.js",
+        "resolvedPath": "E:/MmSpace/metal-max-world/client/build/windows/proj/Debug/Resources/main.js"
+      },
+      {
+        "file": "jsb-adapter/web-adapter.js",
+        "resolvedPath": "E:/MmSpace/metal-max-world/client/build/windows/proj/Debug/Resources/jsb-adapter/web-adapter.js"
+      },
+      {
+        "file": "assets/main/index.js",
+        "resolvedPath": "E:/MmSpace/metal-max-world/client/build/windows/proj/Debug/Resources/assets/main/index.js"
+      }
+    ],
+    "engineVersion": "3.8.8",
+    "checkpoints": [
+      {
+        "name": "factory-exit",
+        "actualScene": "World_R01",
+        "logicMap": "r01_world",
+        "sceneInstance": "World_R01.v1.1",
+        "actorPosition": {
+          "x": 30,
+          "y": 33,
+          "facing": "south",
+          "mapId": "r01_world"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1
+        },
+        "vehicle": {
+          "sp": 20,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 12
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            }
+          ],
+          "money": 0
+        },
+        "flags": {},
+        "battle": null,
+        "map": {
+          "mapId": "r01_world",
+          "movedDistance": 0,
+          "encounterDistance": 0,
+          "safeDistance": 0
+        },
+        "status": "锈河地区　驾驶 (30,33)　HP 80/80　SP 20/100　主炮 12发　0G　经验0\n沿主路回锈河镇，在父亲修理铺旁交互报平安并补给。主路和野外都可能遇敌。\n随机遇怪 · 0/8 步后开始判定",
+        "spriteCount": 3151,
+        "spritesWithFrames": 945,
+        "mapPresenterEnabled": true
+      },
+      {
+        "name": "father-rest",
+        "actualScene": "Town_RustRiver",
+        "logicMap": "r01_town",
+        "sceneInstance": "Town_RustRiver.v1.2",
+        "actorPosition": {
+          "x": 9,
+          "y": 20,
+          "facing": "east",
+          "mapId": "r01_town"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1,
+          "experience": 66
+        },
+        "vehicle": {
+          "sp": 100,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 12
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "battle.2.loot.0",
+              "templateId": "item.heal"
+            }
+          ],
+          "money": 76
+        },
+        "flags": {
+          "R01_FATHER_NEWS": true,
+          "R01_HOME": true
+        },
+        "battle": null,
+        "map": {
+          "mapId": "r01_town",
+          "movedDistance": 79,
+          "encounterDistance": 0,
+          "safeDistance": 0
+        },
+        "status": "锈河镇 · 维修师的家　驾驶 (9,20)　HP 80/80　SP 100/100　主炮 12发　76G　经验66\n已向父亲报平安，HP/SP与主炮弹药已补给。可以出镇探索，挑战回收场的赏金怪。\n安全区域 · 不会遇敌",
+        "spriteCount": 3151,
+        "spritesWithFrames": 1357,
+        "mapPresenterEnabled": true
+      },
+      {
+        "name": "random-encounter",
+        "actualScene": "World_R01",
+        "logicMap": "r01_world",
+        "sceneInstance": "World_R01.v1.3",
+        "actorPosition": {
+          "x": 67,
+          "y": 42,
+          "facing": "east",
+          "mapId": "r01_world"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1,
+          "experience": 66
+        },
+        "vehicle": {
+          "sp": 100,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 12
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "battle.2.loot.0",
+              "templateId": "item.heal"
+            }
+          ],
+          "money": 76
+        },
+        "flags": {
+          "R01_FATHER_NEWS": true,
+          "R01_HOME": true
+        },
+        "battle": {
+          "id": "battle.4",
+          "mapId": "r01_world",
+          "source": "random",
+          "sourceObjectId": null,
+          "backgroundKey": "battle.bg.r01.wilderness",
+          "round": 0,
+          "phase": "command",
+          "outcome": null,
+          "gold": 0,
+          "experience": 0,
+          "loot": [],
+          "log": [
+            "遭遇 拾铁巨蚁、酸囊杀人虫"
+          ]
+        },
+        "map": {
+          "mapId": "r01_world",
+          "movedDistance": 111,
+          "encounterDistance": 0,
+          "safeDistance": 0
+        },
+        "status": "锈河地区　驾驶 (67,42)　HP 80/80　SP 100/100　主炮 12发　76G　经验66\n遭遇 拾铁巨蚁、酸囊杀人虫\n随机遇怪 · 0/8 步后开始判定",
+        "spriteCount": 3151,
+        "spritesWithFrames": 919,
+        "mapPresenterEnabled": true
+      },
+      {
+        "name": "victory-result",
+        "actualScene": "World_R01",
+        "logicMap": "r01_world",
+        "sceneInstance": "World_R01.v1.3",
+        "actorPosition": {
+          "x": 67,
+          "y": 42,
+          "facing": "east",
+          "mapId": "r01_world"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1,
+          "experience": 90
+        },
+        "vehicle": {
+          "sp": 100,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 9
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "battle.2.loot.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "battle.4.loot.0",
+              "templateId": "item.heal"
+            }
+          ],
+          "money": 104
+        },
+        "flags": {
+          "R01_FATHER_NEWS": true,
+          "R01_HOME": true
+        },
+        "battle": {
+          "id": "battle.4",
+          "mapId": "r01_world",
+          "source": "random",
+          "sourceObjectId": null,
+          "backgroundKey": "battle.bg.r01.wilderness",
+          "round": 5,
+          "phase": "result",
+          "outcome": "victory",
+          "gold": 28,
+          "experience": 24,
+          "loot": [
+            "item.heal"
+          ],
+          "log": [
+            "遭遇 拾铁巨蚁、酸囊杀人虫",
+            "第 1 回合",
+            "酸囊杀人虫攻击归途与主角，未能击穿装甲。",
+            "本回合防御，受到的伤害减半。",
+            "拾铁巨蚁攻击归途与主角，未能击穿装甲。",
+            "第 2 回合",
+            "酸囊杀人虫攻击归途与主角，未能击穿装甲。",
+            "归途与主角攻击酸囊杀人虫，造成 24 伤害。",
+            "拾铁巨蚁攻击归途与主角，未能击穿装甲。",
+            "第 3 回合",
+            "酸囊杀人虫攻击归途与主角，未能击穿装甲。",
+            "归途与主角的攻击未命中。",
+            "拾铁巨蚁攻击归途与主角，未能击穿装甲。",
+            "第 4 回合",
+            "酸囊杀人虫攻击归途与主角，未能击穿装甲。",
+            "归途与主角攻击酸囊杀人虫，造成 26 伤害。",
+            "酸囊杀人虫倒下了。",
+            "拾铁巨蚁攻击归途与主角，未能击穿装甲。",
+            "第 5 回合",
+            "归途与主角攻击拾铁巨蚁，造成 26 伤害。",
+            "拾铁巨蚁倒下了。",
+            "胜利！获得 28G、24经验和应急包。"
+          ]
+        },
+        "map": {
+          "mapId": "r01_world",
+          "movedDistance": 111,
+          "encounterDistance": 0,
+          "safeDistance": 0
+        },
+        "status": "锈河地区　驾驶 (67,42)　HP 80/80　SP 100/100　主炮 9发　104G　经验90\n拾铁巨蚁攻击归途与主角，未能击穿装甲。\n第 5 回合\n归途与主角攻击拾铁巨蚁，造成 26 伤害。\n拾铁巨蚁倒下了。\n胜利！获得 28G、24经验和应急包。\n随机遇怪 · 0/8 步后开始判定",
+        "spriteCount": 3151,
+        "spritesWithFrames": 920,
+        "mapPresenterEnabled": true
+      },
+      {
+        "name": "victory-return",
+        "actualScene": "World_R01",
+        "logicMap": "r01_world",
+        "sceneInstance": "World_R01.v1.3",
+        "actorPosition": {
+          "x": 67,
+          "y": 42,
+          "facing": "east",
+          "mapId": "r01_world"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1,
+          "experience": 90
+        },
+        "vehicle": {
+          "sp": 100,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 9
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "battle.2.loot.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "battle.4.loot.0",
+              "templateId": "item.heal"
+            }
+          ],
+          "money": 104
+        },
+        "flags": {
+          "R01_FATHER_NEWS": true,
+          "R01_HOME": true
+        },
+        "battle": null,
+        "map": {
+          "mapId": "r01_world",
+          "movedDistance": 111,
+          "encounterDistance": 0,
+          "safeDistance": 6
+        },
+        "status": "锈河地区　驾驶 (67,42)　HP 80/80　SP 100/100　主炮 9发　104G　经验90\n返回大地图。\n战后保护 · 剩余 6 步",
+        "spriteCount": 3151,
+        "spritesWithFrames": 1115,
+        "mapPresenterEnabled": true
+      },
+      {
+        "name": "save-restored",
+        "actualScene": "World_R01",
+        "logicMap": "r01_world",
+        "sceneInstance": "World_R01.v1.1",
+        "actorPosition": {
+          "x": 67,
+          "y": 42,
+          "facing": "east",
+          "mapId": "r01_world"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1,
+          "experience": 90
+        },
+        "vehicle": {
+          "sp": 100,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 9
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "battle.2.loot.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "battle.4.loot.0",
+              "templateId": "item.heal"
+            }
+          ],
+          "money": 104
+        },
+        "flags": {
+          "R01_FATHER_NEWS": true,
+          "R01_HOME": true
+        },
+        "battle": null,
+        "map": {
+          "mapId": "r01_world",
+          "movedDistance": 111,
+          "encounterDistance": 0,
+          "safeDistance": 6
+        },
+        "status": "锈河地区　驾驶 (67,42)　HP 80/80　SP 100/100　主炮 9发　104G　经验90\n已读取存档。\n战后保护 · 剩余 6 步",
+        "spriteCount": 3151,
+        "spritesWithFrames": 906,
+        "mapPresenterEnabled": true
+      },
+      {
+        "name": "bad-save-preserved",
+        "actualScene": "World_R01",
+        "logicMap": "r01_world",
+        "sceneInstance": "World_R01.v1.1",
+        "actorPosition": {
+          "x": 67,
+          "y": 42,
+          "facing": "east",
+          "mapId": "r01_world"
+        },
+        "actor": {
+          "hp": 80,
+          "maxHp": 80,
+          "level": 1,
+          "drivingTalent": 2,
+          "footTalent": 1,
+          "experience": 90
+        },
+        "vehicle": {
+          "sp": 100,
+          "maxSp": 100,
+          "mainGun": "item.first_main_gun",
+          "secondaryGun": null,
+          "special": null,
+          "chassis": "part.first_chassis",
+          "engine": "part.first_engine",
+          "control": "part.first_control",
+          "ammo": 9
+        },
+        "inventory": {
+          "items": [
+            {
+              "instanceId": "item.toolbag.001",
+              "templateId": "item.family_toolbag"
+            },
+            {
+              "instanceId": "start.heal.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.1",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.heal.2",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "start.repair.0",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "start.repair.1",
+              "templateId": "item.repair"
+            },
+            {
+              "instanceId": "battle.2.loot.0",
+              "templateId": "item.heal"
+            },
+            {
+              "instanceId": "battle.4.loot.0",
+              "templateId": "item.heal"
+            }
+          ],
+          "money": 104
+        },
+        "flags": {
+          "R01_FATHER_NEWS": true,
+          "R01_HOME": true
+        },
+        "battle": null,
+        "map": {
+          "mapId": "r01_world",
+          "movedDistance": 111,
+          "encounterDistance": 0,
+          "safeDistance": 6
+        },
+        "status": "锈河地区　驾驶 (67,42)　HP 80/80　SP 100/100　主炮 9发　104G　经验90\n读取失败，当前进度已保留：SyntaxError: Expected property name or '}' in JSON at position 1\n战后保护 · 剩余 6 步",
+        "spriteCount": 3151,
+        "spritesWithFrames": 906,
+        "mapPresenterEnabled": true
+      }
+    ],
+    "commands": {
+      "ChangeTravelMode": 2,
+      "Move": 112,
+      "Interact": 1
+    },
+    "battleActions": [
+      "防御",
+      "主炮",
+      "个人武器",
+      "主炮",
+      "主炮"
+    ],
+    "menuChecks": [
+      "save-after-home",
+      "battle-save-rejected",
+      "weak-attacks-blocked-no-repair-needed",
+      "exact-save-move-load",
+      "backup-save-restore",
+      "corrupt-save-preserves-current-game"
+    ],
+    "captures": [
+      {
+        "name": "world-drive-a",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/world-drive-a.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "world-move-midpoint",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/world-move-midpoint.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "world-drive-b",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/world-drive-b.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "world-original-proportions",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/world-original-proportions.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "world-parked",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/world-parked.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "original-map-up",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/original-map-up.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "original-map-right",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/original-map-right.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "original-map-down",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/original-map-down.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "original-map-left",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/original-map-left.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "battle-entry",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/battle-entry.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "遭遇 拾铁巨蚁、酸囊杀人虫",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "battle-command",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/battle-command.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "遭遇 拾铁巨蚁、酸囊杀人虫",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "monster-selected-clean",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/monster-selected-clean.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "遭遇 拾铁巨蚁、酸囊杀人虫",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "armor-blocked",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/armor-blocked.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "酸囊杀人虫攻击归途与主角，未能击穿装甲。",
+        "elapsed": 475.0229999999974,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "cannon-hit",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/cannon-hit.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "归途与主角攻击酸囊杀人虫，造成 24 伤害。",
+        "elapsed": 503.8710000000028,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "cannon-shot-2",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/cannon-shot-2.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "归途与主角攻击酸囊杀人虫，造成 26 伤害。",
+        "elapsed": 506.22999999999956,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "cannon-shot-3",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/cannon-shot-3.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "归途与主角攻击拾铁巨蚁，造成 26 伤害。",
+        "elapsed": 510.6800000000003,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "battle-victory",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/battle-victory.png",
+        "width": 1280,
+        "height": 720,
+        "battle": "battle.4",
+        "caption": "归途与主角攻击拾铁巨蚁，造成 26 伤害。",
+        "elapsed": 1050,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      },
+      {
+        "name": "world-after-victory",
+        "file": "C:/Users/Administrator/AppData/Local/MMWNativeSmoke_native_exe_smoke_rUZCX8_77224/world-after-victory.png",
+        "width": 1280,
+        "height": 720,
+        "caption": "",
+        "elapsed": 0,
+        "textureKeys": [
+          "world-atlas",
+          "town-atlas",
+          "hero-atlas",
+          "tank-map-atlas",
+          "tank-battle-atlas",
+          "monsters-atlas",
+          "battle-backgrounds",
+          "battle-effects"
+        ],
+        "sounds": [
+          "cannon",
+          "shot",
+          "enemy",
+          "impact",
+          "guard",
+          "heal",
+          "escape",
+          "victory",
+          "defeat"
+        ],
+        "readbackVerticalFlip": true
+      }
+    ],
+    "cannonExplosions": [
+      {
+        "round": 2,
+        "miss": false,
+        "defeated": false,
+        "flashingDisabled": false,
+        "visible": 1
+      },
+      {
+        "round": 4,
+        "miss": false,
+        "defeated": true,
+        "flashingDisabled": true,
+        "visible": 1
+      },
+      {
+        "round": 5,
+        "miss": false,
+        "defeated": true,
+        "flashingDisabled": true,
+        "visible": 1
+      }
+    ],
+    "movementRepeatMs": 280,
+    "activeTankVersion": "tank.fc.original.1",
+    "tankMapProjection": "original FC direction and pose lookup",
+    "worldTankSize": {
+      "width": 32,
+      "height": 32
+    },
+    "mapProportions": {
+      "originalCellPixels": 16,
+      "displayScale": 2,
+      "tile": {
+        "width": 32,
+        "height": 32
+      },
+      "hero": {
+        "width": 32,
+        "height": 32
+      },
+      "tank": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    "smoothMapMovement": {
+      "from": {
+        "x": 30,
+        "y": 33,
+        "facing": "south",
+        "mapId": "r01_world"
+      },
+      "to": {
+        "x": 31,
+        "y": 33,
+        "facing": "east",
+        "mapId": "r01_world"
+      },
+      "intermediate": {
+        "x": 30.276142857142855,
+        "y": 33,
+        "facing": "south",
+        "mapId": "r01_world"
+      },
+      "viewportClipped": true,
+      "pooledColumns": 33,
+      "pooledRows": 19,
+      "renderDoesNotChangeWorld": true
+    },
+    "mapMotionRate": 0.5,
+    "tankPoseIntervalMs": 200,
+    "walkPoseIntervalMs": 240,
+    "drivingAnimation": {
+      "first": {
+        "rect": [
+          2,
+          2,
+          64,
+          64
+        ],
+        "y": -16,
+        "clock": 0
+      },
+      "second": {
+        "rect": [
+          70,
+          70,
+          64,
+          64
+        ],
+        "y": -14,
+        "clock": 233.11000000000058
+      },
+      "parked": {
+        "rect": [
+          70,
+          70,
+          64,
+          64
+        ],
+        "y": -16,
+        "clock": 295.6859999999997
+      },
+      "onFoot": {
+        "rect": [
+          70,
+          70,
+          64,
+          64
+        ],
+        "y": -16,
+        "clock": 295.6859999999997
+      },
+      "sourceFrameChanged": true,
+      "suspensionPixels": 2,
+      "parkedStable": true,
+      "animationDidNotChangeWorld": true
+    },
+    "roadEncounters": 3,
+    "tankHeadings": [
+      "up",
+      "right",
+      "down",
+      "left"
+    ],
+    "tankEntry": {
+      "from": 453,
+      "to": 325,
+      "completed": true
+    },
+    "logOnlyBattleUI": true,
+    "monsterShadowsDisabled": true,
+    "targetDotsDisabled": true,
+    "victoryAutoReturn": true,
+    "finalSnapshot": {
+      "schemaVersion": 1,
+      "contentVersion": "world.r01.area10.5.playable.1",
+      "tick": 142,
+      "commandSequence": 142,
+      "eventSequence": 202,
+      "transitionSequence": 2,
+      "map": {
+        "mapId": "r01_world",
+        "movedDistance": 111,
+        "encounterDistance": 0,
+        "safeDistance": 6
+      },
+      "flags": {
+        "R01_FATHER_NEWS": true,
+        "R01_HOME": true
+      },
+      "returnPoints": {
+        "r01_world": {
+          "x": 62,
+          "y": 51,
+          "facing": "west",
+          "mapId": "r01_world"
+        },
+        "r01_town": {
+          "x": 20,
+          "y": 25,
+          "facing": "north",
+          "mapId": "r01_town"
+        }
+      },
+      "pending": null,
+      "random": {
+        "encounter": 2343165842,
+        "battle": 895360712,
+        "loot": 57060617
+      },
+      "committedBattleIds": [
+        "battle.1",
+        "battle.2",
+        "battle.3",
+        "battle.4"
+      ],
+      "rewards": {},
+      "mapChanges": {},
+      "battle": null,
+      "battleSequence": 4,
+      "ecs": {
+        "nextEntity": 11,
+        "entities": [
+          {
+            "entity": 1,
+            "components": {
+              "identity": {
+                "persistentId": "actor.protagonist",
+                "kind": "actor",
+                "templateId": "actor.repairers_son"
+              },
+              "position": {
+                "x": 67,
+                "y": 42,
+                "facing": "east",
+                "mapId": "r01_world"
+              },
+              "actor": {
+                "hp": 80,
+                "maxHp": 80,
+                "level": 1,
+                "drivingTalent": 2,
+                "footTalent": 1,
+                "experience": 90
+              },
+              "driver": {
+                "actorId": "actor.protagonist",
+                "vehicleId": "vehicle.first",
+                "mode": "drive"
+              }
+            }
+          },
+          {
+            "entity": 2,
+            "components": {
+              "identity": {
+                "persistentId": "vehicle.first",
+                "kind": "vehicle",
+                "templateId": "vehicle.reclaimed_tank"
+              },
+              "position": {
+                "x": 67,
+                "y": 42,
+                "facing": "east",
+                "mapId": "r01_world"
+              },
+              "vehicle": {
+                "sp": 100,
+                "maxSp": 100,
+                "mainGun": "item.first_main_gun",
+                "secondaryGun": null,
+                "special": null,
+                "chassis": "part.first_chassis",
+                "engine": "part.first_engine",
+                "control": "part.first_control",
+                "ammo": 9
+              }
+            }
+          },
+          {
+            "entity": 3,
+            "components": {
+              "identity": {
+                "persistentId": "inventory.party",
+                "kind": "inventory",
+                "templateId": "inventory.party"
+              },
+              "inventory": {
+                "items": [
+                  {
+                    "instanceId": "item.toolbag.001",
+                    "templateId": "item.family_toolbag"
+                  },
+                  {
+                    "instanceId": "start.heal.0",
+                    "templateId": "item.heal"
+                  },
+                  {
+                    "instanceId": "start.heal.1",
+                    "templateId": "item.heal"
+                  },
+                  {
+                    "instanceId": "start.heal.2",
+                    "templateId": "item.heal"
+                  },
+                  {
+                    "instanceId": "start.repair.0",
+                    "templateId": "item.repair"
+                  },
+                  {
+                    "instanceId": "start.repair.1",
+                    "templateId": "item.repair"
+                  },
+                  {
+                    "instanceId": "battle.2.loot.0",
+                    "templateId": "item.heal"
+                  },
+                  {
+                    "instanceId": "battle.4.loot.0",
+                    "templateId": "item.heal"
+                  }
+                ],
+                "money": 104
+              }
+            }
+          }
+        ]
+      }
+    },
+    "finalScene": "World_R01"
+  },
+  "loadedInputs": [
+    {
+      "file": "main.js",
+      "resolvedPath": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\proj\\Debug\\Resources\\main.js",
+      "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365",
+      "expectedPath": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\data\\main.js",
+      "expectedSha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365",
+      "matchesExpected": true
+    },
+    {
+      "file": "jsb-adapter/web-adapter.js",
+      "resolvedPath": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\proj\\Debug\\Resources\\jsb-adapter\\web-adapter.js",
+      "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1",
+      "expectedPath": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\data\\jsb-adapter\\web-adapter.js",
+      "expectedSha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1",
+      "matchesExpected": true
+    },
+    {
+      "file": "assets/main/index.js",
+      "resolvedPath": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\proj\\Debug\\Resources\\assets\\main\\index.js",
+      "sha256": "ed2094df72ccb9c739a1796bba403664e7defda3e4c777e27419fc42c3be1f0f",
+      "expectedPath": "E:\\MmSpace\\metal-max-world\\client\\build\\windows\\data\\assets\\main\\index.js",
+      "expectedSha256": "ed2094df72ccb9c739a1796bba403664e7defda3e4c777e27419fc42c3be1f0f",
+      "matchesExpected": true
+    }
+  ],
+  "loadedInputsMatchExport": true,
+  "nativeSaveDatabase": "E:\\MmSpace\\metal-max-world\\client\\.validation\\creator\\native-exe-smoke-rUZCX8\\writable\\jsb.sqlite",
+  "runtimeExceptions": [],
+  "generatedInputsUnchanged": true,
+  "cleanup": {
+    "testProcessStopped": true,
+    "executableAliasRemoved": true,
+    "saveJunctionRemoved": true
+  },
+  "finishedAt": "2026-10-29T10:24:19.099Z"
+}

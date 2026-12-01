@@ -170,16 +170,18 @@
   "artRevision": {
     "id": "world.r01.metal-max-art.3",
     "from": "world.r01.metal-max-art.3",
-    "backup": "art/world_r01_streamed/history/before-fc-overworld-20261027-153139.zip",
     "globalCoordinates": "unchanged",
     "stableObjectIds": "unchanged",
-    "reference": "https://github.com/MetalMaxRemake/metalmax"
+    "reference": "https://github.com/MetalMaxRemake/metalmax",
+    "removedBackup": "art/world_r01_streamed/history/before-fc-overworld-20261027-153139.zip",
+    "backupRemoved": true
   },
   "mountainJoinRevision": {
     "version": 1,
-    "backup": "art/world_r01_streamed/history/before-mountain-joins-20261027-154602.zip",
     "changedCells": 0,
-    "rule": "Interior alternates original 1/5 by global (x+y) parity, 22 caps the west end, 9 caps the east end; isolated cells use original rubble 216. Sand/grass background follows Ground. Mountain footprint and gameplay data are unchanged."
+    "rule": "Interior alternates original 1/5 by global (x+y) parity, 22 caps the west end, 9 caps the east end; isolated cells use original rubble 216. Sand/grass background follows Ground. Mountain footprint and gameplay data are unchanged.",
+    "removedBackup": "art/world_r01_streamed/history/before-mountain-joins-20261027-154602.zip",
+    "backupRemoved": true
   },
   "expansion": {
     "version": "world.r01.area10.5",
@@ -197,18 +199,34 @@
       "height": 288
     },
     "originalChunkSha256": {
-      "chunk_0_0.tmj": "e6fba300665e32e642dd83e3d134698ed7429f37ed47533be01e397fd30a8264",
-      "chunk_1_0.tmj": "4adadcad556ad78d90c3f26b26d48b18863bcec2d8ed18a5d7c57c9e9af91bdd",
-      "chunk_2_0.tmj": "dc3bea59eecb8232656a87be949e8926c660cb0b38978f69511e210a6cad4114",
-      "chunk_0_1.tmj": "68e1369b694a6ae7c367ac6f865c4567053db8113fee24a967380ff3f8c2e2d6",
-      "chunk_1_1.tmj": "a519209233eb7e2999626dcfbd13b1250539f796ffa41baa2fdefe99a82a2224",
-      "chunk_2_1.tmj": "e5b10f8a8838256a4f05e95dafa8e498357ea0fc57bffd7f80b95d7f34bb35fc",
-      "chunk_0_2.tmj": "3fd24af94cc6ac34fdbc104ba315bae946bb04d4123ede8f1120e47008791360",
-      "chunk_1_2.tmj": "719a950ddd9ba33946303b45a114103a43943abc61cb1582e6e4dd405cf94367",
-      "chunk_2_2.tmj": "de7ded533240f3df666a8162f0ead86ef179e423638ead572e02015528791795"
+      "chunk_0_0.tmj": "391f909c6db056a7f628570a2f694f002f2e124f189d59722c6a1d54378e9bd9",
+      "chunk_1_0.tmj": "ec9abb4ab73b3e31bf0f03f22e9aeca0a6da7235e8dc44a556bf77f201f342b9",
+      "chunk_2_0.tmj": "9d2a5853475380599aa9a9c0e9d095d5010ed85b0008634e99d14fba281c8de8",
+      "chunk_0_1.tmj": "b7a7a1a6c9c6b21b027367383c72539ce60a3c581dd18da67277eb3c3a69d5db",
+      "chunk_1_1.tmj": "0f0df2954b3c8eb408a31d822feb257ce023a3261b477191432b5fab48988e63",
+      "chunk_2_1.tmj": "f86ece41f805bb575ea934782f564dc839584ea35e7b1839e2145156dc9937b4",
+      "chunk_0_2.tmj": "2c0ac990c07ed97fefc75e8e9270f1c26102f5da3216ba81918e79d538569039",
+      "chunk_1_2.tmj": "28677f85be92986f594d5639cd73043c1deb4efc5c0a5cabcbb6941db86a9241",
+      "chunk_2_2.tmj": "8fba3fdb84c5e00aa0f0ce376725dcd2379fa29cc40834068b211a37cfb603b5"
     },
-    "backup": "art/world_r01_streamed/history/before-area10-20261027-160043.zip",
-    "preservation": "All nine original TMJ sources, original coordinates, first-home route, events and original collar preserved byte-for-byte."
+    "preservation": "All nine original TMJ sources, original coordinates, first-home route, events and original collar preserved byte-for-byte.",
+    "sourceMetadataMaintenance": {
+      "reason": "Removed unused terrain_fc and village_forest tileset declarations; preserved all tile layers, object data, coordinates and GIDs.",
+      "previousOriginalChunkSha256": {
+        "chunk_0_0.tmj": "e6fba300665e32e642dd83e3d134698ed7429f37ed47533be01e397fd30a8264",
+        "chunk_1_0.tmj": "4adadcad556ad78d90c3f26b26d48b18863bcec2d8ed18a5d7c57c9e9af91bdd",
+        "chunk_2_0.tmj": "dc3bea59eecb8232656a87be949e8926c660cb0b38978f69511e210a6cad4114",
+        "chunk_0_1.tmj": "68e1369b694a6ae7c367ac6f865c4567053db8113fee24a967380ff3f8c2e2d6",
+        "chunk_1_1.tmj": "a519209233eb7e2999626dcfbd13b1250539f796ffa41baa2fdefe99a82a2224",
+        "chunk_2_1.tmj": "e5b10f8a8838256a4f05e95dafa8e498357ea0fc57bffd7f80b95d7f34bb35fc",
+        "chunk_0_2.tmj": "3fd24af94cc6ac34fdbc104ba315bae946bb04d4123ede8f1120e47008791360",
+        "chunk_1_2.tmj": "719a950ddd9ba33946303b45a114103a43943abc61cb1582e6e4dd405cf94367",
+        "chunk_2_2.tmj": "de7ded533240f3df666a8162f0ead86ef179e423638ead572e02015528791795"
+      },
+      "contentUnchanged": true
+    },
+    "removedBackup": "art/world_r01_streamed/history/before-area10-20261027-160043.zip",
+    "backupRemoved": true
   },
   "forestTraversal": {
     "smallGroves": [

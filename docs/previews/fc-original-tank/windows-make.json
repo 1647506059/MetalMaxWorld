@@ -1,0 +1,30 @@
+{
+  "stage": "make",
+  "exitCode": 36,
+  "passed": true,
+  "log": ".validation\\creator\\windows-make.log",
+  "scenes": [
+    {
+      "source": "assets/scene/main.scene",
+      "uuid": "27d9ea13-54b3-440c-bc5f-e26322567666",
+      "scriptTypes": [
+        "cb61ehizoxPvrsElXokMhph"
+      ]
+    },
+    {
+      "source": "assets/resources/scenes/World_R01.scene",
+      "uuid": "b75daf0b-f3a6-4805-a400-1234f904afd8",
+      "scriptTypes": [
+        "17541AFF41DwYYbeRPHJoH3"
+      ]
+    },
+    {
+      "source": "assets/resources/scenes/Town_RustRiver.scene",
+      "uuid": "25116feb-7c81-4bdb-88b2-2778fea9f14d",
+      "scriptTypes": [
+        "17541AFF41DwYYbeRPHJoH3"
+      ]
+    }
+  ],
+  "resourcesMatchExport": true
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "frames": 12,
+  "animations": 10,
+  "sourceSheetSha256": "25f094983185a0a18c525271d530eef32de5933d37bd119f8857b46e09b17a8d",
+  "binaryAlpha": true,
+  "stableMapSilhouettes": true,
+  "treadOnlyChanges": true,
+  "allHeadingsInsideOneCell": true,
+  "nativeWindowsVerified": false
+}

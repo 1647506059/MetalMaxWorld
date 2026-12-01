@@ -1,0 +1,79 @@
+import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts';
+import type { ReadonlyData } from '../../simulation/ecs/World';
+import { MAP_MOVE_REPEAT_SECONDS, MAP_TILE_SIZE } from './MapScale';
+import type { Facing } from '../../content/definitions/MapDefinition';
+
+interface Point { x: number; y: number; mapId: string }
+
+/** Display-only travel along the committed grid path, at a constant speed.
+ * A queued turn passes through the corner rather than cutting across a wall.
+ */
+export class MapMotion {
+    private current: Point | null = null;
+    private target: Point | null = null;
+    private path: Point[] = [];
+    private time = 0;
+    get moving(): boolean { return this.path.length > 0; }
+    facing(fallback: Facing): Facing {
+        if (!this.current || !this.path.length) return fallback;
+        const next = this.path[0], dx = next.x-this.current.x, dy = next.y-this.current.y;
+        return dx > 0 ? 'east' : dx < 0 ? 'west' : dy > 0 ? 'south' : 'north';
+    }
+    reset(point: Readonly<Point>, now: number): void {
+        this.current = { ...point }; this.target = { ...point }; this.path = []; this.time = now;
+    }
+    observe(point: Readonly<Point>, now: number, animate: boolean): void {
+        this.advance(now);
+        const last = this.target;
+        if (!last) { this.reset(point, now); return; }
+        if (point.mapId === last.mapId && point.x === last.x && point.y === last.y) return;
+        const distance = Math.abs(point.x - last.x) + Math.abs(point.y - last.y);
+        if (!animate || point.mapId !== last.mapId || distance !== 1 || this.path.length >= 3) {
+            this.reset(point, now); return;
+        }
+        this.target = { ...point }; this.path.push({ ...point });
+    }
+    sample(now: number): Point {
+        this.advance(now);
+        return { ...this.current! };
+    }
+    private advance(now: number): void {
+        let distance = Math.max(0, now - this.time) / (MAP_MOVE_REPEAT_SECONDS * 1000);
+        this.time = now;
+        while (this.current && this.path.length && distance > 0) {
+            const next = this.path[0], dx = next.x - this.current.x, dy = next.y - this.current.y;
+            const remaining = Math.abs(dx) + Math.abs(dy);
+            if (distance + 1e-9 >= remaining) {
+                this.current = { ...next }; this.path.shift(); distance -= remaining;
+            } else {
+                this.current.x += dx / remaining * distance;
+                this.current.y += dy / remaining * distance;
+                break;
+            }
+        }
+    }
+}
+
+/** Both hosts observe the same domain events; no render position is saved. */
+export class MapMovement {
+    readonly hero = new MapMotion();
+    readonly tank = new MapMotion();
+    observe(snapshot: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]>, now: number): void {
+        const hero = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
+        const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
+        const snap = !!snapshot.battle || events.some(e => ['TravelModeChanged', 'BattleFinished', 'TransitionCommitted'].includes(e.type));
+        if (snap) { this.hero.reset(hero.position!, now); this.tank.reset(tank.position!, now); return; }
+        const moved = events.some(e => e.type === 'Moved');
+        this.hero.observe(hero.position!, now, moved);
+        this.tank.observe(tank.position!, now, moved && hero.driver!.mode === 'drive');
+    }
+}
+
+/** Pixel-aligned camera coordinates keep source pixels sharp during scrolling. */
+export function mapCamera(point: Readonly<{x:number;y:number}>, view: {originX:number;originY:number;width:number;height:number},
+    cols: number, rows: number): {x:number;y:number} {
+    const x = Math.max(view.originX, Math.min(view.originX + view.width - cols, point.x - cols / 2));
+    const y = Math.max(view.originY, Math.min(view.originY + view.height - rows, point.y - rows / 2));
+    return {x:Math.round(x*MAP_TILE_SIZE)/MAP_TILE_SIZE,y:Math.round(y*MAP_TILE_SIZE)/MAP_TILE_SIZE};
+}

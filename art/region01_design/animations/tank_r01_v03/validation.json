@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": {
+    "framePixelChecks": 20,
+    "clipReferenceChecks": 10,
+    "uniqueMapFrames": 16
+  },
+  "scope": "Pixel/data integrity only; new generated animation remains a visual candidate.",
+  "cocosSceneVerified": false
+}

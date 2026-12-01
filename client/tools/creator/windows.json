@@ -1,0 +1,32 @@
+{
+  "name": "MetalMaxWorld",
+  "platform": "windows",
+  "debug": true,
+  "buildPath": "project://build",
+  "outputName": "windows",
+  "startScene": "27d9ea13-54b3-440c-bc5f-e26322567666",
+  "scenes": [
+    { "url": "db://assets/scene/main.scene", "uuid": "27d9ea13-54b3-440c-bc5f-e26322567666" }
+  ],
+  "sourceMaps": true,
+  "useBuildAssetCache": false,
+  "useBuildEngineCache": false,
+  "useBuildTextureCompressCache": false,
+  "useBuildAutoAtlasCache": false,
+  "packages": {
+    "windows": {
+      "executableName": "MetalMaxWorld",
+      "targetPlatform": "x64",
+      "renderBackEnd": { "vulkan": false, "gles3": true, "gles2": false }
+    },
+    "native": {
+      "encrypted": false,
+      "compressZip": false,
+      "runAfterMake": false,
+      "JobSystem": "none",
+      "serverMode": false,
+      "netMode": 0,
+      "hotModuleReload": false
+    }
+  }
+}

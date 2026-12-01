@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 74,
+  "creatorTypeScriptFiles": 61,
+  "nativeSceneCheckpoints": 7,
+  "nativeExecutable": "client/build/windows/proj/Debug/MetalMaxWorld.exe",
+  "nativeLoadedInputsMatchExport": true,
+  "logOnlyBattleUI": true,
+  "battlefieldNameplates": false,
+  "battlefieldHealthBars": false,
+  "floatingDamageText": false,
+  "namesHealthAndDamageInLog": true,
+  "resourcesPanelContainsOnlySupplies": true,
+  "mapProportions": {
+    "originalCellPixels": 16,
+    "displayScale": 2,
+    "tile": {
+      "width": 32,
+      "height": 32
+    },
+    "hero": {
+      "width": 32,
+      "height": 32
+    },
+    "tank": {
+      "width": 32,
+      "height": 32
+    }
+  },
+  "tankEntry": {
+    "from": 453,
+    "to": 325,
+    "completed": true
+  },
+  "victoryAutoReturn": true,
+  "browserPreviewFullLoop": true,
+  "browserBattleEntry": true,
+  "runtimeExceptions": []
+}

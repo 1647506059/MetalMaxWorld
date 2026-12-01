@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 79,
+  "creatorTypeScriptFiles": 62,
+  "nativeSceneCheckpoints": 7,
+  "activeTankVersion": "tank.fc.original.1",
+  "movementRepeatMs": 280,
+  "smoothMapMovement": {
+    "from": {
+      "x": 30,
+      "y": 33,
+      "facing": "south",
+      "mapId": "r01_world"
+    },
+    "to": {
+      "x": 31,
+      "y": 33,
+      "facing": "east",
+      "mapId": "r01_world"
+    },
+    "intermediate": {
+      "x": 30.256664285714287,
+      "y": 33,
+      "facing": "south",
+      "mapId": "r01_world"
+    },
+    "viewportClipped": true,
+    "pooledColumns": 33,
+    "pooledRows": 19,
+    "renderDoesNotChangeWorld": true
+  },
+  "gridCornerPathVerified": true,
+  "cameraFollowsDisplayPosition": true,
+  "cachedObserverSnapshots": true,
+  "tileContentRefreshOnGridBoundary": true,
+  "waterOnlyAnimationRefresh": true,
+  "nativeLoadedInputsMatchExport": true,
+  "mapProportions": {
+    "originalCellPixels": 16,
+    "displayScale": 2,
+    "tile": {
+      "width": 32,
+      "height": 32
+    },
+    "hero": {
+      "width": 32,
+      "height": 32
+    },
+    "tank": {
+      "width": 32,
+      "height": 32
+    }
+  },
+  "logOnlyBattleUI": true,
+  "monsterShadowsDisabled": true,
+  "targetDotsDisabled": true,
+  "victoryAutoReturn": true,
+  "browserPreviewFullLoop": true,
+  "browserBattleEntry": true,
+  "runtimeExceptions": []
+}

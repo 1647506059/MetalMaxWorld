@@ -6,6 +6,8 @@
 
 | 资产 | 文件 | 状态 |
 | --- | --- | --- |
+| 当前游戏首车 | [FC原版初始坦克](animations/tank_fc_original/README.md) | 2026-10-29按用户要求恢复原版像素；保留原版轮廓、色板、四向与两帧履带 |
+| FC风格初始战车新提案 | [归途 V01 设计稿](tank_starter_design_v01/README.md) | 历史概念稿；后续生成资源未采用，当前游戏恢复原版像素 |
 | 第一辆战车 | [tank-r01-approved-v01.png](tank-r01-approved-v01.png) | 用户确认的“归途”设计 01；含单主炮、20mm 加装对照及四向地图造型 |
 | 首区敌人 | [enemies-r01-approved-v01.png](enemies-r01-approved-v01.png) | 用户确认的六种敌人：4 种普通怪、H-07 和铆牙 |
 | 用户提供的原截图 | [approved-design-v01-source.png](approved-design-v01-source.png) | 两张设计板同屏的完整原图，作为造型来源记录 |

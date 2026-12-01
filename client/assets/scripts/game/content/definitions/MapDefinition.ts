@@ -3,6 +3,8 @@ export type Facing = 'north' | 'east' | 'south' | 'west';
 export interface Point { x: number; y: number; }
 export interface Spawn extends Point { facing: Facing; }
 export interface Bounds extends Point { width: number; height: number; }
+/** Random encounters are suppressed only by an explicit authored marker. */
+export interface SafeZone extends Bounds { id?: string; reason?: string; excludeRandomEncounters: boolean; }
 export interface Portal extends Point {
     id: string;
     targetMapId: string;
@@ -38,8 +40,8 @@ export interface MapDefinition {
     originX?: number;
     originY?: number;
     vehicleFootprint?: number;
-    safeZones?: Bounds[];
-    encounterRules?: { minSteps: number; chance: number; graceSteps: number };
+    safeZones?: SafeZone[];
+    encounterRules?: { minSteps: number; maxSteps?: number; chance: number; graceSteps: number };
     walk: number[];
     drive: number[];
     spawns: Record<string, Spawn>;
@@ -48,6 +50,9 @@ export interface MapDefinition {
     encounterZones: EncounterZone[];
 }
 export type MapRegistry = Record<string, MapDefinition>;
+export function isEncounterSafe(map: MapDefinition, p: Point): boolean {
+    return !!map.safeZones?.some(zone => zone.excludeRandomEncounters === true && contains(zone, p));
+}
 export function contains(bounds: Bounds, p: Point): boolean {
     return p.x >= bounds.x && p.y >= bounds.y && p.x < bounds.x + bounds.width && p.y < bounds.y + bounds.height;
 }

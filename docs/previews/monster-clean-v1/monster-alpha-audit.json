@@ -1,0 +1,392 @@
+{
+  "passed": true,
+  "framesChecked": 24,
+  "connectivity": 8,
+  "assetFilesModified": false,
+  "frames": [
+    {
+      "monster": "r01_acid_killer_bug",
+      "frame": "attack_00",
+      "size": [
+        160,
+        92
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        6988
+      ],
+      "sha256": "b681f82f4af7ae60cfdf1e629b297503ace356982d2e35577e078a1ac52bda9b"
+    },
+    {
+      "monster": "r01_acid_killer_bug",
+      "frame": "attack_01",
+      "size": [
+        160,
+        92
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8242
+      ],
+      "sha256": "345f0450d762581cde6b94bb01eed28ed97a481f018561eabb151c6b37ebc40a"
+    },
+    {
+      "monster": "r01_acid_killer_bug",
+      "frame": "idle_00",
+      "size": [
+        160,
+        92
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7539
+      ],
+      "sha256": "efc2fb905881a530f4798a29c874e08564b0dfa8911209b79e180d4c78000f52"
+    },
+    {
+      "monster": "r01_acid_killer_bug",
+      "frame": "idle_01",
+      "size": [
+        160,
+        92
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7977
+      ],
+      "sha256": "ffb057af5cf108342f14b63c2deb4fa90252b572edbc0e5d388ea37642e93c74"
+    },
+    {
+      "monster": "r01_boiler_snail",
+      "frame": "attack_00",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8188
+      ],
+      "sha256": "401aba9f25517d07e534247cfcf3b8af349b5bd94bbd956fa7d73d15fba030dd"
+    },
+    {
+      "monster": "r01_boiler_snail",
+      "frame": "attack_01",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8674
+      ],
+      "sha256": "2df5a997a12b5d81c0e4488c7d83dbed297521a829f10a3cd5a6764af536c7e0"
+    },
+    {
+      "monster": "r01_boiler_snail",
+      "frame": "idle_00",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8994
+      ],
+      "sha256": "4a9cedc43babea5e2de48314ceec9cca2d8a2a53fedf2eb8c0278f1e337ae586"
+    },
+    {
+      "monster": "r01_boiler_snail",
+      "frame": "idle_01",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8681
+      ],
+      "sha256": "ef0f8f2d38bd7b854eff6ac31b6661d64769afe7318f86904d886c1c057f602b"
+    },
+    {
+      "monster": "r01_h07",
+      "frame": "attack_00",
+      "size": [
+        138,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7477
+      ],
+      "sha256": "5c47d0e1e67ec0e4747449e06dfd62a8a74d6e62d468d4bcae0d936e3760a04b"
+    },
+    {
+      "monster": "r01_h07",
+      "frame": "attack_01",
+      "size": [
+        138,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7975
+      ],
+      "sha256": "bd4f4f41da706a9ef3d88c28de8c2ae850a4180cfb0ea871136b992443740126"
+    },
+    {
+      "monster": "r01_h07",
+      "frame": "idle_00",
+      "size": [
+        138,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7825
+      ],
+      "sha256": "1446b120eebb938b604e41dc36dabb3dd67a16c00bb0c07ef7306a95dc22d3fb"
+    },
+    {
+      "monster": "r01_h07",
+      "frame": "idle_01",
+      "size": [
+        138,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7845
+      ],
+      "sha256": "394cb652db7a45aedd3821a7d62e8652970c04166b18d54047e1c300506d1395"
+    },
+    {
+      "monster": "r01_pipe_cannon",
+      "frame": "attack_00",
+      "size": [
+        155,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7471
+      ],
+      "sha256": "89daf29a78316bf032429cfd2d5c76e46ac011e629a34cf1b502246a84cf4899"
+    },
+    {
+      "monster": "r01_pipe_cannon",
+      "frame": "attack_01",
+      "size": [
+        155,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7973
+      ],
+      "sha256": "dabdfc8958c990ae6284b4f2aa1a4e258b0fa524a0abe59b727af24d89ba4ac9"
+    },
+    {
+      "monster": "r01_pipe_cannon",
+      "frame": "idle_00",
+      "size": [
+        155,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7562
+      ],
+      "sha256": "ccd1eb79b11a6bda11f4176ff99f5e648d80672808dd43df73a77b27357520e8"
+    },
+    {
+      "monster": "r01_pipe_cannon",
+      "frame": "idle_01",
+      "size": [
+        155,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7445
+      ],
+      "sha256": "09e0dabe303cbc22bf1b6f2ffa2a46a13ec987a8540717da372aeb73659eeab6"
+    },
+    {
+      "monster": "r01_rivet_jaw",
+      "frame": "attack_00",
+      "size": [
+        136,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        10205
+      ],
+      "sha256": "b4601715a1aee2cdf9850f8fc8bf8d22be2319748c99c7cb86229dfd3db92bc9"
+    },
+    {
+      "monster": "r01_rivet_jaw",
+      "frame": "attack_01",
+      "size": [
+        136,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8569
+      ],
+      "sha256": "335a93470da5358925adf7b3229c705176b7d15e3759096c42b19fcc6575ae15"
+    },
+    {
+      "monster": "r01_rivet_jaw",
+      "frame": "idle_00",
+      "size": [
+        136,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8982
+      ],
+      "sha256": "4dad651f6287ee692edecfa8c61f0e20fd15de130f3c66728c7d6afb820758b8"
+    },
+    {
+      "monster": "r01_rivet_jaw",
+      "frame": "idle_01",
+      "size": [
+        136,
+        128
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        8952
+      ],
+      "sha256": "7b7261c6965eeebe1441f470a47727569cb6226d08440ee1a0f6c8a6af96d3d1"
+    },
+    {
+      "monster": "r01_scrap_ant",
+      "frame": "attack_00",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7209
+      ],
+      "sha256": "83f48ee1469b8aed431308f4269eeec937f4429684a0dc7aecd805a8a40cf4a8"
+    },
+    {
+      "monster": "r01_scrap_ant",
+      "frame": "attack_01",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7631
+      ],
+      "sha256": "da3e458deab2d6397a5af6c411cdae2cf2330083d08007c14260883ac5a102d8"
+    },
+    {
+      "monster": "r01_scrap_ant",
+      "frame": "idle_00",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7305
+      ],
+      "sha256": "73c2a161ec724bdfae81bad9a546ac4b733a13917281fc8fb86f27be03550b4c"
+    },
+    {
+      "monster": "r01_scrap_ant",
+      "frame": "idle_01",
+      "size": [
+        160,
+        94
+      ],
+      "alphaValues": [
+        0,
+        255
+      ],
+      "components": [
+        7198
+      ],
+      "sha256": "a647140a5b93cfab6860819cec2018843138a05b545729aa9b64cd3bbc8d54d5"
+    }
+  ]
+}

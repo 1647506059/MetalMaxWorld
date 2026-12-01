@@ -7,6 +7,10 @@
         "version": "3.8.8"
     },
     "scripts": {
+        "creator": "node tools/creator.cjs",
+        "build:creator:windows": "npm run export:v1 && node tools/creator-isolated.cjs",
+        "run:creator:windows": "node tools/creator.cjs --run",
+        "verify:creator:native": "node tools/verify-creator-native.cjs --exe build/windows/proj/Debug/MetalMaxWorld.exe",
         "typecheck": "tsc --noEmit",
         "verify:ui-export": "node tools/verify-ui-export.cjs",
         "verify:ui-core": "node tools/verify-ui-core.cjs",
@@ -20,6 +24,8 @@
         "verify:maps": "node tools/export-maps.cjs --check",
         "verify:scenes": "node tools/verify-scenes.cjs",
         "verify:preview": "node tools/verify-preview.cjs",
+        "verify:preview:v1": "node tools/verify-v1-preview.cjs",
+        "verify:preview:pink": "node tools/verify-pink-preview.cjs",
         "preview:ecs": "node tools/preview.cjs",
         "preview:v1": "node tools/preview.cjs --v1",
         "export:v1": "node tools/export-v1-content.cjs",

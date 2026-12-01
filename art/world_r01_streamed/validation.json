@@ -6,7 +6,7 @@
     "25359 mountain cells use connected interior/end-cap roles and global phases across chunks; sand mountains match their ground backgrounds",
     "Every two-tile neighbor apron matches actual neighboring tiles on all five layers, including corner joins",
     "World objects have one owner; the townsperson trigger spans chunk references without duplicating its persistent ID",
-    "Exactly 10x authored area (92,160 tiles / 90 chunks); all nine original TMJ sources remain byte-identical",
+    "Exactly 10x authored area (92,160 tiles / 90 chunks); all nine original TMJ sources match their preserved baseline hashes",
     "Two new towns and seven forest/desert waystations have distinct house templates; expansion tower sites reduced from six to two",
     "All seven waystations use distinct original-art silhouettes, layouts and props; anchors and persistent IDs retained",
     "Four small groves allow walking and reject vehicles; dense woods reject both; all grove parking areas and two lumberyards are reachable by 2x2 vehicles",

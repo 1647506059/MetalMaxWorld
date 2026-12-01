@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "activeTankVersion": "tank.fc.original.1",
+  "testsPassed": 75,
+  "creatorTypeScriptFiles": 61,
+  "nativeSceneCheckpoints": 7,
+  "nativeLoadedInputsMatchExport": true,
+  "originalPixelsMatched": true,
+  "outputFramesChecked": 12,
+  "headingsVerified": [
+    "up",
+    "right",
+    "down",
+    "left"
+  ],
+  "movementRepeatMs": 280,
+  "mapMotionRate": 0.5,
+  "worldTankSize": {
+    "width": 32,
+    "height": 32
+  },
+  "logOnlyBattleUI": true,
+  "monsterShadowsDisabled": true,
+  "targetDotsDisabled": true,
+  "victoryAutoReturn": true,
+  "generatedCandidatesWithdrawn": true,
+  "runtimeExceptions": []
+}

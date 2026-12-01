@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "version": "tank.fc.original.1",
+  "framesChecked": 12,
+  "matchesPreviousOriginalPixels": true,
+  "matchesDecodedOriginalPixels": true,
+  "noRepaint": true,
+  "sourceSha256": "dee7e4e483450aedd2bf31ec88a1bfbc7724c83fb241104d27ece17808c6d5a8"
+}

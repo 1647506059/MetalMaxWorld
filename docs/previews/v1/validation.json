@@ -1,9 +1,22 @@
 {
   "date": "2026-10-28",
   "version": "r01.playable.1",
-  "automatedTests": { "passed": 46, "failed": 0, "newGameplayTests": 10, "newCocosContractTests": 3 },
-  "logicBoundary": { "passed": true, "files": 18 },
-  "creatorDeclarations": { "version": "3.8.8", "passed": true, "projectTypeScriptFiles": 54 },
+  "automatedTests": {
+    "passed": 53,
+    "failed": 0,
+    "newGameplayTests": 12,
+    "newCocosContractTests": 5,
+    "cocosUiContractTests": 3
+  },
+  "logicBoundary": {
+    "passed": true,
+    "files": 18
+  },
+  "creatorDeclarations": {
+    "version": "3.8.8",
+    "passed": true,
+    "projectTypeScriptFiles": 54
+  },
   "projectTypecheck": true,
   "legacyPreviewRegression": true,
   "sceneSerialization": true,
@@ -13,9 +26,17 @@
     "url": "http://127.0.0.1:4210/",
     "homeRest": true,
     "randomEncounter": true,
-    "battleActionsChecked": ["Defend", "Item:repair", "Attack:main", "Attack:personal"],
+    "battleActionsChecked": [
+      "Defend",
+      "Item:repair",
+      "Attack:main",
+      "Attack:personal"
+    ],
     "outcome": "victory",
-    "returnPoint": { "x": 70, "y": 42 },
+    "returnPoint": {
+      "x": 70,
+      "y": 42
+    },
     "hp": 80,
     "sp": 91,
     "ammo": 10,
@@ -23,8 +44,38 @@
     "experience": 24,
     "graceSteps": 6,
     "saveMoveLoadRestoredPositionAndRewards": true,
-    "screenshots": ["battle.png", "exploration.png"]
+    "screenshots": [
+      "battle.png",
+      "exploration.png"
+    ]
   },
-  "creatorRuntimeVerified": false,
-  "creatorRuntimeReason": "No online Creator project instance was reported by the connected editor bridge. Static checks and engine doubles are not runtime verification."
+  "creatorRuntimeVerified": true,
+  "creatorRuntimeReason": "Native build/make and seven native game-flow checkpoints passed; actual loaded resources match the current export.",
+  "currentReview": {
+    "date": "2026-10-28",
+    "firstPlayableBundleDomHarness": true,
+    "originalPreviewDomHarness": true,
+    "creator388Declarations": true,
+    "worldTiledRendering": true,
+    "townTiledRendering": true,
+    "currentNpcRebuildPreservedFrames": true,
+    "cleanupReport": "resource-cleanup.json",
+    "deletedAssetUuidsChecked": 324,
+    "referencesToDeletedAssetUuids": 0,
+    "newManualBrowserVerification": false,
+    "manualBrowserStoppedReason": "Computer Use could not confidently determine the current Chrome URL; no further UI actions were issued.",
+    "creatorRuntimeVerified": true,
+    "creatorNativeResourceBuild": {
+      "passed": true,
+      "version": "3.8.8",
+      "platform": "windows",
+      "exitCode": 36
+    },
+    "creatorEditorUiVerified": false,
+    "nativeExeSmoke": true,
+    "nativeLoadedResourcesMatchExport": true,
+    "creatorValidationReport": "creator-validation.json"
+  },
+  "creatorRuntimeScope": "Cocos Creator 3.8.8 Windows x64 Debug EXE, native JSB game flow and Cocos UI events",
+  "creatorEditorUiVerified": false
 }

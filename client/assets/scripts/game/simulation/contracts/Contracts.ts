@@ -11,7 +11,7 @@ export interface Components {
     position: Position;
     actor: { hp: number; maxHp: number; level: number; drivingTalent: number; footTalent: number; experience?: number };
     battleUnit: BattleUnit;
-    vehicle: { sp: number; maxSp: number; mainGun: string; secondaryGun: string | null; special: string | null; chassis: string; engine: string; control: string; ammo: number };
+    vehicle: { sp: number; maxSp: number; mainGun: string; secondaryGun: string | null; special: string | null; chassis: string; engine: string; control: string; ammo: number; specialAmmo?: number };
     inventory: { items: Array<{ instanceId: string; templateId: string }>; money: number };
     driver: { actorId: string; vehicleId: string; mode: TravelMode };
 }
@@ -61,7 +61,7 @@ export type Command = PlayerCommand
 export interface DomainEvent {
     sequence: number;
     tick: number;
-    type: 'Moved' | 'Blocked' | 'TravelModeChanged' | 'Story' | 'Interaction' | 'TransitionRequested' | 'TransitionCommitted' | 'TransitionAborted' | 'BattleStarted' | 'BattleTurn' | 'BattleSettled' | 'BattleFinished' | 'Rested';
+    type: 'Moved' | 'Blocked' | 'TravelModeChanged' | 'Story' | 'Interaction' | 'TransitionRequested' | 'TransitionCommitted' | 'TransitionAborted' | 'BattleStarted' | 'BattleActionResolved' | 'BattleTurn' | 'BattleSettled' | 'BattleFinished' | 'Rested';
     data: Record<string, string | number | boolean>;
 }
 export interface CommandResult {

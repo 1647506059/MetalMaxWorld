@@ -34,7 +34,7 @@
 
 ## 像素表现与后续制作约定
 
-大地图造型以原版 16×16 小人的大头身、黑色轮廓与少色块为基准，在现有 32 px 地图上采用 2 倍最近邻显示。小尺寸优先保留黑发、蓝上身、褐色包和脚底轮廓；腕带、布标与包上的补线主要在头像、剧情近景和较大的战斗图中表达。
+大地图造型沿用 FC 小人的大头身、黑色轮廓与少色块，当前动画为 32×32 原生、64×64 工程显示，采用 2 倍最近邻缩放。小尺寸优先保留黑发、蓝上身、褐色包和脚底轮廓；腕带、布标与包上的补线主要在头像、剧情近景和较大的战斗图中表达。
 
 设定图底部是四方向外观研究，用于核对轮廓和包的位置；它不是已接入引擎的正式行走帧表。后续正式制作需保持同一个肩带方向、包的落点、发型与脚底锚点，再逐帧制作行走、待机、调查、受击及乘降动作。
 
@@ -45,8 +45,8 @@
 - `references/fc-map-characters-reference.png`：从公开像素数据解码的 FC 小人参考，供色块、比例与轮廓对照；与原创角色设计分开存放。
 - FC 像素数据参考：[MetalMaxRemake/metalmax](https://github.com/MetalMaxRemake/metalmax/tree/21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359)，数据上游致谢 AFoolLove/MetalMaxRe；原作美术为 Crea-Tech / Data East 的 FC《Metal Max》。本次没有把后续作品的角色原画当作 FC 原作参考。
 
-本轮已启动独立代理制作大地图四向行走与待机，交付位于 `animation/`，运行资产位于 `client/assets/resources/characters/hero_r01/`；实际帧数、色板、预览和验证记录以该目录清单为准。设定稿与动画资产分开保存，不改变地图、事件或人物属性。
+当前大地图四向行走与待机位于 `animation_v02/`，工程人物资源位于 `client/assets/resources/characters/animation_delivery_v02/hero/`，第一版游戏从 `client/assets/resources/gameplay/v1/` 加载同源图集。实际帧数、色板、预览和验证记录以 v02 清单为准。设定稿与动画资产分开保存。
 
 ## 动画重制 v02
 
-按用户要求以确认设定重制，当前动作基准为 `animation_v02/hero-r01.animations.json`，含出厂状态24帧、四向行走与待机8段，32px原生/64px工程版。黑发、钴蓝工装、浅内衫、褐色工靴及左髋工具包优先还原；旧 `animation/` 保留作历史。可播放 `animation_v02/hero-r01-four-directions-walk.gif`；四角色整包和离线预览位于 `art/animation_delivery/`。
+按用户要求以确认设定重制，当前动作基准为 `animation_v02/hero-r01.animations.json`，含出厂状态24帧、四向行走与待机8段，32px原生/64px工程版。黑发、钴蓝工装、浅内衫、褐色工靴及左髋工具包优先还原；被替代的旧动画与导出包已清理。可播放 `animation_v02/hero-r01-four-directions-walk.gif`；四角色整包和离线预览位于 `art/animation_delivery/`。

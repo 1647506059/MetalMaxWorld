@@ -1,6 +1,6 @@
-# 首区车辆与怪物动画留档
+# 首区车辆与怪物动画
 
-本目录留存用户确认的首车与首区敌人视觉稿所对应的第一版动画资产。外观权威来源为 `../tank-r01-approved-v01.png` 与 `../enemies-r01-approved-v01.png`，规格参照 `../../../docs/首区初车与怪物设计.md` 及 `../../../docs/首区像素美术样式规范.md`。
+当前第一版战车按用户最新要求直接使用 [FC 原版初始坦克像素](tank_fc_original/README.md)，六种首区怪物使用 v02。生成版战车 v05、v04 及旧确认图保留为历史参照；怪物继续以 `../enemies-r01-approved-v01.png` 为造型依据。资源规格参照 `../../../docs/首区像素美术样式规范.md`。
 
 ## 目录
 
@@ -8,22 +8,23 @@
 
 | 资产 | 项目留档 | 客户端副本 |
 | --- | --- | --- |
-| 归途首车 | [tank_r01](tank_r01/README.md) | `client/assets/resources/vehicles/tank_r01/` |
-| 首区六种怪物 | [monsters_r01](monsters_r01/README.md) | `client/assets/resources/monsters/region01/` |
+| FC 原版初始坦克 | [tank_fc_original](tank_fc_original/README.md) | `client/assets/resources/vehicles/tank_fc_original/` |
+| 首区六种怪物 v02 | [monsters_r01_v02](monsters_r01_v02/README.md) | `client/assets/resources/monsters/region01_v02/` |
 
-这里保存逐帧原图、图集、帧时元数据、预览、生成／绘制源脚本和验证摘要。客户端目录只放游戏可导入的透明图集、元数据和实际需要的帧文件；不接入战斗或场景逻辑。
+这里保存 `source-sheets/` 生成源图、逐帧原图、图集、帧时元数据、预览、构建脚本和验证摘要。客户端第一版由 `assets/resources/gameplay/v1/` 加载导出后的资源；本目录不持有战斗或场景逻辑。
 
 ## 尺寸与风格
 
 - 全部帧使用透明背景与硬边像素，运行时以整数倍最近邻缩放。
-- 首车地图图以 32×32 原生画布为基准；保留用户图中的履带、轮组、米白补板、主炮及初始空副炮座。
+- 当前首车直接解码原版16×16地图图与24×24战斗图，整数倍放进既有工程画布；地图使用原版两帧切换，不叠加生成版履带纹理算法。当前初始武器配置继续保留。
 - 怪物采用战斗图画布并保持大小级差；敌人整体朝向右侧，动画稳定脚底和车体接地。
-- 六种怪物和首车造型不得从已确认设计偏离。动画动作不能改变模型身份或装备状态。
+- 六种怪物不得从已确认设计偏离；首车以原版像素为当前外观基准。动画动作不能改变模型身份或装备状态。
 
-具体帧尺寸、动作名称、时长、锚点和本轮未包含的动作以各分目录 README 与 JSON 为准。本版动画完成后在下方更新汇总状态。
+具体帧尺寸、动作名称、时长、锚点和未包含的动作以各分目录 README 与 JSON 为准。
 
 ## 第一版状态
 
-- 归途首车：已完成四向地图待机／行驶循环、朝左战斗侧视待机／主炮开火后坐和独立炮口火光层；验证记录见 [tank_r01/validation.json](tank_r01/validation.json)。打包档为 [tank-r01-animation-v01.zip](tank_r01/tank-r01-animation-v01.zip)。
-- 首区六种怪物：母版逐像素取自用户确认的设计板，已完成透明底 idle／attack 帧、图集、GIF 预览和客户端副本；验证记录见 [monsters_r01/validation.json](monsters_r01/validation.json)，正式包为 [monsters-r01-animation-v01.zip](monsters_r01/monsters_r01-animation-v01.zip)。早期几何简化草稿保存在子目录中，未采用、未进入客户端或正式包。动作受单张参考立绘限制，尚无受击／死亡动画。
-- 首区六种怪物重绘 v02：[重绘动画档案](monsters_r01_v02/README.md)；每只含待机 A/B、攻击起势/动作四帧，不含任何飞行物或射出物。可直接打开[交互预览页](monsters_r01_v02/preview.html)。原稿、透明帧、GIF、图集及版本说明均单独留档，客户端候选资源位于 `client/assets/resources/monsters/region01_v02/`；[v02 打包档](monsters_r01_v02/monsters-r01-v02-redesign.zip)，v01 仍保留。
+- 当前首车：FC 原版地图四向各2帧，原版战斗侧视加整体位移后坐，共12张工程帧、10段动作。源像素身份检查通过，已切换游戏导出入口。[预览](tank_fc_original/preview.html) · [资源包](../../../exports/tank-fc-original.zip)。
+- 历史首车 v05：此前参考 FC 初始轻坦生成的四向与战斗动画，现已由上面的原版像素替换，保留作版本对照。[交互预览](tank_r01_v05/preview.html) · [历史资源包](../../../exports/tank-r01-v05.zip)。
+- 归途首车 v04：按确认稿的橄榄绿／米白补板造型制作；地图四向统一俯视，窄履带循环；战斗独立侧视。共 20 张姿势、10 段动作，仅初始主炮配置。查看[交互预览](tank_r01_v04/preview.html)、[验证记录](tank_r01_v04/validation.json)与[当前打包档](../../../exports/tank-r01-v04.zip)。新造型待用户评审；炮口火光、弹道、受击和死亡动画待制作。v02、v03 留作历史版本。
+- 首区六种怪物 v02：每只含待机 A/B、攻击起势/动作四帧，不含飞行物或射出物。查看[交互预览](monsters_r01_v02/preview.html)与[v02 打包档](monsters_r01_v02/monsters-r01-v02-redesign.zip)。首版使用待机动画显示回合结果，完整攻击演出、受击和死亡表现待接入。

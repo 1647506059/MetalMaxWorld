@@ -1,113 +1,232 @@
-import { _decorator, Color, Component, Graphics, Label, Layers, Node, Rect, Sprite, SpriteFrame, UITransform } from 'cc';
+import { _decorator, AudioSource, BlockInputEvents, Color, Component, Graphics, Label, LabelOutline, Layers, Node, Rect, Sprite, SpriteFrame, UITransform } from 'cc';
 import type { GameApplication } from '../../application/GameApplication';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
-import { animationFrame } from '../../infrastructure/cocos/V1Resources';
 import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import type { BattleAction } from '../../simulation/contracts/BattleContracts';
-import { enemies } from '../../content/definitions/BattleDefinition';
+import { BattlePlayback } from '../shared/BattlePlayback';
+import { battleLog } from '../shared/BattleLog';
+import { BattleMenu } from '../shared/BattleMenu';
+import { battleEnemySlot, battleRegion, composeBattleScene } from '../shared/BattleScene';
+import type { BattleShape } from '../shared/BattleScene';
 const { ccclass } = _decorator;
+const color = (hex: string, alpha = 1): Color => new Color(parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16), Math.round(alpha * 255));
 
-/** Read-only projection plus command buttons; no damage/rewards in animation callbacks. */
+/** Cocos host for a shared battlefield and presentation-only action queue. */
 @ccclass('R01BattlePresenter')
 export class BattlePresenter extends Component {
     private app!: GameApplication;
     private assets!: V1Resources;
     private root!: Node;
+    private stage!: Node;
     private title!: Label;
     private status!: Label;
     private log!: Label;
-    private party!: Node;
-    private enemies: Node[] = [];
-    private enemyLabels: Label[] = [];
+    private caption!: Label;
+    private commandHeading!: Label;
+    private context!: Label;
+    private menu = new BattleMenu();
+    private menuIds: string[] = [];
     private controls: Node[] = [];
+    private available: boolean[] = [];
     private finish!: Node;
-    private off: (() => void) | null = null;
     private frames = new Map<string, SpriteFrame>();
+    private sprites: Node[] = [];
+    private texts: Label[] = [];
+    private targets: Node[] = [];
+    private background!: Node;
+    private under!: Graphics;
+    private over!: Graphics;
+    private panel!: Graphics;
+    private off: (() => void) | null = null;
     private clock = 0;
-    private attackedAt = -1000;
     private target = '';
     private error = '';
+    private playback = new BattlePlayback();
+    private showingEncounter = false;
+    private audio: AudioSource | null = null;
+
     bind(app: GameApplication, assets: V1Resources): void {
-        this.app = app; this.assets = assets;
-        this.root = new Node('BattleOverlay'); this.root.layer = Layers.Enum.UI_2D; this.node.addChild(this.root);
-        const background = this.root.addComponent(Graphics); background.fillColor = new Color(26, 42, 30, 255);
-        background.rect(-640, -295, 1280, 590); background.fill();
-        this.title = this.label('BattleTitle', 0, 265, 1100, 30, 22);
-        this.party = this.sprite('Party', 365, 90, 288, 192);
-        for (let i = 0; i < 3; i++) {
-            const node = this.sprite(`Enemy${i}`, -450 + i * 210, 90, 180, 150);
-            node.on(Node.EventType.TOUCH_END, () => {
-                const units = this.app.snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
-                const unit = units[i]?.components.battleUnit; if (unit && unit.hp > 0) this.target = unit.unitId;
-            });
-            this.enemies.push(node); this.enemyLabels.push(this.label(`EnemyStatus${i}`, -450 + i * 210, -15, 210, 48, 15));
+        this.clearView(); this.app = app; this.assets = assets;
+        this.root = this.nodeAt(this.node, 'BattleOverlay', 0, 0, 1280, 720);
+        this.root.addComponent(BlockInputEvents);
+        this.panel = this.root.addComponent(Graphics);
+        this.title = this.label(this.root, 'BattleTitle', -185, 331, 750, 34, 22);
+        this.stage = this.nodeAt(this.root, 'Battlefield', 0, 83, 960, 400);
+        this.background = this.nodeAt(this.stage, 'RegionBackground', 0, 0, 960, 400);
+        this.background.addComponent(Sprite).sizeMode = Sprite.SizeMode.CUSTOM;
+        this.under = this.nodeAt(this.stage, 'GroundShadows', 0, 0, 960, 400).addComponent(Graphics);
+        for (let i = 0; i < 9; i++) {
+            const node = this.nodeAt(this.stage, `BattleSprite${i}`, 0, 0, 1, 1);
+            node.addComponent(Sprite).sizeMode = Sprite.SizeMode.CUSTOM; this.sprites.push(node);
         }
-        this.status = this.label('PartyStatus', 340, -40, 480, 48, 16);
-        this.log = this.label('BattleLog', 0, -140, 1100, 110, 15);
-        const button = (name: string, x: number, action: () => void): Node => {
-            const label = this.label(name, x, -250, 155, 38, 18); label.string = `[${name}]`;
+        this.over = this.nodeAt(this.stage, 'ProjectilesAndMeters', 0, 0, 960, 400).addComponent(Graphics);
+        for (let i = 0; i < 18; i++) this.texts.push(this.label(this.stage, `BattleText${i}`, 0, 0, 330, 36, 16));
+        for (let i = 0; i < 3; i++) {
+            const node = this.nodeAt(this.stage, `Enemy${i}`, 0, 0, 180, 132);
+            node.on(Node.EventType.TOUCH_END, () => {
+                const units = app.snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
+                const unit = units[i]?.components.battleUnit;
+                if (unit) this.choose(`enemy:${unit.unitId}`);
+            }); this.targets.push(node);
+        }
+        this.caption = this.label(this.root, 'BattleCaption', 0, -130, 1160, 22, 17);
+        this.commandHeading = this.label(this.root, 'CommandHeading', -440, -163, 290, 28, 19);
+        this.label(this.root, 'InformationHeading', 166, -163, 820, 28, 19).string = '信息 / 行动记录';
+        this.status = this.label(this.root, 'InformationStatus', 166, -205, 816, 46, 18);
+        this.context = this.label(this.root, 'MenuContext', 166, -243, 816, 28, 18);
+        this.log = this.label(this.root, 'BattleLog', 166, -299, 816, 76, 18);
+        this.context.horizontalAlign = 0;
+        this.status.horizontalAlign = this.log.horizontalAlign = 0;
+        this.status.verticalAlign = this.log.verticalAlign = 0;
+        const button = (name: string, x: number, y: number, width: number, action: () => void): Node => {
+            const label = this.label(this.root, name, x, y, width, 38, 20); label.string = `[${name}]`;
             label.node.on(Node.EventType.TOUCH_END, action); return label.node;
         };
-        for (const [label, action] of [
-            ['主炮', () => this.action({ type: 'Attack', targetId: this.target, weapon: 'main' })],
-            ['个人武器', () => this.action({ type: 'Attack', targetId: this.target, weapon: 'personal' })],
-            ['防御', () => this.action({ type: 'Defend' })],
-            ['应急包', () => this.action({ type: 'Item', itemId: 'heal' })],
-            ['维修包', () => this.action({ type: 'Item', itemId: 'repair' })],
-            ['逃跑', () => this.action({ type: 'Flee' })],
-        ] as Array<[string, () => void]>) this.controls.push(button(label, -480 + this.controls.length * 190, action));
-        this.finish = button('返回地图', 0, () => { const battle = app.snapshot.battle; if (battle) app.send({ type: 'FinishBattle', battleId: battle.id }); });
-        this.off = app.subscribe((_, events) => {
-            if (events.some(e => e.type === 'BattleTurn' && e.data.mainFired)) this.attackedAt = this.clock;
-            if (events.some(e => e.type === 'BattleStarted')) { this.attackedAt = -1000; this.error = ''; }
-        });
+        const speed = button('演出速度', 340, 332, 130, () => {
+            this.playback.speed = this.playback.speed === 4 ? 1 : this.playback.speed * 2;
+            speed.getComponent(Label)!.string = `[速度 ${this.playback.speed}×]`;
+        }); speed.getComponent(Label)!.string = '[速度 1×]';
+        button('跳过演出', 490, 332, 150, () => { this.playback.skip(); this.project(); });
+        const sound = button('音效', 340, 299, 130, () => { this.playback.sound = !this.playback.sound; sound.getComponent(Label)!.string = this.playback.sound ? '[音效 开]' : '[音效 关]'; });
+        sound.getComponent(Label)!.string = '[音效 开]';
+        const motion = button('闪烁', 490, 299, 150, () => { this.playback.reducedMotion = !this.playback.reducedMotion; motion.getComponent(Label)!.string = this.playback.reducedMotion ? '[闪烁 关]' : '[闪烁 开]'; });
+        motion.getComponent(Label)!.string = '[闪烁 开]';
+        for (let i = 0; i < 6; i++) {
+            this.controls.push(button(`Menu${i}`, -515 + i % 2 * 150, -210 - Math.floor(i / 2) * 48, 144,
+                () => { if (this.available[i]) this.choose(this.menuIds[i]); }));
+        }
+        this.finish = button('结束战斗，返回地图', -440, -252, 300, () => this.finishBattle());
+        if (assets.sounds && AudioSource) this.audio = this.root.addComponent(AudioSource);
+        this.playback.observe(app.snapshot);
+        this.off = app.subscribe((snapshot, events) => { this.playback.observe(snapshot, events); this.project(); });
+        this.project();
     }
-    private label(name: string, x: number, y: number, w: number, h: number, size: number): Label {
-        const node = new Node(name); node.layer = Layers.Enum.UI_2D; this.root.addChild(node); node.setPosition(x, y);
-        node.addComponent(UITransform).setContentSize(w, h);
-        const label = node.addComponent(Label); label.fontSize = size; label.lineHeight = size + 5; return label;
+    private nodeAt(parent: Node, name: string, x: number, y: number, w: number, h: number): Node {
+        const node = new Node(name); node.layer = Layers.Enum.UI_2D; parent.addChild(node); node.setPosition(x, y);
+        node.addComponent(UITransform).setContentSize(w, h); return node;
     }
-    private sprite(name: string, x: number, y: number, w: number, h: number): Node {
-        const node = new Node(name); node.layer = Layers.Enum.UI_2D; this.root.addChild(node); node.setPosition(x, y);
-        node.addComponent(UITransform).setContentSize(w, h); node.addComponent(Sprite).sizeMode = Sprite.SizeMode.CUSTOM; return node;
+    private label(parent: Node, name: string, x: number, y: number, w: number, h: number, size: number): Label {
+        const node = this.nodeAt(parent, name, x, y, w, h), label = node.addComponent(Label);
+        label.fontSize = size; label.lineHeight = size + 5; label.color = color('#eee1ba');
+        label.overflow = Label.Overflow.CLAMP; label.enableWrapText = true;
+        node.getComponent(UITransform)!.setContentSize(w, h);
+        label.horizontalAlign = 1; label.verticalAlign = 1;
+        if (LabelOutline) { const outline = node.addComponent(LabelOutline); outline.color = color('#101b16'); outline.width = 2; }
+        return label;
     }
     private setFrame(node: Node, texture: string, r: FrameRect): void {
-        const key = `${texture}.${r.x}.${r.y}.${r.w}.${r.h}`;
-        let frame = this.frames.get(key);
-        if (!frame) { frame = new SpriteFrame(); frame.texture = this.assets.textures[texture]; frame.rect = new Rect(r.x, r.y, r.w, r.h); this.frames.set(key, frame); }
+        const key = `${texture}.${r.x}.${r.y}.${r.w}.${r.h}`; let frame = this.frames.get(key);
+        if (!frame) { frame = new SpriteFrame(); frame.packable = false; frame.texture = this.assets.textures[texture]; frame.rect = new Rect(r.x, r.y, r.w, r.h); this.frames.set(key, frame); }
         node.getComponent(Sprite)!.spriteFrame = frame;
     }
+    private shapes(graphics: Graphics, shapes: BattleShape[]): void {
+        graphics.clear(); for (const r of shapes) { graphics.fillColor = color(r.color, r.alpha); graphics.rect(r.x - 480, 200 - r.y - r.h, r.w, r.h); graphics.fill(); }
+    }
     private action(action: BattleAction): void {
-        const battle = this.app.snapshot.battle; if (!battle) return;
+        const battle = this.app.snapshot.battle; if (!battle || battle.phase !== 'command' || this.playback.busy) return;
         const result = this.app.send({ type: 'BattleAction', battleId: battle.id, action });
-        this.error = result.ok ? '' : result.error || '命令失败';
+        this.error = result.ok ? '' : result.error || '命令失败'; this.project();
+    }
+    private choose(id: string): void {
+        const s = this.app.snapshot;
+        const action = this.menu.choose(id, s, s.battle?.phase === 'command' && !this.playback.busy);
+        this.target = this.menu.target;
+        if (action) this.action(action); else this.project();
+    }
+    private finishBattle(): void {
+        const battle = this.app.snapshot.battle;
+        if (!battle || battle.phase !== 'result' || this.playback.busy) return;
+        const result = this.app.send({ type: 'FinishBattle', battleId: battle.id });
+        this.error = result.ok ? '' : result.error || '返回地图失败'; this.project();
     }
     update(dt: number): void {
-        if (!this.app) return; this.clock += Math.min(dt, 0.1) * 1000;
-        const s = this.app.snapshot, battle = s.battle;
-        this.root.active = !!battle; if (!battle) return;
-        this.controls.forEach(n => { n.active = battle.phase === 'command'; }); this.finish.active = battle.phase === 'result';
+        if (!this.app) return;
+        const ms = Math.min(dt, .1) * 1000; this.clock += ms; this.playback.advance(ms);
+        for (const sound of this.playback.takeSounds()) if (this.assets.sounds?.[sound]) this.audio?.playOneShot(this.assets.sounds[sound], .45);
+        if (this.playback.victoryReady) this.finishBattle();
+        this.project();
+    }
+    private project(): void {
+        const s = this.app.snapshot, battle = s.battle; this.root.active = !!battle; if (!battle) return;
+        this.menu.observe(s);
+        if (this.playback.encounterActive) {
+            this.showingEncounter = true;
+            this.root.children.forEach(node => { node.active = false; });
+            this.panel.clear();
+            this.panel.fillColor = color(this.playback.encounterFlashColor, this.playback.encounterFlashAlpha);
+            this.panel.rect(-640, -360, 1280, 720); this.panel.fill();
+            return;
+        }
+        if (this.showingEncounter) { this.root.children.forEach(node => { node.active = true; }); this.showingEncounter = false; }
+        // Native Graphics initializes its render model after bind(). Refresh
+        // static panels here as well, so first-load paths do not lose the mesh.
+        this.panel.clear();
+        this.panel.fillColor = color('#080b0b'); this.panel.rect(-640, -360, 1280, 720); this.panel.fill();
+        // Two inset metal frames, following the original command / information layout.
+        for (const [x, width] of [[-600, 320], [-268, 868]]) {
+            this.panel.fillColor = color('#c1c4ca'); this.panel.rect(x, -344, width, 202); this.panel.fill();
+            this.panel.fillColor = color('#484e57'); this.panel.rect(x + 3, -341, width - 6, 196); this.panel.fill();
+            this.panel.fillColor = color('#e0e1db'); this.panel.rect(x + 6, -338, width - 12, 190); this.panel.fill();
+            this.panel.fillColor = color('#080b0b'); this.panel.rect(x + 9, -335, width - 18, 184); this.panel.fill();
+            this.panel.fillColor = color('#626973'); this.panel.rect(x + 12, -181, width - 24, 1); this.panel.fill();
+            for (const dx of [3, width - 7]) for (const y of [-340, -149]) {
+                this.panel.fillColor = color('#303740'); this.panel.rect(x + dx, y, 4, 4); this.panel.fill();
+            }
+        }
+        const busy = this.playback.busy, ready = battle.phase === 'command' && !busy;
+        this.finish.active = battle.phase === 'result' && !busy;
         const units = s.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy').map(e => e.components.battleUnit!);
-        if (!units.some(u => u.unitId === this.target && u.hp > 0)) this.target = units.find(u => u.hp > 0)?.unitId || '';
-        this.title.string = battle.phase === 'command' ? `第 ${battle.round + 1} 回合 · 点击敌人选择目标` : ({ victory: '胜利', defeat: '战败', fled: '已脱离' }[battle.outcome!] || '');
-        units.forEach((unit, i) => {
-            const node = this.enemies[i]; node.active = unit.hp > 0;
-            const m = this.assets.monsters.monsters.find(m => m.id === enemies[unit.definitionId].spriteId)!;
-            const r = m.frames[Math.floor(this.clock / 340) % 2].rect;
-            node.getComponent(UITransform)!.setContentSize(r.width, r.height);
-            this.setFrame(node, 'monsters-atlas', { x: r.x, y: r.y, w: r.width, h: r.height });
-            this.enemyLabels[i].string = `${unit.unitId === this.target ? '▶ ' : ''}${unit.name}\nHP ${unit.hp}/${unit.maxHp}`;
+        if (!units.some(u => u.unitId === this.target && u.hp > 0)) this.target = '';
+        const region = this.assets.battle?.backgrounds[battleRegion(battle.backgroundKey)]?.name || '锈河地区';
+        this.title.string = busy ? `${region} · 第 ${Math.max(1, battle.round)} 回合 · 演出中` : battle.phase === 'command' ? `${region} · 第 ${battle.round + 1} 回合 · 选择行动` : ({ victory: '战斗胜利', defeat: '战斗失败', fled: '成功脱离' }[battle.outcome!] || '');
+        this.caption.string = this.error || (busy ? this.playback.intro > 0 ? '战车驶入战场…' : '行动演出中…' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择左侧目标，或直接点击要攻击的敌人。' : '选择战斗指令。' : battle.outcome === 'victory' ? `奖励已结算，${this.playback.returnSeconds}秒后返回大地图，也可立即返回。` : '战斗已结算，确认后返回地图。');
+        const draw = composeBattleScene(this.assets, s, this.playback, this.clock, this.target);
+        const background = draw.sprites.find(sprite => sprite.texture === 'battle-backgrounds'); this.background.active = !!background;
+        if (background) this.setFrame(this.background, background.texture, background.frame);
+        this.shapes(this.under, draw.under); this.shapes(this.over, draw.over);
+        const sprites = draw.sprites.filter(sprite => sprite !== background);
+        this.sprites.forEach((node, i) => {
+            const sprite = sprites[i]; node.active = !!sprite; if (!sprite) return;
+            this.setFrame(node, sprite.texture, sprite.frame); node.getComponent(Sprite)!.color = new Color(255, 255, 255, Math.round(sprite.alpha * 255));
+            node.getComponent(UITransform)!.setContentSize(sprite.w, sprite.h); node.setPosition(sprite.x + sprite.w / 2 - 480, 200 - sprite.y - sprite.h / 2);
         });
-        for (let i = units.length; i < this.enemies.length; i++) { this.enemies[i].active = false; this.enemyLabels[i].string = ''; }
+        this.texts.forEach((label, i) => {
+            const t = draw.texts[i]; label.node.active = !!t; if (!t) return;
+            label.string = t.text; label.fontSize = t.size; label.lineHeight = t.size + 5; label.color = color(t.color); label.node.setPosition(t.x - 480, 200 - t.y + t.size / 3);
+        });
+        this.targets.forEach((node, i) => {
+            node.active = ready && this.menu.page === 'targets' && i < units.length && units[i].hp > 0;
+            const slot = battleEnemySlot(units.length, i); node.setPosition(slot.x - 480, 200 - slot.y + 66);
+        });
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
-        const driving = hero.driver!.mode === 'drive';
-        this.party.getComponent(UITransform)!.setContentSize(driving ? 288 : 128, driving ? 192 : 128);
-        const clip = this.clock - this.attackedAt < 440 ? 'battle.left.fire' : 'battle.left.idle';
-        this.setFrame(this.party, driving ? 'tank-battle-atlas' : 'hero-atlas', driving ? animationFrame(this.assets.tank, clip, Math.max(0, this.clock - this.attackedAt)) : animationFrame(this.assets.hero, 'escape.left.idle', this.clock));
         const items = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!.items;
-        this.status.string = `HP ${hero.actor!.hp}/${hero.actor!.maxHp}　SP ${tank.sp}/${tank.maxSp}\n主炮 ${tank.ammo} 发　应急包${items.filter(i => i.templateId === 'item.heal').length}　维修包${items.filter(i => i.templateId === 'item.repair').length}`;
-        this.log.string = this.error || battle.log.slice(-5).join('\n');
+        const driving = this.playback.mode === 'drive';
+        const menu = this.menu.view(s, ready);
+        this.commandHeading.string = battle.phase === 'result' && !busy ? '战斗结算' : menu.heading;
+        this.context.string = battle.phase === 'command' && !busy ? menu.context : '';
+        this.available = menu.entries.map(e => e.enabled);
+        this.menuIds = menu.entries.map(e => e.id);
+        this.controls.forEach((node, i) => { node.active = false; node.name = `Menu${i}`; });
+        this.controls.forEach((node, i) => {
+            const entry = menu.entries[i]; node.active = !!entry && (battle.phase === 'command' || busy); if (!entry) return;
+            const targets = this.menu.page === 'targets';
+            node.setPosition(targets ? -440 : -515 + i % 2 * 150, targets ? -202 - i * 38 : -210 - Math.floor(i / 2) * 48);
+            node.getComponent(UITransform)!.setContentSize(targets ? 288 : 144, targets ? 32 : 38);
+            node.getComponent(Label)!.fontSize = targets ? 18 : 20;
+            node.getComponent(Label)!.lineHeight = targets ? 23 : 25;
+            node.name = entry.label; node.getComponent(Label)!.string = ` ${entry.label}`;
+            node.getComponent(Label)!.color = color(entry.enabled ? '#fff2cc' : '#69716e');
+        });
+        this.status.string = `主角 HP ${this.playback.hp}/${hero.actor!.maxHp}${driving ? `　归途 SP ${this.playback.sp}/${tank.maxSp}` : '　徒步中'}\n主炮 ${tank.ammo} 发　应急包 ${items.filter(i => i.templateId === 'item.heal').length}　维修包 ${items.filter(i => i.templateId === 'item.repair').length}`;
+        this.log.string = this.error || battleLog(s, this.playback, this.target);
     }
-    onDestroy(): void { this.off?.(); this.frames.forEach(f => f.destroy()); }
+    private clearView(): void {
+        this.off?.(); this.off = null; this.audio?.stop(); this.audio = null;
+        if (this.root?.isValid) { this.root.active = false; this.root.destroy(); }
+        this.frames.forEach(f => f.destroy()); this.frames.clear(); this.sprites = []; this.texts = []; this.targets = []; this.controls = []; this.available = [];
+        this.playback = new BattlePlayback(); this.showingEncounter = false; this.target = ''; this.error = '';
+        this.menu = new BattleMenu(); this.menuIds = [];
+    }
+    onDestroy(): void { this.clearView(); }
 }

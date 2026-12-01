@@ -30,11 +30,15 @@ function build() {
     const world = { id: 'r01_world', sceneKey: 'World_R01', title: '锈河地区', width: bounds.width,
         height: bounds.height, tileSize: 32, originX: bounds.x, originY: bounds.y,
         vehicleFootprint: 2, contentVersion: manifest.version + '.playable.1', walk, drive,
-        spawns: manifest.spawns, portals: manifest.portals, objects, safeZones: manifest.safeZones,
-        encounterRules: { minSteps: 8, chance: 0.22, graceSteps: 6 },
-        encounterZones: [...manifest.encounterZones.map(z => ({ ...z, enabled: true })),
+        spawns: manifest.spawns, portals: manifest.portals, objects,
+        // Retire the first-home road exemption. Future special areas must opt in explicitly.
+        safeZones: (manifest.safeZones || []).filter(z => z.excludeRandomEncounters === true && z.reason !== 'first-home-route'),
+        encounterRules: { minSteps: 8, maxSteps: 24, chance: 0.22, graceSteps: 6 },
+        // Roads and wilderness share a world-wide fallback; specialized tables take priority.
+        encounterZones: [...manifest.encounterZones.map(z => ({ ...z, enabled: true,
+            unlockFlag: z.unlockFlag === 'R01_HOME' ? undefined : z.unlockFlag })),
             { id: 'zone.r01.outer', ...bounds, tableId: 'encounter.r01.wilderness',
-                backgroundKey: 'battle.bg.r01.wilderness', enabled: true, unlockFlag: 'R01_HOME' }],
+                backgroundKey: 'battle.bg.r01.wilderness', enabled: true }],
     };
     const townDir = path.join(root, 'assets/maps/r01_fc');
     const town = read(path.join(townDir, 'r01_town.logic.json'));
@@ -59,12 +63,20 @@ function publish() {
         'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01.png',
         'hero-atlas.png': 'art/characters/hero_r01/animation_v02/hero-r01-atlas.png',
         'hero-animations.json': 'art/characters/hero_r01/animation_v02/hero-r01.animations.json',
-        'tank-map-atlas.png': 'art/region01_design/animations/tank_r01_v02/tank-r01-v02-map-atlas.png',
-        'tank-battle-atlas.png': 'art/region01_design/animations/tank_r01_v02/tank-r01-v02-battle-atlas.png',
-        'tank-animations.json': 'art/region01_design/animations/tank_r01_v02/tank-r01-v02.animations.json',
+        'tank-map-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-original-map-atlas.png',
+        'tank-battle-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-original-battle-atlas.png',
+        'tank-animations.json': 'art/region01_design/animations/tank_fc_original/tank-fc-original.animations.json',
         'monsters-atlas.png': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png',
         'monsters-animations.json': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json',
+        'battle-backgrounds.png': 'art/battle_r01_v01/battle-backgrounds.png',
+        'battle-data.json': 'art/battle_r01_v01/battle-data.json',
+        'battle-effects.png': 'art/fc_combat/effects/fc-effects-atlas.png',
+        'battle-encounter.mp3': 'art/fc_combat/audio/encounter.mp3',
+        'battle-cannon-original.wav': 'art/fc_combat/audio/cannon-fire-original.wav',
+        'battle-cannon-impact-original.wav': 'art/fc_combat/audio/cannon-impact-original.wav',
     };
+    for (const name of ['shot', 'enemy', 'impact', 'guard', 'heal', 'escape', 'victory', 'defeat'])
+        files[`battle-${name}.wav`] = `art/battle_r01_v01/battle-${name}.wav`;
     for (const [dest, src] of Object.entries(files)) fs.copyFileSync(path.join(project, src), path.join(output, dest));
     fs.writeFileSync(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
         world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'overworld_fc', town: 'wasteland_r01' },

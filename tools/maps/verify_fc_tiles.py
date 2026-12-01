@@ -1,11 +1,14 @@
 """Inspect exported PNGs, not just source recipes: grid, palette and logic identity."""
 import json
+import importlib.util
 from pathlib import Path
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[2]
 ART=ROOT/'art/region01_fc'
 ASSETS=ROOT/'client/assets/maps/r01_fc'
+spec=importlib.util.spec_from_file_location('r01_map_export',Path(__file__).with_name('build_region01.py'))
+base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 
 
 def main():
@@ -24,20 +27,20 @@ def main():
             for x in range(32):
                 assert runtime.getpixel((x,y))==native.getpixel((x//2,y//2)),name+' subpixel detail'
                 assert atlas.getpixel((left+x,top+y))==runtime.getpixel((x,y)),name+' atlas packing mismatch'
-    for map_id in ['r01_world','r01_town']:
-        original=json.loads((ROOT/'client/assets/maps/r01_authored'/(map_id+'.logic.json')).read_text(encoding='utf-8'))
-        current=json.loads((ASSETS/(map_id+'.logic.json')).read_text(encoding='utf-8'))
-        for field in ['id','sceneKey','width','height','tileSize','walk','drive','spawns','portals','objects','encounterZones']:
-            assert original[field]==current[field],map_id+' gameplay changed: '+field
-        view=json.loads((ASSETS/(map_id+'.view.json')).read_text(encoding='utf-8'))
-        assert view['atlas']=='assets/maps/r01_fc/wasteland_r01.png'
+    base.ASSETS=ASSETS
+    source=json.loads((ASSETS/'Town_RustRiver.tmj').read_text(encoding='utf-8'))
+    logic,view,events,_=base.export_map(source,ts)
+    for suffix,expected in [('logic',logic),('view',view),('events',events)]:
+        current=json.loads((ASSETS/f'r01_town.{suffix}.json').read_text(encoding='utf-8'))
+        assert current==expected,'Town export differs from current TMJ/TSJ: '+suffix
+    assert view['atlas']=='assets/maps/r01_fc/wasteland_r01.png'
     result={'passed':True,'tiles':ts['tilecount'],'checks':[
         'Every native PNG is 16x16; every runtime PNG is an exact 2x pixel-block publication',
         'All tile PNGs use only the 16-color art palette plus transparent alpha',
         'Alpha values are binary 0/255, without soft edges',
         'Every packed atlas pixel matches its individual runtime tile',
-        'World and town gameplay arrays, portals, spawns and events equal the authored map',
-        'View manifests reference the separate FC atlas directory']}
+        'Town logic, view and events equal exports computed from current TMJ and TSJ',
+        'Town view manifest references the FC atlas directory']}
     (ART/'export-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

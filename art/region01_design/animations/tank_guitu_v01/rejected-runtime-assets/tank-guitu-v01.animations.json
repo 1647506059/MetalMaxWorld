@@ -1,0 +1,475 @@
+{
+  "id": "tank_r01",
+  "version": "tank.guitu.design-v01.1",
+  "equipment": "initial_main_cannon_only",
+  "logicalFootprint": [
+    2,
+    2
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": {
+    "up.drive.0": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 1,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.drive.0.png",
+      "nativeFile": "frames/native/up.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "f617d91574e82f06f6b4bae4e35a9eac4dea3a51b0d3cda749eea8425d96a9c4"
+    },
+    "up.drive.1": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 70,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 35,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.drive.1.png",
+      "nativeFile": "frames/native/up.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "d4de41561f8dfcaca9ba5427de765339d598411b9bfc0654835635b048a19f1f"
+    },
+    "right.drive.0": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 138,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 69,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.drive.0.png",
+      "nativeFile": "frames/native/right.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "b9ccddce7398f1c75ea5b7fe31389f6f590c658ef16184f6fa395e5158abd2c2"
+    },
+    "right.drive.1": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 206,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 103,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.drive.1.png",
+      "nativeFile": "frames/native/right.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "18f96f3301148513cf5f1fc905200107bcae1823f1b9753fadb5a2a9f06880fa"
+    },
+    "down.drive.0": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 2,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 1,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.drive.0.png",
+      "nativeFile": "frames/native/down.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "e20dc5251368f9f3d1592127d02f0c78bffd7922fddd6e328bc0c7fd2fdcc404"
+    },
+    "down.drive.1": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 70,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 35,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.drive.1.png",
+      "nativeFile": "frames/native/down.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "069576529625538c55246016d2d85ce5316a78c501e20a163d165d76e203d912"
+    },
+    "left.drive.0": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 138,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 69,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.drive.0.png",
+      "nativeFile": "frames/native/left.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "6560a9bde7c28e73444fdecb9741535d9ff0dcb93088ed2ede89383a91279b85"
+    },
+    "left.drive.1": {
+      "atlas": "tank-guitu-v01-map-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-map-atlas-native.png",
+      "frame": {
+        "x": 206,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 103,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.drive.1.png",
+      "nativeFile": "frames/native/left.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "be47919dcbe0b3bed4a735e833b58a67891181dade6514845ac03d7a28a651c9"
+    },
+    "battle.left.fire.0": {
+      "atlas": "tank-guitu-v01-battle-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-battle-atlas-native.png",
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 192,
+        "h": 128
+      },
+      "nativeFrame": {
+        "x": 1,
+        "y": 1,
+        "w": 96,
+        "h": 64
+      },
+      "file": "frames/x2/battle.left.fire.0.png",
+      "nativeFile": "frames/native/battle.left.fire.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "cbdd8aa03491600222a403cd1beb46e1bda0f49f4050cc86d227b5402a371d9f"
+    },
+    "battle.left.fire.1": {
+      "atlas": "tank-guitu-v01-battle-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-battle-atlas-native.png",
+      "frame": {
+        "x": 198,
+        "y": 2,
+        "w": 192,
+        "h": 128
+      },
+      "nativeFrame": {
+        "x": 99,
+        "y": 1,
+        "w": 96,
+        "h": 64
+      },
+      "file": "frames/x2/battle.left.fire.1.png",
+      "nativeFile": "frames/native/battle.left.fire.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "14d4b2928a664be935077f7aab3b6bf9fbd740b75818f942d6d8c09f39e9300e"
+    },
+    "battle.left.fire.2": {
+      "atlas": "tank-guitu-v01-battle-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-battle-atlas-native.png",
+      "frame": {
+        "x": 394,
+        "y": 2,
+        "w": 192,
+        "h": 128
+      },
+      "nativeFrame": {
+        "x": 197,
+        "y": 1,
+        "w": 96,
+        "h": 64
+      },
+      "file": "frames/x2/battle.left.fire.2.png",
+      "nativeFile": "frames/native/battle.left.fire.2.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "41929402f1837ec626e879c4dea1834b835bb8e2ffe56407f0afcb5499ede33e"
+    },
+    "battle.left.fire.3": {
+      "atlas": "tank-guitu-v01-battle-atlas.png",
+      "nativeAtlas": "tank-guitu-v01-battle-atlas-native.png",
+      "frame": {
+        "x": 590,
+        "y": 2,
+        "w": 192,
+        "h": 128
+      },
+      "nativeFrame": {
+        "x": 295,
+        "y": 1,
+        "w": 96,
+        "h": 64
+      },
+      "file": "frames/x2/battle.left.fire.3.png",
+      "nativeFile": "frames/native/battle.left.fire.3.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "cbdd8aa03491600222a403cd1beb46e1bda0f49f4050cc86d227b5402a371d9f"
+    }
+  },
+  "animations": {
+    "up.drive": {
+      "frames": [
+        "up.drive.0",
+        "up.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "up.idle": {
+      "frames": [
+        "up.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "right.drive": {
+      "frames": [
+        "right.drive.0",
+        "right.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "right.idle": {
+      "frames": [
+        "right.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "down.drive": {
+      "frames": [
+        "down.drive.0",
+        "down.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "down.idle": {
+      "frames": [
+        "down.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "left.drive": {
+      "frames": [
+        "left.drive.0",
+        "left.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "left.idle": {
+      "frames": [
+        "left.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "battle.left.idle": {
+      "frames": [
+        "battle.left.fire.0"
+      ],
+      "durationsMs": [
+        440
+      ],
+      "loop": true
+    },
+    "battle.left.fire": {
+      "frames": [
+        "battle.left.fire.0",
+        "battle.left.fire.1",
+        "battle.left.fire.2",
+        "battle.left.fire.3"
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        140
+      ],
+      "loop": false
+    }
+  },
+  "meta": {
+    "tool": "built-in imagegen",
+    "designReference": "art/region01_design/tank_starter_design_v01/tank-starter-design-v01-draft.png",
+    "selectedDesign": "Long barrel, low hull, four road wheels: user-selected first draft.",
+    "mapProjection": "directional-pixel-perspective",
+    "mapFrontRearElevationDegrees": 60,
+    "mapViewProjections": {
+      "up": "raised-rear-view",
+      "down": "raised-front-view",
+      "left": "full-side-elevation",
+      "right": "full-side-elevation"
+    },
+    "mapAnimationMode": "source-frames",
+    "mapLogicalPixels": 16,
+    "mapPaletteSize": 4,
+    "mapPhaseConstruction": "Preserve the base pose and alpha silhouette; cycle only opaque tread-strip pixels.",
+    "mapTrackBands": {
+      "up": [
+        {
+          "x": 6,
+          "y": 14,
+          "w": 2,
+          "h": 12
+        },
+        {
+          "x": 22,
+          "y": 14,
+          "w": 2,
+          "h": 12
+        }
+      ],
+      "right": [
+        {
+          "x": 4,
+          "y": 20,
+          "w": 20,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 24,
+          "w": 20,
+          "h": 2
+        }
+      ],
+      "down": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 12
+        },
+        {
+          "x": 24,
+          "y": 8,
+          "w": 2,
+          "h": 12
+        }
+      ],
+      "left": [
+        {
+          "x": 8,
+          "y": 20,
+          "w": 20,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 24,
+          "w": 20,
+          "h": 2
+        }
+      ]
+    },
+    "filter": "nearest",
+    "mipmaps": false,
+    "alphaLevels": [
+      0,
+      255
+    ],
+    "runtimeScale": 2,
+    "battleContact": {
+      "x": 30,
+      "y": 60,
+      "w": 60,
+      "nativeWidth": 96,
+      "nativeHeight": 64
+    },
+    "battleMuzzle": {
+      "x": 5,
+      "y": 37
+    },
+    "sourceSha256": "25f094983185a0a18c525271d530eef32de5933d37bd119f8857b46e09b17a8d",
+    "battleSourceSha256": "2cf3dc338926987939e3736dffb0023189ce3006ba087cb006e5136495f9ed71",
+    "mapFrontRearSourceSha256": "bd89f5bdab3f58796efc6d058839cc8d96db444d6b205ba39d6c5d814e1d94a1",
+    "processing": "Threshold source alpha at 224, nearest-neighbor sampling, fixed canvases and two tread phases. Battle recoil translates the whole tank by 0/2/1/0 pixels.",
+    "displayMapSize": 32,
+    "movementRepeatMs": 280,
+    "mapAnimationRate": 0.5
+  }
+}

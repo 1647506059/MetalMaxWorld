@@ -1,7 +1,7 @@
-"""Author, export and validate the first region. Requires Python 3 and Pillow.
+"""Shared Tiled serialization, grid, routing and preview helpers.
 
---init creates NEW editable sources only; --export preserves Tiled edits.
-The live PinK prototype in assets/maps/r01 is deliberately left untouched.
+The former finite-world CLI is retired. Current town export uses
+build_fc_tiles.py --export; the streamed world has its own authoring tools.
 """
 from __future__ import annotations
 import argparse
@@ -15,11 +15,11 @@ import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / 'client/assets/maps/r01_authored'
-PREVIEW = ROOT / 'art/region01'
+ASSETS = ROOT / 'client/assets/maps/r01_fc'
+PREVIEW = ROOT / 'art/region01_fc'
 T = 32
 COLS = 16
-VERSION = 'r01.authored.1'
+VERSION = 'r01.fc.1'
 TILES: list[dict] = []
 GIDS: dict[str, int] = {}
 BUILDINGS: dict[str, list[list[int]]] = {}
@@ -649,7 +649,7 @@ def review(logic,im,labels,report):
     y+=30
     notes=['青绿色路线：首次回家主路','支路内容不阻挡回家','暗雷区域待战斗系统启用','特殊怪为独立事件对象','建筑和地形均由瓦片拼接','人物 / 战车动画另行接入','地下研究室与厂房另设地图'] if logic['id']=='r01_world' else ['南门进入独立城镇场景','先回修理铺向父亲报平安','四类设施入口已预留','商店规则由 ECS 系统实现','出城回到大地图安全落点','此图不含人物和车辆动画']
     for line in notes:d.text((x,y),line,font=font(18),fill=(149,171,155));y+=39
-    d.text((x,H+65),'R01 / 原创占位瓦片',font=font(18),fill=(151,135,95))
+    d.text((x,H+65),'R01 / 工程瓦片',font=font(18),fill=(151,135,95))
     return canvas
 
 
@@ -688,8 +688,4 @@ def export_all():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--init',action='store_true');parser.add_argument('--export',action='store_true')
-    args=parser.parse_args()
-    if not args.init and not args.export:parser.error('Use --init or --export')
-    if args.init:init_sources()
-    export_all()
+    parser.error('This finite-world entry point is retired; use build_fc_tiles.py --export for the current town.')

@@ -8,8 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 ROOT=Path(__file__).resolve().parents[2]
-ASSETS=ROOT/'client/assets/maps/r01_authored'
-PREVIEW=ROOT/'art/region01'
+ASSETS=ROOT/'client/assets/maps/r01_fc'
+PREVIEW=ROOT/'art/region01_fc'
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
         assert hashlib.sha256((ASSETS/name).read_bytes()).hexdigest()==expected,'Stale export: '+name
     out=PREVIEW/'tiled-check';out.mkdir(exist_ok=True)
     checks=[]
-    for name in ['World_R01','Town_RustRiver']:
+    for name in ['Town_RustRiver']:
         own=Image.open(PREVIEW/(name+'.png')).convert('RGB')
         renders=[]
         for ext in ['tmj','tmx']:

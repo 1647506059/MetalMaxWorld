@@ -1,7 +1,10 @@
-import { JsonAsset, resources, Texture2D } from 'cc';
+import { AudioClip, JsonAsset, resources, Texture2D } from 'cc';
 import type { V1Content } from '../../content/definitions/V1Content';
+import type { TrackMotion } from '../../presentation/shared/TankTrackMotion';
+import type { BattleVisualData, BattleContact, BattleMuzzle } from '../../presentation/shared/BattleScene';
 export interface FrameRect { x: number; y: number; w: number; h: number }
 export interface AnimationData {
+    meta?: { trackMotion?: TrackMotion; mapAnimationMode?: string; battleContact?: BattleContact; battleMuzzle?: BattleMuzzle };
     frames: Record<string, { frame: FrameRect; atlas?: string }>;
     animations: Record<string, { frames: string[]; durationsMs: number[]; loop: boolean }>;
 }
@@ -11,12 +14,14 @@ export interface V1Resources {
     hero: AnimationData;
     tank: AnimationData;
     monsters: MonsterData;
+    battle: BattleVisualData;
+    sounds: Record<string, AudioClip>;
     textures: Record<string, Texture2D>;
     dispose(): void;
 }
 /** Host-only loading and leases. Pure gameplay never imports this module. */
 export async function loadV1Resources(): Promise<V1Resources> {
-    const leases: Array<JsonAsset | Texture2D> = [];
+    const leases: Array<JsonAsset | Texture2D | AudioClip> = [];
     try {
         const json = async <T>(name: string): Promise<T> => {
             const asset = await new Promise<JsonAsset>((resolve, reject) => resources.load(`gameplay/v1/${name}`, JsonAsset,
@@ -24,16 +29,23 @@ export async function loadV1Resources(): Promise<V1Resources> {
             asset.addRef(); leases.push(asset); return asset.json as unknown as T;
         };
         const content = await json<V1Content>('region01'), hero = await json<AnimationData>('hero-animations'),
-            tank = await json<AnimationData>('tank-animations'), monsters = await json<MonsterData>('monsters-animations');
+            tank = await json<AnimationData>('tank-animations'), monsters = await json<MonsterData>('monsters-animations'),
+            battle = await json<BattleVisualData>('battle-data');
         const textures: Record<string, Texture2D> = {};
-        for (const name of ['world-atlas', 'town-atlas', 'hero-atlas', 'tank-map-atlas', 'tank-battle-atlas', 'monsters-atlas']) {
+        for (const name of ['world-atlas', 'town-atlas', 'hero-atlas', 'tank-map-atlas', 'tank-battle-atlas', 'monsters-atlas', 'battle-backgrounds', 'battle-effects']) {
             const texture = await new Promise<Texture2D>((resolve, reject) => resources.load(`gameplay/v1/${name}/texture`, Texture2D,
                 (error, value) => error ? reject(error) : resolve(value)));
             texture.addRef(); leases.push(texture); texture.setFilters(Texture2D.Filter.NEAREST, Texture2D.Filter.NEAREST);
             textures[name] = texture;
         }
+        const sounds: Record<string, AudioClip> = {};
+        for (const [name, resource] of Object.entries(battle.sounds || {})) {
+            const clip = await new Promise<AudioClip>((resolve, reject) => resources.load(`gameplay/v1/${resource.replace(/\.(wav|mp3|ogg)$/i, '')}`, AudioClip,
+                (error, value) => error ? reject(error) : resolve(value)));
+            clip.addRef(); leases.push(clip); sounds[name] = clip;
+        }
         let disposed = false;
-        return { content, hero, tank, monsters, textures,
+        return { content, hero, tank, monsters, battle, sounds, textures,
             dispose(): void { if (!disposed) { disposed = true; leases.forEach(asset => asset.decRef()); } } };
     } catch (error) { leases.forEach(asset => asset.decRef()); throw error; }
 }

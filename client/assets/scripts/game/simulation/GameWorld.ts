@@ -144,7 +144,7 @@ export class GameWorld {
                 actor.hp = actor.maxHp; vehicle.sp = vehicle.maxSp; vehicle.ammo = Math.max(12, vehicle.ammo);
                 this.ecs.set(actorId, 'actor', actor); this.ecs.set(vehicleId, 'vehicle', vehicle);
                 this.state.flags.R01_HOME = true; this.state.map.encounterDistance = 0;
-                emit('Rested', { id: object.id, text: '已向父亲报平安，HP/SP与主炮弹药已补给。野外暗雷开放。' });
+                emit('Rested', { id: object.id, text: '已向父亲报平安，HP/SP与主炮弹药已补给。可以出镇探索，挑战回收场的赏金怪。' });
             } else emit('Interaction', { id: object.id, text: resolved.includes(object.id) ? '这个特殊敌人已被击败。' : object.text || object.label });
         } else if (command.type === 'BattleAction') {
             resolveTurn(this.ecs, this.state, command.action, emit);
@@ -211,6 +211,7 @@ export class GameWorld {
         if (driver.actorId !== HERO || driver.vehicleId !== TANK || !['walk', 'drive'].includes(driver.mode)) throw new Error('Invalid driver link');
         if (![actor.hp, actor.maxHp, actor.level, actor.drivingTalent, actor.footTalent, vehicle.sp, vehicle.maxSp, vehicle.ammo].every(value => Number.isSafeInteger(value) && value >= 0) || actor.hp < 1 || actor.maxHp < 1 || actor.level < 1 || vehicle.maxSp < 1 || actor.hp > actor.maxHp || vehicle.sp > vehicle.maxSp) throw new Error('Invalid actor/vehicle state');
         if (![vehicle.mainGun, vehicle.chassis, vehicle.engine, vehicle.control].every(id => typeof id === 'string' && id.length > 0) || ![vehicle.secondaryGun, vehicle.special].every(id => id === null || (typeof id === 'string' && id.length > 0))) throw new Error('Invalid vehicle loadout');
+        if (vehicle.specialAmmo !== undefined && (!Number.isSafeInteger(vehicle.specialAmmo) || vehicle.specialAmmo < 0)) throw new Error('Invalid S-E ammunition');
         const validatePosition = (p: Position, mode: TravelMode): void => {
             if (!p || !maps[p.mapId] || !passable(maps[p.mapId], p, mode) || !Object.prototype.hasOwnProperty.call(DIRECTIONS, p.facing)) throw new Error('Invalid saved map position');
         };

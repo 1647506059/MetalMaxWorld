@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "tankVersion": "tank.fc.original.1",
+  "originalPixelChecks": 12,
+  "originalNonzeroPixelsUnchanged": true,
+  "battleBlackBackdropRetained": true,
+  "mapMovementFrames": 2,
+  "nodeTestsPassed": 67,
+  "creatorTypecheckFiles": 58,
+  "browserRegressionPassed": true,
+  "nativeCheckpoints": 7,
+  "nativeInputsMatchExport": true,
+  "nativeRuntimeExceptions": 0,
+  "weakAttacksRemainBlocked": true,
+  "images": [
+    "battle-command.png",
+    "armor-blocked.png",
+    "cannon-hit.png",
+    "battle-victory.png"
+  ]
+}

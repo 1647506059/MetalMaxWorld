@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 75,
+  "creatorTypeScriptFiles": 61,
+  "nativeSceneCheckpoints": 7,
+  "nativeExecutable": "client/build/windows/proj/Debug/MetalMaxWorld.exe",
+  "nativeLoadedInputsMatchExport": true,
+  "movementRepeatMs": 280,
+  "previousMovementRepeatMs": 140,
+  "automaticRouteStepMs": 280,
+  "firstPressMovesImmediately": true,
+  "releaseStopsMovement": true,
+  "browserHeldMoveBoundaryVerified": true,
+  "cocosHeldMoveBoundaryVerified": true,
+  "mapMotionRate": 0.5,
+  "tankPoseIntervalMs": 200,
+  "walkPoseIntervalMs": 240,
+  "drivingAnimation": {
+    "first": {
+      "rect": [
+        2,
+        2,
+        64,
+        64
+      ],
+      "y": -16,
+      "clock": 0
+    },
+    "second": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -14,
+      "clock": 206.79699999999866
+    },
+    "parked": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -16,
+      "clock": 297.4319999999989
+    },
+    "onFoot": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -16,
+      "clock": 297.4319999999989
+    },
+    "sourceFrameChanged": true,
+    "suspensionPixels": 2,
+    "parkedStable": true,
+    "animationDidNotChangeWorld": true
+  },
+  "mapProportions": {
+    "originalCellPixels": 16,
+    "displayScale": 2,
+    "tile": {
+      "width": 32,
+      "height": 32
+    },
+    "hero": {
+      "width": 32,
+      "height": 32
+    },
+    "tank": {
+      "width": 32,
+      "height": 32
+    }
+  },
+  "logOnlyBattleUI": true,
+  "monsterShadowsDisabled": true,
+  "targetDotsDisabled": true,
+  "victoryAutoReturn": true,
+  "browserPreviewFullLoop": true,
+  "browserBattleEntry": true,
+  "runtimeExceptions": []
+}

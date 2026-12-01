@@ -26,8 +26,8 @@ const routes = {
 };
 if (firstPlayable) {
     const assets = path.join(root, 'assets/resources/gameplay/v1');
-    for (const name of fs.readdirSync(assets).filter(n => /\.(json|png)$/.test(n))) {
-        routes['/v1/' + name] = [name.endsWith('.json') ? 'application/json' : 'image/png', fs.readFileSync(path.join(assets, name))];
+    for (const name of fs.readdirSync(assets).filter(n => /\.(json|png|wav|mp3)$/.test(n))) {
+        routes['/v1/' + name] = [name.endsWith('.json') ? 'application/json' : name.endsWith('.wav') ? 'audio/wav' : name.endsWith('.mp3') ? 'audio/mpeg' : 'image/png', fs.readFileSync(path.join(assets, name))];
     }
 }
 const port = Number(process.env.MMW_PREVIEW_PORT || (firstPlayable ? 4210 : 4173));

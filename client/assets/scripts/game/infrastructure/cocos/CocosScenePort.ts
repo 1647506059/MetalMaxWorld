@@ -1,4 +1,4 @@
-import { director, instantiate, resources, Scene, SceneAsset, Texture2D } from 'cc';
+import { director, resources, Scene, SceneAsset, Texture2D } from 'cc';
 import type { MapDefinition } from '../../content/definitions/MapDefinition';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import type { SceneHandle, ScenePort } from '../../application/ports/ScenePort';
@@ -16,23 +16,29 @@ export class CocosScenePort implements ScenePort {
     async prepare(map: ReadonlyData<MapDefinition>): Promise<SceneHandle> {
         // Acquire sequentially so a later load failure can release earlier leases.
         const acquired: Array<SceneAsset | Texture2D> = [];
+        let preparedScene: Scene | null = null;
         try {
             const asset = await loadScene(map.sceneKey); asset.addRef(); acquired.push(asset);
+            const scene = asset.scene;
+            if (!scene) throw new Error(`Scene asset has no scene: ${map.sceneKey}`);
+            preparedScene = scene;
             const atlas = await loadTexture('maps/prototype/texture'); atlas.addRef(); acquired.push(atlas);
             const units = await loadTexture('maps/units-placeholder/texture'); units.addRef(); acquired.push(units);
-            let scene: Scene | null = null;
-            let disposed = false;
+            let disposed = false, activated = false;
             const instanceId = `${map.sceneKey}.${++this.serial}`;
             return {
                 instanceId,
                 activate: async () => {
                     if (disposed) throw new Error('Scene lease was disposed');
-                    scene = instantiate(asset.scene) as Scene;
+                    if (activated) throw new Error('Scene lease was already activated');
+                    activated = true;
+                    // loadScene already supplies a fresh Scene. Creator 3.8
+                    // deliberately returns null from Scene._instantiate().
                     await new Promise<void>((resolve, reject) => {
-                        director.runScene(scene!, undefined, error => {
+                        director.runScene(scene, undefined, error => {
                             if (error) { reject(error); return; }
                             try {
-                                const presenter = scene!.getComponentInChildren(MapPresenter);
+                                const presenter = scene.getComponentInChildren(MapPresenter);
                                 if (!presenter) throw new Error(`Missing MapPresenter in ${map.sceneKey}`);
                                 presenter.bind(map.id, atlas, units);
                                 resolve();
@@ -43,10 +49,13 @@ export class CocosScenePort implements ScenePort {
                 dispose: () => {
                     if (disposed) return;
                     disposed = true;
-                    if (scene?.isValid && director.getScene() !== scene) scene.destroy();
+                    if (scene.isValid && director.getScene() !== scene) scene.destroy();
                     acquired.forEach(item => item.decRef());
                 },
             };
-        } catch (error) { acquired.forEach(item => item.decRef()); throw error; }
+        } catch (error) {
+            if (preparedScene?.isValid && director.getScene() !== preparedScene) preparedScene.destroy();
+            acquired.forEach(item => item.decRef()); throw error;
+        }
     }
 }

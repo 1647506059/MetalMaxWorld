@@ -10,7 +10,7 @@
   "warnings": [],
   "manifests": [
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\animations.json",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\animations.json",
       "frameCount": 28,
       "clipCount": 9,
       "nativeScaleMatches": 28,
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\animations.json",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\animations.json",
       "frameCount": 28,
       "clipCount": 9,
       "nativeScaleMatches": 28,
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\animations.json",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\animations.json",
       "frameCount": 28,
       "clipCount": 9,
       "nativeScaleMatches": 28,
@@ -357,7 +357,7 @@
   ],
   "gifs": [
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\down.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\down.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -367,7 +367,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\down.sort.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\down.sort.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -379,7 +379,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\down.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\down.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -391,7 +391,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\left.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\left.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -401,7 +401,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\left.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\left.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -413,7 +413,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\right.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\right.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -423,7 +423,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\right.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\right.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -435,7 +435,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\up.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\up.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -445,7 +445,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\up.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\gifs\\up.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -457,7 +457,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\assistant\\preview.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\assistant\\preview.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -469,7 +469,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\down.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\down.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -479,7 +479,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\down.inspect.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\down.inspect.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -491,7 +491,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\down.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\down.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -503,7 +503,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\left.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\left.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -513,7 +513,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\left.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\left.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -525,7 +525,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\right.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\right.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -535,7 +535,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\right.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\right.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -547,7 +547,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\up.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\up.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -557,7 +557,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\up.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\gifs\\up.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -569,7 +569,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\guard\\preview.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\guard\\preview.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -581,7 +581,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\down.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\down.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -591,7 +591,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\down.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\down.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -603,7 +603,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\down.weigh.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\down.weigh.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -615,7 +615,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\left.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\left.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -625,7 +625,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\left.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\left.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -637,7 +637,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\right.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\right.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -647,7 +647,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\right.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\right.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -659,7 +659,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\up.idle.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\up.idle.gif",
       "frames": 2,
       "uniqueFrames": 2,
       "durationsMs": [
@@ -669,7 +669,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\up.walk.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\gifs\\up.walk.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [
@@ -681,7 +681,7 @@
       "loop": 0
     },
     {
-      "file": "art\\merchant_camp\\characters\\animations_v02\\shazhou\\preview.gif",
+      "file": "..\\art\\merchant_camp\\characters\\animations_v02\\shazhou\\preview.gif",
       "frames": 4,
       "uniqueFrames": 4,
       "durationsMs": [

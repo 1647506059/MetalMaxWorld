@@ -1,4 +1,7 @@
 /** First playable tuning, separate from presentation and original-game statistics. */
+export const firstTankDefense = 14;
+export const firstWeaponPower = { main: 60, secondary: 16, special: 40, personal: 16 };
+export const earlySmallEnemies = ['ant', 'bug', 'snail', 'cannon'];
 export interface EnemyDefinition {
     id: string; name: string; hp: number; attack: number; defense: number; speed: number;
     gold: number; experience: number; spriteId: string;

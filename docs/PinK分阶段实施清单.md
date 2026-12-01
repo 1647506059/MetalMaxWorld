@@ -44,7 +44,7 @@
 
 ### 设定优先级
 
-最新用户确认的设定优先，其次依次参考[原创版设计基线](原创版设计基线.md)、[世界观与主角设定](世界观与主角设定.md)、[第一区域剧情与玩法流程](第一区域剧情与玩法流程.md)、程序方案和本执行清单。原版 FC 文档仅作玩法对照，`archive` 中旧世界观不再实施。美术按 `art/v0.1/README.md` 中已确认的敌左我右横版战斗与分区背景方案接入。
+最新用户确认的设定优先，其次依次参考[原创版设计基线](原创版设计基线.md)、[世界观与主角设定](世界观与主角设定.md)、[第一区域剧情与玩法流程](第一区域剧情与玩法流程.md)、程序方案和本执行清单。原版 FC 文档仅作玩法对照，`archive` 中旧世界观不再实施。美术按[首区像素规范](首区像素美术样式规范.md)及设计基线中的敌左我右横版战斗、分区背景方案接入。
 
 ## 一 开发约定
 
@@ -178,7 +178,7 @@
 | 预览服务 | `tools/preview.cjs`、`tools/preview/index.html`、`tools/preview/entry.ts` |
 | 地图 PNG 评审输出 | 仓库 `docs/previews/r01/World_R01.png`、`Town_RustRiver.png`、`World_R01.gate.png`、`World_R01.townsperson.png`；由同源瓦片渲染，**不是引擎截图** |
 
-修改 `assets/scene/main.scene` 仅增加启动组件，原场景 UUID 保留；`package.json` 增加运行和验证脚本；`.gitignore` 忽略逻辑编译和预览编译目录。原有 `load.ts`、UI 管理器、插件与 UI 验证脚本未重写。工作区另有 `assets/maps/r01_authored` 资源，本次未修改、未接入运行注册表；本批使用的是 `assets/maps/r01`，不能混用两套源。
+修改 `assets/scene/main.scene` 仅增加启动组件，原场景 UUID 保留；`package.json` 增加运行和验证脚本；`.gitignore` 忽略逻辑编译和预览编译目录。原有 `load.ts`、UI 管理器、插件与 UI 验证脚本未重写。本批历史记录使用 `assets/maps/r01` 回归原型；未接入的 `r01_authored` 后续已删除。当前首版使用 `assets/maps/world_r01_streamed` 与独立 `r01_fc` 城镇，详见第一版开发文档。
 
 **实现行为**
 

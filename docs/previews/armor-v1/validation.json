@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 66,
+  "testsFailed": 0,
+  "creatorTypecheckPassed": true,
+  "creatorTypecheckFiles": 58,
+  "browserRegressionPassed": true,
+  "directBattlePreviewPassed": true,
+  "tankDefense": 14,
+  "zeroDamageAllowedForVehicle": true,
+  "blockedEnemies": [
+    "ant",
+    "bug",
+    "snail"
+  ],
+  "armedThreats": [
+    "cannon",
+    "h07",
+    "jaw"
+  ],
+  "weakAttackDamageAtSP0And20Verified": true,
+  "nativeCheckpoints": 7,
+  "nativeRuntimeExceptions": 0,
+  "nativeInputsMatchExport": true,
+  "images": [
+    "battle-command.png",
+    "armor-blocked.png",
+    "cannon-hit.png",
+    "battle-victory.png"
+  ]
+}

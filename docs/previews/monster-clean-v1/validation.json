@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 75,
+  "creatorTypeScriptFiles": 61,
+  "nativeSceneCheckpoints": 7,
+  "nativeExecutable": "client/build/windows/proj/Debug/MetalMaxWorld.exe",
+  "nativeLoadedInputsMatchExport": true,
+  "monsterShadowsDisabled": true,
+  "targetDotsDisabled": true,
+  "monsterFrameAuditPassed": true,
+  "unchangedFramesAudited": 24,
+  "targetSelectionStillUpdatesLog": true,
+  "logOnlyBattleUI": true,
+  "tankEntry": {
+    "from": 451,
+    "to": 325,
+    "completed": true
+  },
+  "victoryAutoReturn": true,
+  "browserPreviewFullLoop": true,
+  "browserBattleEntry": true,
+  "runtimeExceptions": []
+}

@@ -1,10 +1,17 @@
-import { _decorator, Color, Component, Label, Layers, Node, Rect, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
+import { _decorator, Color, Component, Label, Layers, Mask, Node, Rect, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
 import type { GameApplication } from '../../application/GameApplication';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
 import { animationFrame } from '../../infrastructure/cocos/V1Resources';
 import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import { tankTrackPatches } from '../shared/TankTrackMotion';
+import { tankMapPose, TANK_MAP_SIZE, TANK_MAP_SCALE } from '../shared/TankMapPose';
+import { MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVE_TAIL_MS, MAP_MOVEMENT_FRAME_RATE, mapUnitRect } from '../shared/MapScale';
+import { MapMovement, mapCamera } from '../shared/MapMovement';
+import type { Snapshot } from '../../simulation/contracts/Contracts';
+import type { ReadonlyData } from '../../simulation/ecs/World';
 const { ccclass } = _decorator;
-const COLS = 32, ROWS = 18, TILE = 32;
+const COLS = 32, ROWS = 18, TILE = MAP_TILE_SIZE;
+const POOL_COLS = COLS + 1, POOL_ROWS = ROWS + 1;
 
 /** Camera-window projection of immutable state. Nodes/frames are pooled, not ECS entities. */
 @ccclass('R01V1MapPresenter')
@@ -15,37 +22,59 @@ export class V1MapPresenter extends Component {
     private off: (() => void) | null = null;
     private clock = 0;
     private movedAt = -1000;
+    private movedMode = '';
+    private trackClock = 0;
+    private walkClock = 0;
+    private movement = new MapMovement();
+    private snapshot!: ReadonlyData<Snapshot>;
+    private layerRoots: Node[] = [];
+    private viewport!: Node;
+    private gridX = NaN;
+    private gridY = NaN;
+    private waterTiles: Array<{node:Node;frames:Array<{localId:number}>}> = [];
+    private trackNodes: Node[] = [];
     private frames = new Map<string, SpriteFrame>();
     private tiles: Node[][] = [];
     private actor!: Node;
     private vehicle!: Node;
     private labels: Label[] = [];
-    private seen = -1;
     private waterPhase = -1;
     bind(mapId: string, app: GameApplication, assets: V1Resources): void {
         this.app = app; this.assets = assets; this.mapId = mapId;
+        this.viewport = new Node('MapViewport'); this.viewport.layer = Layers.Enum.DEFAULT; this.node.addChild(this.viewport);
+        this.viewport.addComponent(UITransform).setContentSize(COLS*TILE,ROWS*TILE);
+        this.viewport.addComponent(Mask).type = Mask.Type.GRAPHICS_RECT;
         const view = assets.content.views[mapId];
         for (const layer of view.layers) {
-            const parent = new Node(layer.name); parent.layer = Layers.Enum.DEFAULT; this.node.addChild(parent);
+            const parent = new Node(layer.name); parent.layer = Layers.Enum.DEFAULT; this.viewport.addChild(parent);
+            this.layerRoots.push(parent);
             const pool: Node[] = [];
-            for (let i = 0; i < COLS * ROWS; i++) pool.push(this.sprite(parent, `${layer.name}.${i}`, TILE, TILE));
+            for (let i = 0; i < POOL_COLS * POOL_ROWS; i++) {
+                const tile = this.sprite(parent, `${layer.name}.${i}`, TILE, TILE);
+                tile.setPosition((i % POOL_COLS + .5 - COLS / 2) * TILE, (ROWS / 2 - Math.floor(i / POOL_COLS) - .5) * TILE);
+                pool.push(tile);
+            }
             this.tiles.push(pool);
             if (layer.name === 'Decor') {
-                this.vehicle = this.sprite(this.node, 'LatestTank', 64, 64);
-                this.actor = this.sprite(this.node, 'LatestHero', 64, 64);
+                this.vehicle = this.sprite(this.viewport, 'LatestTank', TANK_MAP_SIZE, TANK_MAP_SIZE);
+                for (let i = 0; i < 4; i++) this.trackNodes.push(this.sprite(this.vehicle, `TrackPatch.${i}`, 1, 1));
+                this.actor = this.sprite(this.viewport, 'LatestHero', MAP_UNIT_SIZE, MAP_UNIT_SIZE);
             }
         }
         for (const object of assets.content.maps[mapId].objects) {
-            const node = new Node(object.id); node.layer = Layers.Enum.DEFAULT; this.node.addChild(node);
+            const node = new Node(object.id); node.layer = Layers.Enum.DEFAULT; this.viewport.addChild(node);
             node.addComponent(UITransform).setContentSize(300, 24);
             const label = node.addComponent(Label); label.fontSize = 13; label.lineHeight = 18;
             label.color = new Color(255, 236, 181); label.string = object.label;
             this.labels.push(label);
         }
         this.off = app.subscribe((snapshot, events) => {
+            this.snapshot = snapshot; this.movement.observe(snapshot, events, this.clock);
             this.node.active = !snapshot.battle;
-            if (events.some(e => e.type === 'Moved')) this.movedAt = this.clock;
-            this.seen = -1;
+            for (const event of events) if (event.type === 'Moved') {
+                this.movedAt = this.clock; this.movedMode = String(event.data.mode);
+            }
+            if (events.some(e => e.type === 'TravelModeChanged' || e.type === 'BattleStarted' || e.type === 'BattleFinished')) this.movedAt = -1000;
         });
     }
     private sprite(parent: Node, name: string, width: number, height: number): Node {
@@ -56,50 +85,79 @@ export class V1MapPresenter extends Component {
     }
     private spriteFrame(key: string, texture: Texture2D, r: FrameRect): SpriteFrame {
         let frame = this.frames.get(key);
-        if (!frame) { frame = new SpriteFrame(); frame.texture = texture; frame.rect = new Rect(r.x, r.y, r.w, r.h); this.frames.set(key, frame); }
+        if (!frame) { frame = new SpriteFrame(); frame.packable = false; frame.texture = texture; frame.rect = new Rect(r.x, r.y, r.w, r.h); this.frames.set(key, frame); }
         return frame;
     }
     update(dt: number): void {
         if (!this.app || !this.actor) return;
-        this.clock += Math.min(dt, 0.1) * 1000;
-        const s = this.app.snapshot;
+        const ms = Math.min(dt, 0.1) * 1000; this.clock += ms;
+        const s = this.snapshot;
         if (s.map.mapId !== this.mapId) return;
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
         const view = this.assets.content.views[this.mapId], map = this.assets.content.maps[this.mapId], p = hero.position!;
-        const cameraX = Math.max(view.originX, Math.min(view.originX + view.width - COLS, p.x - COLS / 2));
-        const cameraY = Math.max(view.originY, Math.min(view.originY + view.height - ROWS, p.y - ROWS / 2));
+        const heroDisplay = this.movement.hero.sample(this.clock), tankDisplay = this.movement.tank.sample(this.clock);
+        const camera = mapCamera(heroDisplay, view, COLS, ROWS), cameraX = camera.x, cameraY = camera.y;
+        const gridX = Math.floor(cameraX), gridY = Math.floor(cameraY);
+        this.layerRoots.forEach(root => root.setPosition(-Math.round((cameraX-gridX)*TILE),Math.round((cameraY-gridY)*TILE)));
         const phase = Math.floor(this.clock / 240) % 4;
-        if (this.seen !== s.commandSequence || phase !== this.waterPhase) {
-            this.seen = s.commandSequence; this.waterPhase = phase;
+        if (gridX !== this.gridX || gridY !== this.gridY) {
+            this.gridX = gridX; this.gridY = gridY; this.waterTiles = [];
             const texture = this.assets.textures[view.atlas === 'world' ? 'world-atlas' : 'town-atlas'];
             view.layers.forEach((layer, layerIndex) => {
-                for (let i = 0; i < COLS * ROWS; i++) {
-                    const node = this.tiles[layerIndex][i], x = i % COLS, y = Math.floor(i / COLS);
-                    const gx = cameraX + x - view.originX, gy = cameraY + y - view.originY;
+                for (let i = 0; i < POOL_COLS * POOL_ROWS; i++) {
+                    const node = this.tiles[layerIndex][i], x = i % POOL_COLS, y = Math.floor(i / POOL_COLS);
+                    const gx = gridX + x - view.originX, gy = gridY + y - view.originY;
                     const gid = gx >= 0 && gy >= 0 && gx < view.width && gy < view.height ? layer.data[gy * view.width + gx] : 0;
                     node.active = !!gid; if (!gid) continue;
                     let id = gid - view.firstGid;
-                    if (view.atlas === 'world') { const a = this.assets.content.waterAnimations.find(a => a.localId === id); if (a) id = a.frames[phase % a.frames.length].localId; }
+                    if (view.atlas === 'world') { const a = this.assets.content.waterAnimations.find(a => a.localId === id); if (a) { this.waterTiles.push({node,frames:a.frames}); id = a.frames[phase % a.frames.length].localId; } }
                     node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(`${view.atlas}.${id}`, texture, { x: 1 + id % 16 * 34, y: 1 + Math.floor(id / 16) * 34, w: 32, h: 32 });
-                    node.setPosition((x + 0.5 - COLS / 2) * TILE, (ROWS / 2 - y - 0.5) * TILE);
                 }
             });
-            map.objects.forEach((o, i) => {
+            this.waterPhase = phase;
+        } else if (phase !== this.waterPhase) {
+            this.waterPhase = phase;
+            this.waterTiles.forEach(({node,frames}) => {
+                const id = frames[phase % frames.length].localId;
+                node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(`world.${id}`,this.assets.textures['world-atlas'],{x:1+id%16*34,y:1+Math.floor(id/16)*34,w:32,h:32});
+            });
+        }
+        map.objects.forEach((o, i) => {
                 const label = this.labels[i], resolved = s.mapChanges[this.mapId]?.resolvedIds || [];
                 label.node.active = (!o.unlockFlag || s.flags[o.unlockFlag]) && !resolved.includes(o.id);
                 label.node.setPosition((o.x - cameraX + 0.5 - COLS / 2) * TILE, (ROWS / 2 - o.y + cameraY) * TILE + 12);
-            });
-        }
-        const moving = this.clock - this.movedAt < 200;
-        const directions = { north: 'up', east: 'right', south: 'down', west: 'left' };
+        });
+        const moving = this.clock - this.movedAt < MAP_MOVE_TAIL_MS;
+        const driving = (moving || this.movement.tank.moving) && this.movedMode === 'drive' && hero.driver!.mode === 'drive';
+        const walking = (moving || this.movement.hero.moving) && this.movedMode === 'walk' && hero.driver!.mode === 'walk';
+        if (driving) this.trackClock += ms;
+        if (walking) this.walkClock += ms;
+        const directions = { north: 'up', east: 'right', south: 'down', west: 'left' } as const;
         for (const [node, pos, isTank] of [[this.actor, p, false], [this.vehicle, tank.position!, true]] as const) {
             node.active = isTank ? pos.mapId === this.mapId : hero.driver!.mode === 'walk';
             const data = isTank ? this.assets.tank : this.assets.hero;
-            const clip = isTank ? `${directions[pos.facing]}.${moving ? 'drive' : 'idle'}` : `escape.${directions[pos.facing]}.${moving ? 'walk' : 'idle'}`;
-            const r = animationFrame(data, clip, this.clock);
+            const heading = directions[(isTank ? this.movement.tank : this.movement.hero).facing(pos.facing)];
+            const tankPose = isTank ? tankMapPose(data, heading, this.trackClock, driving) : undefined;
+            const r = tankPose?.frame || animationFrame(data, `escape.${heading}.${walking ? 'walk' : 'idle'}`,
+                walking ? this.walkClock * MAP_MOVEMENT_FRAME_RATE : this.clock);
             node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(`${isTank ? 'tank' : 'hero'}.${r.x}.${r.y}`, this.assets.textures[isTank ? 'tank-map-atlas' : 'hero-atlas'], r);
-            node.setPosition((pos.x - cameraX + 1 - COLS / 2) * TILE, (ROWS / 2 - pos.y + cameraY - (isTank ? 1 : 0)) * TILE);
+            const display = isTank ? tankDisplay : heroDisplay;
+            const placement = mapUnitRect(display.x, display.y, cameraX, cameraY, tankPose?.yOffset);
+            node.setPosition(placement.x + placement.w / 2 - COLS * TILE / 2,
+                ROWS * TILE / 2 - placement.y - placement.h / 2);
+            if (isTank) {
+                const patches = tankTrackPatches(r, data.meta?.trackMotion, heading, this.trackClock * MAP_MOVEMENT_FRAME_RATE);
+                this.trackNodes.forEach((patchNode, i) => {
+                    const patch = patches[i]; patchNode.active = !!patch;
+                    if (!patch) return;
+                    const source = patch.source, target = patch.target;
+                    patchNode.getComponent(Sprite)!.spriteFrame = this.spriteFrame(
+                        `tread.${source.x}.${source.y}.${source.w}.${source.h}`, this.assets.textures['tank-map-atlas'], source);
+                    patchNode.getComponent(UITransform)!.setContentSize(target.w * TANK_MAP_SCALE, target.h * TANK_MAP_SCALE);
+                    patchNode.setPosition((target.x + target.w / 2 - 32) * TANK_MAP_SCALE, (32 - target.y - target.h / 2) * TANK_MAP_SCALE);
+                });
+            }
         }
     }
     onDestroy(): void { this.off?.(); this.frames.forEach(frame => frame.destroy()); }

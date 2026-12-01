@@ -50,14 +50,6 @@
   ],
   "tilesets": [
     {
-      "firstgid": 1,
-      "source": "terrain_fc.tsj"
-    },
-    {
-      "firstgid": 1025,
-      "source": "village_forest.tsj"
-    },
-    {
       "firstgid": 2049,
       "source": "overworld_fc.tsj"
     }

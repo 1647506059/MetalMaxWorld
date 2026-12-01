@@ -1,0 +1,430 @@
+{
+  "version": "battle.r01.scene.1",
+  "backgrounds": {
+    "wilderness": {
+      "name": "锈河荒野",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "forest": {
+      "name": "疏林边缘",
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "scrapyard": {
+      "name": "回收场",
+      "frame": {
+        "x": 0,
+        "y": 400,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "factory": {
+      "name": "旧工厂",
+      "frame": {
+        "x": 960,
+        "y": 400,
+        "w": 960,
+        "h": 400
+      }
+    }
+  },
+  "effects": {
+    "frames": {
+      "cannon-hit-01-00": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-01": {
+        "x": 96,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-02": {
+        "x": 192,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-03": {
+        "x": 288,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-04": {
+        "x": 384,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-05": {
+        "x": 480,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-06": {
+        "x": 576,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-07": {
+        "x": 672,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-08": {
+        "x": 0,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-09": {
+        "x": 96,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-10": {
+        "x": 192,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-01-11": {
+        "x": 288,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-00": {
+        "x": 384,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-01": {
+        "x": 480,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-02": {
+        "x": 576,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-03": {
+        "x": 672,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-04": {
+        "x": 0,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-05": {
+        "x": 96,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-06": {
+        "x": 192,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-07": {
+        "x": 288,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-08": {
+        "x": 384,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-09": {
+        "x": 480,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-10": {
+        "x": 576,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-11": {
+        "x": 672,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-12": {
+        "x": 0,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-13": {
+        "x": 96,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-14": {
+        "x": 192,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-15": {
+        "x": 288,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-16": {
+        "x": 384,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-17": {
+        "x": 480,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-18": {
+        "x": 576,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-19": {
+        "x": 672,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      },
+      "cannon-hit-27-20": {
+        "x": 0,
+        "y": 384,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "animations": {
+      "cannon-hit-01": [
+        {
+          "frame": "cannon-hit-01-00",
+          "durationMs": 49.91779047619049
+        },
+        {
+          "frame": "cannon-hit-01-01",
+          "durationMs": 66.55705396825398
+        },
+        {
+          "frame": "cannon-hit-01-02",
+          "durationMs": 166.39263492063498
+        },
+        {
+          "frame": "cannon-hit-01-03",
+          "durationMs": 49.91779047619049
+        },
+        {
+          "frame": "cannon-hit-01-04",
+          "durationMs": 66.55705396825398
+        },
+        {
+          "frame": "cannon-hit-01-05",
+          "durationMs": 49.91779047619049
+        },
+        {
+          "frame": "cannon-hit-01-06",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-01-07",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-01-08",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-01-09",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-01-10",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-01-11",
+          "durationMs": 16.639263492063495
+        }
+      ],
+      "cannon-hit-27": [
+        {
+          "frame": "cannon-hit-27-00",
+          "durationMs": 49.91779047619049
+        },
+        {
+          "frame": "cannon-hit-27-01",
+          "durationMs": 66.55705396825398
+        },
+        {
+          "frame": "cannon-hit-27-02",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-03",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-04",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-05",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-06",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-07",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-08",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-09",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-10",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-11",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-12",
+          "durationMs": 49.91779047619049
+        },
+        {
+          "frame": "cannon-hit-27-13",
+          "durationMs": 66.55705396825398
+        },
+        {
+          "frame": "cannon-hit-27-14",
+          "durationMs": 49.91779047619049
+        },
+        {
+          "frame": "cannon-hit-27-15",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-16",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-17",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-18",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-19",
+          "durationMs": 16.639263492063495
+        },
+        {
+          "frame": "cannon-hit-27-20",
+          "durationMs": 16.639263492063495
+        }
+      ]
+    }
+  },
+  "sounds": {
+    "shot": "battle-shot",
+    "enemy": "battle-enemy",
+    "impact": "battle-impact",
+    "guard": "battle-guard",
+    "heal": "battle-heal",
+    "escape": "battle-escape",
+    "victory": "battle-victory",
+    "defeat": "battle-defeat",
+    "cannon": "battle-cannon-original",
+    "cannonImpact": "battle-cannon-impact-original",
+    "encounter": "battle-encounter.mp3"
+  },
+  "provenance": {
+    "backgrounds": "built-in imagegen; original four-region battle backdrop",
+    "impact": "fc_combat.3; original verified cannon-hit-01 / cannon-hit-27, unchanged frame times",
+    "sounds": "Cannon fire and impact are decoded from the original FC NSF driver; encounter uses original FC Track 24 MP3; other action cues are procedural",
+    "cannon": {
+      "format": "fc-cannon-audio.1",
+      "source": "metal-max-with-sfx.nsf",
+      "sourceSha256": "67a5f87f20cb8362d8c8ecd966bd7da7fbb9e8b6285b38ac870855d5687f11fb",
+      "decoder": "jsnes 2.1.0, original 6502 driver and APU",
+      "reference": "Original attack executor replay, effect 01: sound 0x1B at projectile frame 265, 0x1C at impact frame 297. Test character weapon selector/equipment were overridden to invoke the cannon effect; original sound driver and effect executor were unchanged.",
+      "scope": "Cannon fire is limited to the current 300ms projectile flight. Impact retains the full original sound and a silent tail. No gameplay music is mixed in.",
+      "files": [
+        {
+          "kind": "fire",
+          "file": "cannon-fire-original.wav",
+          "nsfTrackIndex": 24,
+          "driverSoundId": 27,
+          "durationMs": 300,
+          "sha256": "f399432e890da34788238d067f7a740ed108b00d2c96e40a89668b7f504bd5a3"
+        },
+        {
+          "kind": "impact",
+          "file": "cannon-impact-original.wav",
+          "nsfTrackIndex": 25,
+          "driverSoundId": 28,
+          "durationMs": 1218.9115646258504,
+          "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d"
+        }
+      ]
+    },
+    "encounter": {
+      "source": "https://fi.zophar.net/soundfiles/nintendo-nes-nsf/metal-max/24%20-%20Track%2024.mp3",
+      "reference": "MetalMaxRemake/metalmax@21ecbe0f: render_battle.cpp changeAudio(23); zero-based NSF track",
+      "sha256": "f0be683182d353f3f07a04ae30829dc11b108693bce3ec3b5c15587bab7810de"
+    }
+  }
+}

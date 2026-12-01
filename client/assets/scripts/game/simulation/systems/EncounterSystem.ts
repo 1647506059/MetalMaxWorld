@@ -1,4 +1,4 @@
-import { contains } from '../../content/definitions/MapDefinition';
+import { contains, isEncounterSafe } from '../../content/definitions/MapDefinition';
 import type { MapDefinition, Point } from '../../content/definitions/MapDefinition';
 import type { Components } from '../contracts/Contracts';
 import { World } from '../ecs/World';
@@ -17,11 +17,12 @@ export function encounterStep(ecs: World<Components>, state: GameState, map: Map
         return;
     }
     if (state.map.safeDistance > 0) { state.map.safeDistance--; return; }
-    if (map.safeZones?.some(zone => contains(zone, point))) return;
+    if (isEncounterSafe(map, point)) return;
     const zone = map.encounterZones.find(z => z.enabled && (!z.unlockFlag || state.flags[z.unlockFlag]) && contains(z, point));
     if (!zone) return;
     state.map.encounterDistance++;
     if (state.map.encounterDistance < map.encounterRules.minSteps) return;
     const rng = new Random(state.random.encounter), value = rng.next(); state.random.encounter = rng.save();
-    if (value < map.encounterRules.chance) startBattle(ecs, state, zone.tableId, 'random', null, zone.backgroundKey, emit);
+    const guaranteed = map.encounterRules.maxSteps !== undefined && state.map.encounterDistance >= map.encounterRules.maxSteps;
+    if (guaranteed || value < map.encounterRules.chance) startBattle(ecs, state, zone.tableId, 'random', null, zone.backgroundKey, emit);
 }

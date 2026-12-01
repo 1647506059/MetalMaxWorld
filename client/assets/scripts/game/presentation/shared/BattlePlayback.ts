@@ -1,0 +1,120 @@
+import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts';
+import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import type { ReadonlyData } from '../../simulation/ecs/World';
+
+export interface BattleCue {
+    kind: string; actorId: string; targetId: string; weapon: string; text: string;
+    miss: boolean; damage: number; hpDamage: number; spDamage: number;
+    hp?: number; sp?: number; targetHp?: number; value: number; defeated: boolean; success: boolean;
+    mode?: 'walk' | 'drive';
+}
+export const cueDuration = (cue: BattleCue): number => cue.kind === 'attack' ? cue.weapon === 'main' || cue.weapon === 'special' ? 1050 : 850 : 600;
+export const cueImpact = (cue: BattleCue): number => cue.kind === 'attack' ? 300 : cue.kind === 'guard' || cue.kind === 'flee' ? 0 : 260;
+export const ENCOUNTER_FLASH_MS = 500;
+export const BATTLE_ENTRY_MS = 1800;
+export const BATTLE_INTRO_MS = ENCOUNTER_FLASH_MS + BATTLE_ENTRY_MS;
+export const VICTORY_HOLD_MS = 2800;
+
+/** Presentation-only timeline. It never sends commands or mutates the world.
+ * Domain outcomes are already committed; skip/tempo only change this projection.
+ */
+export class BattlePlayback {
+    battleId = '';
+    hp = 0;
+    sp = 0;
+    mode: 'walk' | 'drive' = 'drive';
+    enemyHp: Record<string, number> = {};
+    current: BattleCue | null = null;
+    elapsed = 0;
+    speed = 1;
+    sound = true;
+    reducedMotion = false;
+    intro = 0;
+    resultElapsed = 0;
+    caption = '';
+    records: string[] = [];
+    private queue: BattleCue[] = [];
+    private applied = false;
+    private sounds: string[] = [];
+    private latest: ReadonlyData<Snapshot> | null = null;
+    get encounterActive(): boolean { return this.intro > BATTLE_ENTRY_MS; }
+    get encounterFlashAlpha(): number {
+        if (!this.encounterActive) return 0;
+        const elapsed = BATTLE_INTRO_MS - this.intro;
+        return this.reducedMotion ? elapsed / ENCOUNTER_FLASH_MS : Math.floor(elapsed / 50) % 2 === 0 ? 1 : 0;
+    }
+    get encounterFlashColor(): string { return this.reducedMotion ? '#101e19' : '#e4e4e4'; }
+    get busy(): boolean { return this.intro > 0 || !!this.current || this.queue.length > 0; }
+    get pending(): number { return this.queue.length + (this.current ? 1 : 0); }
+    get victoryReady(): boolean { return !this.busy && this.latest?.battle?.outcome === 'victory'
+        && this.latest.battle.phase === 'result' && this.resultElapsed >= VICTORY_HOLD_MS; }
+    get returnSeconds(): number { return Math.max(0, Math.ceil((VICTORY_HOLD_MS - this.resultElapsed) / 1000)); }
+    observe(snapshot: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]> = []): void {
+        this.latest = snapshot;
+        if (!snapshot.battle) { this.reset(); return; }
+        if (snapshot.battle.id !== this.battleId) {
+            this.reset(); this.battleId = snapshot.battle.id; this.intro = BATTLE_INTRO_MS;
+            this.caption = snapshot.battle.log[0] || '遭遇敌人'; this.sync(snapshot);
+            this.sounds.push('encounter');
+        }
+        for (const event of events) if (event.type === 'BattleActionResolved' && event.data.battleId === this.battleId) {
+            const d = event.data;
+            this.queue.push({ kind: String(d.kind), actorId: String(d.actorId || HERO), targetId: String(d.targetId || HERO),
+                weapon: String(d.weapon || ''), text: String(d.text || ''), miss: !!d.miss, damage: Number(d.damage || 0),
+                hpDamage: Number(d.hpDamage || 0), spDamage: Number(d.spDamage || 0),
+                hp: typeof d.hp === 'number' ? d.hp : undefined, sp: typeof d.sp === 'number' ? d.sp : undefined,
+                targetHp: typeof d.targetHp === 'number' ? d.targetHp : undefined,
+                mode: d.mode === 'walk' || d.mode === 'drive' ? d.mode : undefined,
+                value: Number(d.value || 0), defeated: !!d.defeated, success: !!d.success });
+        }
+        if (!this.busy) this.sync(snapshot);
+    }
+    advance(ms: number): void {
+        // Reading the settlement takes real time, independent of action tempo.
+        if (!this.busy && this.latest?.battle?.phase === 'result') this.resultElapsed += Math.max(0, ms);
+        let remaining = Math.max(0, ms);
+        // Encounter flashes keep their own rhythm when action tempo changes.
+        if (this.encounterActive) { const spent = Math.min(this.intro - BATTLE_ENTRY_MS, remaining); this.intro -= spent; remaining -= spent; }
+        remaining *= this.speed;
+        if (this.intro > 0) { const spent = Math.min(this.intro, remaining); this.intro -= spent; remaining -= spent; }
+        for (let guard = 0; !this.intro && guard < 1000; guard++) {
+            if (!this.current) {
+                this.current = this.queue.shift() || null;
+                if (!this.current) break;
+                this.elapsed = 0; this.applied = false; this.caption = this.current.text;
+                const sound = this.current.kind === 'attack' ? this.current.weapon === 'main' || this.current.weapon === 'special' ? 'cannon' : this.current.weapon === 'personal' || this.current.weapon === 'secondary' ? 'shot' : 'enemy'
+                    : this.current.kind === 'guard' ? 'guard' : this.current.kind === 'flee' ? 'escape'
+                    : this.current.kind === 'heal' || this.current.kind === 'repair' ? 'heal' : '';
+                if (sound) this.sounds.push(sound);
+            }
+            const cue = this.current, duration = cueDuration(cue), spent = Math.min(remaining, duration - this.elapsed);
+            this.elapsed += spent; remaining -= spent;
+            if (!this.applied && this.elapsed >= cueImpact(cue)) {
+                this.applied = true;
+                if (cue.text) this.records.push(cue.text);
+                if (cue.hp !== undefined) this.hp = cue.hp;
+                if (cue.sp !== undefined) this.sp = cue.sp;
+                if (cue.mode !== undefined) this.mode = cue.mode;
+                if (cue.targetHp !== undefined && cue.targetId !== HERO) this.enemyHp[cue.targetId] = cue.targetHp;
+                if (cue.kind === 'attack' && (!cue.miss || cue.weapon === 'main' || cue.weapon === 'special'))
+                    this.sounds.push(cue.weapon === 'main' ? 'cannonImpact' : cue.weapon === 'special' ? 'impact' : cue.damage === 0 ? 'guard' : 'impact');
+            }
+            if (this.elapsed < duration) break;
+            this.current = null;
+            if (!this.queue.length && this.latest) {
+                this.sync(this.latest);
+                if (this.latest.battle?.phase === 'result') this.sounds.push(this.latest.battle.outcome === 'victory' ? 'victory' : this.latest.battle.outcome === 'defeat' ? 'defeat' : 'escape');
+            }
+            if (!remaining) break;
+        }
+    }
+    skip(): void { const held = this.resultElapsed; this.advance(60000); this.resultElapsed = held; this.sounds = []; }
+    takeSounds(): string[] { const values = this.sounds; this.sounds = []; return this.sound ? values : []; }
+    private sync(snapshot: ReadonlyData<Snapshot>): void {
+        this.mode = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.driver!.mode;
+        this.hp = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.actor!.hp;
+        this.sp = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!.sp;
+        for (const e of snapshot.ecs.entities) if (e.components.battleUnit?.side === 'enemy') this.enemyHp[e.components.battleUnit.unitId] = e.components.battleUnit.hp;
+    }
+    private reset(): void { this.battleId = ''; this.current = null; this.queue = []; this.sounds = []; this.intro = 0; this.resultElapsed = 0; this.elapsed = 0; this.enemyHp = {}; this.applied = false; this.caption = ''; this.records = []; }
+}

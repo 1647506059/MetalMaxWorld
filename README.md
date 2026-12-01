@@ -3,27 +3,33 @@
 
 ## 第一版可玩闭环
 
-[第一版开发文档 ECS 与探索战斗](docs/第一版开发文档ECS与探索战斗.md)：已实现纯 TypeScript ECS 驱动的首区行走、2×2 战车碰撞、乘降、回家补给、步数遇敌、回合战斗和奖励结算。逻辑与 Cocos / 浏览器表现分离，使用最新首区地图、主角 v02、重绘战车 v02 和怪物 v02。
+[第一版开发文档 ECS 与探索战斗](docs/第一版开发文档ECS与探索战斗.md)：已实现纯 TypeScript ECS 驱动的首区行走、2×2 战车碰撞、乘降、回家补给、步数遇敌、回合战斗和奖励结算。逻辑与 Cocos / 浏览器表现分离，使用最新首区地图、主角 v02、FC 原版初始坦克和怪物 v02。
 
-在 `client/` 执行 `npm run preview:v1`，打开 [第一版预览](http://127.0.0.1:4210/)。可用“沿路回家补给 → 出镇探索遇怪 → 战斗指令 → 返回地图”体验完整闭环。Cocos 入口仍为 `assets/scene/main.scene`，已接入同一套应用和最新资源适配器；Creator 3.8.8 类型检查通过，编辑器实际运行尚待验收。
+[战斗场景实现与验收](docs/战斗场景实现与验收.md)：四区域背景、按出手顺序的攻击／命中／退场演出、HP/SP反馈、音效、加速与跳过、胜败返回。59项测试及Creator 3.8.8原生走查通过，附[原生实机画面](docs/previews/battle-v1/battle-command.png)。
+
+首区破防规则已调整：普通巨蚁、杀人虫和蜗牛无法以普通攻击损伤初车，未破防不扣SP或HP；生物炮、H-07与铆牙仍能伤车，主角下车后仍会受伤。命中但未破防时显示独立提示，不再强制磨掉1点装甲。当前93项自动化测试通过，规则详见[数值与消耗](docs/第一版开发文档ECS与探索战斗.md#数值与消耗)。
+
+在 `client/` 执行 `npm run creator`，用 **Cocos Creator 3.8.8** 打开工程并运行 `assets/scene/main.scene`。方向键 / WASD 移动，E 交互，V 乘降；触控方向支持长按。右上角提供保存、读取、备份与加载重试，战斗中可选择目标、行动和确认结果。
+
+`npm run build:creator:windows` 调用本机 Creator 导入资源、构建并编译 Windows 原生程序，`npm run run:creator:windows` 启动生成的客户端；引擎路径可用环境变量 `MMW_CREATOR_EXE` 指定。独立 Canvas/DOM 预览只作为逻辑回归工具，正式交付以 Cocos 工程和原生构建为准。
 
 ## 美术初稿
 
-[FC 战斗特效与音效素材 v3](art/fc_combat/README.md)：已下载[网上完整攻击图集](art/fc_combat/downloads/metal-max-attack-animation.png)（1600 × 2432 PNG），预览页可查看全部原图分组。已修正图块库读取和错序问题，普通爆炸与大型爆炸两组主炮命中效果共 33 帧，保留 66 个引擎帧的时序和固定锚点，附 53 个编号音效、[交互预览与试听](art/fc_combat/preview.html)、Cocos 使用说明及客户端副本。旧版错误组合已撤下归档；第三类主炮动画、完整炮口与弹道、65 个 WAV 原包及人物和怪物音效对应表仍待补齐。
+[FC 原版初始坦克](art/region01_design/animations/tank_fc_original/README.md)：直接使用原版地图四向、两帧履带与战斗侧视像素，已切换游戏导出入口，替换生成版 v05；仅做透明边、整数倍缩放与主炮后坐位移。[造型预览](art/region01_design/animations/tank_fc_original/tank-fc-original-review.png) · [资源包](exports/tank-fc-original.zip)。
 
-[最新地图瓦片与归途战车重绘版](exports/latest-game-resources/资源说明.md)：当前地图唯一活动图集 `overworld_fc` 的 181 格瓦片，以及按确认设计图、贴近最新主角重绘的战车 v02。[本次完整 ZIP](exports/latest-game-resources.zip) · [仅最新版地图瓦片](exports/latest-map-tiles.zip) · [战车交互预览](art/region01_design/animations/tank_r01_v02/preview.html)。此前 10 月 27 日包含备选版本的汇总包保留为历史导出。
+[FC 战斗特效与音效素材 v3](art/fc_combat/README.md)：已下载[网上完整攻击图集](art/fc_combat/downloads/metal-max-attack-animation.png)（1600 × 2432 PNG），预览页可查看全部原图分组。已修正图块库读取和错序问题，普通爆炸与大型爆炸两组主炮命中效果共 33 帧，保留 66 个引擎帧的时序和固定锚点，附 53 个编号音效、[交互预览与试听](art/fc_combat/preview.html)、Cocos 使用说明及客户端副本。旧版错误组合及归档包已删除；第三类主炮动画、完整炮口与弹道、65 个 WAV 原包及人物和怪物音效对应表仍待补齐。
+
+[最新地图瓦片与归途战车重绘版](exports/latest-game-resources/资源说明.md)：当前地图唯一活动图集 `overworld_fc` 的 181 格瓦片，以及按确认设计图、贴近最新主角重绘的战车 v02。[本次完整 ZIP](exports/latest-game-resources.zip) · [仅最新版地图瓦片](exports/latest-map-tiles.zip) · [战车交互预览](art/region01_design/animations/tank_r01_v02/preview.html)。旧混合导出包、被替代的动画和地图资源已清理。
 
 [首区无缝世界地图](art/world_r01_streamed/README.md)：最新十倍面积扩展版本，320 × 288 格、90 个固定坐标分块，复用 FC 村庄森林资源，含动态加载走查、相邻地区接口和 Tiled 世界源。
 
 [FC 村庄房屋与森林扩展](art/fc_village_forest/README.md)：新增 17 个物件模板与 211 格工程图块，包含村庄地标、多种民居、树木、森林边缘及拼接示例。
 
-[FC 初代风格瓦片资源](art/region01_fc/README.md)：最新原创资源，16 px 原生像素与 32 px 工程版，411 格图集及独立 PNG，附首区应用预览和验证。
-
-[第一区域瓦片地图初版](art/region01/README.md)：已拼接的锈河地区与独立城镇，含 Tiled 源、Cocos TMX 资源、391 块原创占位瓦片、纯逻辑数据及通路验证。
-
-[首区美术与横版战斗布局](art/v0.1/README.md)：现有实验室布局效果图、现代坦克外形参照、区域背景与帧动画及粒子方案，注明已生成和待制作内容。
+[锈河镇瓦片资源](art/region01_fc/README.md)：独立城镇沿用的 411 格图集、16 px 原生与 32 px 工程单块及镇内预览。大地图使用上面的 `overworld_fc`。
 
 ## 玩法与剧情文档
+
+[横版战斗界面设计](docs/横版战斗界面设计.md)：实验室战斗布局初稿、敌左我右阵型、底部指令／日志／队伍状态三栏，以及交互、美术交付与验收要求，附历史参考原图。
 
 [程序方案 ECS 与 PinK](docs/程序方案ECS与PinK.md)：大地图、独立城镇、暗雷与可见特殊怪、战斗及存档，纯逻辑 ECS 与渲染分离。
 
@@ -37,11 +43,11 @@
 
 [首区主角美术设计 01](art/characters/hero_r01/README.md)：参考 FC 原版蓝衣小人，结合维修师家庭、实验室苏醒与回家流程的角色设定稿。
 
-[首区主角帧动画](art/characters/hero_r01/animation/README.md)：16×16 原生四向行走与待机动画，含实验室苏醒、出厂逃生、回家整备三种外观及离线预览。
+[首区主角帧动画 v02](art/characters/hero_r01/animation_v02/preview.html)：32×32 原生、64×64 工程四向行走与待机动画，24 帧、8 段动作。
 
 [首区初车与怪物设计](docs/首区初车与怪物设计.md)：用户确认“归途”轻型战车与六种首区敌人造型，附原设计板、玩法定位和 FC 拉多周边怪物参照。
 
-[首区车辆与怪物帧动画](art/region01_design/animations/README.md)：归档第一版首车与六种怪物动画、透明图集、帧元数据、预览和客户端资源副本。
+[首区车辆与怪物帧动画](art/region01_design/animations/README.md)：当前 v02 首车与六种怪物动画、透明图集、帧元数据、预览和客户端资源副本。
 
 [怪物设计与动画制作规则](docs/怪物设计与动画制作规则.md)：固定参考风格、六只怪物识别点、待机与攻击要求、透明边和版本交付规则。
 
@@ -51,7 +57,7 @@
 
 [FC 重装机兵玩法剧情与人物关系](docs/FC重装机兵玩法剧情与人物关系.md)：按常见旅行路线整理 18 个阶段，区分剧情、玩家行动、人物关系、可选分支与开发建议，并附流程图、人物关系图和事件状态表。
 
-客户端工程位于 `client/`，项目声明 Creator **3.8.8**，项目 UUID 保持新建工程的值。当前 PinK 生成的类型声明指向 Cocos 4.0 beta，实施前需按程序方案统一实际引擎版本。
+客户端工程位于 `client/`，使用 Creator **3.8.8**，项目 UUID 保持新建工程的值。已完成真实3.8.8资源构建、Windows原生编译及JSB闭环验证。本机PinK默认的4.0 beta后台曾与Creator共写编译缓存；本次已停止本工程的该后台并重建3.8.8缓存。同一工程的编译缓存由Creator 3.8.8独占维护，PinK可继续作为源码编辑器。
 
 ## 已迁入内容
 

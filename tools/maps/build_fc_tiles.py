@@ -1,7 +1,7 @@
-"""Create original, grid-exact FC-inspired pixel assets from native pixel recipes.
+"""Export the current Rust River town from its editable TMJ and FC tileset.
 
-AI-generated art direction sheets are preserved separately, without processing.
-This file authors new 16px pixel matrices; it does not resize or edit the AI images.
+Native pixel recipes remain available to shared authoring tools. Export never
+redraws the existing 411 tiles or reconstructs the retired finite world map.
 """
 from __future__ import annotations
 import argparse
@@ -9,13 +9,11 @@ import importlib.util
 import json
 import math
 import random
-import shutil
 import hashlib
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/'client/assets/maps/r01_authored'
 DEST=ROOT/'client/assets/maps/r01_fc'
 ART=ROOT/'art/region01_fc'
 VERSION='r01.fc.1'
@@ -256,59 +254,82 @@ def contact_sheets():
 
 
 def create(authoring_refresh=False):
-    if DEST.exists() and not authoring_refresh:raise ValueError('FC source directory already exists; use --export to preserve edits')
-    if authoring_refresh:
-        manifest=json.loads((DEST/'source-manifest.json').read_text(encoding='utf-8'))
-        for name,sha in manifest['sha256'].items():
-            assert hashlib.sha256((DEST/name).read_bytes()).hexdigest()==sha,'Source was changed: '+name
-    DEST.mkdir(parents=True,exist_ok=True);ART.mkdir(parents=True,exist_ok=True)
-    recipes();audit_tiles()
-    old=json.loads((SOURCE/'wasteland_r01.tsj').read_text(encoding='utf-8'))
-    base.TILES=[];base.GIDS={}
-    for tile in old['tiles']:
-        name=tile['type'];p=base.unprops(tile)
-        assert name in NATIVE,'Missing pixel recipe '+name
-        base.add(name,block_image(NATIVE[name],2),p['walk'],p['drive'],p['collision'])
-    for i in range(4):base.add(f'grass_{i}',block_image(NATIVE[f'grass_{i}'],2))
-    for i in range(16):base.add(f'grass_edge_{i}',block_image(NATIVE[f'grass_edge_{i}'],2))
-    base.ASSETS=DEST;base.PREVIEW=ART;base.VERSION=VERSION
-    base.write_tiles()
-    for name in ['World_R01','Town_RustRiver']:
-        src=json.loads((SOURCE/(name+'.tmj')).read_text(encoding='utf-8'))
-        for p in src['properties']:
-            if p['name']=='contentVersion':p['value']=VERSION
-        if name=='World_R01':
-            ground_layer=next(l for l in src['layers'] if l['name']=='Ground')['data']
-            sand_gids={tile['id']+1 for tile in old['tiles'] if tile['type'].startswith('sand_')}
-            green_cells=set()
-            for y in range(src['height']):
-                for x in range(src['width']):
-                    i=y*src['width']+x
-                    green=(3<x<25 and 27<y<43 and (x-14)**2/160+(y-35)**2/40<1) or (32<x<41 and 6<y<20)
-                    if green and ground_layer[i] in sand_gids:green_cells.add((x,y))
-            for x,y in green_cells:
-                mask=sum(bit for bit,dx,dy in [(1,0,-1),(2,1,0),(4,0,1),(8,-1,0)] if (x+dx,y+dy) not in green_cells)
-                ground_layer[y*src['width']+x]=base.GIDS[f'grass_edge_{mask}'] if mask else base.GIDS[f'grass_{(x+y)%4}']
-        base.dump(DEST/(name+'.tmj'),src)
-    for name,im in NATIVE.items():
-        p=ART/'tiles16'/f'{name}.png';p.parent.mkdir(exist_ok=True);im.save(p)
-        p=ART/'tiles32'/f'{name}.png';p.parent.mkdir(exist_ok=True);block_image(im,2).save(p)
-    contact_sheets()
-    base.export_all()
-    base.dump(ART/'pixel-validation.json',{'passed':True,'nativeTileSize':[16,16],'runtimeTileSize':[32,32],
-        'palette':{k:list(v) for k,v in P.items()},'paletteColorCount':16,'alphaLevels':[0,255],
-        'tileCount':len(base.TILES),'nativeTileCount':len(NATIVE),'repeatableTerrainEdges':'sand, water, scrap and grass variants have identical base-color borders',
-        'creation':'New native pixel recipes, with separate unmodified AI-generated direction sheets; no screenshot extraction'})
+    raise RuntimeError('Retired initializer: edit the existing Town_RustRiver.tmj and wasteland_r01.tsj; use --export.')
+
+
+def validate_town(logic,ts):
+    assert logic['id']=='r01_town' and logic['sceneKey']=='Town_RustRiver'
+    ids=set()
+    for obj in logic['objects']+logic['portals']+logic['encounterZones']:
+        assert obj['id'] not in ids,'Duplicate stable ID: '+obj['id']
+        ids.add(obj['id'])
+        assert 0<=obj['x']<logic['width'] and 0<=obj['y']<logic['height']
+        assert obj['x']+obj.get('width',1)<=logic['width'] and obj['y']+obj.get('height',1)<=logic['height']
+    for name,spawn in logic['spawns'].items():
+        assert base.fits(logic,spawn['x'],spawn['y'],'drive',2),'2x2 spawn blocked: '+name
+        assert all((spawn['x'],spawn['y'])!=(p['x'],p['y']) for p in logic['portals'])
+    world=json.loads((ROOT/'client/assets/maps/world_r01_streamed/world-manifest.json').read_text(encoding='utf-8'))
+    for portal in logic['portals']:
+        assert portal['targetMapId']=='r01_world'
+        assert portal['targetSpawnId'] in world['spawns']
+        assert portal['returnSpawnId'] in logic['spawns']
+        assert base.route(logic,logic['spawns'][portal['returnSpawnId']],portal,'drive',2),'Town exit blocked'
+    for portal in world['portals']:
+        if portal['targetMapId']=='r01_town':
+            assert portal['targetSpawnId'] in logic['spawns'] and portal['returnSpawnId'] in world['spawns']
+    facilities=[obj for obj in logic['objects'] if obj['kind']=='facility']
+    assert len(facilities)==5
+    for obj in facilities:
+        assert base.route(logic,logic['spawns']['south_gate'],obj,'walk'),'Unreachable facility: '+obj['id']
+    atlas=Image.open(DEST/ts['image']).convert('RGBA')
+    for i in range(ts['tilecount']):
+        x=i%ts['columns']*34+1;y=i//ts['columns']*34+1
+        assert atlas.crop((x-1,y,x,y+32)).tobytes()==atlas.crop((x,y,x+1,y+32)).tobytes()
+        assert atlas.crop((x+32,y,x+33,y+32)).tobytes()==atlas.crop((x+31,y,x+32,y+32)).tobytes()
+        assert atlas.crop((x,y-1,x+32,y)).tobytes()==atlas.crop((x,y,x+32,y+1)).tobytes()
+        assert atlas.crop((x,y+32,x+32,y+33)).tobytes()==atlas.crop((x,y+31,x+32,y+32)).tobytes()
+    return {'contentVersion':logic['contentVersion'],'passed':True,'checks':[
+        'Current town TMJ and TSJ: layers, GIDs, stable IDs and bounds valid',
+        'Town spawns and exit accessible with a 2x2 vehicle',
+        'Town portals reference current streamed-world spawns; world entry references town spawns',
+        'All five town facilities reachable on foot from the south gate',
+        f'{ts["tilecount"]} tile sprites: all four 1px extruded borders validated'],
+        'runtimePreview':'not performed in Cocos/PinK'}
 
 
 def export_existing():
-    base.ASSETS=DEST;base.PREVIEW=ART;base.VERSION=VERSION;base.export_all()
+    base.ASSETS=DEST;base.PREVIEW=ART;base.VERSION=VERSION
+    ART.mkdir(parents=True,exist_ok=True)
+    source=json.loads((DEST/'Town_RustRiver.tmj').read_text(encoding='utf-8'))
+    ts=json.loads((DEST/'wasteland_r01.tsj').read_text(encoding='utf-8'))
+    logic,view,events,labels=base.export_map(source,ts)
+    report=validate_town(logic,ts)
+    base.write_tsx(ts)
+    for suffix,data in [('logic',logic),('view',view),('events',events)]:
+        base.dump(DEST/f'r01_town.{suffix}.json',data)
+    base.to_tmx(source,DEST/'Town_RustRiver.tmx')
+    im=base.render(logic,view,ts)
+    im.convert('RGB').save(ART/'Town_RustRiver.png')
+    base.review(logic,im,labels,report).save(ART/'Town_RustRiver.review.png')
+    overlay=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(overlay)
+    for i,v in enumerate(logic['walk']):
+        x=i%logic['width']*32;y=i//logic['width']*32
+        c=(199,65,62,105) if not v else (225,182,69,110) if not logic['drive'][i] else None
+        if c:d.rectangle((x,y,x+31,y+31),fill=c)
+    debug=im.copy();debug.alpha_composite(overlay)
+    debug.convert('RGB').save(ART/'Town_RustRiver.collision.png')
+    hashes={name:hashlib.sha256((DEST/name).read_bytes()).hexdigest()
+            for name in ['Town_RustRiver.tmj','wasteland_r01.tsj',ts['image']]}
+    base.dump(DEST/'source-manifest.json',{'contentVersion':logic['contentVersion'],
+        'authoritative':'Town TMJ + TSJ + atlas PNG; TMX/TSX are generated compatibility outputs','sha256':hashes})
+    base.dump(ART/'validation.json',report)
+    print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--init',action='store_true');parser.add_argument('--export',action='store_true')
     args=parser.parse_args()
-    if args.init:create()
+    if args.init:parser.error('--init is retired; edit current town sources and use --export')
     elif args.export:export_existing()
     else:parser.error('Use --init or --export')

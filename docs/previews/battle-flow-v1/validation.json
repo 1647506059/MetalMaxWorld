@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "date": "2026-10-29",
+  "testsPassed": 72,
+  "creatorTypeScriptFiles": 59,
+  "nativeSceneCheckpoints": 7,
+  "nativeExecutable": "client/build/windows/proj/Debug/MetalMaxWorld.exe",
+  "nativeLoadedInputsMatchExport": true,
+  "worldTankSize": {
+    "width": 32,
+    "height": 32
+  },
+  "tankEntry": {
+    "from": 452,
+    "to": 325,
+    "completed": true
+  },
+  "tankEntryDurationMs": 900,
+  "victoryAutoReturn": true,
+  "victorySettlementHoldMs": 2800,
+  "returnPreservesRewardsAndPosition": true,
+  "drivingAnimation": {
+    "first": {
+      "rect": [
+        2,
+        2,
+        64,
+        64
+      ],
+      "y": -32,
+      "clock": 0
+    },
+    "second": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -30,
+      "clock": 133.8730000000014
+    },
+    "parked": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -32,
+      "clock": 133.8730000000014
+    },
+    "onFoot": {
+      "rect": [
+        70,
+        70,
+        64,
+        64
+      ],
+      "y": -32,
+      "clock": 133.8730000000014
+    },
+    "sourceFrameChanged": true,
+    "suspensionPixels": 2,
+    "parkedStable": true,
+    "animationDidNotChangeWorld": true
+  },
+  "cannonExplosions": [
+    {
+      "round": 2,
+      "miss": false,
+      "defeated": false,
+      "flashingDisabled": false,
+      "visible": 1
+    },
+    {
+      "round": 4,
+      "miss": false,
+      "defeated": true,
+      "flashingDisabled": true,
+      "visible": 1
+    }
+  ],
+  "browserPreviewFullLoop": true,
+  "browserBattleEntry": true,
+  "runtimeExceptions": []
+}

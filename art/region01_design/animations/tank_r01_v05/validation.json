@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": {
+    "framePixelChecks": 20,
+    "clipReferenceChecks": 10,
+    "uniqueMapFrames": 4
+  },
+  "scope": "Pixel/data integrity and actual Creator 3.8.8 Windows scene checks; appearance remains available for user review.",
+  "cocosSceneVerified": true,
+  "treadBandsOpaque": true,
+  "binaryAlphaFrames": 20,
+  "readmeLinksVerified": true,
+  "archiveVerified": true,
+  "gameExportVersion": "tank.r01.fc-starter.5",
+  "nodeTests": {
+    "passed": 63,
+    "failed": 0
+  },
+  "creatorTypecheck": {
+    "version": "3.8.8",
+    "projectFiles": 58,
+    "passed": true
+  },
+  "directBattlePreviewPassed": true,
+  "nativeWindowsVerified": true,
+  "nativeEvidence": "docs/previews/battle-v05/validation.json"
+}

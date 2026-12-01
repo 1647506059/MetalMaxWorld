@@ -9,8 +9,6 @@
     <property name="worldTileY" type="int" value="-32" />
     <property name="contentVersion" type="string" value="world.r01.area10.5" />
   </properties>
-  <tileset firstgid="1" source="terrain_fc.tsx" />
-  <tileset firstgid="1025" source="village_forest.tsx" />
   <tileset firstgid="2049" source="overworld_fc.tsx" />
   <layer id="1" name="Ground" width="32" height="32">
     <data encoding="csv">

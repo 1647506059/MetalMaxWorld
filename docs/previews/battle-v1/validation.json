@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-28",
+  "passed": true,
+  "scope": "First-region one actor / one vehicle battle scene",
+  "tests": {
+    "total": 59,
+    "passed": 59,
+    "failed": 0,
+    "domainAndPresentation": true,
+    "creatorDeclarations": "3.8.8 passed",
+    "browserBundleRegression": true,
+    "directBattleEntry": true
+  },
+  "native": {
+    "engine": "3.8.8",
+    "checkpoints": 7,
+    "buildExit": 36,
+    "makeExit": 36,
+    "exceptions": 0,
+    "loadedInputsMatchExport": true,
+    "backgrounds": 4,
+    "loadedTextures": [
+      "world-atlas",
+      "town-atlas",
+      "hero-atlas",
+      "tank-map-atlas",
+      "tank-battle-atlas",
+      "monsters-atlas",
+      "battle-backgrounds",
+      "battle-effects"
+    ],
+    "loadedSounds": [
+      "cannon",
+      "shot",
+      "enemy",
+      "impact",
+      "guard",
+      "heal",
+      "escape",
+      "victory",
+      "defeat"
+    ]
+  },
+  "images": {
+    "battle-command.png": "81ef50e3d430310916b048bbb6518bdef636a712a59bd0e22eaee88b5c921fa1",
+    "battle-victory.png": "cce73ac05dd5da283132f784fa258ca143ba5241aaa6cf93a5ddf5d5f9e47f55",
+    "cannon-hit.png": "e9347fbe114b549eba00f268d57037aee311d1eba523d23bd8ee72acdfa1e361"
+  },
+  "limitations": [
+    "One actor/vehicle, existing main/personal attacks only",
+    "Hit/death use runtime feedback over existing body sprites",
+    "Factory encounter trigger and auxiliary weapon installation remain separate story/equipment tasks"
+  ]
+}

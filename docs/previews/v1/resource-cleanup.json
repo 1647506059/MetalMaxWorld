@@ -1,0 +1,255 @@
+{
+  "date": "2026-10-28",
+  "scope": "repository obsolete resources, sources and export bundles",
+  "deletedTrackedFiles": 4022,
+  "deletedTrackedBytes": 120304024,
+  "groups": [
+    {
+      "path": "art/animation_delivery/character-animations-v01.zip",
+      "files": 1,
+      "bytes": 6923478
+    },
+    {
+      "path": "art/animation_delivery/history",
+      "files": 4,
+      "bytes": 224640
+    },
+    {
+      "path": "art/characters/hero_r01",
+      "files": 157,
+      "bytes": 619691
+    },
+    {
+      "path": "art/fc_combat/history",
+      "files": 1,
+      "bytes": 1687073
+    },
+    {
+      "path": "art/merchant_camp/characters",
+      "files": 236,
+      "bytes": 12435469
+    },
+    {
+      "path": "art/region01/README.md",
+      "files": 1,
+      "bytes": 6924
+    },
+    {
+      "path": "art/region01/Town_RustRiver.collision.png",
+      "files": 1,
+      "bytes": 133404
+    },
+    {
+      "path": "art/region01/Town_RustRiver.png",
+      "files": 1,
+      "bytes": 125564
+    },
+    {
+      "path": "art/region01/Town_RustRiver.review.png",
+      "files": 1,
+      "bytes": 215932
+    },
+    {
+      "path": "art/region01/World_R01.collision.png",
+      "files": 1,
+      "bytes": 381356
+    },
+    {
+      "path": "art/region01/World_R01.png",
+      "files": 1,
+      "bytes": 348434
+    },
+    {
+      "path": "art/region01/World_R01.review.png",
+      "files": 1,
+      "bytes": 450165
+    },
+    {
+      "path": "art/region01/factory_and_meeting.png",
+      "files": 1,
+      "bytes": 26841
+    },
+    {
+      "path": "art/region01/tiled-check",
+      "files": 5,
+      "bytes": 1038597
+    },
+    {
+      "path": "art/region01/town_gate.png",
+      "files": 1,
+      "bytes": 40860
+    },
+    {
+      "path": "art/region01/validation.json",
+      "files": 1,
+      "bytes": 2691
+    },
+    {
+      "path": "art/region01_design/animations",
+      "files": 295,
+      "bytes": 4663763
+    },
+    {
+      "path": "art/region01_fc/World_R01.collision.png",
+      "files": 1,
+      "bytes": 96834
+    },
+    {
+      "path": "art/region01_fc/World_R01.png",
+      "files": 1,
+      "bytes": 87758
+    },
+    {
+      "path": "art/region01_fc/World_R01.review.png",
+      "files": 1,
+      "bytes": 178084
+    },
+    {
+      "path": "art/region01_fc/ai-direction",
+      "files": 2,
+      "bytes": 2631868
+    },
+    {
+      "path": "art/region01_fc/factory_and_meeting.png",
+      "files": 1,
+      "bytes": 7223
+    },
+    {
+      "path": "art/region01_fc/fc-region01-tiles-v01.zip",
+      "files": 1,
+      "bytes": 3223802
+    },
+    {
+      "path": "art/region01_fc/generation-prompts.json",
+      "files": 1,
+      "bytes": 9076
+    },
+    {
+      "path": "art/region01_fc/tiled-check",
+      "files": 2,
+      "bytes": 202042
+    },
+    {
+      "path": "art/region01_fc/town_gate.png",
+      "files": 1,
+      "bytes": 11762
+    },
+    {
+      "path": "art/v0.1/README.md",
+      "files": 1,
+      "bytes": 9606
+    },
+    {
+      "path": "art/v0.1/concepts",
+      "files": 2,
+      "bytes": 5166675
+    },
+    {
+      "path": "art/v0.1/generation-prompts.json",
+      "files": 1,
+      "bytes": 9055
+    },
+    {
+      "path": "art/v0.1/references",
+      "files": 1,
+      "bytes": 1227744
+    },
+    {
+      "path": "art/world_r01_streamed/history",
+      "files": 14,
+      "bytes": 19737721
+    },
+    {
+      "path": "client/assets/maps",
+      "files": 51,
+      "bytes": 1807354
+    },
+    {
+      "path": "client/assets/resources",
+      "files": 573,
+      "bytes": 1986891
+    },
+    {
+      "path": "exports/2026-10-27-game-resources.zip",
+      "files": 1,
+      "bytes": 14351159
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/alternatives",
+      "files": 186,
+      "bytes": 1325574
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/animation-index.json",
+      "files": 1,
+      "bytes": 110591
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/game",
+      "files": 2447,
+      "bytes": 27691658
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/integration",
+      "files": 1,
+      "bytes": 3756
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/previews",
+      "files": 8,
+      "bytes": 1625755
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/provenance",
+      "files": 2,
+      "bytes": 42467
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/reference",
+      "files": 7,
+      "bytes": 8609880
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/resource-manifest.json",
+      "files": 1,
+      "bytes": 764210
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/validation.json",
+      "files": 1,
+      "bytes": 773
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/资源使用说明.html",
+      "files": 1,
+      "bytes": 13417
+    },
+    {
+      "path": "exports/2026-10-27-game-resources/资源使用说明.md",
+      "files": 1,
+      "bytes": 10275
+    },
+    {
+      "path": "tools/characters/hero_r01_preview.html.template",
+      "files": 1,
+      "bytes": 9363
+    },
+    {
+      "path": "tools/export_game_resources.py",
+      "files": 1,
+      "bytes": 26769
+    }
+  ],
+  "deletedAssetUuidsChecked": 324,
+  "referencesToDeletedAssetUuids": 0,
+  "preserved": [
+    "approved hero/tank/enemy design boards",
+    "current hero/tank/monster v02",
+    "current NPC animations and required source images",
+    "90 current world chunk runtime payloads",
+    "independent Rust River town and its tiles",
+    "current map/animation/combat exports",
+    "small exploration regression fixtures"
+  ],
+  "note": "Deleted byte totals count removed tracked paths; required NPC sources were moved into v02. This is not a net disk-space measurement."
+}
