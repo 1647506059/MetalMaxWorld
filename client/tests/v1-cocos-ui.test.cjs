@@ -70,6 +70,11 @@ async function bootstrapFixture() {
         '../../infrastructure/cocos/AppContext':{AppContext:context},'../../infrastructure/cocos/CocosV1ScenePort':{CocosV1ScenePort:Port},
         '../../infrastructure/cocos/V1Resources':{async loadV1Resources(){if(state.loadFailures-->0)throw Error('resource unavailable');return assets;}},
         './BattlePresenter':{BattlePresenter:BattleView},'../../simulation/contracts/Contracts':contracts,
+        './FieldPanel':load('FieldPanel.ts',{cc,'../shared/FieldGuide':loadPresentation('presentation/shared/FieldGuide.ts')}),
+        '../shared/FieldGuide':loadPresentation('presentation/shared/FieldGuide.ts'),
+        '../../simulation/ChapterServices':require('../.logic-build/simulation/ChapterServices'),
+        '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
+        '../../simulation/systems/ChapterSystem':require('../.logic-build/simulation/systems/ChapterSystem'),
         '../shared/EncounterStatus':loadPresentation('presentation/shared/EncounterStatus.ts'),
         '../shared/MapScale':loadPresentation('presentation/shared/MapScale.ts'),
     });
@@ -115,6 +120,7 @@ test('Cocos battle controls follow legal actions, show rewards, finish once and 
     const port={async prepare(){return {instanceId:'test',async activate(){},dispose(){}};}};
     const app=new GameApplication(maps,port,123);await app.start();
     const {BattlePresenter}=load('BattlePresenter.ts',{
+        '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
         cc,'../../infrastructure/cocos/V1Resources':{animationFrame:()=>({x:0,y:0,w:32,h:32})},
         '../../simulation/contracts/Contracts':contracts,'../../content/definitions/BattleDefinition':definitions,
         '../shared/BattlePlayback':require('./helpers/presentation-loader.cjs').loadPresentation('presentation/shared/BattlePlayback.ts'),

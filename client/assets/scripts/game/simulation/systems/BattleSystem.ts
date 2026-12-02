@@ -1,9 +1,10 @@
-import { enemies, encounterTables, firstTankDefense, firstWeaponPower, earlySmallEnemies } from '../../content/definitions/BattleDefinition';
+import { enemies, encounterTables, enemyMove, earlySmallEnemies, H07_EVENT, RIVETJAW_BOUNTY, RIVETJAW_OBJECT, RIVETJAW_PAYOUT } from '../../content/definitions/BattleDefinition';
 import { HERO, INVENTORY, TANK } from '../contracts/Contracts';
 import type { Components, DomainEvent, Snapshot } from '../contracts/Contracts';
 import type { BattleAction, BattleState, BattleUnit } from '../contracts/BattleContracts';
 import { World } from '../ecs/World';
 import { Random } from '../random/Random';
+import { applyChassisDamage, chapterItems, driverDefense, mainGunReady, personalAttack, personalDefense, recovered20mm, recovered20mmInstance, vehicleAttack, vehicleName } from './VehicleSystem';
 
 export type GameState = Omit<Snapshot, 'ecs'>;
 export type Emit = (type: DomainEvent['type'], data: DomainEvent['data']) => void;
@@ -35,9 +36,9 @@ export function startBattle(ecs: World<Components>, state: GameState, tableId: s
     state.battle = { id, mapId: state.map.mapId, source, sourceObjectId, backgroundKey,
         round: 0, phase: 'command', outcome: null, gold: 0, experience: 0, loot: [], log: [] };
     ecs.set(heroEntity, 'battleUnit', { battleId: id, unitId: HERO, side: 'party', definitionId: 'hero',
-        name: driving ? '归途与主角' : '主角', hp: actor.hp + (driving ? vehicle.sp : 0),
-        maxHp: actor.maxHp + (driving ? vehicle.maxSp : 0), attack: 16,
-        defense: driving ? firstTankDefense : 4, speed: driving ? 10 : 12, guarding: false });
+        name: driving ? `${vehicleName(vehicle)}与主角` : '主角', hp: actor.hp + (driving ? vehicle.sp : 0),
+        maxHp: actor.maxHp + (driving ? vehicle.maxSp : 0), attack: personalAttack(actor),
+        defense: driving ? driverDefense(vehicle) : personalDefense(actor), speed: driving ? 10 : 12, guarding: false });
     group.enemies.forEach((key, index) => {
         const definition = enemies[key];
         ecs.create({ identity: { persistentId: `${id}.enemy.${index}`, kind: 'enemy', templateId: key },
@@ -72,6 +73,7 @@ export function validateAction(ecs: World<Components>, state: GameState, action:
             if (!driving) return 'Vehicle weapons require boarding';
             const vehicle = ecs.get(tank, 'vehicle');
             if (!vehicle[action.weapon === 'main' ? 'mainGun' : action.weapon === 'secondary' ? 'secondaryGun' : 'special']) return 'Weapon is not equipped';
+            if (action.weapon === 'main' && !mainGunReady(vehicle)) return '主炮已损坏，请选副炮或下车作战。';
             if (action.weapon === 'main' && vehicle.ammo <= 0) return 'Main cannon is out of ammunition';
             if (action.weapon === 'special' && (vehicle.specialAmmo || 0) <= 0) return 'S-E is out of ammunition';
         }
@@ -90,12 +92,33 @@ function syncParty(ecs: World<Components>): void {
     const hero = entity(ecs, HERO), actor = ecs.get(hero, 'actor'), vehicle = ecs.get(entity(ecs, TANK), 'vehicle');
     const unit = ecs.get(hero, 'battleUnit');
     const driving = ecs.get(hero, 'driver').mode === 'drive';
-    unit.name = driving ? '归途与主角' : '主角';
+    unit.name = driving ? `${vehicleName(vehicle)}与主角` : '主角';
     unit.hp = actor.hp + (driving ? vehicle.sp : 0);
     unit.maxHp = actor.maxHp + (driving ? vehicle.maxSp : 0);
-    unit.defense = driving ? firstTankDefense : 4;
+    unit.attack = personalAttack(actor);
+    unit.defense = driving ? driverDefense(vehicle) : personalDefense(actor);
     unit.speed = driving ? 10 : 12;
     ecs.set(hero, 'battleUnit', unit); ecs.flush();
+}
+
+/** A legacy save may already have cleared the visible machine before the guild existed. */
+export function claimRivetjawBounty(ecs: World<Components>, state: GameState, emit: Emit): void {
+    const status = state.rewards[RIVETJAW_BOUNTY];
+    const defeated = state.mapChanges.r01_world?.resolvedIds.includes(RIVETJAW_OBJECT);
+    let text: string;
+    if (!state.flags.R01_HOME) text = '公会办事员：先回家看看你父亲吧。';
+    else if (status === 'claimed') text = '铆牙的赏金已经结清。回收工们终于能安心上路了。';
+    else if (status === 'pending' || defeated) {
+        const inv = entity(ecs, INVENTORY), inventory = ecs.get(inv, 'inventory');
+        inventory.money += RIVETJAW_PAYOUT;
+        ecs.set(inv, 'inventory', inventory); ecs.flush();
+        state.rewards[RIVETJAW_BOUNTY] = 'claimed';
+        text = `公会确认铆牙已停机，支付赏金 ${RIVETJAW_PAYOUT}G。`;
+    } else {
+        state.flags.R01_BOUNTY_NOTICE = true;
+        text = `通缉「铆牙」 · ${RIVETJAW_PAYOUT}G。目标游荡在镇北回收场的废料支路，夹爪张开后要当心下一击。`;
+    }
+    emit('Interaction', { id: RIVETJAW_BOUNTY, text });
 }
 
 function settle(ecs: World<Components>, state: GameState, outcome: 'victory' | 'defeat' | 'fled', emit: Emit): void {
@@ -112,22 +135,46 @@ function settle(ecs: World<Components>, state: GameState, outcome: 'victory' | '
         }
         inventory.money += battle.gold;
         const actor = ecs.get(hero, 'actor'); actor.experience = (actor.experience || 0) + battle.experience;
+        const oldLevel = actor.level;
+        // Total experience to reach level n is 25 * (n - 1) * n.
+        actor.level = Math.max(oldLevel, Math.floor((1 + Math.sqrt(1 + 4 * actor.experience / 25)) / 2));
+        const growth = 6 * (actor.level - oldLevel);
+        actor.maxHp += growth; actor.hp += growth;
         ecs.set(hero, 'actor', actor);
-        if (draw(state, 'loot') < 0.4) {
-            const templateId = 'item.heal'; battle.loot.push(templateId);
-            inventory.items.push({ instanceId: `${battle.id}.loot.0`, templateId });
+        const drops: string[] = [];
+        if (battle.sourceObjectId === H07_EVENT) {
+            state.flags.R01_H07_BATTLE = true;
+            if (!state.flags.R01_20MM_REWARD) {
+                state.flags.R01_20MM_REWARD = true;
+                inventory.items.push({ instanceId: recovered20mmInstance, templateId: recovered20mm });
+                battle.loot.push(recovered20mm); drops.push(chapterItems[recovered20mm].name);
+            }
+        } else {
+            const roll = draw(state, 'loot');
+            const templateId = roll < .4 ? 'item.heal' : roll < .7 ? 'item.scrap' : null;
+            if (templateId) {
+                inventory.items.push({ instanceId: `${battle.id}.loot.0`, templateId });
+                battle.loot.push(templateId); drops.push(chapterItems[templateId].name);
+            }
         }
         if (battle.sourceObjectId) {
             const changes = state.mapChanges[battle.mapId] || { resolvedIds: [] };
             if (!changes.resolvedIds.includes(battle.sourceObjectId)) changes.resolvedIds.push(battle.sourceObjectId);
             state.mapChanges[battle.mapId] = changes;
         }
-        note(battle, `胜利！获得 ${battle.gold}G、${battle.experience}经验${battle.loot.length ? '和应急包' : ''}。`);
+        let bounty = '';
+        if (battle.sourceObjectId === RIVETJAW_OBJECT && state.rewards[RIVETJAW_BOUNTY] !== 'claimed') {
+            state.rewards[RIVETJAW_BOUNTY] = 'pending';
+            bounty = '可回公会领奖。';
+        }
+        const level = growth ? `升至${actor.level}级。` : '';
+        note(battle, `获得 ${battle.gold}G、${battle.experience}经验。${drops.length ? '回收' + drops.join('、') + '。' : ''}${level}${bounty}`);
     } else if (outcome === 'defeat') {
         const loss = Math.floor(inventory.money * 0.1); inventory.money -= loss;
         note(battle, `战败，损失 ${loss}G；返回安全点并恢复基础状态。`);
     } else note(battle, '脱离战斗，返回原位置。');
     ecs.set(inv, 'inventory', inventory); ecs.flush();
+    syncParty(ecs);
     state.committedBattleIds.push(battle.id);
     emit('BattleSettled', { battleId: battle.id, outcome, gold: battle.gold, experience: battle.experience,
         text: battle.log[battle.log.length - 1] });
@@ -153,17 +200,20 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
         text: '采取防御姿态，本回合受到的伤害减半。' });
     const order = units(ecs, battle).filter(e => ecs.get(e, 'battleUnit').hp > 0).sort((a, b) =>
         ecs.get(b, 'battleUnit').speed - ecs.get(a, 'battleUnit').speed || a - b);
-    const attack = (attacker: BattleUnit, targetEntity: number, power: number, weapon: string): void => {
+    const attack = (attacker: BattleUnit, targetEntity: number, power: number, weapon: string,
+        move?: ReturnType<typeof enemyMove>): void => {
         const target = ecs.get(targetEntity, 'battleUnit');
         const beforeHp = ecs.get(hero, 'actor').hp, beforeSp = ecs.get(tank, 'vehicle').sp;
         const armored = target.side === 'party' && ecs.get(hero, 'driver').mode === 'drive';
-        const description = (miss: boolean, damage: number): string => miss
-            ? `${attacker.name}的攻击未命中。`
-            : armored && damage === 0 ? `${attacker.name}攻击${target.name}，未能击穿装甲。`
-            : `${attacker.name}攻击${target.name}，造成 ${damage} 伤害。`;
+        let damageNotice = '';
+        const description = (miss: boolean, damage: number): string => {
+            const method = move ? `（${move.name}）` : '';
+            const result = miss ? '未命中。' : armored && damage === 0 ? '未能击穿装甲。' : `造成 ${damage} 伤害。`;
+            return `${attacker.name}攻击${target.name}${method}，${result}${move?.warning || ''}${damageNotice}`;
+        };
         const resolved = (miss: boolean, damage: number): void => {
             emit('BattleActionResolved', { battleId: battle.id, kind: 'attack', actorId: attacker.unitId,
-                targetId: target.unitId, actorName: attacker.name, targetName: target.name, weapon, miss, damage,
+                targetId: target.unitId, actorName: attacker.name, targetName: target.name, weapon, effect: move?.effect || weapon, miss, damage,
                 hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
                 hpDamage: beforeHp - ecs.get(hero, 'actor').hp, spDamage: beforeSp - ecs.get(tank, 'vehicle').sp,
                 targetHp: ecs.get(targetEntity, 'battleUnit').hp,
@@ -171,16 +221,22 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
                 text: description(miss, damage) });
         };
         const overpoweringCannon = attacker.side === 'party' && weapon === 'main' && earlySmallEnemies.includes(target.definitionId);
-        if (draw(state, 'battle') < 0.08 && !overpoweringCannon) { note(battle, `${attacker.name}的攻击未命中。`); resolved(true, 0); return; }
+        if (draw(state, 'battle') < 0.08 && !overpoweringCannon) { note(battle, description(true, 0)); resolved(true, 0); return; }
         // A hit is not necessarily armor penetration. Weak local wildlife
         // cannot chip SP just because the attack connected.
         const minimum = armored ? 0 : 1;
         let damage = Math.max(minimum, power - target.defense + Math.floor(draw(state, 'battle') * 5) - 2);
-        if (target.guarding) damage = Math.max(minimum, Math.floor(damage / 2));
+        if (target.guarding && !overpoweringCannon) damage = Math.max(minimum, Math.floor(damage / 2));
         const totalDamage = damage;
         if (target.side === 'party') {
             const actor = ecs.get(hero, 'actor'), vehicle = ecs.get(tank, 'vehicle');
-            if (ecs.get(hero, 'driver').mode === 'drive') { const absorbed = Math.min(damage, vehicle.sp); vehicle.sp -= absorbed; damage -= absorbed; }
+            if (armored) {
+                const absorbed = Math.min(damage, vehicle.sp);
+                vehicle.sp -= absorbed; damage -= absorbed;
+                const gunReady = mainGunReady(vehicle);
+                applyChassisDamage(vehicle, damage);
+                if (gunReady && !mainGunReady(vehicle)) damageNotice = '主炮损坏了。';
+            }
             actor.hp = Math.max(0, actor.hp - damage);
             ecs.set(hero, 'actor', actor); ecs.set(tank, 'vehicle', vehicle); ecs.flush(); syncParty(ecs);
         } else { target.hp = Math.max(0, target.hp - damage); ecs.set(targetEntity, 'battleUnit', target); ecs.flush(); }
@@ -191,19 +247,38 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
     for (const e of order) {
         const unit = ecs.get(e, 'battleUnit');
         if (unit.hp <= 0) continue;
-        if (unit.side === 'enemy') attack(unit, hero, unit.attack, 'enemy');
+        if (unit.side === 'enemy') {
+            const move = enemyMove(unit.definitionId, battle.round);
+            unit.guarding = move.effect === 'guard';
+            ecs.set(e, 'battleUnit', unit); ecs.flush();
+            if (move.effect === 'guard' || move.effect === 'aim') {
+                const text = `${unit.name}${move.name}。`;
+                note(battle, text);
+                emit('BattleActionResolved', { battleId: battle.id, kind: move.effect, actorId: unit.unitId, targetId: unit.unitId, text });
+            } else attack(unit, hero, unit.attack + (move.powerBonus || 0), 'enemy', move);
+        }
         else if (action.type === 'Attack') {
             const target = units(ecs, battle).find(id => ecs.get(id, 'battleUnit').unitId === action.targetId)!;
             if (ecs.get(target, 'battleUnit').hp > 0) {
-                if (action.weapon === 'main') { const vehicle = ecs.get(tank, 'vehicle'); vehicle.ammo--; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); mainFired = true; }
+                const vehicle = ecs.get(tank, 'vehicle');
+                if (action.weapon === 'main') {
+                    if (!mainGunReady(vehicle)) {
+                        const text = '主炮在开火前损坏，本回合无法发射。';
+                        note(battle, text);
+                        emit('BattleActionResolved', { battleId: battle.id, kind: 'disabled', actorId: HERO, text });
+                        continue;
+                    }
+                    vehicle.ammo--; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); mainFired = true;
+                }
                 if (action.weapon === 'special') { const vehicle = ecs.get(tank, 'vehicle'); vehicle.specialAmmo = (vehicle.specialAmmo || 0) - 1; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); }
-                attack(unit, target, firstWeaponPower[action.weapon], action.weapon);
+                const power = action.weapon === 'personal' ? personalAttack(ecs.get(hero, 'actor')) : vehicleAttack(vehicle, action.weapon);
+                attack(unit, target, power, action.weapon);
             }
         } else if (action.type === 'ChangeTravelMode') {
             ecs.set(hero, 'driver', { ...ecs.get(hero, 'driver'), mode: action.mode });
             if (action.mode === 'drive') ecs.set(tank, 'position', ecs.get(hero, 'position'));
             ecs.flush(); syncParty(ecs);
-            note(battle, action.mode === 'drive' ? '主角登上归途，可以使用战车武器和人物道具。' : '主角下车，可以使用个人武器和人物道具。');
+            note(battle, action.mode === 'drive' ? `主角登上${vehicleName(ecs.get(tank, 'vehicle'))}，可以使用战车武器和人物道具。` : '主角下车，可以使用个人武器和人物道具。');
             emit('BattleActionResolved', { battleId: battle.id, kind: action.mode === 'drive' ? 'board' : 'disembark',
                 actorId: HERO, mode: action.mode, hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
                 text: battle.log[battle.log.length - 1] });

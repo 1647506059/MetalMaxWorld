@@ -47,7 +47,7 @@ export class SceneCoordinator {
         const targetMapId = initial ? source.map.mapId : request!.targetMapId;
         const targetPoint = initial
             ? source.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.position!
-            : source.returnPoints[targetMapId] || this.maps[targetMapId].spawns[request!.targetSpawnId];
+            : this.maps[targetMapId].spawns[request!.targetSpawnId];
         let target: SceneHandle | null = null;
         let activationAttempted = false;
         try {

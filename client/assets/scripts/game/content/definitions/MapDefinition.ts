@@ -11,8 +11,11 @@ export interface Portal extends Point {
     targetSpawnId: string;
     returnSpawnId: string;
     requiresFlag?: string;
+    requiresMode?: TravelMode;
+    blockedText?: string;
 }
 export interface MapObject extends Bounds {
+    fieldAction?: 'rest' | 'salvage' | 'foot-cache' | 'camp-talk' | 'sign';
     id: string;
     kind: 'story' | 'facility' | 'visible-enemy' | 'direction' | 'landmark';
     label: string;
@@ -21,6 +24,11 @@ export interface MapObject extends Bounds {
     backgroundKey?: string;
     encounterTableId?: string;
     unlockFlag?: string;
+    requiresFlag?: string;
+    requiresMode?: TravelMode;
+    grantItems?: string[];
+    repeatText?: string;
+    teleportSpawnId?: string;
 }
 export interface EncounterZone extends Bounds {
     id: string;
@@ -46,6 +54,8 @@ export interface MapDefinition {
     drive: number[];
     spawns: Record<string, Spawn>;
     portals: Portal[];
+    gates?: Array<Bounds & { requiresFlag: string; text: string }>;
+    concealedAreas?: Array<Bounds & { requiresFlag: string }>;
     objects: MapObject[];
     encounterZones: EncounterZone[];
 }

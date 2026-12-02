@@ -1,11 +1,22 @@
 {
-  "version": "r01.playable.1",
+  "version": "r01.chapter.1",
   "world": "world.r01.area10.5.playable.1",
   "chunks": 90,
   "atlases": {
     "world": "overworld_fc",
-    "town": "wasteland_r01"
+    "town": "wasteland_r01",
+    "interior": "chapter01_interior"
   },
+  "interiors": [
+    {
+      "source": "client/assets/maps/r01_interiors/Laboratory.tmj",
+      "sha256": "e169eb2e4ceef2d89525316a0d99c72cb9ea7407eef5c1e1cfe48494cfe086dd"
+    },
+    {
+      "source": "client/assets/maps/r01_interiors/AssemblyFloor.tmj",
+      "sha256": "ceeffd4c9e3b0e9653d51c87308611264b443f4f48593c23f81d632e47b7e4a3"
+    }
+  ],
   "assets": [
     {
       "file": "world-atlas.png",
@@ -16,6 +27,11 @@
       "file": "town-atlas.png",
       "source": "client/assets/maps/r01_fc/wasteland_r01.png",
       "sha256": "aa3da830e76a88a460a3847918bff8093b9d15610e40348e07eea99c18a52563"
+    },
+    {
+      "file": "interior-atlas.png",
+      "source": "client/assets/maps/r01_interiors/interior.png",
+      "sha256": "4676e86af8bbfd1d622da44fbb8167a5a027d348ac5530390a67c61710d8f9d2"
     },
     {
       "file": "hero-atlas.png",

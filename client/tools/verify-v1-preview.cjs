@@ -29,11 +29,13 @@ async function run() {
     const tankData = await (await get('/v1/tank-animations.json')).json();
     const heroData = await (await get('/v1/hero-animations.json')).json();
     const elements = new Map(), documentEvents = new Map(), windowEvents = new Map(), storage = new Map(), delays = new Map();
-    let now = 1000, nextDelay = 0, animationFrame, drawCalls = [];
+    let now = 1000, nextDelay = 0, animationFrame, drawCalls = [], filledRects = [], fillStyle = '';
     const playedSounds=[];
     class Audio {constructor(src){this.src=src;}play(){playedSounds.push(this.src);return Promise.resolve();}}
     const context = new Proxy({}, {
-        get: (_, key) => key === 'drawImage' ? (...args) => drawCalls.push(args) : () => {}, set: () => true,
+        get: (_, key) => key === 'drawImage' ? (...args) => drawCalls.push(args)
+            : key === 'fillRect' ? (x,y,w,h) => filledRects.push({ color: fillStyle, x,y,w,h }) : () => {},
+        set: (_, key, value) => { if (key === 'fillStyle') fillStyle = value; return true; },
     });
     class Element {
         textContent = ''; dataset = {}; onclick = null; children = []; hidden = false; disabled = false; tagName = 'BUTTON';
@@ -57,7 +59,8 @@ async function run() {
         addEventListener: (name, callback) => documentEvents.set(name, callback),
     };
     const demo = process.argv.includes('--demo');
-    const window = { addEventListener: (name, callback) => windowEvents.set(name, callback), ...(demo ? {location:{search:'?battle=1'}} : {}) };
+    const window = { addEventListener: (name, callback) => windowEvents.set(name, callback), prompt: () => '铁豆',
+        ...(demo ? {location:{search:'?battle=1'}} : {}) };
     class Image {
         set src(value) { this.source = value; queueMicrotask(() => this.onload?.()); }
         get src() { return this.source; }
@@ -81,13 +84,9 @@ async function run() {
             if (check()) return;
             if (fightOnRoad && document.body.dataset.mode === 'battle') {
                 roadBattles++;
-                for(let turn=0;turn<120&&$('finish').hidden;turn++) {
-                    click('battle-skip');
-                    const party=$('battle-party').textContent,hp=Number(party.match(/主角 HP (\d+)/)[1]),heals=Number(party.match(/应急包 (\d+)/)[1]);
-                    command(hp<35&&heals>0?'heal':/徒步中/.test(party)?'personal':ammo()>0?'main':'disembark');click('battle-skip');
-                }
-                assert.equal($('battle-heading').textContent,'战斗胜利');
-                click('finish');if(/徒步/.test($('status').textContent))click('mode');click('home');
+                fight();
+                if (/徒步/.test($('status').textContent)) click('mode');
+                click('home');
             }
             const next = delays.entries().next().value;
             if (next) { delays.delete(next[0]); now += next[1].ms; next[1].callback(); }
@@ -101,7 +100,7 @@ async function run() {
     }
     const click = id => { assert.equal($(id).disabled, false, `${id} is disabled`); $(id).click(); };
     const command = (id, last = false) => {
-        if(id==='main'||id==='personal') {
+        if(id==='main'||id==='secondary'||id==='personal') {
             click('attack');click(id);
             assert.ok($('targets').children.length,'weapons must lead to explicit enemy selection');
             assert.ok($('targets').children.every(button=>/×[1-9]\d*$/.test(button.textContent)&&!/^目标\s*\d/.test(button.textContent)),'targets must show enemy names and living group counts');
@@ -114,7 +113,7 @@ async function run() {
         documentEvents.get('keydown')({ key: code, repeat: false, preventDefault() {}, target: document.body });
         documentEvents.get('keyup')({ key: code });
     };
-    const render = (advance = 0) => { now += advance; drawCalls = []; const callback = animationFrame; assert.ok(callback); callback(now); };
+    const render = (advance = 0) => { now += advance; drawCalls = []; filledRects = []; const callback = animationFrame; assert.ok(callback); callback(now); };
     const animateBattle = () => { for (let i = 0; i < 200 && document.body.dataset.presenting === 'true'; i++) render(100); assert.notEqual(document.body.dataset.presenting, 'true'); };
     const position = () => {
         const match = $('location').textContent.match(/· (-?\d+), (-?\d+)/); assert.ok(match); return { x: Number(match[1]), y: Number(match[2]) };
@@ -125,6 +124,49 @@ async function run() {
     const vehicle = s => component(s, 'vehicle.first', 'vehicle');
     const money = s => component(s, 'inventory.party', 'inventory').money;
     const ammo = () => Number($('status').textContent.match(/主炮 (\d+)发/)[1]);
+    const { findRoute } = require('../.preview-build/assets/scripts/game/application/Navigation');
+    function fieldButton(pattern) {
+        const button = $('field-actions').children.find(b => pattern.test(b.textContent));
+        assert.ok(button, String(pattern) + ' not in ' + $('field-actions').children.map(b => b.textContent).join(', '));
+        assert.equal(button.disabled, false, button.textContent);
+        button.click();
+    }
+    function investigate(label) {
+        click('interact');
+        if ($('field-summary').textContent === '选择调查对象') fieldButton(new RegExp(label));
+    }
+    function fight() {
+        click('battle-skip');
+        for (let round = 0; round < 120 && $('finish').hidden; round++) {
+            const party = $('battle-party').textContent;
+            const hp = Number(party.match(/主角 HP (\d+)/)[1]), heals = Number(party.match(/应急包 (\d+)/)[1]);
+            if (hp < 35 && heals > 0) command('heal');
+            else if (/徒步中/.test(party)) command('personal');
+            else {
+                click('attack');
+                const weapon = !$('main').disabled ? 'main' : !$('secondary').disabled ? 'secondary' : '';
+                click('back');
+                command(weapon || 'disembark');
+            }
+            click('battle-skip');
+        }
+        assert.equal($('battle-heading').textContent, '战斗胜利');
+        click('finish');
+    }
+    // Use the public direction pad for each step, including all portal and encounter triggers.
+    async function walkTo(x, y, fightEnRoute = false) {
+        const mapId = document.body.dataset.map, map = content.maps[mapId];
+        const route = findRoute(map, position(), p => p.x === x && p.y === y, /驾驶/.test($('status').textContent) ? 'drive' : 'walk');
+        for (const direction of route) {
+            pad.find(e => e.dataset.direction === direction).click();
+            if (document.body.dataset.mode === 'battle') {
+                if (!fightEnRoute) return;
+                fight();
+            }
+            if ($('save').disabled) await pumpUntil(() => !$('save').disabled);
+            if (document.body.dataset.map !== mapId) return;
+        }
+    }
 
     await pumpUntil(() => $('startup').hidden && !$('save').disabled, 1000);
     if (demo) {
@@ -138,20 +180,44 @@ async function run() {
         click('battle-skip'); assert.notEqual(document.body.dataset.presenting, 'true');
         click('battle-sound'); assert.match($('battle-sound').textContent, /关/);
         click('battle-motion'); assert.match($('battle-motion').textContent, /关/);
-        console.log('Direct battle preview passed: normal home/encounter commands, generated regional background, tempo/skip/mute/reduced-motion controls.');
+        console.log('Direct battle preview passed: chapter opening to H-07 through ordinary game commands, battle background and playback controls.');
         return;
     }
-    assert.equal(document.body.dataset.map, 'r01_world'); assert.equal(document.body.dataset.mode, 'exploration');
+    assert.equal(document.body.dataset.map, 'r01_lab'); assert.equal(document.body.dataset.mode, 'exploration');
+    assert.match($('progress').textContent, /工具包/);
+    click('equipment'); assert.match($('field-summary').textContent, /尚未取得战车/); fieldButton(/^关闭$/);
+    await walkTo(7, 7); investigate('工具包'); assert.ok(save().flags.R01_TOOLBAG);
+    await walkTo(15, 6); assert.ok(save().flags.R01_ALARM);
+    await walkTo(21, 7); investigate('隔离门'); assert.ok(save().flags.R01_BULKHEAD);
+    await walkTo(29, 7); assert.ok(save().flags.R01_FALL);
+    await walkTo(25, 14); investigate('备用供电'); assert.ok(save().flags.R01_POWER);
+    await walkTo(30, 16); investigate('车辆状态'); assert.ok(save().flags.R01_FIRST_TANK);
+    click('mode'); assert.match($('status').textContent, /驾驶归途/);
+    await walkTo(35, 15); assert.equal(document.body.dataset.map, 'r01_factory');
+    await walkTo(12, 13); assert.equal(document.body.dataset.mode, 'battle');
+    fight();
+    const bossWon = save(); assert.ok(bossWon.flags.R01_H07_BATTLE && bossWon.flags.R01_20MM_REWARD);
+    const mountVisible = () => { render(); return filledRects.some(r => r.color === '#806540' && r.w === 2 && r.h === 2); };
+    assert.equal(mountVisible(),false);
+    click('equipment'); fieldButton(/^装备20mm/); assert.match($('field-summary').textContent, /副炮 20mm/);
+    assert.equal(mountVisible(),true); save(); const equippedRaw = storage.get('mmw.v1');
+    fieldButton(/^卸下20mm/); assert.equal(mountVisible(),false);
+    storage.set('mmw.v1',equippedRaw); click('load'); await settle(); assert.equal(mountVisible(),true);
+    const parked = component(save(), 'vehicle.first', 'position');
+    click('mode'); await walkTo(20, 4); investigate('手摇开关'); assert.ok(save().flags.R01_FACTORY_OPEN);
+    await walkTo(parked.x, parked.y); click('mode'); await walkTo(34, 13);
+    assert.equal(document.body.dataset.map, 'r01_world');
     render(); assert.ok(drawCalls.length > 500, 'actual map layers must render');
     const initial = save(), initialRaw = storage.get('mmw.v1');
-    click('mode'); key('ArrowDown'); render(100);
-    assert.deepEqual(position(), { x: initial.ecs.entities[0].components.position.x, y: initial.ecs.entities[0].components.position.y + 1 });
+    click('mode'); const off = position(); key('ArrowDown'); render(100);
+    assert.deepEqual(position(), { x: off.x, y: off.y + 1 });
     const tankDraw = drawCalls.find(args => args[0].src === '/v1/tank-map-atlas.png'); assert.ok(tankDraw);
     assert.deepEqual(tankDraw.slice(7,9),[32,32],'map tank must match a single 32px tile');
     const heroDraw=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');assert.ok(heroDraw);
     assert.deepEqual(heroDraw.slice(7,9),[32,32],'map hero must share the original one-cell scale');
-    assert.equal(heroDraw[5],tankDraw[5],'hero and vehicle must use the same column anchor');
-    assert.ok(heroDraw[6]-tankDraw[6]>0&&heroDraw[6]-tankDraw[6]<32,'the first rendered step must be between cells rather than teleport');
+    const tankAnchor = component(initial, 'vehicle.first', 'position'), offsetY = (off.y - tankAnchor.y) * 32;
+    assert.equal(heroDraw[5]-tankDraw[5], (off.x-tankAnchor.x)*32, 'parking and walking share a grid');
+    assert.ok(heroDraw[6]-tankDraw[6]>offsetY&&heroDraw[6]-tankDraw[6]<offsetY+32,'the first rendered step must be between cells rather than teleport');
     render(100);
     const slowWalk=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
     assert.deepEqual(slowWalk.slice(1,5),heroDraw.slice(1,5),'walk pose must hold for 240ms at half rate');
@@ -162,7 +228,7 @@ async function run() {
     render(40);
     const arrivedHero=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
     const parkedTank=drawCalls.find(args=>args[0].src==='/v1/tank-map-atlas.png');
-    assert.equal(arrivedHero[6]-parkedTank[6],32,'the visual step must arrive at its exact grid target after 280ms');
+    assert.equal(arrivedHero[6]-parkedTank[6],offsetY+32,'the visual step must arrive at its exact grid target after 280ms');
     const idle = tankData.frames[tankData.animations['down.idle'].frames[0]].frame;
     assert.deepEqual(tankDraw.slice(1, 5), [idle.x, idle.y, idle.w, idle.h], 'parked tank must stay idle while the hero walks');
     storage.set('mmw.v1', initialRaw); click('load'); await settle();
@@ -191,10 +257,17 @@ async function run() {
     key('ArrowUp'); const cancelledAt = position(); assert.equal(nearFather(), true);
     await drainTravel();
     assert.deepEqual(position(), cancelledAt); assert.equal(save().flags.R01_HOME, undefined);
-    click('home'); await pumpUntil(() => /已报平安/.test($('progress').textContent));
+    click('home'); await pumpUntil(() => /第一章已完成/.test($('progress').textContent));
     const rested = save();
     assert.equal(rested.flags.R01_FATHER_NEWS, true); assert.equal(rested.flags.R01_HOME, true);
-    assert.equal(hero(rested).hp, hero(rested).maxHp); assert.equal(vehicle(rested).sp, vehicle(rested).maxSp); assert.equal(vehicle(rested).ammo, 12);
+    assert.equal(hero(rested).hp, hero(rested).maxHp);
+    const carShop = content.maps.r01_town.objects.find(o => o.id === 'facility.r01.vehicle');
+    await walkTo(carShop.x,carShop.y); investigate(carShop.label);
+    if (vehicle(rested).ammo < 12) { fieldButton(/^装填主炮/); assert.ok(vehicle(save()).ammo > vehicle(rested).ammo); }
+    const shopArmor = $('field-actions').children.find(b => /^补装甲/.test(b.textContent));
+    if (shopArmor && !shopArmor.disabled) shopArmor.click();
+    const inTown = component(rested,'vehicle.first','position');
+    await walkTo(inTown.x,inTown.y); click('mode'); assert.match($('status').textContent,/驾驶/);
 
     click('explore'); await pumpUntil(() => document.body.dataset.mode === 'battle'); await drainTravel(); render();
     assert.equal(document.body.dataset.encounter,'true');assert.equal($('encounter-flash').hidden,false);assert.equal($('battle').hidden,true);
@@ -211,7 +284,7 @@ async function run() {
     assert.ok($('targets').children.length>=1);assert.ok($('menu-context').textContent.length);
     click('back');click('back');assert.equal($('battle-log').textContent,'');assert.equal(ammo(),startingAmmo);
     click('attack');assert.equal($('personal').hidden,true);assert.equal($('secondary').hidden,false);assert.equal($('special').hidden,false);
-    assert.equal($('secondary').disabled,true);assert.equal($('special').disabled,true);click('back');
+    assert.equal($('secondary').disabled,false);assert.equal($('special').disabled,true);click('back');
     click('boarding');click('back');assert.equal($('battle-log').textContent,'');
     command('disembark');animateBattle();assert.match($('battle-party').textContent,/徒步中/);
     assert.ok(drawCalls.some(args=>args[0].src==='/v1/hero-atlas.png'));
@@ -240,7 +313,7 @@ async function run() {
     for(let i=0;i<2;i++)render(100);
     assert.equal(document.body.dataset.mode, 'exploration'); assert.deepEqual(position(), encounterAt);
     const won = save(), wonRaw = storage.get('mmw.v1');
-    assert.ok(money(won) > money(rested)); assert.ok(hero(won).experience > (hero(rested).experience || 0));
+    assert.ok(hero(won).experience > (hero(rested).experience || 0));
     assert.equal(won.map.safeDistance, 6); assert.equal(won.ecs.entities.length, 3);
     key('ArrowRight'); assert.notDeepEqual(position(), encounterAt);
     storage.set('mmw.v1', wonRaw); click('load'); await settle(); assert.deepEqual(save(), won);
@@ -249,11 +322,20 @@ async function run() {
         assert.match($('message').textContent, /读档失败，当前进度保留/);
         assert.deepEqual(save(), won, 'bad saves cannot replace the active application');
     }
+    if (/徒步/.test($('status').textContent)) click('mode');
+    await walkTo(169,53,true);
+    click('mode');
+    const merchant = content.maps.r01_world.objects.find(o => o.id === 'npc.r01.merchant.shazhou');
+    await walkTo(merchant.x,merchant.y,true); investigate(merchant.label);
+    assert.match($('field-summary').textContent,/砂舟/);
+    const beforeCamp = save(); fieldButton(/^应急包 40G/); const bought = save();
+    assert.equal(money(bought), money(beforeCamp)-40);
+    assert.equal(component(bought,'inventory.party','inventory').campPurchases['item.r01.emergency_pack'],1);
     assert.equal((await fetch(url + '/../../package.json')).status, 404);
     for (const asset of ['world-atlas', 'town-atlas', 'hero-atlas', 'tank-map-atlas', 'tank-battle-atlas', 'monsters-atlas']) {
         const bytes = new Uint8Array(await (await get(`/v1/${asset}.png`)).arrayBuffer());
         assert.deepEqual([...bytes.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
     }
-    console.log('First-playable actual-bundle DOM regression passed: parked vehicle, final-step navigation cancellation, home rest, random encounter, target/action controls, victory return, save/load and corrupt-save preservation. Real browser and Creator rendering are separate checks.');
+    console.log('Chapter DOM walkthrough passed: laboratory escape, boarding, H-07, installing the recovered cannon, opening the surface ramp, road encounters, reporting home, vehicle shop, battle actions, save/load and merchant camp purchase.');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => { child.kill(); });

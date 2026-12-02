@@ -9,7 +9,7 @@ import type { ReadonlyData } from '../../simulation/ecs/World';
 import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import { enemies } from '../../content/definitions/BattleDefinition';
 import { tankTrackPatches } from '../shared/TankTrackMotion';
-import { tankMapPose, TANK_MAP_SCALE } from '../shared/TankMapPose';
+import { tankMapGun, tankMapPose, TANK_MAP_SCALE } from '../shared/TankMapPose';
 import { MAP_TILE_SIZE, MAP_MOVE_TAIL_MS, MAP_MOVEMENT_FRAME_RATE, MAP_MOVE_REPEAT_SECONDS, mapUnitRect } from '../shared/MapScale';
 import { MapMovement, mapCamera } from '../shared/MapMovement';
 import type { TrackMotion } from '../shared/TankTrackMotion';
@@ -17,6 +17,10 @@ import { BattlePlayback } from '../shared/BattlePlayback';
 import { battleLog } from '../shared/BattleLog';
 import { BattleMenu } from '../shared/BattleMenu';
 import { encounterStatus } from '../shared/EncounterStatus';
+import { bagSummary, conversationTopics, fieldConcealed, fieldPortrait, nearbyObjects } from '../shared/FieldGuide';
+import { chapterObjective } from '../../simulation/systems/ChapterSystem';
+import { chapterActions, equipmentSummary } from '../../simulation/ChapterServices';
+import { vehicleName } from '../../simulation/systems/VehicleSystem';
 import { battleEnemySlot, battleRegion, composeBattleScene } from '../shared/BattleScene';
 import type { BattleVisualData, BattleContact, BattleMuzzle } from '../shared/BattleScene';
 
@@ -42,11 +46,13 @@ export async function startFirstPlayablePreview(): Promise<void> {
         const value = new Image(); value.onload = () => resolve(value); value.onerror = () => reject(new Error(`图像加载失败：${name}`)); value.src = `/v1/${name}.png`;
     });
     try {
-        const [content, heroData, tankData, monsterData, worldAtlas, townAtlas, heroAtlas, tankMap, tankBattle, monsterAtlas, battleData, battleBackgrounds, battleEffects] = await Promise.all([
+        const [content, heroData, tankData, monsterData, worldAtlas, townAtlas, interiorAtlas, heroAtlas, tankMap, tankBattle, monsterAtlas, battleData, battleBackgrounds, battleEffects] = await Promise.all([
             json<V1Content>('region01'), json<Animations>('hero-animations'), json<Animations>('tank-animations'), json<Monsters>('monsters-animations'),
-            image('world-atlas'), image('town-atlas'), image('hero-atlas'), image('tank-map-atlas'), image('tank-battle-atlas'), image('monsters-atlas'),
+            image('world-atlas'), image('town-atlas'), image('interior-atlas'), image('hero-atlas'), image('tank-map-atlas'), image('tank-battle-atlas'), image('monsters-atlas'),
             json<BattleVisualData>('battle-data'), image('battle-backgrounds'), image('battle-effects'),
         ]);
+        const residents: Record<string,HTMLImageElement> = {};
+        await Promise.all(['merchant','guard','assistant'].flatMap(role => [0,1].map(async i => { residents[role+i] = await image('npc-'+role+i); })));
         const mapCanvas = $('map') as HTMLCanvasElement, mapContext = mapCanvas.getContext('2d')!;
         const battleCanvas = $('battle-canvas') as HTMLCanvasElement, battleContext = battleCanvas.getContext('2d')!;
         let app: GameApplication, off: (() => void) | undefined, instance = '', selectedTarget = '';
@@ -71,7 +77,11 @@ export async function startFirstPlayablePreview(): Promise<void> {
         const inventory = (s = app.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
         const message = (text: string): void => { $('message').textContent = text; };
         const port = new BrowserScenePort((_, id) => { instance = id; held = []; movedAt = -10000; mapDrawAt = performance.now(); });
-        const send = (command: PlayerCommand): void => { const result = app.send(command); if (!result.ok) message(result.error || '命令失败'); };
+        let fieldId: string | null = null;
+        const send = (command: PlayerCommand): void => {
+            if (command.type === 'Move' || command.type === 'ChangeTravelMode') fieldId = null;
+            const result = app.send(command); if (!result.ok) message(result.error || '命令失败');
+        };
         function battleAction(action: BattleAction): void {
             const battle = app.snapshot.battle; if (!battle || playback.busy) return;
             const result = app.send({ type: 'BattleAction', battleId: battle.id, action });
@@ -89,9 +99,15 @@ export async function startFirstPlayablePreview(): Promise<void> {
         function project(snapshot: ReadonlyData<Snapshot>): void {
             const hero = actor(snapshot), vehicle = tank(snapshot).vehicle!, bag = inventory(snapshot), battle = snapshot.battle;
             $('location').textContent = `${content.maps[snapshot.map.mapId].title} · ${hero.position!.x}, ${hero.position!.y}`;
-            $('status').textContent = `${hero.driver!.mode === 'drive' ? '驾驶归途' : '徒步'}　HP ${battle ? playback.hp : hero.actor!.hp}/${hero.actor!.maxHp}　SP ${battle ? playback.sp : vehicle.sp}/${vehicle.maxSp}　主炮 ${vehicle.ammo}发${battle ? '' : `　${bag.money}G　经验 ${hero.actor!.experience || 0}`}`;
-            $('battle-party').textContent = `主角 HP ${playback.hp}/${hero.actor!.maxHp}${playback.mode === 'drive' ? `　归途 SP ${playback.sp}/${vehicle.maxSp}` : '　徒步中'}\n主炮 ${vehicle.ammo} 发　应急包 ${bag.items.filter(i => i.templateId === 'item.heal').length}　维修包 ${bag.items.filter(i => i.templateId === 'item.repair').length}`;
-            $('progress').textContent = `${snapshot.flags.R01_HOME ? '已报平安' : '沿主路回家报平安，主路和野外都可能遇敌'} · ${encounterStatus(content.maps[snapshot.map.mapId], hero.position!, snapshot.flags, snapshot.map.encounterDistance, snapshot.map.safeDistance)}`;
+            const car = !snapshot.flags.R01_WAKE || snapshot.flags.R01_FIRST_TANK ? `　SP ${battle ? playback.sp : vehicle.sp}/${vehicle.maxSp}　主炮 ${vehicle.ammo}发` : '';
+            $('status').textContent = `${hero.driver!.mode === 'drive' ? '驾驶'+vehicleName(vehicle) : '徒步'}　Lv.${hero.actor!.level}　HP ${battle ? playback.hp : hero.actor!.hp}/${hero.actor!.maxHp}${car}${battle ? '' : `　${bag.money}G　经验 ${hero.actor!.experience || 0}`}`;
+            $('battle-party').textContent = `主角 HP ${playback.hp}/${hero.actor!.maxHp}${playback.mode === 'drive' ? `　${vehicleName(vehicle)} SP ${playback.sp}/${vehicle.maxSp}` : '　徒步中'}\n主炮 ${vehicle.ammo} 发　应急包 ${bag.items.filter(i => i.templateId === 'item.heal').length}　维修包 ${bag.items.filter(i => i.templateId === 'item.repair').length}`;
+            $('progress').textContent = chapterObjective(snapshot)+' · '+encounterStatus(content.maps[snapshot.map.mapId], hero.position!, snapshot.flags, snapshot.map.encounterDistance, snapshot.map.safeDistance);
+            $('home').hidden = !['r01_town','r01_world'].includes(snapshot.map.mapId);
+            $('explore').hidden = !snapshot.flags.R01_HOME;
+            if (battle || snapshot.pending) fieldId = null;
+            $('field-panel').hidden = fieldId === null;
+            if (fieldId !== null) drawFieldMenu(snapshot);
             $('loading').textContent = app.scenes.busy ? '场景加载中…' : app.scenes.lastError;
             const encounter = !!battle && playback.encounterActive;
             $('exploration').hidden = !!battle && !encounter; $('battle').hidden = !battle || encounter;
@@ -130,7 +146,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
         }
         function attach(restored?: unknown): void {
             if (restored !== undefined) { const probe = new GameApplication(content.maps, port, 123, restored); probe.dispose(); }
-            generation++; autoBattle = false; held = []; accumulator = 0; movedAt = attackedAt = -10000; off?.(); app?.dispose();
+            generation++; fieldId = null; autoBattle = false; held = []; accumulator = 0; movedAt = attackedAt = -10000; off?.(); app?.dispose();
             trackClock = walkClock = 0; mapDrawAt = performance.now();
             movement = new MapMovement();
             playback = new BattlePlayback(); battleDrawAt = performance.now(); presentationStamp = '';
@@ -151,12 +167,12 @@ export async function startFirstPlayablePreview(): Promise<void> {
             void app.start().then(async ready => {
                 if (!ready || !requestedBattleDemo) return;
                 requestedBattleDemo = false;
-                await home();
-                if (!cancelBattleDemo && app.snapshot.flags.R01_HOME) await explore();
+                await approachFirstBattle();
             }).catch(error => message(String(error)));
         }
         function drawMap(time: number): void {
             const s = latestSnapshot, hero = actor(s), vehicle = tank(s), p = hero.position!, view = content.views[s.map.mapId];
+            const map = content.maps[s.map.mapId];
             const heroDisplay = movement.hero.sample(time), tankDisplay = movement.tank.sample(time);
             const moving = time - movedAt < MAP_MOVE_TAIL_MS;
             const ms = Math.min(100, Math.max(0, time - mapDrawAt));
@@ -167,13 +183,13 @@ export async function startFirstPlayablePreview(): Promise<void> {
             const camera = mapCamera(heroDisplay, view, cols, rows), cameraX = camera.x, cameraY = camera.y;
             const gridX = Math.floor(cameraX), gridY = Math.floor(cameraY);
             const offsetX = Math.round((cameraX-gridX)*tile), offsetY = Math.round((cameraY-gridY)*tile);
-            const atlas = view.atlas === 'world' ? worldAtlas : townAtlas;
+            const atlas = { world:worldAtlas, town:townAtlas, interior:interiorAtlas }[view.atlas];
             ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#13251c'; ctx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
             const layer = (name: string): void => {
                 const data = view.layers.find(l => l.name === name)?.data; if (!data) return;
                 for (let y = 0; y <= rows; y++) for (let x = 0; x <= cols; x++) {
                     const gx = gridX + x - view.originX, gy = gridY + y - view.originY;
-                    if (gx < 0 || gy < 0 || gx >= view.width || gy >= view.height) continue;
+                    if (gx < 0 || gy < 0 || gx >= view.width || gy >= view.height || fieldConcealed(map,s.flags,gridX+x,gridY+y)) continue;
                     const gid = data[gy * view.width + gx]; if (!gid) continue;
                     let id = gid - view.firstGid;
                     if (view.atlas === 'world') {
@@ -198,17 +214,28 @@ export async function startFirstPlayablePreview(): Promise<void> {
                     ctx.drawImage(tankMap, source.x, source.y, source.w, source.h,
                         x + target.x * TANK_MAP_SCALE, y + target.y * TANK_MAP_SCALE, target.w * TANK_MAP_SCALE, target.h * TANK_MAP_SCALE);
                 }
+                if (isTank) for (const patch of tankMapGun(vehicle.vehicle!.secondaryGun, direction)) {
+                    ctx.fillStyle = patch.color;
+                    ctx.fillRect(x + patch.x, y + patch.y, patch.w, patch.h);
+                }
             };
-            if (vehicle.position!.mapId === s.map.mapId) drawUnit(vehicle.position!, true);
+            if (vehicle.position!.mapId === s.map.mapId && !fieldConcealed(map,s.flags,vehicle.position!.x,vehicle.position!.y)) drawUnit(vehicle.position!, true);
             if (hero.driver!.mode === 'walk') drawUnit(p, false);
             layer('Occlusion');
             const resolved = s.mapChanges[s.map.mapId]?.resolvedIds || [];
             ctx.font = '13px "Microsoft YaHei",sans-serif';
             for (const o of content.maps[s.map.mapId].objects) {
-                if (o.unlockFlag && !s.flags[o.unlockFlag] || resolved.includes(o.id)) continue;
+                if (o.unlockFlag && !s.flags[o.unlockFlag] || resolved.includes(o.id) || fieldConcealed(map,s.flags,o.x,o.y)) continue;
                 const x = (o.x - cameraX) * tile, y = (o.y - cameraY) * tile;
                 if (x < -160 || y < -32 || x > mapCanvas.width || y > mapCanvas.height) continue;
                 const text = (o.kind === 'visible-enemy' ? '◆ ' : '') + o.label;
+                const portrait = fieldPortrait(o);
+                const phase = Math.floor(time/500)%2;
+                if (portrait && residents[portrait+phase]) ctx.drawImage(residents[portrait+phase],x,y,tile,tile);
+                else if (portrait) {
+                    const r = monsterData.monsters.find(m => m.id === portrait)?.frames[phase].rect;
+                    if (r) ctx.drawImage(monsterAtlas,r.x,r.y,r.width,r.height,x-8,y-8,48,48);
+                }
                 ctx.lineWidth = 3; ctx.strokeStyle = '#14251c'; ctx.strokeText(text, x, y - 5);
                 ctx.fillStyle = o.kind === 'visible-enemy' ? '#ffa18a' : '#f0e4ae'; ctx.fillText(text, x, y - 5);
             }
@@ -261,13 +288,29 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
             return token === generation && !app.snapshot.battle;
         }
+        async function approachFirstBattle(): Promise<void> {
+            for (const [id,point] of [
+                ['toolbag',[7,7]], ['accident',[15,6]], ['bulkhead',[21,7]], ['collapse',[29,7]],
+                ['power',[25,14]], ['tank_terminal',[30,16]],
+            ] as Array<[string,number[]]>) {
+                if (cancelBattleDemo || !await travel(p => p.x === point[0] && p.y === point[1])) return;
+                const objectId = 'chapter.r01.' + id;
+                if (nearbyObjects(content.maps.r01_lab,app.snapshot).some(o => o.id === objectId)) send({type:'Interact',objectId});
+            }
+            if (cancelBattleDemo) return;
+            send({type:'ChangeTravelMode',mode:'drive'});
+            if (!await travel(p => p.x === 35 && p.y === 15) || cancelBattleDemo) return;
+            await travel(p => p.x === 12 && p.y === 13);
+        }
         async function home(): Promise<void> {
             if (app.snapshot.battle) return;
             if (app.snapshot.map.mapId === 'r01_world' && !await travel(p => p.x === 65 && p.y === 51)) return;
             if (app.snapshot.map.mapId === 'r01_town') {
                 const father = content.maps.r01_town.objects.find(o => o.id === 'facility.r01.father')!;
                 if (!await travel(p => p.x >= father.x - 1 && p.x <= father.x + 1 && p.y >= father.y - 1 && p.y <= father.y + 1)) return;
-                if (!app.snapshot.battle) send({ type: 'Interact', objectId: father.id });
+                if (!app.snapshot.battle && actor().driver!.mode === 'drive') send({type:'ChangeTravelMode',mode:'walk'});
+                if (!app.snapshot.battle && await travel(p => Math.abs(p.x-father.x)<=1 && Math.abs(p.y-father.y)<=1))
+                    send({ type: 'Interact', objectId: father.id });
             }
         }
         async function explore(): Promise<void> {
@@ -281,13 +324,39 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 await new Promise(resolve => setTimeout(resolve, MAP_MOVE_REPEAT_SECONDS * 1000));
             }
         }
-        function interact(): void {
-            const s = app.snapshot, p = actor(s).position!;
-            const object = content.maps[s.map.mapId].objects.filter(o => !o.unlockFlag || s.flags[o.unlockFlag]).sort((a, b) =>
-                Number(b.kind === 'facility' || b.kind === 'visible-enemy') - Number(a.kind === 'facility' || a.kind === 'visible-enemy')).find(o =>
-                    p.x >= o.x - 1 && p.x < o.x + o.width + 1 && p.y >= o.y - 1 && p.y < o.y + o.height + 1);
-            if (object) send({ type: 'Interact', objectId: object.id }); else message('附近没有可交互对象。');
+        function drawFieldMenu(s: ReadonlyData<Snapshot>): void {
+            const map = content.maps[s.map.mapId], id = fieldId || undefined;
+            const box = $('field-actions'); box.replaceChildren();
+            const add = (label: string, enabled: boolean, action: () => void) => {
+                const button = document.createElement('button'); button.textContent = label; button.disabled = !enabled;
+                button.onclick = action; box.append(button);
+            };
+            if (id === 'nearby') {
+                $('field-summary').textContent = '选择调查对象';
+                nearbyObjects(map,s).forEach(o => add(o.label,true,() => interactWith(o.id)));
+            } else {
+                $('field-summary').textContent = id ? (map.objects.find(o => o.id === id)?.label || '')+'　'+inventory(s).money+'G'
+                    : equipmentSummary(s)+'\n背包　'+bagSummary(s);
+                if (id) conversationTopics(id,s).forEach(o => add(o.label,true,()=>message(o.text)));
+                chapterActions(s,map,id).forEach(o => add(o.label+' · '+o.detail,o.enabled,() => send(o.command)));
+                if (!id && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)) add('战车命名',true,() => {
+                    const name = window.prompt('战车名称',vehicleName(tank().vehicle!));
+                    if (name !== null) send({type:'Equipment',action:'name',name});
+                });
+            }
+            add('关闭',true,() => { fieldId=null; project(app.snapshot); });
         }
+        function interactWith(id: string): void {
+            fieldId = id;
+            send({type:'Interact',objectId:id});
+        }
+        function interact(): void {
+            const s = app.snapshot, objects = nearbyObjects(content.maps[s.map.mapId],s);
+            if (!objects.length) { message('附近没有可交互对象。'); return; }
+            if (objects.length === 1) interactWith(objects[0].id);
+            else { fieldId='nearby'; project(s); }
+        }
+        $('equipment').onclick = () => { fieldId = fieldId === '' ? null : ''; project(app.snapshot); };
         $('home').onclick = () => { cancelBattleDemo = true; void home().catch(e => message(String(e))); };
         $('explore').onclick = () => { cancelBattleDemo = true; void explore().catch(e => message(String(e))); };
         $('interact').onclick = () => { cancelBattleDemo = true; generation++; interact(); };

@@ -67,7 +67,7 @@ export const CAMP_CHARACTERS = Object.freeze([
     { id: 'npc.r01.merchant.guard', name: '老栓', role: '修理兼护卫' },
     { id: 'npc.r01.merchant.assistant', name: '阿禾', role: '营地伙计' },
 ]);
-export function merchantDialogue(state: MerchantState, actorId: string, topic = 'greeting'): { text: string; options: Array<{ id: string; label: string }> } {
+export function merchantDialogue(state: Pick<MerchantState,'flags'>, actorId: string, topic = 'greeting'): { text: string; options: Array<{ id: string; label: string }> } {
     if (actorId === CAMP_CHARACTERS[0].id) {
         if (topic === 'eastern_goods') return { text: state.flags.R01_HOME ? '短管步枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。' : '好东西我替你留着。先回锈河镇报个平安，再来谈东边的货。普通补给现在就能买。', options: [{ id: 'goods', label: '看看商品' }, { id: 'greeting', label: '再聊几句' }] };
         return { text: '帐篷是临时的，货可不是。路上缺什么，先看看；东边带来的几件货可不常有。', options: [{ id: 'goods', label: '购买商品' }, { id: 'eastern_goods', label: '打听东部装备' }, { id: 'close', label: '告辞' }] };

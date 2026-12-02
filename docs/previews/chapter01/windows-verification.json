@@ -1,0 +1,167 @@
+{
+  "verifiedBeijing": "2026-12-01T18:53:00+08:00",
+  "engine": "Cocos Creator 3.8.8",
+  "target": "Windows x64 Debug",
+  "testedDistribution": "MetalMaxWorld-Chapter1-Windows-x64.zip",
+  "archiveBytes": 51597310,
+  "archiveSha256": "10679063b6f3269f8578119d62af85d1c59779de79eba118890f772788edf9bc",
+  "executableSha256": "7b5d5b9cb795e53eec4ac1dc246047c1ce4bd2dc690943b39ee804b0b437f489",
+  "loadedInputsMatchExport": true,
+  "unitAndIntegrationTestsPassed": 111,
+  "jsRuntimeExceptions": 0,
+  "nativeErrors": [],
+  "checkpoints": [
+    "laboratory-awakening",
+    "first-vehicle",
+    "h07-encounter",
+    "h07-victory",
+    "first-upgrade",
+    "factory-survivor-on-the-road",
+    "father-reunion",
+    "rivetjaw-encounter",
+    "rivetjaw-victory",
+    "bounty-claimed",
+    "post-bounty-outfit",
+    "save-restored",
+    "bad-save-preserved"
+  ],
+  "nativeInputs": {
+    "ArrowUp": 1,
+    "touch-direction": 401,
+    "KeyE": 18,
+    "ArrowRight": 1,
+    "ArrowDown": 1,
+    "KeyV": 8,
+    "ArrowLeft": 1,
+    "menu-selection": 11,
+    "KeyM": 1,
+    "KeyI": 2
+  },
+  "roadEncounters": 6,
+  "menuChecks": [
+    "equip-recovered-gun",
+    {
+      "dialog": "facility.r01.father",
+      "body": "父亲放下扳手，握住你带着腕带的手：“回来就好。”你说起地下的事故，他替你包好伤口。父亲检查了归途：装甲 20/100，主炮剩 10 发。需要补给可以去战车店。第一章完成。\n持有金钱　156 G",
+      "money": 156
+    },
+    {
+      "dialog": "facility.r01.guild",
+      "body": "通缉「铆牙」 · 300G。目标游荡在镇北回收场的废料支路，夹爪张开后要当心下一击。",
+      "money": 156
+    },
+    "paid-armor-through-shop",
+    {
+      "dialog": "facility.r01.guild",
+      "body": "公会确认铆牙已停机，支付赏金 300G。",
+      "money": 666
+    },
+    {
+      "dialog": "facility.r01.guild",
+      "body": "铆牙的赏金已经结清。回收工们终于能安心上路了。",
+      "money": 666
+    },
+    "bought-and-equipped-human-gear",
+    "sold-spare-gun",
+    "bought-field-supplies",
+    "upgraded-chassis",
+    "verified-repair-quote",
+    "used-purchased-shell-box",
+    "region-map",
+    "story-vehicle-battle",
+    "guild-payout",
+    "restored-post-bounty-equipment-and-ledger",
+    "exact-save-move-load",
+    "backup-save-restore",
+    "corrupt-save-preserves-current-game"
+  ],
+  "townEconomy": {
+    "openingGold": 666,
+    "receipts": [
+      {
+        "label": "旧式卡宾枪 70G",
+        "price": 70,
+        "quantity": 1,
+        "balance": 596
+      },
+      {
+        "label": "旧式卡宾枪 70G",
+        "price": 70,
+        "quantity": 2,
+        "balance": 526
+      },
+      {
+        "label": "出售旧式卡宾枪 35G",
+        "price": -35,
+        "quantity": 1,
+        "balance": 561
+      },
+      {
+        "label": "防护背心 50G",
+        "price": 50,
+        "quantity": 1,
+        "balance": 511
+      },
+      {
+        "label": "应急包 20G",
+        "price": 20,
+        "quantity": 8,
+        "balance": 491
+      },
+      {
+        "label": "备用炮弹箱 24G",
+        "price": 24,
+        "quantity": 1,
+        "balance": 467
+      },
+      {
+        "label": "强化底盘",
+        "price": 100,
+        "balance": 367
+      }
+    ],
+    "repairQuote": {
+      "label": "2　维修主炮与发动机 0G",
+      "detail": "维修车损，保留装甲与弹药。家中免工费。 · 部件状态良好。"
+    },
+    "ammunition": {
+      "before": 5,
+      "after": 9
+    },
+    "closingGold": 367,
+    "equippedIds": {
+      "secondaryGun": "r01.h07.20mm",
+      "weapon": "trade.438",
+      "armor": "trade.440"
+    }
+  },
+  "chapterComplete": true,
+  "bounty": "claimed",
+  "worldSurvey": {
+    "title": "锈河地区　地区地图",
+    "width": 320,
+    "height": 288,
+    "player": {
+      "x": 56,
+      "y": 51,
+      "facing": "west",
+      "mapId": "r01_world",
+      "name": "当前位置",
+      "color": "#ffffff"
+    },
+    "parked": {
+      "x": 62,
+      "y": 51,
+      "facing": "west",
+      "mapId": "r01_world",
+      "name": "停车处",
+      "color": "#88caff"
+    },
+    "legend": "白色 · 当前位置　蓝色 · 战车\n金色 · 地标　红色 · 通缉目标\n\n停车处　(62, 51)\n锈河镇入口　(65, 50)\n回收场支路　(60, 37)\n铆牙 · 本地赏金　(68, 30)\n南岸村落地标　(58, 77)\n徒步废料调查点　(25, 46)\n镇民相遇点　(28, 35)\n北岸回收厂出口　(28, 30)\n第二地区方向 · 东部旧公路　(93, 41)\n南部荒原延伸口　(67, 93)"
+  },
+  "cleanup": {
+    "testProcessStopped": true,
+    "executableAliasRemoved": true,
+    "saveJunctionRemoved": true
+  }
+}

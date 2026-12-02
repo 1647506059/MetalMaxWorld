@@ -39,7 +39,7 @@ export class GameApplication {
     send(command: PlayerCommand): CommandResult {
         if (!this.started || this.scenes.busy || this.scenes.blocked) return { ok: false, error: 'Application is not ready', events: [], snapshot: this.snapshot };
         // Runtime allow-list: external UI cannot forge internal commit/abort commands.
-        if (!['Move', 'Wait', 'ChangeTravelMode', 'Interact', 'BattleAction', 'FinishBattle'].includes(command?.type)) return { ok: false, error: 'Not a player command', events: [], snapshot: this.snapshot };
+        if (!['Move', 'Wait', 'ChangeTravelMode', 'Interact', 'BattleAction', 'FinishBattle', 'Equipment', 'Shop', 'UseSupply'].includes(command?.type)) return { ok: false, error: 'Not a player command', events: [], snapshot: this.snapshot };
         const result = this.world.dispatch(this.snapshot.commandSequence + 1, command);
         this.publish(result.events);
         if (result.snapshot.pending) void this.scenes.transition();

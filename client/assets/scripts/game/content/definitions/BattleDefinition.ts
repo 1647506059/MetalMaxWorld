@@ -2,6 +2,10 @@
 export const firstTankDefense = 14;
 export const firstWeaponPower = { main: 60, secondary: 16, special: 40, personal: 16 };
 export const earlySmallEnemies = ['ant', 'bug', 'snail', 'cannon'];
+export const H07_EVENT = 'event.r01.h07';
+export const RIVETJAW_OBJECT = 'visible.r01.scrap_guard';
+export const RIVETJAW_BOUNTY = 'bounty.r01.rivetjaw';
+export const RIVETJAW_PAYOUT = 300;
 export interface EnemyDefinition {
     id: string; name: string; hp: number; attack: number; defense: number; speed: number;
     gold: number; experience: number; spriteId: string;
@@ -21,3 +25,25 @@ export const encounterTables: Record<string, Array<{ weight: number; enemies: st
     'encounter.r01.h07': [{ weight: 1, enemies: ['h07'] }],
     'encounter.r01.bounty': [{ weight: 1, enemies: ['jaw'] }],
 };
+
+interface EnemyMove {
+    name: string;
+    effect: 'melee' | 'acid' | 'shot' | 'shell' | 'aim' | 'guard';
+    powerBonus?: number;
+    warning?: string;
+}
+
+/** Turns are one-based. Warnings and defensive stances spend an enemy action. */
+export function enemyMove(enemyId: string, round: number): EnemyMove {
+    const odd = round % 2 === 1;
+    switch (enemyId) {
+        case 'ant': return { name: '啃咬', effect: 'melee' };
+        case 'bug': return odd ? { name: '酸液喷吐', effect: 'acid' } : { name: '啃咬', effect: 'melee' };
+        case 'snail': return odd ? { name: '缩入锅壳，减少受到的伤害', effect: 'guard' } : { name: '探头顶撞', effect: 'melee' };
+        case 'cannon': return odd ? { name: '抬起炮管瞄准，下回合开火', effect: 'aim' } : { name: '断管炮击', effect: 'shell', powerBonus: 2 };
+        case 'h07': return odd ? { name: '前臂机关炮', effect: 'shot' } : { name: '近身重击', effect: 'melee', powerBonus: 1 };
+        case 'jaw': return odd ? { name: '辅助臂扫击', effect: 'melee', warning: '夹爪张开，下回合将发动重夹击。' }
+            : { name: '重夹击', effect: 'melee', powerBonus: 5 };
+        default: throw new Error(`Missing enemy moves for ${enemyId}`);
+    }
+}

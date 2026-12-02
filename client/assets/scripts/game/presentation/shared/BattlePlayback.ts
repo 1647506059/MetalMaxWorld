@@ -3,7 +3,7 @@ import { HERO, TANK } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 
 export interface BattleCue {
-    kind: string; actorId: string; targetId: string; weapon: string; text: string;
+    kind: string; actorId: string; targetId: string; weapon: string; effect: string; text: string;
     miss: boolean; damage: number; hpDamage: number; spDamage: number;
     hp?: number; sp?: number; targetHp?: number; value: number; defeated: boolean; success: boolean;
     mode?: 'walk' | 'drive';
@@ -60,7 +60,7 @@ export class BattlePlayback {
         for (const event of events) if (event.type === 'BattleActionResolved' && event.data.battleId === this.battleId) {
             const d = event.data;
             this.queue.push({ kind: String(d.kind), actorId: String(d.actorId || HERO), targetId: String(d.targetId || HERO),
-                weapon: String(d.weapon || ''), text: String(d.text || ''), miss: !!d.miss, damage: Number(d.damage || 0),
+                weapon: String(d.weapon || ''), effect: String(d.effect || ''), text: String(d.text || ''), miss: !!d.miss, damage: Number(d.damage || 0),
                 hpDamage: Number(d.hpDamage || 0), spDamage: Number(d.spDamage || 0),
                 hp: typeof d.hp === 'number' ? d.hp : undefined, sp: typeof d.sp === 'number' ? d.sp : undefined,
                 targetHp: typeof d.targetHp === 'number' ? d.targetHp : undefined,

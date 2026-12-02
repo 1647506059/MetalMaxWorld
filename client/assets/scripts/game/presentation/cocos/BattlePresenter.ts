@@ -2,6 +2,7 @@ import { _decorator, AudioSource, BlockInputEvents, Color, Component, Graphics, 
 import type { GameApplication } from '../../application/GameApplication';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
 import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
+import { vehicleName } from '../../simulation/systems/VehicleSystem';
 import type { BattleAction } from '../../simulation/contracts/BattleContracts';
 import { BattlePlayback } from '../shared/BattlePlayback';
 import { battleLog } from '../shared/BattleLog';
@@ -133,6 +134,17 @@ export class BattlePresenter extends Component {
         this.target = this.menu.target;
         if (action) this.action(action); else this.project();
     }
+    keyboard(index: number | 'confirm' | 'back' | 'skip'): void {
+        const s = this.app.snapshot;
+        if (!s.battle) return;
+        if (index === 'skip') { this.playback.skip(); this.project(); return; }
+        if (this.playback.busy) return;
+        if (s.battle.phase === 'result') { if (index === 'confirm') this.finishBattle(); return; }
+        const entries = this.menu.view(s,true).entries;
+        const entry = index === 'back' ? entries.find(e => e.id === 'back') : index === 'confirm'
+            ? entries.find(e => e.enabled && e.id !== 'back') : entries[index];
+        if (entry?.enabled) this.choose(entry.id);
+    }
     private finishBattle(): void {
         const battle = this.app.snapshot.battle;
         if (!battle || battle.phase !== 'result' || this.playback.busy) return;
@@ -179,7 +191,7 @@ export class BattlePresenter extends Component {
         if (!units.some(u => u.unitId === this.target && u.hp > 0)) this.target = '';
         const region = this.assets.battle?.backgrounds[battleRegion(battle.backgroundKey)]?.name || '锈河地区';
         this.title.string = busy ? `${region} · 第 ${Math.max(1, battle.round)} 回合 · 演出中` : battle.phase === 'command' ? `${region} · 第 ${battle.round + 1} 回合 · 选择行动` : ({ victory: '战斗胜利', defeat: '战斗失败', fled: '成功脱离' }[battle.outcome!] || '');
-        this.caption.string = this.error || (busy ? this.playback.intro > 0 ? '战车驶入战场…' : '行动演出中…' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择左侧目标，或直接点击要攻击的敌人。' : '选择战斗指令。' : battle.outcome === 'victory' ? `奖励已结算，${this.playback.returnSeconds}秒后返回大地图，也可立即返回。` : '战斗已结算，确认后返回地图。');
+        this.caption.string = this.error || (busy ? '行动演出中　空格跳过' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择敌人，或按数字键指定目标。' : '点击指令或按数字 1–6　回车选第一项　Esc 返回' : battle.outcome === 'victory' ? `奖励已结算，${this.playback.returnSeconds}秒后返回地图，也可按回车立即返回。` : '战斗已结算，按回车返回地图。');
         const draw = composeBattleScene(this.assets, s, this.playback, this.clock, this.target);
         const background = draw.sprites.find(sprite => sprite.texture === 'battle-backgrounds'); this.background.active = !!background;
         if (background) this.setFrame(this.background, background.texture, background.frame);
@@ -218,7 +230,7 @@ export class BattlePresenter extends Component {
             node.name = entry.label; node.getComponent(Label)!.string = ` ${entry.label}`;
             node.getComponent(Label)!.color = color(entry.enabled ? '#fff2cc' : '#69716e');
         });
-        this.status.string = `主角 HP ${this.playback.hp}/${hero.actor!.maxHp}${driving ? `　归途 SP ${this.playback.sp}/${tank.maxSp}` : '　徒步中'}\n主炮 ${tank.ammo} 发　应急包 ${items.filter(i => i.templateId === 'item.heal').length}　维修包 ${items.filter(i => i.templateId === 'item.repair').length}`;
+        this.status.string = `主角 HP ${this.playback.hp}/${hero.actor!.maxHp}${driving ? `　${vehicleName(tank)} SP ${this.playback.sp}/${tank.maxSp}` : '　徒步中'}\n主炮 ${tank.ammo} 发　应急包 ${items.filter(i => i.templateId === 'item.heal').length}　维修包 ${items.filter(i => i.templateId === 'item.repair').length}`;
         this.log.string = this.error || battleLog(s, this.playback, this.target);
     }
     private clearView(): void {

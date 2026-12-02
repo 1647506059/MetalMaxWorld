@@ -2,6 +2,7 @@ import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import type { BattleAction, BattleWeapon } from '../../simulation/contracts/BattleContracts';
+import { mainGunReady, recovered20mm } from '../../simulation/systems/VehicleSystem';
 
 export interface BattleMenuEntry { id: string; label: string; enabled: boolean; }
 function enemyGroups(snapshot: ReadonlyData<Snapshot>): Array<{ definitionId: string; name: string; unitIds: string[] }> {
@@ -38,9 +39,9 @@ export class BattleMenu {
         const back = entry('back', '返回');
         switch (this.page) {
             case 'weapons': return { heading: '攻击 · 选择武器', context: driving
-                ? `主炮 ${tank.ammo}发　副炮${tank.secondaryGun ? '已装备' : '未装备'}　S-E${tank.special ? ` ${tank.specialAmmo || 0}发` : '未装备'}`
+                ? `主炮${mainGunReady(tank) ? ' ' + tank.ammo + '发' : '已损坏'}　副炮${tank.secondaryGun ? '已装备' : '未装备'}　S-E${tank.special ? ` ${tank.specialAmmo || 0}发` : '未装备'}`
                 : '选择个人武器，再指定攻击目标。', entries: driving ? [
-                    entry('main', '主炮', !!tank.mainGun && tank.ammo > 0), entry('secondary', '副炮', !!tank.secondaryGun),
+                    entry('main', '主炮', !!tank.mainGun && mainGunReady(tank) && tank.ammo > 0), entry('secondary', tank.secondaryGun === recovered20mm ? '20mm机关炮' : '副炮', !!tank.secondaryGun),
                     entry('special', 'S-E', !!tank.special && (tank.specialAmmo || 0) > 0), back] : [entry('personal', '个人武器'), back] };
             case 'boarding': return { heading: '乘降 · 选择行动',
                 context: driving ? '下车占用一回合，之后由人物承受攻击。' : canBoard ? '上车占用一回合，之后由战车装甲抵挡攻击。' : '战车不在身边，无法上车。',

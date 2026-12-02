@@ -1,7 +1,7 @@
 import type { MapRegistry } from './MapDefinition';
 export interface MapView {
     width: number; height: number; originX: number; originY: number;
-    atlas: 'world' | 'town'; firstGid: number;
+    atlas: 'world' | 'town' | 'interior'; firstGid: number;
     layers: Array<{ name: string; data: number[] }>;
 }
 /** Loaded by the host; simulation receives only maps, never textures or views. */

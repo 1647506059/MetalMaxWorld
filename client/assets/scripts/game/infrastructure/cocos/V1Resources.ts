@@ -32,8 +32,12 @@ export async function loadV1Resources(): Promise<V1Resources> {
             tank = await json<AnimationData>('tank-animations'), monsters = await json<MonsterData>('monsters-animations'),
             battle = await json<BattleVisualData>('battle-data');
         const textures: Record<string, Texture2D> = {};
-        for (const name of ['world-atlas', 'town-atlas', 'hero-atlas', 'tank-map-atlas', 'tank-battle-atlas', 'monsters-atlas', 'battle-backgrounds', 'battle-effects']) {
-            const texture = await new Promise<Texture2D>((resolve, reject) => resources.load(`gameplay/v1/${name}/texture`, Texture2D,
+        const texturePaths = ['world-atlas', 'town-atlas', 'interior-atlas', 'hero-atlas', 'tank-map-atlas', 'tank-battle-atlas', 'monsters-atlas', 'battle-backgrounds', 'battle-effects']
+            .map(name => ({name,path:'gameplay/v1/'+name}));
+        for (const role of ['merchant','guard','assistant']) for (const frame of [0,1])
+            texturePaths.push({name:role+frame,path:'characters/animation_delivery_v02/'+role+'/frames/native/down.idle.'+frame});
+        for (const {name,path} of texturePaths) {
+            const texture = await new Promise<Texture2D>((resolve, reject) => resources.load(path+'/texture', Texture2D,
                 (error, value) => error ? reject(error) : resolve(value)));
             texture.addRef(); leases.push(texture); texture.setFilters(Texture2D.Filter.NEAREST, Texture2D.Filter.NEAREST);
             textures[name] = texture;

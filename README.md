@@ -1,7 +1,15 @@
 # MetalMaxWorld
 重装机兵世界
 
-## 第一版可玩闭环
+## 第一章 · 归途
+
+新游戏从北岸地下研究所开始。主角从回收准备室逃生，取回初车，与 H-07 交战，再穿过旧装配层驶入锈河地区。回到锈河镇与父亲团聚后，可以继续整备车辆、探索外围城镇和营地、挑战铆牙并到猎人公会领赏。
+
+Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口仍是 `client/assets/scene/main.scene`。方向键或 WASD 移动，E 对话或调查，V 乘降，I 整备，M 地区地图，J 旅行手记。战斗支持点击指令、数字键选项、回车确认和空格跳过演出。[Windows 游戏包](exports/MetalMaxWorld-Chapter1-Windows-x64.zip) · [第一章游玩说明](docs/第一章游玩说明.md)
+
+2026 年 12 月 1 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。111 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
+
+## 第一版可玩闭环（历史版本）
 
 [第一版开发文档 ECS 与探索战斗](docs/第一版开发文档ECS与探索战斗.md)：已实现纯 TypeScript ECS 驱动的首区行走、2×2 战车碰撞、乘降、回家补给、步数遇敌、回合战斗和奖励结算。逻辑与 Cocos / 浏览器表现分离，使用最新首区地图、主角 v02、FC 原版初始坦克和怪物 v02。
 

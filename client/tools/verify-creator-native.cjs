@@ -14,6 +14,7 @@ const arg = process.argv.indexOf('--exe');
 if (arg >= 0 && !process.argv[arg + 1]) throw Error('--exe requires the final Debug executable path.');
 const nativeExe = arg < 0 ? null : path.resolve(process.argv[arg + 1] || '');
 const data = path.resolve(process.env.MMW_NATIVE_DATA || path.join(root, 'build/windows/data'));
+const walkFirstChapter = require('./walk-first-chapter.cjs');
 const output = path.join(root, '.validation/creator');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -73,13 +74,13 @@ async function connect(url) {
     });
     return (method, params = {}) => new Promise((resolve, reject) => {
         const id = ++serial;
-        const timer = setTimeout(() => { pending.delete(id); reject(Error(`Native protocol timed out: ${method}`)); }, 120000);
+        const timer = setTimeout(() => { pending.delete(id); reject(Error(`Native protocol timed out: ${method}`)); }, method === 'Runtime.evaluate' ? 300000 : 120000);
         pending.set(id, { resolve, reject, timer }); socket.send(JSON.stringify({ id, method, params }));
     });
 }
 
 // This function runs inside the unmodified generated game's V8 context.
-async function exercise(expectedWritable, captureImages) {
+async function exercise(expectedWritable, captureImages, walkChapter) {
     const ensure = (value, text) => { if (!value) throw Error(text); };
     const pause = () => new Promise(resolve => setTimeout(resolve, 20));
     const wait = async (check, label, attempts = 2000) => {
@@ -144,258 +145,251 @@ async function exercise(expectedWritable, captureImages) {
             spriteCount: sprites.length, spritesWithFrames: sprites.filter(sprite => sprite.spriteFrame).length,
             mapPresenterEnabled: !!scene.getComponentInChildren(presenterModule.V1MapPresenter)?.enabled });
     };
-    const send = command => {
-        const result = getApp().send(command);
-        ensure(result.ok, `Player command rejected ${command.type}: ${result.error}`);
-        evidence.commands[command.type] = (evidence.commands[command.type] || 0) + 1;
-        return result;
-    };
     const emit = (name, parent = boot.node) => {
-        const node = parent.getChildByName(name); ensure(node && node.activeInHierarchy, 'Missing active Cocos control: ' + name);
+        const node = parent.children.find(child => child.name === name && child.activeInHierarchy); ensure(node, 'Missing active Cocos control: ' + name);
         node.emit(cc.Node.EventType.TOUCH_END);
     };
-    const selectCommand = (label, preferredIndex = 0) => {
-        const overlay=boot.node.getChildByName('BattleOverlay');
-        if(label==='主炮'||label==='个人武器') {
-            emit('攻击',overlay);emit(label,overlay);
-            const units=snapshot().ecs.entities.filter(e=>e.components.battleUnit?.side==='enemy');
-            const index=units[preferredIndex]?.components.battleUnit.hp>0?preferredIndex:units.findIndex(e=>e.components.battleUnit.hp>0);
-            const selectedId=units[index].components.battleUnit.unitId, events=[];
-            const unsubscribe=getApp().subscribe((_, emitted)=>events.push(...emitted));
-            try { emit(`Enemy${index}`,overlay.getChildByName('Battlefield')); } finally { unsubscribe(); }
-            ensure(events.some(e=>e.type==='BattleActionResolved'&&e.data.actorId==='actor.protagonist'&&e.data.targetId===selectedId),'Attack must use the explicitly chosen enemy');
-        } else if(label==='应急包'||label==='维修包') { emit('道具',overlay);emit(label,overlay); }
-        else { emit(label,overlay);emit(label==='防御'?'确认防御':'确认逃跑',overlay); }
+    const overlay = () => boot.node.getChildByName('BattleOverlay');
+    const active = (parent, name) => parent.children.find(node => node.name === name && node.activeInHierarchy);
+    const panel = () => active(boot.node, 'FieldPanel');
+    const labelText = (parent, name) => active(parent,name)?.getComponent(cc.Label)?.string || '';
+    const closeField = () => { if (panel()) emit('FieldClose', panel()); };
+    const nextFrame = () => new Promise(resolve => cc.director.once(cc.Director.EVENT_AFTER_DRAW,resolve));
+    evidence.nativeInputs = {};
+    const count = name => { evidence.nativeInputs[name] = (evidence.nativeInputs[name] || 0) + 1; };
+    const tap = async (code, keyCode) => {
+        ensure(typeof jsb.onKeyDown === 'function' && typeof jsb.onKeyUp === 'function','Missing native keyboard input adapter');
+        const event = {code, keyCode, windowId:0};
+        jsb.onKeyDown(event); jsb.onKeyUp(event); await nextFrame();
+        count(code);
     };
-    const clearRoadBattle = async () => {
-        if(!snapshot().battle)return;
-        const at={...hero().position};evidence.roadEncounters=(evidence.roadEncounters||0)+1;
-        for(let i=0;i<120&&snapshot().battle?.phase==='command';i++) {
-            emit('跳过演出',boot.node.getChildByName('BattleOverlay'));
-            selectCommand('个人武器');
-            await pause();
+    const findOption = text => {
+        while (Number(labelText(panel(),'Page').split(' / ')[0])>1) emit('PrevPage',panel());
+        for (let i=0;i<8;i++) {
+            const p=panel();
+            ensure(p,'No active menu to select ' + text);
+            const option=p.children.find(n=>n.name.startsWith('FieldOption') && n.activeInHierarchy && n.getComponent(cc.Label)?.string.includes(text));
+            if (option) return option;
+            const page=labelText(p,'Page').split(' / ').map(Number);
+            if (!(page[0]<page[1])) break;
+            emit('NextPage',p);
         }
-        ensure(snapshot().battle?.outcome==='victory','Road battle must reach a real victory');
-        emit('跳过演出',boot.node.getChildByName('BattleOverlay'));
-        emit('结束战斗，返回地图',boot.node.getChildByName('BattleOverlay'));
-        ensure(!snapshot().battle&&hero().position.x===at.x&&hero().position.y===at.y,'Road battle must return to its source cell');
+        throw Error('Visible menu option missing: '+text);
     };
-    const route = async (goal, fightOnRoad = false) => {
-        const s = snapshot(), h = hero(s);
-        const path = navigation.findRoute(boot.assets.content.maps[s.map.mapId], h.position, goal, h.driver.mode);
-        for (const direction of path) {
-            if (snapshot().battle) { if(fightOnRoad)await clearRoadBattle();else return; }
-            send({ type: 'Move', direction });
-            if (snapshot().pending || getApp().scenes.busy) { await stable(); return; }
-        }
+    const selectOption = text => { findOption(text).emit(cc.Node.EventType.TOUCH_END); count('menu-selection'); };
+    const directionKeys = {north:['ArrowUp',38],east:['ArrowRight',39],south:['ArrowDown',40],west:['ArrowLeft',37]};
+    const send = async command => {
+        if (command.type !== 'Shop') closeField();
+        const before=snapshot(), events=[];
+        const off=getApp().subscribe((_,batch)=>events.push(...batch));
+        try {
+            if (command.type === 'Move') {
+                const key=directionKeys[command.direction];
+                if (!evidence.nativeInputs[key[0]]) await tap(...key);
+                else {
+                    const control=active(boot.exploration,'Move'+command.direction);
+                    ensure(control,'Missing direction pad: '+command.direction);
+                    control.emit(cc.Node.EventType.TOUCH_START); control.emit(cc.Node.EventType.TOUCH_END);
+                    count('touch-direction');
+                }
+            } else if (command.type === 'ChangeTravelMode') {
+                await tap('KeyV',86);
+                ensure(hero().driver.mode===command.mode,'V did not switch to '+command.mode);
+            } else if (command.type === 'Interact') {
+                const object=boot.assets.content.maps[before.map.mapId].objects.find(o=>o.id===command.objectId);
+                await tap('KeyE',69);
+                if (panel() && labelText(panel(),'PanelTitle')==='调查附近') selectOption(object.label);
+                if (!snapshot().battle) {
+                    ensure(panel() && labelText(panel(),'PanelTitle')===object.label,'E opened the wrong conversation for '+object.id);
+                    const dialog=labelText(panel(),'PanelBody');
+                    ensure(dialog.length>0,'Blank conversation for '+object.id);
+                    if (object.id==='facility.r01.father' || object.id==='facility.r01.guild') {
+                        evidence.menuChecks.push({dialog:object.id,body:dialog,money:bag().money});
+                        if (object.id==='facility.r01.father') await capture('father-dialogue');
+                        if (snapshot().rewards['bounty.r01.rivetjaw']==='claimed' && before.rewards['bounty.r01.rivetjaw']!=='claimed') await capture('guild-payout-dialogue');
+                    }
+                }
+            } else if (command.type === 'Shop') {
+                ensure(command.offerId==='armor' && panel() && labelText(panel(),'PanelTitle')==='战车店','Expected open vehicle shop');
+                await capture('vehicle-shop'); selectOption('补装甲');
+                ensure(tank().vehicle.sp>tank(before).vehicle.sp && bag().money<bag(before).money,'Shop menu did not exchange gold for armor');
+                evidence.menuChecks.push('paid-armor-through-shop');
+            } else throw Error('Missing native UI input for '+command.type);
+            ensure(snapshot().commandSequence>before.commandSequence, 'Input was not accepted: '+JSON.stringify(command)+' / '+getBoot().status.string);
+            evidence.commands[command.type]=(evidence.commands[command.type]||0)+1;
+            return {events};
+        } finally { off(); }
     };
-    ensure(cc.director.getScene().name === 'World_R01', 'World scene was not launched');
-    ensure(snapshot().map.mapId === 'r01_world' && !snapshot().flags.R01_HOME, 'Fresh test must begin at the factory');
-    mark('factory-exit');
-    const mapScaleModule=await System.import('chunks:///_virtual/MapScale.ts');
-    ensure(mapScaleModule.MAP_MOVE_REPEAT_SECONDS===0.28,'World movement must repeat at 280ms per tile');
-    evidence.movementRepeatMs=280;
-    ensure(boot.assets.tank.version==='tank.fc.original.1','Native game must load the original FC tank pixels');
-    evidence.activeTankVersion=boot.assets.tank.version;
-    evidence.tankMapProjection='original FC direction and pose lookup';
-    if (captureImages) {
-        const mapView = cc.director.getScene().getComponentInChildren(presenterModule.V1MapPresenter);
-        const mapSize=mapView.vehicle.getComponent(cc.UITransform).contentSize;
-        ensure(mapSize.width===32&&mapSize.height===32,'World tank must display at one 32px tile');
-        evidence.worldTankSize={width:mapSize.width,height:mapSize.height};
-        const heroSize=mapView.actor.getComponent(cc.UITransform).contentSize;
-        const tileSize=mapView.tiles[0][0].getComponent(cc.UITransform).contentSize;
-        ensure(heroSize.width===tileSize.width&&heroSize.height===tileSize.height&&mapSize.width===tileSize.width,'Hero, vehicle and map cells must share the FC 1:1 ratio');
-        evidence.mapProportions={originalCellPixels:16,displayScale:2,tile:{width:tileSize.width,height:tileSize.height},hero:{width:heroSize.width,height:heroSize.height},tank:{width:mapSize.width,height:mapSize.height}};
-        const firstStep = navigation.findRoute(boot.assets.content.maps.r01_world, hero().position, p => p.x === 65 && p.y === 51, 'drive')[0];
-        ensure(firstStep, 'No driving route for animation check');
-        const visual = () => { const r=mapView.vehicle.getComponent(cc.Sprite).spriteFrame.rect;
-            return {rect:[r.x,r.y,r.width,r.height],y:mapView.vehicle.position.y,clock:mapView.trackClock}; };
-        await wait(() => !!mapView.vehicle.getComponent(cc.Sprite).spriteFrame, 'initial source tank frame');
-        const pad=boot.exploration.getChildByName(`Move${firstStep}`);ensure(pad?.activeInHierarchy,'Missing native driving control');
-        const heading={north:'up',east:'right',south:'down',west:'left'}[firstStep];
-        const phases=boot.assets.tank.animations[`${heading}.drive`].frames.map(key=>{
-            const r=boot.assets.tank.frames[key].frame;return JSON.stringify([r.x,r.y,r.w,r.h]);
-        });
-        const first = visual();await capture('world-drive-a');
-        const travelFrom={...hero().position};
-        pad.emit(cc.Node.EventType.TOUCH_START);
-        const travelTo={...hero().position};
-        await wait(()=>{const point=mapView.movement.tank.sample(mapView.clock);
-            return (point.x!==travelFrom.x||point.y!==travelFrom.y)&&(point.x!==travelTo.x||point.y!==travelTo.y);},'intermediate smooth tank position');
-        const intermediate=mapView.movement.tank.sample(mapView.clock);
-        ensure(hero().position.x===travelTo.x&&hero().position.y===travelTo.y,'Render interpolation must not rewrite the committed tile position');
-        ensure(!!mapView.viewport.getComponent(cc.Mask),'Smooth map viewport must clip its extra border tiles');
-        evidence.smoothMapMovement={from:travelFrom,to:travelTo,intermediate,viewportClipped:true,
-            pooledColumns:33,pooledRows:19,renderDoesNotChangeWorld:true};
-        await capture('world-move-midpoint');
-        await wait(() => mapView.trackClock>0&&JSON.stringify(visual().rect)===phases[1]&&visual().y===first.y+2, 'moving source tread frame and suspension',60);
-        const second = visual();await capture('world-drive-b');pad.emit(cc.Node.EventType.TOUCH_CANCEL);
-        ensure(second.clock-first.clock>=200,'Tank source pose changed before the new 200ms display interval');
-        evidence.mapMotionRate=0.5;evidence.tankPoseIntervalMs=200;
-        const authoritative = JSON.stringify(snapshot());
-        ensure(second.y-first.y===2, 'Driving tank must have a visible 2px suspension lift: '+JSON.stringify({first,second}));
-        await wait(() => mapView.clock-mapView.movedAt>=340, 'parked suspension');
-        const parked = visual();await new Promise(resolve=>setTimeout(resolve,160));const still = visual();
-        ensure(JSON.stringify(parked)===JSON.stringify(still), 'Parked tank continued animating');
-        ensure(parked.y===first.y, 'Parked suspension did not settle');
-        ensure(JSON.stringify(snapshot())===authoritative, 'Settling animation changed authoritative world state');
-        send({type:'ChangeTravelMode',mode:'walk'});
-        await new Promise(resolve=>setTimeout(resolve,120));const onFoot=visual();
-        ensure(onFoot.clock===parked.clock&&JSON.stringify(onFoot.rect)===JSON.stringify(parked.rect), 'Leaving the vehicle restarted the treads');
-        ensure(mapView.actor.position.x===mapView.vehicle.position.x&&mapView.actor.position.y===mapView.vehicle.position.y,'Disembarked hero and vehicle must share a cell anchor');
-        const footStep=navigation.findRoute(boot.assets.content.maps.r01_world,hero().position,p=>p.x===65&&p.y===51,'walk')[0];
-        const parkedPosition={...hero().position},walkStart=mapView.walkClock;send({type:'Move',direction:footStep});
-        await wait(()=>mapView.walkClock-walkStart>=240,'slower walking frame');
-        const walkHeading={north:'up',east:'right',south:'down',west:'left'}[footStep];
-        const expectedWalk=boot.assets.hero.frames[boot.assets.hero.animations[`escape.${walkHeading}.walk`].frames[1]].frame;
-        const actualWalk=mapView.actor.getComponent(cc.Sprite).spriteFrame.rect;
-        ensure(actualWalk.x===expectedWalk.x&&actualWalk.y===expectedWalk.y,'Walking must reach its second pose after 240ms, not race through it');
-        evidence.walkPoseIntervalMs=240;
-        await capture('world-original-proportions');
-        send({type:'Move',direction:{north:'south',east:'west',south:'north',west:'east'}[footStep]});
-        ensure(hero().position.x===parkedPosition.x&&hero().position.y===parkedPosition.y,'Scale preview must return to the parked vehicle');
-        send({type:'ChangeTravelMode',mode:'drive'});
-        evidence.drivingAnimation={first,second,parked,onFoot,sourceFrameChanged:true,suspensionPixels:2,parkedStable:true,animationDidNotChangeWorld:true};
-        await capture('world-parked');
-    }
-    await route(p => p.x === 65 && p.y === 51, true);
-    await clearRoadBattle();
-    ensure(evidence.roadEncounters>0,'The main road must encounter before home');
-    ensure(snapshot().map.mapId === 'r01_town' && snapshot().flags.R01_FATHER_NEWS, 'Town entry must follow the townsperson event');
-    ensure(cc.director.getScene().name === 'Town_RustRiver', 'Town must use a separate real Cocos scene');
-    const father = boot.assets.content.maps.r01_town.objects.find(o => o.id === 'facility.r01.father');
-    await route(p => p.x >= father.x - 1 && p.x <= father.x + 1 && p.y >= father.y - 1 && p.y <= father.y + 1);
-    send({ type: 'Interact', objectId: father.id });
-    ensure(snapshot().flags.R01_HOME && hero().actor.hp === hero().actor.maxHp && tank().vehicle.sp === tank().vehicle.maxSp && tank().vehicle.ammo === 12, 'Father rest must restore HP/SP and 12 cannon rounds');
-    if(captureImages) {
-        const mapView = cc.director.getScene().getComponentInChildren(presenterModule.V1MapPresenter);
-        const geometry=await System.import('chunks:///_virtual/MapDefinition.ts'),map=boot.assets.content.maps.r01_town;
-        const turns=[['north',0,-1,'up'],['east',1,0,'right'],['south',0,1,'down'],['west',-1,0,'left']];
-        const origin={...hero().position};
-        await route(p=>Math.abs(p.x-origin.x)+Math.abs(p.y-origin.y)<=6
-            &&turns.every(([,dx,dy])=>geometry.passable(map,{x:p.x+dx,y:p.y+dy},'drive')));
-        await wait(()=>!mapView.movement.hero.moving&&!mapView.movement.tank.moving,'safe map arrival');
-        evidence.tankHeadings=[];
-        for(const [direction,dx,dy,heading] of turns){
-            const before={...hero().position};send({type:'Move',direction});
-            ensure(hero().position.x===before.x+dx&&hero().position.y===before.y+dy,'Tank heading check must use real movement');
-            const expected=boot.assets.tank.animations[`${heading}.drive`].frames.map(key=>boot.assets.tank.frames[key].frame);
-            await wait(()=>{const rect=mapView.vehicle.getComponent(cc.Sprite).spriteFrame.rect;return expected.some(frame=>rect.x===frame.x&&rect.y===frame.y);},`native tank ${heading} frame`);
-            await wait(()=>!mapView.movement.hero.moving&&!mapView.movement.tank.moving,`tank ${heading} arrival`);
-            await capture(`original-map-${heading}`);evidence.tankHeadings.push(heading);
-            send({type:'Move',direction:{north:'south',east:'west',south:'north',west:'east'}[direction]});
-            ensure(hero().position.x===before.x&&hero().position.y===before.y,'Heading check must return to its safe origin');
-            await wait(()=>!mapView.movement.hero.moving&&!mapView.movement.tank.moving,'heading return arrival');
-        }
-    }
-    mark('father-rest');
-    emit('Menu保存');
-    ensure(cc.sys.localStorage.getItem('mmw.cocos.v1'), 'Native save menu did not persist a snapshot');
-    evidence.menuChecks.push('save-after-home');
-    await route(p => p.x === 20 && p.y === 27);
-    ensure(snapshot().map.mapId === 'r01_world' && cc.director.getScene().name === 'World_R01', 'Town exit did not return to the real world scene');
-    await route(p => p.x === 70 && p.y === 42);
-    for (let i = 0; i < 160 && !snapshot().battle; i++) send({ type: 'Move', direction: i % 2 ? 'west' : 'east' });
-    ensure(snapshot().battle, 'Successful wilderness movement did not trigger an encounter');
-    const sourcePosition = JSON.parse(JSON.stringify(hero().position)), startingAmmo = tank().vehicle.ammo;
-    mark('random-encounter');
-    const overlay = boot.node.getChildByName('BattleOverlay');
-    ensure(overlay?.activeInHierarchy, 'Cocos battle overlay is inactive');
-    if(captureImages){
-        const playbackModule=await System.import('chunks:///_virtual/BattlePlayback.ts');
-        ensure(playbackModule.BATTLE_INTRO_MS===1800,'Tank entry must slow to 1800ms');
-        evidence.tankEntryDurationMs=playbackModule.BATTLE_INTRO_MS;
-        const tankNode=()=>boot.battleView.sprites.find(node=>node.activeInHierarchy&&node.getComponent(cc.Sprite)?.spriteFrame?.texture===boot.assets.textures['tank-battle-atlas']);
-        await wait(()=>!!tankNode()&&boot.battleView.playback.intro>700&&boot.battleView.playback.intro<=1100,'tank entering battlefield');
-        const from=tankNode().position.x;await capture('battle-entry');
-        await wait(()=>!boot.battleView.playback.busy,'tank entry complete');
-        const to=tankNode().position.x;ensure(from>to,'Tank entry must move from the right into its battle slot');
-        evidence.tankEntry={from,to,completed:true};
-    }
-    await wait(() => !boot.battleView.playback.busy, 'battle introduction');
-    await capture('battle-command');
-    const enemies = snapshot().ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
-    const targetIndex = enemies.length > 1 ? 1 : 0;
-    const battlefield = overlay.getChildByName('Battlefield');
-    ensure(battlefield?.activeInHierarchy, 'Cocos battlefield is inactive');
-    ensure(boot.battleView.log.string==='','Fresh battle action records must be empty');
-    const menuSequence=snapshot().commandSequence;
-    emit('攻击',overlay);await capture('battle-weapon-menu');emit('主炮',overlay);
-    ensure(snapshot().commandSequence===menuSequence,'Opening weapon/target menus must not spend a turn');
-    ensure(boot.battleView.menu.page==='targets'&&boot.battleView.context.string.includes(enemies[targetIndex].components.battleUnit.name),'Target submenu must list enemy names in information');
-    await capture('battle-target-menu');emit('返回',overlay);emit('返回',overlay);
-    ensure(snapshot().commandSequence===menuSequence&&boot.battleView.log.string==='','Cancelling a submenu must preserve turn and empty records');
-    ensure(boot.battleView.texts.every(label=>!label.node.activeInHierarchy),'Battlefield must not show names, health bars or floating labels');
-    ensure(/主角 HP.*归途 SP/.test(boot.battleView.status.string),'Information window must contain party health');
-    ensure(!overlay.getChildByName('PartyHeading')&&!!overlay.getChildByName('InformationHeading'),'Battle UI must use two windows');
-    evidence.twoPanelBattleUI=true;evidence.emptyInitialActionLog=true;evidence.nestedMenusSpendNoTurn=true;
-    const battleSceneModule=await System.import('chunks:///_virtual/BattleScene.ts');
-    const selectedPlan=battleSceneModule.composeBattleScene(boot.assets,snapshot(),boot.battleView.playback,boot.battleView.clock,boot.battleView.target);
-    ensure(selectedPlan.over.length===0,'Selected monsters must have no floating head/tail target dots');
-    ensure(selectedPlan.under.length===2&&selectedPlan.under.every(shape=>shape.x>600),'Monster shadows must be removed while tank contact stays intact');
-    evidence.monsterShadowsDisabled=true;evidence.targetDotsDisabled=true;
-    await capture('monster-selected-clean');
-    const action = async label => {
-        await wait(() => !boot.battleView.playback.busy, 'battle action queue');
-        if (label === '主炮' && evidence.cannonExplosions.length === 1) emit('闪烁', overlay);
-        const before = snapshot(); selectCommand(label,targetIndex);
-        ensure(snapshot().tick > before.tick, 'Cocos battle control did not issue a legal player command: ' + label);
-        evidence.battleActions.push(label);
-        if (captureImages && label === '防御' && snapshot().battle.log.some(line => line.includes('未能击穿装甲'))) {
-            await wait(() => boot.battleView.playback.current?.kind === 'attack' && !boot.battleView.playback.current.miss
-                && boot.battleView.playback.current.damage === 0 && boot.battleView.playback.elapsed >= 350, 'visible armor block');
-            await capture('armor-blocked');
-        }
-        if (captureImages && label === '主炮') {
-            await wait(() => boot.battleView.playback.current?.weapon === 'main' && boot.battleView.playback.elapsed >= 400, 'visible cannon hit');
-            const cue=boot.battleView.playback.current;
-            const explosions=boot.battleView.sprites.filter(node=>node.activeInHierarchy&&node.getComponent(cc.Sprite)?.spriteFrame?.texture===boot.assets.textures['battle-effects']);
-            ensure(explosions.length===1, 'Every fired cannon round needs its own visible explosion');
-            ensure(boot.battleView.texts.every(label=>!label.node.activeInHierarchy),'Cannon impact must not create floating names or damage text');
-            ensure(boot.battleView.log.string.includes(cue.text),'Cannon outcome must appear in the battle log');
-            evidence.cannonExplosions.push({round:snapshot().battle.round,miss:cue.miss,defeated:cue.defeated,flashingDisabled:boot.battleView.playback.reducedMotion,visible:explosions.length});
-            await capture(evidence.cannonExplosions.length===1?'cannon-hit':`cannon-shot-${evidence.cannonExplosions.length}`);
-        }
-        await wait(() => !boot.battleView.playback.busy, 'battle animation completion');
+    const survey = async () => {
+        closeField(); await tap('KeyM',77);
+        const s=snapshot(), map=boot.assets.content.maps[s.map.mapId], p=panel();
+        ensure(map.id==='r01_world' && map.width===320 && map.height===288,'Expected full Rust River overworld');
+        ensure(p && labelText(p,'PanelTitle').includes(map.title) && active(p,'MapSurvey')?.getComponent(cc.Graphics),'M did not render the overworld survey');
+        const guide=await System.import('chunks:///_virtual/FieldGuide.ts');
+        const marks=guide.fieldMarkers(map,s);
+        const player=marks.find(m=>m.name==='当前位置'),parked=marks.find(m=>m.name==='停车处');
+        const matches=(m,pos)=>m&&m.x===pos.x&&m.y===pos.y;
+        ensure(hero().driver.mode==='walk' && matches(player,hero().position) && matches(parked,tank().position)
+            && Math.max(Math.abs(player.x-parked.x),Math.abs(player.y-parked.y))>=6,'Survey missed separated actor/parked tank markers');
+        const legend=labelText(p,'MapLegend');
+        ensure(legend.includes('白色 · 当前位置') && legend.includes('停车处　('+parked.x+', '+parked.y+')'),'Survey legend omitted the parked tank');
+        evidence.worldSurvey={title:labelText(p,'PanelTitle'),width:map.width,height:map.height,player,parked,legend};
+        await capture('rust-river-survey'); closeField();
     };
-    const previousSave = cc.sys.localStorage.getItem('mmw.cocos.v1');
-    emit('Menu保存'); ensure(cc.sys.localStorage.getItem('mmw.cocos.v1') === previousSave, 'Battle save must not overwrite stable exploration');
-    evidence.menuChecks.push('battle-save-rejected');
-    await action('防御'); ensure(tank().vehicle.ammo === startingAmmo, 'Defending consumed ammunition');
-    if (tank().vehicle.sp < tank().vehicle.maxSp) await action('维修包');
-    else {
-        ensure(snapshot().battle.log.some(line => line.includes('未能击穿装甲')), 'Undamaged tank must report blocked weak attacks');
-        emit('道具',overlay);
-        const repairIndex=boot.battleView.controls.findIndex(node=>node.name==='维修包');
-        ensure(!boot.battleView.available[repairIndex], 'Full armor must disable the repair control');
-        await capture('battle-item-menu');emit('返回',overlay);
-        evidence.menuChecks.push('weak-attacks-blocked-no-repair-needed');
-    }
-    await action('主炮'); ensure(tank().vehicle.ammo === startingAmmo - 1, 'Cannon control did not consume one round');
-    if (snapshot().battle.phase === 'command') { await action('个人武器'); ensure(tank().vehicle.ammo === startingAmmo - 1, 'Personal weapon consumed cannon ammunition'); }
-    for (let i = 0; i < 60 && snapshot().battle.phase === 'command'; i++) {
-        if (hero().actor.hp < 35 && bag().items.some(item => item.templateId === 'item.heal')) await action('应急包');
-        else await action(tank().vehicle.ammo ? '主炮' : '个人武器');
-    }
-    ensure(snapshot().battle.outcome === 'victory', 'The actual native battle did not reach victory');
-    if(captureImages)ensure(evidence.cannonExplosions.length>=2&&evidence.cannonExplosions.some(c=>c.flashingDisabled), 'Native check must include repeated cannon shots and flashing disabled');
-    mark('victory-result');
-    await capture('battle-victory');
-    const victoryGold = bag().money, victoryExperience = hero().actor.experience;
-    await wait(()=>!snapshot().battle,'automatic return after victory settlement');
-    evidence.victoryAutoReturn=true;
-    ensure(same(hero().position, sourcePosition) && snapshot().map.safeDistance === 6, 'Victory did not return to the exact encounter position with grace');
-    ensure(bag().money === victoryGold && hero().actor.experience === victoryExperience && snapshot().ecs.entities.length === 3, 'Finishing battle changed rewards or retained temporary enemies');
-    mark('victory-return');
-    await capture('world-after-victory');
+    const checkpoint = async name => {
+        mark(name);
+        console.info('[chapter-verify] ' + name);
+        await capture(name);
+    };
+    const install = async () => {
+        closeField();
+        emit('整备 I', boot.exploration);
+        let button;
+        for (let page = 0; page < 5; page++) {
+            const panel = active(boot.node, 'FieldPanel');
+            ensure(panel, 'Equipment menu is not visible');
+            button = panel.children.find(n => n.activeInHierarchy && n.name.startsWith('FieldOption') &&
+                n.getComponent(cc.Label).string.includes('装备20mm机关炮'));
+            if (button || !active(panel, 'NextPage')) break;
+            emit('NextPage', panel);
+        }
+        ensure(button, 'Recovered 20mm gun was not offered in equipment');
+        button.emit(cc.Node.EventType.TOUCH_END);
+        emit('FieldClose', active(boot.node, 'FieldPanel'));
+        evidence.menuChecks.push('equip-recovered-gun');
+    };
+    const fight = async () => {
+        const initial = snapshot(), battle = initial.battle;
+        ensure(battle, 'Missing battle');
+        const firstBoss = battle.sourceObjectId === 'event.r01.h07';
+        const bounty = battle.sourceObjectId === 'visible.r01.scrap_guard';
+        const at = { ...hero().position };
+        // The encounter flash precedes the active battle controls.
+        await wait(() => active(overlay(), '跳过演出'), 'battle controls');
+        emit('跳过演出', overlay());
+        if (firstBoss || bounty) await checkpoint(firstBoss ? 'h07-encounter' : 'rivetjaw-encounter');
+        else evidence.roadEncounters = (evidence.roadEncounters || 0) + 1;
+        for (let turn = 0; turn < 100 && snapshot().battle?.phase === 'command'; turn++) {
+            const state = snapshot(), h = hero(state), v = tank(state).vehicle, ammo = v.ammo;
+            const weapon = h.driver.mode === 'walk' ? '个人武器' : v.secondaryGun && !bounty ? '20mm机关炮' :
+                ammo > 0 && (v.wear || 0) < 15 ? '主炮' : '20mm机关炮';
+            const target = state.ecs.entities.map(e => e.components.battleUnit).filter(u => u?.side === 'enemy').findIndex(u => u.hp > 0);
+            ensure(target >= 0, 'No living enemy to target');
+            const sequence = state.commandSequence;
+            emit('攻击', overlay()); emit(weapon, overlay());
+            ensure(snapshot().commandSequence === sequence && boot.battleView.menu.page === 'targets', 'Weapon selection spent a turn');
+            if (captureImages && firstBoss && turn === 0) await capture('battle-target-menu');
+            emit('Enemy' + target, active(overlay(), 'Battlefield'));
+            ensure(snapshot().commandSequence === sequence + 1, 'Target did not execute an attack');
+            ensure(tank().vehicle.ammo === ammo - (weapon === '主炮' ? 1 : 0), 'Unexpected ammunition change');
+            evidence.battleActions.push({ battle: battle.id, round: turn + 1, weapon });
+            if (captureImages && firstBoss && turn === 0) {
+                await wait(() => boot.battleView.playback.current?.weapon === 'main' && boot.battleView.playback.elapsed >= 370, 'H-07 cannon impact');
+                const explosions = boot.battleView.sprites.filter(n => n.activeInHierarchy &&
+                    n.getComponent(cc.Sprite)?.spriteFrame?.texture === boot.assets.textures['battle-effects']);
+                ensure(explosions.length === 1, 'Expected a real cannon effect in the native renderer');
+                evidence.cannonExplosions.push({ battle: battle.id, round: turn + 1, visible: explosions.length });
+                await capture('h07-cannon-hit');
+            }
+            emit('跳过演出', overlay());
+        }
+        ensure(snapshot().battle?.outcome === 'victory', 'Encounter did not finish in victory: ' + battle.id);
+        if (firstBoss || bounty) await checkpoint(firstBoss ? 'h07-victory' : 'rivetjaw-victory');
+        const gold = bag().money, experience = hero().actor.experience;
+        emit('结束战斗，返回地图', overlay());
+        ensure(!snapshot().battle && same(hero().position, at) && snapshot().ecs.entities.length === 3, 'Battle failed to restore exploration');
+        ensure(bag().money === gold && hero().actor.experience === experience, 'Victory rewards repeated on return');
+    };
+    const provision = async ({investigate,travel}) => {
+        const ledger=evidence.townEconomy={openingGold:bag().money,receipts:[]};
+        ensure(snapshot().rewards['bounty.r01.rivetjaw']==='claimed','Need earned bounty before town operations');
+        const copies = id => bag().items.filter(i=>i.templateId===id).length;
+        const trade = (label,id,delta,price) => {
+            const balance=bag().money,quantity=copies(id),seq=snapshot().commandSequence;
+            selectOption(label);
+            ensure(snapshot().commandSequence===seq+1 && bag().money===balance-price && copies(id)===quantity+delta,
+                'Wrong shop transaction for '+label);
+            ledger.receipts.push({label,price,quantity:copies(id),balance:bag().money});
+        };
+        const equipmentMenu = async () => {
+            closeField(); await tap('KeyI',73);
+            ensure(panel() && labelText(panel(),'PanelTitle')==='队伍整备','I did not open the equipment screen');
+        };
+        const rifle='item.r01.carbine',vest='item.r01.vest';
+        await investigate('facility.r01.equipment');
+        trade('旧式卡宾枪 70G',rifle,1,70);
+        trade('旧式卡宾枪 70G',rifle,1,70);
+        trade('出售旧式卡宾枪 35G',rifle,-1,-35);
+        trade('防护背心 50G',vest,1,50);
+        await equipmentMenu();
+        for (const [slot,id,caption] of [['weapon',rifle,'装备旧式卡宾枪'],['armor',vest,'装备防护背心']]) {
+            const held=bag().items.find(i=>i.templateId===id),funds=bag().money;
+            selectOption(caption);
+            ensure(held && hero().actor[slot]===id && bag().equippedIds[slot]===held.instanceId &&
+                !bag().items.some(i=>i.instanceId===held.instanceId) && bag().money===funds,'Incorrect equipped item identity in '+slot);
+        }
+        ensure(labelText(panel(),'PanelBody').includes('旧式卡宾枪 / 防护背心'),'Equipment display omits bought and fitted items');
+        await capture('equipped-protagonist');
+        await investigate('facility.r01.tools');
+        trade('应急包 20G','item.heal',1,20);
+        trade('备用炮弹箱 24G','item.shells',1,24);
+        await investigate('facility.r01.vehicle');
+        const initial=tank().vehicle,funds=bag().money;
+        const upgradeCost=100+(initial.armorUpgrade||0)*60;
+        selectOption('强化底盘 '+upgradeCost+'G');
+        ensure(tank().vehicle.armorUpgrade===(initial.armorUpgrade||0)+1 && tank().vehicle.maxSp>initial.maxSp &&
+            tank().vehicle.sp===initial.sp && tank().vehicle.ammo===initial.ammo && bag().money===funds-upgradeCost,
+            'Chassis upgrade changed supplies or did not raise the armor limit');
+        ledger.receipts.push({label:'强化底盘',price:upgradeCost,balance:bag().money});
+        const quote=findOption('维修主炮与发动机'), repairPrice=Math.ceil((tank().vehicle.wear||0)/2);
+        const quoted=quote.getComponent(cc.Label).string;
+        const detail=labelText(panel(),quote.name.replace('FieldOption','FieldDetail'));
+        ensure(quoted.includes(repairPrice+'G') && detail.includes('维修车损'),'Vehicle repair quote does not match its condition');
+        ledger.repairQuote={label:quoted,detail}; await capture('workshop-quote');
+        const parked=tank().position;
+        await travel(p=>p.x===parked.x&&p.y===parked.y);
+        await equipmentMenu();
+        const ammunition=tank().vehicle.ammo,boxes=copies('item.shells'),balance=bag().money;
+        ensure(ammunition<12,'The live battles must expend shells before reloading');
+        selectOption('备用炮弹箱 ×');
+        ensure(tank().vehicle.ammo===Math.min(12,ammunition+4) && copies('item.shells')===boxes-1 && bag().money===balance,
+            'Using a purchased shell box must consume one box and refill up to four shells');
+        ledger.ammunition={before:ammunition,after:tank().vehicle.ammo};
+        ledger.closingGold=bag().money; ledger.equippedIds=bag().equippedIds;
+        ensure(ledger.openingGold-ledger.receipts.reduce((total,r)=>total+r.price,0)===ledger.closingGold,'Town ledger does not balance');
+        evidence.menuChecks.push('bought-and-equipped-human-gear','sold-spare-gun','bought-field-supplies',
+            'upgraded-chassis','verified-repair-quote','used-purchased-shell-box');
+        await checkpoint('post-bounty-outfit');
+        closeField();
+    };
+    await walkChapter({ snapshot, hero, tank, bag, maps: boot.assets.content.maps, findRoute: navigation.findRoute,
+        send, fight, stable, checkpoint, install, survey, provision });
+    closeField();
+    ensure(evidence.battleActions.some(a => a.weapon === '20mm机关炮'), 'Road battles did not exercise the recovered gun');
+    ensure(cc.director.getScene().name === 'Town_RustRiver', 'Town should use its own native scene');
+    emit('地图 M', boot.exploration);
+    ensure(active(active(boot.node, 'FieldPanel'), 'MapSurvey'), 'Region map did not produce a map widget');
+    await capture('town-map'); emit('FieldClose', active(boot.node, 'FieldPanel'));
+    evidence.menuChecks.push('region-map', 'story-vehicle-battle', 'guild-payout');
+    const sourcePosition = { ...hero().position };
+    const geometry = await System.import('chunks:///_virtual/MapDefinition.ts');
+    const town = boot.assets.content.maps.r01_town;
+    const step = [['east',1,0],['west',-1,0],['north',0,-1],['south',0,1]].find(([,dx,dy]) => {
+        const p = { x: sourcePosition.x + dx, y: sourcePosition.y + dy };
+        return geometry.passable(town, p, 'walk') && !town.portals.some(portal => portal.x === p.x && portal.y === p.y);
+    });
+    ensure(step, 'No reachable save/load walk cell');
     emit('Menu保存'); const saved = cc.sys.localStorage.getItem('mmw.cocos.v1'), savedSnapshot = JSON.parse(saved);
-    const oldApp = getApp(); send({ type: 'Move', direction: 'east' });
+    const oldApp = getApp(); await send({ type: 'Move', direction: step[0] });
     ensure(!same(hero().position, sourcePosition), 'Post-save movement failed');
     emit('Menu读取'); await wait(() => getApp() !== oldApp && !getBoot().loading && !getApp().scenes.busy, 'native save menu restore');
     ensure(same(snapshot(), savedSnapshot), 'Native load menu did not restore the exact exploration snapshot');
+    ensure(bag().money===evidence.townEconomy.closingGold && same(bag().equippedIds,evidence.townEconomy.equippedIds) &&
+        hero().actor.weapon==='item.r01.carbine' && hero().actor.armor==='item.r01.vest' && tank().vehicle.armorUpgrade===1 &&
+        tank().vehicle.ammo===evidence.townEconomy.ammunition.after,'Reload did not retain post-bounty purchases and equipment');
+    evidence.menuChecks.push('restored-post-bounty-equipment-and-ledger');
     evidence.menuChecks.push('exact-save-move-load'); mark('save-restored');
-    send({ type: 'Move', direction: 'east' }); emit('Menu保存');
+    await send({ type: 'Move', direction: step[0] }); emit('Menu保存');
     ensure(cc.sys.localStorage.getItem('mmw.cocos.v1.backup') === saved, 'Saving did not retain the previous native slot');
     const beforeBackup = getApp(); emit('Menu备份');
     await wait(() => getApp() !== beforeBackup && !getBoot().loading && !getApp().scenes.busy, 'native backup menu restore');
@@ -447,7 +441,7 @@ async function exercise(expectedWritable, captureImages) {
     const port = nativeExe ? 6086 : 5086, url = await debugUrl(port), call = await connect(url);
     report.debugPort = port;
     await call('Runtime.enable');
-    const result = await call('Runtime.evaluate', { expression: `(${exercise.toString()})(${JSON.stringify(expectedWritable.replace(/\\/g, '/') + '/')},${process.argv.includes('--capture')})`, awaitPromise: true, returnByValue: true });
+    const result = await call('Runtime.evaluate', { expression: `(${exercise.toString()})(${JSON.stringify(expectedWritable.replace(/\\/g, '/') + '/')},${process.argv.includes('--capture')},(${walkFirstChapter.toString()}))`, awaitPromise: true, returnByValue: true });
     if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     report.game = result.result?.value; assert.ok(report.game?.native, 'No actual native game result was returned');
     assert.equal(report.game.engineVersion, '3.8.8', 'The running JSB engine must be Creator 3.8.8');

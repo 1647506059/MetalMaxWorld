@@ -57,13 +57,13 @@ test('first playable resource loader uses nearest filtering and releases all acq
         }}};
         const {loadV1Resources}=load('infrastructure/cocos/V1Resources.ts',{'cc':cc});
         if(fail)await assert.rejects(loadV1Resources(),/load failure/);
-        else{const resources=await loadV1Resources();assert.equal(state.filters,8);assert.equal(state.assets.length,13);resources.dispose();resources.dispose();}
+        else{const resources=await loadV1Resources();assert.equal(state.filters,15);assert.equal(state.assets.length,20);resources.dispose();resources.dispose();}
         assert.ok(state.assets.every(a=>a.refs===0));
     }
 });
 test('first playable atlas import settings preserve pixel sampling and the complete source rectangles',()=>{
     const dir=path.join(__dirname,'../assets/resources/gameplay/v1');
-    for(const name of ['world-atlas','town-atlas','hero-atlas','tank-map-atlas','tank-battle-atlas','monsters-atlas','battle-backgrounds','battle-effects']) {
+    for(const name of ['world-atlas','town-atlas','interior-atlas','hero-atlas','tank-map-atlas','tank-battle-atlas','monsters-atlas','battle-backgrounds','battle-effects']) {
         const png=fs.readFileSync(path.join(dir,name+'.png')),width=png.readUInt32BE(16),height=png.readUInt32BE(20);
         const meta=JSON.parse(fs.readFileSync(path.join(dir,name+'.png.meta'),'utf8'));
         const texture=Object.values(meta.subMetas).find(m=>m.importer==='texture').userData;

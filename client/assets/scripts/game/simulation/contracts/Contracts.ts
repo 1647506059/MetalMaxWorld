@@ -6,13 +6,21 @@ export const HERO = 'actor.protagonist';
 export const TANK = 'vehicle.first';
 export const INVENTORY = 'inventory.party';
 export interface Position extends Spawn { mapId: string; }
+export type EquipmentSlot = 'weapon' | 'armor' | 'mainGun' | 'secondaryGun' | 'engine' | 'control' | 'special';
+export type ChapterCommand =
+    | { type: 'Equipment'; action: 'install20mm' | 'remove20mm' }
+    | { type: 'Equipment'; action: 'equip'; instanceId: string }
+    | { type: 'Equipment'; action: 'unequip'; slot: EquipmentSlot }
+    | { type: 'Equipment'; action: 'name'; name: string }
+    | { type: 'Shop'; objectId: string; offerId: string }
+    | { type: 'UseSupply'; itemId: 'heal' | 'repair' | 'shells' };
 export interface Components {
     identity: { persistentId: string; kind: 'actor' | 'vehicle' | 'inventory' | 'enemy'; templateId: string };
     position: Position;
-    actor: { hp: number; maxHp: number; level: number; drivingTalent: number; footTalent: number; experience?: number };
+    actor: { hp: number; maxHp: number; level: number; drivingTalent: number; footTalent: number; experience?: number; weapon?: string | null; armor?: string | null };
     battleUnit: BattleUnit;
-    vehicle: { sp: number; maxSp: number; mainGun: string; secondaryGun: string | null; special: string | null; chassis: string; engine: string; control: string; ammo: number; specialAmmo?: number };
-    inventory: { items: Array<{ instanceId: string; templateId: string }>; money: number };
+    vehicle: { sp: number; maxSp: number; mainGun: string; secondaryGun: string | null; special: string | null; chassis: string; engine: string; control: string; ammo: number; specialAmmo?: number; name?: string; wear?: number; armorUpgrade?: number };
+    inventory: { items: Array<{ instanceId: string; templateId: string }>; money: number; equippedIds?: Partial<Record<EquipmentSlot, string>>; campPurchases?: Record<string, number> };
     driver: { actorId: string; vehicleId: string; mode: TravelMode };
 }
 export interface MapSession {
@@ -49,6 +57,7 @@ export interface Snapshot {
     battleSequence: number;
 }
 export type PlayerCommand =
+    | ChapterCommand
     | { type: 'Move'; direction: Facing }
     | { type: 'Wait' }
     | { type: 'ChangeTravelMode'; mode: TravelMode }

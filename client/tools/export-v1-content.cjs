@@ -4,6 +4,33 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..'), project = path.dirname(root);
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const interiorFiles = ['Laboratory.tmj', 'AssemblyFloor.tmj'];
+function readInterior(file, contentVersion) {
+    const source = read(path.join(root, 'assets/maps/r01_interiors', file));
+    const properties = object => Object.fromEntries(object.properties.map(p => [p.name, p.value]));
+    const layers = source.layers.filter(l => l.type === 'tilelayer');
+    const { mapId, title } = properties(source);
+    const tile = source.tilewidth;
+    const map = { id: mapId, sceneKey: 'Town_RustRiver', title, width: source.width, height: source.height,
+        tileSize: tile, vehicleFootprint: 2, contentVersion, spawns: {}, portals: [], gates: [], concealedAreas: [], objects: [], encounterZones: [],
+        walk: layers.find(l => l.name === 'Walk').data, drive: layers.find(l => l.name === 'Drive').data };
+    for (const o of source.layers.find(l => l.name === 'Events').objects) {
+        const fields = properties(o);
+        const point = { x: o.x / tile, y: o.y / tile };
+        const bounds = { ...point, width: o.width / tile, height: o.height / tile };
+        if (o.type === 'spawn') map.spawns[o.name] = { ...point, facing: fields.facing };
+        else if (o.type === 'portal') map.portals.push({ ...point, id: o.name, ...fields });
+        else if (o.type === 'gate') map.gates.push({ ...bounds, ...fields });
+        else if (o.type === 'concealed') map.concealedAreas.push({ ...bounds, ...fields });
+        else {
+            if (fields.grantItems) fields.grantItems = fields.grantItems.split(',');
+            map.objects.push({ id: o.name, kind: o.type, ...bounds, ...fields });
+        }
+    }
+    const view = { width: map.width, height: map.height, originX: 0, originY: 0, atlas: 'interior', firstGid: 1,
+        layers: layers.filter(l => l.visible).map(l => ({ name: l.name, data: l.data })) };
+    return { map, view };
+}
 function build() {
     const dir = path.join(root, 'assets/maps/world_r01_streamed');
     const manifest = read(path.join(dir, 'world-manifest.json'));
@@ -43,11 +70,18 @@ function build() {
     const townDir = path.join(root, 'assets/maps/r01_fc');
     const town = read(path.join(townDir, 'r01_town.logic.json'));
     town.vehicleFootprint = 2;
-    town.objects.find(o => o.id === 'facility.r01.father').text = '父亲：平安回来就好。车和补给都给你准备好了。';
+    town.spawns.garage = { x: 10, y: 20, facing: 'south' };
+    town.objects.find(o => o.id === 'facility.r01.father').text = '父亲：平安回来就好。坐下让我看看你的伤。';
     const townView = read(path.join(townDir, 'r01_town.view.json'));
     const tileset = read(path.join(dir, 'overworld_fc.tsj'));
-    return { version: 'r01.playable.1', maps: { r01_world: world, r01_town: town },
-        views: { r01_world: { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers },
+    const interiors = interiorFiles.map(file => readInterior(file, world.contentVersion));
+    world.portals.push({ id: 'portal.r01.revisit_factory', x: 30, y: 32, targetMapId: 'r01_factory',
+        targetSpawnId: 'from_surface', returnSpawnId: 'from_factory', requiresFlag: 'R01_SURFACE' });
+    const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, town, townView);
+    return { version: 'r01.chapter.1', maps: { r01_world: world, r01_town: town, ...field.maps,
+            ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) },
+        views: { ...field.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
+            r01_world: { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers },
             r01_town: { width: town.width, height: town.height, originX: 0, originY: 0,
                 atlas: 'town', firstGid: 1, layers: townView.layers } },
         waterAnimations: tileset.tiles.filter(t => t.animation).map(t => ({ localId: t.id,
@@ -61,6 +95,7 @@ function publish() {
     const files = {
         'world-atlas.png': 'client/assets/maps/world_r01_streamed/overworld_fc.png',
         'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01.png',
+        'interior-atlas.png': 'client/assets/maps/r01_interiors/interior.png',
         'hero-atlas.png': 'art/characters/hero_r01/animation_v02/hero-r01-atlas.png',
         'hero-animations.json': 'art/characters/hero_r01/animation_v02/hero-r01.animations.json',
         'tank-map-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-original-map-atlas.png',
@@ -79,10 +114,14 @@ function publish() {
         files[`battle-${name}.wav`] = `art/battle_r01_v01/battle-${name}.wav`;
     for (const [dest, src] of Object.entries(files)) fs.copyFileSync(path.join(project, src), path.join(output, dest));
     fs.writeFileSync(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
-        world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'overworld_fc', town: 'wasteland_r01' },
+        world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'overworld_fc', town: 'wasteland_r01', interior: 'chapter01_interior' },
+        interiors: interiorFiles.map(file => {
+            const source = 'client/assets/maps/r01_interiors/' + file;
+            return { source, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(project, source))).digest('hex') };
+        }),
         assets: Object.entries(files).map(([file, source]) => ({ file, source,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));
-    console.log(`First playable content: 90 chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height}, latest world/tank/hero, separate town.`);
+    console.log(`Chapter one: ${Object.keys(content.maps).length} maps, 90 overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);
 }
 if (require.main === module) publish();
 module.exports = { build, publish };

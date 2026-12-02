@@ -10,6 +10,12 @@ const { build } = require('../tools/export-v1-content.cjs');
 const send = (w, c) => w.dispatch(w.snapshot().commandSequence + 1, c);
 const component = (w, key, id='actor.protagonist') => w.snapshot().ecs.entities.find(e=>e.components.identity.persistentId===id).components[key];
 const clone = v => JSON.parse(JSON.stringify(v));
+function legacySurfaceStart(maps, seed, mode = 'drive') {
+    const { r01_lab, ...surfaceMaps } = maps;
+    const save = clone(new GameWorld(surfaceMaps, seed).snapshot());
+    save.ecs.entities.find(e => e.components.driver).components.driver.mode = mode;
+    return GameWorld.restore(maps, save);
+}
 function fixture({hp=80,sp=20,ammo=12,secondaryGun=null,special=null,specialAmmo,minSteps=2,chance=1,table='encounter.r01.wilderness',battleSeed=1,encounterSeed}={}) {
     const map = {id:'r01_world',sceneKey:'World_R01',title:'test',width:12,height:12,tileSize:32,contentVersion:'v1.test',
         walk:Array(144).fill(1),drive:Array(144).fill(1),vehicleFootprint:2,
@@ -80,8 +86,7 @@ test('the former protected main road encounters before home, for walkers and tan
     assert.equal(map.safeZones.some(z=>z.reason==='first-home-route'),false);
     const road=content.views.r01_world.layers.find(l=>l.name==='Roads');
     for(const mode of ['walk','drive']) {
-        const w=new GameWorld(content.maps,0x524f31);
-        if(mode==='walk')send(w,{type:'ChangeTravelMode',mode});
+        const w=legacySurfaceStart(content.maps,0x524f31,mode);
         for(let i=0;i<24&&!w.snapshot().battle;i++) {
             const result=send(w,{type:'Move',direction:i%2?'west':'east'});
             assert.ok(result.events.some(e=>e.type==='Moved'));
@@ -101,8 +106,7 @@ test('the former protected main road encounters before home, for walkers and tan
 test('current content encounters in wilderness before reporting home, on foot and in the tank',()=>{
     const content=build(),map=content.maps.r01_world;
     for(const mode of ['walk','drive']) {
-        const w=new GameWorld(content.maps,0x524f31);
-        if(mode==='walk')send(w,{type:'ChangeTravelMode',mode});
+        const w=legacySurfaceStart(content.maps,0x524f31,mode);
         const route=findRoute(map,component(w,'position'),p=>p.x===30&&p.y===44,mode);
         assert.ok(route.length);
         for(const direction of route){send(w,{type:'Move',direction});if(w.snapshot().battle)break;}
@@ -177,7 +181,8 @@ test('vehicle weapons require their own installed slot; secondary fire preserves
 });
 
 test('battle boarding takes a turn, switches armor and weapons, and preserves the parked tank',()=>{
-    const {world:w}=fixture({battleSeed:2000});enter(w);
+    // The ant bites on turn one. The snail's opening shell stance deals no damage.
+    const {world:w}=fixture({battleSeed:2000,encounterSeed:1});enter(w);
     const position=component(w,'position'),sp=component(w,'vehicle','vehicle.first').sp;
     const target=w.snapshot().ecs.entities.find(e=>e.components.battleUnit?.side==='enemy').components.battleUnit.unitId;
     const down=act(w,{type:'ChangeTravelMode',mode:'walk'});assert.equal(down.ok,true);
@@ -274,7 +279,7 @@ test('the starter cannon kills each ordinary early enemy in one shot across dama
     }
 });
 test('latest 90-chunk content supports 2x2 home route, town rest, return and real random encounters',()=>{
-    const content=build(),w=new GameWorld(content.maps,123);let map=content.maps.r01_world;
+    const content=build(),w=legacySurfaceStart(content.maps,123);let map=content.maps.r01_world;
     assert.equal(map.width*map.height,92160);assert.equal(passable(map,{x:-97,y:33},'drive'),false);
     let roadBattles=0;
     const travel=goal=>{const current=content.maps[w.snapshot().map.mapId];for(const direction of findRoute(current,component(w,'position'),goal,component(w,'driver').mode)){
@@ -286,7 +291,14 @@ test('latest 90-chunk content supports 2x2 home route, town rest, return and rea
     send(w,{type:'CommitTransition',transitionId:w.snapshot().pending.id});
     const father=content.maps.r01_town.objects.find(o=>o.id==='facility.r01.father');
     travel(p=>p.x>=father.x-1&&p.x<=father.x+1&&p.y>=father.y-1&&p.y<=father.y+1);
-    send(w,{type:'Interact',objectId:father.id});assert.equal(w.snapshot().flags.R01_HOME,true);assert.equal(component(w,'vehicle','vehicle.first').sp,100);
+    const before=component(w,'vehicle','vehicle.first');
+    send(w,{type:'ChangeTravelMode',mode:'walk'});
+    travel(p=>p.x>=father.x-1&&p.x<=father.x+1&&p.y>=father.y-1&&p.y<=father.y+1);
+    send(w,{type:'Interact',objectId:father.id});assert.equal(w.snapshot().flags.R01_HOME,true);
+    assert.equal(component(w,'vehicle','vehicle.first').sp,before.sp);
+    assert.equal(component(w,'vehicle','vehicle.first').ammo,before.ammo);
+    travel(p=>p.x===component(w,'position','vehicle.first').x&&p.y===component(w,'position','vehicle.first').y);
+    send(w,{type:'ChangeTravelMode',mode:'drive'});
     travel(p=>p.x===20&&p.y===27);send(w,{type:'CommitTransition',transitionId:w.snapshot().pending.id});
     assert.equal(w.snapshot().map.mapId,'r01_world');
     const route=findRoute(map,component(w,'position'),p=>p.x===70&&p.y===42,'drive');
@@ -364,8 +376,11 @@ test('armed enemies can penetrate the tank while ordinary bugs remain dangerous 
         let penetrated=false;
         for(let seed=1;seed<=20;seed++){
             const w=fixture({table,sp:20,battleSeed:seed*2000,encounterSeed:(seed*0x9e3779b9)>>>0}).world;enter(w);
-            const result=act(w,{type:'Defend'});
-            penetrated ||= result.events.some(e=>e.type==='BattleActionResolved'&&e.data.spDamage>0);
+            // The pipe cannon telegraphs on its first turn, then fires.
+            for(let turn=0;turn<2;turn++) {
+                const result=act(w,{type:'Defend'});
+                penetrated ||= result.events.some(e=>e.type==='BattleActionResolved'&&e.data.spDamage>0);
+            }
             assert.equal(component(w,'actor').hp,80,'armor must absorb these small penetrating hits');
         }
         assert.ok(penetrated,table);
