@@ -1,4 +1,4 @@
-import { _decorator, Camera, Color, Component, director, EventKeyboard, game, Game, input, Input, KeyCode, Label, Layers, Node, sys, UITransform } from 'cc';
+import { _decorator, Camera, Color, Component, director, EventKeyboard, EventTouch, game, Game, input, Input, KeyCode, Label, Layers, Node, sys, UITransform } from 'cc';
 import UILoad from '../../../load';
 import { GameApplication } from '../../application/GameApplication';
 import { AppContext } from '../../infrastructure/cocos/AppContext';
@@ -14,7 +14,7 @@ import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import { chapterObjective } from '../../simulation/systems/ChapterSystem';
 import { chapterActions, equipmentSummary } from '../../simulation/ChapterServices';
 import { vehicleName } from '../../simulation/systems/VehicleSystem';
-import { bagSummary, conversationTopics, journeyRecord, nearbyObjects } from '../shared/FieldGuide';
+import { bagSummary, conversationTopics, heldTravelDirection, journeyRecord, nearbyObjects } from '../shared/FieldGuide';
 import { FieldPanel } from './FieldPanel';
 import type { FieldOption } from './FieldPanel';
 
@@ -25,14 +25,17 @@ const SAVE_SLOT = 'mmw.cocos.v1', BACKUP_SLOT = `${SAVE_SLOT}.backup`;
 export class GameBootstrap extends Component {
     private status: Label | null = null;
     private exploration: Node | null = null;
+    private travelAction: Label | null = null;
     private menus: Record<string, Label> = {};
     private message = '';
+    private collision = '';
     private panel!: FieldPanel;
     private objective: Label | null = null;
     private assets: V1Resources | null = null;
     private battleView: BattlePresenter | null = null;
-    private keys: KeyCode[] = [];
-    private touchDirection: Facing | null = null;
+    private held = new Set<KeyCode>();
+    private directionHolds: Array<{source:string|KeyCode;facing:Facing}> = [];
+    private padTouches = new Set<string>();
     private accumulator = 0;
     private off: (() => void) | null = null;
     private ownsApplication = false;
@@ -56,27 +59,40 @@ export class GameBootstrap extends Component {
             label.node.on(Node.EventType.TOUCH_END, action, this); this.menus[name] = label;
         }
         this.exploration = new Node('ExplorationControls'); this.exploration.layer = Layers.Enum.UI_2D; this.node.addChild(this.exploration);
+        const pad: Array<{facing:Facing;area:UITransform}> = [];
         const direction = (text: string, x: number, y: number, facing: Facing): void => {
-            const label = this.label(`Move${facing}`, x, y, 64, 44, 26, this.exploration!); label.string = text;
-            label.node.on(Node.EventType.TOUCH_START, () => {
+            const label = this.label(`Move${facing}`, x, y, 56, 50, 26, this.exploration!); label.string = text;
+            pad.push({facing,area:label.node.getComponent(UITransform)!});
+            const source = (event?:EventTouch) => 'pad.'+(event?.getID() ?? facing);
+            label.node.on(Node.EventType.TOUCH_START, (event?:EventTouch) => {
                 if (!this.canExplore()) return;
-                this.touchDirection = facing; this.accumulator = 0; this.send({ type: 'Move', direction: facing });
+                const id = source(event); this.padTouches.add(id); this.holdDirection(id,facing);
             }, this);
-            const release = (): void => { if (this.touchDirection === facing) this.touchDirection = null; this.accumulator = 0; };
+            label.node.on(Node.EventType.TOUCH_MOVE, (event:EventTouch) => {
+                const id = source(event);
+                if (!this.padTouches.has(id) || !this.canExplore()) return;
+                const button = pad.find(b => b.area.hitTest(event.getLocation(),event.windowId));
+                if (button) this.holdDirection(id,button.facing);
+                else this.releaseDirection(id);
+            }, this);
+            const release = (event?:EventTouch): void => {
+                const id = source(event); this.padTouches.delete(id); this.releaseDirection(id);
+            };
             label.node.on(Node.EventType.TOUCH_END, release, this); label.node.on(Node.EventType.TOUCH_CANCEL, release, this);
         };
-        direction('↑', 545, -205, 'north'); direction('←', 490, -250, 'west');
-        direction('↓', 545, -250, 'south'); direction('→', 600, -250, 'east');
+        direction('↑', 545, -198, 'north'); direction('←', 488, -249, 'west');
+        direction('↓', 545, -249, 'south'); direction('→', 602, -249, 'east');
         for (const [text, x, action] of [['交互 E', -565, () => this.interact()], ['乘降 V', -565, () => this.toggleMode()],
             ['整备 I', 565, () => this.fieldMenu()], ['地图 M', 565, () => this.openMap()]] as Array<[string, number, () => void]>) {
             const label = this.label(text, x, text === '交互 E' || text === '整备 I' ? 220 : 162, 118, 44, 18, this.exploration); label.string = `[${text}]`;
+            if (text === '乘降 V') this.travelAction = label;
             label.node.on(Node.EventType.TOUCH_END, action, this);
         }
         const journal = this.label('Journal',-565,104,118,44,18,this.exploration); journal.string = '[手记 J]';
         journal.node.on(Node.EventType.TOUCH_END, () => this.journal(), this);
         // Register before loading so failed initial resources can also be retried.
         input.on(Input.EventType.KEY_DOWN, this.keyDown, this); input.on(Input.EventType.KEY_UP, this.keyUp, this);
-        game.on(Game.EVENT_HIDE, this.clearKeys, this);
+        game.on(Game.EVENT_HIDE, this.releaseInput, this);
         void this.initialize();
     }
     private async initialize(): Promise<void> {
@@ -111,7 +127,10 @@ export class GameBootstrap extends Component {
         this.off = app.subscribe((snapshot, events) => {
             if (snapshot.battle || snapshot.pending || app.scenes.busy) this.clearKeys();
             events.forEach(event => {
+                if (event.type === 'Blocked') { this.collision = String(event.data.text || ''); return; }
+                if (event.type === 'Moved' || event.type === 'TravelModeChanged') this.collision = '';
                 if (typeof event.data.text !== 'string') return;
+                this.collision = '';
                 this.message = event.data.text;
                 if (event.type === 'Story' && !snapshot.battle && !snapshot.pending) {
                     this.clearKeys();
@@ -139,8 +158,15 @@ export class GameBootstrap extends Component {
         const vehicle = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
         const inventory = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
         this.objective!.string = '当前目标　' + chapterObjective(s);
-        const car = !s.flags.R01_WAKE || s.flags.R01_FIRST_TANK ? '　'+vehicleName(vehicle)+' SP '+vehicle.sp+'/'+vehicle.maxSp+'　主炮 '+vehicle.ammo+'发' : '';
-        this.status.string = `${this.assets.content.maps[s.map.mapId].title}　${hero.driver!.mode === 'drive' ? '驾驶' : '步行'} (${hero.position!.x},${hero.position!.y})　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.loading || app.scenes.busy ? '加载场景中…' : app.scenes.lastError ? `场景加载失败：${app.scenes.lastError}；点击“重试”。` : this.message}\n${encounterStatus(this.assets.content.maps[s.map.mapId], hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}`;
+        const hasTank = !s.flags.R01_WAKE || !!s.flags.R01_FIRST_TANK;
+        const driving = hero.driver!.mode === 'drive';
+        this.travelAction!.node.active = hasTank;
+        this.travelAction!.string = driving ? '[下车 V]' : '[上车 V]';
+        const car = hasTank ? '　'+vehicleName(vehicle)+' SP '+vehicle.sp+'/'+vehicle.maxSp+'　主炮 '+vehicle.ammo+'发' : '';
+        const map = this.assets.content.maps[s.map.mapId];
+        const nearby = nearbyObjects(map,s);
+        const hint = nearby.length ? '　E 调查 · '+nearby[0].label+(nearby.length>1 ? '（附近 '+nearby.length+' 处）' : '') : '';
+        this.status.string = `${map.title}　${driving ? '驾驶' : '步行'} (${hero.position!.x},${hero.position!.y})　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.loading || app.scenes.busy ? '加载场景中…' : app.scenes.lastError ? `场景加载失败：${app.scenes.lastError}；点击“重试”。` : this.collision || this.message}\n${encounterStatus(map, hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}${hint}`;
     }
     private label(name: string, x: number, y: number, width: number, height: number, fontSize: number, parent = this.node): Label {
         const node = new Node(name); node.layer = Layers.Enum.UI_2D; parent.addChild(node); node.setPosition(x, y);
@@ -155,43 +181,57 @@ export class GameBootstrap extends Component {
         return ({ [KeyCode.ARROW_UP]: 'north', [KeyCode.KEY_W]: 'north', [KeyCode.ARROW_RIGHT]: 'east', [KeyCode.KEY_D]: 'east', [KeyCode.ARROW_DOWN]: 'south', [KeyCode.KEY_S]: 'south', [KeyCode.ARROW_LEFT]: 'west', [KeyCode.KEY_A]: 'west' } as Record<number, Facing>)[key];
     }
     private keyDown(event: EventKeyboard): void {
+        const k = event.keyCode;
+        if (this.held.has(k)) return;
+        this.held.add(k);
         if (AppContext.application?.snapshot.battle) {
-            if (this.keys.includes(event.keyCode)) return;
-            const k = event.keyCode;
             if (k >= KeyCode.DIGIT_1 && k <= KeyCode.DIGIT_6) this.battleView?.keyboard(k-KeyCode.DIGIT_1);
             else if (k === KeyCode.ENTER) this.battleView?.keyboard('confirm');
             else if (k === KeyCode.ESCAPE) this.battleView?.keyboard('back');
             else if (k === KeyCode.SPACE) this.battleView?.keyboard('skip');
-            this.keys.push(k);
             return;
         }
         if (this.panel.active) {
-            if (this.panel.enteringName && event.keyCode !== KeyCode.ESCAPE) return;
-            if (this.keys.includes(event.keyCode)) return;
-            this.keys.push(event.keyCode);
-            if ([KeyCode.ESCAPE,KeyCode.KEY_X,KeyCode.KEY_E,KeyCode.ENTER].includes(event.keyCode)) this.panel.close();
-            else if (event.keyCode === KeyCode.ARROW_RIGHT) this.panel.turn(1);
-            else if (event.keyCode === KeyCode.ARROW_LEFT) this.panel.turn(-1);
-            else if (event.keyCode >= KeyCode.DIGIT_1 && event.keyCode <= KeyCode.DIGIT_5) this.panel.choose(event.keyCode-KeyCode.DIGIT_1);
+            if (k === KeyCode.ESCAPE) this.panel.back();
+            else if (this.panel.enteringName) return;
+            else if (k === KeyCode.KEY_X || (k === KeyCode.KEY_M && this.panel.surveying)) this.panel.close();
+            else if (k === KeyCode.KEY_E || k === KeyCode.ENTER) this.panel.confirm();
+            else if (k === KeyCode.ARROW_DOWN || k === KeyCode.KEY_S) this.panel.moveFocus(1);
+            else if (k === KeyCode.ARROW_UP || k === KeyCode.KEY_W) this.panel.moveFocus(-1);
+            else if (k === KeyCode.ARROW_RIGHT || k === KeyCode.KEY_D) this.panel.turn(1);
+            else if (k === KeyCode.ARROW_LEFT || k === KeyCode.KEY_A) this.panel.turn(-1);
+            else if (k >= KeyCode.DIGIT_1 && k <= KeyCode.DIGIT_5) this.panel.choose(k-KeyCode.DIGIT_1);
             return;
         }
-        if (event.keyCode === KeyCode.KEY_R) { void this.retry(); return; }
-        if (!this.canExplore() || this.keys.includes(event.keyCode)) return;
-        this.keys.push(event.keyCode);
-        const direction = this.direction(event.keyCode);
-        if (direction) { this.accumulator = 0; this.send({ type: 'Move', direction }); }
+        if (k === KeyCode.KEY_R) { void this.retry(); return; }
+        if (!this.canExplore()) return;
+        const direction = this.direction(k);
+        if (direction) this.holdDirection(k,direction);
         if (event.keyCode === KeyCode.KEY_E) this.interact();
         if (event.keyCode === KeyCode.KEY_V) this.toggleMode();
         if (event.keyCode === KeyCode.KEY_I) this.fieldMenu();
         if (event.keyCode === KeyCode.KEY_M) this.openMap();
         if (event.keyCode === KeyCode.KEY_J) this.journal();
     }
-    private keyUp(event: EventKeyboard): void { this.keys = this.keys.filter(key => key !== event.keyCode); }
-    private clearKeys(): void { this.keys = []; this.touchDirection = null; this.accumulator = 0; }
+    private holdDirection(source:string|KeyCode, facing:Facing): void {
+        if (this.directionHolds.some(h => h.source === source && h.facing === facing)) return;
+        this.releaseDirection(source);
+        const previous = this.directionHolds[this.directionHolds.length-1];
+        this.directionHolds.push({source,facing});
+        if (previous?.facing === facing) return;
+        this.accumulator = 0; this.send({type:'Move',direction:facing});
+    }
+    private releaseDirection(source:string|KeyCode): void {
+        this.directionHolds = this.directionHolds.filter(h => h.source !== source);
+        if (!this.directionHolds.length) this.accumulator = 0;
+    }
+    private keyUp(event: EventKeyboard): void { this.held.delete(event.keyCode); this.releaseDirection(event.keyCode); }
+    private clearKeys(): void { this.directionHolds = []; this.padTouches.clear(); this.accumulator = 0; this.collision = ''; }
+    private releaseInput(): void { this.held.clear(); this.clearKeys(); }
     private send(command: PlayerCommand): void {
         if (!this.canExplore()) return;
         const result = AppContext.application!.send(command);
-        if (!result.ok) { this.message = result.error || '命令失败'; this.refresh(); }
+        if (!result.ok) { this.collision = ''; this.message = result.error || '命令失败'; this.refresh(); }
     }
     private toggleMode(): void {
         if (!this.canExplore()) return;
@@ -200,6 +240,7 @@ export class GameBootstrap extends Component {
     }
     private interact(): void {
         if (!this.canExplore() || !this.assets) return;
+        this.collision = '';
         const s = AppContext.application!.snapshot;
         const objects = nearbyObjects(this.assets.content.maps[s.map.mapId],s);
         if (!objects.length) { this.message = '附近没有可交互的对象。靠近人物、设施或调查标记后按 E。'; this.refresh(); return; }
@@ -215,7 +256,8 @@ export class GameBootstrap extends Component {
     }
     private openMap(): void {
         if (!this.canExplore() || !this.assets) return;
-        this.clearKeys(); const s = AppContext.application!.snapshot; this.panel.map(this.assets.content.maps[s.map.mapId],s);
+        this.clearKeys(); const s = AppContext.application!.snapshot;
+        this.panel.map(this.assets.content.maps[s.map.mapId],s,this.assets.content.views[s.map.mapId]);
     }
     private journal(): void {
         if (!this.canExplore()) return;
@@ -236,15 +278,17 @@ export class GameBootstrap extends Component {
         if (id) for (const topic of conversationTopics(id,s)) options.unshift({label:topic.label,
             select:() => { this.message=topic.text; this.fieldMenu(id); this.refresh(); }});
         const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
+        const bag = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
         if (!id && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)) options.push({label:'为战车命名', detail:vehicleName(tank.vehicle!), select:() =>
             this.panel.rename(vehicleName(tank.vehicle!),name => {
-                const r = app.send({type:'Equipment',action:'name',name}); if (!r.ok) this.message = r.error || '命名失败';
-                this.fieldMenu(); this.refresh();
+                const r = app.send({type:'Equipment',action:'name',name});
+                if (!r.ok) return r.error || '命名失败';
+                this.fieldMenu(id,true); this.refresh();
             })});
-        const bag = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
+        if (!id) options.push({label:'查看背包', detail:bag.items.length+' 件物品', select:() => this.panel.showBag(bagSummary(s))});
         const body = object ? this.message + (options.length ? '\n持有金钱　'+bag.money+' G' : '')
-            : equipmentSummary(s)+'\n背包　'+bagSummary(s)+(keepPage ? '\n'+this.message : '');
-        this.panel.show(object?.label || '队伍整备',body,options,keepPage);
+            : equipmentSummary(s)+'\n持有金钱　'+bag.money+' G　　背包　'+bag.items.length+' 件';
+        this.panel.show(object?.label || '队伍整备',body,options,keepPage,keepPage && !object ? this.message : '');
     }
     private save(): void {
         this.clearKeys();
@@ -296,15 +340,19 @@ export class GameBootstrap extends Component {
         // Sampling affects input cadence only. Every step still uses the normal command API.
         if (this.panel.active || AppContext.application?.snapshot.battle) return;
         if (!this.canExplore()) { this.clearKeys(); return; }
-        const direction = this.touchDirection || [...this.keys].reverse().map(key => this.direction(key)).find(Boolean);
-        if (!direction) { this.accumulator = 0; return; }
+        if (!this.directionHolds.length) { this.accumulator = 0; return; }
         this.accumulator += Math.min(dt, 0.1);
-        if (this.accumulator >= MAP_MOVE_REPEAT_SECONDS) { this.accumulator -= MAP_MOVE_REPEAT_SECONDS; this.send({ type: 'Move', direction }); }
+        if (this.accumulator >= MAP_MOVE_REPEAT_SECONDS) {
+            this.accumulator -= MAP_MOVE_REPEAT_SECONDS;
+            const s = AppContext.application!.snapshot;
+            const direction = heldTravelDirection(this.assets!.content.maps[s.map.mapId],s,this.directionHolds.map(h => h.facing));
+            if (direction) this.send({type:'Move',direction});
+        }
     }
     onDestroy(): void {
-        this.off?.(); this.clearKeys();
+        this.off?.(); this.releaseInput();
         input.off(Input.EventType.KEY_DOWN, this.keyDown, this); input.off(Input.EventType.KEY_UP, this.keyUp, this);
-        game.off(Game.EVENT_HIDE, this.clearKeys, this);
+        game.off(Game.EVENT_HIDE, this.releaseInput, this);
         if (this.ownsApplication) { AppContext.application?.dispose(); AppContext.application = null; }
         this.assets?.dispose(); this.assets = null;
     }

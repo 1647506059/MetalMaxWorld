@@ -1,13 +1,30 @@
 {
-  "verifiedBeijing": "2026-12-01T18:53:00+08:00",
+  "verifiedBeijing": "2026-12-02T14:19:19+08:00",
   "engine": "Cocos Creator 3.8.8",
   "target": "Windows x64 Debug",
   "testedDistribution": "MetalMaxWorld-Chapter1-Windows-x64.zip",
-  "archiveBytes": 51597310,
-  "archiveSha256": "10679063b6f3269f8578119d62af85d1c59779de79eba118890f772788edf9bc",
-  "executableSha256": "7b5d5b9cb795e53eec4ac1dc246047c1ce4bd2dc690943b39ee804b0b437f489",
+  "archiveBytes": 49881614,
+  "archiveSha256": "bdf06406a77a93dbf470770610443861b7600a209c456ee5ed60a24ac93e7aed",
+  "executableSha256": "b591e366c765a95be5531fe375e8443bb92fed8778f90f8511905bd30b769930",
+  "regionSourceSha256": "15a9c0d4584c4c2aee1db8b4ee0e3e862d143ed8b1c8e62d2eead1dd5b75659e",
+  "compiledRegionSha256": "684152e999a7c744553a862c419d2970820a97e9ec248e6f4afa4c51ff46fa0b",
+  "packageFilesVerified": 2030,
+  "sourceMapTypescriptFilesMatched": 70,
+  "mapAtlasSha256": {
+    "world": "c2bf1eee506458c93217a58206733a1f4da87de87ed7f7af1a28661b64d49d88",
+    "town": "aa3da830e76a88a460a3847918bff8093b9d15610e40348e07eea99c18a52563",
+    "interior": "4676e86af8bbfd1d622da44fbb8167a5a027d348ac5530390a67c61710d8f9d2"
+  },
+  "maps": [
+    "r01_world",
+    "r01_town",
+    "r01_pine",
+    "r01_dune",
+    "r01_lab",
+    "r01_factory"
+  ],
   "loadedInputsMatchExport": true,
-  "unitAndIntegrationTestsPassed": 111,
+  "unitAndIntegrationTestsPassed": 131,
   "jsRuntimeExceptions": 0,
   "nativeErrors": [],
   "checkpoints": [
@@ -26,19 +43,47 @@
     "bad-save-preserved"
   ],
   "nativeInputs": {
-    "ArrowUp": 1,
-    "touch-direction": 401,
+    "KeyI": 3,
+    "ArrowDown": 3,
+    "Enter": 2,
+    "Escape": 1,
+    "KeyX": 1,
+    "ArrowLeft": 1,
+    "ArrowUp": 2,
+    "touch-direction": 404,
     "KeyE": 18,
     "ArrowRight": 1,
-    "ArrowDown": 1,
     "KeyV": 8,
-    "ArrowLeft": 1,
     "menu-selection": 11,
-    "KeyM": 1,
-    "KeyI": 2
+    "KeyM": 1
+  },
+  "fieldInput": {
+    "wall": {
+      "position": {
+        "x": 4,
+        "y": 5,
+        "facing": "north",
+        "mapId": "r01_lab"
+      },
+      "distance": 4,
+      "text": "前方无法通行，请沿道路或通道绕行。"
+    },
+    "slide": {
+      "position": {
+        "x": 5,
+        "y": 5,
+        "facing": "east",
+        "mapId": "r01_lab"
+      },
+      "distance": 5
+    },
+    "restored": true
   },
   "roadEncounters": 6,
   "menuChecks": [
+    "keyboard-bag-return",
+    "held-menu-key-release",
+    "held-turn-at-laboratory-wall",
     "equip-recovered-gun",
     {
       "dialog": "facility.r01.father",
@@ -142,22 +187,22 @@
     "width": 320,
     "height": 288,
     "player": {
+      "id": "actor.protagonist",
       "x": 56,
       "y": 51,
-      "facing": "west",
-      "mapId": "r01_world",
       "name": "当前位置",
+      "role": "player",
       "color": "#ffffff"
     },
     "parked": {
+      "id": "vehicle.first",
       "x": 62,
       "y": 51,
-      "facing": "west",
-      "mapId": "r01_world",
       "name": "停车处",
-      "color": "#88caff"
+      "role": "vehicle",
+      "color": "#75ccff"
     },
-    "legend": "白色 · 当前位置　蓝色 · 战车\n金色 · 地标　红色 · 通缉目标\n\n停车处　(62, 51)\n锈河镇入口　(65, 50)\n回收场支路　(60, 37)\n铆牙 · 本地赏金　(68, 30)\n南岸村落地标　(58, 77)\n徒步废料调查点　(25, 46)\n镇民相遇点　(28, 35)\n北岸回收厂出口　(28, 30)\n第二地区方向 · 东部旧公路　(93, 41)\n南部荒原延伸口　(67, 93)"
+    "legend": "白色 · 当前位置　(56, 51)\n蓝色 · 停车处　(62, 51)"
   },
   "cleanup": {
     "testProcessStopped": true,

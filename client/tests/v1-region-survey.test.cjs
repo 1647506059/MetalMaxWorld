@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { build } = require('../tools/export-v1-content.cjs');
+const { GameWorld } = require('../.logic-build/simulation/GameWorld');
+const { loadPresentation } = require('./helpers/presentation-loader.cjs');
+const { buildRegionSurvey,paintRegionSurvey,surveyCanvas,surveyWindow } = loadPresentation('presentation/shared/RegionSurvey.ts');
+const {maps,views}=build();
+const inside=(r,x,y)=>x>=r.x && x<r.x+r.width && y>=r.y && y<r.y+r.height;
+
+test('the survey takes its road, river, woodland and ridge colors from the authored overworld layers and projects negative coordinates',()=>{
+    const {r01_lab,...legacyMaps}=maps;
+    const map=maps.r01_world, view=views[map.id], snapshot=new GameWorld(legacyMaps).snapshot();
+    const s=buildRegionSurvey(map,snapshot,view);
+    assert.ok(s.bounds.x<0 && s.bounds.y<0 && s.sites.length>20);
+    assert.ok(s.sites.some(m=>m.x<0 && m.y<0));
+    const pixel=(i)=>s.terrain.find(group=>group.rects.some(r=>inside(r,map.originX+i%map.width,map.originY+Math.floor(i/map.width))))?.color;
+    const layers=Object.fromEntries(view.layers.map(layer=>[layer.name,layer.data]));
+    const samples=[['道路 / 桥',i=>layers.Roads[i]!==0],['水域',i=>layers.Ground[i]===view.firstGid+8 && !layers.Roads[i] && !layers.Structures[i]],
+        ['山地',i=>layers.Structures[i]===view.firstGid+46 && !layers.Roads[i]],['林地',i=>layers.Structures[i]===view.firstGid+45 && !layers.Roads[i]]];
+    for (const [key,match] of samples) {
+        const i=layers.Ground.findIndex((_,i)=>match(i)); assert.ok(i>=0,key);
+        assert.equal(pixel(i),s.key.find(k=>k.name===key).color);
+    }
+    const selected=s.sites.find(m=>m.x<0), local=surveyWindow(s,selected);
+    assert.ok(inside(local,selected.x,selected.y) && local.width<s.bounds.width);
+    const player=s.markers.find(m=>m.role==='player'), vehicle=s.markers.find(m=>m.role==='vehicle');
+    assert.equal(player.x,vehicle.x); assert.equal(player.y,vehicle.y);
+    const window=surveyWindow(s,player), bitmap=new Array(surveyCanvas.width*surveyCanvas.height);
+    paintRegionSurvey(s,window,player,(c,x,y,w,h)=>{
+        for(let row=y;row<y+h;row++) bitmap.fill(c,row*surveyCanvas.width+x,row*surveyCanvas.width+x+w);
+    });
+    assert.ok(bitmap.includes(player.color) && bitmap.includes(vehicle.color),'the player and boarded vehicle are legible at their shared point');
+});
+test('unrevealed rooms, vehicle and destinations remain concealed, and local town exits show their actual trigger point',()=>{
+    const snap=new GameWorld(maps).snapshot(), lab=maps.r01_lab;
+    const closed=buildRegionSurvey(lab,snap,views[lab.id]);
+    const room=lab.spawns.tank;
+    assert.ok(!closed.terrain.some(g=>g.rects.some(r=>inside(r,room.x,room.y))));
+    assert.ok(!closed.markers.some(m=>m.role==='vehicle' || m.name==='备用供电'));
+    const opened=buildRegionSurvey(lab,{...snap,flags:{...snap.flags,R01_FALL:true,R01_FIRST_TANK:true}},views[lab.id]);
+    assert.ok(opened.terrain.some(g=>g.rects.some(r=>inside(r,room.x,room.y))));
+    assert.ok(opened.markers.some(m=>m.name==='备用供电'));
+    const factory=maps.r01_factory;
+    const deck=buildRegionSurvey(factory,{...snap,flags:{...snap.flags,R01_FACTORY_OPEN:true}},views[factory.id]);
+    for (const [map,s,x,y] of [[lab,opened,35,18],[factory,deck,16,8]]) {
+        assert.equal(map.drive[y*map.width+x],1);
+        const color=s.terrain.find(g=>g.rects.some(r=>inside(r,x,y)))?.color;
+        assert.equal(color,s.key.find(k=>k.name==='步行区').color,'a single tile at a wall cannot support a 2×2 tank');
+    }
+    for(const id of ['r01_town','r01_pine','r01_dune']) {
+        const map=maps[id], s=buildRegionSurvey(map,snap,views[id]);
+        assert.ok(s.sites.some(m=>m.role==='exit' && m.x===map.portals[0].x && m.y===map.portals[0].y));
+        assert.deepEqual(surveyWindow(s,s.sites[0]),s.bounds);
+    }
+});

@@ -6481,9 +6481,9 @@
           "name": "concealed.r01.hangar",
           "type": "concealed",
           "x": 608,
-          "y": 352,
+          "y": 320,
           "width": 608,
-          "height": 352,
+          "height": 384,
           "rotation": 0,
           "visible": true,
           "properties": [

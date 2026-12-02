@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { build } = require('../tools/export-v1-content.cjs');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { findRoute } = require('../.logic-build/application/Navigation');
-const { passable } = require('../.logic-build/content/definitions/MapDefinition');
+const { passable, portalAt } = require('../.logic-build/content/definitions/MapDefinition');
 const { chapterObjective } = require('../.logic-build/simulation/systems/ChapterSystem');
 const content = build(), maps = content.maps;
 
@@ -27,7 +27,8 @@ function chapterRun(world = new GameWorld(maps, 0x524f31)) {
         send({ type: 'FinishBattle', battleId: snapshot().battle.id });
     };
     const travel = (x,y) => {
-        const route = findRoute(maps[snapshot().map.mapId], hero(), p => p.x === x && p.y === y, part('driver').mode);
+        const map = maps[snapshot().map.mapId], exit = portalAt(map,{x,y});
+        const route = findRoute(map, hero(), p => exit ? portalAt(map,p) === exit : p.x === x && p.y === y, part('driver').mode);
         for (const direction of route) {
             const result = send({ type:'Move', direction });
             assert.ok(result.events.some(e => e.type === 'Moved'), JSON.stringify(result.events));

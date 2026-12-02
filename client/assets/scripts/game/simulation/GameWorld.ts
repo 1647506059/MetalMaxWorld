@@ -1,4 +1,4 @@
-import { contains, passable } from '../content/definitions/MapDefinition';
+import { contains, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
 import { copy, freeze, World } from './ecs/World';
 import type { ReadonlyData } from './ecs/World';
@@ -126,15 +126,11 @@ export class GameWorld {
             const from = this.position();
             const delta = DIRECTIONS[command.direction];
             const to = { ...from, x: from.x + delta.x, y: from.y + delta.y, facing: command.direction };
-            const gate = map.gates?.find(g => !this.state.flags[g.requiresFlag] && contains(g, to));
-            const portal = map.portals.find(p => p.x === to.x && p.y === to.y);
-            const portalLocked = portal && ((portal.requiresFlag && !this.state.flags[portal.requiresFlag])
-                || (portal.requiresMode && portal.requiresMode !== this.mode()));
-            if (gate || portalLocked) {
-                emit('Blocked', { mapId: map.id, x: to.x, y: to.y, distance: 0,
-                    text: gate?.text || portal?.blockedText || '入口还未开放，请先完成当前目标。' });
-            } else if (!passable(map, to, this.mode())) {
-                emit('Blocked', { mapId: map.id, x: to.x, y: to.y, distance: 0 });
+            const portal = portalAt(map,to);
+            const blocked = movementBarrier(map,to,this.mode(),this.state.flags,portal || null);
+            if (blocked) {
+                if (from.facing !== command.direction) this.setPosition({ ...from, facing: command.direction });
+                emit('Blocked', { mapId: map.id, x: to.x, y: to.y, distance: 0, text: blocked.text });
             } else {
                 this.setPosition(to);
                 this.state.map.movedDistance++;
@@ -292,7 +288,7 @@ export class GameWorld {
         validatePosition(p, driver.mode);
         validatePosition(parked, 'drive');
         if (p.mapId !== data.map.mapId || (driver.mode === 'drive' && JSON.stringify(p) !== JSON.stringify(parked))) throw new Error('Inconsistent map/driver positions');
-        Object.entries(data.returnPoints).forEach(([mapId, point]) => { if (mapId !== point.mapId) throw new Error('Return point map mismatch'); validatePosition(point, 'drive'); if (maps[mapId].portals.some(portal => portal.x === point.x && portal.y === point.y)) throw new Error('Return point overlaps portal'); });
+        Object.entries(data.returnPoints).forEach(([mapId, point]) => { if (mapId !== point.mapId) throw new Error('Return point map mismatch'); validatePosition(point, 'drive'); if (portalAt(maps[mapId],point)) throw new Error('Return point overlaps portal'); });
         const inventory = world.ecs.get(world.entity(INVENTORY), 'inventory');
         if (!Number.isSafeInteger(inventory.money) || inventory.money < 0 || !Array.isArray(inventory.items) || !inventory.items.every(item => typeof item.instanceId === 'string' && item.instanceId.length > 0 && typeof item.templateId === 'string' && item.templateId.length > 0) || new Set(inventory.items.map(item => item.instanceId)).size !== inventory.items.length) throw new Error('Invalid inventory');
         validateEquipmentSave(actor, vehicle, inventory, data.flags);

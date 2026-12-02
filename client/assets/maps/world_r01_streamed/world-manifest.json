@@ -203,13 +203,13 @@
       "chunk_1_0.tmj": "ec9abb4ab73b3e31bf0f03f22e9aeca0a6da7235e8dc44a556bf77f201f342b9",
       "chunk_2_0.tmj": "9d2a5853475380599aa9a9c0e9d095d5010ed85b0008634e99d14fba281c8de8",
       "chunk_0_1.tmj": "b7a7a1a6c9c6b21b027367383c72539ce60a3c581dd18da67277eb3c3a69d5db",
-      "chunk_1_1.tmj": "0f0df2954b3c8eb408a31d822feb257ce023a3261b477191432b5fab48988e63",
+      "chunk_1_1.tmj": "15c3ff23edfa831b6f795abc42267b23fca31dc2cfa3d6020759ccea4af84ab6",
       "chunk_2_1.tmj": "f86ece41f805bb575ea934782f564dc839584ea35e7b1839e2145156dc9937b4",
       "chunk_0_2.tmj": "2c0ac990c07ed97fefc75e8e9270f1c26102f5da3216ba81918e79d538569039",
       "chunk_1_2.tmj": "28677f85be92986f594d5639cd73043c1deb4efc5c0a5cabcbb6941db86a9241",
       "chunk_2_2.tmj": "8fba3fdb84c5e00aa0f0ce376725dcd2379fa29cc40834068b211a37cfb603b5"
     },
-    "preservation": "All nine original TMJ sources, original coordinates, first-home route, events and original collar preserved byte-for-byte.",
+    "preservation": "The original nine TMJ sources retain their recorded baselines, including the documented factory approach revision.",
     "sourceMetadataMaintenance": {
       "reason": "Removed unused terrain_fc and village_forest tileset declarations; preserved all tile layers, object data, coordinates and GIDs.",
       "previousOriginalChunkSha256": {
@@ -226,7 +226,28 @@
       "contentUnchanged": true
     },
     "removedBackup": "art/world_r01_streamed/history/before-area10-20261027-160043.zip",
-    "backupRemoved": true
+    "backupRemoved": true,
+    "chapterOneFactoryApproach": {
+      "source": "chunk_1_1.tmj",
+      "previousSha256": "0f0df2954b3c8eb408a31d822feb257ce023a3261b477191432b5fab48988e63",
+      "changes": [
+        {
+          "x": 33,
+          "y": 34,
+          "layer": "Structures",
+          "before": 2149,
+          "after": 0
+        },
+        {
+          "x": 34,
+          "y": 34,
+          "layer": "Structures",
+          "before": 2095,
+          "after": 2104
+        }
+      ],
+      "reason": "Provide clearance for the 2x2 vehicle at the east lane of the factory ramp and close the adjacent mountain edge."
+    }
   },
   "forestTraversal": {
     "smallGroves": [
@@ -812,7 +833,7 @@
       "originY": 32,
       "file": "chunk_0_1.json",
       "tmx": "chunk_0_1.tmx",
-      "sha256": "9f8d7d5fba0e36b7d332e49c1c371451cd09c99d5ee5f738cdf25c996fc43d9c"
+      "sha256": "4309ca52d9aa588c0fca77b77da1f24f8b38ebb6fbc8a9a73112aa0d18fd45b4"
     },
     {
       "key": "1,1",
@@ -823,7 +844,7 @@
       "originY": 32,
       "file": "chunk_1_1.json",
       "tmx": "chunk_1_1.tmx",
-      "sha256": "e48f91ab40da1287d2c28f44a7c3dd15331b9a0f5704e3f519fdc8da46fbd484"
+      "sha256": "4a50d66f770c2809a26c278b746e99f2447159888ef3d39d7fe13ff1331ac913"
     },
     {
       "key": "2,1",

@@ -177,6 +177,47 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         throw Error('Visible menu option missing: '+text);
     };
     const selectOption = text => { findOption(text).emit(cc.Node.EventType.TOUCH_END); count('menu-selection'); };
+    const checkFieldInput = async () => {
+        const start=snapshot(), original=getApp();
+        emit('Menu保存');
+        await tap('KeyI',73);
+        ensure(labelText(panel(),'PanelTitle')==='队伍整备','I did not open the equipment menu');
+        const slot=Number(findOption('查看背包').name.slice('FieldOption'.length));
+        for(let n=0;n<slot;n++)await tap('ArrowDown',40);
+        await tap('Enter',13);
+        ensure(labelText(panel(),'PanelTitle')==='随身背包','Menu cursor did not open the highlighted bag');
+        await tap('Escape',27); await tap('Enter',13);
+        ensure(labelText(panel(),'PanelTitle')==='随身背包','Returning from the bag lost the equipment selection');
+        const up={code:'ArrowUp',keyCode:38,windowId:0},right={code:'ArrowRight',keyCode:39,windowId:0};
+        jsb.onKeyDown(up);
+        try {
+            await nextFrame(); await tap('KeyX',88); jsb.onKeyDown(up);
+            for(let i=0;i<24;i++)await nextFrame();
+            ensure(!panel() && same(snapshot(),start),'Closing the panel turned a held menu key into a map step');
+        } finally { jsb.onKeyUp(up); await nextFrame(); }
+        // West and north from the awakening cot is a wall with a clear eastward passage.
+        await tap('ArrowLeft',37); await tap('ArrowUp',38); await tap('ArrowUp',38);
+        ensure(hero().position.x===3 && hero().position.y===5,'Laboratory wall approach failed');
+        let wall, slide;
+        const off=original.subscribe((s,events)=>{
+            for(const e of events) {
+                if(e.type==='Blocked' && !wall) wall={position:{...hero(s).position},distance:s.map.movedDistance,text:e.data.text};
+                if(e.type==='Moved' && wall && !slide) slide={position:{...hero(s).position},distance:s.map.movedDistance};
+            }
+        });
+        try {
+            jsb.onKeyDown(right); jsb.onKeyDown(up);
+            await wait(()=>!!slide,'held directions at the laboratory wall',200);
+        } finally { jsb.onKeyUp(up); jsb.onKeyUp(right); off(); await nextFrame(); }
+        ensure(wall.position.x===4 && wall.position.y===5 && wall.position.facing==='north' && wall.text.includes('无法通行'),
+            'The blocked first step did not turn toward the laboratory wall or explain the terrain');
+        ensure(slide.position.x===5 && slide.position.y===5 && slide.position.facing==='east' && slide.distance===wall.distance+1,
+            'Holding both directions at the wall did not take exactly one legal eastward step');
+        emit('Menu读取'); await wait(()=>getApp()!==original && !getBoot().loading && !getApp().scenes.busy,'restore awakening after input check');
+        ensure(same(snapshot(),start),'Field input check did not restore the original chapter state');
+        evidence.fieldInput={wall,slide,restored:true};
+        evidence.menuChecks.push('keyboard-bag-return','held-menu-key-release','held-turn-at-laboratory-wall');
+    };
     const directionKeys = {north:['ArrowUp',38],east:['ArrowRight',39],south:['ArrowDown',40],west:['ArrowLeft',37]};
     const send = async command => {
         if (command.type !== 'Shop') closeField();
@@ -240,6 +281,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         mark(name);
         console.info('[chapter-verify] ' + name);
         await capture(name);
+        if(name==='laboratory-awakening')await checkFieldInput();
     };
     const install = async () => {
         closeField();
@@ -376,7 +418,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     const town = boot.assets.content.maps.r01_town;
     const step = [['east',1,0],['west',-1,0],['north',0,-1],['south',0,1]].find(([,dx,dy]) => {
         const p = { x: sourcePosition.x + dx, y: sourcePosition.y + dy };
-        return geometry.passable(town, p, 'walk') && !town.portals.some(portal => portal.x === p.x && portal.y === p.y);
+        return geometry.passable(town, p, 'walk') && !geometry.portalAt(town,p);
     });
     ensure(step, 'No reachable save/load walk cell');
     emit('Menu保存'); const saved = cc.sys.localStorage.getItem('mmw.cocos.v1'), savedSnapshot = JSON.parse(saved);

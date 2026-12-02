@@ -2,23 +2,31 @@ import { BlockInputEvents, Color, EditBox, Graphics, Label, Layers, Node, UITran
 import type { MapDefinition } from '../../content/definitions/MapDefinition';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
-import { fieldMarkers } from '../shared/FieldGuide';
+import type { FieldMarker } from '../shared/FieldGuide';
+import type { MapView } from '../../content/definitions/V1Content';
+import { buildRegionSurvey, paintRegionSurvey, surveyCanvas, surveyHeading, surveyPageSize, surveyWindow } from '../shared/RegionSurvey';
 
 export interface FieldOption { label: string; detail?: string; enabled?: boolean; select(): void; }
 const ink = (hex: string) => new Color().fromHEX(hex);
+const PAGE_SIZE = 5;
 export class FieldPanel {
     private root: Node | null = null;
     private options: FieldOption[] = [];
     private page = 0;
     private pageCount = 1;
     private redraw: (() => void) | null = null;
+    private returnToMenu: (() => void) | null = null;
+    private focus = 0;
+    private rows: Graphics[] = [];
+    private focusChanged: (() => void) | null = null;
     private editing = false;
     constructor(private parent: Node) {}
     get active(): boolean { return !!this.root; }
     get enteringName(): boolean { return this.editing; }
+    get surveying(): boolean { return this.focusChanged !== null; }
     close(): void {
         if (this.root) { this.root.active = false; this.root.destroy(); this.root = null; }
-        this.redraw = null; this.editing = false;
+        this.options = []; this.rows = []; this.redraw = null; this.returnToMenu = null; this.focusChanged = null; this.editing = false;
     }
     private node(parent: Node, name: string, x: number, y: number, w: number, h: number): Node {
         const n = new Node(name); n.layer = Layers.Enum.UI_2D; parent.addChild(n); n.setPosition(x,y);
@@ -30,8 +38,9 @@ export class FieldPanel {
         l.overflow = Label.Overflow.CLAMP; l.color = ink(color); return l;
     }
     private button(name: string, value: string, x: number, y: number, w: number, enabled: boolean, click: () => void): void {
-        const l = this.label(this.root!,name,value,x,y,w,38,18,enabled ? '#ffdc91' : '#99a397');
-        l.node.on(Node.EventType.TOUCH_END, () => { if (enabled && this.root) click(); });
+        const owner = this.root!;
+        const l = this.label(owner,name,value,x,y,w,40,18,enabled ? '#ffdc91' : '#99a397');
+        l.node.on(Node.EventType.TOUCH_END, () => { if (enabled && this.root === owner) click(); });
     }
     private frame(title: string): Node {
         this.close();
@@ -46,68 +55,171 @@ export class FieldPanel {
         this.button('FieldClose','关闭  X',402,226,108,true,() => this.close());
         return n;
     }
-    show(title: string, body: string, options: FieldOption[] = [], keepPage = false): void {
-        if (!keepPage) this.page = 0;
+    show(title: string, body: string, options: FieldOption[] = [], keepPage = false, notice = ''): void {
+        if (!keepPage) { this.page = 0; this.focus = 0; }
         const n = this.frame(title);
-        this.pageCount = Math.max(1, Math.ceil(options.length / 5)); this.page = Math.min(this.page,this.pageCount-1);
-        this.label(n,'PanelBody',body,0,options.length ? 110 : 0,892,options.length ? 157 : 365,options.length ? 16 : 19);
-        this.options = options.slice(this.page*5,this.page*5+5);
+        this.pageCount = Math.max(1, Math.ceil(options.length / PAGE_SIZE)); this.page = Math.min(this.page,this.pageCount-1);
+        const bodyLabel = this.label(n,'PanelBody',body,0,options.length ? 116 : 2,892,options.length ? 142 : 365,options.length ? 18 : 20);
+        bodyLabel.verticalAlign = options.length ? 0 : 1;
+        this.options = options.slice(this.page*PAGE_SIZE,(this.page+1)*PAGE_SIZE);
+        this.focus = Math.min(this.focus,Math.max(0,this.options.length-1));
         this.options.forEach((o,i) => {
-            const y = 14-i*47;
-            this.button('FieldOption'+i,(i+1)+'　'+o.label,-266,y,356,o.enabled!==false,o.select);
-            const detail = this.label(n,'FieldDetail'+i,o.detail || '',184,y,514,48,15,'#c3cfc2');
-            detail.node.on(Node.EventType.TOUCH_END,() => { if (o.enabled !== false) o.select(); });
+            const y = 18-i*45, row = this.node(n,'FieldRow'+i,0,y,902,44);
+            this.rows.push(row.addComponent(Graphics));
+            const action = () => { if (this.root === n) this.choose(i); };
+            row.on(Node.EventType.TOUCH_END,action);
+            const option = this.label(n,'FieldOption'+i,(i+1)+'　'+o.label,-273,y,328,42,18,o.enabled === false ? '#b5bdb0' : '#ffdc91');
+            const detail = this.label(n,'FieldDetail'+i,o.detail || '',174,y,545,44,16,'#c3cfc2');
+            detail.lineHeight = 21;
+            option.node.on(Node.EventType.TOUCH_END,action);
+            detail.node.on(Node.EventType.TOUCH_END,action);
         });
+        this.paintFocus();
         if (!options.length) this.button('FieldContinue','继续　E',-350,-206,180,true,() => this.close());
+        else this.label(n,'FieldHelp',notice || '↑↓ 选择　E / Enter 确认　1–5 直选',0,-197,890,26,15,notice ? '#ffdc91' : '#bdc8bc');
         if (this.pageCount > 1) {
-            this.button('PrevPage','◀ 上一页',-354,-224,164,this.page>0,() => this.turn(-1));
-            this.label(n,'Page',(this.page+1)+' / '+this.pageCount,0,-224,90,32,15);
-            this.button('NextPage','下一页 ▶',360,-224,148,this.page+1<this.pageCount,() => this.turn(1));
+            this.button('PrevPage','← 上一页',-354,-233,164,this.page>0,() => this.turn(-1));
+            this.label(n,'Page',(this.page+1)+' / '+this.pageCount,0,-233,90,32,16);
+            this.button('NextPage','下一页 →',360,-233,148,this.page+1<this.pageCount,() => this.turn(1));
         }
-        this.redraw = () => this.show(title,body,options,true);
+        this.redraw = () => this.show(title,body,options,true,notice);
     }
-    choose(index: number): void { const option = this.options[index]; if (option && option.enabled !== false) option.select(); }
+    private paintFocus(): void {
+        this.rows.forEach((g,i) => {
+            g.clear();
+            g.fillColor = ink(i === this.focus ? '#374a40' : i % 2 ? '#1e302c' : '#243631');
+            g.rect(-451,-21,902,42); g.fill();
+            if (i === this.focus) { g.fillColor = ink('#ffdc91'); g.rect(-451,-21,4,42); g.fill(); }
+        });
+        this.focusChanged?.();
+    }
+    moveFocus(by: number): void {
+        if (!this.options.length) return;
+        this.focus = (this.focus+by+this.options.length)%this.options.length; this.paintFocus();
+    }
+    choose(index: number): void {
+        const option = this.options[index];
+        if (!option) return;
+        this.focus = index; this.paintFocus();
+        if (option.enabled !== false) option.select();
+    }
+    confirm(): void {
+        if (this.options.length) this.choose(this.focus);
+        else this.back();
+    }
+    back(): void {
+        if (this.returnToMenu) this.returnToMenu();
+        else this.close();
+    }
+    private menuBookmark(): () => void {
+        const redraw = this.redraw, page = this.page, focus = this.focus;
+        return () => {
+            if (!redraw) { this.close(); return; }
+            this.page = page; this.focus = focus; redraw();
+        };
+    }
+    showBag(body: string): void {
+        const back = this.menuBookmark(), n = this.frame('随身背包');
+        this.returnToMenu = back;
+        this.label(n,'PanelBody',body,0,0,892,350,20);
+        this.button('FieldContinue','返回整备　E / Esc',-299,-206,300,true,back);
+    }
     turn(by: number): void {
         if (!this.redraw) return;
-        this.page = Math.max(0,Math.min(this.pageCount-1,this.page+by)); this.redraw();
+        const target = Math.max(0,Math.min(this.pageCount-1,this.page+by));
+        if (target !== this.page) { this.page = target; this.focus = 0; this.redraw(); }
     }
-    rename(current: string, submit: (name: string) => void): void {
-        this.options = []; const n = this.frame('为战车命名'); this.editing = true;
-        this.label(n,'RenameHint','点选车名输入，完成后确认。',0,140,890,60,18);
+    rename(current: string, submit: (name: string) => void | string): void {
+        const back = this.menuBookmark(), n = this.frame('为战车命名');
+        this.returnToMenu = back; this.editing = true;
+        const hint = this.label(n,'RenameHint','点选输入框，输入 1 至 8 个字后确认。',0,140,890,60,18);
         const box = this.node(n,'VehicleNameInput',0,56,580,58).addComponent(EditBox);
         box.textLabel = this.label(box.node,'Text',current,0,0,560,56,22);
         box.placeholderLabel = this.label(box.node,'Placeholder','输入车名',0,0,560,56,20);
-        box.maxLength = 12; box.string = current;
-        box.node.on(EditBox.EventType.EDITING_RETURN,() => submit(box.string));
-        this.button('ConfirmName','确认车名',0,-50,140,true,() => submit(box.string));
+        box.maxLength = 16; box.string = current;
+        const confirm = () => {
+            if (this.root !== n) return;
+            const error = submit(box.string);
+            if (error) hint.string = error;
+        };
+        box.node.on(EditBox.EventType.EDITING_RETURN,confirm);
+        this.button('ConfirmName','确认车名',0,-50,140,true,confirm);
+        this.button('FieldBack','返回整备　Esc',-324,-206,244,true,back);
     }
-    map(map: MapDefinition, s: ReadonlyData<Snapshot>): void {
-        this.options = []; const n = this.frame(map.title + '　地区地图');
-        const g = this.node(n,'MapSurvey',-175,-16,550,400).addComponent(Graphics);
-        const scale = Math.min(528/map.width,380/map.height);
-        const left = -map.width*scale/2, top = map.height*scale/2;
-        // Draw horizontal runs to keep the full 320 × 288 region inexpensive to open.
-        for (let y=0; y<map.height; y++) {
-            for (let x=0; x<map.width;) {
-                const i = y*map.width+x, value = map.drive[i] ? 2 : map.walk[i] ? 1 : 0;
-                let end = x+1;
-                while (end < map.width && (map.drive[y*map.width+end] ? 2 : map.walk[y*map.width+end] ? 1 : 0) === value) end++;
-                g.fillColor = ink(['#162523','#54715a','#91a777'][value]);
-                g.rect(left+x*scale,top-(y+1)*scale,(end-x)*scale,scale+.05); g.fill(); x=end;
-            }
+    map(map:MapDefinition, s:ReadonlyData<Snapshot>, view:MapView):void {
+        const survey=buildRegionSurvey(map,s,view);
+        const n=this.frame(map.title+'　'+surveyHeading(view.atlas));
+        this.page=0; this.focus=0; this.pageCount=Math.max(1,Math.ceil(survey.sites.length/surveyPageSize));
+        const graph=this.node(n,'MapSurvey',-175,-9,surveyCanvas.width,surveyCanvas.height).addComponent(Graphics);
+        const scope=this.label(n,'MapScope','',-200,173,488,29,16,'#e1c78d');
+        this.label(n,'MapNorth','↑ 北',65,173,54,29,16,'#c4d4c7');
+        this.label(n,'MapLegend',survey.positionText,278,135,320,76,17);
+        this.label(n,'MapListTitle','地标目录 · 由近及远',278,76,320,30,17,'#ddc48b');
+        const rows: Array<Label> = [], coords:Array<Label> = [];
+        for (let i=0; i<surveyPageSize; i++) {
+            const y=35-i*41;
+            const row=this.label(n,'MapSite'+i,'',215,y,202,39,17);
+            const pos=this.label(n,'MapCoordinates'+i,'',377,y,112,39,15,'#b8c7b9');
+            row.node.on(Node.EventType.TOUCH_END,()=>{if (this.root===n) this.choose(i);});
+            pos.node.on(Node.EventType.TOUCH_END,()=>{if (this.root===n) this.choose(i);});
+            rows.push(row); coords.push(pos);
         }
-        const marks = fieldMarkers(map,s), ox = map.originX || 0, oy = map.originY || 0;
-        for (const area of map.concealedAreas || []) {
-            if (s.flags[area.requiresFlag]) continue;
-            g.fillColor = ink('#162523');
-            g.rect(left+(area.x-ox)*scale,top-(area.y-oy+area.height)*scale,area.width*scale,area.height*scale); g.fill();
+        const page=this.label(n,'MapPage','',287,-151,68,30,15,'#b8c7b9');
+        if (this.pageCount>1) {
+            this.button('PrevPage','◀ 上一页',179,-151,126,true,()=>this.turn(-1));
+            this.button('NextPage','下一页 ▶',393,-151,126,true,()=>this.turn(1));
         }
-        for (const m of marks) {
-            const size = m.name === '当前位置' ? 7 : 4;
-            g.fillColor = ink(m.color); g.rect(left+(m.x-ox+.5)*scale-size/2,top-(m.y-oy+.5)*scale-size/2,size,size); g.fill();
+        const player=survey.markers.find(m=>m.role==='player'), vehicle=survey.markers.find(m=>m.role==='vehicle');
+        let selected:FieldMarker|undefined;
+        const locate=(mark?:FieldMarker)=>{ selected=mark; draw(); list(); };
+        const actions:Array<{label:Label;mark?:FieldMarker;name:string}>=[];
+        const control=(id:string,name:string,x:number,w:number,mark?:FieldMarker)=>{
+            const label=this.label(n,id,name,x,-202,w,40,17,'#ffdc91');
+            label.node.on(Node.EventType.TOUCH_END,()=>{ if (this.root===n) locate(mark); });
+            actions.push({label,mark,name});
+        };
+        control('MapOverview','全图',-397,96);
+        if (player) control('MapLocateHero','定位自己',-260,140,player);
+        if (vehicle) control('MapLocateVehicle','定位战车',-95,145,vehicle);
+        this.label(n,'MapControls','↑↓ 选择　E 定位　←→ 翻页',280,-202,322,31,15,'#c3cfc2');
+        this.label(n,'MapPinKey','青绿 · 出口　红色 · 强敌',280,-231,322,28,15,'#c3cfc2');
+
+        const key=this.node(n,'MapTerrainKey',0,-231,915,25).addComponent(Graphics);
+        let keyX=-443;
+        for (const item of survey.key) {
+            key.fillColor=ink(item.color); key.rect(keyX,-5,10,10); key.fill(); keyX+=18;
+            const w=item.name.length*16+8;
+            this.label(n,'MapKey'+keyX,item.name,keyX+w/2,-231,w,28,15,'#c4d4c7'); keyX+=w+12;
         }
-        const p = marks[marks.length-1];
-        const nearest = marks.filter(m => m.name !== '当前位置').sort((a,b) => Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,10);
-        this.label(n,'MapLegend','白色 · 当前位置　蓝色 · 战车\n金色 · 地标　红色 · 通缉目标\n\n'+nearest.map(m => m.name+'　('+m.x+', '+m.y+')').join('\n'),285,-15,315,396,16);
+        const draw=()=>{
+            scope.string=selected ? selected.name+'　('+selected.x+', '+selected.y+')' : '全图　'+map.width+' × '+map.height;
+            graph.clear();
+            let last='', count=0;
+            paintRegionSurvey(survey,surveyWindow(survey,selected),selected,(color,x,y,w,h)=>{
+                if (color!==last || count>=128) {
+                    if (count) graph.fill();
+                    graph.fillColor=ink(color); last=color; count=0;
+                }
+                graph.rect(x-surveyCanvas.width/2,surveyCanvas.height/2-y-h,w,h); count++;
+            });
+            if (count) graph.fill();
+        };
+        const list=()=>{
+            const sites=survey.sites.slice(this.page*surveyPageSize,(this.page+1)*surveyPageSize);
+            this.options=sites.map(m=>({label:m.name,select:()=>locate(m)}));
+            actions.forEach((action,j)=>{
+                const index=sites.length+j;
+                action.label.string=(this.focus===index ? '▶ ' : index<5 ? (index+1)+' ' : '')+action.name;
+                this.options.push({label:action.name,select:()=>locate(action.mark)});
+            });
+            rows.forEach((row,i)=>{
+                const mark=sites[i]; row.node.active=coords[i].node.active=!!mark;
+                if (!mark) return;
+                row.string=(this.focus===i ? '▶ ' : (i+1)+' ')+mark.name;
+                row.color=ink(mark.color); coords[i].string='('+mark.x+', '+mark.y+')';
+            });
+            page.string=this.pageCount>1 ? (this.page+1)+' / '+this.pageCount : '';
+        };
+        this.redraw=list; this.focusChanged=list; draw(); list();
     }
 }

@@ -7,6 +7,8 @@ export interface Bounds extends Point { width: number; height: number; }
 export interface SafeZone extends Bounds { id?: string; reason?: string; excludeRandomEncounters: boolean; }
 export interface Portal extends Point {
     id: string;
+    /** Optional walk-in area around the landmark coordinate, for multi-lane town gates. */
+    trigger?: Bounds;
     targetMapId: string;
     targetSpawnId: string;
     returnSpawnId: string;
@@ -66,6 +68,9 @@ export function isEncounterSafe(map: MapDefinition, p: Point): boolean {
 export function contains(bounds: Bounds, p: Point): boolean {
     return p.x >= bounds.x && p.y >= bounds.y && p.x < bounds.x + bounds.width && p.y < bounds.y + bounds.height;
 }
+export function portalAt(map: MapDefinition, point: Point): Portal | undefined {
+    return map.portals.find(portal => (portal.x === point.x && portal.y === point.y) || (portal.trigger && contains(portal.trigger,point)));
+}
 export function passable(map: MapDefinition, p: Point, mode: TravelMode): boolean {
     if (!Number.isInteger(p.x) || !Number.isInteger(p.y)) return false;
     const x = p.x - (map.originX || 0), y = p.y - (map.originY || 0);
@@ -75,4 +80,21 @@ export function passable(map: MapDefinition, p: Point, mode: TravelMode): boolea
         if (map[mode][(y + dy) * map.width + x + dx] !== 1) return false;
     }
     return true;
+}
+export function movementBarrier(map:MapDefinition, p:Point, mode:TravelMode, flags:Readonly<Record<string,boolean>>,
+    portal:Portal|null = portalAt(map,p) || null): {kind:'entry'|'terrain';text:string} | undefined {
+    const size = mode === 'drive' ? map.vehicleFootprint || 1 : 1;
+    const gate = map.gates?.find(g => !flags[g.requiresFlag] && p.x < g.x+g.width && p.x+size > g.x &&
+        p.y < g.y+g.height && p.y+size > g.y);
+    if (gate) return {kind:'entry', text:gate.text};
+    if (portal && ((portal.requiresFlag && !flags[portal.requiresFlag]) || (portal.requiresMode && portal.requiresMode !== mode)))
+        return {kind:'entry', text:portal.blockedText || '入口还未开放，请先完成当前目标。'};
+    if (passable(map,p,mode)) return;
+    if (mode === 'drive' && passable(map,p,'walk')) {
+        const index = (p.y-(map.originY || 0))*map.width+p.x-(map.originX || 0);
+        const text = !map.drive[index] ? '前方只能步行。按 V 下车后可以通过。'
+            : '前方空间不足，战车需要 '+size+'×'+size+' 格。请沿宽路行驶，或按 V 下车。';
+        return {kind:'terrain',text};
+    }
+    return {kind:'terrain',text:'前方无法通行，请沿道路或通道绕行。'};
 }

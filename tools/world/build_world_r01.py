@@ -450,6 +450,15 @@ def verify():
                 continue
             swap=tile.get('backgroundPaletteSwap')
             native=Image.new('RGBA',(16,16));native.putdata([colors[swap['to'] if swap and p==swap['from'] else p] for p in original['tiles'][tile['originalTileId']]])
+            if tile['name'].startswith('town_'):
+                import restyle_world_fc as fc_art
+                assert tile.get('backgroundMask')=='outside-black-outline'
+                assert hashlib.sha256(native.tobytes()).hexdigest()==tile['sourceNativeRgbaSha256']
+                original_pixels=native
+                native=fc_art.town_foreground(original_pixels)
+                opaque=sum(p[3]==255 for p in native.getdata())
+                assert opaque=={0:0,26:0,392:227,443:256,566:179}[tile['originalTileId']],tile['name']
+                assert all(p==(0,0,0,0) or p==old for p,old in zip(native.getdata(),original_pixels.getdata())),tile['name']
             assert hashlib.sha256(native.tobytes()).hexdigest()==tile['nativeRgbaSha256']
             assert native.resize((32,32),Image.Resampling.NEAREST).tobytes()==atlas.crop((x,y,x+32,y+32)).tobytes(),'Original art pixels changed: '+tile['name']
         custom=sum(t.get('authorship')=='project-original' for t in trace);animated=sum(bool(t.get('animationSource')) for t in trace)

@@ -3,7 +3,7 @@
   "commit": "21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359",
   "upstreamDataCredit": "AFoolLove/MetalMaxRe",
   "originalArt": "Crea-Tech / Data East, Metal Max (FC, 1991)",
-  "processing": "Original 16x16 pixels, integer 2x nearest scaling, 1px padding. Mountain backgrounds explicitly swap the grass/sand palette entry to match the underlying terrain; mountain artwork is retained. No AI redraw.",
+  "processing": "Original 16x16 pixels, integer 2x nearest scaling, 1px padding. Mountain backgrounds explicitly swap the grass/sand palette entry to match the underlying terrain; mountain artwork is retained. No AI redraw. Town building overlays make terrain outside the original black outlines transparent so the authored ground and road show through.",
   "tiles": [
     {
       "name": "grass_0",
@@ -459,73 +459,97 @@
       "name": "town_0_0",
       "gid": 2124,
       "originalTileId": 26,
-      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
     },
     {
       "name": "town_1_0",
       "gid": 2125,
       "originalTileId": 392,
-      "nativeRgbaSha256": "33b6fa71b770b1ae90aea08839de522fd31fd029955b7703868261eb09e19dbe"
+      "nativeRgbaSha256": "10e7dedd1153c78f34cbea40069297646eb9392170bf7aed6570ba2180400715",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "33b6fa71b770b1ae90aea08839de522fd31fd029955b7703868261eb09e19dbe"
     },
     {
       "name": "town_2_0",
       "gid": 2126,
       "originalTileId": 26,
-      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
     },
     {
       "name": "town_3_0",
       "gid": 2127,
       "originalTileId": 26,
-      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
     },
     {
       "name": "town_0_1",
       "gid": 2128,
       "originalTileId": 566,
-      "nativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
+      "nativeRgbaSha256": "022f77d51abd6c1ff6cd74492644e2363bea4293d60274bc3857dbb0a2dcba55",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
     },
     {
       "name": "town_1_1",
       "gid": 2129,
       "originalTileId": 443,
-      "nativeRgbaSha256": "d66554d84fc79e77708d76f0a1f9ffae0be7d67fcc5ba02c1b665ff4f89af7b4"
+      "nativeRgbaSha256": "d66554d84fc79e77708d76f0a1f9ffae0be7d67fcc5ba02c1b665ff4f89af7b4",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "d66554d84fc79e77708d76f0a1f9ffae0be7d67fcc5ba02c1b665ff4f89af7b4"
     },
     {
       "name": "town_2_1",
       "gid": 2130,
       "originalTileId": 0,
-      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
     },
     {
       "name": "town_3_1",
       "gid": 2131,
       "originalTileId": 566,
-      "nativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
+      "nativeRgbaSha256": "022f77d51abd6c1ff6cd74492644e2363bea4293d60274bc3857dbb0a2dcba55",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
     },
     {
       "name": "town_0_2",
       "gid": 2132,
       "originalTileId": 26,
-      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
     },
     {
       "name": "town_1_2",
       "gid": 2133,
       "originalTileId": 0,
-      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
     },
     {
       "name": "town_2_2",
       "gid": 2134,
       "originalTileId": 26,
-      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
     },
     {
       "name": "town_3_2",
       "gid": 2135,
       "originalTileId": 26,
-      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
     },
     {
       "name": "village_0_0",

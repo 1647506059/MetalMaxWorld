@@ -7,7 +7,9 @@
 
 Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口仍是 `client/assets/scene/main.scene`。方向键或 WASD 移动，E 对话或调查，V 乘降，I 整备，M 地区地图，J 旅行手记。战斗支持点击指令、数字键选项、回车确认和空格跳过演出。[Windows 游戏包](exports/MetalMaxWorld-Chapter1-Windows-x64.zip) · [第一章游玩说明](docs/第一章游玩说明.md)
 
-2026 年 12 月 1 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。111 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
+本机网页试玩可在 `client` 目录运行 `npm run preview:v1` 启动。浏览器支持键盘、鼠标和触屏方向盘。[打开第一章网页试玩](http://127.0.0.1:4210/) · [三镇城门实拍](docs/previews/chapter01/web-town-gates.png)
+
+2026 年 12 月 2 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。实机也验证了贴墙移动、按住方向键关闭菜单，以及从背包返回整备时恢复原选项。131 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
 
 ## 第一版可玩闭环（历史版本）
 

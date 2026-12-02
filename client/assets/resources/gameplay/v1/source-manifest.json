@@ -10,7 +10,7 @@
   "interiors": [
     {
       "source": "client/assets/maps/r01_interiors/Laboratory.tmj",
-      "sha256": "e169eb2e4ceef2d89525316a0d99c72cb9ea7407eef5c1e1cfe48494cfe086dd"
+      "sha256": "5dfc450d957235b8160524372d952921007df79cf3459e331dc1df21f2fcd41f"
     },
     {
       "source": "client/assets/maps/r01_interiors/AssemblyFloor.tmj",
@@ -21,7 +21,7 @@
     {
       "file": "world-atlas.png",
       "source": "client/assets/maps/world_r01_streamed/overworld_fc.png",
-      "sha256": "7506d6f88b9f9d28869ca2e1f555bb952aaffbf8d6f3c083f551038a530bf177"
+      "sha256": "c2bf1eee506458c93217a58206733a1f4da87de87ed7f7af1a28661b64d49d88"
     },
     {
       "file": "town-atlas.png",

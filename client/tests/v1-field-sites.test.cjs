@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
-const { passable } = require('../.logic-build/content/definitions/MapDefinition');
+const { passable, portalAt } = require('../.logic-build/content/definitions/MapDefinition');
 const { findRoute } = require('../.logic-build/application/Navigation');
 const manifest = require('../assets/maps/world_r01_streamed/world-manifest.json');
 const { maps } = require('../tools/export-v1-content.cjs').build();
@@ -110,5 +110,97 @@ test('both outlying trading towns admit a tank, expose their services, and retur
         travel(w,p=>p.x===parked.x&&p.y===parked.y);commands(w,{type:'ChangeTravelMode',mode:'drive'});
         travel(w,p=>p.x===exit.x&&p.y===exit.y);commit(w);
         assert.deepEqual(pos(w),{...safe,mapId:'r01_world'});assert.deepEqual(vehiclePos(w),pos(w));
+    }
+});
+
+test('every south-facing town entrance lane accepts a real foot or tank move and returns to the safe world spawn',()=>{
+    for(const id of ['r01_town','r01_pine','r01_dune']) {
+        const town=maps[id], entry=field.portals.find(p=>p.targetMapId===id), exit=town.portals[0];
+        const gate=entry.trigger, safe=field.spawns[entry.returnSpawnId];
+        assert.ok(gate.width>=4,entry.id);
+        for(const mode of ['walk','drive']) for(let lane=0;lane<gate.width;lane++) {
+            const x=gate.x+lane, y=gate.y, from={x,y:y+1}, label=id+' '+mode+' '+x+','+y;
+            assert.ok(passable(field,from,mode),label+' approach');
+            assert.equal(portalAt(field,from),undefined,label+' approach must be outside the entrance');
+            const w=fieldCheckpoint(from,mode,mode==='walk'?safe:from), parked=vehiclePos(w);
+            const enter=commands(w,{type:'Move',direction:'north'});
+            assert.equal(enter.snapshot.pending?.portalId,entry.id,label);
+            commit(w);
+            assert.deepEqual(pos(w),{...town.spawns[entry.targetSpawnId], mapId:id},label);
+            assert.equal(state(w,'driver').mode,mode,label);
+            assert.deepEqual(vehiclePos(w),mode==='drive'?pos(w):parked,label);
+            const capacity=exit.trigger.width-(mode==='drive'?town.vehicleFootprint-1:0);
+            const returnLane=exit.trigger.x+lane%capacity;
+            travel(w,p=>p.x===returnLane && p.y===exit.trigger.y-1);
+            const leave=commands(w,{type:'Move',direction:'south'});
+            assert.equal(leave.snapshot.pending?.portalId,exit.id,label+' return');
+            commit(w);
+            assert.deepEqual(pos(w),{...safe,mapId:field.id},label);
+            assert.deepEqual(vehiclePos(w),mode==='drive'?pos(w):parked,label);
+        }
+    }
+});
+
+function lockFlag(world,flag) {
+    const save=JSON.parse(JSON.stringify(world.snapshot()));
+    save.flags[flag]=false;
+    return GameWorld.restore(maps,save);
+}
+test('all three factory ramp lanes preserve their story lock and pass the whole tank from the road',()=>{
+    const ramp=field.portals.find(p=>p.targetMapId==='r01_factory'), gate=ramp.trigger;
+    assert.equal(gate.width,3);
+    for(const mode of ['walk','drive']) for(let lane=0;lane<gate.width;lane++) {
+        const from={x:gate.x+lane,y:gate.y+1}, label=mode+' lane '+lane;
+        assert.ok(passable(field,from,mode),label+' approach');
+        const w=fieldCheckpoint(from,mode,mode==='walk'?anchor:from);
+        const locked=lockFlag(w,ramp.requiresFlag);
+        const denied=commands(locked,{type:'Move',direction:'north'});
+        assert.ok(denied.events.some(e=>e.type==='Blocked' && e.data.text),label);
+        assert.equal(denied.snapshot.pending,null,label);
+        const entered=commands(w,{type:'Move',direction:'north'});
+        assert.equal(entered.snapshot.pending?.portalId,ramp.id,label);
+        commit(w); assert.equal(pos(w).mapId,'r01_factory',label);
+        const outside=maps.r01_factory.portals.find(p=>p.targetMapId===field.id);
+        travel(w,p=>p.x===outside.x-1&&p.y===outside.y);
+        const unpowered=lockFlag(w,outside.requiresFlag);
+        assert.ok(commands(unpowered,{type:'Move',direction:'east'}).events.some(e=>e.type==='Blocked'));
+        const leave=commands(w,{type:'Move',direction:'east'});
+        if(mode==='drive') {
+            assert.equal(leave.snapshot.pending?.portalId,outside.id,label);
+            commit(w); assert.deepEqual(pos(w),{...anchor,mapId:field.id});
+        } else {
+            assert.ok(leave.events.some(e=>e.type==='Blocked' && e.data.text===outside.blockedText),label);
+            assert.equal(leave.snapshot.pending,null); assert.equal(vehiclePos(w).mapId,field.id);
+        }
+    }
+});
+
+test('the story lock also covers the full Rust River entrance frontage',()=>{
+    const gate=field.portals.find(p=>p.targetMapId==='r01_town');
+    for(const mode of ['walk','drive']) for(let lane=0;lane<gate.trigger.width;lane++) {
+        const from={x:gate.trigger.x+lane,y:gate.trigger.y+1};
+        const w=lockFlag(fieldCheckpoint(from,mode),gate.requiresFlag);
+        const step=commands(w,{type:'Move',direction:'north'});
+        assert.ok(step.events.some(e=>e.type==='Blocked' && e.data.text));
+        assert.equal(step.snapshot.pending,null);
+        assert.deepEqual([pos(w).x,pos(w).y],[from.x,from.y]);
+    }
+});
+
+test('all 38 field sites have a reachable pedestrian interaction edge without crossing another map entrance',()=>{
+    const visited=new Uint8Array(field.width*field.height), queue=[anchor];
+    const index=(x,y)=>(y-field.originY)*field.width+x-field.originX;
+    visited[index(anchor.x,anchor.y)]=1;
+    for(let head=0;head<queue.length;head++) for(const [dx,dy] of Object.values(vector)) {
+        const to={x:queue[head].x+dx,y:queue[head].y+dy};
+        if(!passable(field,to,'walk')||visited[index(to.x,to.y)]||portalAt(field,to)) continue;
+        visited[index(to.x,to.y)]=1; queue.push(to);
+    }
+    assert.equal(field.objects.length,38);
+    for(const o of field.objects) {
+        const edge=[];
+        for(let x=o.x;x<o.x+o.width;x++) edge.push([x,o.y-1],[x,o.y+o.height]);
+        for(let y=o.y;y<o.y+o.height;y++) edge.push([o.x-1,y],[o.x+o.width,y]);
+        assert.ok(edge.some(([x,y])=>passable(field,{x,y},'walk')&&visited[index(x,y)]),o.id+' '+o.label);
     }
 });

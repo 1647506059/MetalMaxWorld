@@ -3,7 +3,7 @@
   "chunkCount": 90,
   "checks": [
     "127 atlas tiles match traced Metal Max pixels at integer 2x scale; 6 project-original tent tiles match their recorded design recipe; 48 water frames match traced source arrays and coast rotations",
-    "25359 mountain cells use connected interior/end-cap roles and global phases across chunks; sand mountains match their ground backgrounds",
+    "25358 mountain cells use connected interior/end-cap roles and global phases across chunks; sand mountains match their ground backgrounds",
     "Every two-tile neighbor apron matches actual neighboring tiles on all five layers, including corner joins",
     "World objects have one owner; the townsperson trigger spans chunk references without duplicating its persistent ID",
     "Exactly 10x authored area (92,160 tiles / 90 chunks); all nine original TMJ sources match their preserved baseline hashes",

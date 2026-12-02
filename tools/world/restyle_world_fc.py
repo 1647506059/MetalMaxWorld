@@ -82,6 +82,22 @@ def merchant_tent_pixels(palette):
     return im
 
 
+def town_foreground(tile):
+    """Remove the FC terrain visible outside the buildings' black pixel outlines."""
+    result=tile.copy()
+    pixels=result.load()
+    width,height=result.size
+    edge=[(x,y) for y in range(height) for x in range(width)
+          if x in (0,width-1) or y in (0,height-1)]
+    clear=(0,0,0,0)
+    while edge:
+        x,y=edge.pop()
+        if 0<=x<width and 0<=y<height and pixels[x,y] not in (clear,(0,0,0,255)):
+            pixels[x,y]=clear
+            edge.extend(((x-1,y),(x+1,y),(x,y-1),(x,y+1)))
+    return result
+
+
 def write_atlas():
     im=Image.new('RGBA',(16*34,math.ceil(len(TILES)/16)*34));tiles=[]
     for i,(name,tile,attributes) in enumerate(TILES):
@@ -165,12 +181,16 @@ def use_original_art():
         tile=frames[gid]
         if background_swap:
             tile=native();tile.putdata([palette[background_swap['to'] if p==background_swap['from'] else p] for p in raw['tiles'][gid]])
+        mask={}
+        if kind=='town':
+            mask={'backgroundMask':'outside-black-outline','sourceNativeRgbaSha256':hashlib.sha256(tile.tobytes()).hexdigest()}
+            tile=town_foreground(tile)
         TILES[i]=(name,tile,attributes)
-        trace.append({'name':name,'gid':2049+i,'originalTileId':gid,'nativeRgbaSha256':hashlib.sha256(tile.tobytes()).hexdigest(),**({'backgroundPaletteSwap':background_swap} if background_swap else {})})
+        trace.append({'name':name,'gid':2049+i,'originalTileId':gid,'nativeRgbaSha256':hashlib.sha256(tile.tobytes()).hexdigest(),**({'backgroundPaletteSwap':background_swap} if background_swap else {}),**mask})
     # Ground and foliage must share the original grass color, including blank
     # margins baked into the original opaque symbols.
     P.update(grass='#79ca10',sand='#fed18e',water='#153cfe')
-    world.dump(OUT/'original-art-provenance.json',{'source':raw['source'],'commit':raw['commit'],'upstreamDataCredit':raw['upstreamDataCredit'],'originalArt':raw['originalArt'],'processing':'Original 16x16 pixels, integer 2x nearest scaling, 1px padding. Mountain backgrounds explicitly swap the grass/sand palette entry to match the underlying terrain; mountain artwork is retained. No AI redraw.','tiles':trace})
+    world.dump(OUT/'original-art-provenance.json',{'source':raw['source'],'commit':raw['commit'],'upstreamDataCredit':raw['upstreamDataCredit'],'originalArt':raw['originalArt'],'processing':'Original 16x16 pixels, integer 2x nearest scaling, 1px padding. Mountain backgrounds explicitly swap the grass/sand palette entry to match the underlying terrain; mountain artwork is retained. No AI redraw. Town building overlays make terrain outside the original black outlines transparent so the authored ground and road show through.','tiles':trace})
 
 
 def mountain_name(x,y,cells,sandy=False):

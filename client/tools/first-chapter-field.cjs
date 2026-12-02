@@ -31,8 +31,6 @@ function tradingTown(template, title, id, pine) {
         ground[i] = (pine ? 5 : 1) + ((x*13+y*7+x*y)%4);
         if (y === 0 || x === 0 || x === width-1 || (y === height-1 && (x<gate-1 || x>gate+2))) {
             structures[i] = y === 0 || y === height-1 ? 53 : 54; block(i);
-        } else if (x>=gate-1 && x<=gate+1 || (y>=10 && y<=12 && x>=3 && x<width-3)) {
-            roads[i] = pine ? 17 : 33;
         }
     }
     const blocks = pine ? [
@@ -53,16 +51,44 @@ function tradingTown(template, title, id, pine) {
             text:pine ? '老板娘放下热乎的松籽汤，给你腾了一张床。' : '店主抖了抖床铺上的黄沙。歇够了再上路。'});
     }
     if (pine) {
-        for (const [x,y] of [[3,2],[5,2],[8,2],[23,17],[26,12],[30,13],[16,19],[7,21]]) decor[y*width+x]=58;
+        for (const [x,y] of [[3,2],[5,2],[8,2],[23,17],[26,13],[30,13],[16,17],[7,21]]) decor[y*width+x]=63;
     } else {
+        // Sandstone corners soften the pool without changing its original collision footprint.
+        const shoreRows=[[23,25],[22,26],[22,26],[23,26]];
+        const waterAt=(x,y)=>y>=15 && y<15+shoreRows.length && x>=shoreRows[y-15][0] && x<=shoreRows[y-15][1];
         for (let y=15;y<=18;y++) for (let x=22;x<=26;x++) {
-            const i=y*width+x; ground[i]=13+(x+y)%4; block(i);
+            const i=y*width+x;
+            block(i);
+            if (!waterAt(x,y)) { structures[i]=49+(x+y)%4; continue; }
+            ground[i]=13+(x+y)%4;
+            const mask=(waterAt(x,y-1)?0:1)+(waterAt(x+1,y)?0:2)+(waterAt(x,y+1)?0:4)+(waterAt(x-1,y)?0:8);
+            if (mask) decor[i]=68+mask;
         }
-        for (const [x,y] of [[21,15],[21,17],[26,14],[26,19]]) decor[y*width+x]=58;
+        for (const [x,y] of [[21,15],[21,17],[26,14],[26,19]]) decor[y*width+x]=63;
     }
+    // A painted road is a real drivable lane. Bare sand and concrete remain freely traversable.
+    const lanes = new Set();
+    const pave = (x,y) => { if (drive[y*width+x]) lanes.add(y*width+x); };
+    for (let y=10;y<height;y++) for (let x=gate-1;x<=gate+2;x++) pave(x,y);
+    for (let y=10;y<=12;y++) for (let x=3;x<width-3;x++) pave(x,y);
+    for (const door of objects) {
+        if (door.y<=12) {
+            for (let y=door.y;y<=10;y++) for (let x=door.x;x<=door.x+1;x++) pave(x,y);
+        } else {
+            for (let y=door.y;y<=door.y+1;y++)
+                for (let x=Math.min(gate,door.x);x<=Math.max(gate,door.x)+1;x++) pave(x,y);
+        }
+    }
+    for (const i of lanes) {
+        const mask=(lanes.has(i-width)?0:1)+(lanes.has(i+1)?0:2)+(lanes.has(i+width)?0:4)+(lanes.has(i-1)?0:8);
+        // Continue the asphalt beyond the southern edge instead of painting a curb across the exit.
+        roads[i]=17+(Math.floor(i/width)===height-1 ? mask & ~4 : mask);
+    }
+    const garage = pine ? {x:8,y:19,facing:'south'} : {x:22,y:8,facing:'south'};
+    for (let dy=0;dy<2;dy++) for (let dx=0;dx<2;dx++) decor[(garage.y+dy)*width+garage.x+dx]=64;
     const safe = { x:gate,y:height-4,facing:'north' };
     return {
-        map:{...template,id,title,width,height,objects,walk,drive,spawns:{south_gate:safe,gate_safe:safe},
+        map:{...template,id,title,width,height,objects,walk,drive,spawns:{south_gate:safe,gate_safe:safe,garage},
             portals:[{...template.portals[0],x:gate,y:height-2,id:'portal.from.'+id,targetSpawnId:id}]},
         view:{width,height,originX:0,originY:0,atlas:'town',firstGid:1,layers}
     };
@@ -81,7 +107,8 @@ function addFieldSites(world, manifest, town) {
             const near = [[-1,0],[0,1],[0,-1],[1,0]].find(([dx,dy]) => driveAt(world,x+dx,y+dy));
             if (!driveAt(world,x,y) || !near) throw Error('World town entrance is not drivable: ' + id);
             world.spawns[id] = { x: x + near[0], y: y + near[1], facing: 'west' };
-            world.portals.push({ id: 'portal.to.' + id, x, y, targetMapId: id, targetSpawnId: 'south_gate', returnSpawnId: id });
+            world.portals.push({ id: 'portal.to.' + id, x, y, targetMapId: id, targetSpawnId: 'south_gate', returnSpawnId: id,
+                trigger: {x:source.x, y:source.y+source.height-1, width:source.width, height:1} });
             obj.x = x; obj.y = y; obj.width = obj.height = 1;
             obj.text = source.label + '城门。沿城门地标入镇，南门返回荒野。';
             const settlement = tradingTown(town,source.label,id,north);
@@ -107,6 +134,13 @@ function addFieldSites(world, manifest, town) {
         if (source.id === 'landmark.r01.scrapyard') obj.text = '履带印往东北去了。回收工说，一台叫铆牙的拆解机常在那边出没。';
     }
     for (const obj of town.objects) if (shops[obj.id]) obj.text = shops[obj.id];
+    for (const settlement of [town,...Object.values(maps)]) {
+        const exit=settlement.portals[0], row=(exit.y+1)*settlement.width;
+        let left=exit.x, right=exit.x;
+        while (left>0 && settlement.walk[row+left-1]) left--;
+        while (right+1<settlement.width && settlement.walk[row+right+1]) right++;
+        exit.trigger={x:left,y:exit.y,width:right-left+1,height:settlement.height-exit.y};
+    }
     return { maps, views };
 }
 module.exports = { addFieldSites };

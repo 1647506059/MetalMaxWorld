@@ -38,9 +38,14 @@ async function run() {
         set: (_, key, value) => { if (key === 'fillStyle') fillStyle = value; return true; },
     });
     class Element {
-        textContent = ''; dataset = {}; onclick = null; children = []; hidden = false; disabled = false; tagName = 'BUTTON';
+        textContent = ''; dataset = {}; style = {}; onclick = null; children = []; hidden = false; disabled = false; tagName = 'BUTTON';
         constructor(id) { this.id = id; }
-        append(node) { this.children.push(node); }
+        append(...nodes) { this.children.push(...nodes); }
+        setPointerCapture(id) { this.pointerId=id; }
+        hasPointerCapture(id) { return this.pointerId===id; }
+        closest() { return this; }
+        setAttribute(name, value) { this[name] = value; }
+        hasAttribute(name) { return !!this[name]; }
         replaceChildren(...nodes) { this.children = nodes; }
         toggleAttribute(name, value) { this[name] = value; }
         click() { if (!this.disabled) this.onclick?.(); }
@@ -126,10 +131,14 @@ async function run() {
     const ammo = () => Number($('status').textContent.match(/主炮 (\d+)发/)[1]);
     const { findRoute } = require('../.preview-build/assets/scripts/game/application/Navigation');
     function fieldButton(pattern) {
-        const button = $('field-actions').children.find(b => pattern.test(b.textContent));
-        assert.ok(button, String(pattern) + ' not in ' + $('field-actions').children.map(b => b.textContent).join(', '));
-        assert.equal(button.disabled, false, button.textContent);
-        button.click();
+        while (!$('field-navigation').hidden && !$('field-prev').disabled) click('field-prev');
+        for (;;) {
+            const button = $('field-actions').children.find(b => pattern.test(b.textContent));
+            if (button) { assert.equal(button.disabled,false,button.textContent); button.click(); return; }
+            if ($('field-navigation').hidden || $('field-next').disabled) break;
+            click('field-next');
+        }
+        assert.fail('Field menu is missing '+String(pattern));
     }
     function investigate(label) {
         click('interact');
@@ -185,7 +194,20 @@ async function run() {
     }
     assert.equal(document.body.dataset.map, 'r01_lab'); assert.equal(document.body.dataset.mode, 'exploration');
     assert.match($('progress').textContent, /工具包/);
-    click('equipment'); assert.match($('field-summary').textContent, /尚未取得战车/); fieldButton(/^关闭$/);
+    assert.equal($('mode').hidden,true,'boarding is offered once the car is acquired');
+    const atStart = position();
+    const east = pad.find(b=>b.dataset.direction==='east'), north = pad.find(b=>b.dataset.direction==='north');
+    const pointer = {pointerId:3,button:0,clientX:1,clientY:1};
+    east.onpointerdown(pointer); assert.deepEqual(position(),{x:atStart.x+1,y:atStart.y});
+    document.elementFromPoint = () => north;
+    east.onpointermove(pointer); assert.deepEqual(position(),{x:atStart.x+1,y:atStart.y-1},'a finger can steer across the pad without lifting');
+    east.onpointercancel(pointer); const released = position(); render(100); render(100); render(100); assert.deepEqual(position(),released);
+    key('ArrowDown'); key('ArrowLeft'); assert.deepEqual(position(),atStart);
+    key('m'); assert.equal($('field-title').textContent,'设施平面图'); assert.ok($('survey-content').children.length);
+    key('ArrowRight'); assert.deepEqual(position(),atStart); key('Escape');
+    key('j'); assert.match($('field-summary').textContent,/工具包/); key('j');
+    key('i'); assert.match($('field-summary').textContent, /尚未取得战车/);
+    key('ArrowDown'); assert.deepEqual(position(),atStart); key('Escape'); assert.equal($('map').hidden,false);
     await walkTo(7, 7); investigate('工具包'); assert.ok(save().flags.R01_TOOLBAG);
     await walkTo(15, 6); assert.ok(save().flags.R01_ALARM);
     await walkTo(21, 7); investigate('隔离门'); assert.ok(save().flags.R01_BULKHEAD);
@@ -200,8 +222,8 @@ async function run() {
     const mountVisible = () => { render(); return filledRects.some(r => r.color === '#806540' && r.w === 2 && r.h === 2); };
     assert.equal(mountVisible(),false);
     click('equipment'); fieldButton(/^装备20mm/); assert.match($('field-summary').textContent, /副炮 20mm/);
-    assert.equal(mountVisible(),true); save(); const equippedRaw = storage.get('mmw.v1');
-    fieldButton(/^卸下20mm/); assert.equal(mountVisible(),false);
+    click('field-close'); assert.equal(mountVisible(),true); save(); const equippedRaw = storage.get('mmw.v1');
+    click('equipment'); fieldButton(/^卸下20mm/); click('field-close'); assert.equal(mountVisible(),false);
     storage.set('mmw.v1',equippedRaw); click('load'); await settle(); assert.equal(mountVisible(),true);
     const parked = component(save(), 'vehicle.first', 'position');
     click('mode'); await walkTo(20, 4); investigate('手摇开关'); assert.ok(save().flags.R01_FACTORY_OPEN);
@@ -266,6 +288,7 @@ async function run() {
     if (vehicle(rested).ammo < 12) { fieldButton(/^装填主炮/); assert.ok(vehicle(save()).ammo > vehicle(rested).ammo); }
     const shopArmor = $('field-actions').children.find(b => /^补装甲/.test(b.textContent));
     if (shopArmor && !shopArmor.disabled) shopArmor.click();
+    click('field-close');
     const inTown = component(rested,'vehicle.first','position');
     await walkTo(inTown.x,inTown.y); click('mode'); assert.match($('status').textContent,/驾驶/);
 
@@ -280,7 +303,7 @@ async function run() {
     assert.equal($('save').disabled, true); assert.equal($('targets').children.length,0);
     assert.equal($('battle-log').textContent,'');
     assert.ok(drawCalls.some(args => args[0].src === '/v1/monsters-atlas.png'));
-    click('attack');assert.equal($('main').hidden,false);click('main');
+    key('1');assert.equal($('main').hidden,false);key('Enter');
     assert.ok($('targets').children.length>=1);assert.ok($('menu-context').textContent.length);
     click('back');click('back');assert.equal($('battle-log').textContent,'');assert.equal(ammo(),startingAmmo);
     click('attack');assert.equal($('personal').hidden,true);assert.equal($('secondary').hidden,false);assert.equal($('special').hidden,false);

@@ -1,5 +1,5 @@
 import type { MapDefinition, TravelMode } from '../../content/definitions/MapDefinition';
-import { passable } from '../../content/definitions/MapDefinition';
+import { movementBarrier, passable, portalAt } from '../../content/definitions/MapDefinition';
 import { firstTankDefense, firstWeaponPower } from '../../content/definitions/BattleDefinition';
 import type { Components, EquipmentSlot, Position } from '../contracts/Contracts';
 import type { BattleWeapon } from '../contracts/BattleContracts';
@@ -77,13 +77,15 @@ export function travelDestination(map: MapDefinition, hero: Position, tank: Posi
         if (!passable(map, tank, 'drive')) return '车辆停放点无法通行。';
         return { ...tank, facing: hero.facing };
     }
-    if (size === 1) return passable(map, hero, 'walk') ? hero : '周围没有可以落脚的位置。';
+    const canDismount = (point: {x:number;y:number}) =>
+        !portalAt(map,point) && !movementBarrier(map,point,'walk',flags);
+    if (size === 1) return canDismount(hero) ? hero : '周围没有可以落脚的位置。';
     const sides = [hero.facing, 'south', 'west', 'east', 'north'];
     for (const direction of new Set(sides)) {
         for (let offset = 0; offset < size; offset++) {
             const x = direction === 'west' ? tank.x - 1 : direction === 'east' ? tank.x + size : tank.x + offset;
             const y = direction === 'north' ? tank.y - 1 : direction === 'south' ? tank.y + size : tank.y + offset;
-            if (passable(map, { x, y }, 'walk') && !map.portals.some(p => p.x === x && p.y === y))
+            if (canDismount({x,y}))
                 return { ...hero, x, y };
         }
     }

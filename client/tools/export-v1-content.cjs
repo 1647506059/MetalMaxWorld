@@ -70,12 +70,13 @@ function build() {
     const townDir = path.join(root, 'assets/maps/r01_fc');
     const town = read(path.join(townDir, 'r01_town.logic.json'));
     town.vehicleFootprint = 2;
-    town.spawns.garage = { x: 10, y: 20, facing: 'south' };
     town.objects.find(o => o.id === 'facility.r01.father').text = '父亲：平安回来就好。坐下让我看看你的伤。';
     const townView = read(path.join(townDir, 'r01_town.view.json'));
     const tileset = read(path.join(dir, 'overworld_fc.tsj'));
     const interiors = interiorFiles.map(file => readInterior(file, world.contentVersion));
-    world.portals.push({ id: 'portal.r01.revisit_factory', x: 30, y: 32, targetMapId: 'r01_factory',
+    const rustRiverGate = world.portals.find(p => p.targetMapId === 'r01_town');
+    rustRiverGate.trigger = { x:66, y:50, width:4, height:1 };
+    world.portals.push({ id: 'portal.r01.revisit_factory', x: 30, y: 32, trigger:{ x:30, y:32, width:3, height:1 }, targetMapId: 'r01_factory',
         targetSpawnId: 'from_surface', returnSpawnId: 'from_factory', requiresFlag: 'R01_SURFACE' });
     const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, town, townView);
     return { version: 'r01.chapter.1', maps: { r01_world: world, r01_town: town, ...field.maps,
@@ -88,10 +89,17 @@ function build() {
             frames: t.animation.map(f => ({ localId: f.tileid, durationMs: f.duration })) })),
     };
 }
+function publishFile(file, source) {
+    const bytes = Buffer.isBuffer(source) ? source : Buffer.from(source);
+    if (fs.existsSync(file) && fs.readFileSync(file).equals(bytes)) return;
+    const temp = file + '.' + process.pid + '.tmp';
+    try { fs.writeFileSync(temp,bytes); fs.renameSync(temp,file); }
+    finally { fs.rmSync(temp,{force:true}); }
+}
 function publish() {
     const output = path.join(root, 'assets/resources/gameplay/v1'); fs.mkdirSync(output, { recursive: true });
     const content = build();
-    fs.writeFileSync(path.join(output, 'region01.json'), JSON.stringify(content));
+    publishFile(path.join(output, 'region01.json'), JSON.stringify(content));
     const files = {
         'world-atlas.png': 'client/assets/maps/world_r01_streamed/overworld_fc.png',
         'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01.png',
@@ -112,8 +120,8 @@ function publish() {
     };
     for (const name of ['shot', 'enemy', 'impact', 'guard', 'heal', 'escape', 'victory', 'defeat'])
         files[`battle-${name}.wav`] = `art/battle_r01_v01/battle-${name}.wav`;
-    for (const [dest, src] of Object.entries(files)) fs.copyFileSync(path.join(project, src), path.join(output, dest));
-    fs.writeFileSync(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
+    for (const [dest, src] of Object.entries(files)) publishFile(path.join(output, dest), fs.readFileSync(path.join(project, src)));
+    publishFile(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
         world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'overworld_fc', town: 'wasteland_r01', interior: 'chapter01_interior' },
         interiors: interiorFiles.map(file => {
             const source = 'client/assets/maps/r01_interiors/' + file;
