@@ -1,0 +1,64 @@
+{
+  "canvas": [
+    320,
+    180
+  ],
+  "items": [
+    {
+      "vehicle": "04-capeshell",
+      "itemId": "4E",
+      "weapon": "sprites/04-165t-weapon.png",
+      "mounted": "sprites/04-165t-mounted.png",
+      "size": [
+        70,
+        7
+      ],
+      "pivot": [
+        61,
+        4
+      ]
+    },
+    {
+      "vehicle": "04-capeshell",
+      "itemId": "51",
+      "weapon": "sprites/04-165steel-weapon.png",
+      "mounted": "sprites/04-165steel-mounted.png",
+      "size": [
+        66,
+        8
+      ],
+      "pivot": [
+        57,
+        6
+      ]
+    },
+    {
+      "vehicle": "08-stoneforge",
+      "itemId": "4E",
+      "weapon": "sprites/08-165t-weapon.png",
+      "mounted": "sprites/08-165t-mounted.png",
+      "size": [
+        88,
+        10
+      ],
+      "pivot": [
+        76,
+        6
+      ]
+    },
+    {
+      "vehicle": "08-stoneforge",
+      "itemId": "51",
+      "weapon": "sprites/08-165steel-weapon.png",
+      "mounted": "sprites/08-165steel-mounted.png",
+      "size": [
+        76,
+        17
+      ],
+      "pivot": [
+        64,
+        10
+      ]
+    }
+  ]
+}
