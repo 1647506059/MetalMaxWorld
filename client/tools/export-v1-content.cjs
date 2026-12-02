@@ -5,6 +5,28 @@ const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..'), project = path.dirname(root);
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const interiorFiles = ['Laboratory.tmj', 'AssemblyFloor.tmj'];
+const outpostTiles = require('./chapter-outpost-tiles.json');
+const outpostAtlas = 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png';
+
+function assembleOutposts(manifest, layers) {
+    const bounds = manifest.authoredBounds;
+    const structures = layers.find(layer => layer.name === 'Structures').data;
+    const decor = layers.find(layer => layer.name === 'Decor').data;
+    const objects = new Map(manifest.objectIndex.map(site => [site.id, site]));
+    for (const [id, cells] of Object.entries(outpostTiles.sites)) {
+        const site = objects.get(id);
+        if (!site) throw new Error(`Unknown chapter outpost ${id}`);
+        for (const [dx, dy, gid, clear] of cells) {
+            const x = site.x + dx - bounds.x, y = site.y + dy - bounds.y;
+            if (x < 0 || x >= bounds.width || y < 0 || y >= bounds.height)
+                throw new Error(`Chapter outpost ${id} places art outside the world`);
+            const i = y * bounds.width + x;
+            if (clear) structures[i] = 0;
+            decor[i] = gid;
+        }
+    }
+}
+
 function readInterior(file, contentVersion) {
     const source = read(path.join(root, 'assets/maps/r01_interiors', file));
     const properties = object => Object.fromEntries(object.properties.map(p => [p.name, p.value]));
@@ -76,11 +98,17 @@ function build() {
     const interiors = interiorFiles.map(file => readInterior(file, world.contentVersion));
     const rustRiverGate = world.portals.find(p => p.targetMapId === 'r01_town');
     rustRiverGate.trigger = { x:66, y:50, width:4, height:1 };
+    world.spawns.from_town = { x:68, y:51, facing:'south' };
+    world.spawns.from_factory = { x:31, y:33, facing:'south' };
+    town.spawns.south_gate = town.spawns.gate_safe = { x:20, y:26, facing:'north' };
     world.portals.push({ id: 'portal.r01.revisit_factory', x: 30, y: 32, trigger:{ x:30, y:32, width:3, height:1 }, targetMapId: 'r01_factory',
         targetSpawnId: 'from_surface', returnSpawnId: 'from_factory', requiresFlag: 'R01_SURFACE' });
     const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, town, townView);
-    return { version: 'r01.chapter.1', maps: { r01_world: world, r01_town: town, ...field.maps,
-            ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) },
+    assembleOutposts(manifest, layers);
+    const maps = { r01_world: world, r01_town: town, ...field.maps,
+        ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) };
+    for (const map of Object.values(maps)) for (const portal of map.portals) portal.animate = true;
+    return { version: 'r01.chapter.1', maps,
         views: { ...field.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
             r01_world: { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers },
             r01_town: { width: town.width, height: town.height, originX: 0, originY: 0,
@@ -98,17 +126,20 @@ function publishFile(file, source) {
 }
 function publish() {
     const output = path.join(root, 'assets/resources/gameplay/v1'); fs.mkdirSync(output, { recursive: true });
+    const worldAtlas = path.join(root, 'assets/maps/world_r01_streamed/overworld_fc.png');
+    if (crypto.createHash('sha256').update(fs.readFileSync(worldAtlas)).digest('hex') !== outpostTiles.baseSha256)
+        throw new Error('World atlas changed. Run python tools/world/build_chapter_outposts.py from the project root.');
     const content = build();
     publishFile(path.join(output, 'region01.json'), JSON.stringify(content));
     const files = {
-        'world-atlas.png': 'client/assets/maps/world_r01_streamed/overworld_fc.png',
-        'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01.png',
-        'interior-atlas.png': 'client/assets/maps/r01_interiors/interior.png',
+        'world-atlas.png': outpostAtlas,
+        'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01_field.png',
+        'interior-atlas.png': 'client/assets/maps/r01_interiors/interior_field.png',
         'hero-atlas.png': 'art/characters/hero_r01/animation_v02/hero-r01-atlas.png',
         'hero-animations.json': 'art/characters/hero_r01/animation_v02/hero-r01.animations.json',
         'tank-map-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-original-map-atlas.png',
-        'tank-battle-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-original-battle-atlas.png',
-        'tank-animations.json': 'art/region01_design/animations/tank_fc_original/tank-fc-original.animations.json',
+        'tank-battle-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-layered-battle-atlas.png',
+        'tank-animations.json': 'art/region01_design/animations/tank_fc_original/tank-fc-layered.animations.json',
         'monsters-atlas.png': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png',
         'monsters-animations.json': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json',
         'battle-backgrounds.png': 'art/battle_r01_v01/battle-backgrounds.png',
@@ -122,7 +153,7 @@ function publish() {
         files[`battle-${name}.wav`] = `art/battle_r01_v01/battle-${name}.wav`;
     for (const [dest, src] of Object.entries(files)) publishFile(path.join(output, dest), fs.readFileSync(path.join(project, src)));
     publishFile(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
-        world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'overworld_fc', town: 'wasteland_r01', interior: 'chapter01_interior' },
+        world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'World_R01.chapter-outposts-atlas', town: 'wasteland_r01_field', interior: 'interior_field' },
         interiors: interiorFiles.map(file => {
             const source = 'client/assets/maps/r01_interiors/' + file;
             return { source, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(project, source))).digest('hex') };

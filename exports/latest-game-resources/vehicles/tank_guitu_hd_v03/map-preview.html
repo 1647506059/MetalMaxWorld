@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>归途 · 地图行驶对照</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      background: #101511;
+      color: #e9e6d8;
+      --border: #3a4535;
+      --muted: #b5b8a5;
+      --accent: #dcc789;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1056px, 100% - 32px); margin: 0 auto; padding: 28px 0 36px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; font-weight: 750; }
+    h2 { font-size: 15px; }
+    header, .toolbar, .toolbar-group, .card-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    header { justify-content: space-between; margin-bottom: 16px; }
+    header p { margin-top: 5px; }
+    a { color: var(--accent); }
+    a, .muted { font-size: 13px; }
+    .muted { color: var(--muted); }
+    .toolbar, .card { background: #1b221a; border: 1px solid var(--border); border-radius: 9px; }
+    .toolbar { justify-content: space-between; padding: 10px 12px; }
+    .toolbar-group { gap: 6px; }
+    button {
+      min-height: 37px;
+      padding: 4px 10px;
+      border: 1px solid #4b5546;
+      border-radius: 5px;
+      color: inherit;
+      background: #121912;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover, button[aria-pressed="true"] { background: #303a2b; color: var(--accent); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .direction { width: 40px; font-size: 19px; touch-action: none; user-select: none; }
+    .direction[data-held="true"] { background: #dcc789; color: #192017; }
+    .status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 11px 2px; }
+    #state { color: var(--accent); }
+    .views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { min-width: 0; padding: 10px; }
+    .card-heading { justify-content: space-between; margin: 0 2px 10px; }
+    .viewport { display: grid; justify-items: center; border-radius: 5px; background: #141a14; }
+    canvas { display: block; image-rendering: pixelated; border-radius: 4px; }
+    .note { margin: 12px 2px 0; line-height: 1.6; }
+    #error { color: #ffc397; margin-top: 10px; }
+    @media (max-width: 680px) {
+      main { width: calc(100% - 24px); padding-top: 20px; }
+      .views { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>地图行驶</h1>
+        <p class="muted">归途 · 锈河地区</p>
+      </div>
+      <a href="preview.html">战斗外观</a>
+    </header>
+    <div class="toolbar">
+      <div class="toolbar-group" role="group" aria-label="驾驶方向">
+        <button type="button" class="direction" data-direction="left" aria-label="向西">←</button>
+        <button type="button" class="direction" data-direction="up" aria-label="向北">↑</button>
+        <button type="button" class="direction" data-direction="down" aria-label="向南">↓</button>
+        <button type="button" class="direction" data-direction="right" aria-label="向东">→</button>
+      </div>
+      <div class="toolbar-group" role="group" aria-label="试驾与缩放">
+        <button type="button" id="demo" aria-pressed="false">循环试驾</button>
+        <button type="button" id="reset">回到起点</button>
+        <button type="button" data-zoom="1" aria-pressed="true" aria-label="原尺寸 1 倍">1×</button>
+        <button type="button" data-zoom="2" aria-pressed="false" aria-label="放大 2 倍">2×</button>
+      </div>
+    </div>
+    <div class="status muted">
+      <span>点按转向，按住方向键或按钮行驶</span>
+      <span id="state">载入地图</span>
+    </div>
+    <div class="views">
+      <section class="card" aria-labelledby="classic-title">
+        <div class="card-heading"><h2 id="classic-title">原像素</h2></div>
+        <div class="viewport"><canvas id="classic" width="1" height="1" role="img" aria-label="原像素战车在锈河地区行驶。"></canvas></div>
+      </section>
+      <section class="card" aria-labelledby="hd-title">
+        <div class="card-heading"><h2 id="hd-title">高清版</h2></div>
+        <div class="viewport"><canvas id="hd" width="1" height="1" role="img" aria-label="高清战车在同一段锈河地区行驶。"></canvas></div>
+      </section>
+    </div>
+    <p class="note muted">原尺寸为每格 32 px。行驶时每 200 ms 切换履带帧，B 帧抬起 2 px，停驶时落定并保留帧位。</p>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script>
+    'use strict';
+
+    const TILE = 32;
+    const TREAD_FRAME_MS = 200;
+    const TAP_SECONDS = 0.095;
+    const DRIVE_TILES_PER_SECOND = 4.75;
+    const headings = {
+      up: { x: 0, y: -1, frame: [138, 70], label: '向北' },
+      right: { x: 1, y: 0, frame: [2, 70], label: '向东' },
+      down: { x: 0, y: 1, frame: [2, 2], label: '向南' },
+      left: { x: -1, y: 0, frame: [138, 2], label: '向西' },
+    };
+    const keyDirections = {ArrowUp:'up', ArrowRight:'right', ArrowDown:'down', ArrowLeft:'left', w:'up', d:'right', s:'down', a:'left'};
+    // Driving cells for the map crop at world (53, 45)–(70, 56).
+    // The first-chapter vehicle occupies two collision cells along each axis.
+    const field = [
+      '..................', '..................', '..................', '..............#...',
+      '.............##.#.', '..................', '..................', '..................',
+      '..................', '..................', '##................', '###...............',
+    ];
+    const start = {x: 4, y: 6};
+    const route = [
+      { position: 11, heading: 'right' }, { position: 8, heading: 'down' },
+      { position: 4, heading: 'left' }, { position: 6, heading: 'up' },
+    ];
+    const state = document.getElementById('state');
+    const demo = document.getElementById('demo');
+    const directions = [...document.querySelectorAll('[data-direction]')];
+    const zoomButtons = [...document.querySelectorAll('[data-zoom]')];
+    const views = ['classic', 'hd'].map(id => {
+      const canvas = document.getElementById(id);
+      return { id, canvas, context: canvas.getContext('2d') };
+    });
+    const pressed = new Map();
+    let terrain, previous;
+    let x = start.x, y = start.y, heading = 'right', trackClock = 0, moving = false;
+    let inputSeconds = 0, auto = false, routeIndex = 0, zoom = 1;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error(`无法读取 ${src}`));
+        image.src = src;
+      });
+    }
+
+    function draw() {
+      if (!terrain) return;
+      const pose = headings[heading], frame = Math.floor(trackClock / TREAD_FRAME_MS) % 2;
+      const rise = moving && frame === 1 ? 2 : 0;
+      for (const { canvas, context, atlas } of views) {
+        const w = canvas.width / zoom, h = canvas.height / zoom;
+        const cameraX = clamp(Math.round(x * TILE - w / 2), 0, terrain.width - w);
+        const cameraY = clamp(Math.round(y * TILE - h / 2), 0, terrain.height - h);
+        context.setTransform(zoom, 0, 0, zoom, 0, 0);
+        context.imageSmoothingEnabled = false;
+        context.drawImage(terrain, -cameraX, -cameraY);
+        context.drawImage(atlas, pose.frame[0] + frame * 68, pose.frame[1], 64, 64,
+          Math.round(x * TILE) - cameraX, Math.round(y * TILE) - cameraY - rise, TILE, TILE);
+      }
+      const status = `${moving ? '行驶中' : '停驶'} · ${pose.label} · 履带 ${frame === 0 ? 'A' : 'B'}${rise ? ' · 抬起 2 px' : ''}`;
+      if (state.textContent !== status) state.textContent = status;
+    }
+
+    function fit() {
+      const available = Math.min(...views.map(({ canvas }) => canvas.parentElement.clientWidth));
+      const width = Math.min(480, Math.floor(available / TILE) * TILE);
+      const height = Math.min(288, Math.floor(width * 0.68 / TILE) * TILE);
+      for (const { canvas } of views) {
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+      }
+      draw();
+    }
+
+    function passable(tileX, tileY) {
+      return field[tileY]?.[tileX] === '.' && field[tileY]?.[tileX + 1] === '.' &&
+        field[tileY + 1]?.[tileX] === '.' && field[tileY + 1]?.[tileX + 1] === '.';
+    }
+
+    function blocked(direction) {
+      const step = headings[direction];
+      return !passable(Math.floor(x + 0.5) + step.x, Math.floor(y + 0.5) + step.y);
+    }
+
+    function travel(direction, distance) {
+      const step = headings[direction];
+      const tileX = Math.floor(x + 0.5), tileY = Math.floor(y + 0.5);
+      const offset = (x - tileX) * step.x + (y - tileY) * step.y;
+      const covered = blocked(direction) ? Math.min(distance, Math.max(0, -offset)) : distance;
+      x += step.x * covered;
+      y += step.y * covered;
+      heading = direction;
+      return covered > 0;
+    }
+
+    function heldDirection() {
+      const held = [...pressed.values()].reverse();
+      const latest = held[0];
+      if (held.length < 2 || !blocked(latest)) return latest;
+      const horizontal = Boolean(headings[latest].x);
+      return held.find(direction => Boolean(headings[direction].x) !== horizontal && !blocked(direction)) || latest;
+    }
+
+    function syncButtons() {
+      const held = [...pressed.values()];
+      for (const button of directions) button.dataset.held = String(held.includes(button.dataset.direction));
+      demo.setAttribute('aria-pressed', String(auto));
+      demo.textContent = auto ? '停止试驾' : '循环试驾';
+    }
+
+    function toggleAuto(next) {
+      auto = next;
+      moving = false;
+      inputSeconds = 0;
+      syncButtons();
+      draw();
+    }
+
+    function release(id) {
+      if (!pressed.delete(id)) return;
+      if (!pressed.size) {
+        inputSeconds = 0;
+        moving = false;
+        draw();
+      }
+      syncButtons();
+    }
+
+    function hold(id, direction) {
+      if (auto) toggleAuto(false);
+      pressed.delete(id);
+      pressed.set(id, direction);
+      heading = direction;
+      syncButtons();
+      draw();
+    }
+
+    function face(direction) {
+      if (auto) toggleAuto(false);
+      heading = direction;
+      draw();
+    }
+
+    function reset() {
+      pressed.clear();
+      x = start.x;
+      y = start.y;
+      heading = 'right';
+      trackClock = 0;
+      routeIndex = 0;
+      toggleAuto(false);
+    }
+
+    function autoStep(distance) {
+      const leg = route[routeIndex];
+      const target = Math.abs(leg.position - (headings[leg.heading].x ? x : y));
+      const advanced = travel(leg.heading, Math.min(distance, target));
+      if (distance >= target) routeIndex = (routeIndex + 1) % route.length;
+      return advanced;
+    }
+
+    function tick(time) {
+      const ms = Math.min(100, Math.max(0, time - (previous ?? time)));
+      previous = time;
+      if (auto || pressed.size) {
+        const seconds = ms / 1000;
+        const travelSeconds = clamp(inputSeconds + seconds - TAP_SECONDS, 0, seconds);
+        inputSeconds += seconds;
+        if (travelSeconds > 0) {
+          const distance = travelSeconds * DRIVE_TILES_PER_SECOND;
+          moving = auto ? autoStep(distance) : travel(heldDirection(), distance);
+          if (moving) trackClock += ms;
+          draw();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function bindControls() {
+      for (const button of directions) {
+        const direction = button.dataset.direction;
+        button.addEventListener('pointerdown', event => {
+          if (event.button !== 0) return;
+          button.setPointerCapture(event.pointerId);
+          hold(`pointer-${event.pointerId}`, direction);
+        });
+        for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+          button.addEventListener(name, event => release(`pointer-${event.pointerId}`));
+        }
+        button.addEventListener('click', event => { if (!event.detail) face(direction); });
+      }
+      document.addEventListener('keydown', event => {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (!keyDirections[key] || event.ctrlKey || event.metaKey || event.altKey) return;
+        event.preventDefault();
+        if (!event.repeat) hold(key, keyDirections[key]);
+      });
+      document.addEventListener('keyup', event => release(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+      function stopInput() {
+        pressed.clear();
+        toggleAuto(false);
+      }
+      window.addEventListener('blur', stopInput);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopInput(); });
+      demo.addEventListener('click', () => {
+        if (auto) { toggleAuto(false); return; }
+        reset();
+        toggleAuto(true);
+      });
+      document.getElementById('reset').addEventListener('click', reset);
+      for (const button of zoomButtons) {
+        button.addEventListener('click', () => {
+          zoom = Number(button.dataset.zoom);
+          for (const option of zoomButtons) option.setAttribute('aria-pressed', String(option === button));
+          draw();
+        });
+      }
+    }
+
+    async function initialize() {
+      const images = await Promise.all(['map/terrain.png', ...views.map(({ id }) => `map/${id}-atlas.png`)].map(loadImage));
+      terrain = images[0];
+      views.forEach((view, index) => { view.atlas = images[index + 1]; });
+      bindControls();
+      fit();
+      const observer = new ResizeObserver(fit);
+      for (const { canvas } of views) observer.observe(canvas.parentElement);
+      requestAnimationFrame(tick);
+    }
+
+    initialize().catch(error => {
+      state.textContent = '地图加载失败';
+      const message = document.getElementById('error');
+      message.textContent = `${error.message}。请保留预览页面旁的 map 素材目录。`;
+      message.hidden = false;
+    });
+  </script>
+</body>
+</html>

@@ -5,12 +5,14 @@ import type { ReadonlyData } from './ecs/World';
 import { Random } from './random/Random';
 import { DIRECTIONS, HERO, INVENTORY, TANK } from './contracts/Contracts';
 import type { Command, CommandResult, Components, DomainEvent, Position, Snapshot } from './contracts/Contracts';
+import { MAX_TRAVEL_STEP, travelStep } from './Movement';
 import { encounterStep } from './systems/EncounterSystem';
 import { claimRivetjawBounty, finishBattle, resolveTurn, startBattle, validateAction } from './systems/BattleSystem';
 import { FIRST_BOSS, interactChapter, recoverFirstBattleEvidence, visitFather } from './systems/ChapterSystem';
 import { interactFieldSite } from './systems/FieldSites';
 import { prepareChapterAction, validateEquipmentSave } from './ChapterServices';
 import type { ServiceResult } from './ChapterServices';
+import { chapterGreeting, scrapyardReport, SCRAPYARD_LANDMARK } from './ChapterDialogue';
 import { tankDriveReady, travelDestination } from './systems/VehicleSystem';
 
 /** Persistent authority. Only dispatch and its ordered systems can change gameplay state. */
@@ -69,7 +71,7 @@ export class GameWorld {
         const events: DomainEvent[] = [];
         const reject = (error: string): CommandResult => ({ ok: false, error, events: freeze(events), snapshot: this.snapshot() });
         if (sequence !== this.state.commandSequence + 1) return reject('Command sequence must be consecutive');
-        if (!command || !['Move', 'Wait', 'ChangeTravelMode', 'Interact', 'CommitTransition', 'AbortTransition', 'BattleAction', 'FinishBattle', 'Equipment', 'UseSupply', 'Shop'].includes(command.type)) return reject('Unknown command');
+        if (!command || !['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'CommitTransition', 'AbortTransition', 'BattleAction', 'FinishBattle', 'Equipment', 'UseSupply', 'Shop'].includes(command.type)) return reject('Unknown command');
         const combat = command.type === 'BattleAction' || command.type === 'FinishBattle';
         if (this.state.battle && !combat) return reject('Finish the active battle before exploration');
         if (combat) {
@@ -81,10 +83,12 @@ export class GameWorld {
         const internal = command.type === 'CommitTransition' || command.type === 'AbortTransition';
         if (this.state.pending && !internal) return reject('Scene transition in progress');
         if (internal && this.state.pending?.id !== command.transitionId) return reject('Stale transition');
-        if (command.type === 'Move' && !Object.prototype.hasOwnProperty.call(DIRECTIONS, command.direction)) return reject('Invalid direction');
+        if ((command.type === 'Move' || command.type === 'Face' || command.type === 'Step') &&
+            !Object.prototype.hasOwnProperty.call(DIRECTIONS, command.direction)) return reject('Invalid direction');
+        if (command.type === 'Step' && (!Number.isFinite(command.distance) || command.distance <= 0 || command.distance > MAX_TRAVEL_STEP)) return reject('Invalid travel distance');
         const map = this.maps[this.state.map.mapId];
         let nextPosition: Position | undefined;
-        if (command.type === 'Move' && this.mode() === 'drive' && !tankDriveReady(this.ecs.get(this.entity(TANK), 'vehicle')))
+        if ((command.type === 'Move' || command.type === 'Step') && this.mode() === 'drive' && !tankDriveReady(this.ecs.get(this.entity(TANK), 'vehicle')))
             return reject('发动机损坏。请下车回修理铺拖车。');
         if (command.type === 'ChangeTravelMode') {
             if (command.mode !== 'walk' && command.mode !== 'drive') return reject('Invalid travel mode');
@@ -122,23 +126,37 @@ export class GameWorld {
             this.ecs.set(this.entity(INVENTORY), 'inventory', inventory);
             if (service.equip20mm) this.state.flags.R01_20MM_EQUIP = true;
             emit('Interaction', { id: command.type, text: service.text });
-        } else if (command.type === 'Move') {
+        } else if (command.type === 'Face') {
+            const from = this.position();
+            if (from.facing !== command.direction) this.setPosition({ ...from, facing: command.direction });
+        } else if (command.type === 'Move' || command.type === 'Step') {
             const from = this.position();
             const delta = DIRECTIONS[command.direction];
-            const to = { ...from, x: from.x + delta.x, y: from.y + delta.y, facing: command.direction };
-            const portal = portalAt(map,to);
-            const blocked = movementBarrier(map,to,this.mode(),this.state.flags,portal || null);
+            const step = command.type === 'Step' ? travelStep(map,from,command.direction,command.distance,this.mode(),this.state.flags) : undefined;
+            const to = step?.position || { ...from, x: from.x + delta.x, y: from.y + delta.y, facing: command.direction };
+            const entered = from.x !== to.x || from.y !== to.y;
+            const portal = entered ? portalAt(map,to) : undefined;
+            const blocked = step ? step.stopped : movementBarrier(map,to,this.mode(),this.state.flags,portal || null);
+            const travelled = step?.travelled ?? (blocked ? 0 : 1);
+            let tileCompleted = command.type === 'Move' && travelled > 0;
+            if (step && travelled > 0) {
+                const total = (this.state.map.travelRemainder ?? 0) + travelled;
+                tileCompleted = total >= 1 - 1e-9;
+                this.state.map.travelRemainder = tileCompleted ? Math.max(0,total-1) : total;
+            }
+            if (tileCompleted) this.state.map.movedDistance++;
+            if (travelled > 0 || from.facing !== to.facing) this.setPosition(travelled > 0 ? to : { ...from, facing: to.facing });
+            if (travelled > 0) emit(step ? 'PositionAdvanced' : 'Moved', { mapId: map.id, x: to.x, y: to.y,
+                distance: travelled, mode: this.mode(), entered, tileCompleted, turned:from.facing !== to.facing });
             if (blocked) {
-                if (from.facing !== command.direction) this.setPosition({ ...from, facing: command.direction });
-                emit('Blocked', { mapId: map.id, x: to.x, y: to.y, distance: 0, text: blocked.text });
-            } else {
-                this.setPosition(to);
-                this.state.map.movedDistance++;
-                emit('Moved', { mapId: map.id, x: to.x, y: to.y, distance: 1, mode: this.mode() });
+                const obstacle = step?.neighbour || to;
+                emit('Blocked', { mapId: map.id, x: obstacle.x, y: obstacle.y, distance: 0, text: blocked.text });
+            }
+            if (travelled > 0) {
                 // Fixed priority: story, portal, visible encounter (phase 3), random encounter (phase 3).
-                const story = map.objects.find(o => o.kind === 'story' && contains(o, to)
+                const story = entered && map.objects.find(o => o.kind === 'story' && contains(o, to)
                     && (o.flag ? !this.state.flags[o.flag] : !!o.teleportSpawnId));
-                const h07 = map.objects.find(o => o.id === FIRST_BOSS && !this.state.flags.R01_H07_BATTLE && contains(o, to));
+                const h07 = entered && map.objects.find(o => o.id === FIRST_BOSS && !this.state.flags.R01_H07_BATTLE && contains(o, to));
                 if (story) {
                     if (!interactChapter(this.ecs, this.state, map, story, this.mode(), p => this.setPosition(p), emit)) {
                         this.state.flags[story.flag!] = true;
@@ -154,11 +172,11 @@ export class GameWorld {
                         returnPoint: { ...safe, mapId: map.id },
                     };
                     emit('TransitionRequested', { transitionId: this.state.pending.id, portalId: portal.id, targetMapId: portal.targetMapId });
-                } else if (map.encounterRules) {
+                } else if (tileCompleted && map.encounterRules) {
                     encounterStep(this.ecs, this.state, map, to, emit);
-                } else if (this.state.map.safeDistance > 0) {
+                } else if (tileCompleted && this.state.map.safeDistance > 0) {
                     this.state.map.safeDistance--;
-                } else if (map.encounterZones.some(zone => zone.enabled && contains(zone, to))) {
+                } else if (tileCompleted && map.encounterZones.some(zone => zone.enabled && contains(zone, to))) {
                     // Legacy exploration content retains distance-only behavior.
                     this.state.map.encounterDistance++;
                 }
@@ -183,7 +201,12 @@ export class GameWorld {
                 visitFather(this.ecs, this.state, this.mode(), emit);
             } else if (object.id === 'facility.r01.guild' && this.maps.r01_world.encounterRules) {
                 claimRivetjawBounty(this.ecs, this.state, emit);
-            } else emit('Interaction', { id: object.id, text: resolved.includes(object.id) ? '这个特殊敌人已被击败。' : object.text || object.label });
+            } else if (object.id === SCRAPYARD_LANDMARK && map.encounterRules) {
+                emit('Interaction', { id: object.id, text: scrapyardReport(this.state) });
+            } else {
+                const greeting = this.maps.r01_world.encounterRules ? chapterGreeting(this.state, object.id) : undefined;
+                emit('Interaction', { id: object.id, text: resolved.includes(object.id) ? '这个特殊敌人已被击败。' : greeting || object.text || object.label });
+            }
         } else if (command.type === 'BattleAction') {
             resolveTurn(this.ecs, this.state, command.action, emit);
         } else if (command.type === 'FinishBattle') {
@@ -254,6 +277,8 @@ export class GameWorld {
         for (const counter of [data.tick, data.commandSequence, data.eventSequence, data.transitionSequence, data.battleSequence, data.map?.movedDistance, data.map?.encounterDistance, data.map?.safeDistance, data.ecs?.nextEntity]) {
             if (!Number.isSafeInteger(counter) || counter < 0) throw new Error('Invalid save counter');
         }
+        const remainder = data.map.travelRemainder;
+        if (remainder !== undefined && (!Number.isFinite(remainder) || remainder < 0 || remainder >= 1)) throw new Error('Invalid travel remainder');
         for (const state of Object.values(data.random || {})) if (!Number.isInteger(state) || state < 1 || state > 0xffffffff) throw new Error('Invalid random state');
         if (!data.random?.encounter || !data.random.battle || !data.random.loot) throw new Error('Missing random streams');
         if (!data.flags || !data.returnPoints || !data.mapChanges || !data.rewards || !Array.isArray(data.committedBattleIds)) throw new Error('Missing save state');
@@ -282,6 +307,9 @@ export class GameWorld {
         if (vehicle.specialAmmo !== undefined && (!Number.isSafeInteger(vehicle.specialAmmo) || vehicle.specialAmmo < 0)) throw new Error('Invalid S-E ammunition');
         const validatePosition = (p: Position, mode: TravelMode): void => {
             if (!p || !maps[p.mapId] || !passable(maps[p.mapId], p, mode) || !Object.prototype.hasOwnProperty.call(DIRECTIONS, p.facing)) throw new Error('Invalid saved map position');
+            for (const offset of [p.offsetX,p.offsetY]) {
+                if (offset !== undefined && (!Number.isFinite(offset) || offset < -0.5 || offset >= 0.5)) throw new Error('Invalid saved map offset');
+            }
         };
         const p = world.ecs.get(hero, 'position');
         const parked = world.ecs.get(world.entity(TANK), 'position');

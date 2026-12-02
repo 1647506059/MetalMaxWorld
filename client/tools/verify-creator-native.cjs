@@ -116,7 +116,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         return { file, resolvedPath };
     });
     const evidence = { native: cc.sys.isNative, writablePath: actualWritable, loadedFiles,
-        engineVersion: cc.ENGINE_VERSION || cc.VERSION, checkpoints: [], commands: {}, battleActions: [], menuChecks: [], captures: [], cannonExplosions: [] };
+        engineVersion: cc.ENGINE_VERSION || cc.VERSION, checkpoints: [], commands: {}, battleActions: [], menuChecks: [], captures: [], cannonExplosions: [], passages: [] };
     const capture = async name => {
         if (!captureImages) return;
         const cameras = [...new Set([...cc.director.getScene().getComponentsInChildren(cc.Camera),
@@ -195,43 +195,74 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
             for(let i=0;i<24;i++)await nextFrame();
             ensure(!panel() && same(snapshot(),start),'Closing the panel turned a held menu key into a map step');
         } finally { jsb.onKeyUp(up); await nextFrame(); }
+        await tap('ArrowLeft',37);
+        const turned = hero().position;
+        ensure(turned.x===hero(start).position.x && turned.y===hero(start).position.y && turned.facing==='west' &&
+            !turned.offsetX && !turned.offsetY && snapshot().map.movedDistance===start.map.movedDistance,
+            'A brief direction press should only change facing');
+        jsb.onKeyDown(right);
+        try {
+            await wait(()=>hero().position.offsetX>0,'continuous movement before the next tile',200);
+        } finally { jsb.onKeyUp(right); }
+        const released = {...hero().position};
+        for(let i=0;i<20;i++)await nextFrame();
+        ensure(same(hero().position,released) && released.offsetX>0,'Releasing the direction did not stop at the current partial position');
+        emit('Menu保存');
+        getApp().send({type:'Move',direction:'south'});
+        emit('Menu读取');
+        await wait(()=>getApp()!==original && !getBoot().loading && !getApp().scenes.busy,'restore partial position');
+        ensure(same(hero().position,released),'Save and load moved a stopped character to a different position');
         // West and north from the awakening cot is a wall with a clear eastward passage.
-        await tap('ArrowLeft',37); await tap('ArrowUp',38); await tap('ArrowUp',38);
+        for(const direction of ['west','north','north']) getApp().send({type:'Move',direction});
         ensure(hero().position.x===3 && hero().position.y===5,'Laboratory wall approach failed');
         let wall, slide;
-        const off=original.subscribe((s,events)=>{
+        const off=getApp().subscribe((s,events)=>{
             for(const e of events) {
                 if(e.type==='Blocked' && !wall) wall={position:{...hero(s).position},distance:s.map.movedDistance,text:e.data.text};
-                if(e.type==='Moved' && wall && !slide) slide={position:{...hero(s).position},distance:s.map.movedDistance};
+                if(e.type==='PositionAdvanced' && e.data.tileCompleted && wall && !slide)
+                    slide={position:{...hero(s).position},distance:s.map.movedDistance};
             }
         });
         try {
-            jsb.onKeyDown(right); jsb.onKeyDown(up);
+            jsb.onKeyDown(up);
+            await wait(()=>!!wall,'held direction blocked by the laboratory wall',200);
+            jsb.onKeyDown(right);
             await wait(()=>!!slide,'held directions at the laboratory wall',200);
         } finally { jsb.onKeyUp(up); jsb.onKeyUp(right); off(); await nextFrame(); }
-        ensure(wall.position.x===4 && wall.position.y===5 && wall.position.facing==='north' && wall.text.includes('无法通行'),
+        ensure(wall.position.x===3 && wall.position.y===5 && wall.position.facing==='north' && wall.text.includes('无法通行'),
             'The blocked first step did not turn toward the laboratory wall or explain the terrain');
-        ensure(slide.position.x===5 && slide.position.y===5 && slide.position.facing==='east' && slide.distance===wall.distance+1,
+        ensure(slide.position.x===4 && slide.position.y===5 && slide.position.facing==='east' && slide.distance===wall.distance+1,
             'Holding both directions at the wall did not take exactly one legal eastward step');
-        emit('Menu读取'); await wait(()=>getApp()!==original && !getBoot().loading && !getApp().scenes.busy,'restore awakening after input check');
+        const afterInput=getApp();
+        emit('Menu备份'); await wait(()=>getApp()!==afterInput && !getBoot().loading && !getApp().scenes.busy,'restore awakening after input check');
         ensure(same(snapshot(),start),'Field input check did not restore the original chapter state');
-        evidence.fieldInput={wall,slide,restored:true};
-        evidence.menuChecks.push('keyboard-bag-return','held-menu-key-release','held-turn-at-laboratory-wall');
+        evidence.fieldInput={turned,released,wall,slide,restored:true};
+        evidence.menuChecks.push('keyboard-bag-return','held-menu-key-release','tap-faces-only','partial-stop-and-save','held-turn-at-laboratory-wall');
     };
-    const directionKeys = {north:['ArrowUp',38],east:['ArrowRight',39],south:['ArrowDown',40],west:['ArrowLeft',37]};
     const send = async command => {
         if (command.type !== 'Shop') closeField();
         const before=snapshot(), events=[];
         const off=getApp().subscribe((_,batch)=>events.push(...batch));
         try {
             if (command.type === 'Move') {
-                const key=directionKeys[command.direction];
-                if (!evidence.nativeInputs[key[0]]) await tap(...key);
-                else {
-                    const control=active(boot.exploration,'Move'+command.direction);
-                    ensure(control,'Missing direction pad: '+command.direction);
-                    control.emit(cc.Node.EventType.TOUCH_START); control.emit(cc.Node.EventType.TOUCH_END);
-                    count('touch-direction');
+                // The input timing and renderer are exercised above. Route playback uses
+                // the same application command with a full cell for an exact checkpoint.
+                const moved=getApp().send(command);
+                ensure(moved.ok,'Route command failed: '+moved.error);
+                if (moved.snapshot.pending && getApp().scenes.passage) {
+                    const scenes=getApp().scenes, leaving=scenes.passage;
+                    ensure(leaving.phase==='departure' && leaving.mapId===before.map.mapId && scenes.busy,
+                        'The portal should animate its departure while holding input');
+                    await wait(()=>scenes.passage?.phase==='arrival','visible portal arrival',350);
+                    const arriving=scenes.passage;
+                    ensure(scenes.busy && arriving.mapId===snapshot().map.mapId && arriving.mode===hero().driver.mode,
+                        'Portal arrival should animate the current traveler in the destination scene');
+                    await stable();
+                    ensure(!scenes.passage && !hero().position.offsetX && !hero().position.offsetY &&
+                        hero().position.x===arriving.to.x && hero().position.y===arriving.to.y,
+                        'Stable traveler should occupy the arrival point on the portal approach');
+                    if (hero().driver.mode==='drive') ensure(same(hero().position,tank().position),'Vehicle did not arrive with its driver');
+                    evidence.passages.push({from:leaving.mapId,to:arriving.mapId,mode:arriving.mode,entry:arriving.to});
                 }
             } else if (command.type === 'ChangeTravelMode') {
                 await tap('KeyV',86);
@@ -406,6 +437,9 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     };
     await walkChapter({ snapshot, hero, tank, bag, maps: boot.assets.content.maps, findRoute: navigation.findRoute,
         send, fight, stable, checkpoint, install, survey, provision });
+    ensure(evidence.passages.some(p=>p.from==='r01_factory' && p.to==='r01_world') &&
+        evidence.passages.some(p=>p.from==='r01_world' && p.to==='r01_town') &&
+        evidence.passages.some(p=>p.from==='r01_town' && p.to==='r01_world'),'Missing factory or town arrival checks');
     closeField();
     ensure(evidence.battleActions.some(a => a.weapon === '20mm机关炮'), 'Road battles did not exercise the recovered gun');
     ensure(cc.director.getScene().name === 'Town_RustRiver', 'Town should use its own native scene');

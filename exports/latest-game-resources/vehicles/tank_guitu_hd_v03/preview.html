@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>归途 · 高清战斗定稿</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      background: #101511;
+      color: #e9e6d8;
+      --border: #3a4535;
+      --muted: #b5b8a5;
+      --accent: #dcc789;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1120px, 100% - 40px); margin: 0 auto; padding: 32px 0 40px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; font-weight: 750; }
+    h2 { font-size: 16px; font-weight: 700; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 20px; }
+    header p, .muted { color: var(--muted); font-size: 13px; }
+    header a { color: var(--accent); font-size: 13px; text-underline-offset: 3px; }
+    .panel { background: #1b221a; border: 1px solid var(--border); border-radius: 10px; }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 12px 14px;
+    }
+    .title-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+    .stage { padding: 0 8px 8px; }
+    .stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 12 / 5;
+      border-radius: 5px;
+      background: #333d2d;
+    }
+    .segmented { display: flex; gap: 3px; padding: 3px; background: #101611; border-radius: 6px; }
+    button, select { font: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      min-height: 32px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: transparent;
+    }
+    button:hover { background: #2c3527; }
+    button[aria-pressed="true"] { color: var(--accent); border-color: #596144; background: #303a2b; }
+    button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .details { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: 12px; }
+    .inspection .panel-heading button { border-color: #596144; }
+    .inspection-view {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      margin: 0 8px 8px;
+      border-radius: 5px;
+      background: radial-gradient(ellipse at 50% 42%, #343f30 0%, #252e24 57%, #19201a 100%);
+    }
+    .inspection-view canvas { display: block; width: min(100%, 460px); height: auto; }
+    .controls { padding: 12px 14px 16px; }
+    .controls h2 { margin: 0 0 10px; }
+    .slot-list { display: grid; gap: 8px; }
+    .slot { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; }
+    .slot label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .slot label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--slot-color); }
+    .slot select {
+      display: block;
+      width: 100%;
+      min-height: 41px;
+      padding: 6px 9px;
+      border-radius: 5px;
+      border: 1px solid #4b5546;
+      background: #121912;
+      font-size: 14px;
+    }
+    .note { margin-top: 10px; line-height: 1.55; }
+    .error { margin: 12px 0 0; color: #ffc397; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 720px) {
+      main { width: calc(100% - 24px); padding: 20px 0 28px; }
+      header { gap: 10px; margin-bottom: 14px; }
+      .details { grid-template-columns: 1fr; }
+      .controls { grid-row: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>归途</h1>
+      <p>初始战车 · 高清车体定稿</p>
+      <a href="map-preview.html">大世界行驶预览</a>
+    </header>
+    <section class="panel" aria-labelledby="battle-title">
+      <div class="panel-heading">
+        <div class="title-group">
+          <h2 id="battle-title">战场对照</h2>
+          <span class="muted">锈河荒野 · 锅壳蜗牛</span>
+        </div>
+        <div class="segmented" role="group" aria-label="对照战车外观">
+          <button type="button" data-mode="hd" aria-pressed="true">高清换装</button>
+          <button type="button" data-mode="classic" aria-pressed="false">原像素</button>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="battlefield" width="960" height="400" role="img" aria-label="锈河荒野里，归途在右侧与锅壳蜗牛对峙。"></canvas>
+      </div>
+    </section>
+    <div class="details">
+      <section class="panel inspection" aria-labelledby="detail-title">
+        <div class="panel-heading">
+          <h2 id="detail-title">战车近看</h2>
+          <button type="button" id="mounts" aria-pressed="false">显示挂点</button>
+        </div>
+        <div class="inspection-view">
+          <canvas id="inspection" width="320" height="180" role="img" aria-label="归途高清战车分层合成。"></canvas>
+        </div>
+      </section>
+      <section class="panel controls" aria-labelledby="equipment-title">
+        <h2 id="equipment-title">更换武器</h2>
+        <div class="slot-list" id="slots"></div>
+        <p class="muted note">默认展示空车体。副炮装在炮塔顶，两款 S-E 都斜挂在车尾近侧的导轨上。</p>
+      </section>
+    </div>
+    <p class="sr-only" id="loadout" role="status"></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+  <script src="layers.js"></script>
+  <script>
+    'use strict';
+
+    const stage = document.getElementById('battlefield');
+    const inspection = document.getElementById('inspection');
+    const stageContext = stage.getContext('2d');
+    const detailContext = inspection.getContext('2d');
+    const loadout = document.getElementById('loadout');
+    const mountButton = document.getElementById('mounts');
+    const modeButtons = [...document.querySelectorAll('[data-mode]')];
+    const colors = { main: '#f2ca7e', secondary: '#aacf98', special: '#9ac4d8' };
+    const images = new Map();
+    const selection = new Map();
+    const art = window.GUITU_HD;
+    let classic = false;
+    let showMounts = false;
+    let tank, tankContext;
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => { images.set(src, image); resolve(); };
+        image.onerror = () => reject(new Error(`无法读取 ${src}`));
+        image.src = src;
+      });
+    }
+
+    function drawPart(part) {
+      if (!part?.src) return;
+      tankContext.drawImage(images.get(part.src), part.x, part.y, part.width, part.height);
+    }
+
+    function composeTank() {
+      tankContext.clearRect(0, 0, tank.width, tank.height);
+      drawPart(art.chassis);
+      for (const id of art.drawOrder) drawPart(selection.get(id));
+    }
+
+    function drawStage() {
+      stageContext.clearRect(0, 0, stage.width, stage.height);
+      stageContext.imageSmoothingEnabled = false;
+      stageContext.drawImage(images.get('battlefield.png'), 0, 0, stage.width, stage.height);
+      stageContext.drawImage(images.get('snail.png'), 200, 176, 160, 94);
+      if (classic) {
+        stageContext.drawImage(images.get('classic.png'), 709, 137, 192, 128);
+        stage.setAttribute('aria-label', '锈河荒野里，原像素战车在右侧与锅壳蜗牛对峙。');
+        return;
+      }
+      const { x, y, width, height } = art.battle;
+      stageContext.imageSmoothingEnabled = true;
+      stageContext.imageSmoothingQuality = 'high';
+      stageContext.drawImage(tank, x, y, width, height);
+      stage.setAttribute('aria-label', '锈河荒野里，高清归途战车在右侧与锅壳蜗牛对峙。');
+    }
+
+    function drawInspection() {
+      detailContext.clearRect(0, 0, inspection.width, inspection.height);
+      detailContext.drawImage(tank, 0, 0);
+      if (!showMounts) return;
+      for (const slot of art.slots) {
+        const [x, y] = slot.mount;
+        detailContext.beginPath();
+        detailContext.arc(x, y, 6, 0, Math.PI * 2);
+        detailContext.fillStyle = '#18201a';
+        detailContext.fill();
+        detailContext.lineWidth = 1.8;
+        detailContext.strokeStyle = colors[slot.id];
+        detailContext.stroke();
+        detailContext.beginPath();
+        detailContext.arc(x, y, 2, 0, Math.PI * 2);
+        detailContext.fillStyle = colors[slot.id];
+        detailContext.fill();
+      }
+    }
+
+    function update() {
+      composeTank();
+      drawStage();
+      drawInspection();
+      const summary = art.slots.map(slot => `${slot.label} ${selection.get(slot.id)?.label || '空置'}`).join('，');
+      loadout.textContent = `当前挂载，${summary}。`;
+      inspection.setAttribute('aria-label', `归途高清战车。${summary}。`);
+    }
+
+    function buildControls() {
+      const list = document.getElementById('slots');
+      for (const slot of art.slots) {
+        const row = document.createElement('div');
+        row.className = 'slot';
+        row.style.setProperty('--slot-color', colors[slot.id]);
+        const label = document.createElement('label');
+        label.textContent = slot.label;
+        label.htmlFor = `slot-${slot.id}`;
+        const select = document.createElement('select');
+        select.id = label.htmlFor;
+        for (const option of slot.options) select.add(new Option(option.label, option.id));
+        const initial = slot.options.find(option => option.id === art.preset[slot.id]) || slot.options[0];
+        select.value = initial.id;
+        selection.set(slot.id, initial);
+        select.addEventListener('change', () => {
+          selection.set(slot.id, slot.options.find(option => option.id === select.value));
+          update();
+        });
+        row.append(label, select);
+        list.append(row);
+      }
+    }
+
+    async function initialize() {
+      if (!art) throw new Error('无法读取 layers.js');
+      const sources = new Set(['battlefield.png', 'snail.png', 'classic.png', art.chassis.src]);
+      for (const slot of art.slots) {
+        for (const option of slot.options) {
+          if (option.src) sources.add(option.src);
+        }
+      }
+      await Promise.all([...sources].map(loadImage));
+      const [width, height] = art.size;
+      inspection.width = width;
+      inspection.height = height;
+      tank = document.createElement('canvas');
+      tank.width = width;
+      tank.height = height;
+      tankContext = tank.getContext('2d');
+      buildControls();
+      for (const button of modeButtons) {
+        button.addEventListener('click', () => {
+          classic = button.dataset.mode === 'classic';
+          for (const mode of modeButtons) mode.setAttribute('aria-pressed', String(mode === button));
+          drawStage();
+        });
+      }
+      mountButton.addEventListener('click', () => {
+        showMounts = !showMounts;
+        mountButton.setAttribute('aria-pressed', String(showMounts));
+        drawInspection();
+      });
+      update();
+    }
+
+    initialize().catch(error => {
+      const message = document.getElementById('error');
+      message.textContent = `预览加载失败。${error.message}。请保留预览页面同目录下的素材。`;
+      message.hidden = false;
+    });
+  </script>
+</body>
+</html>

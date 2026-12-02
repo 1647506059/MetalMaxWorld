@@ -4,7 +4,8 @@ import { HERO, TANK } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { nearVehicle } from '../../simulation/systems/VehicleSystem';
-import { fieldConcealed, fieldPortrait } from './FieldGuide';
+import { fieldConcealed, fieldPortrait, nearbyObjects } from './FieldGuide';
+import { fieldSignHeight, fieldSignWidth } from './FieldArt';
 import { MAP_TILE_SIZE as TILE } from './MapScale';
 
 /** The empty corner of each interior atlas map uses that room's own unlit wall colour. */
@@ -21,12 +22,10 @@ interface FieldObjectView {
     center: Point;
     portrait?: string;
     label?: Bounds;
+    selected?: boolean;
 }
 function overlaps(a: Bounds, b: Bounds): boolean {
     return a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
-}
-function labelWidth(text: string): number {
-    return Array.from(text).reduce((width, glyph) => width + (glyph.charCodeAt(0) < 128 ? 9 : 14), 6);
 }
 function distance(point: Point, object: MapObject): number {
     return Math.max(object.x-point.x, point.x-object.x-object.width+1, 0)
@@ -39,6 +38,7 @@ export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<
     const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
     const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.position!;
     const resolved = s.mapChanges[map.id]?.resolvedIds || [];
+    const focused = nearbyObjects(map,s)[0]?.id;
     const tankVisible = tank.mapId === map.id && !fieldConcealed(map,s.flags,tank.x,tank.y);
     const walking = hero.driver!.mode === 'walk';
     const rect = (point: Point): Bounds => ({
@@ -55,24 +55,27 @@ export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<
         const center = {x: r.x + TILE/2, y: r.y + TILE/2};
         const radius = portrait?.startsWith('r01_') ? 24 : TILE/2;
         if (center.x < -radius || center.x >= width+radius || center.y < -radius || center.y >= height+radius) return;
-        const object: FieldObjectView = { index, center, portrait };
+        const object: FieldObjectView = { index, center, portrait, selected: o.id === focused };
         objects.push(object);
         if (portrait) occupied.push({x:center.x-radius, y:center.y-radius, width:2*radius, height:2*radius});
         const d = distance(heroDisplay, o);
-        if (d <= (view.atlas === 'interior' ? 7 : 12) && center.x >= 0 && center.x < width && center.y >= 0 && center.y < height)
+        if (d <= (view.atlas === 'interior' ? 7 : 10) && center.x >= 0 && center.x < width && center.y >= 0 && center.y < height)
             candidates.push({object, distance:d});
     });
-    candidates.sort((a,b) => a.distance-b.distance || a.object.index-b.object.index);
+    candidates.sort((a,b) => Number(b.object.selected)-Number(a.object.selected) || a.distance-b.distance || a.object.index-b.object.index);
+    let signs = 0;
     for (const {object} of candidates) {
-        const {index,center,portrait} = object, w = labelWidth(map.objects[index].label), h = 19;
-        if (w+6 > width) continue;
-        const x = Math.max(3, Math.min(width-w-3, Math.round(center.x-w/2)));
-        const gap = (portrait?.startsWith('r01_') ? 24 : TILE/2) + 2;
+        const {index,center,portrait} = object, w = fieldSignWidth(map.objects[index].label), h = fieldSignHeight;
+        if (w+8 > width) continue;
+        const x = Math.max(4, Math.min(width-w-4, Math.round((center.x-w/2)/2)*2));
+        const gap = (portrait?.startsWith('r01_') ? 24 : TILE/2) + 4;
         for (const y of [center.y-gap-h, center.y+gap]) {
-            const box = {x, y, width:w, height:h};
-            if (y < 2 || y+h > height-2 || occupied.some(r => overlaps(box,r))) continue;
-            occupied.push(box); object.label = box; break;
+            const anchor = Math.round(y/2)*2;
+            const bounds = {x, y:anchor, width:w+2, height:h+2};
+            if (anchor < 4 || anchor+h > height-4 || occupied.some(r => overlaps(bounds,r))) continue;
+            occupied.push(bounds); object.label = {x,y:anchor,width:w,height:h}; signs++; break;
         }
+        if (signs >= 5) break;
     }
     const size = map.vehicleFootprint || 1;
     const canBoard = walking && tankVisible && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)

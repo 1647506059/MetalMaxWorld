@@ -1,14 +1,24 @@
 {
-  "verifiedBeijing": "2026-12-02T14:19:19+08:00",
+  "verifiedBeijing": "2026-12-02T16:29:41+08:00",
   "engine": "Cocos Creator 3.8.8",
   "target": "Windows x64 Debug",
   "testedDistribution": "MetalMaxWorld-Chapter1-Windows-x64.zip",
-  "archiveBytes": 49881614,
-  "archiveSha256": "bdf06406a77a93dbf470770610443861b7600a209c456ee5ed60a24ac93e7aed",
+  "archiveBytes": 48720056,
+  "archiveSha256": "3caaf10eef4109621f16256f28b64869ffd0569ce45858bd526888d382fdea43",
+  "resourceCleanup": {
+    "previousArchiveSha256": "bdf06406a77a93dbf470770610443861b7600a209c456ee5ed60a24ac93e7aed",
+    "removedVehicleGenerations": 4,
+    "removedImageFiles": 176,
+    "removedZipEntries": 532,
+    "nativeSmokeHarnessRevision": "e34b6ca",
+    "scenarioCheckpointsPassed": 13,
+    "interactionChecksPassed": 22,
+    "runtimeExceptions": 0
+  },
   "executableSha256": "b591e366c765a95be5531fe375e8443bb92fed8778f90f8511905bd30b769930",
   "regionSourceSha256": "15a9c0d4584c4c2aee1db8b4ee0e3e862d143ed8b1c8e62d2eead1dd5b75659e",
   "compiledRegionSha256": "684152e999a7c744553a862c419d2970820a97e9ec248e6f4afa4c51ff46fa0b",
-  "packageFilesVerified": 2030,
+  "packageFilesVerified": 1498,
   "sourceMapTypescriptFilesMatched": 70,
   "mapAtlasSha256": {
     "world": "c2bf1eee506458c93217a58206733a1f4da87de87ed7f7af1a28661b64d49d88",

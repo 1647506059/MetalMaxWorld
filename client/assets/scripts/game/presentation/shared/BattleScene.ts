@@ -1,18 +1,24 @@
 import { enemies } from '../../content/definitions/BattleDefinition';
-import { recovered20mm } from '../../simulation/systems/VehicleSystem';
-import { recoveredGunColors } from './TankMapPose';
 import { HERO, TANK } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
+import { recovered20mm } from '../../simulation/systems/VehicleSystem';
 import { BattlePlayback, BATTLE_ENTRY_MS, cueImpact, cueDuration } from './BattlePlayback';
+import type { BattleCue } from './BattlePlayback';
 
 export interface BattleRect { x: number; y: number; w: number; h: number }
 export interface BattleContact { x: number; y: number; w: number; nativeWidth: number; nativeHeight: number }
 export interface BattleMuzzle { x: number; y: number }
+export interface BattleTankArt {
+    battleContact?: BattleContact;
+    battleMuzzle?: BattleMuzzle;
+    sourcePoses?: Record<string, {translation?: readonly [number, number]}>;
+    battleSecondary?: {frames: Record<string, BattleRect>; muzzle: BattleMuzzle};
+}
 interface Animation {
     frames: Record<string, { frame: BattleRect }>;
     animations: Record<string, { frames: readonly string[]; durationsMs: readonly number[]; loop: boolean }>;
-    meta?: { battleContact?: BattleContact; battleMuzzle?: BattleMuzzle };
+    meta?: BattleTankArt;
 }
 export interface BattleVisualData {
     backgrounds: Record<string, { name: string; frame: BattleRect }>;
@@ -28,6 +34,10 @@ export interface BattleShape { x: number; y: number; w: number; h: number; color
 export interface BattleText { x: number; y: number; text: string; size: number; color: string; }
 export interface BattleFrame { sprites: BattleSprite[]; under: BattleShape[]; over: BattleShape[]; texts: BattleText[]; caption: string; }
 export const battleRegion = (key: string): string => /factory|h07/.test(key) ? 'factory' : /scrap/.test(key) ? 'scrapyard' : /forest/.test(key) ? 'forest' : 'wilderness';
+const roofBurst = [{ fire:100, land:252 }, { fire:155, land:275 }, { fire:210, land:300 }];
+function shape(list: BattleShape[], x: number, y: number, w: number, h: number, color: string, alpha = 1): void {
+    list.push({ x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h), color, alpha });
+}
 /** Enemy formations stay in the left half; reserve the right column for the party. */
 export function battleEnemySlot(count: number, index: number): { x: number; y: number } {
     const slots = count === 1 ? [{ x: 280, y: 270 }] : count === 2
@@ -36,13 +46,14 @@ export function battleEnemySlot(count: number, index: number): { x: number; y: n
     return slots[index] || slots[slots.length - 1];
 }
 
-function pose(data: Animation, clipName: string, elapsed: number): BattleRect {
+function pose(data: Animation, clipName: string, elapsed: number): { frame: BattleRect; key?: string } {
     const clip = data.animations?.[clipName];
-    if (!clip) return { x: 0, y: 0, w: 32, h: 32 };
+    if (!clip) return {frame:{ x: 0, y: 0, w: 32, h: 32 }};
     const total = clip.durationsMs.reduce((a, b) => a + b, 0);
     let t = clip.loop ? elapsed % total : Math.min(elapsed, total - 1), i = 0;
     while (i < clip.frames.length - 1 && t >= clip.durationsMs[i]) t -= clip.durationsMs[i++];
-    return data.frames[clip.frames[i]].frame;
+    const key = clip.frames[i];
+    return {key,frame:data.frames[key].frame};
 }
 
 /** One draw plan for Canvas and Cocos. Coordinates use a 960x400 battlefield. */
@@ -56,12 +67,15 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
     if (region) frame.sprites.push({ texture: 'battle-backgrounds', frame: region.frame, x: 0, y: 0, w: 960, h: 400, alpha: 1 });
     else frame.under.push({ x: 0, y: 0, w: 960, h: 400, color: '#48563d', alpha: 1 });
     const cue = playback.current, elapsed = playback.elapsed, impact = cue ? cueImpact(cue) : Infinity;
+    const vehicleTarget = driving && cue?.kind === 'attack' && cue.targetId === HERO;
+    const vehicleImpact = vehicleTarget && elapsed >= impact ? cue.vehicleImpact : undefined;
+    const impactAge = elapsed - impact;
     const centers: Record<string, { x: number; y: number; w: number; h: number }> = {};
-    const shape = (list: BattleShape[], x: number, y: number, w: number, h: number, color: string, alpha = 1): void => { list.push({ x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h), color, alpha }); };
     const visual = (id: string, hp: number): { dx: number; alpha: number } => {
         const dying = cue?.targetId === id && cue.defeated && elapsed >= impact;
         let alpha = hp <= 0 ? dying ? Math.max(0, 1 - (elapsed - impact) / 430) : 0 : 1;
-        const hit = cue?.kind === 'attack' && cue.targetId === id && !cue.miss && cue.damage > 0 && elapsed >= impact && elapsed < impact + 240;
+        const hit = cue?.kind === 'attack' && cue.targetId === id && !cue.miss && cue.damage > 0 &&
+            !cue.vehicleImpact && elapsed >= impact && elapsed < impact + 240;
         if (hit && !playback.reducedMotion && Math.floor((elapsed - impact) / 45) % 2) alpha *= .32;
         let dx = 0;
         if (!playback.reducedMotion) {
@@ -87,61 +101,68 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
         frame.sprites.push({ texture: 'monsters-atlas', frame: { x: r.x, y: r.y, w: r.width, h: r.height }, x: x - w / 2 + v.dx, y: y - h, w, h, alpha: v.alpha });
     });
     const main = cue?.kind === 'attack' && cue.actorId === HERO && (cue.weapon === 'main' || cue.weapon === 'special');
-    const r = driving ? pose(assets.tank, main && elapsed < 440 ? 'battle.left.fire' : 'battle.left.idle', main ? elapsed : time)
+    const partyPose = driving ? pose(assets.tank, main && elapsed < 440 ? 'battle.left.fire' : 'battle.left.idle', main ? elapsed : time)
         : pose(assets.hero, cue?.actorId === HERO && cue.kind === 'attack' ? 'escape.left.walk' : 'escape.left.idle', time);
     const entry = Math.max(0, Math.min(1, 1 - playback.intro / BATTLE_ENTRY_MS));
     const entering = playback.intro > 0 && driving;
     const pw = driving ? 192 : 80, ph = driving ? 128 : 80;
-    const px = 805 + (entering && !playback.reducedMotion ? Math.round(251 * (1 - entry) ** 2) : 0);
-    const py = 265 + (entering && !playback.reducedMotion ? Math.round(Math.sin(entry * Math.PI * 8) * 2 * (1 - entry)) : 0);
+    const recoil = vehicleImpact && !playback.reducedMotion ? ([1, .65, -.28, .22, -.12][Math.floor(impactAge / 52)] || 0) : 0;
+    const thrust = vehicleImpact === 'hull' ? 16 : vehicleImpact === 'armor' ? 10 : 4;
+    const px = 805 + Math.round(recoil * thrust) + (entering && !playback.reducedMotion ? Math.round(251 * (1 - entry) ** 2) : 0);
+    const py = 265 - Math.round(recoil * (vehicleImpact === 'hull' ? 3 : 1))
+        + (entering && !playback.reducedMotion ? Math.round(Math.sin(entry * Math.PI * 8) * 2 * (1 - entry)) : 0);
+    const contact = assets.tank.meta?.battleContact;
+    const sx = pw / (contact?.nativeWidth ?? 96), sy = ph / (contact?.nativeHeight ?? 64);
+    // Tank sprites have a transparent muzzle margin. Aim at the plate above
+    // the leading tread, using the same hull anchor as the contact shadow.
+    const plate = { x: px - pw / 2 + ((contact?.x ?? 31) + 7) * sx, y: py - ph + 42 * sy };
     centers[HERO] = { x: px, y: py - ph * .55, w: pw, h: ph };
     const pv = visual(HERO, playback.hp);
     if (entering && playback.reducedMotion) pv.alpha *= entry;
     if (driving) {
         // Contact belongs under the hull's treads, not under the transparent
         // cannon margin. Keep it thin and move it with the actual vehicle.
-        const contact = assets.tank.meta?.battleContact;
-        const sx = pw / (contact?.nativeWidth ?? 96), sy = ph / (contact?.nativeHeight ?? 64);
         const x = px - pw / 2 + pv.dx + (contact?.x ?? 31) * sx;
         const y = py - ph + (contact?.y ?? 60) * sy;
         const width = (contact?.w ?? 59) * sx;
         shape(frame.under, x + 4, y, width - 8, 4, '#18211b', pv.alpha * .22);
         shape(frame.under, x + 10, y + 4, width - 20, 2, '#18211b', pv.alpha * .12);
     } else shape(frame.under, px - 16 + pv.dx, py - 4, 32, 4, '#15231e', pv.alpha * .25);
-    frame.sprites.push({ texture: driving ? 'tank-battle-atlas' : 'hero-atlas', frame: r, x: px - pw / 2 + pv.dx, y: py - ph, w: pw, h: ph, alpha: pv.alpha });
+    const spriteX = px - pw / 2 + pv.dx, spriteY = py - ph;
+    frame.sprites.push({ texture: driving ? 'tank-battle-atlas' : 'hero-atlas', frame: partyPose.frame, x: spriteX, y: spriteY, w: pw, h: ph, alpha: pv.alpha });
     const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
-    const installedGun = driving && tank.secondaryGun === recovered20mm;
-    const secondaryFiring = installedGun && cue?.actorId === HERO && cue.weapon === 'secondary';
-    // Mount on the hull below the turret. Only the light barrel recoils in a burst.
-    const gunX = px - pw / 2 + pv.dx + 61 + (secondaryFiring && !playback.reducedMotion && elapsed < impact && Math.floor(elapsed / 50) % 2 ? 2 : 0);
-    const gunY = py - ph + 79;
-    if (installedGun) {
-        shape(frame.over, gunX, gunY, 26, 5, recoveredGunColors.barrel, pv.alpha);
-        shape(frame.over, gunX + 2, gunY, 23, 2, recoveredGunColors.highlight, pv.alpha);
-        for (const offset of [8, 13, 18]) shape(frame.over, gunX + offset, gunY + 1, 2, 2, recoveredGunColors.vent, pv.alpha);
-        shape(frame.over, gunX + 24, gunY - 2, 13, 9, recoveredGunColors.receiver, pv.alpha);
-        shape(frame.over, gunX + 28, gunY - 2, 4, 9, recoveredGunColors.clamp, pv.alpha);
-    }
+    const secondary = assets.tank.meta?.battleSecondary;
+    const roofFrame = driving && tank.secondaryGun === recovered20mm && partyPose.key ? secondary?.frames[partyPose.key] : undefined;
+    const roofShot = !!roofFrame && cue?.kind === 'attack' && cue.actorId === HERO && cue.weapon === 'secondary';
+    const kick = roofShot && !playback.reducedMotion && roofBurst.some(shot => elapsed >= shot.fire && elapsed < shot.fire+24) ? sx : 0;
+    const poses = assets.tank.meta?.sourcePoses;
+    const idleKey = assets.tank.animations?.['battle.left.idle']?.frames[0];
+    const resting = idleKey ? poses?.[idleKey]?.translation : undefined;
+    const placed = partyPose.key ? poses?.[partyPose.key]?.translation : undefined;
+    const originX = spriteX + (resting && placed ? (placed[0]-resting[0])*sx : 0);
+    const originY = spriteY + (resting && placed ? (placed[1]-resting[1])*sy : 0);
+    if (roofFrame) frame.sprites.push({ texture:'tank-battle-atlas', frame:roofFrame, x:spriteX+kick, y:spriteY, w:pw, h:ph, alpha:pv.alpha });
     if (cue) {
         const a = centers[cue.actorId], b = centers[cue.targetId];
         if (cue.kind === 'attack' && a && b) {
-            const blast = main && cue.miss ? { x: Math.max(144, b.x - 72), y: Math.min(340, b.y + 40) } : b;
-            if (elapsed > 120 && elapsed < impact && cue.effect !== 'melee') {
+            const blast = vehicleTarget ? cue.miss ? { x: plate.x + 70, y: plate.y - 92 } : plate
+                : main && cue.miss ? { x: Math.max(144, b.x - 72), y: Math.min(340, b.y + 40) } : b;
+            if (roofShot && secondary) {
+                const muzzle = {x:originX+kick+secondary.muzzle.x*sx,y:originY+secondary.muzzle.y*sy};
+                const target = cue.miss ? {x:Math.max(100,b.x-48),y:Math.max(60,b.y-54)} : b;
+                drawRoofBurst(frame.over,muzzle,target,elapsed,impact,cue.miss,playback.reducedMotion);
+            } else if (elapsed > 120 && elapsed < impact && cue.effect !== 'melee') {
                 const t = (elapsed - 120) / (impact - 120);
                 const muzzle = cue.actorId === HERO && driving ? assets.tank.meta?.battleMuzzle : undefined;
-                const contact = assets.tank.meta?.battleContact;
-                const start = secondaryFiring ? { x: gunX, y: gunY + 2 } : muzzle ? { x: px - pw / 2 + pv.dx + muzzle.x * pw / (contact?.nativeWidth ?? 96),
-                    y: py - ph + muzzle.y * ph / (contact?.nativeHeight ?? 64) }
+                const start = muzzle ? { x: originX + muzzle.x * sx, y: originY + muzzle.y * sy }
                     : { x: a.x + (cue.actorId === HERO ? -a.w * .43 : a.w * .35), y: a.y - 4 };
-                const x = start.x + (blast.x - start.x) * t, y = start.y + (blast.y - start.y + (cue.miss && !main ? -60 : 0)) * t;
+                const x = start.x + (blast.x - start.x) * t;
+                const y = start.y + (blast.y - start.y + (cue.miss && !main && !vehicleTarget ? -60 : 0)) * t;
                 const color = cue.effect === 'acid' ? '#a3d768' : '#ffe4a0';
                 shape(frame.over, x - 5, y - 2, main ? 12 : 6, main ? 5 : 3, color);
-                if (secondaryFiring && !playback.reducedMotion) for (const delay of [.12, .24]) {
-                    if (t > delay) shape(frame.over, start.x + (blast.x - start.x) * (t - delay), start.y + (blast.y - start.y) * (t - delay), 6, 2, color);
-                }
                 if (!playback.reducedMotion && elapsed < 210) { shape(frame.over, start.x - 4, start.y - 9, 8, 18, '#f8c866'); shape(frame.over, start.x - 10, start.y - 3, 20, 6, '#fff1b5'); }
             }
-            if (elapsed >= impact && (main || !cue.miss)) {
+            if (!roofShot && elapsed >= impact && (main || !cue.miss)) {
                 const fx = assets.battle?.effects, timeline = main ? fx?.animations[!cue.miss && cue.defeated ? 'cannon-hit-27' : 'cannon-hit-01'] : undefined;
                 if (timeline && fx) {
                     let t = elapsed - impact;
@@ -164,11 +185,15 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
                         }
                         t -= f.durationMs;
                     }
-                } else if (!main && elapsed < impact + 180 && !playback.reducedMotion) {
+                } else if (!main && !vehicleTarget && impactAge < 180 && !playback.reducedMotion) {
                     const spread = 4 + Math.floor((elapsed - impact) / 15);
                     for (const side of [-1, 1]) { shape(frame.over, b.x + side * spread - 3, b.y - 2, 6, 3, '#f5d794'); shape(frame.over, b.x - 2, b.y + side * spread - 3, 3, 6, '#f5d794'); }
                 }
             }
+        }
+        if (vehicleTarget && elapsed >= impact) {
+            if (vehicleImpact) drawVehicleImpact(frame, cue, plate, impactAge, playback.reducedMotion);
+            else if (cue.miss) frame.texts.push({ x: 825, y: 144, text: '未命中', size: 18, color: '#dfdac9' });
         }
         if (elapsed >= impact && elapsed < cueDuration(cue)) {
             const b = centers[cue.targetId] || centers[HERO];
@@ -182,4 +207,57 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
     if (playback.intro > fadeEnd) shape(frame.over, 0, 0, 960, 400, '#101e19', Math.min(1, (playback.intro - fadeEnd) / fade));
     // Rewards use the information window as well; no third settlement window.
     return frame;
+}
+
+function drawRoofBurst(shapes: BattleShape[], muzzle: BattleMuzzle, target: BattleMuzzle,
+    elapsed: number, impact: number, miss: boolean, reducedMotion: boolean): void {
+    const shots = reducedMotion ? roofBurst.slice(-1) : roofBurst;
+    for (const {fire,land} of shots) {
+        const age = elapsed-fire;
+        if (age < 0 || elapsed >= land) continue;
+        const t = age/(land-fire), x = muzzle.x+(target.x-muzzle.x)*t, y = muzzle.y+(target.y-muzzle.y)*t;
+        shape(shapes,x,y-2,12,4,'#ad672f',.72);
+        shape(shapes,x-2,y-1,9,2,'#ffe4a0',reducedMotion ? .72 : 1);
+        if (reducedMotion) continue;
+        if (age < 28) {
+            shape(shapes,muzzle.x-10,muzzle.y-4,12,8,'#de9b48');
+            shape(shapes,muzzle.x-6,muzzle.y-2,8,4,'#fff2bf');
+            shape(shapes,muzzle.x-6,muzzle.y-6,4,12,'#f8c866');
+        } else if (age < 84) shape(shapes,muzzle.x+2,muzzle.y-5-age/12,5,3,'#8c8061',Math.max(0,1-age/85)*.6);
+    }
+    const age = elapsed-impact;
+    if (miss || age < 0 || age >= 165) return;
+    const spread = reducedMotion ? 8 : 5+age/10, fade = reducedMotion ? .65 : 1-age/165;
+    shape(shapes,target.x-spread,target.y-2,6,3,'#f5d794',fade);
+    shape(shapes,target.x+spread-3,target.y+1,5,2,'#e6a955',fade);
+    shape(shapes,target.x-1,target.y-spread-3,3,5,'#fff2bf',fade);
+}
+
+function drawVehicleImpact(frame: BattleFrame, cue: BattleCue, plate: { x: number; y: number }, age: number, reducedMotion: boolean): void {
+    const blocked = cue.vehicleImpact === 'deflected', hull = cue.vehicleImpact === 'hull';
+    const color = blocked ? '#cbe4e8' : hull ? '#ff9a64' : '#ffe499';
+    const text = blocked ? '装甲挡住' : hull ? '装甲击穿' : '装甲受损';
+    const losses = [cue.spDamage > 0 ? `−${cue.spDamage} SP` : '', cue.hpDamage > 0 ? `乘员 −${cue.hpDamage} HP` : ''].filter(Boolean);
+    frame.texts.push({ x: 812, y: 132, text: [text, ...losses].join('  '), size: 20, color });
+    const faults = [cue.mainGunBroken ? '主炮损坏' : '', cue.engineStopped ? '发动机停转' : ''].filter(Boolean);
+    if (faults.length) frame.texts.push({ x: 812, y: 155, text: faults.join('  '), size: 18, color: '#ffb09a' });
+
+    // One local contact flash, with a stable dimmer pattern in reduced motion.
+    const x = plate.x, y = plate.y, size = blocked ? 10 : hull ? 24 : 18;
+    const flash = reducedMotion ? .65 : age < 120 ? 1 - age / 240 : 0;
+    if (flash > 0) {
+        shape(frame.over, x - size / 2, y - 2, size, 4, color, flash);
+        shape(frame.over, x - 2, y - size / 2, 4, size, color, flash);
+        shape(frame.over, x - 3, y - 3, 6, 6, '#fff5cf', flash);
+    }
+    const distance = reducedMotion ? 12 : 5 + age / 15;
+    const alpha = reducedMotion ? .72 : 1 - age / 650;
+    for (const [dx, dy] of [[-1, -.26], [-.75, -.8], [-.22, -1], [.45, -.66], [-.78, .58]].slice(0, blocked ? 3 : 5)) {
+        shape(frame.over, x + dx * distance - 1, y + dy * distance - 1, blocked ? 4 : 6, 3, color, alpha);
+    }
+    if (hull) {
+        const rise = reducedMotion ? 8 : age / 14;
+        shape(frame.over, x + 6, y - 14 - rise, 7, 6, '#70615e', alpha);
+        shape(frame.over, x + 12, y - 21 - rise, 6, 5, '#ac846a', alpha * .76);
+    }
 }

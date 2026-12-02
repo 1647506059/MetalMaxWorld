@@ -10,8 +10,9 @@ import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import { enemies } from '../../content/definitions/BattleDefinition';
 import { tankTrackPatches } from '../shared/TankTrackMotion';
 import { tankMapGun, tankMapPose, TANK_MAP_SCALE } from '../shared/TankMapPose';
-import { MAP_TILE_SIZE, MAP_MOVE_TAIL_MS, MAP_MOVEMENT_FRAME_RATE, MAP_MOVE_REPEAT_SECONDS, mapUnitRect } from '../shared/MapScale';
+import { MAP_TILE_SIZE, MAP_MOVE_TAIL_MS, MAP_CONTINUOUS_PULSE_MS, MAP_MOVEMENT_FRAME_RATE, MAP_MOVE_REPEAT_SECONDS, heldTravelDistance, mapUnitRect } from '../shared/MapScale';
 import { MapMovement, mapCamera } from '../shared/MapMovement';
+import { mapPassage } from '../shared/MapPassage';
 import type { TrackMotion } from '../shared/TankTrackMotion';
 import { BattlePlayback } from '../shared/BattlePlayback';
 import { battleLog } from '../shared/BattleLog';
@@ -20,15 +21,19 @@ import { encounterStatus } from '../shared/EncounterStatus';
 import { bagSummary, conversationTopics, heldTravelDirection, journeyRecord, nearbyObjects } from '../shared/FieldGuide';
 import { fieldTile, parkingCorners, projectField } from '../shared/FieldProjection';
 import { FieldTerrain } from '../shared/FieldTerrain';
+import { FIELD_COLLISION_MARK, FIELD_COLLISION_TINT, FieldCollisionWindow, fieldCollisionColors, fieldCollisionKinds, fieldCollisionLabels } from '../shared/FieldCollisionDebug';
+import { FactoryFieldPower } from '../shared/FactoryFieldPower';
+import { factoryRampOffset } from '../shared/FactoryFieldArt';
+import { fieldInk, fieldText, fieldTheme, paintFieldSign, worldFieldTheme } from '../shared/FieldArt';
 import { renderRegionSurvey } from './RegionSurveyPanel';
 import { chapterObjective } from '../../simulation/systems/ChapterSystem';
 import { chapterActions, equipmentSummary } from '../../simulation/ChapterServices';
 import { nearVehicle, vehicleName } from '../../simulation/systems/VehicleSystem';
 import { battleEnemySlot, battleRegion, composeBattleScene } from '../shared/BattleScene';
-import type { BattleVisualData, BattleContact, BattleMuzzle } from '../shared/BattleScene';
+import type { BattleVisualData, BattleTankArt } from '../shared/BattleScene';
 
 interface Rect { x: number; y: number; w: number; h: number }
-interface Animations { meta?: { trackMotion?: TrackMotion; mapAnimationMode?: string; battleContact?: BattleContact; battleMuzzle?: BattleMuzzle }; frames: Record<string, { frame: Rect; atlas?: string }>; animations: Record<string, { frames: string[]; durationsMs: number[]; loop: boolean }> }
+interface Animations { meta?: BattleTankArt & { trackMotion?: TrackMotion; mapAnimationMode?: string }; frames: Record<string, { frame: Rect; atlas?: string }>; animations: Record<string, { frames: string[]; durationsMs: number[]; loop: boolean }> }
 interface Monsters { monsters: Array<{ id: string; frames: Array<{ id: string; rect: { x: number; y: number; width: number; height: number } }> }> }
 const directions: Record<string, Facing> = { ArrowUp: 'north', w: 'north', ArrowRight: 'east', d: 'east', ArrowDown: 'south', s: 'south', ArrowLeft: 'west', a: 'west' };
 const directionKeys = { north: 'up', east: 'right', south: 'down', west: 'left' } as const;
@@ -57,6 +62,13 @@ export async function startFirstPlayablePreview(): Promise<void> {
         const residents: Record<string,HTMLImageElement> = {};
         await Promise.all(['merchant','guard','assistant'].flatMap(role => [0,1].map(async i => { residents[role+i] = await image('npc-'+role+i); })));
         const mapCanvas = $('map') as HTMLCanvasElement, mapContext = mapCanvas.getContext('2d')!;
+        const collisionWindow = new FieldCollisionWindow();
+        let collisionDebug = false;
+        for (const kind of fieldCollisionKinds) {
+            const key = $('collision-key-'+kind);
+            key.textContent = fieldCollisionLabels[kind];
+            key.style.color = fieldCollisionColors[kind];
+        }
         const narrow = window.matchMedia?.('(max-width: 600px)');
         let interiorView = false;
         const resizeMap = (): void => {
@@ -71,6 +83,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
         let movedAt = -10000, movedMode = '', attackedAt = -10000, generation = 0, autoBattle = false;
         let trackClock = 0, walkClock = 0, mapDrawAt = performance.now();
         let movement = new MapMovement(), terrain = new FieldTerrain(), latestSnapshot: ReadonlyData<Snapshot>;
+        let factoryPower = new FactoryFieldPower();
+        let theme = worldFieldTheme;
         let playback = new BattlePlayback(), battleDrawAt = performance.now(), presentationStamp = '';
         let menu = new BattleMenu();
         const menuButtons = ['attack', 'items', 'main', 'secondary', 'special', 'personal', 'defend', 'heal', 'repair', 'flee', 'boarding', 'board', 'disembark', 'confirm', 'back'];
@@ -83,13 +97,15 @@ export async function startFirstPlayablePreview(): Promise<void> {
         if (typeof Audio !== 'undefined') for (const [name, resource] of Object.entries(battleData.sounds)) {
             const clip = new Audio(`/v1/${/\.(wav|mp3|ogg)$/i.test(resource) ? resource : `${resource}.wav`}`); clip.volume = .32; sounds[name] = clip;
         }
-        let held: Array<{id:string;direction:Facing}> = [], previous = performance.now(), accumulator = 0;
+        let held: Array<{id:string;direction:Facing}> = [], previous = performance.now(), heldSeconds = 0;
+        let continuous = false;
         function releaseDirection(id: string): void {
             held = held.filter(input => input.id !== id);
-            if (!held.length) accumulator = 0;
+            if (!held.length) { heldSeconds = 0; if (continuous) movedAt = -10000; }
         }
         function holdDirection(id: string, direction: Facing): void {
-            releaseDirection(id); held.push({id,direction});
+            held = held.filter(input => input.id !== id);
+            held.push({id,direction});
         }
         const actor = (s = app.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = (s = app.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
@@ -102,7 +118,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
         const perPage = 5;
         function setField(id: string | null): void {
             fieldId = id; fieldPage = fieldCursor = 0;
-            held = []; accumulator = 0;
+            held = []; heldSeconds = 0;
         }
         function manualInput(): void {
             cancelBattleDemo = true; generation++;
@@ -127,18 +143,24 @@ export async function startFirstPlayablePreview(): Promise<void> {
         }
         function project(snapshot: ReadonlyData<Snapshot>): void {
             const hero = actor(snapshot), vehicle = tank(snapshot).vehicle!, bag = inventory(snapshot), battle = snapshot.battle;
-            $('location').textContent = `${content.maps[snapshot.map.mapId].title} · ${hero.position!.x}, ${hero.position!.y}`;
+            const map = content.maps[snapshot.map.mapId], atlas = content.views[map.id].atlas;
+            const nextTheme = fieldTheme(map,hero.position!);
+            if (nextTheme.kind !== document.body.dataset.fieldTheme || nextTheme.panel !== theme.panel || nextTheme.accent !== theme.accent || nextTheme.line !== theme.line) {
+                document.body.dataset.fieldTheme = nextTheme.kind;
+                for (const key of ['panel','line','accent'] as const) document.body.style?.setProperty(`--${key}`, nextTheme[key]);
+            }
+            theme = nextTheme;
+            $('location').textContent = `${theme.title || map.title} · ${hero.position!.x}, ${hero.position!.y}`;
             const car = !snapshot.flags.R01_WAKE || snapshot.flags.R01_FIRST_TANK ? `　SP ${battle ? playback.sp : vehicle.sp}/${vehicle.maxSp}　主炮 ${vehicle.ammo}发` : '';
             $('status').textContent = `${hero.driver!.mode === 'drive' ? '驾驶'+vehicleName(vehicle) : '徒步'}　Lv.${hero.actor!.level}\nHP ${battle ? playback.hp : hero.actor!.hp}/${hero.actor!.maxHp}${car}${battle ? '' : `\n${bag.money}G　经验 ${hero.actor!.experience || 0}`}`;
             $('battle-party').textContent = `主角 HP ${playback.hp}/${hero.actor!.maxHp}${playback.mode === 'drive' ? `　${vehicleName(vehicle)} SP ${playback.sp}/${vehicle.maxSp}` : '　徒步中'}\n主炮 ${vehicle.ammo} 发　应急包 ${bag.items.filter(i => i.templateId === 'item.heal').length}　维修包 ${bag.items.filter(i => i.templateId === 'item.repair').length}`;
-            const map = content.maps[snapshot.map.mapId], atlas = content.views[map.id].atlas;
             interiorView = atlas === 'interior'; resizeMap();
             const nearby = nearbyObjects(map,snapshot);
             const owned = !snapshot.flags.R01_WAKE || !!snapshot.flags.R01_FIRST_TANK;
             const driving = hero.driver!.mode === 'drive';
             document.body.dataset.atlas = atlas;
-            $('map-class').textContent = {interior:'地下设施',town:'城镇',world:'锈河地区'}[atlas];
-            mapCanvas.setAttribute('aria-label', map.title+' · 探索地图');
+            $('map-class').textContent = theme.area;
+            mapCanvas.setAttribute('aria-label', (theme.title || map.title)+' · 探索地图');
             $('progress').textContent = chapterObjective(snapshot);
             $('danger').textContent = atlas === 'world' ? encounterStatus(map, hero.position!, snapshot.flags, snapshot.map.encounterDistance, snapshot.map.safeDistance) : '';
             $('interact').textContent = nearby.length ? 'E　'+nearby[0].label+(nearby.length > 1 ? ' 等' : '') : 'E　调查';
@@ -151,8 +173,16 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (battle || snapshot.pending) setField(null);
             $('field-panel').hidden = fieldId === null;
             mapCanvas.hidden = fieldId !== null;
+            $('collision-legend').hidden = !collisionDebug || fieldId !== null || !!battle;
+            $('collision-debug').toggleAttribute('disabled',fieldId !== null || !!battle || app.scenes.busy);
+            if (collisionDebug) {
+                const footprint = map.vehicleFootprint || 1;
+                $('collision-footprint').textContent = `战车按左上格及 ${footprint}×${footprint} 占位判定`;
+            }
             if (fieldId !== null) drawFieldMenu(snapshot);
-            $('loading').textContent = app.scenes.busy ? '场景加载中…' : app.scenes.lastError;
+            const passage = app.scenes.passage?.phase || '';
+            document.body.dataset.passage = passage;
+            $('loading').textContent = app.scenes.busy && (!passage || passage === 'loading') ? '场景加载中…' : app.scenes.lastError;
             const encounter = !!battle && playback.encounterActive;
             $('exploration').hidden = !!battle && !encounter; $('battle').hidden = !battle || encounter;
             $('encounter-flash').hidden = !encounter;
@@ -197,21 +227,30 @@ export async function startFirstPlayablePreview(): Promise<void> {
             trackClock = walkClock = 0; mapDrawAt = performance.now();
             movement = new MapMovement();
             terrain = new FieldTerrain();
+            factoryPower = new FactoryFieldPower();
             playback = new BattlePlayback(); battleDrawAt = performance.now(); presentationStamp = '';
             menu = new BattleMenu();
             app = new GameApplication(content.maps, port, 0x524f31, restored);
             off = app.subscribe((snapshot, events) => {
-                latestSnapshot = snapshot; movement.observe(snapshot, events, performance.now());
-                terrain.observe(content.maps[snapshot.map.mapId],snapshot,events,performance.now());
+                const now = performance.now(), map = content.maps[snapshot.map.mapId];
+                latestSnapshot = snapshot; movement.observe(snapshot,events,now);
+                terrain.observe(map,snapshot,events,now);
+                factoryPower.observe(map,snapshot.flags,now);
                 playback.observe(snapshot, events);
                 for (const event of events) {
-                    if (event.type === 'Moved') { movedAt = performance.now(); movedMode = String(event.data.mode); }
+                    if (event.type === 'Moved' || event.type === 'PositionAdvanced') {
+                        continuous = event.type === 'PositionAdvanced';
+                        movedAt = performance.now(); movedMode = String(event.data.mode);
+                    }
+                    if (event.type === 'Blocked' && continuous) movedAt = -10000;
+                    if (event.type === 'TravelModeChanged') { held = []; heldSeconds = 0; continuous = false; }
                     if (event.type === 'TravelModeChanged' || event.type === 'BattleStarted' || event.type === 'BattleFinished') movedAt = -10000;
                     if (typeof event.data.text === 'string') message(event.data.text);
                     if (event.type === 'BattleStarted') { held = []; generation++; attackedAt = -10000; }
                     if (event.type === 'BattleTurn' && event.data.mainFired) attackedAt = performance.now();
                 }
-                project(snapshot);
+                const step = events.length === 1 && events[0].type === 'PositionAdvanced' ? events[0] : undefined;
+                if (!step || step.data.entered || step.data.tileCompleted || step.data.turned) project(snapshot);
             });
             void app.start().then(async ready => {
                 if (!ready || !requestedBattleDemo) return;
@@ -222,18 +261,23 @@ export async function startFirstPlayablePreview(): Promise<void> {
         function drawMap(time: number): void {
             const s = latestSnapshot, hero = actor(s), vehicle = tank(s), p = hero.position!, view = content.views[s.map.mapId];
             const map = content.maps[s.map.mapId];
-            const heroDisplay = movement.hero.sample(time), tankDisplay = movement.tank.sample(time);
-            const moving = time - movedAt < MAP_MOVE_TAIL_MS;
+            const passage = mapPassage(app.scenes.passage,s.map.mapId);
+            const heroDisplay = passage?.position || movement.hero.sample(time);
+            const tankDisplay = passage?.mode === 'drive' ? passage.position : movement.tank.sample(time);
+            const moving = time - movedAt < (continuous ? MAP_CONTINUOUS_PULSE_MS : MAP_MOVE_TAIL_MS);
             const ms = Math.min(100, Math.max(0, time - mapDrawAt));
-            if ((moving || movement.tank.moving) && movedMode === 'drive' && hero.driver!.mode === 'drive') trackClock += ms;
-            if ((moving || movement.hero.moving) && movedMode === 'walk' && hero.driver!.mode === 'walk') walkClock += ms;
+            const movingMode = passage?.mode || movedMode;
+            const tracksMoving = passage ? passage.moving && passage.mode === 'drive' : moving || movement.tank.moving;
+            const heroMoving = passage ? passage.moving && passage.mode === 'walk' : moving || movement.hero.moving;
+            if (tracksMoving && movingMode === 'drive' && hero.driver!.mode === 'drive') trackClock += ms;
+            if (heroMoving && movingMode === 'walk' && hero.driver!.mode === 'walk') walkClock += ms;
             mapDrawAt = time;
             const ctx = mapContext, tile = MAP_TILE_SIZE, cols = mapCanvas.width / tile, rows = mapCanvas.height / tile;
             const camera = mapCamera(heroDisplay, view, cols, rows), cameraX = camera.x, cameraY = camera.y;
             const gridX = Math.floor(cameraX), gridY = Math.floor(cameraY);
             const offsetX = Math.round((cameraX-gridX)*tile), offsetY = Math.round((cameraY-gridY)*tile);
             const atlas = { world:worldAtlas, town:townAtlas, interior:interiorAtlas }[view.atlas];
-            ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#13251c'; ctx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
+            ctx.imageSmoothingEnabled = false; ctx.fillStyle = fieldInk; ctx.fillRect(0, 0, mapCanvas.width, mapCanvas.height);
             const layer = (tiles: typeof view.layers[number]): void => {
                 for (let y = 0; y <= rows; y++) for (let x = 0; x <= cols; x++) {
                     const gid = fieldTile(view, tiles, map, s.flags, gridX+x, gridY+y); if (!gid) continue;
@@ -247,7 +291,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             };
             view.layers.filter(l => l.name !== 'Occlusion').forEach(layer);
             const field = projectField(map, view, s, camera, heroDisplay, tankDisplay, mapCanvas.width, mapCanvas.height);
-            if (field.parking) {
+            if (field.parking && !passage) {
                 ctx.fillStyle = '#c3ae75';
                 for (const r of parkingCorners(field.parking)) ctx.fillRect(r.x,r.y,r.width,r.height);
             }
@@ -256,6 +300,18 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 if (x+r.width > 0 && y+r.height > 0 && x < mapCanvas.width && y < mapCanvas.height) {
                     ctx.fillStyle = r.color; ctx.fillRect(x,y,r.width,r.height);
                 }
+            }
+            const power = factoryPower.sample(time);
+            if (power.length) {
+                ctx.save();
+                for (const r of power) {
+                    const x = r.x-cameraX*tile, y = r.y-cameraY*tile;
+                    if (x+r.width <= 0 || y+r.height <= 0 || x >= mapCanvas.width || y >= mapCanvas.height) continue;
+                    ctx.globalAlpha = r.opacity;
+                    ctx.fillStyle = r.color;
+                    ctx.fillRect(x,y,r.width,r.height);
+                }
+                ctx.restore();
             }
             const phase = Math.floor(time/500)%2;
             for (const {portrait, center} of field.objects) {
@@ -268,13 +324,16 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 }
             }
             const drawUnit = (point: typeof p, isTank: boolean): void => {
-                const walking = (moving || (isTank ? movement.tank.moving : movement.hero.moving)) && movedMode === (isTank ? 'drive' : 'walk');
-                const direction = directionKeys[(isTank ? movement.tank : movement.hero).facing(point.facing)], layeredTracks = isTank && !!tankData.meta?.trackMotion;
+                const mode = isTank ? 'drive' : 'walk';
+                const walking = (isTank ? tracksMoving : heroMoving) && movingMode === mode;
+                const heading = passage?.mode === mode ? passage.facing : (isTank ? movement.tank : movement.hero).facing(point.facing);
+                const direction = directionKeys[heading], layeredTracks = isTank && !!tankData.meta?.trackMotion;
                 const tankPose = isTank ? tankMapPose(tankData, direction, trackClock, walking && hero.driver!.mode === 'drive') : undefined;
                 const r = tankPose?.frame || frame(heroData, `escape.${direction}.${walking ? 'walk' : 'idle'}`,
                     walking ? walkClock * MAP_MOVEMENT_FRAME_RATE : time).frame;
                 const display = isTank ? tankDisplay : heroDisplay;
-                const {x,y,w,h} = mapUnitRect(display.x, display.y, cameraX, cameraY, tankPose?.yOffset);
+                const yOffset = (tankPose?.yOffset ?? 0) + factoryRampOffset(map, display);
+                const {x,y,w,h} = mapUnitRect(display.x, display.y, cameraX, cameraY, yOffset);
                 ctx.drawImage(isTank ? tankMap : heroAtlas, r.x, r.y, r.w, r.h,
                     x, y, w, h);
                 if (layeredTracks) for (const { source, target } of tankTrackPatches(r, tankData.meta?.trackMotion, direction, trackClock * MAP_MOVEMENT_FRAME_RATE)) {
@@ -289,15 +348,35 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (field.tankVisible) drawUnit(vehicle.position!, true);
             if (hero.driver!.mode === 'walk') drawUnit(p, false);
             view.layers.filter(l => l.name === 'Occlusion').forEach(layer);
+            if (collisionDebug) {
+                const cells = collisionWindow.sample(map,s.flags,camera,mapCanvas.width,mapCanvas.height);
+                ctx.save();
+                for (const cell of cells) {
+                    const x = cell.x-offsetX, y = cell.y-offsetY;
+                    ctx.fillStyle = fieldCollisionColors[cell.kind];
+                    ctx.globalAlpha = FIELD_COLLISION_TINT;
+                    ctx.fillRect(x+1,y+1,cell.width-2,cell.height-2);
+                    ctx.globalAlpha = FIELD_COLLISION_MARK;
+                    ctx.fillRect(x+2,y+2,5,5);
+                }
+                ctx.restore();
+            }
             ctx.save(); ctx.font = '13px "Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = '#14251c';
-            for (const {index, label} of field.objects) {
+            for (const {index, label, selected} of field.objects) {
                 if (!label) continue;
-                const o = map.objects[index], x = label.x+label.width/2, y = label.y+label.height/2;
-                ctx.strokeText(o.label,x,y);
-                ctx.fillStyle = o.kind === 'visible-enemy' ? '#ffa18a' : '#f0e4ae'; ctx.fillText(o.label,x,y);
+                const o = map.objects[index];
+                paintFieldSign(o,theme,label,!!selected,(color,x,y,w,h) => { ctx.fillStyle = color; ctx.fillRect(x,y,w,h); });
+                ctx.fillStyle = fieldText;
+                ctx.fillText(o.label,label.x+label.width/2+10,label.y+label.height/2);
             }
             ctx.restore();
+            if (passage?.opacity) {
+                ctx.save();
+                ctx.globalAlpha = passage.opacity;
+                ctx.fillStyle = '#101416';
+                ctx.fillRect(0,0,mapCanvas.width,mapCanvas.height);
+                ctx.restore();
+            }
         }
         function drawBattle(time: number): void {
             const s = latestSnapshot; if (!s.battle) return;
@@ -306,7 +385,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 const clip = sounds[name];
                 if (clip) { clip.currentTime = 0; void clip.play().catch(() => {}); }
             }
-            const stamp = [playback.encounterActive, playback.busy, playback.pending, playback.caption, playback.hp, playback.sp, playback.mode, playback.returnSeconds].join('|');
+            const stamp = [playback.encounterActive, playback.busy, playback.pending, playback.caption, playback.hp, playback.sp,
+                playback.mode, playback.returnSeconds, playback.records.length].join('|');
             if (stamp !== presentationStamp) { presentationStamp = stamp; project(s); }
             if (playback.encounterActive) {
                 const canvas = $('encounter-flash') as HTMLCanvasElement, ctx = canvas.getContext('2d')!;
@@ -447,12 +527,19 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if ($('field-navigation').hidden || (delta < 0 ? $('field-prev') : $('field-next')).hasAttribute('disabled')) return;
             fieldPage += delta; fieldCursor = 0; drawFieldMenu(app.snapshot);
         }
+        function toggleCollisionDebug(): void {
+            if (!app || app.scenes.busy || app.snapshot.battle || fieldId !== null) return;
+            collisionDebug = !collisionDebug;
+            $('collision-debug').setAttribute('aria-pressed',String(collisionDebug));
+            project(app.snapshot);
+        }
         $('equipment').onclick = () => openField('');
         $('survey').onclick = () => openField('survey');
         $('journal').onclick = () => openField('journal');
         $('field-close').onclick = () => openField(null);
         $('field-prev').onclick = () => pageBy(-1);
         $('field-next').onclick = () => pageBy(1);
+        $('collision-debug').onclick = toggleCollisionDebug;
         $('home').onclick = () => { manualInput(); setField(null); project(app.snapshot); void home().catch(e => message(String(e))); };
         $('explore').onclick = () => { manualInput(); setField(null); project(app.snapshot); void explore().catch(e => message(String(e))); };
         $('interact').onclick = () => { manualInput(); interact(); };
@@ -509,7 +596,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 } else if (confirm || number >= 0) visibleChoices[confirm ? fieldCursor : number]?.click();
                 return;
             }
-            if (direction) { accumulator = 0; send({type:'Move',direction}); }
+            if (direction) send({type:'Face',direction});
             else if (confirm) interact();
             else if (key === 'v') $('mode').click();
         }
@@ -532,7 +619,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
                     holdDirection(id,next); handleKey(padKeys[next]);
                 }
             };
-            button.onlostpointercapture = button.onpointercancel = e => releaseDirection('touch'+e.pointerId);
+            button.onpointerup = button.onlostpointercapture = button.onpointercancel = e => releaseDirection('touch'+e.pointerId);
             button.onclick = e => {
                 if ((e?.detail || 0) > 0) return;
                 manualInput(); handleKey(key);
@@ -543,6 +630,11 @@ export async function startFirstPlayablePreview(): Promise<void> {
             const target = event.target as HTMLElement | null;
             if (event.ctrlKey || event.altKey || event.metaKey || ['SELECT','INPUT','TEXTAREA'].includes(target?.tagName || '')) return;
             const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+            if (key === 'F3') {
+                event.preventDefault();
+                if (!event.repeat) toggleCollisionDebug();
+                return;
+            }
             if (key === 'Tab') { tabNavigation = true; return; }
             if ((key === 'Enter' || key === ' ') && (tabNavigation || fieldId === 'survey') && ['BUTTON','SUMMARY'].includes(target?.tagName || '')) return;
             tabNavigation = false;
@@ -553,17 +645,17 @@ export async function startFirstPlayablePreview(): Promise<void> {
             handleKey(key);
         });
         document.addEventListener('keyup', e => releaseDirection(e.key.length === 1 ? e.key.toLowerCase() : e.key));
-        window.addEventListener('blur', () => { held = []; accumulator = 0; });
-        document.addEventListener('visibilitychange', () => { held = []; accumulator = 0; });
+        window.addEventListener('blur', () => { held = []; heldSeconds = 0; if (continuous) movedAt = -10000; });
+        document.addEventListener('visibilitychange', () => { held = []; heldSeconds = 0; if (continuous) movedAt = -10000; });
         let lastAuto = 0;
         function tick(time: number): void {
             const delta = Math.min((time - previous) / 1000, 0.1); previous = time;
-            if (held.length) accumulator += delta; else accumulator = 0;
-            if (app.scenes.busy || latestSnapshot.battle || fieldId !== null) { held = []; accumulator = 0; }
-            if (accumulator >= MAP_MOVE_REPEAT_SECONDS) {
-                accumulator -= MAP_MOVE_REPEAT_SECONDS;
+            if (app.scenes.busy || latestSnapshot.battle || fieldId !== null) { held = []; heldSeconds = 0; }
+            if (held.length) {
+                const distance = heldTravelDistance(heldSeconds,delta,actor(latestSnapshot).driver!.mode === 'drive');
+                heldSeconds += delta;
                 const direction = heldTravelDirection(content.maps[latestSnapshot.map.mapId],latestSnapshot,held.map(input => input.direction));
-                if (direction) send({type:'Move',direction});
+                if (direction && distance > 0) send({type:'Step',direction,distance});
             }
             if (latestSnapshot.battle) {
                 drawBattle(time);

@@ -6040,7 +6040,7 @@
           "id": 4,
           "name": "transfer_safe",
           "type": "spawn",
-          "x": 1056,
+          "x": 1088,
           "y": 480,
           "width": 32,
           "height": 32,

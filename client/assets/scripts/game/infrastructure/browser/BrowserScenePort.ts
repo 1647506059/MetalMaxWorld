@@ -4,6 +4,7 @@ import type { ReadonlyData } from '../../simulation/ecs/World';
 
 /** Independent preview adapter. No Cocos compatibility is implied by this preview. */
 export class BrowserScenePort implements ScenePort {
+    readonly animatePassages = true;
     private serial = 0;
     failNext = false;
     constructor(private readonly mount: (mapId: string, instanceId: string) => void) {}

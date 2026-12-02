@@ -1,9 +1,21 @@
-import type { MapRegistry, Spawn } from '../content/definitions/MapDefinition';
+import type { Facing, MapRegistry, Point, Spawn, TravelMode } from '../content/definitions/MapDefinition';
 import type { SceneHandle, ScenePort } from './ports/ScenePort';
 import type { GameWorld } from '../simulation/GameWorld';
 import type { DomainEvent } from '../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../simulation/ecs/World';
-import { HERO } from '../simulation/contracts/Contracts';
+import { DIRECTIONS, HERO } from '../simulation/contracts/Contracts';
+import { continuousPoint } from '../simulation/Movement';
+
+export interface ScenePassage {
+    phase: 'departure' | 'loading' | 'arrival';
+    mapId: string;
+    from: Point;
+    to: Point;
+    facing: Facing;
+    mode: TravelMode;
+    startedAt: number;
+    durationMs: number;
+}
 
 /** One serialized transition at a time. Timeouts invalidate late prepare results. */
 export class SceneCoordinator {
@@ -12,11 +24,13 @@ export class SceneCoordinator {
     private active: SceneHandle | null = null;
     private disposed = false;
     private recoveryRequired = false;
+    private currentPassage: ScenePassage | null = null;
     lastError = '';
     constructor(private readonly world: GameWorld, private readonly maps: MapRegistry, private readonly port: ScenePort, private readonly changed: (events?: ReadonlyData<DomainEvent[]>) => void, private readonly timeoutMs = 15000) {}
     get busy(): boolean { return this.running !== null; }
     get blocked(): boolean { return this.disposed || this.recoveryRequired; }
     get instanceId(): string | null { return this.active?.instanceId || null; }
+    get passage(): Readonly<ScenePassage> | null { return this.currentPassage; }
     start(): Promise<boolean> { return this.launch(true); }
     transition(): Promise<boolean> { return this.launch(false); }
     /** Retry the stable source after a failed activation AND failed recovery. */
@@ -25,7 +39,9 @@ export class SceneCoordinator {
         if (this.running) return this.running;
         if (this.disposed || (!initial && (this.recoveryRequired || !this.world.snapshot().pending))) return Promise.resolve(false);
         const token = ++this.generation;
-        this.running = this.run(initial, token).finally(() => { this.running = null; this.changed(); });
+        this.running = this.run(initial, token).finally(() => {
+            this.running = null; this.currentPassage = null; this.changed();
+        });
         this.changed();
         return this.running;
     }
@@ -41,16 +57,35 @@ export class SceneCoordinator {
             return await Promise.race([loading, new Promise<SceneHandle>((_, reject) => { timer = setTimeout(() => { expired = true; reject(new Error('Scene preparation timed out')); }, this.timeoutMs); })]);
         } finally { if (timer !== undefined) clearTimeout(timer); }
     }
+    private async showPassage(passage: Omit<ScenePassage, 'startedAt'>): Promise<void> {
+        this.currentPassage = { ...passage, startedAt: Date.now() };
+        // launch() publishes the first stage after marking the coordinator busy.
+        if (this.running) this.changed();
+        if (passage.durationMs) await new Promise<void>(resolve => setTimeout(resolve, passage.durationMs));
+    }
     private async run(initial: boolean, token: number): Promise<boolean> {
         const source = this.world.snapshot();
         const request = source.pending;
+        const hero = source.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
+        const position = hero.position!, mode = hero.driver!.mode;
+        const portal = request && this.maps[request.sourceMapId].portals.find(p => p.id === request.portalId);
+        const animated = !initial && !!portal?.animate && this.port.animatePassages;
         const targetMapId = initial ? source.map.mapId : request!.targetMapId;
-        const targetPoint = initial
-            ? source.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.position!
-            : this.maps[targetMapId].spawns[request!.targetSpawnId];
+        const targetPoint = initial ? position : this.maps[targetMapId].spawns[request!.targetSpawnId];
         let target: SceneHandle | null = null;
         let activationAttempted = false;
         try {
+            if (animated) {
+                const direction = DIRECTIONS[position.facing];
+                const display = continuousPoint(position);
+                const from = display.x !== position.x || display.y !== position.y
+                    ? display : { x: position.x - direction.x * .5, y: position.y - direction.y * .5 };
+                const to = { x: position.x + direction.x * .2, y: position.y + direction.y * .2 };
+                const departure = { mapId: source.map.mapId, from, to, facing: position.facing, mode };
+                await this.showPassage({ ...departure, phase: 'departure', durationMs: 240 });
+                if (token !== this.generation || this.disposed) throw new Error('Stale scene request');
+                await this.showPassage({ ...departure, from: to, phase: 'loading', durationMs: 0 });
+            }
             target = await this.prepare(targetMapId, targetPoint, token);
             if (token !== this.generation || this.disposed) throw new Error('Stale scene request');
             activationAttempted = true;
@@ -67,10 +102,18 @@ export class SceneCoordinator {
             this.recoveryRequired = false;
             this.lastError = '';
             this.changed();
+            if (animated) {
+                const d = DIRECTIONS[targetPoint.facing];
+                const from = { x: targetPoint.x - d.x * .85, y: targetPoint.y - d.y * .85 };
+                await this.showPassage({ phase: 'arrival', mapId: targetMapId, from, to: targetPoint,
+                    facing: targetPoint.facing, mode, durationMs: 280 });
+                if (token !== this.generation || this.disposed) return false;
+            }
             return true;
         } catch (error) {
             target?.dispose();
             if (this.disposed) return false;
+            this.currentPassage = null;
             this.lastError = error instanceof Error ? error.message : String(error);
             if (request && this.world.snapshot().pending?.id === request.id) {
                 const aborted = this.world.dispatch(this.world.snapshot().commandSequence + 1, { type: 'AbortTransition', transitionId: request.id });

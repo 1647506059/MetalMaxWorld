@@ -4,6 +4,8 @@ import { HERO } from '../../simulation/contracts/Contracts';
 import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { parkingCorners } from './FieldProjection';
+import { fieldDressing } from './FieldArt';
+import type { FieldDressing } from './FieldArtTypes';
 import { MAP_TILE_SIZE as TILE } from './MapScale';
 
 interface Mark extends Bounds { color: string }
@@ -68,19 +70,29 @@ function blockedMarks(map: MapDefinition, target: Point, mode: TravelMode, flags
 export class FieldTerrain {
     private map: MapDefinition | null = null;
     private fixtures: Fixture[] = [];
-    private visibility = '';
+    private dressing: readonly FieldDressing[] = [];
+    private visibility: string | undefined;
     private fixed: Mark[] = [];
     private combined: Mark[] = [];
     private until = 0;
 
     observe(map: MapDefinition, s: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]>, now: number): void {
         if (this.map !== map) {
-            this.map = map; this.fixtures = fixtures(map); this.visibility = ''; this.fixed = []; this.until = 0;
+            this.map = map; this.fixtures = fixtures(map); this.dressing = fieldDressing(map);
+            this.visibility = undefined; this.fixed = []; this.until = 0;
         }
-        const visibility = this.fixtures.map(f => Number(!!s.flags[f.flag] === f.whenOpen)).join('');
+        const fixturesVisible = this.fixtures.map(f => !!s.flags[f.flag] === f.whenOpen);
+        const hiddenAreas = map.concealedAreas?.filter(a => !s.flags[a.requiresFlag]) || [];
+        const hiddenObjects = new Set(s.mapChanges[map.id]?.resolvedIds || []);
+        for (const o of map.objects) {
+            if (o.unlockFlag && !s.flags[o.unlockFlag]) hiddenObjects.add(o.id);
+        }
+        const visibility = JSON.stringify([fixturesVisible,hiddenAreas.map(a => a.requiresFlag),[...hiddenObjects]]);
         if (visibility !== this.visibility) {
             this.visibility = visibility;
-            this.fixed = this.fixtures.filter((_,i) => visibility[i] === '1').reduce<Mark[]>((marks,f) => marks.concat(f.marks), []);
+            this.fixed = this.dressing.filter(r => (!r.objectId || !hiddenObjects.has(r.objectId)) && !hiddenAreas.some(a =>
+                r.x < (a.x+a.width)*TILE && r.x+r.width > a.x*TILE && r.y < (a.y+a.height)*TILE && r.y+r.height > a.y*TILE));
+            for (const [i, fixture] of this.fixtures.entries()) if (fixturesVisible[i]) this.fixed.push(...fixture.marks);
             this.until = 0;
         }
         for (const e of events) {
@@ -90,7 +102,7 @@ export class FieldTerrain {
                 const mode = s.ecs.entities.find(v => v.components.identity?.persistentId === HERO)!.components.driver!.mode;
                 const marks = blockedMarks(map,{x:e.data.x,y:e.data.y},mode,s.flags);
                 if (marks.length) { this.combined = this.fixed.concat(marks); this.until = now+700; }
-            } else if (e.type === 'Moved' || e.type === 'TravelModeChanged' || e.type === 'BattleStarted' ||
+            } else if (e.type === 'Moved' || e.type === 'PositionAdvanced' || e.type === 'TravelModeChanged' || e.type === 'BattleStarted' ||
                 e.type === 'TransitionRequested' || e.type === 'TransitionCommitted' || e.type === 'TransitionAborted') this.until = 0;
         }
     }

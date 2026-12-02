@@ -23,13 +23,15 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 `npm run build:creator:windows` 调用本机 Creator 导入资源、构建并编译 Windows 原生程序，`npm run run:creator:windows` 启动生成的客户端；引擎路径可用环境变量 `MMW_CREATOR_EXE` 指定。独立 Canvas/DOM 预览只作为逻辑回归工具，正式交付以 Cocos 工程和原生构建为准。
 
-## 美术初稿
+## 美术资源
 
-[FC 原版初始坦克](art/region01_design/animations/tank_fc_original/README.md)：直接使用原版地图四向、两帧履带与战斗侧视像素，已切换游戏导出入口，替换生成版 v05；仅做透明边、整数倍缩放与主炮后坐位移。[造型预览](art/region01_design/animations/tank_fc_original/tank-fc-original-review.png) · [资源包](exports/tank-fc-original.zip)。
+[FC 原版初始坦克](art/region01_design/animations/tank_fc_original/README.md)是游戏运行时使用的首车。地图四向、两帧履带与战斗侧视像素取自原版。[造型预览](art/region01_design/animations/tank_fc_original/tank-fc-original-review.png) · [资源包](exports/tank-fc-original.zip)
 
 [FC 战斗特效与音效素材 v3](art/fc_combat/README.md)：已下载[网上完整攻击图集](art/fc_combat/downloads/metal-max-attack-animation.png)（1600 × 2432 PNG），预览页可查看全部原图分组。已修正图块库读取和错序问题，普通爆炸与大型爆炸两组主炮命中效果共 33 帧，保留 66 个引擎帧的时序和固定锚点，附 53 个编号音效、[交互预览与试听](art/fc_combat/preview.html)、Cocos 使用说明及客户端副本。旧版错误组合及归档包已删除；第三类主炮动画、完整炮口与弹道、65 个 WAV 原包及人物和怪物音效对应表仍待补齐。
 
-[最新地图瓦片与归途战车重绘版](exports/latest-game-resources/资源说明.md)：当前地图唯一活动图集 `overworld_fc` 的 181 格瓦片，以及按确认设计图、贴近最新主角重绘的战车 v02。[本次完整 ZIP](exports/latest-game-resources.zip) · [仅最新版地图瓦片](exports/latest-map-tiles.zip) · [战车交互预览](art/region01_design/animations/tank_r01_v02/preview.html)。旧混合导出包、被替代的动画和地图资源已清理。
+“归途”后续高清战斗图统一使用 2026-12-02 确认的车体。[定稿与生成规则](art/region01_design/animations/tank_guitu_hd_v03/README.md) · [战车换装预览](art/region01_design/animations/tank_guitu_hd_v03/preview.html) · [大世界行驶对照](art/region01_design/animations/tank_guitu_hd_v03/map-preview.html)
+
+大地图使用 `overworld_fc` 的 181 格瓦片。[地图瓦片资源包](exports/latest-map-tiles.zip)
 
 [首区无缝世界地图](art/world_r01_streamed/README.md)：最新十倍面积扩展版本，320 × 288 格、90 个固定坐标分块，复用 FC 村庄森林资源，含动态加载走查、相邻地区接口和 Tiled 世界源。
 
@@ -55,9 +57,9 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 [首区主角帧动画 v02](art/characters/hero_r01/animation_v02/preview.html)：32×32 原生、64×64 工程四向行走与待机动画，24 帧、8 段动作。
 
-[首区初车与怪物设计](docs/首区初车与怪物设计.md)：用户确认“归途”轻型战车与六种首区敌人造型，附原设计板、玩法定位和 FC 拉多周边怪物参照。
+[首区初车与怪物设计](docs/首区初车与怪物设计.md)包含“归途”高清车体定稿、六种首区敌人设计、玩法定位和 FC 拉多周边怪物参照。
 
-[首区车辆与怪物帧动画](art/region01_design/animations/README.md)：当前 v02 首车与六种怪物动画、透明图集、帧元数据、预览和客户端资源副本。
+[首区车辆与怪物帧动画](art/region01_design/animations/README.md)汇集 FC 首车运行素材、“归途”高清车体和六种首区怪物 v02 的帧、预览与资源入口。
 
 [怪物设计与动画制作规则](docs/怪物设计与动画制作规则.md)：固定参考风格、六只怪物识别点、待机与攻击要求、透明边和版本交付规则。
 

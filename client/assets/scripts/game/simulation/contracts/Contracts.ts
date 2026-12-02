@@ -5,7 +5,8 @@ import type { BattleAction, BattleState, BattleUnit } from './BattleContracts';
 export const HERO = 'actor.protagonist';
 export const TANK = 'vehicle.first';
 export const INVENTORY = 'inventory.party';
-export interface Position extends Spawn { mapId: string; }
+/** x/y identify the occupied cell. Offsets record a position between cell centres, in tiles. */
+export interface Position extends Spawn { mapId: string; offsetX?: number; offsetY?: number; }
 export type EquipmentSlot = 'weapon' | 'armor' | 'mainGun' | 'secondaryGun' | 'engine' | 'control' | 'special';
 export type ChapterCommand =
     | { type: 'Equipment'; action: 'install20mm' | 'remove20mm' }
@@ -28,6 +29,7 @@ export interface MapSession {
     movedDistance: number;
     encounterDistance: number;
     safeDistance: number;
+    travelRemainder?: number;
 }
 export interface TransitionRequest {
     id: number;
@@ -59,6 +61,8 @@ export interface Snapshot {
 export type PlayerCommand =
     | ChapterCommand
     | { type: 'Move'; direction: Facing }
+    | { type: 'Face'; direction: Facing }
+    | { type: 'Step'; direction: Facing; distance: number }
     | { type: 'Wait' }
     | { type: 'ChangeTravelMode'; mode: TravelMode }
     | { type: 'Interact'; objectId: string }
@@ -70,7 +74,7 @@ export type Command = PlayerCommand
 export interface DomainEvent {
     sequence: number;
     tick: number;
-    type: 'Moved' | 'Blocked' | 'TravelModeChanged' | 'Story' | 'Interaction' | 'TransitionRequested' | 'TransitionCommitted' | 'TransitionAborted' | 'BattleStarted' | 'BattleActionResolved' | 'BattleTurn' | 'BattleSettled' | 'BattleFinished' | 'Rested';
+    type: 'Moved' | 'PositionAdvanced' | 'Blocked' | 'TravelModeChanged' | 'Story' | 'Interaction' | 'TransitionRequested' | 'TransitionCommitted' | 'TransitionAborted' | 'BattleStarted' | 'BattleActionResolved' | 'BattleTurn' | 'BattleSettled' | 'BattleFinished' | 'Rested';
     data: Record<string, string | number | boolean>;
 }
 export interface CommandResult {

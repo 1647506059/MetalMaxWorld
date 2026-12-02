@@ -1,4 +1,4 @@
-import { isEncounterSafe, passable } from '../content/definitions/MapDefinition';
+import { isEncounterSafe, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { Facing, MapDefinition, Point, TravelMode } from '../content/definitions/MapDefinition';
 /** Optional input assistance. Its output still goes through normal Move commands. */
 export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) => boolean, mode: TravelMode): Facing[] {
@@ -24,6 +24,8 @@ export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) 
                 for (let k = at; k !== start; k = previous[k]) path.push(directions[via[k]].direction);
                 return path.reverse();
             }
+            // A doorway may finish a route, but stepping through one cannot continue on this map.
+            if (at !== start && portalAt(map,p)) continue;
             directions.forEach((d, i) => {
                 const next = { x: p.x + d.dx, y: p.y + d.dy };
                 if ((safeOnly && !safe(next)) || !passable(map, next, mode)) return;

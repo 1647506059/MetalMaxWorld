@@ -30,7 +30,7 @@ export const chapterItems: Record<string, ChapterItem> = {
     'item.r02.dust_coat': { name: '轻型防沙甲', slot: 'armor', defense: 13, sell: 350 },
     'item.first_main_gun': { name: '轻型主炮', slot: 'mainGun', kg: 350, attack: 60, sell: 50 },
     'item.r01.long_cannon': { name: '长管主炮', slot: 'mainGun', kg: 520, attack: 74, sell: 110 },
-    [recovered20mm]: { name: '20mm机关炮', slot: 'secondaryGun', kg: 100, attack: 16 },
+    [recovered20mm]: { name: '20mm机关炮', slot: 'secondaryGun', kg: 100, attack: 34 },
     'part.first_engine': { name: '旧式发动机', slot: 'engine', kg: 200, capacity: 3650, sell: 50 },
     'part.r01.cargo_engine': { name: '增载发动机', slot: 'engine', kg: 260, capacity: 4200, sell: 90 },
     'part.first_control': { name: '基础C装置', slot: 'control', kg: 50, defense: 0, sell: 30 },
@@ -66,7 +66,7 @@ export function nearVehicle(position: Position, parked: Position, size: number):
     const dy = Math.max(parked.y - position.y, position.y - (parked.y + size - 1), 0);
     return dx + dy <= (size > 1 ? 1 : 0);
 }
-/** The vehicle stays at its anchor. Dismount onto a walkable side without stepping through a gate. */
+/** Dismount on the visible vehicle's tile when it is a legal place to stand. */
 export function travelDestination(map: MapDefinition, hero: Position, tank: Position, current: TravelMode,
     target: TravelMode, flags: Record<string, boolean>): Position | string {
     if (current === target) return target === 'walk' ? '你已经在车外。' : '你已经在车内。';
@@ -79,14 +79,15 @@ export function travelDestination(map: MapDefinition, hero: Position, tank: Posi
     }
     const canDismount = (point: {x:number;y:number}) =>
         !portalAt(map,point) && !movementBarrier(map,point,'walk',flags);
-    if (size === 1) return canDismount(hero) ? hero : '周围没有可以落脚的位置。';
+    if (canDismount(tank)) return { ...tank, facing:hero.facing };
+    if (size === 1) return '周围没有可以落脚的位置。';
     const sides = [hero.facing, 'south', 'west', 'east', 'north'];
     for (const direction of new Set(sides)) {
         for (let offset = 0; offset < size; offset++) {
             const x = direction === 'west' ? tank.x - 1 : direction === 'east' ? tank.x + size : tank.x + offset;
             const y = direction === 'north' ? tank.y - 1 : direction === 'south' ? tank.y + size : tank.y + offset;
             if (canDismount({x,y}))
-                return { ...hero, x, y };
+                return { x, y, facing:hero.facing, mapId:hero.mapId };
         }
     }
     return '周围没有可以落脚的位置。';

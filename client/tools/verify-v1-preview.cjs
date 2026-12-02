@@ -27,13 +27,13 @@ async function run() {
     const html = await (await get('/')).text();
     const content = await (await get('/v1/region01.json')).json();
     const tankData = await (await get('/v1/tank-animations.json')).json();
-    const heroData = await (await get('/v1/hero-animations.json')).json();
     const elements = new Map(), documentEvents = new Map(), windowEvents = new Map(), storage = new Map(), delays = new Map();
     let now = 1000, nextDelay = 0, animationFrame, drawCalls = [], filledRects = [], fillStyle = '';
-    const playedSounds=[];
+    const playedSounds=[], battleImpactText=new Set();
     class Audio {constructor(src){this.src=src;}play(){playedSounds.push(this.src);return Promise.resolve();}}
     const context = new Proxy({}, {
         get: (_, key) => key === 'drawImage' ? (...args) => drawCalls.push(args)
+            : key === 'fillText' ? value => { if (/^装甲(?:挡住|受损|击穿)/.test(value)) battleImpactText.add(value); }
             : key === 'fillRect' ? (x,y,w,h) => filledRects.push({ color: fillStyle, x,y,w,h }) : () => {},
         set: (_, key, value) => { if (key === 'fillStyle') fillStyle = value; return true; },
     });
@@ -72,10 +72,11 @@ async function run() {
     }
     const realm = vm.createContext({
         document, window, Image, Audio, console, URLSearchParams, performance: { now: () => now },
+        Date: class extends Date { static now() { return now; } },
         fetch: resource => fetch(new URL(resource, url)),
         requestAnimationFrame: callback => { animationFrame = callback; },
         setTimeout: (callback, ms) => {
-            if (ms > 100 && ms !== 280) return setTimeout(callback, ms);
+            if (ms > 100 && ms !== 240 && ms !== 280) return setTimeout(callback, ms);
             const id = `travel.${++nextDelay}`; delays.set(id, { callback, ms }); return id;
         },
         clearTimeout: id => { if (!delays.delete(id)) clearTimeout(id); },
@@ -94,7 +95,7 @@ async function run() {
                 click('home');
             }
             const next = delays.entries().next().value;
-            if (next) { delays.delete(next[0]); now += next[1].ms; next[1].callback(); }
+            if (next) { delays.delete(next[0]); now += next[1].ms; next[1].callback(); render(); }
             else await new Promise(resolve => setTimeout(resolve, 5));
         }
         throw new Error(`UI condition timed out: ${$('location').textContent}; ${$('message').textContent}; ${$('startup').textContent}`);
@@ -119,17 +120,35 @@ async function run() {
         documentEvents.get('keyup')({ key: code });
     };
     const render = (advance = 0) => { now += advance; drawCalls = []; filledRects = []; const callback = animationFrame; assert.ok(callback); callback(now); };
+    const frameFor = ms => {
+        while (ms > 50) { render(50); ms -= 50; }
+        if (ms > 0) render(ms);
+    };
     const animateBattle = () => { for (let i = 0; i < 200 && document.body.dataset.presenting === 'true'; i++) render(100); assert.notEqual(document.body.dataset.presenting, 'true'); };
     const position = () => {
         const match = $('location').textContent.match(/· (-?\d+), (-?\d+)/); assert.ok(match); return { x: Number(match[1]), y: Number(match[2]) };
     };
     const save = () => { click('save'); return JSON.parse(storage.get('mmw.v1')); };
     const component = (s, id, name) => s.ecs.entities.find(e => e.components.identity.persistentId === id).components[name];
+    const actorPosition = () => component(save(),'actor.protagonist','position');
+    const physicalPosition = () => {
+        const p=actorPosition();
+        return { x:p.x+(p.offsetX || 0), y:p.y+(p.offsetY || 0), facing:p.facing };
+    };
     const hero = s => component(s, 'actor.protagonist', 'actor');
     const vehicle = s => component(s, 'vehicle.first', 'vehicle');
     const money = s => component(s, 'inventory.party', 'inventory').money;
     const ammo = () => Number($('status').textContent.match(/主炮 (\d+)发/)[1]);
     const { findRoute } = require('../.preview-build/assets/scripts/game/application/Navigation');
+    const { DIRECTION_TAP_SECONDS, WALK_TILES_PER_SECOND, DRIVE_TILES_PER_SECOND } = require('../.preview-build/assets/scripts/game/presentation/shared/MapScale');
+    const arrow = {north:'ArrowUp',east:'ArrowRight',south:'ArrowDown',west:'ArrowLeft'};
+    const pointer = {pointerId:3,button:0,clientX:1,clientY:1};
+    function holdKey(code, ms) {
+        render();
+        documentEvents.get('keydown')({ key:code, repeat:false, preventDefault(){}, target:document.body });
+        frameFor(ms);
+        documentEvents.get('keyup')({key:code});
+    }
     function fieldButton(pattern) {
         while (!$('field-navigation').hidden && !$('field-prev').disabled) click('field-prev');
         for (;;) {
@@ -162,17 +181,26 @@ async function run() {
         assert.equal($('battle-heading').textContent, '战斗胜利');
         click('finish');
     }
-    // Use the public direction pad for each step, including all portal and encounter triggers.
+    const passagePhases = new Set();
+    // Follow the exact route through the public direction pad, including portal and encounter triggers.
     async function walkTo(x, y, fightEnRoute = false) {
         const mapId = document.body.dataset.map, map = content.maps[mapId];
         const route = findRoute(map, position(), p => p.x === x && p.y === y, /驾驶/.test($('status').textContent) ? 'drive' : 'walk');
         for (const direction of route) {
-            pad.find(e => e.dataset.direction === direction).click();
+            const control = pad.find(e => e.dataset.direction === direction);
+            const speed = /驾驶/.test($('status').textContent) ? DRIVE_TILES_PER_SECOND : WALK_TILES_PER_SECOND;
+            render(); control.onpointerdown(pointer);
+            frameFor(1000*(DIRECTION_TAP_SECONDS+1/speed));
+            control.onlostpointercapture(pointer);
+            if (document.body.dataset.passage) passagePhases.add(document.body.dataset.passage);
             if (document.body.dataset.mode === 'battle') {
                 if (!fightEnRoute) return;
                 fight();
             }
-            if ($('save').disabled) await pumpUntil(() => !$('save').disabled);
+            if ($('save').disabled) await pumpUntil(() => {
+                if (document.body.dataset.passage) passagePhases.add(document.body.dataset.passage);
+                return !$('save').disabled;
+            });
             if (document.body.dataset.map !== mapId) return;
         }
     }
@@ -186,7 +214,12 @@ async function run() {
         click('battle-speed'); assert.match($('battle-speed').textContent, /2×/);
         assert.equal($('battle-log').textContent,'','a fresh battle has no action records');
         command('main'); assert.equal($('main').disabled, true);
-        click('battle-skip'); assert.notEqual(document.body.dataset.presenting, 'true');
+        animateBattle();
+        for (let turn=0; !battleImpactText.size && $('finish').hidden && turn<5; turn++) {
+            command('defend'); animateBattle();
+        }
+        assert.ok(battleImpactText.size,'an actual H-07 attack on the tank needs visible armor feedback');
+        assert.notEqual(document.body.dataset.presenting, 'true');
         click('battle-sound'); assert.match($('battle-sound').textContent, /关/);
         click('battle-motion'); assert.match($('battle-motion').textContent, /关/);
         console.log('Direct battle preview passed: chapter opening to H-07 through ordinary game commands, battle background and playback controls.');
@@ -194,15 +227,36 @@ async function run() {
     }
     assert.equal(document.body.dataset.map, 'r01_lab'); assert.equal(document.body.dataset.mode, 'exploration');
     assert.match($('progress').textContent, /工具包/);
+    assert.equal($('collision-legend').hidden,true);
+    click('collision-debug'); render();
+    assert.equal($('collision-legend').hidden,false);
+    assert.equal($('collision-debug')['aria-pressed'],'true');
+    assert.match($('collision-footprint').textContent,/2×2/);
+    assert.ok(filledRects.some(r=>r.color==='#f26f76'&&r.w===5&&r.h===5));
+    key('F3'); render();
+    assert.equal($('collision-legend').hidden,true);
+    assert.equal($('collision-debug')['aria-pressed'],'false');
+    assert.ok(!filledRects.some(r=>r.color==='#f26f76'&&r.w===5&&r.h===5));
     assert.equal($('mode').hidden,true,'boarding is offered once the car is acquired');
-    const atStart = position();
+    const atStart = position(); save();
+    const originalRaw = storage.get('mmw.v1');
     const east = pad.find(b=>b.dataset.direction==='east'), north = pad.find(b=>b.dataset.direction==='north');
-    const pointer = {pointerId:3,button:0,clientX:1,clientY:1};
-    east.onpointerdown(pointer); assert.deepEqual(position(),{x:atStart.x+1,y:atStart.y});
+    key(arrow.west);
+    assert.deepEqual(physicalPosition(),{...atStart,facing:'west'},'a short direction tap only turns');
+    east.onpointerdown(pointer);
+    frameFor(140);
+    const eastPartial=physicalPosition();
+    assert.ok(eastPartial.x>atStart.x && eastPartial.x<atStart.x+0.5 && eastPartial.y===atStart.y,'holding starts continuous motion before crossing a tile boundary');
     document.elementFromPoint = () => north;
-    east.onpointermove(pointer); assert.deepEqual(position(),{x:atStart.x+1,y:atStart.y-1},'a finger can steer across the pad without lifting');
-    east.onpointercancel(pointer); const released = position(); render(100); render(100); render(100); assert.deepEqual(position(),released);
-    key('ArrowDown'); key('ArrowLeft'); assert.deepEqual(position(),atStart);
+    east.onpointermove(pointer); frameFor(180);
+    assert.ok(physicalPosition().y<eastPartial.y,'a finger can steer across the pad without lifting');
+    east.onpointercancel(pointer); const released = physicalPosition();
+    frameFor(350); assert.deepEqual(physicalPosition(),released,'releasing stops at the exact fractional position without a tail');
+    const fractionalSave=storage.get('mmw.v1');
+    holdKey('ArrowRight',155); assert.ok(physicalPosition().x>released.x,'the next hold continues from the stopped position');
+    storage.set('mmw.v1',fractionalSave); click('load'); await pumpUntil(() => !$('save').disabled);
+    assert.deepEqual(physicalPosition(),released,'a save restores the exact stopped position');
+    storage.set('mmw.v1',originalRaw); click('load'); await pumpUntil(() => !$('save').disabled);
     key('m'); assert.equal($('field-title').textContent,'设施平面图'); assert.ok($('survey-content').children.length);
     key('ArrowRight'); assert.deepEqual(position(),atStart); key('Escape');
     key('j'); assert.match($('field-summary').textContent,/工具包/); key('j');
@@ -212,14 +266,32 @@ async function run() {
     await walkTo(15, 6); assert.ok(save().flags.R01_ALARM);
     await walkTo(21, 7); investigate('隔离门'); assert.ok(save().flags.R01_BULKHEAD);
     await walkTo(29, 7); assert.ok(save().flags.R01_FALL);
-    await walkTo(25, 14); investigate('备用供电'); assert.ok(save().flags.R01_POWER);
+    await walkTo(25, 14); render();
+    const hangarShade = () => filledRects.some(r => r.color === '#121916' && r.w >= 200 && r.h >= 100);
+    assert.ok(hangarShade(),'the maintenance hall must be dark before the switch');
+    investigate('备用供电'); render();
+    assert.ok(hangarShade(),'closing the switch starts a visible warm-up');
+    frameFor(850);
+    assert.ok(!hangarShade() && filledRects.some(r => r.color === '#ffe4a3' && r.h === 2),'the hall lights must visibly energize');
+    assert.ok(save().flags.R01_POWER);
     await walkTo(30, 16); investigate('车辆状态'); assert.ok(save().flags.R01_FIRST_TANK);
     click('mode'); assert.match($('status').textContent, /驾驶归途/);
     await walkTo(35, 15); assert.equal(document.body.dataset.map, 'r01_factory');
+    assert.ok(passagePhases.has('departure') && passagePhases.has('arrival'),'a portal shows departure and approach before restoring control');
     await walkTo(12, 13); assert.equal(document.body.dataset.mode, 'battle');
     fight();
     const bossWon = save(); assert.ok(bossWon.flags.R01_H07_BATTLE && bossWon.flags.R01_20MM_REWARD);
-    const mountVisible = () => { render(); return filledRects.some(r => r.color === '#806540' && r.w === 2 && r.h === 2); };
+    const { tankMapGun } = require('../.preview-build/assets/scripts/game/presentation/shared/TankMapPose');
+    const headings = {north:'up',south:'down',east:'right',west:'left'};
+    const roof = tankMapGun('item.r01.20mm',headings[component(bossWon,'vehicle.first','position').facing]);
+    assert.ok(roof.length && roof.every(p => p.x >= 0 && p.x+p.w <= 32 && p.y >= 0 && p.y+p.h <= 22),
+        'the map cannon must use the upper portion of the original 32px tile');
+    const mountVisible = () => {
+        render();
+        const vehicle = drawCalls.find(args => args[0].src === '/v1/tank-map-atlas.png');
+        return !!vehicle && roof.every(p => filledRects.some(r => r.color === p.color && r.w === p.w && r.h === p.h
+            && r.x === vehicle[5]+p.x && r.y === vehicle[6]+p.y));
+    };
     assert.equal(mountVisible(),false);
     click('equipment'); fieldButton(/^装备20mm/); assert.match($('field-summary').textContent, /副炮 20mm/);
     click('field-close'); assert.equal(mountVisible(),true); save(); const equippedRaw = storage.get('mmw.v1');
@@ -231,38 +303,29 @@ async function run() {
     assert.equal(document.body.dataset.map, 'r01_world');
     render(); assert.ok(drawCalls.length > 500, 'actual map layers must render');
     const initial = save(), initialRaw = storage.get('mmw.v1');
-    click('mode'); const off = position(); key('ArrowDown'); render(100);
-    assert.deepEqual(position(), { x: off.x, y: off.y + 1 });
+    click('mode'); const off = physicalPosition(); render();
+    const stationaryTank = drawCalls.find(args=>args[0].src==='/v1/tank-map-atlas.png');
+    const justDismounted = drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
+    assert.ok(stationaryTank && justDismounted);
+    assert.deepEqual(justDismounted.slice(5,7),stationaryTank.slice(5,7),'the first dismount frame draws the actor at the parked vehicle');
+    holdKey('ArrowDown',155);
+    const partial = physicalPosition();
+    assert.ok(partial.y>off.y && partial.y<off.y+0.5,'a walking character can stop between tile centers');
     const tankDraw = drawCalls.find(args => args[0].src === '/v1/tank-map-atlas.png'); assert.ok(tankDraw);
     assert.deepEqual(tankDraw.slice(7,9),[32,32],'map tank must match a single 32px tile');
     const heroDraw=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');assert.ok(heroDraw);
     assert.deepEqual(heroDraw.slice(7,9),[32,32],'map hero must share the original one-cell scale');
-    const tankAnchor = component(initial, 'vehicle.first', 'position'), offsetY = (off.y - tankAnchor.y) * 32;
-    assert.equal(heroDraw[5]-tankDraw[5], (off.x-tankAnchor.x)*32, 'parking and walking share a grid');
-    assert.ok(heroDraw[6]-tankDraw[6]>offsetY&&heroDraw[6]-tankDraw[6]<offsetY+32,'the first rendered step must be between cells rather than teleport');
-    render(100);
-    const slowWalk=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
-    assert.deepEqual(slowWalk.slice(1,5),heroDraw.slice(1,5),'walk pose must hold for 240ms at half rate');
-    render(40);
-    const nextWalk=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
-    const secondWalkFrame=heroData.frames[heroData.animations['escape.down.walk'].frames[1]].frame;
-    assert.deepEqual(nextWalk.slice(1,5),[secondWalkFrame.x,secondWalkFrame.y,secondWalkFrame.w,secondWalkFrame.h]);
-    render(40);
-    const arrivedHero=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
+    const tankAnchor=component(initial,'vehicle.first','position'), offsetY=(partial.y-tankAnchor.y)*32;
+    assert.ok(Math.abs(heroDraw[5]-tankDraw[5]-(partial.x-tankAnchor.x)*32)<=1,'walking and parking share map coordinates');
+    assert.ok(Math.abs(heroDraw[6]-tankDraw[6]-offsetY)<=1,'canvas renders the exact fractional position');
+    frameFor(300);
+    const stoppedHero=drawCalls.find(args=>args[0].src==='/v1/hero-atlas.png');
     const parkedTank=drawCalls.find(args=>args[0].src==='/v1/tank-map-atlas.png');
-    assert.equal(arrivedHero[6]-parkedTank[6],offsetY+32,'the visual step must arrive at its exact grid target after 280ms');
+    assert.equal(stoppedHero[6]-parkedTank[6],heroDraw[6]-tankDraw[6],'the rendered character stops at release without gliding');
     const idle = tankData.frames[tankData.animations['down.idle'].frames[0]].frame;
     assert.deepEqual(tankDraw.slice(1, 5), [idle.x, idle.y, idle.w, idle.h], 'parked tank must stay idle while the hero walks');
-    storage.set('mmw.v1', initialRaw); click('load'); await settle();
-    assert.deepEqual(save(), initial);
-    click('mode');
-    documentEvents.get('keydown')({key:'ArrowDown',repeat:false,preventDefault(){},target:document.body});
-    const heldStart=position();render(100);render(100);
-    assert.deepEqual(position(),heldStart,'holding a direction for 200ms must not repeat a step');
-    render(80);assert.equal(position().y,heldStart.y+1,'held movement repeats after 280ms');
-    documentEvents.get('keyup')({key:'ArrowDown'});const releasedAt=position();render(100);
-    assert.deepEqual(position(),releasedAt,'release stops movement');
-    storage.set('mmw.v1',initialRaw);click('load');await settle();
+    storage.set('mmw.v1',initialRaw); click('load'); await pumpUntil(() => !$('save').disabled);
+    assert.deepEqual(save(),initial);
 
     // Cancel during the final navigation delay: arrival must not later trigger the father interaction.
     click('home');
@@ -338,7 +401,7 @@ async function run() {
     const won = save(), wonRaw = storage.get('mmw.v1');
     assert.ok(hero(won).experience > (hero(rested).experience || 0));
     assert.equal(won.map.safeDistance, 6); assert.equal(won.ecs.entities.length, 3);
-    key('ArrowRight'); assert.notDeepEqual(position(), encounterAt);
+    holdKey('ArrowRight',155); assert.notDeepEqual(save(),won);
     storage.set('mmw.v1', wonRaw); click('load'); await settle(); assert.deepEqual(save(), won);
     for (const corrupt of ['{broken', '{"version":"wrong"}']) {
         storage.set('mmw.v1', corrupt); click('load');

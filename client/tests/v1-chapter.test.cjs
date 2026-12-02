@@ -77,7 +77,8 @@ test('chapter can be completed from the laboratory, including mandatory dismount
     assert.ok(r.snapshot().flags.R01_HOME); assert.equal(r.part('actor').hp,r.part('actor').maxHp);
     assert.deepEqual(r.part('vehicle'),vehicle); r.reload(); assert.match(chapterObjective(r.snapshot()),/公会/);
     r.mode('drive'); r.travel(20,27); r.commit(); r.travel(30,32); r.commit();
-    assert.equal(r.snapshot().map.mapId,'r01_factory'); assert.equal(r.hero().x,31);
+    assert.equal(r.snapshot().map.mapId,'r01_factory');
+    assert.deepEqual(r.hero(),{...maps.r01_factory.spawns.from_surface,mapId:'r01_factory'});
     r.travel(27,9); r.mode('walk'); r.travel(28,5); r.interact('chapter.r01.notebook'); r.interact('chapter.r01.notebook');
     assert.equal(r.part('inventory').items.filter(i=>i.templateId==='item.personal_notebook').length,1); r.reload();
 });

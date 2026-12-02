@@ -1,4 +1,6 @@
 import type { GameApplication } from '../../application/GameApplication';
 
-/** Engine-owned reference only. Never imported by application or simulation. */
-export const AppContext: { application: GameApplication | null } = { application: null };
+/** Engine-owned references and view preferences. */
+export const AppContext: { application: GameApplication | null; collisionDebug: boolean } = {
+    application: null, collisionDebug: false,
+};

@@ -4,7 +4,8 @@ import type { Components, DomainEvent, Snapshot } from '../contracts/Contracts';
 import type { BattleAction, BattleState, BattleUnit } from '../contracts/BattleContracts';
 import { World } from '../ecs/World';
 import { Random } from '../random/Random';
-import { applyChassisDamage, chapterItems, driverDefense, mainGunReady, personalAttack, personalDefense, recovered20mm, recovered20mmInstance, vehicleAttack, vehicleName } from './VehicleSystem';
+import { RIVETJAW_ROUTE, rivetjawStatus } from '../ChapterDialogue';
+import { applyChassisDamage, chapterItems, driverDefense, mainGunReady, personalAttack, personalDefense, recovered20mm, recovered20mmInstance, tankDriveReady, vehicleAttack, vehicleName } from './VehicleSystem';
 
 export type GameState = Omit<Snapshot, 'ecs'>;
 export type Emit = (type: DomainEvent['type'], data: DomainEvent['data']) => void;
@@ -103,20 +104,19 @@ function syncParty(ecs: World<Components>): void {
 
 /** A legacy save may already have cleared the visible machine before the guild existed. */
 export function claimRivetjawBounty(ecs: World<Components>, state: GameState, emit: Emit): void {
-    const status = state.rewards[RIVETJAW_BOUNTY];
-    const defeated = state.mapChanges.r01_world?.resolvedIds.includes(RIVETJAW_OBJECT);
+    const status = rivetjawStatus(state);
     let text: string;
-    if (!state.flags.R01_HOME) text = '公会办事员：先回家看看你父亲吧。';
-    else if (status === 'claimed') text = '铆牙的赏金已经结清。回收工们终于能安心上路了。';
-    else if (status === 'pending' || defeated) {
+    if (status === 'before-home') text = '公会办事员：你父亲在柜台留过寻人启事。先去镇西南的修理铺见他，我替你把纸条收起来。';
+    else if (status === 'claimed') text = '公会办事员：铆牙的赏金已经结清。今早有辆运料车去了北边，车主说终于敢走原路了。';
+    else if (status === 'pending') {
         const inv = entity(ecs, INVENTORY), inventory = ecs.get(inv, 'inventory');
         inventory.money += RIVETJAW_PAYOUT;
         ecs.set(inv, 'inventory', inventory); ecs.flush();
         state.rewards[RIVETJAW_BOUNTY] = 'claimed';
-        text = `公会确认铆牙已停机，支付赏金 ${RIVETJAW_PAYOUT}G。`;
+        text = `公会办事员：北线的回收队已经确认铆牙停机。通缉单盖个章，支付赏金 ${RIVETJAW_PAYOUT}G。`;
     } else {
         state.flags.R01_BOUNTY_NOTICE = true;
-        text = `通缉「铆牙」 · ${RIVETJAW_PAYOUT}G。目标游荡在镇北回收场的废料支路，夹爪张开后要当心下一击。`;
+        text = `公会办事员：通缉「铆牙」，赏金 ${RIVETJAW_PAYOUT}G。${RIVETJAW_ROUTE}处理完回来领赏。`;
     }
     emit('Interaction', { id: RIVETJAW_BOUNTY, text });
 }
@@ -206,14 +206,17 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
         const beforeHp = ecs.get(hero, 'actor').hp, beforeSp = ecs.get(tank, 'vehicle').sp;
         const armored = target.side === 'party' && ecs.get(hero, 'driver').mode === 'drive';
         let damageNotice = '';
+        let mainGunBroken = false, engineStopped = false;
         const description = (miss: boolean, damage: number): string => {
             const method = move ? `（${move.name}）` : '';
             const result = miss ? '未命中。' : armored && damage === 0 ? '未能击穿装甲。' : `造成 ${damage} 伤害。`;
             return `${attacker.name}攻击${target.name}${method}，${result}${move?.warning || ''}${damageNotice}`;
         };
         const resolved = (miss: boolean, damage: number): void => {
+            const vehicleImpact = damage === 0 ? 'deflected' : damage <= beforeSp ? 'armor' : 'hull';
             emit('BattleActionResolved', { battleId: battle.id, kind: 'attack', actorId: attacker.unitId,
                 targetId: target.unitId, actorName: attacker.name, targetName: target.name, weapon, effect: move?.effect || weapon, miss, damage,
+                ...(armored && !miss ? { vehicleImpact, mainGunBroken, engineStopped } : {}),
                 hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
                 hpDamage: beforeHp - ecs.get(hero, 'actor').hp, spDamage: beforeSp - ecs.get(tank, 'vehicle').sp,
                 targetHp: ecs.get(targetEntity, 'battleUnit').hp,
@@ -233,9 +236,12 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
             if (armored) {
                 const absorbed = Math.min(damage, vehicle.sp);
                 vehicle.sp -= absorbed; damage -= absorbed;
-                const gunReady = mainGunReady(vehicle);
+                const gunReady = mainGunReady(vehicle), engineReady = tankDriveReady(vehicle);
                 applyChassisDamage(vehicle, damage);
-                if (gunReady && !mainGunReady(vehicle)) damageNotice = '主炮损坏了。';
+                mainGunBroken = gunReady && !mainGunReady(vehicle);
+                engineStopped = engineReady && !tankDriveReady(vehicle);
+                if (mainGunBroken) damageNotice = '主炮损坏了。';
+                if (engineStopped) damageNotice += '发动机停转了。';
             }
             actor.hp = Math.max(0, actor.hp - damage);
             ecs.set(hero, 'actor', actor); ecs.set(tank, 'vehicle', vehicle); ecs.flush(); syncParty(ecs);
@@ -276,7 +282,11 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
             }
         } else if (action.type === 'ChangeTravelMode') {
             ecs.set(hero, 'driver', { ...ecs.get(hero, 'driver'), mode: action.mode });
-            if (action.mode === 'drive') ecs.set(tank, 'position', ecs.get(hero, 'position'));
+            if (action.mode === 'drive') {
+                const parked = { ...ecs.get(tank, 'position'), facing:ecs.get(hero, 'position').facing };
+                ecs.set(hero, 'position', parked);
+                ecs.set(tank, 'position', parked);
+            }
             ecs.flush(); syncParty(ecs);
             note(battle, action.mode === 'drive' ? `主角登上${vehicleName(ecs.get(tank, 'vehicle'))}，可以使用战车武器和人物道具。` : '主角下车，可以使用个人武器和人物道具。');
             emit('BattleActionResolved', { battleId: battle.id, kind: action.mode === 'drive' ? 'board' : 'disembark',

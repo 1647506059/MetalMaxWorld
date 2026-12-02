@@ -3,6 +3,7 @@ import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { MAP_MOVE_REPEAT_SECONDS, MAP_TILE_SIZE } from './MapScale';
 import type { Facing } from '../../content/definitions/MapDefinition';
+import { continuousPoint } from '../../simulation/Movement';
 
 interface Point { x: number; y: number; mapId: string }
 
@@ -62,11 +63,13 @@ export class MapMovement {
     observe(snapshot: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]>, now: number): void {
         const hero = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
-        const snap = !!snapshot.battle || events.some(e => ['TravelModeChanged', 'BattleFinished', 'TransitionCommitted'].includes(e.type));
-        if (snap) { this.hero.reset(hero.position!, now); this.tank.reset(tank.position!, now); return; }
+        const heroPoint = {mapId:hero.position!.mapId,...continuousPoint(hero.position!)};
+        const tankPoint = {mapId:tank.position!.mapId,...continuousPoint(tank.position!)};
+        const snap = !!snapshot.battle || events.some(e => ['PositionAdvanced', 'TravelModeChanged', 'BattleFinished', 'TransitionCommitted'].includes(e.type));
+        if (snap) { this.hero.reset(heroPoint, now); this.tank.reset(tankPoint, now); return; }
         const moved = events.some(e => e.type === 'Moved');
-        this.hero.observe(hero.position!, now, moved);
-        this.tank.observe(tank.position!, now, moved && hero.driver!.mode === 'drive');
+        this.hero.observe(heroPoint, now, moved);
+        this.tank.observe(tankPoint, now, moved && hero.driver!.mode === 'drive');
     }
 }
 

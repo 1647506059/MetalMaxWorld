@@ -28,12 +28,14 @@ test('every interior story gate has a matching closed barrier and clears on the 
         const locked=move(at(id,x,y,mode,{...opened,[flag]:false}),facing);
         assert.ok(locked.events.some(e=>e.type==='Blocked'),flag);
         ink.observe(map,locked.snapshot,locked.events,0);
-        assert.ok(ink.sample(10).some(r=>pixelIn(r,gate)),flag);
+        const closedMarks = ink.sample(10).filter(r=>pixelIn(r,gate));
         assert.ok(!ink.sample(10).some(r=>r.color==='#ff9c68'),flag);
         const unlocked=move(at(id,x,y,mode),facing);
         assert.ok(unlocked.events.some(e=>e.type==='Moved'),flag);
         ink.observe(map,unlocked.snapshot,unlocked.events,100);
-        assert.ok(!ink.sample(110).some(r=>pixelIn(r,gate)),flag);
+        const openMarks = ink.sample(110).filter(r=>pixelIn(r,gate));
+        assert.ok(openMarks.every(r=>closedMarks.includes(r)),flag);
+        assert.ok(closedMarks.length>openMarks.length,flag);
     }
 });
 
@@ -63,6 +65,22 @@ test('collision marks the solid second column of a 2×2 tank and expires or clea
     assert.ok(!ink.sample(930).some(r=>r.color==='#ff9c68'));
     ink.observe(map,hit.snapshot,hit.events,1000); ink.observe(maps.r01_factory,hit.snapshot,[],1010);
     assert.ok(!ink.sample(1020).some(r=>r.color==='#ff9c68'));
+});
+
+test('the tank can approach the factory cabinet and turn in its aisle before the south wall', () => {
+    const map=maps.r01_factory, cabinet=map.objects.find(o=>o.id==='chapter.r01.cabinet');
+    const world=at(map.id,cabinet.x,cabinet.y-2,'drive');
+    const approach=move(world,'south');
+    assert.ok(approach.events.some(e=>e.type==='Moved'));
+    const position = result => result.snapshot.ecs.entities.find(e=>e.components.driver).components.position;
+    assert.deepEqual([position(approach).x,position(approach).y],[cabinet.x,cabinet.y-1]);
+    const visit=world.dispatch(world.snapshot().commandSequence+1,{type:'Interact',objectId:cabinet.id});
+    assert.equal(visit.snapshot.flags.R01_CABINET,true);
+    const turn=move(world,'east');
+    assert.ok(turn.events.some(e=>e.type==='Moved'));
+    assert.deepEqual([position(turn).x,position(turn).y],[cabinet.x+1,cabinet.y-1]);
+    assert.ok(move(world,'south').events.some(e=>e.type==='Moved'));
+    assert.ok(move(world,'south').events.some(e=>e.type==='Blocked'));
 });
 
 test('each interior walking room and all legal two-cell driving anchors have a route to a chapter spawn', () => {

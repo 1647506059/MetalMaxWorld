@@ -1,33 +1,9 @@
 import type { TrackRect, TankHeading, TrackMotion } from './TankTrackMotion';
 import { MAP_UNIT_SIZE, MAP_MOVEMENT_FRAME_RATE } from './MapScale';
-import { recovered20mm } from '../../simulation/systems/VehicleSystem';
+export { tankMapGun } from './TankSecondaryGun';
 /** One 32px world tile, sampled from the active tank atlas. */
 export const TANK_MAP_SIZE = MAP_UNIT_SIZE;
 export const TANK_MAP_SCALE = TANK_MAP_SIZE / 64;
-/** The same dark sleeve, pale receiver and brown clamp are visible on both scales. */
-export const recoveredGunColors = {
-    barrel: '#38413d', highlight: '#a1a492', vent: '#28322f', receiver: '#8d9185', clamp: '#806540',
-} as const;
-interface GunPatch extends TrackRect { color: string }
-const gunPatches: Record<TankHeading, GunPatch[]> = { up: [], right: [], down: [], left: [] };
-// 16x16 source-pixel canvas. The small mount sits on the turret's right shoulder.
-const gunPixels = ['.vh', '.bh', '.vh', '.bv', 'vrr', 'cch', 'vrr', '.vv'];
-const gunInk: Record<string, string> = { v: recoveredGunColors.vent, b: recoveredGunColors.barrel,
-    h: recoveredGunColors.highlight, r: recoveredGunColors.receiver, c: recoveredGunColors.clamp };
-for (const heading of Object.keys(gunPatches) as TankHeading[]) {
-    gunPixels.forEach((row, iy) => Array.from(row).forEach((ink, ix) => {
-        if (ink === '.') return;
-        const x = 10 + ix, y = 1 + iy;
-        const dx = heading === 'up' ? x : heading === 'right' ? 15 - y : heading === 'down' ? 15 - x : y;
-        const dy = heading === 'up' ? y : heading === 'right' ? x : heading === 'down' ? 15 - y : 15 - x;
-        gunPatches[heading].push({ x: dx * 2, y: dy * 2, w: 2, h: 2, color: gunInk[ink] });
-    }));
-}
-const noGun: readonly GunPatch[] = [];
-export function tankMapGun(secondaryGun: string | null, heading: TankHeading): readonly GunPatch[] {
-    return secondaryGun === recovered20mm ? gunPatches[heading] : noGun;
-}
-
 interface TankAnimation {
     meta?: { mapAnimationMode?: string; trackMotion?: TrackMotion };
     frames: Record<string, { frame: TrackRect }>;

@@ -1,17 +1,24 @@
-import { _decorator, Color, Component, Graphics, Label, LabelOutline, Layers, Mask, Node, Rect, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
+import { _decorator, Color, Component, Graphics, Label, Layers, Mask, Node, Rect, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
 import type { GameApplication } from '../../application/GameApplication';
+import type { MapDefinition, Point } from '../../content/definitions/MapDefinition';
+import { AppContext } from '../../infrastructure/cocos/AppContext';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
 import { animationFrame } from '../../infrastructure/cocos/V1Resources';
 import { HERO, TANK } from '../../simulation/contracts/Contracts';
 import { tankTrackPatches } from '../shared/TankTrackMotion';
 import { tankMapGun, tankMapPose, TANK_MAP_SIZE, TANK_MAP_SCALE } from '../shared/TankMapPose';
-import { MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVE_TAIL_MS, MAP_MOVEMENT_FRAME_RATE, mapUnitRect } from '../shared/MapScale';
+import { MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVE_TAIL_MS, MAP_CONTINUOUS_PULSE_MS, MAP_MOVEMENT_FRAME_RATE, mapUnitRect } from '../shared/MapScale';
 import { MapMovement, mapCamera } from '../shared/MapMovement';
+import { mapPassage } from '../shared/MapPassage';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { fieldPortrait } from '../shared/FieldGuide';
 import { fieldTile, parkingCorners, projectField } from '../shared/FieldProjection';
 import { FieldTerrain } from '../shared/FieldTerrain';
+import { FIELD_COLLISION_MARK, FIELD_COLLISION_TINT, FieldCollisionWindow, fieldCollisionColors, fieldCollisionKinds } from '../shared/FieldCollisionDebug';
+import { FactoryFieldPower } from '../shared/FactoryFieldPower';
+import { factoryRampOffset } from '../shared/FactoryFieldArt';
+import { fieldInk, fieldSignHeight, fieldSignWidth, fieldText, fieldTheme, paintFieldSign } from '../shared/FieldArt';
 const { ccclass } = _decorator;
 const COLS = 32, ROWS = 18, TILE = MAP_TILE_SIZE;
 const POOL_COLS = COLS + 1, POOL_ROWS = ROWS + 1;
@@ -26,6 +33,7 @@ export class V1MapPresenter extends Component {
     private clock = 0;
     private movedAt = -1000;
     private movedMode = '';
+    private continuous = false;
     private trackClock = 0;
     private walkClock = 0;
     private movement = new MapMovement();
@@ -44,16 +52,27 @@ export class V1MapPresenter extends Component {
     private terrain = new FieldTerrain();
     private terrainInk!: Graphics;
     private terrainMarks?: ReturnType<FieldTerrain['sample']>;
+    private collisionWindow = new FieldCollisionWindow();
+    private collisionInk!: Graphics;
+    private collisionCells?: ReturnType<FieldCollisionWindow['sample']>;
+    private factoryPower = new FactoryFieldPower();
+    private powerInk!: Graphics;
+    private powerMarks?: ReturnType<FactoryFieldPower['sample']>;
     private mountedGun!: Graphics;
     private mountedPose = '';
-    private labels: Label[] = [];
+    private signs: Array<{ plate: Graphics; style?: string }> = [];
     private portraits: Array<{ node: Node; key: string } | null> = [];
+    private passageShade!: Graphics;
     private waterPhase = -1;
     bind(mapId: string, app: GameApplication, assets: V1Resources): void {
         this.app = app; this.assets = assets; this.mapId = mapId;
         this.viewport = new Node('MapViewport'); this.viewport.layer = Layers.Enum.DEFAULT; this.node.addChild(this.viewport);
         this.viewport.addComponent(UITransform).setContentSize(COLS*TILE,ROWS*TILE);
         this.viewport.addComponent(Mask).type = Mask.Type.GRAPHICS_RECT;
+        const backing = new Node('FieldBacking'); backing.layer = this.viewport.layer; this.viewport.addChild(backing);
+        backing.addComponent(UITransform).setContentSize(COLS*TILE,ROWS*TILE);
+        const paper = backing.addComponent(Graphics); paper.fillColor = new Color().fromHEX(fieldInk);
+        paper.rect(-COLS*TILE/2,-ROWS*TILE/2,COLS*TILE,ROWS*TILE); paper.fill();
         const view = assets.content.views[mapId];
         for (const layer of view.layers) {
             const parent = new Node(layer.name); parent.layer = Layers.Enum.DEFAULT; this.viewport.addChild(parent);
@@ -68,7 +87,7 @@ export class V1MapPresenter extends Component {
         }
         const actors = new Node('MapActors'); actors.layer = this.viewport.layer; this.viewport.addChild(actors);
         const roof = view.layers.findIndex(l => l.name === 'Occlusion');
-        if (roof >= 0) actors.setSiblingIndex(roof);
+        if (roof >= 0) actors.setSiblingIndex(roof+1);
         this.parking = new Node('ParkingCorners'); this.parking.layer = actors.layer; actors.addChild(this.parking);
         const size = (assets.content.maps[mapId].vehicleFootprint || 1)*TILE;
         this.parking.addComponent(UITransform).setContentSize(size,size);
@@ -79,16 +98,25 @@ export class V1MapPresenter extends Component {
         const terrainBounds = detail.addComponent(UITransform);
         terrainBounds.setAnchorPoint(0,1); terrainBounds.setContentSize(view.width*TILE,view.height*TILE);
         this.terrainInk = detail.addComponent(Graphics);
+        const power = new Node('FactoryPower'); power.layer = actors.layer; detail.addChild(power);
+        power.addComponent(UITransform).setContentSize(view.width*TILE,view.height*TILE);
+        this.powerInk = power.addComponent(Graphics);
+        const collision = new Node('CollisionDebugGrid'); collision.layer = this.viewport.layer; this.viewport.addChild(collision);
+        collision.addComponent(UITransform).setContentSize(POOL_COLS*TILE,POOL_ROWS*TILE);
+        this.collisionInk = collision.addComponent(Graphics); collision.active = false;
         for (const object of assets.content.maps[mapId].objects) {
             const key = fieldPortrait(object);
             this.portraits.push(key ? { key, node:this.sprite(actors,object.id+'.sprite', key.startsWith('r01_') ? 48 : TILE, key.startsWith('r01_') ? 48 : TILE) } : null);
             const node = new Node(object.id); node.layer = Layers.Enum.DEFAULT; this.viewport.addChild(node);
-            node.addComponent(UITransform).setContentSize(300, 24);
-            const label = node.addComponent(Label); label.fontSize = 13; label.lineHeight = 18;
-            label.color = object.kind === 'visible-enemy' ? new Color(255,161,138) : new Color(240,228,174);
+            const width = fieldSignWidth(object.label);
+            node.addComponent(UITransform).setContentSize(width,fieldSignHeight);
+            this.signs.push({plate:node.addComponent(Graphics)});
+            const caption = new Node('Caption'); caption.layer = node.layer; node.addChild(caption); caption.setPosition(10,0);
+            caption.addComponent(UITransform).setContentSize(width-24,fieldSignHeight);
+            const label = caption.addComponent(Label); label.fontSize = 13; label.lineHeight = 17;
+            label.verticalAlign = Label.VerticalAlign.CENTER;
+            label.color = new Color().fromHEX(fieldText);
             label.string = object.label;
-            const outline = node.addComponent(LabelOutline); outline.color = new Color(20,37,28); outline.width = 2;
-            this.labels.push(label);
         }
         this.vehicle = this.sprite(actors, 'LatestTank', TANK_MAP_SIZE, TANK_MAP_SIZE);
         for (let i = 0; i < 4; i++) this.trackNodes.push(this.sprite(this.vehicle, `TrackPatch.${i}`, 1, 1));
@@ -96,13 +124,23 @@ export class V1MapPresenter extends Component {
         mount.addComponent(UITransform).setContentSize(TANK_MAP_SIZE, TANK_MAP_SIZE);
         this.mountedGun = mount.addComponent(Graphics);
         this.actor = this.sprite(actors, 'LatestHero', MAP_UNIT_SIZE, MAP_UNIT_SIZE);
+        const shade = new Node('PassageShade'); shade.layer = this.viewport.layer; this.viewport.addChild(shade);
+        shade.addComponent(UITransform).setContentSize(COLS*TILE, ROWS*TILE);
+        this.passageShade = shade.addComponent(Graphics);
         this.off = app.subscribe((snapshot, events) => {
             if (assets.content.maps[mapId].concealedAreas?.some(a => this.snapshot?.flags[a.requiresFlag] !== snapshot.flags[a.requiresFlag])) this.gridX = NaN;
             this.snapshot = snapshot; this.movement.observe(snapshot, events, this.clock);
-            if (snapshot.map.mapId === mapId) this.terrain.observe(assets.content.maps[mapId],snapshot,events,this.clock);
+            if (snapshot.map.mapId === mapId) {
+                const map = assets.content.maps[mapId];
+                this.terrain.observe(map,snapshot,events,this.clock);
+                this.factoryPower.observe(map,snapshot.flags,this.clock);
+            }
             this.node.active = !snapshot.battle;
-            for (const event of events) if (event.type === 'Moved') {
-                this.movedAt = this.clock; this.movedMode = String(event.data.mode);
+            for (const event of events) {
+                if (event.type === 'Moved' || event.type === 'PositionAdvanced') {
+                    this.continuous = event.type === 'PositionAdvanced';
+                    this.movedAt = this.clock; this.movedMode = String(event.data.mode);
+                } else if (event.type === 'Blocked' && this.continuous) this.movedAt = -1000;
             }
             if (events.some(e => e.type === 'TravelModeChanged' || e.type === 'BattleStarted' || e.type === 'BattleFinished')) this.movedAt = -1000;
         });
@@ -118,6 +156,29 @@ export class V1MapPresenter extends Component {
         if (!frame) { frame = new SpriteFrame(); frame.packable = false; frame.texture = texture; frame.rect = new Rect(r.x, r.y, r.w, r.h); this.frames.set(key, frame); }
         return frame;
     }
+    private drawCollisionDebug(map: MapDefinition, flags: Readonly<Record<string, boolean>>, camera: Point, width: number, height: number): void {
+        const ink = this.collisionInk;
+        ink.node.active = AppContext.collisionDebug;
+        if (!AppContext.collisionDebug) { this.collisionCells = undefined; return; }
+        ink.node.setPosition(-Math.round((camera.x-Math.floor(camera.x))*TILE),Math.round((camera.y-Math.floor(camera.y))*TILE));
+        const cells = this.collisionWindow.sample(map,flags,camera,width,height);
+        if (cells === this.collisionCells) return;
+        this.collisionCells = cells;
+        ink.clear();
+        for (const kind of fieldCollisionKinds) {
+            const group = cells.filter(cell=>cell.kind===kind);
+            if (!group.length) continue;
+            const color = new Color().fromHEX(fieldCollisionColors[kind]);
+            color.a = Math.round(FIELD_COLLISION_TINT*255);
+            ink.fillColor = color;
+            for (const cell of group) ink.rect(cell.x-width/2+1,height/2-cell.y-cell.height+1,cell.width-2,cell.height-2);
+            ink.fill();
+            color.a = Math.round(FIELD_COLLISION_MARK*255);
+            ink.fillColor = color;
+            for (const cell of group) ink.rect(cell.x-width/2+2,height/2-cell.y-7,5,5);
+            ink.fill();
+        }
+    }
     update(dt: number): void {
         if (!this.app || !this.actor) return;
         const ms = Math.min(dt, 0.1) * 1000; this.clock += ms;
@@ -126,7 +187,9 @@ export class V1MapPresenter extends Component {
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
         const view = this.assets.content.views[this.mapId], map = this.assets.content.maps[this.mapId], p = hero.position!;
-        const heroDisplay = this.movement.hero.sample(this.clock), tankDisplay = this.movement.tank.sample(this.clock);
+        const passage = mapPassage(this.app.scenes.passage,this.mapId);
+        const heroDisplay = passage?.position || this.movement.hero.sample(this.clock);
+        const tankDisplay = passage?.mode === 'drive' ? passage.position : this.movement.tank.sample(this.clock);
         const camera = mapCamera(heroDisplay, view, COLS, ROWS), cameraX = camera.x, cameraY = camera.y;
         const gridX = Math.floor(cameraX), gridY = Math.floor(cameraY);
         this.layerRoots.forEach(root => root.setPosition(-Math.round((cameraX-gridX)*TILE),Math.round((cameraY-gridY)*TILE)));
@@ -153,24 +216,53 @@ export class V1MapPresenter extends Component {
             });
         }
         const width = COLS*TILE, height = ROWS*TILE;
+        this.drawCollisionDebug(map,s.flags,camera,width,height);
         const field = projectField(map,view,s,camera,heroDisplay,tankDisplay,width,height);
-        this.parking.active = !!field.parking;
+        this.parking.active = !!field.parking && !passage;
         if (field.parking) this.parking.setPosition(field.parking.x-width/2,height/2-field.parking.y);
         this.terrainInk.node.setPosition((view.originX-cameraX)*TILE-width/2,height/2-(view.originY-cameraY)*TILE);
         const marks = this.terrain.sample(this.clock);
         if (marks !== this.terrainMarks) {
             this.terrainMarks = marks; this.terrainInk.clear();
+            let previous = '';
             for (const r of marks) {
-                const rgb = parseInt(r.color.slice(1),16);
-                this.terrainInk.fillColor = new Color(rgb >> 16,rgb >> 8 & 255,rgb & 255);
-                this.terrainInk.rect(r.x-view.originX*TILE,view.originY*TILE-r.y-r.height,r.width,r.height); this.terrainInk.fill();
+                if (r.color !== previous) {
+                    if (previous) this.terrainInk.fill();
+                    this.terrainInk.fillColor = new Color().fromHEX(r.color); previous = r.color;
+                }
+                this.terrainInk.rect(r.x-view.originX*TILE,view.originY*TILE-r.y-r.height,r.width,r.height);
+            }
+            if (previous) this.terrainInk.fill();
+        }
+        const power = this.factoryPower.sample(this.clock);
+        if (power !== this.powerMarks) {
+            this.powerMarks = power;
+            this.powerInk.clear();
+            for (const r of power) {
+                const color = new Color().fromHEX(r.color);
+                color.a = Math.round(r.opacity*255);
+                this.powerInk.fillColor = color;
+                this.powerInk.rect(r.x-view.originX*TILE,view.originY*TILE-r.y-r.height,r.width,r.height);
+                this.powerInk.fill();
             }
         }
         const objects = new Map(field.objects.map(o => [o.index,o] as const));
-        this.labels.forEach((label, i) => {
+        const theme = fieldTheme(map,p);
+        this.signs.forEach((sign, i) => {
             const object = objects.get(i), box = object?.label;
-            label.node.active = !!box;
-            if (box) label.node.setPosition(box.x+box.width/2-width/2,height/2-box.y-box.height/2);
+            const plate = sign.plate;
+            plate.node.active = !!box;
+            if (box) {
+                plate.node.setPosition(box.x+box.width/2-width/2,height/2-box.y-box.height/2);
+                const style = theme.panel+theme.line+theme.accent+Number(!!object.selected);
+                if (sign.style !== style) {
+                    sign.style = style; plate.clear();
+                    paintFieldSign(map.objects[i],theme,{...box,x:0,y:0},!!object.selected,(color,x,y,w,h) => {
+                        plate.fillColor = new Color().fromHEX(color);
+                        plate.rect(x-box.width/2,box.height/2-y-h,w,h); plate.fill();
+                    });
+                }
+            }
             const portrait = this.portraits[i];
             if (!portrait) return;
             portrait.node.active = !!object;
@@ -184,22 +276,28 @@ export class V1MapPresenter extends Component {
             }
             portrait.node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(portrait.key+index,this.assets.textures[tex],rect);
         });
-        const moving = this.clock - this.movedAt < MAP_MOVE_TAIL_MS;
-        const driving = (moving || this.movement.tank.moving) && this.movedMode === 'drive' && hero.driver!.mode === 'drive';
-        const walking = (moving || this.movement.hero.moving) && this.movedMode === 'walk' && hero.driver!.mode === 'walk';
+        const moving = this.clock - this.movedAt < (this.continuous ? MAP_CONTINUOUS_PULSE_MS : MAP_MOVE_TAIL_MS);
+        const movementMode = passage?.mode || this.movedMode;
+        const driving = (passage ? passage.moving : moving || this.movement.tank.moving)
+            && movementMode === 'drive' && hero.driver!.mode === 'drive';
+        const walking = (passage ? passage.moving : moving || this.movement.hero.moving)
+            && movementMode === 'walk' && hero.driver!.mode === 'walk';
         if (driving) this.trackClock += ms;
         if (walking) this.walkClock += ms;
         const directions = { north: 'up', east: 'right', south: 'down', west: 'left' } as const;
         for (const [node, pos, isTank] of [[this.actor, p, false], [this.vehicle, tank.position!, true]] as const) {
             node.active = isTank ? field.tankVisible : hero.driver!.mode === 'walk';
             const data = isTank ? this.assets.tank : this.assets.hero;
-            const heading = directions[(isTank ? this.movement.tank : this.movement.hero).facing(pos.facing)];
+            const mode = isTank ? 'drive' : 'walk';
+            const facing = passage?.mode === mode ? passage.facing : (isTank ? this.movement.tank : this.movement.hero).facing(pos.facing);
+            const heading = directions[facing];
             const tankPose = isTank ? tankMapPose(data, heading, this.trackClock, driving) : undefined;
             const r = tankPose?.frame || animationFrame(data, `escape.${heading}.${walking ? 'walk' : 'idle'}`,
                 walking ? this.walkClock * MAP_MOVEMENT_FRAME_RATE : this.clock);
             node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(`${isTank ? 'tank' : 'hero'}.${r.x}.${r.y}`, this.assets.textures[isTank ? 'tank-map-atlas' : 'hero-atlas'], r);
             const display = isTank ? tankDisplay : heroDisplay;
-            const placement = mapUnitRect(display.x, display.y, cameraX, cameraY, tankPose?.yOffset);
+            const yOffset = (tankPose?.yOffset ?? 0) + factoryRampOffset(map, display);
+            const placement = mapUnitRect(display.x, display.y, cameraX, cameraY, yOffset);
             node.setPosition(placement.x + placement.w / 2 - COLS * TILE / 2,
                 ROWS * TILE / 2 - placement.y - placement.h / 2);
             if (isTank) {
@@ -226,6 +324,12 @@ export class V1MapPresenter extends Component {
                     patchNode.setPosition((target.x + target.w / 2 - 32) * TANK_MAP_SCALE, (32 - target.y - target.h / 2) * TANK_MAP_SCALE);
                 });
             }
+        }
+        this.passageShade.clear();
+        if (passage?.opacity) {
+            this.passageShade.fillColor = new Color(16,20,22,Math.round(255*passage.opacity));
+            this.passageShade.rect(-width/2,-height/2,width,height);
+            this.passageShade.fill();
         }
     }
     onDestroy(): void { this.off?.(); this.frames.forEach(frame => frame.destroy()); }

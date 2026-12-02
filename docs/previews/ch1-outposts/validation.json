@@ -1,0 +1,738 @@
+{
+  "preview": "http://127.0.0.1:4247",
+  "browser": "Chrome/158.0.8127.107",
+  "viewport": "1306 × 780",
+  "setup": "每处从相应入口外的稳定探索存档开始，以实际方向键步行或驾车，再点击游戏界面中的调查或服务按钮。",
+  "assets": {
+    "region01Sha256": "dd553bfb4500ac1073833126a2d6328d7fe6baec7b31ba1c0f0eeb35f092a4b4",
+    "worldAtlasSha256": "32a1a543dd6aadee983bd9be20043ad3885ef0d27fe41a117c15c3af785acaa1",
+    "bundleSha256": "9f152a487877e0a21bb75b2070533406bf62029bb3aa3aa97617729335b173a3"
+  },
+  "worldLogicUnchanged": {
+    "walk": true,
+    "drive": true,
+    "objects": true,
+    "spawns": true,
+    "portals": true,
+    "safeZones": true,
+    "encounterRules": true,
+    "encounterZones": true
+  },
+  "updatedTilesByLayer": {
+    "Ground": 0,
+    "Roads": 0,
+    "Structures": 233,
+    "Decor": 205,
+    "Occlusion": 0
+  },
+  "sites": 26,
+  "pageErrors": [],
+  "failedAssets": [],
+  "rows": [
+    {
+      "id": "landmark.r01.expansion.ruin_175_-83",
+      "label": "东北古道遗址",
+      "kind": "landmark",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": 168,
+        "y": -81
+      },
+      "arrival": {
+        "x": 173,
+        "y": -81
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "你顺着断掉的电线找到了旧物资箱，拆出了能卖钱的零件。"
+    },
+    {
+      "id": "landmark.r01.expansion.village_-25_-46",
+      "label": "松林驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": -32,
+        "y": -44
+      },
+      "arrival": {
+        "x": -27,
+        "y": -44
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。",
+      "screenshots": [
+        "pine-waystation-rest.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.expansion.lumberyard_-17_-37",
+      "label": "松林伐木场",
+      "kind": "lumberyard",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": -24,
+        "y": -35
+      },
+      "arrival": {
+        "x": -19,
+        "y": -35
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "木料堆后还压着一只工具箱，里面的旧零件可以卖给工具店。",
+      "vehiclePrompt": "把车停好，下车调查这里的物资。"
+    },
+    {
+      "id": "grove.r01.0",
+      "label": "松林疏林",
+      "kind": "grove",
+      "action": "sign",
+      "mode": "walk",
+      "start": {
+        "x": -13,
+        "y": -29
+      },
+      "arrival": {
+        "x": -9,
+        "y": -31
+      },
+      "steps": [
+        "north",
+        "north",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "车身过不了树缝。记住停车处，步行穿过疏林。"
+    },
+    {
+      "id": "landmark.r01.expansion.village_82_-53",
+      "label": "北岸湖畔村",
+      "kind": "landmark",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 75,
+        "y": -51
+      },
+      "arrival": {
+        "x": 80,
+        "y": -51
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "当地人挪开行李，招呼你坐下吃顿热饭，养好精神再赶路。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.expansion.ruin_-76_-31",
+      "label": "西北旧哨站",
+      "kind": "landmark",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": -83,
+        "y": -29
+      },
+      "arrival": {
+        "x": -78,
+        "y": -29
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "你顺着断掉的电线找到了旧物资箱，拆出了能卖钱的零件。"
+    },
+    {
+      "id": "landmark.r01.expansion.ruin_16_-25",
+      "label": "北岭林间驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 9,
+        "y": -23
+      },
+      "arrival": {
+        "x": 14,
+        "y": -23
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.expansion.factory_157_-20",
+      "label": "东岭废厂",
+      "kind": "landmark",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": 150,
+        "y": -18
+      },
+      "arrival": {
+        "x": 155,
+        "y": -18
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "你顺着断掉的电线找到了旧物资箱，拆出了能卖钱的零件。"
+    },
+    {
+      "id": "landmark.r01.foot_cache",
+      "label": "徒步废料调查点",
+      "kind": "landmark",
+      "action": "foot-cache",
+      "mode": "walk",
+      "start": {
+        "x": 22,
+        "y": 45
+      },
+      "arrival": {
+        "x": 27,
+        "y": 45
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "你钻过窄缝，在废料箱里翻出应急包和旧零件。",
+      "vehiclePrompt": "把车停好，下车调查这里的物资。",
+      "screenshots": [
+        "foot-cache.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.scrapyard",
+      "label": "回收场支路",
+      "kind": "landmark",
+      "action": "sign",
+      "mode": "drive",
+      "start": {
+        "x": 54,
+        "y": 39
+      },
+      "arrival": {
+        "x": 59,
+        "y": 39
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "履带印往东北去了。回收工说，一台叫铆牙的拆解机常在那边出没。",
+      "screenshots": [
+        "scrapyard-branch.png",
+        "scrapyard-yard.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.expansion.merchant_camp_172_49",
+      "label": "砂舟商人营地",
+      "kind": "merchantCamp",
+      "mode": "drive → walk → drive",
+      "start": {
+        "x": 169,
+        "y": 58
+      },
+      "arrival": {
+        "x": 169,
+        "y": 53
+      },
+      "steps": [
+        "north",
+        "north",
+        "north",
+        "north",
+        "north"
+      ],
+      "campSign": "砂舟商队。请把战车留在营地西边，下车到帐篷前找砂舟看货。",
+      "pedestrianEntry": {
+        "x": 172,
+        "y": 53
+      },
+      "interactions": [
+        {
+          "label": "砂舟",
+          "message": "砂舟：东边捎来的稀罕货，每样只带了一件。挑挑看。"
+        },
+        {
+          "label": "老栓",
+          "message": "老栓：出门瞅一眼车况。装甲打空了再挨炮，要坏的可就是部件。"
+        },
+        {
+          "label": "阿禾",
+          "message": "阿禾：回镇走西边。记着停车的坐标，东林的小路得靠两条腿。"
+        }
+      ],
+      "screenshots": [
+        "caravan-parking.png",
+        "caravan-walk-in.png",
+        "caravan-purchase.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.expansion.ruin_199_41",
+      "label": "旱原驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 192,
+        "y": 43
+      },
+      "arrival": {
+        "x": 197,
+        "y": 43
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。",
+      "screenshots": [
+        "dryland-waystation-rest.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.expansion.village_-55_95",
+      "label": "西河村落",
+      "kind": "landmark",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": -62,
+        "y": 97
+      },
+      "arrival": {
+        "x": -57,
+        "y": 97
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "当地人挪开行李，招呼你坐下吃顿热饭，养好精神再赶路。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.abandoned_hamlet",
+      "label": "旧林聚落遗址",
+      "kind": "landmark",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": 7,
+        "y": 70
+      },
+      "arrival": {
+        "x": 12,
+        "y": 70
+      },
+      "steps": [
+        "north",
+        "east",
+        "east",
+        "east",
+        "east",
+        "east",
+        "south"
+      ],
+      "message": "倒塌的灶台下，埋着一袋还可用的机械零件。",
+      "screenshots": [
+        "old-forest-hamlet.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.south_village",
+      "label": "南岸村落地标",
+      "kind": "landmark",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 65,
+        "y": 80
+      },
+      "arrival": {
+        "x": 62,
+        "y": 76
+      },
+      "steps": [
+        "north",
+        "north",
+        "north",
+        "north",
+        "west",
+        "west",
+        "west"
+      ],
+      "message": "河边的住户给你留了床铺。隔着水能望见锈河镇的炊烟。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.expansion.village_142_65",
+      "label": "东林驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 135,
+        "y": 67
+      },
+      "arrival": {
+        "x": 140,
+        "y": 67
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.expansion.lumberyard_132_78",
+      "label": "东林伐木场",
+      "kind": "lumberyard",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": 125,
+        "y": 80
+      },
+      "arrival": {
+        "x": 130,
+        "y": 80
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "木料堆后还压着一只工具箱，里面的旧零件可以卖给工具店。",
+      "vehiclePrompt": "把车停好，下车调查这里的物资。",
+      "screenshots": [
+        "east-forest-lumberyard.png"
+      ]
+    },
+    {
+      "id": "grove.r01.1",
+      "label": "东林疏林",
+      "kind": "grove",
+      "action": "sign",
+      "mode": "walk",
+      "start": {
+        "x": 128,
+        "y": 68
+      },
+      "arrival": {
+        "x": 133,
+        "y": 68
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "车身过不了树缝。记住停车处，步行穿过疏林。"
+    },
+    {
+      "id": "landmark.r01.expansion.factory_157_99",
+      "label": "旱原回收站",
+      "kind": "landmark",
+      "action": "salvage",
+      "mode": "walk",
+      "start": {
+        "x": 150,
+        "y": 101
+      },
+      "arrival": {
+        "x": 155,
+        "y": 101
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "你顺着断掉的电线找到了旧物资箱，拆出了能卖钱的零件。",
+      "screenshots": [
+        "dryland-recycling.png"
+      ]
+    },
+    {
+      "id": "landmark.r01.expansion.ruin_-39_155",
+      "label": "西南林间驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": -46,
+        "y": 157
+      },
+      "arrival": {
+        "x": -41,
+        "y": 157
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。"
+    },
+    {
+      "id": "grove.r01.2",
+      "label": "西南疏林",
+      "kind": "grove",
+      "action": "sign",
+      "mode": "walk",
+      "start": {
+        "x": -23,
+        "y": 143
+      },
+      "arrival": {
+        "x": -26,
+        "y": 139
+      },
+      "steps": [
+        "north",
+        "north",
+        "north",
+        "north",
+        "west",
+        "west",
+        "west"
+      ],
+      "message": "车身过不了树缝。记住停车处，步行穿过疏林。"
+    },
+    {
+      "id": "landmark.r01.expansion.village_29_155",
+      "label": "南河渡口",
+      "kind": "landmark",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 22,
+        "y": 157
+      },
+      "arrival": {
+        "x": 27,
+        "y": 157
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "当地人挪开行李，招呼你坐下吃顿热饭，养好精神再赶路。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.expansion.ruin_82_154",
+      "label": "沙海驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 75,
+        "y": 156
+      },
+      "arrival": {
+        "x": 80,
+        "y": 156
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。"
+    },
+    {
+      "id": "grove.r01.3",
+      "label": "南岸疏林",
+      "kind": "grove",
+      "action": "sign",
+      "mode": "walk",
+      "start": {
+        "x": 75,
+        "y": 142
+      },
+      "arrival": {
+        "x": 79,
+        "y": 140
+      },
+      "steps": [
+        "east",
+        "north",
+        "north",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "车身过不了树缝。记住停车处，步行穿过疏林。"
+    },
+    {
+      "id": "landmark.r01.expansion.village_114_157",
+      "label": "流沙驿站",
+      "kind": "waystation",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 112,
+        "y": 155
+      },
+      "arrival": {
+        "x": 112,
+        "y": 159
+      },
+      "steps": [
+        "south",
+        "south",
+        "south",
+        "south"
+      ],
+      "message": "守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。　体力已恢复。"
+    },
+    {
+      "id": "landmark.r01.expansion.village_198_150",
+      "label": "东南绿洲",
+      "kind": "landmark",
+      "action": "rest",
+      "mode": "drive",
+      "start": {
+        "x": 191,
+        "y": 152
+      },
+      "arrival": {
+        "x": 196,
+        "y": 152
+      },
+      "steps": [
+        "east",
+        "east",
+        "east",
+        "east",
+        "east"
+      ],
+      "message": "当地人挪开行李，招呼你坐下吃顿热饭，养好精神再赶路。　体力已恢复。",
+      "screenshots": [
+        "southeast-oasis.png"
+      ]
+    }
+  ],
+  "recyclingRetake": {
+    "sites": [
+      "landmark.r01.expansion.factory_157_-20",
+      "landmark.r01.scrapyard",
+      "landmark.r01.expansion.factory_157_99"
+    ],
+    "updatedPixelCellsByLayer": {
+      "Ground": [],
+      "Roads": [],
+      "Structures": [
+        [
+          59,
+          35
+        ]
+      ],
+      "Decor": [
+        [
+          160,
+          -20
+        ],
+        [
+          61,
+          29
+        ],
+        [
+          67,
+          29
+        ],
+        [
+          70,
+          31
+        ],
+        [
+          67,
+          34
+        ],
+        [
+          59,
+          35
+        ],
+        [
+          160,
+          99
+        ]
+      ],
+      "Occlusion": []
+    },
+    "pageErrors": [],
+    "failedAssets": []
+  }
+}

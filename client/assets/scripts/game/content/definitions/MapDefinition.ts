@@ -7,6 +7,8 @@ export interface Bounds extends Point { width: number; height: number; }
 export interface SafeZone extends Bounds { id?: string; reason?: string; excludeRandomEncounters: boolean; }
 export interface Portal extends Point {
     id: string;
+    /** Play the walk or drive through the two sides of an authored doorway. */
+    animate?: boolean;
     /** Optional walk-in area around the landmark coordinate, for multi-lane town gates. */
     trigger?: Bounds;
     targetMapId: string;

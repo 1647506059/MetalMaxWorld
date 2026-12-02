@@ -9,6 +9,7 @@ import { V1MapPresenter } from '../../presentation/cocos/V1MapPresenter';
 
 /** Reuses scene layout assets; each visit gets a new scene and latest viewport presenter. */
 export class CocosV1ScenePort implements ScenePort {
+    readonly animatePassages = true;
     private serial = 0;
     constructor(private readonly application: () => GameApplication, private readonly assets: V1Resources) {}
     async prepare(map: ReadonlyData<MapDefinition>): Promise<SceneHandle> {

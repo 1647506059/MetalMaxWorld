@@ -1,0 +1,2702 @@
+{
+  "dateInAsiaShanghai": "2026-12-02",
+  "chapterVersion": "r01.chapter.1",
+  "worldVersion": "world.r01.area10.5.playable.1",
+  "overworldSourceChunks": 90,
+  "sharedRegionDataSha256": "46bfad1975c8f31530fbbe96788b5508626aa406942097da6a5e482bdc23ff0a",
+  "maps": [
+    {
+      "id": "r01_world",
+      "title": "锈河地区",
+      "width": 320,
+      "height": 288
+    },
+    {
+      "id": "r01_town",
+      "title": "锈河镇 · 维修师的家",
+      "width": 40,
+      "height": 30
+    },
+    {
+      "id": "r01_pine",
+      "title": "松原镇",
+      "width": 34,
+      "height": 24
+    },
+    {
+      "id": "r01_dune",
+      "title": "鸣沙镇",
+      "width": 38,
+      "height": 24
+    },
+    {
+      "id": "r01_lab",
+      "title": "北岸地下研究所",
+      "width": 38,
+      "height": 22
+    },
+    {
+      "id": "r01_factory",
+      "title": "北岸回收厂 · 转运装配层",
+      "width": 38,
+      "height": 22
+    }
+  ],
+  "mapAtlases": [
+    {
+      "file": "world-atlas.png",
+      "source": "art/world_r01_streamed/World_R01.chapter-outposts-atlas.png",
+      "sha256": "c9a7d56e67263d36b883ea9af5733493e5e83af6174f6beb7227a65a0126e04a"
+    },
+    {
+      "file": "town-atlas.png",
+      "source": "client/assets/maps/r01_fc/wasteland_r01_field.png",
+      "sha256": "8225093b967d69dbeb4f08ee5c5c0ce629cd2b9ac7bb39d95a60736d672bdc47"
+    },
+    {
+      "file": "interior-atlas.png",
+      "source": "client/assets/maps/r01_interiors/interior_field.png",
+      "sha256": "9b3fe026a0d43bc179733aa02813d11fc021fdf4b8b57dc06db10552431d8e52"
+    }
+  ],
+  "browser": {
+    "captureMethod": "Chromium Canvas, opened through the preview adapter and normal load control with test save locations",
+    "counts": {
+      "town": 16,
+      "interior": 12,
+      "world-site": 38,
+      "world-gate": 4,
+      "chunk": 88
+    },
+    "impassableChunksInStaticRaster": [
+      {
+        "name": "chunk_-3_-3",
+        "label": "-3,-3",
+        "x": -80,
+        "y": -80
+      },
+      {
+        "name": "chunk_-2_-3",
+        "label": "-2,-3",
+        "x": -48,
+        "y": -80
+      }
+    ],
+    "distinctOverworldWaterFramesObserved": 3,
+    "uncaughtBrowserErrors": 0,
+    "failedRequests": [],
+    "samples": [
+      {
+        "name": "r01_town-gate",
+        "label": "锈河镇 · 维修师的家城门",
+        "mapId": "r01_town",
+        "x": 20,
+        "y": 26,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_town-facility-r01-father",
+        "label": "锈河镇 · 维修师的家／父亲修理铺",
+        "mapId": "r01_town",
+        "x": 9,
+        "y": 21,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_town-facility-r01-equipment",
+        "label": "锈河镇 · 维修师的家／人物装备店",
+        "mapId": "r01_town",
+        "x": 8,
+        "y": 12,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_town-facility-r01-tools",
+        "label": "锈河镇 · 维修师的家／商品工具店",
+        "mapId": "r01_town",
+        "x": 18,
+        "y": 11,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_town-facility-r01-vehicle",
+        "label": "锈河镇 · 维修师的家／战车店",
+        "mapId": "r01_town",
+        "x": 30,
+        "y": 21,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_town-facility-r01-guild",
+        "label": "锈河镇 · 维修师的家／赏金猎人公会",
+        "mapId": "r01_town",
+        "x": 30,
+        "y": 12,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_pine-gate",
+        "label": "松原镇城门",
+        "mapId": "r01_pine",
+        "x": 19,
+        "y": 21,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_pine-facility-r01-equipment",
+        "label": "松原镇／人物装备店",
+        "mapId": "r01_pine",
+        "x": 6,
+        "y": 11,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_pine-facility-r01-tools",
+        "label": "松原镇／商品工具店",
+        "mapId": "r01_pine",
+        "x": 15,
+        "y": 10,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_pine-r01-pine-inn",
+        "label": "松原镇／旅人之家",
+        "mapId": "r01_pine",
+        "x": 28,
+        "y": 10,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_pine-facility-r01-vehicle",
+        "label": "松原镇／战车店",
+        "mapId": "r01_pine",
+        "x": 8,
+        "y": 21,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_dune-gate",
+        "label": "鸣沙镇城门",
+        "mapId": "r01_dune",
+        "x": 12,
+        "y": 21,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_dune-facility-r01-tools",
+        "label": "鸣沙镇／商品工具店",
+        "mapId": "r01_dune",
+        "x": 6,
+        "y": 11,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_dune-facility-r01-vehicle",
+        "label": "鸣沙镇／战车店",
+        "mapId": "r01_dune",
+        "x": 22,
+        "y": 10,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_dune-facility-r01-equipment",
+        "label": "鸣沙镇／人物装备店",
+        "mapId": "r01_dune",
+        "x": 31,
+        "y": 12,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "r01_dune-r01-dune-inn",
+        "label": "鸣沙镇／旅人之家",
+        "mapId": "r01_dune",
+        "x": 6,
+        "y": 21,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "lab-awake",
+        "label": "研究所／回收准备室",
+        "mapId": "r01_lab",
+        "x": 4,
+        "y": 7,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "lab-observation",
+        "label": "研究所／警报隔离观察廊",
+        "mapId": "r01_lab",
+        "x": 18,
+        "y": 7,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "lab-lift",
+        "label": "研究所／旧升降台",
+        "mapId": "r01_lab",
+        "x": 27,
+        "y": 6,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "lab-dark-bay",
+        "label": "研究所／维护库未送电",
+        "mapId": "r01_lab",
+        "x": 24,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "lab-powered",
+        "label": "研究所／备用供电启动",
+        "mapId": "r01_lab",
+        "x": 24,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "lab-transfer",
+        "label": "研究所／战车与转运闸",
+        "mapId": "r01_lab",
+        "x": 33,
+        "y": 15,
+        "mode": "drive",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "factory-h07",
+        "label": "装配层／H-07 转运隔离间",
+        "mapId": "r01_factory",
+        "x": 9,
+        "y": 14,
+        "mode": "drive",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "factory-switch",
+        "label": "装配层／维修间",
+        "mapId": "r01_factory",
+        "x": 20,
+        "y": 4,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "factory-office",
+        "label": "装配层／旧办公室",
+        "mapId": "r01_factory",
+        "x": 29,
+        "y": 5,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "factory-cabinet",
+        "label": "装配层／工具柜",
+        "mapId": "r01_factory",
+        "x": 24,
+        "y": 17,
+        "mode": "walk",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "factory-ramp-closed",
+        "label": "装配层／地表坡道关闭",
+        "mapId": "r01_factory",
+        "x": 32,
+        "y": 13,
+        "mode": "drive",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "factory-ramp-open",
+        "label": "装配层／地表坡道开启",
+        "mapId": "r01_factory",
+        "x": 32,
+        "y": 13,
+        "mode": "drive",
+        "width": 960,
+        "height": 416
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-175-83",
+        "label": "东北古道遗址",
+        "mapId": "r01_world",
+        "x": 173,
+        "y": -80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-82-53",
+        "label": "北岸湖畔村",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": -50,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-76-31",
+        "label": "西北旧哨站",
+        "mapId": "r01_world",
+        "x": -78,
+        "y": -28,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-factory-157-20",
+        "label": "东岭废厂",
+        "mapId": "r01_world",
+        "x": 155,
+        "y": -17,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-factory",
+        "label": "北岸回收厂出口",
+        "mapId": "r01_world",
+        "x": 29,
+        "y": 32,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "visible-r01-scrap-guard",
+        "label": "铆牙 · 本地赏金",
+        "mapId": "r01_world",
+        "x": 69,
+        "y": 32,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "story-r01-townsperson",
+        "label": "镇民相遇点",
+        "mapId": "r01_world",
+        "x": 30,
+        "y": 37,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-foot-cache",
+        "label": "徒步废料调查点",
+        "mapId": "r01_world",
+        "x": 26,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-scrapyard",
+        "label": "回收场支路",
+        "mapId": "r01_world",
+        "x": 62,
+        "y": 39,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-town",
+        "label": "锈河镇入口",
+        "mapId": "r01_world",
+        "x": 66,
+        "y": 52,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "direction-r01-next",
+        "label": "第二地区方向 · 东部旧公路",
+        "mapId": "r01_world",
+        "x": 94,
+        "y": 43,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-55-95",
+        "label": "西河村落",
+        "mapId": "r01_world",
+        "x": -57,
+        "y": 98,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-abandoned-hamlet",
+        "label": "旧林聚落遗址",
+        "mapId": "r01_world",
+        "x": 10,
+        "y": 73,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "direction-r01-west",
+        "label": "西部旧道延伸口",
+        "mapId": "r01_world",
+        "x": 2,
+        "y": 74,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-south-village",
+        "label": "南岸村落地标",
+        "mapId": "r01_world",
+        "x": 60,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "direction-r01-south",
+        "label": "南部荒原延伸口",
+        "mapId": "r01_world",
+        "x": 68,
+        "y": 95,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-factory-157-99",
+        "label": "旱原回收站",
+        "mapId": "r01_world",
+        "x": 155,
+        "y": 102,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-29-155",
+        "label": "南河渡口",
+        "mapId": "r01_world",
+        "x": 27,
+        "y": 158,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-198-150",
+        "label": "东南绿洲",
+        "mapId": "r01_world",
+        "x": 196,
+        "y": 153,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-25-46",
+        "label": "松林驿站",
+        "mapId": "r01_world",
+        "x": -27,
+        "y": -43,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-lumberyard-17-37",
+        "label": "松林伐木场",
+        "mapId": "r01_world",
+        "x": -19,
+        "y": -34,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "grove-r01-0",
+        "label": "松林疏林",
+        "mapId": "r01_world",
+        "x": -17,
+        "y": -36,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-town-118-53",
+        "label": "松原镇",
+        "mapId": "r01_world",
+        "x": 116,
+        "y": -50,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-16-25",
+        "label": "北岭林间驿站",
+        "mapId": "r01_world",
+        "x": 14,
+        "y": -22,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-merchant-camp-172-49",
+        "label": "砂舟商人营地",
+        "mapId": "r01_world",
+        "x": 170,
+        "y": 52,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "npc-r01-merchant-shazhou",
+        "label": "砂舟",
+        "mapId": "r01_world",
+        "x": 175,
+        "y": 53,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "npc-r01-merchant-guard",
+        "label": "老栓",
+        "mapId": "r01_world",
+        "x": 173,
+        "y": 55,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "npc-r01-merchant-assistant",
+        "label": "阿禾",
+        "mapId": "r01_world",
+        "x": 178,
+        "y": 53,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-199-41",
+        "label": "旱原驿站",
+        "mapId": "r01_world",
+        "x": 197,
+        "y": 44,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-142-65",
+        "label": "东林驿站",
+        "mapId": "r01_world",
+        "x": 140,
+        "y": 68,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-lumberyard-132-78",
+        "label": "东林伐木场",
+        "mapId": "r01_world",
+        "x": 130,
+        "y": 81,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "grove-r01-1",
+        "label": "东林疏林",
+        "mapId": "r01_world",
+        "x": 140,
+        "y": 76,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-town-172-110",
+        "label": "鸣沙镇",
+        "mapId": "r01_world",
+        "x": 170,
+        "y": 113,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-39-155",
+        "label": "西南林间驿站",
+        "mapId": "r01_world",
+        "x": -41,
+        "y": 158,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "grove-r01-2",
+        "label": "西南疏林",
+        "mapId": "r01_world",
+        "x": -33,
+        "y": 147,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-82-154",
+        "label": "沙海驿站",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 157,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "grove-r01-3",
+        "label": "南岸疏林",
+        "mapId": "r01_world",
+        "x": 83,
+        "y": 148,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "landmark-r01-expansion-village-114-157",
+        "label": "流沙驿站",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": 160,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "approach-from_factory",
+        "label": "北岸回收厂／野外入口",
+        "mapId": "r01_world",
+        "x": 31,
+        "y": 33,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "approach-from_town",
+        "label": "锈河镇／野外入口",
+        "mapId": "r01_world",
+        "x": 68,
+        "y": 51,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "approach-r01_pine",
+        "label": "松原镇／野外入口",
+        "mapId": "r01_world",
+        "x": 119,
+        "y": -50,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "approach-r01_dune",
+        "label": "鸣沙镇／野外入口",
+        "mapId": "r01_world",
+        "x": 173,
+        "y": 113,
+        "mode": "drive",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_-3",
+        "label": "-1,-3",
+        "mapId": "r01_world",
+        "x": -1,
+        "y": -65,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_-3",
+        "label": "0,-3",
+        "mapId": "r01_world",
+        "x": 16,
+        "y": -80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_-3",
+        "label": "1,-3",
+        "mapId": "r01_world",
+        "x": 47,
+        "y": -81,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_-3",
+        "label": "2,-3",
+        "mapId": "r01_world",
+        "x": 77,
+        "y": -80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_-3",
+        "label": "3,-3",
+        "mapId": "r01_world",
+        "x": 127,
+        "y": -78,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_-3",
+        "label": "4,-3",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": -80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_-3",
+        "label": "5,-3",
+        "mapId": "r01_world",
+        "x": 176,
+        "y": -80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_-3",
+        "label": "6,-3",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": -83,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_-2",
+        "label": "-3,-2",
+        "mapId": "r01_world",
+        "x": -79,
+        "y": -34,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_-2",
+        "label": "-2,-2",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": -34,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_-2",
+        "label": "-1,-2",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": -48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_-2",
+        "label": "0,-2",
+        "mapId": "r01_world",
+        "x": 11,
+        "y": -45,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_-2",
+        "label": "1,-2",
+        "mapId": "r01_world",
+        "x": 48,
+        "y": -48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_-2",
+        "label": "2,-2",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": -49,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_-2",
+        "label": "3,-2",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": -48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_-2",
+        "label": "4,-2",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": -48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_-2",
+        "label": "5,-2",
+        "mapId": "r01_world",
+        "x": 179,
+        "y": -48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_-2",
+        "label": "6,-2",
+        "mapId": "r01_world",
+        "x": 202,
+        "y": -38,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_-1",
+        "label": "-3,-1",
+        "mapId": "r01_world",
+        "x": -80,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_-1",
+        "label": "-2,-1",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_-1",
+        "label": "-1,-1",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": -26,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_-1",
+        "label": "0,-1",
+        "mapId": "r01_world",
+        "x": 16,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_-1",
+        "label": "1,-1",
+        "mapId": "r01_world",
+        "x": 48,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_-1",
+        "label": "2,-1",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_-1",
+        "label": "3,-1",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": -15,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_-1",
+        "label": "4,-1",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_-1",
+        "label": "5,-1",
+        "mapId": "r01_world",
+        "x": 185,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_-1",
+        "label": "6,-1",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": -16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_0",
+        "label": "-3,0",
+        "mapId": "r01_world",
+        "x": -80,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_0",
+        "label": "-2,0",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_0",
+        "label": "-1,0",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_0",
+        "label": "0,0",
+        "mapId": "r01_world",
+        "x": 15,
+        "y": 18,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_0",
+        "label": "1,0",
+        "mapId": "r01_world",
+        "x": 48,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_0",
+        "label": "2,0",
+        "mapId": "r01_world",
+        "x": 79,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_0",
+        "label": "3,0",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": 21,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_0",
+        "label": "4,0",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_0",
+        "label": "5,0",
+        "mapId": "r01_world",
+        "x": 176,
+        "y": 8,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_0",
+        "label": "6,0",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": 16,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_1",
+        "label": "-3,1",
+        "mapId": "r01_world",
+        "x": -80,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_1",
+        "label": "-2,1",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_1",
+        "label": "-1,1",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_1",
+        "label": "0,1",
+        "mapId": "r01_world",
+        "x": 16,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_1",
+        "label": "1,1",
+        "mapId": "r01_world",
+        "x": 45,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_1",
+        "label": "2,1",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 44,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_1",
+        "label": "3,1",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": 46,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_1",
+        "label": "4,1",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_1",
+        "label": "5,1",
+        "mapId": "r01_world",
+        "x": 176,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_1",
+        "label": "6,1",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": 48,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_2",
+        "label": "-3,2",
+        "mapId": "r01_world",
+        "x": -80,
+        "y": 79,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_2",
+        "label": "-2,2",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_2",
+        "label": "-1,2",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": 77,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_2",
+        "label": "0,2",
+        "mapId": "r01_world",
+        "x": 16,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_2",
+        "label": "1,2",
+        "mapId": "r01_world",
+        "x": 49,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_2",
+        "label": "2,2",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_2",
+        "label": "3,2",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_2",
+        "label": "4,2",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_2",
+        "label": "5,2",
+        "mapId": "r01_world",
+        "x": 174,
+        "y": 80,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_2",
+        "label": "6,2",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": 69,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_3",
+        "label": "-3,3",
+        "mapId": "r01_world",
+        "x": -83,
+        "y": 127,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_3",
+        "label": "-2,3",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": 110,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_3",
+        "label": "-1,3",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": 112,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_3",
+        "label": "0,3",
+        "mapId": "r01_world",
+        "x": 9,
+        "y": 112,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_3",
+        "label": "1,3",
+        "mapId": "r01_world",
+        "x": 48,
+        "y": 112,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_3",
+        "label": "2,3",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 112,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_3",
+        "label": "3,3",
+        "mapId": "r01_world",
+        "x": 111,
+        "y": 116,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_3",
+        "label": "4,3",
+        "mapId": "r01_world",
+        "x": 144,
+        "y": 112,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_3",
+        "label": "5,3",
+        "mapId": "r01_world",
+        "x": 176,
+        "y": 112,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_3",
+        "label": "6,3",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": 105,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_4",
+        "label": "-3,4",
+        "mapId": "r01_world",
+        "x": -80,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_4",
+        "label": "-2,4",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_4",
+        "label": "-1,4",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_4",
+        "label": "0,4",
+        "mapId": "r01_world",
+        "x": 16,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_4",
+        "label": "1,4",
+        "mapId": "r01_world",
+        "x": 48,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_4",
+        "label": "2,4",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_4",
+        "label": "3,4",
+        "mapId": "r01_world",
+        "x": 111,
+        "y": 149,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_4",
+        "label": "4,4",
+        "mapId": "r01_world",
+        "x": 142,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_4",
+        "label": "5,4",
+        "mapId": "r01_world",
+        "x": 176,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_4",
+        "label": "6,4",
+        "mapId": "r01_world",
+        "x": 205,
+        "y": 144,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-3_5",
+        "label": "-3,5",
+        "mapId": "r01_world",
+        "x": -80,
+        "y": 167,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-2_5",
+        "label": "-2,5",
+        "mapId": "r01_world",
+        "x": -48,
+        "y": 169,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_-1_5",
+        "label": "-1,5",
+        "mapId": "r01_world",
+        "x": -16,
+        "y": 174,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_0_5",
+        "label": "0,5",
+        "mapId": "r01_world",
+        "x": 16,
+        "y": 176,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_1_5",
+        "label": "1,5",
+        "mapId": "r01_world",
+        "x": 46,
+        "y": 176,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_2_5",
+        "label": "2,5",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 176,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_3_5",
+        "label": "3,5",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": 176,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_4_5",
+        "label": "4,5",
+        "mapId": "r01_world",
+        "x": 128,
+        "y": 183,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_5_5",
+        "label": "5,5",
+        "mapId": "r01_world",
+        "x": 189,
+        "y": 165,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      },
+      {
+        "name": "chunk_6_5",
+        "label": "6,5",
+        "mapId": "r01_world",
+        "x": 208,
+        "y": 176,
+        "mode": "walk",
+        "width": 960,
+        "height": 576
+      }
+    ],
+    "narrowViewport": {
+      "simulatedWindow": [
+        420,
+        900
+      ],
+      "canvas": [
+        512,
+        352
+      ],
+      "samples": [
+        "r01_town-gate",
+        "r01_pine-gate",
+        "r01_dune-gate",
+        "lab-awake",
+        "npc-r01-merchant-shazhou",
+        "approach-from_town"
+      ],
+      "failedRequests": []
+    }
+  },
+  "automatedTestsPassed": 154,
+  "creatorTypesPassed": 84,
+  "browserWalkthroughPassed": true,
+  "native": {
+    "engineVersion": "3.8.8",
+    "mode": "windows-executable",
+    "executableSha256": "b591e366c765a95be5531fe375e8443bb92fed8778f90f8511905bd30b769930",
+    "loadedInputHashes": [
+      {
+        "file": "main.js",
+        "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365",
+        "matchesExpected": true
+      },
+      {
+        "file": "jsb-adapter/web-adapter.js",
+        "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1",
+        "matchesExpected": true
+      },
+      {
+        "file": "assets/main/index.js",
+        "sha256": "0e573ae3214bca356aa8ea4d0e0e76ec9781a0a0f01ce8c556e64637f1b0a379",
+        "matchesExpected": true
+      }
+    ],
+    "checkpoints": [
+      "laboratory-awakening",
+      "first-vehicle",
+      "h07-encounter",
+      "h07-victory",
+      "first-upgrade",
+      "factory-survivor-on-the-road",
+      "father-reunion",
+      "rivetjaw-encounter",
+      "rivetjaw-victory",
+      "bounty-claimed",
+      "post-bounty-outfit",
+      "save-restored",
+      "bad-save-preserved"
+    ],
+    "visualSamples": [
+      {
+        "name": "r01_town-gate",
+        "label": "锈河镇 · 维修师的家城门",
+        "mapId": "r01_town",
+        "x": 20,
+        "y": 26,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 971
+      },
+      {
+        "name": "r01_town-facility-r01-father",
+        "label": "锈河镇 · 维修师的家／父亲修理铺",
+        "mapId": "r01_town",
+        "x": 9,
+        "y": 21,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 989
+      },
+      {
+        "name": "r01_town-facility-r01-equipment",
+        "label": "锈河镇 · 维修师的家／人物装备店",
+        "mapId": "r01_town",
+        "x": 8,
+        "y": 12,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 1051
+      },
+      {
+        "name": "r01_town-facility-r01-tools",
+        "label": "锈河镇 · 维修师的家／商品工具店",
+        "mapId": "r01_town",
+        "x": 18,
+        "y": 11,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 996
+      },
+      {
+        "name": "r01_town-facility-r01-vehicle",
+        "label": "锈河镇 · 维修师的家／战车店",
+        "mapId": "r01_town",
+        "x": 30,
+        "y": 21,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 933
+      },
+      {
+        "name": "r01_town-facility-r01-guild",
+        "label": "锈河镇 · 维修师的家／赏金猎人公会",
+        "mapId": "r01_town",
+        "x": 30,
+        "y": 12,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 992
+      },
+      {
+        "name": "r01_pine-gate",
+        "label": "松原镇城门",
+        "mapId": "r01_pine",
+        "x": 19,
+        "y": 21,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 900
+      },
+      {
+        "name": "r01_pine-facility-r01-equipment",
+        "label": "松原镇／人物装备店",
+        "mapId": "r01_pine",
+        "x": 6,
+        "y": 11,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 933
+      },
+      {
+        "name": "r01_pine-facility-r01-tools",
+        "label": "松原镇／商品工具店",
+        "mapId": "r01_pine",
+        "x": 15,
+        "y": 10,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 914
+      },
+      {
+        "name": "r01_pine-r01-pine-inn",
+        "label": "松原镇／旅人之家",
+        "mapId": "r01_pine",
+        "x": 28,
+        "y": 10,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 895
+      },
+      {
+        "name": "r01_pine-facility-r01-vehicle",
+        "label": "松原镇／战车店",
+        "mapId": "r01_pine",
+        "x": 8,
+        "y": 21,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 919
+      },
+      {
+        "name": "r01_dune-gate",
+        "label": "鸣沙镇城门",
+        "mapId": "r01_dune",
+        "x": 12,
+        "y": 21,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 901
+      },
+      {
+        "name": "r01_dune-facility-r01-tools",
+        "label": "鸣沙镇／商品工具店",
+        "mapId": "r01_dune",
+        "x": 6,
+        "y": 11,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 931
+      },
+      {
+        "name": "r01_dune-facility-r01-vehicle",
+        "label": "鸣沙镇／战车店",
+        "mapId": "r01_dune",
+        "x": 22,
+        "y": 10,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 874
+      },
+      {
+        "name": "r01_dune-facility-r01-equipment",
+        "label": "鸣沙镇／人物装备店",
+        "mapId": "r01_dune",
+        "x": 31,
+        "y": 12,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 887
+      },
+      {
+        "name": "r01_dune-r01-dune-inn",
+        "label": "鸣沙镇／旅人之家",
+        "mapId": "r01_dune",
+        "x": 6,
+        "y": 21,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 901
+      },
+      {
+        "name": "lab-awake",
+        "label": "研究所／回收准备室",
+        "mapId": "r01_lab",
+        "x": 4,
+        "y": 7,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 778
+      },
+      {
+        "name": "lab-observation",
+        "label": "研究所／警报隔离观察廊",
+        "mapId": "r01_lab",
+        "x": 18,
+        "y": 7,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 772
+      },
+      {
+        "name": "lab-lift",
+        "label": "研究所／旧升降台",
+        "mapId": "r01_lab",
+        "x": 27,
+        "y": 6,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 733
+      },
+      {
+        "name": "lab-dark-bay",
+        "label": "研究所／维护库未送电",
+        "mapId": "r01_lab",
+        "x": 24,
+        "y": 16,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 763
+      },
+      {
+        "name": "lab-powered",
+        "label": "研究所／备用供电启动",
+        "mapId": "r01_lab",
+        "x": 24,
+        "y": 16,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 763
+      },
+      {
+        "name": "lab-transfer",
+        "label": "研究所／战车与转运闸",
+        "mapId": "r01_lab",
+        "x": 33,
+        "y": 15,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 762
+      },
+      {
+        "name": "factory-h07",
+        "label": "装配层／H-07 转运隔离间",
+        "mapId": "r01_factory",
+        "x": 9,
+        "y": 14,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 849
+      },
+      {
+        "name": "factory-switch",
+        "label": "装配层／维修间",
+        "mapId": "r01_factory",
+        "x": 20,
+        "y": 4,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 932
+      },
+      {
+        "name": "factory-office",
+        "label": "装配层／旧办公室",
+        "mapId": "r01_factory",
+        "x": 29,
+        "y": 5,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 900
+      },
+      {
+        "name": "factory-cabinet",
+        "label": "装配层／工具柜",
+        "mapId": "r01_factory",
+        "x": 24,
+        "y": 17,
+        "mode": "walk",
+        "scene": "Town_RustRiver",
+        "sprites": 850
+      },
+      {
+        "name": "factory-ramp-closed",
+        "label": "装配层／地表坡道关闭",
+        "mapId": "r01_factory",
+        "x": 32,
+        "y": 13,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 850
+      },
+      {
+        "name": "factory-ramp-open",
+        "label": "装配层／地表坡道开启",
+        "mapId": "r01_factory",
+        "x": 32,
+        "y": 13,
+        "mode": "drive",
+        "scene": "Town_RustRiver",
+        "sprites": 850
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-175-83",
+        "label": "东北古道遗址",
+        "mapId": "r01_world",
+        "x": 173,
+        "y": -80,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 846
+      },
+      {
+        "name": "landmark-r01-expansion-village-82-53",
+        "label": "北岸湖畔村",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": -50,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 1026
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-76-31",
+        "label": "西北旧哨站",
+        "mapId": "r01_world",
+        "x": -78,
+        "y": -28,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 858
+      },
+      {
+        "name": "landmark-r01-expansion-factory-157-20",
+        "label": "东岭废厂",
+        "mapId": "r01_world",
+        "x": 155,
+        "y": -17,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 935
+      },
+      {
+        "name": "landmark-r01-factory",
+        "label": "北岸回收厂出口",
+        "mapId": "r01_world",
+        "x": 29,
+        "y": 32,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 968
+      },
+      {
+        "name": "visible-r01-scrap-guard",
+        "label": "铆牙 · 本地赏金",
+        "mapId": "r01_world",
+        "x": 69,
+        "y": 32,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 877
+      },
+      {
+        "name": "story-r01-townsperson",
+        "label": "镇民相遇点",
+        "mapId": "r01_world",
+        "x": 30,
+        "y": 37,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 914
+      },
+      {
+        "name": "landmark-r01-foot-cache",
+        "label": "徒步废料调查点",
+        "mapId": "r01_world",
+        "x": 26,
+        "y": 48,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 869
+      },
+      {
+        "name": "landmark-r01-scrapyard",
+        "label": "回收场支路",
+        "mapId": "r01_world",
+        "x": 62,
+        "y": 39,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 865
+      },
+      {
+        "name": "landmark-r01-town",
+        "label": "锈河镇入口",
+        "mapId": "r01_world",
+        "x": 66,
+        "y": 52,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 967
+      },
+      {
+        "name": "direction-r01-next",
+        "label": "第二地区方向 · 东部旧公路",
+        "mapId": "r01_world",
+        "x": 94,
+        "y": 43,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 990
+      },
+      {
+        "name": "landmark-r01-expansion-village-55-95",
+        "label": "西河村落",
+        "mapId": "r01_world",
+        "x": -57,
+        "y": 98,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 953
+      },
+      {
+        "name": "landmark-r01-abandoned-hamlet",
+        "label": "旧林聚落遗址",
+        "mapId": "r01_world",
+        "x": 10,
+        "y": 73,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 847
+      },
+      {
+        "name": "direction-r01-west",
+        "label": "西部旧道延伸口",
+        "mapId": "r01_world",
+        "x": 2,
+        "y": 74,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 837
+      },
+      {
+        "name": "landmark-r01-south-village",
+        "label": "南岸村落地标",
+        "mapId": "r01_world",
+        "x": 60,
+        "y": 80,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 781
+      },
+      {
+        "name": "direction-r01-south",
+        "label": "南部荒原延伸口",
+        "mapId": "r01_world",
+        "x": 68,
+        "y": 95,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 709
+      },
+      {
+        "name": "landmark-r01-expansion-factory-157-99",
+        "label": "旱原回收站",
+        "mapId": "r01_world",
+        "x": 155,
+        "y": 102,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 811
+      },
+      {
+        "name": "landmark-r01-expansion-village-29-155",
+        "label": "南河渡口",
+        "mapId": "r01_world",
+        "x": 27,
+        "y": 158,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 792
+      },
+      {
+        "name": "landmark-r01-expansion-village-198-150",
+        "label": "东南绿洲",
+        "mapId": "r01_world",
+        "x": 196,
+        "y": 153,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 865
+      },
+      {
+        "name": "landmark-r01-expansion-village-25-46",
+        "label": "松林驿站",
+        "mapId": "r01_world",
+        "x": -27,
+        "y": -43,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 1116
+      },
+      {
+        "name": "landmark-r01-expansion-lumberyard-17-37",
+        "label": "松林伐木场",
+        "mapId": "r01_world",
+        "x": -19,
+        "y": -34,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 897
+      },
+      {
+        "name": "grove-r01-0",
+        "label": "松林疏林",
+        "mapId": "r01_world",
+        "x": -17,
+        "y": -36,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 925
+      },
+      {
+        "name": "landmark-r01-expansion-town-118-53",
+        "label": "松原镇",
+        "mapId": "r01_world",
+        "x": 116,
+        "y": -50,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 895
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-16-25",
+        "label": "北岭林间驿站",
+        "mapId": "r01_world",
+        "x": 14,
+        "y": -22,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 919
+      },
+      {
+        "name": "landmark-r01-expansion-merchant-camp-172-49",
+        "label": "砂舟商人营地",
+        "mapId": "r01_world",
+        "x": 170,
+        "y": 52,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 999
+      },
+      {
+        "name": "npc-r01-merchant-shazhou",
+        "label": "砂舟",
+        "mapId": "r01_world",
+        "x": 175,
+        "y": 53,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 997
+      },
+      {
+        "name": "npc-r01-merchant-guard",
+        "label": "老栓",
+        "mapId": "r01_world",
+        "x": 173,
+        "y": 55,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 1011
+      },
+      {
+        "name": "npc-r01-merchant-assistant",
+        "label": "阿禾",
+        "mapId": "r01_world",
+        "x": 178,
+        "y": 53,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 970
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-199-41",
+        "label": "旱原驿站",
+        "mapId": "r01_world",
+        "x": 197,
+        "y": 44,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 848
+      },
+      {
+        "name": "landmark-r01-expansion-village-142-65",
+        "label": "东林驿站",
+        "mapId": "r01_world",
+        "x": 140,
+        "y": 68,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 927
+      },
+      {
+        "name": "landmark-r01-expansion-lumberyard-132-78",
+        "label": "东林伐木场",
+        "mapId": "r01_world",
+        "x": 130,
+        "y": 81,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 852
+      },
+      {
+        "name": "grove-r01-1",
+        "label": "东林疏林",
+        "mapId": "r01_world",
+        "x": 140,
+        "y": 76,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 981
+      },
+      {
+        "name": "landmark-r01-expansion-town-172-110",
+        "label": "鸣沙镇",
+        "mapId": "r01_world",
+        "x": 170,
+        "y": 113,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 793
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-39-155",
+        "label": "西南林间驿站",
+        "mapId": "r01_world",
+        "x": -41,
+        "y": 158,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 815
+      },
+      {
+        "name": "grove-r01-2",
+        "label": "西南疏林",
+        "mapId": "r01_world",
+        "x": -33,
+        "y": 147,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 957
+      },
+      {
+        "name": "landmark-r01-expansion-ruin-82-154",
+        "label": "沙海驿站",
+        "mapId": "r01_world",
+        "x": 80,
+        "y": 157,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 1169
+      },
+      {
+        "name": "grove-r01-3",
+        "label": "南岸疏林",
+        "mapId": "r01_world",
+        "x": 83,
+        "y": 148,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 1051
+      },
+      {
+        "name": "landmark-r01-expansion-village-114-157",
+        "label": "流沙驿站",
+        "mapId": "r01_world",
+        "x": 112,
+        "y": 160,
+        "mode": "walk",
+        "scene": "World_R01",
+        "sprites": 1137
+      },
+      {
+        "name": "approach-from_factory",
+        "label": "北岸回收厂／野外入口",
+        "mapId": "r01_world",
+        "x": 31,
+        "y": 33,
+        "mode": "drive",
+        "scene": "World_R01",
+        "sprites": 936
+      },
+      {
+        "name": "approach-from_town",
+        "label": "锈河镇／野外入口",
+        "mapId": "r01_world",
+        "x": 68,
+        "y": 51,
+        "mode": "drive",
+        "scene": "World_R01",
+        "sprites": 983
+      },
+      {
+        "name": "approach-r01_pine",
+        "label": "松原镇／野外入口",
+        "mapId": "r01_world",
+        "x": 119,
+        "y": -50,
+        "mode": "drive",
+        "scene": "World_R01",
+        "sprites": 897
+      },
+      {
+        "name": "approach-r01_dune",
+        "label": "鸣沙镇／野外入口",
+        "mapId": "r01_world",
+        "x": 173,
+        "y": 113,
+        "mode": "drive",
+        "scene": "World_R01",
+        "sprites": 784
+      }
+    ],
+    "passages": [
+      {
+        "from": "r01_lab",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 4,
+          "y": 13,
+          "facing": "east"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 68,
+          "y": 51,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 33,
+          "y": 13,
+          "facing": "west"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_pine",
+        "mode": "drive",
+        "entry": {
+          "x": 19,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_pine",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 119,
+          "y": -50,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_dune",
+        "mode": "drive",
+        "entry": {
+          "x": 12,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_dune",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 173,
+          "y": 113,
+          "facing": "south"
+        }
+      }
+    ],
+    "bountyTopic": {
+      "notice": "公会办事员：通缉「铆牙」，赏金 300G。出锈河镇沿大路向西，在拐角向北。接上通旧桥的横路后向东，走北岔进回收场支路。过了围栏缺口，往东北找。处理完回来领赏。\n持有金钱　136 G",
+      "tip": "公会办事员：通缉照上是台有大夹爪的履带拆解机。废料场里也有普通怪物。确认铆牙停机后回来找我，赏钱就记在这一单。\n持有金钱　136 G"
+    },
+    "runtimeExceptions": []
+  },
+  "nativeWorkingBuild": {
+    "engineVersion": "3.8.8",
+    "executable": "client/build/windows/proj/Debug/MetalMaxWorld.exe",
+    "executableSha256": "007880a4a23d4c9d5d57ac0f5a31675860bfd6daf92ded10dc2f3f3e9cb580ac",
+    "loadedInputHashesMatchArtSweep": true,
+    "checkpoints": [
+      "laboratory-awakening",
+      "first-vehicle",
+      "h07-encounter",
+      "h07-victory",
+      "first-upgrade",
+      "factory-survivor-on-the-road",
+      "father-reunion",
+      "rivetjaw-encounter",
+      "rivetjaw-victory",
+      "bounty-claimed",
+      "post-bounty-outfit",
+      "save-restored",
+      "bad-save-preserved"
+    ],
+    "visualSamples": [
+      "r01_town-gate",
+      "r01_pine-gate",
+      "r01_dune-gate",
+      "lab-awake",
+      "lab-dark-bay",
+      "lab-powered",
+      "factory-ramp-closed",
+      "factory-ramp-open",
+      "visible-r01-scrap-guard",
+      "approach-from_factory",
+      "approach-from_town",
+      "approach-r01_pine",
+      "approach-r01_dune"
+    ],
+    "passages": [
+      {
+        "from": "r01_lab",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 4,
+          "y": 13,
+          "facing": "east"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 68,
+          "y": 51,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 33,
+          "y": 13,
+          "facing": "west"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_pine",
+        "mode": "drive",
+        "entry": {
+          "x": 19,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_pine",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 119,
+          "y": -50,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_dune",
+        "mode": "drive",
+        "entry": {
+          "x": 12,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_dune",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 173,
+          "y": 113,
+          "facing": "south"
+        }
+      }
+    ],
+    "bountyTopic": {
+      "notice": "公会办事员：通缉「铆牙」，赏金 300G。出锈河镇沿大路向西，在拐角向北。接上通旧桥的横路后向东，走北岔进回收场支路。过了围栏缺口，往东北找。处理完回来领赏。\n持有金钱　136 G",
+      "tip": "公会办事员：通缉照上是台有大夹爪的履带拆解机。废料场里也有普通怪物。确认铆牙停机后回来找我，赏钱就记在这一单。\n持有金钱　136 G"
+    },
+    "runtimeExceptions": []
+  }
+}

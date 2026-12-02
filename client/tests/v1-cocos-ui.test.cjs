@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 const { GameApplication } = require('../.logic-build/application/GameApplication');
+const { continuousPoint } = require('../.logic-build/simulation/Movement');
 const contracts = require('../.logic-build/simulation/contracts/Contracts');
 const definitions = require('../.logic-build/content/definitions/BattleDefinition');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
@@ -51,7 +52,7 @@ function engine() {
         _decorator:{ccclass:()=>Type=>Type}, Layers:{Enum:{UI_2D:1,DEFAULT:2}}, director:{addPersistRootNode(){}},
         Input:{EventType:{KEY_DOWN:'down',KEY_UP:'up'}},Game:{EVENT_HIDE:'hide'},input,game,
         KeyCode:{ARROW_UP:1,KEY_W:2,ARROW_RIGHT:3,KEY_D:4,ARROW_DOWN:5,KEY_S:6,ARROW_LEFT:7,KEY_A:8,
-            KEY_E:9,KEY_V:10,KEY_R:11,KEY_I:12,KEY_M:13,KEY_J:14,KEY_X:15,ENTER:16,ESCAPE:17,SPACE:18,
+            KEY_E:9,KEY_V:10,KEY_R:11,KEY_I:12,KEY_M:13,KEY_J:14,KEY_X:15,ENTER:16,ESCAPE:17,SPACE:18,F3:19,
             DIGIT_1:31,DIGIT_2:32,DIGIT_3:33,DIGIT_4:34,DIGIT_5:35,DIGIT_6:36},
         sys:{localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)}},
     };
@@ -69,7 +70,7 @@ function content(minSteps=1000) {
 function actor(app) { return app.snapshot.ecs.entities.find(e=>e.components.identity.persistentId===contracts.HERO).components; }
 const settle = () => new Promise(resolve=>setImmediate(resolve));
 async function bootstrapFixture() {
-    const {cc,store}=engine(),context={application:null},state={loadFailures:0,sceneFailures:0,binds:0};
+    const {cc,store}=engine(),context={application:null,collisionDebug:false},state={loadFailures:0,sceneFailures:0,binds:0};
     const assets={content:content(),dispose(){}};
     class Port { async prepare(){ if(state.sceneFailures-->0)throw Error('scene unavailable');return {instanceId:'test',async activate(){},dispose(){}}; } }
     class BattleView { bind(){state.binds++;} }
@@ -79,7 +80,10 @@ async function bootstrapFixture() {
         '../../infrastructure/cocos/V1Resources':{async loadV1Resources(){if(state.loadFailures-->0)throw Error('resource unavailable');return assets;}},
         './BattlePresenter':{BattlePresenter:BattleView},'../../simulation/contracts/Contracts':contracts,
         './FieldPanel':load('FieldPanel.ts',{cc,'../shared/FieldGuide':loadPresentation('presentation/shared/FieldGuide.ts'),
+            '../shared/FieldArt':loadPresentation('presentation/shared/FieldArt.ts'),
             '../shared/RegionSurvey':loadPresentation('presentation/shared/RegionSurvey.ts')}),
+        '../shared/FieldArt':loadPresentation('presentation/shared/FieldArt.ts'),
+        '../shared/FieldCollisionDebug':loadPresentation('presentation/shared/FieldCollisionDebug.ts'),
         '../shared/FieldGuide':loadPresentation('presentation/shared/FieldGuide.ts'),
         '../../simulation/ChapterServices':require('../.logic-build/simulation/ChapterServices'),
         '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
@@ -90,6 +94,21 @@ async function bootstrapFixture() {
     const boot=new GameBootstrap();boot.node=new cc.Node('Canvas');boot.node.addComponent(cc.Camera);
     return {boot,cc,store,state,context,assets,async start(){boot.onLoad();await settle();}};
 }
+test('Cocos collision debug toggles by F3 and by the exploration control without advancing the world',async()=>{
+    const f=await bootstrapFixture();await f.start();
+    const sequence=f.context.application.snapshot.commandSequence;
+    assert.equal(f.boot.collisionLegend.active,false);
+    f.cc.input.emit('down',{keyCode:f.cc.KeyCode.F3});
+    f.cc.input.emit('up',{keyCode:f.cc.KeyCode.F3});
+    assert.equal(f.context.collisionDebug,true);
+    assert.equal(f.boot.collisionLegend.active,true);
+    assert.match(f.boot.collisionFootprint.string,/2×2/);
+    f.boot.collisionButton.node.emit('end');
+    assert.equal(f.context.collisionDebug,false);
+    assert.equal(f.boot.collisionLegend.active,false);
+    assert.equal(f.context.application.snapshot.commandSequence,sequence);
+    f.boot.onDestroy();
+});
 test('Cocos retries initial resource failure and touch holds stop on cancel/loading without stale movement',async()=>{
     const f=await bootstrapFixture();f.state.loadFailures=1;await f.start();
     assert.equal(f.context.application,null);assert.match(f.boot.status.string,/初始化失败/);
@@ -97,18 +116,23 @@ test('Cocos retries initial resource failure and touch holds stop on cancel/load
     assert.match(f.boot.status.string,/沿主路回锈河镇/);assert.doesNotMatch(f.boot.status.string,/正在加载|加载场景中/);
     assert.match(f.boot.status.string,/随机遇怪.*0\/1000/);
     const pad=f.boot.exploration.children.find(n=>n.name==='Moveeast');
-    pad.emit('start');assert.equal(actor(app).position.x,2);
-    assert.match(f.boot.status.string,/随机遇怪.*1\/1000/);
-    for(let i=0;i<3;i++)f.boot.update(.07);assert.equal(actor(app).position.x,2,'holding for 210ms must not repeat the move');
-    f.boot.update(.07);assert.equal(actor(app).position.x,3);
-    pad.emit('cancel');f.boot.update(1);assert.equal(actor(app).position.x,3);
-    f.cc.input.emit('down',{keyCode:f.cc.KeyCode.ARROW_RIGHT});assert.equal(actor(app).position.x,4);
+    const pos=()=>continuousPoint(actor(app).position);
+    pad.emit('start');f.boot.update(.07);assert.equal(pos().x,1);
+    assert.equal(actor(app).position.facing,'east');pad.emit('end');
+    f.boot.update(.09);assert.equal(pos().x,1,'a short press only faces east');
+    pad.emit('start');f.boot.update(.07);f.boot.update(.07);
+    const partial=pos().x;assert.ok(partial>1 && partial<1.5);
+    assert.match(f.boot.status.string,/随机遇怪.*0\/1000/);
+    pad.emit('cancel');f.boot.update(1);assert.equal(pos().x,partial);
+    f.cc.input.emit('down',{keyCode:f.cc.KeyCode.ARROW_RIGHT});assert.equal(pos().x,partial);
     f.cc.input.emit('down',{keyCode:f.cc.KeyCode.KEY_E});assert.match(f.boot.status.string,/附近没有/);
-    for(let i=0;i<3;i++)f.boot.update(.07);assert.equal(actor(app).position.x,4);
-    f.boot.update(.07);assert.equal(actor(app).position.x,5);
-    f.cc.game.emit('hide');f.boot.update(1);assert.equal(actor(app).position.x,5);
+    for(let i=0;i<4;i++)f.boot.update(.07);
+    assert.ok(pos().x>2 && pos().x<2.25);
+    assert.match(f.boot.status.string,/随机遇怪.*1\/1000/);
+    const stopped=pos().x;
+    f.cc.game.emit('hide');f.boot.update(1);assert.equal(pos().x,stopped);
     pad.emit('start');f.boot.loading=true;f.boot.update(1);f.boot.loading=false;f.boot.update(1);
-    assert.equal(actor(app).position.x,6);f.boot.onDestroy();
+    assert.equal(pos().x,stopped);f.boot.onDestroy();
 });
 test('Cocos saves and restores via application validation; malformed saves and failed scene loads retain current progress',async()=>{
     const f=await bootstrapFixture();await f.start();
@@ -136,6 +160,7 @@ test('a blocked turn aims at the counter and held keys do not confirm a dialogue
     const up=k=>f.cc.input.emit('up',{keyCode:f.cc.KeyCode[k]});
     const app=f.context.application;
     down('ARROW_RIGHT');
+    f.boot.update(.1);
     assert.deepEqual(actor(app).position,{mapId:'r01_world',x:1,y:1,facing:'east'});
     assert.equal(app.snapshot.ecs.entities.find(e=>e.components.vehicle).components.position.facing,'east');
     assert.equal(app.snapshot.map.movedDistance,0);assert.equal(app.snapshot.map.encounterDistance,0);
@@ -169,18 +194,18 @@ test('holding perpendicular directions follows terrain one cell at a time and re
         const key=(kind,name)=>cc.input.emit(kind,{keyCode:cc.KeyCode[name]});
         const beat=()=>{for(let i=0;i<4;i++)f.boot.update(.07);};
         key('down','ARROW_RIGHT');key('down','KEY_D');
-        assert.equal(actor(app).position.x,2,'two bindings for the same direction should take one step');
+        assert.equal(actor(app).position.x,1,'two bindings still only face');
+        beat();assert.equal(actor(app).position.x,2);
         key('down','ARROW_UP');
         assert.equal(actor(app).position.facing,'north');
-        assert.match(f.boot.status.string,barrier==='terrain'?/前方只能步行/:barrier==='gate'?/闸门正关闭/:/请先取得通行证/);
         const steps=app.snapshot.map.movedDistance;
         beat();
         assert.equal(actor(app).position.x,barrier==='terrain'?3:2);
         assert.equal(actor(app).position.y,1);
-        assert.equal(app.snapshot.map.movedDistance-steps,barrier==='terrain'?1:0);
-        if(barrier==='terrain')assert.doesNotMatch(f.boot.status.string,/前方只能步行/);
+        assert.equal(app.snapshot.map.movedDistance-steps,barrier==='terrain'?2:0);
+        if(barrier!=='terrain')assert.match(f.boot.status.string,barrier==='gate'?/闸门正关闭/:/请先取得通行证/);
         key('up','ARROW_UP');key('up','KEY_D');beat();
-        assert.equal(actor(app).position.x,barrier==='terrain'?4:3);
+        assert.equal(actor(app).position.x,barrier==='terrain'?5:3);
         f.boot.onDestroy();
     }
 });
@@ -193,15 +218,15 @@ test('touch holds resume after a second finger lifts, drag across buttons, and s
     const east=pad('east'),south=pad('south');
     east.emit('start',finger(4,east.position));south.emit('start',finger(6,south.position));
     south.emit('end',finger(6,south.position));beat();
-    assert.deepEqual([actor(app).position.x,actor(app).position.y],[3,2]);
+    assert.deepEqual([actor(app).position.x,actor(app).position.y],[2,1]);
     key('down','ARROW_DOWN');beat();
-    assert.deepEqual([actor(app).position.x,actor(app).position.y],[3,4]);
+    assert.deepEqual([actor(app).position.x,actor(app).position.y],[2,2]);
     key('up','ARROW_DOWN');east.emit('move',finger(4,south.position));beat();
-    assert.deepEqual([actor(app).position.x,actor(app).position.y],[3,6]);
+    assert.deepEqual([actor(app).position.x,actor(app).position.y],[2,4]);
     east.emit('move',finger(4,{x:0,y:0}));beat();
-    assert.deepEqual([actor(app).position.x,actor(app).position.y],[3,6]);
+    assert.deepEqual([actor(app).position.x,actor(app).position.y],[2,4]);
     east.emit('move',finger(4,east.position));east.emit('cancel',finger(4,east.position));beat();
-    assert.deepEqual([actor(app).position.x,actor(app).position.y],[4,6]);
+    assert.deepEqual([actor(app).position.x,actor(app).position.y],[2,4]);
     f.boot.onDestroy();
 });
 test('equipment pages support keyboard and whole-row touches, preserve focus on back, and keep rename errors editable',async()=>{
@@ -260,7 +285,10 @@ test('Cocos battle controls follow legal actions, show rewards, finish once and 
         '../shared/BattleScene':require('./helpers/presentation-loader.cjs').loadPresentation('presentation/shared/BattleScene.ts'),
     });
     const presenter=new BattlePresenter();presenter.node=new cc.Node();
-    const assets={sounds:{encounter:'original-encounter'},textures:{},hero:{},tank:{},monsters:{monsters:Object.values(definitions.enemies).map(e=>({id:e.spriteId,frames:Array(2).fill({rect:{x:0,y:0,width:32,height:32}})}))}};
+    const assets={sounds:{encounter:'original-encounter'},textures:{},
+        hero:require('../assets/resources/gameplay/v1/hero-animations.json'),
+        tank:require('../assets/resources/gameplay/v1/tank-animations.json'),
+        monsters:{monsters:Object.values(definitions.enemies).map(e=>({id:e.spriteId,frames:Array(2).fill({rect:{x:0,y:0,width:32,height:32}})}))}};
     presenter.bind(app,assets);assert.equal(presenter.root.active,false);
     assert.equal(presenter.log.horizontalAlign,0);assert.equal(presenter.status.horizontalAlign,0);
     for(const name of ['CommandHeading','InformationHeading'])assert.ok(presenter.root.children.some(n=>n.name===name));

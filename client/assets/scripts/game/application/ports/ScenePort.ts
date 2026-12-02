@@ -8,5 +8,6 @@ export interface SceneHandle {
     dispose(): void;
 }
 export interface ScenePort {
+    readonly animatePassages?: boolean;
     prepare(map: ReadonlyData<MapDefinition>, spawn: ReadonlyData<Spawn>, transitionId: number): Promise<SceneHandle>;
 }

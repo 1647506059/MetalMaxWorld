@@ -28,15 +28,16 @@ function unchanged(w, cmd) {
     assert.equal(send(w, cmd).ok, false);
     assert.deepEqual(w.snapshot(), before);
 }
-test('parking uses a passable edge, boards the same 2x2 anchor from any side, and respects ownership', () => {
+test('dismounting uses the parked position, boarding accepts an adjacent cell, and ownership is required', () => {
     const { w, maps } = fixture((_, __, ___, ____, maps) => {
-        // Both south exits are walls, so the hero must step to the west.
+        // The driver can dismount in place even with a wall on the facing side.
         for (const x of [4, 5]) maps.r01_world.walk[6 * 12 + x] = 0;
     });
     const parked = parts(w)[1].position;
     assert.equal(send(w, { type: 'ChangeTravelMode', mode: 'walk' }).ok, true);
-    assert.equal(parts(w)[0].position.x, 3); assert.deepEqual(parts(w)[1].position, parked);
+    assert.deepEqual(parts(w)[0].position, parked); assert.deepEqual(parts(w)[1].position, parked);
     assert.deepEqual(GameWorld.restore(maps, w.snapshot()).snapshot(), w.snapshot());
+    send(w, { type: 'Move', direction: 'west' });
     send(w, { type: 'Move', direction: 'west' });
     unchanged(w, { type: 'ChangeTravelMode', mode: 'drive' });
     send(w, { type: 'Move', direction: 'east' });

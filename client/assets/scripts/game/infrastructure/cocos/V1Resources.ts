@@ -1,10 +1,10 @@
 import { AudioClip, JsonAsset, resources, Texture2D } from 'cc';
 import type { V1Content } from '../../content/definitions/V1Content';
 import type { TrackMotion } from '../../presentation/shared/TankTrackMotion';
-import type { BattleVisualData, BattleContact, BattleMuzzle } from '../../presentation/shared/BattleScene';
+import type { BattleVisualData, BattleTankArt } from '../../presentation/shared/BattleScene';
 export interface FrameRect { x: number; y: number; w: number; h: number }
 export interface AnimationData {
-    meta?: { trackMotion?: TrackMotion; mapAnimationMode?: string; battleContact?: BattleContact; battleMuzzle?: BattleMuzzle };
+    meta?: BattleTankArt & { trackMotion?: TrackMotion; mapAnimationMode?: string };
     frames: Record<string, { frame: FrameRect; atlas?: string }>;
     animations: Record<string, { frames: string[]; durationsMs: number[]; loop: boolean }>;
 }

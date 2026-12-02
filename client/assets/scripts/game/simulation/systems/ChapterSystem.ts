@@ -2,6 +2,7 @@ import type { MapDefinition, MapObject, TravelMode } from '../../content/definit
 import { H07_EVENT } from '../../content/definitions/BattleDefinition';
 import type { Components, Position, Snapshot } from '../contracts/Contracts';
 import { HERO } from '../contracts/Contracts';
+import { RIVETJAW_COLLECTION, rivetjawStatus } from '../ChapterDialogue';
 import type { ReadonlyData, World } from '../ecs/World';
 import { startBattle } from './BattleSystem';
 import type { Emit, GameState } from './BattleSystem';
@@ -11,9 +12,11 @@ export const FIRST_BOSS = H07_EVENT;
 export function chapterObjective(snapshot: ReadonlyData<Snapshot>): string {
     const f = snapshot.flags;
     const driving = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)?.components.driver?.mode === 'drive';
-    if (f.R01_HOME) {
-        if (snapshot.rewards['bounty.r01.rivetjaw'] === 'claimed') return '第一章已完成 · 自由探索锈河地区';
-        if (snapshot.rewards['bounty.r01.rivetjaw'] === 'pending') return '回锈河镇猎人公会领取铆牙赏金';
+    const bounty = rivetjawStatus(snapshot);
+    if (bounty !== 'before-home') {
+        if (bounty === 'claimed') return '第一章已完成 · 自由探索锈河地区';
+        if (bounty === 'pending') return RIVETJAW_COLLECTION;
+        if (f.R01_BOUNTY_NOTICE) return '第一章已完成 · 沿镇北回收场支路寻找铆牙';
         return '第一章已完成 · 到猎人公会打听铆牙';
     }
     if (f.R01_WAKE && !f.R01_SURFACE) {
@@ -48,9 +51,12 @@ export function interactChapter(ecs: World<Components>, state: GameState, map: M
     if (object.id === 'story.r01.townsperson') {
         if (!state.flags.R01_FATHER_NEWS) {
             state.flags.R01_FATHER_NEWS = true;
-            emit('Story', { id: object.id, text: object.text || object.label });
+            emit('Story', { id: object.id, text: map.encounterRules
+                ? '回收工：你可算出来了！你爹找了好几天。沿旧路向东过桥，到锈河镇西南的修理铺报个平安。'
+                : object.text || object.label });
         } else emit('Interaction', { id: object.id, text: state.flags.R01_HOME
-            ? '回收工：你爹终于能睡个好觉了。路上小心。' : '回收工：你爹在锈河镇西南边的修理铺等你，赶紧回去吧。' });
+            ? '回收工：听说你到家了。你爹这下能睡个整觉。你要往废料场去，我能指一条路。'
+            : '回收工：你爹回铺子等消息去了。过桥往东，进锈河镇走西南边，瞧见修理铺就进去。' });
         return true;
     }
     if (object.id !== FIRST_BOSS && !object.id.startsWith('chapter.r01.')) return false;
@@ -110,7 +116,8 @@ export function visitFather(ecs: World<Components>, state: GameState, mode: Trav
     actor.hp = actor.maxHp;
     ecs.set(hero, 'actor', actor);
     if (state.flags.R01_HOME) {
-        emit('Rested', { id, text: '父亲留好了床铺。你休息到天亮，HP 已恢复。' });
+        emit('Rested', { id, text: '父亲：先躺一会儿。扳手我放在老地方，醒了再看车。\n' +
+            '你休息到天亮，HP 已恢复。' });
         return;
     }
     const tank = ecs.query('vehicle')[0], vehicle = ecs.get(tank, 'vehicle');
@@ -120,5 +127,5 @@ export function visitFather(ecs: World<Components>, state: GameState, mode: Trav
     state.map.encounterDistance = 0;
     emit('Rested', { id, text: '父亲放下扳手，握住你带着腕带的手：“回来就好。”你说起地下的事故，他替你包好伤口。'
         + (inTown ? '父亲检查了归途：装甲 ' + vehicle.sp + '/' + vehicle.maxSp + '，主炮剩 ' + vehicle.ammo + ' 发。需要补给可以去战车店。'
-            : '战车停在镇外，父亲留了院中的车位。') + '第一章完成。' });
+            : '战车停在镇外，父亲留了院中的车位。') + '\n父亲：街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。\n第一章完成。' });
 }

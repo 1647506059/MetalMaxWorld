@@ -5,7 +5,8 @@ import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { chapterItems } from '../../simulation/systems/VehicleSystem';
 import { merchantDialogue } from '../../simulation/MerchantTrade';
-import { RIVETJAW_BOUNTY, RIVETJAW_PAYOUT } from '../../content/definitions/BattleDefinition';
+import { chapterBountyTopic, RIVETJAW_COLLECTION, RIVETJAW_ROUTE, rivetjawStatus } from '../../simulation/ChapterDialogue';
+import { RIVETJAW_PAYOUT } from '../../content/definitions/BattleDefinition';
 
 type Save = ReadonlyData<Snapshot>;
 /** Repeat a cardinal step along the other held axis when the preferred one hits terrain. */
@@ -22,11 +23,14 @@ export function heldTravelDirection(map:MapDefinition, s:Save, held:readonly Fac
     return other && !barrier(other) ? other : latest;
 }
 export function conversationTopics(id: string, s: Save): Array<{label:string;text:string}> {
-    if (!id.startsWith('npc.r01.merchant.')) return [];
+    const camp = id.startsWith('npc.r01.merchant.');
     const mode = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.driver!.mode;
-    if (mode !== 'walk') return [];
-    return merchantDialogue(s,id).options.filter(o => !['goods','close'].includes(o.id))
-        .map(o => ({label:o.label, text:merchantDialogue(s,id,o.id).text}));
+    if (mode !== 'walk' && (camp || id === 'facility.r01.father' && s.flags.R01_WAKE)) return [];
+    const topics = camp ? merchantDialogue(s,id).options.filter(o => !['goods','close'].includes(o.id))
+        .map(o => ({label:o.label, text:merchantDialogue(s,id,o.id).text})) : [];
+    const bounty = chapterBountyTopic(s,id);
+    if (bounty) topics.unshift(bounty);
+    return topics;
 }
 export function journeyRecord(s: Save): string {
     const records: Array<[string,string]> = [
@@ -36,9 +40,11 @@ export function journeyRecord(s: Save): string {
         ['R01_FATHER_NEWS','回收工带来父亲的消息'],['R01_HOME','回到修理铺，与父亲团聚'],
     ];
     const log = records.filter(([flag]) => s.flags[flag]).map(([,text]) => text);
-    const bounty = s.rewards[RIVETJAW_BOUNTY];
-    if (s.flags.R01_HOME) log.push(bounty === 'claimed' ? '铆牙　已领赏 '+RIVETJAW_PAYOUT+'G' : bounty === 'pending'
-        ? '铆牙　已击败，回猎人公会领赏' : s.flags.R01_BOUNTY_NOTICE ? '通缉　铆牙 · '+RIVETJAW_PAYOUT+'G · 镇北回收场' : '猎人公会已开放');
+    const bounty = rivetjawStatus(s);
+    if (bounty === 'claimed') log.push('铆牙　已领赏 '+RIVETJAW_PAYOUT+'G');
+    else if (bounty === 'pending') log.push('铆牙　已击败，'+RIVETJAW_COLLECTION);
+    else if (bounty === 'wanted') log.push(s.flags.R01_BOUNTY_NOTICE
+        ? '通缉　铆牙 · '+RIVETJAW_PAYOUT+'G\n'+RIVETJAW_ROUTE : '可在锈河镇东北的猎人公会打听通缉');
     return log.join('\n');
 }
 export function fieldConcealed(map: MapDefinition, flags: Readonly<Record<string, boolean>>, x: number, y: number): boolean {

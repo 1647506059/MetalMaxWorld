@@ -1,20 +1,11 @@
 {
-  "latestTilesetOnly": true,
+  "tileset": "overworld_fc",
   "tileCount": 181,
   "usedBaseTiles": 121,
-  "checkedWorldChunks": 90,
-  "oldTilesetReferencesInMap": 0,
-  "tankFrames": 20,
-  "tankClips": 10,
-  "tankPixelChecks": {
-    "passed": true,
-    "checks": {
-      "framePixelChecks": 20,
-      "clipReferenceChecks": 10,
-      "uniqueMapFrames": 16
-    },
-    "scope": "Pixel/data integrity only; new generated animation remains a visual candidate.",
-    "cocosSceneVerified": false
-  },
-  "cocosScenePlaybackVerified": false
+  "tankDirectory": "vehicles/tank_guitu_hd_v03",
+  "chassisSize": [
+    134,
+    140
+  ],
+  "chassisSha256": "cada378c87fe7cf7fe0e10d17347dd1bb43da1b577db4dc73fd3baa8dd9c65aa"
 }

@@ -1,0 +1,635 @@
+{
+  "id": "tank_r01",
+  "version": "tank.fc.original.1",
+  "equipment": "initial_main_cannon_only",
+  "logicalFootprint": [
+    2,
+    2
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": {
+    "down.drive.0": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 1,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.drive.0.png",
+      "nativeFile": "frames/native/down.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "15353c13cdeb22d33ea9eb61be9da13e80b4a494da3c7ece3686632b5e43b314"
+    },
+    "down.drive.1": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 70,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 35,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/down.drive.1.png",
+      "nativeFile": "frames/native/down.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "e1fbd39ab16e0ed7e9d5e1a04fc09f2bef51f3c00ec5aa0c51b3c16060ca01f2"
+    },
+    "left.drive.0": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 138,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 69,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.drive.0.png",
+      "nativeFile": "frames/native/left.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "1abafd2aec170cd6b7047d6aeadfcaa8abaaf085dd6675e1ca4646927fd378e9"
+    },
+    "left.drive.1": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 206,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 103,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/left.drive.1.png",
+      "nativeFile": "frames/native/left.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "5318a4e34c102e1422d4969c604b45e9eeb84bd42d37b92d5d1adcfcb80b616a"
+    },
+    "right.drive.0": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 2,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 1,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.drive.0.png",
+      "nativeFile": "frames/native/right.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "d9b56e6aa7c3ef3927f9eab892d6af9ae80bd25c7480c9d3a7b240d0491b9c56"
+    },
+    "right.drive.1": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 70,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 35,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/right.drive.1.png",
+      "nativeFile": "frames/native/right.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "e180e18aa6c29dfb71bc863e1fa09b2ccabff2363447a2882f1763a169a97868"
+    },
+    "up.drive.0": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 138,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 69,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.drive.0.png",
+      "nativeFile": "frames/native/up.drive.0.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "25b3ae763b0f93983be550645177e015299d3adfb42a5a543fce6ab2c569d3a0"
+    },
+    "up.drive.1": {
+      "atlas": "tank-fc-original-map-atlas.png",
+      "nativeAtlas": "tank-fc-original-map-atlas-native.png",
+      "frame": {
+        "x": 206,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      },
+      "nativeFrame": {
+        "x": 103,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "file": "frames/x2/up.drive.1.png",
+      "nativeFile": "frames/native/up.drive.1.png",
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "fcd6c415c14293d4e6ef8f2e2e4efc5433d08d10cf1629e034cad5c4838f800d"
+    },
+    "battle.left.fire.0": {
+      "atlas": "tank-fc-layered-battle-atlas.png",
+      "frame": {
+        "x": 3,
+        "y": 3,
+        "w": 288,
+        "h": 192
+      },
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "61d834e8955eaba769113cc0874eddcaacbe1593c6d32d9589df4469a2135b33"
+    },
+    "battle.left.fire.1": {
+      "atlas": "tank-fc-layered-battle-atlas.png",
+      "frame": {
+        "x": 297,
+        "y": 3,
+        "w": 288,
+        "h": 192
+      },
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "87e114465df8670c11b34a6d97fca16c574f848ff129924478eecb823dac3044"
+    },
+    "battle.left.fire.2": {
+      "atlas": "tank-fc-layered-battle-atlas.png",
+      "frame": {
+        "x": 591,
+        "y": 3,
+        "w": 288,
+        "h": 192
+      },
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "4298b62ab20777e4ef665e8bb0693867846479689aca547421c1ba022175dc38"
+    },
+    "battle.left.fire.3": {
+      "atlas": "tank-fc-layered-battle-atlas.png",
+      "frame": {
+        "x": 885,
+        "y": 3,
+        "w": 288,
+        "h": 192
+      },
+      "trimmed": false,
+      "rotated": false,
+      "pixelSha256": "61d834e8955eaba769113cc0874eddcaacbe1593c6d32d9589df4469a2135b33"
+    }
+  },
+  "animations": {
+    "down.drive": {
+      "frames": [
+        "down.drive.0",
+        "down.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "down.idle": {
+      "frames": [
+        "down.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "left.drive": {
+      "frames": [
+        "left.drive.0",
+        "left.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "left.idle": {
+      "frames": [
+        "left.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "right.drive": {
+      "frames": [
+        "right.drive.0",
+        "right.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "right.idle": {
+      "frames": [
+        "right.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "up.drive": {
+      "frames": [
+        "up.drive.0",
+        "up.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "up.idle": {
+      "frames": [
+        "up.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "battle.left.idle": {
+      "frames": [
+        "battle.left.fire.0"
+      ],
+      "durationsMs": [
+        440
+      ],
+      "loop": true
+    },
+    "battle.left.fire": {
+      "frames": [
+        "battle.left.fire.0",
+        "battle.left.fire.1",
+        "battle.left.fire.2",
+        "battle.left.fire.3"
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        140
+      ],
+      "loop": false
+    }
+  },
+  "meta": {
+    "tool": "original FC pixel extraction",
+    "originalArt": "Crea-Tech / Data East, Metal Max (FC, 1991)",
+    "source": "https://github.com/AFoolLove/MetalMaxRe",
+    "commit": "762b68ed5392af7fc05918e8cc527380323cea9a",
+    "sourceSnapshot": "source/starter-pixels.json",
+    "sourceSha256": "dee7e4e483450aedd2bf31ec88a1bfbc7724c83fb241104d27ece17808c6d5a8",
+    "battleAlphaProcessing": "Retain original black backdrop inside a one-source-pixel silhouette matte; exterior transparent, nonzero source pixels unchanged.",
+    "mapAnimationMode": "source-frames",
+    "filter": "nearest",
+    "mipmaps": false,
+    "alphaLevels": [
+      0,
+      255
+    ],
+    "runtimeScale": 2,
+    "battleContact": {
+      "x": 36,
+      "y": 60,
+      "w": 32,
+      "nativeWidth": 96,
+      "nativeHeight": 64
+    },
+    "battleMuzzle": {
+      "x": 24,
+      "y": 29
+    },
+    "sourcePoses": {
+      "down.drive.0": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 10,
+          "tiles": [
+            4,
+            5,
+            12,
+            12
+          ],
+          "tileFlipMask": 8,
+          "attribute": 10
+        }
+      },
+      "down.drive.1": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 11,
+          "tiles": [
+            4,
+            5,
+            6,
+            6
+          ],
+          "tileFlipMask": 8,
+          "attribute": 10
+        }
+      },
+      "left.drive.0": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 12,
+          "tiles": [
+            0,
+            1,
+            10,
+            11
+          ],
+          "tileFlipMask": 0,
+          "attribute": 10
+        }
+      },
+      "left.drive.1": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 13,
+          "tiles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tileFlipMask": 0,
+          "attribute": 10
+        }
+      },
+      "right.drive.0": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 12,
+          "tiles": [
+            0,
+            1,
+            10,
+            11
+          ],
+          "tileFlipMask": 0,
+          "attribute": 74
+        }
+      },
+      "right.drive.1": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 13,
+          "tiles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tileFlipMask": 0,
+          "attribute": 74
+        }
+      },
+      "up.drive.0": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 8,
+          "tiles": [
+            8,
+            9,
+            13,
+            13
+          ],
+          "tileFlipMask": 8,
+          "attribute": 10
+        }
+      },
+      "up.drive.1": {
+        "sourceSize": [
+          16,
+          16
+        ],
+        "integerScale": 2,
+        "translation": [
+          0,
+          0
+        ],
+        "lookup": {
+          "lookupIndex": 9,
+          "tiles": [
+            8,
+            9,
+            7,
+            7
+          ],
+          "tileFlipMask": 8,
+          "attribute": 10
+        }
+      },
+      "battle.left.fire.0": {
+        "sourceSize": [
+          24,
+          24
+        ],
+        "integerScale": 2,
+        "translation": [
+          24,
+          13
+        ],
+        "modelId": 0,
+        "note": "Project recoil translation of the original pose; not a claimed original firing frame."
+      },
+      "battle.left.fire.1": {
+        "sourceSize": [
+          24,
+          24
+        ],
+        "integerScale": 2,
+        "translation": [
+          26,
+          13
+        ],
+        "modelId": 0,
+        "note": "Project recoil translation of the original pose; not a claimed original firing frame."
+      },
+      "battle.left.fire.2": {
+        "sourceSize": [
+          24,
+          24
+        ],
+        "integerScale": 2,
+        "translation": [
+          25,
+          13
+        ],
+        "modelId": 0,
+        "note": "Project recoil translation of the original pose; not a claimed original firing frame."
+      },
+      "battle.left.fire.3": {
+        "sourceSize": [
+          24,
+          24
+        ],
+        "integerScale": 2,
+        "translation": [
+          24,
+          13
+        ],
+        "modelId": 0,
+        "note": "Project recoil translation of the original pose; not a claimed original firing frame."
+      }
+    },
+    "scope": "Original map directions and two source movement phases; original battle model 0 with project recoil offsets.",
+    "battleSecondary": {
+      "frames": {
+        "battle.left.fire.0": {
+          "x": 3,
+          "y": 201,
+          "w": 288,
+          "h": 192
+        },
+        "battle.left.fire.1": {
+          "x": 297,
+          "y": 201,
+          "w": 288,
+          "h": 192
+        },
+        "battle.left.fire.2": {
+          "x": 591,
+          "y": 201,
+          "w": 288,
+          "h": 192
+        },
+        "battle.left.fire.3": {
+          "x": 885,
+          "y": 201,
+          "w": 288,
+          "h": 192
+        }
+      },
+      "muzzle": {
+        "x": 38,
+        "y": 24
+      }
+    },
+    "battleLayerArt": {
+      "source": "tank-fc-original-battle-atlas-native.png",
+      "battleScale": 3,
+      "processing": "Separate existing roof gun, preserve alpha and palette, shape interior corners."
+    }
+  }
+}

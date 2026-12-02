@@ -6,26 +6,28 @@
   <style>
     *{box-sizing:border-box}
     :root{color-scheme:dark;font:15px/1.5 "Microsoft YaHei",system-ui,sans-serif}
-    body{--accent:#a9c9d1;--panel:#182124;--line:#405055;--muted:#a2b1b0;margin:0;background:#101416;color:#e8e6d8}
-    body[data-atlas="town"]{--accent:#e2bc8b;--panel:#26231f;--line:#574b3c;--muted:#c3b8a8}
-    body[data-atlas="world"]{--accent:#c0d197;--panel:#20261e;--line:#4a5643;--muted:#b1bba6}
+    body{--accent:#c7d59d;--panel:#202b22;--line:#53634a;--muted:#b9c0ad;margin:0;background:#101917;color:#f2e9cd}
     main{max-width:1312px;margin:auto;padding:clamp(10px,2vw,28px)}
     [hidden]{display:none!important}
     h1,h2,h3,p{margin:0}h1{font-size:clamp(18px,2vw,26px);letter-spacing:.05em}h2{font-size:19px}h3{font-size:15px}
     .mast,.map-heading,.field-heading,.battle-header,.toolbar,.pad-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .mast{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}.mast span{font-size:14px;color:var(--muted)}
     .game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(226px,275px);gap:14px;align-items:start}
-    .map-shell,.rail,.battle-window,#battle{border:1px solid var(--line);background:var(--panel);min-width:0}
-    .map-heading{padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}#location{font-size:clamp(15px,1.6vw,20px)}#map-class{color:var(--accent);font-size:13px}
+    .map-shell,.rail,.battle-window,#battle{border:2px solid var(--line);background:var(--panel);min-width:0}
+    .map-heading{padding:8px 12px 8px 14px;border-bottom:2px solid var(--line);box-shadow:inset 4px 0 var(--accent);flex-wrap:wrap}
+    #location{font-size:clamp(15px,1.6vw,20px)}#map-class{color:var(--accent);font-size:13px;border:1px solid var(--line);padding:1px 7px}
+    #collision-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;padding:5px 10px;border-bottom:1px solid var(--line);font-size:13px}
+    #collision-legend span{display:inline-flex;align-items:center;gap:5px}#collision-legend span::before{content:"";width:9px;height:9px;background:currentColor}
+    #collision-footprint{color:var(--muted);font-size:12px}#collision-debug[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#283a2c}
     canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}#map{width:100%;background:#171e21}
-    #message{padding:10px 14px;min-height:45px;border-top:1px solid var(--line);white-space:pre-line;color:#f5e1ab}
+    #message{padding:10px 14px;min-height:45px;border-top:2px solid var(--line);white-space:pre-line;color:#f2e9cd}
     .rail>section,.rail>details{padding:12px 14px;border-bottom:1px solid var(--line)}.rail>:last-child{border-bottom:0}
     .rail h3{margin-bottom:5px;color:var(--accent)}#status,#battle-party{font-variant-numeric:tabular-nums;white-space:pre-line}
     #danger,#loading,.hint,.subtle{font-size:13px;color:var(--muted)}#danger:not(:empty){margin-top:5px}
     .action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.action-grid #interact{grid-column:1/-1}
-    button{font:inherit;line-height:1.25;min-height:35px;padding:6px 9px;border:1px solid var(--line);border-radius:2px;color:inherit;background:#151b1d;cursor:pointer;touch-action:manipulation}
+    button{font:inherit;line-height:1.25;min-height:35px;padding:6px 9px;border:1px solid var(--line);border-radius:0;color:inherit;background:#151d19;cursor:pointer;touch-action:manipulation}
     button:hover:enabled{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    button[data-selected="true"]{border-color:var(--accent);background:#334047;color:#fff3cb}
+    button[data-selected="true"]{border-color:var(--accent);background:#384139;color:#fff3cb}
     .primary{background:var(--accent);color:#101619;font-weight:bold}
     .pad-controls{margin-top:12px}.pad{display:grid;grid-template-columns:repeat(3,36px);gap:3px}.pad button{touch-action:none;user-select:none;-webkit-user-select:none}
     .pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-row:2}.pad button:nth-child(3){grid-row:2}.pad button:nth-child(4){grid-row:2}
@@ -61,6 +63,10 @@
     <section id="exploration" class="game-layout">
       <div class="map-shell">
         <header class="map-heading"><strong id="location">准备地图</strong><span id="map-class"></span></header>
+        <div id="collision-legend" hidden aria-label="地图通行图例">
+          <span id="collision-key-both"></span><span id="collision-key-walk"></span>
+          <span id="collision-key-drive"></span><span id="collision-key-blocked"></span><small id="collision-footprint"></small>
+        </div>
         <canvas id="map" width="960" height="576" aria-label="探索地图"></canvas>
         <section id="field-panel" hidden aria-label="探索菜单">
           <header class="field-heading"><h2 id="field-title"></h2><button id="field-close">返回探索</button></header>
@@ -76,6 +82,7 @@
           <div class="action-grid">
             <button id="interact" class="primary">E　调查</button><button id="mode">V　上车</button>
             <button id="equipment">I　整备</button><button id="survey">M　地图</button><button id="journal">J　日志</button>
+            <button id="collision-debug" disabled aria-pressed="false" aria-keyshortcuts="F3">通行调试 F3</button>
           </div>
           <div class="pad-controls"><div class="pad">
             <button data-direction="north" aria-label="向上">↑</button><button data-direction="west" aria-label="向左">←</button><button data-direction="south" aria-label="向下">↓</button><button data-direction="east" aria-label="向右">→</button>

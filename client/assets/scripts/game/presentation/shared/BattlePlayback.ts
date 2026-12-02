@@ -7,6 +7,9 @@ export interface BattleCue {
     miss: boolean; damage: number; hpDamage: number; spDamage: number;
     hp?: number; sp?: number; targetHp?: number; value: number; defeated: boolean; success: boolean;
     mode?: 'walk' | 'drive';
+    vehicleImpact?: 'deflected' | 'armor' | 'hull';
+    mainGunBroken?: boolean;
+    engineStopped?: boolean;
 }
 export const cueDuration = (cue: BattleCue): number => cue.kind === 'attack' ? cue.weapon === 'main' || cue.weapon === 'special' ? 1050 : 850 : 600;
 export const cueImpact = (cue: BattleCue): number => cue.kind === 'attack' ? 300 : cue.kind === 'guard' || cue.kind === 'flee' ? 0 : 260;
@@ -65,6 +68,8 @@ export class BattlePlayback {
                 hp: typeof d.hp === 'number' ? d.hp : undefined, sp: typeof d.sp === 'number' ? d.sp : undefined,
                 targetHp: typeof d.targetHp === 'number' ? d.targetHp : undefined,
                 mode: d.mode === 'walk' || d.mode === 'drive' ? d.mode : undefined,
+                vehicleImpact: d.vehicleImpact === 'deflected' || d.vehicleImpact === 'armor' || d.vehicleImpact === 'hull' ? d.vehicleImpact : undefined,
+                mainGunBroken: d.mainGunBroken === true, engineStopped: d.engineStopped === true,
                 value: Number(d.value || 0), defeated: !!d.defeated, success: !!d.success });
         }
         if (!this.busy) this.sync(snapshot);

@@ -5,6 +5,8 @@ import type { ReadonlyData } from '../../simulation/ecs/World';
 import type { FieldMarker } from '../shared/FieldGuide';
 import type { MapView } from '../../content/definitions/V1Content';
 import { buildRegionSurvey, paintRegionSurvey, surveyCanvas, surveyHeading, surveyPageSize, surveyWindow } from '../shared/RegionSurvey';
+import { fieldInk, fieldText, paintFieldFrame, worldFieldTheme } from '../shared/FieldArt';
+import type { FieldTheme } from '../shared/FieldArtTypes';
 
 export interface FieldOption { label: string; detail?: string; enabled?: boolean; select(): void; }
 const ink = (hex: string) => new Color().fromHEX(hex);
@@ -20,7 +22,9 @@ export class FieldPanel {
     private rows: Graphics[] = [];
     private focusChanged: (() => void) | null = null;
     private editing = false;
+    private theme = worldFieldTheme;
     constructor(private parent: Node) {}
+    setTheme(theme: FieldTheme): void { this.theme = theme; }
     get active(): boolean { return !!this.root; }
     get enteringName(): boolean { return this.editing; }
     get surveying(): boolean { return this.focusChanged !== null; }
@@ -32,14 +36,14 @@ export class FieldPanel {
         const n = new Node(name); n.layer = Layers.Enum.UI_2D; parent.addChild(n); n.setPosition(x,y);
         n.addComponent(UITransform).setContentSize(w,h); return n;
     }
-    private label(parent: Node, name: string, value: string, x: number, y: number, w: number, h: number, size: number, color = '#eee7ce'): Label {
+    private label(parent: Node, name: string, value: string, x: number, y: number, w: number, h: number, size: number, color = fieldText): Label {
         const n = this.node(parent,name,x,y,w,h), l = n.addComponent(Label);
         l.string = value; l.fontSize = size; l.lineHeight = size+7; l.horizontalAlign = 0; l.verticalAlign = 1;
         l.overflow = Label.Overflow.CLAMP; l.color = ink(color); return l;
     }
     private button(name: string, value: string, x: number, y: number, w: number, enabled: boolean, click: () => void): void {
         const owner = this.root!;
-        const l = this.label(owner,name,value,x,y,w,40,18,enabled ? '#ffdc91' : '#99a397');
+        const l = this.label(owner,name,value,x,y,w,40,18,enabled ? this.theme.accent : '#99a397');
         l.node.on(Node.EventType.TOUCH_END, () => { if (enabled && this.root === owner) click(); });
     }
     private frame(title: string): Node {
@@ -48,9 +52,10 @@ export class FieldPanel {
         n.addComponent(BlockInputEvents);
         const g = n.addComponent(Graphics);
         g.fillColor = new Color(8,16,17,160); g.rect(-640,-360,1280,720); g.fill();
-        g.fillColor = ink('#b8a16d'); g.rect(-485,-263,970,526); g.fill();
-        g.fillColor = ink('#152323'); g.rect(-482,-260,964,520); g.fill();
-        g.fillColor = ink('#283833'); g.rect(-482,192,964,68); g.fill();
+        paintFieldFrame(this.theme,{x:-486,y:-264,width:972,height:528},(color,x,y,w,h) => {
+            g.fillColor = ink(color); g.rect(x,-y-h,w,h); g.fill();
+        });
+        g.fillColor = ink(this.theme.line); g.rect(-482,191,964,2); g.fill();
         this.label(n,'PanelTitle',title,-75,226,746,40,23);
         this.button('FieldClose','关闭  X',402,226,108,true,() => this.close());
         return n;
@@ -68,7 +73,7 @@ export class FieldPanel {
             this.rows.push(row.addComponent(Graphics));
             const action = () => { if (this.root === n) this.choose(i); };
             row.on(Node.EventType.TOUCH_END,action);
-            const option = this.label(n,'FieldOption'+i,(i+1)+'　'+o.label,-273,y,328,42,18,o.enabled === false ? '#b5bdb0' : '#ffdc91');
+            const option = this.label(n,'FieldOption'+i,(i+1)+'　'+o.label,-273,y,328,42,18,o.enabled === false ? '#b5bdb0' : this.theme.accent);
             const detail = this.label(n,'FieldDetail'+i,o.detail || '',174,y,545,44,16,'#c3cfc2');
             detail.lineHeight = 21;
             option.node.on(Node.EventType.TOUCH_END,action);
@@ -76,7 +81,7 @@ export class FieldPanel {
         });
         this.paintFocus();
         if (!options.length) this.button('FieldContinue','继续　E',-350,-206,180,true,() => this.close());
-        else this.label(n,'FieldHelp',notice || '↑↓ 选择　E / Enter 确认　1–5 直选',0,-197,890,26,15,notice ? '#ffdc91' : '#bdc8bc');
+        else this.label(n,'FieldHelp',notice || '↑↓ 选择　E / Enter 确认　1–5 直选',0,-197,890,26,15,notice ? this.theme.accent : '#bdc8bc');
         if (this.pageCount > 1) {
             this.button('PrevPage','← 上一页',-354,-233,164,this.page>0,() => this.turn(-1));
             this.label(n,'Page',(this.page+1)+' / '+this.pageCount,0,-233,90,32,16);
@@ -87,9 +92,9 @@ export class FieldPanel {
     private paintFocus(): void {
         this.rows.forEach((g,i) => {
             g.clear();
-            g.fillColor = ink(i === this.focus ? '#374a40' : i % 2 ? '#1e302c' : '#243631');
+            g.fillColor = ink(i === this.focus ? this.theme.line : fieldInk);
             g.rect(-451,-21,902,42); g.fill();
-            if (i === this.focus) { g.fillColor = ink('#ffdc91'); g.rect(-451,-21,4,42); g.fill(); }
+            if (i === this.focus) { g.fillColor = ink(this.theme.accent); g.rect(-451,-21,4,42); g.fill(); }
         });
         this.focusChanged?.();
     }

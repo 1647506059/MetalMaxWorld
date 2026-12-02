@@ -228,6 +228,34 @@ def stripes(p, x, y, count):
         p.line([(x+4*i,y+3),(x+4*i+3,y)],GOLD,2)
 
 
+def surface_ramp(road, wall, roof):
+    # The deck gains eleven source pixels of height between the floor joint and the landing.
+    road.r(-48, -11, 20, 39, '#827962')
+    road.line([(-48, -11), (-28, -11)], '#a59877')
+    road.poly([(-28, -11), (10, -22), (10, 16), (-28, 27)], '#95876e')
+    road.r(10, -22, 26, 39, '#ada07e')
+    road.r(20, -22, 16, 39, '#b6a98a')
+    road.line([(-28, -10), (-28, 26)], '#716652')
+    road.line([(-10, -15), (-10, 21)], '#867860')
+    road.line([(15, -21), (15, 15)], '#97896f')
+    for x, y in [(-43, -4), (-38, 16), (-24, 3), (-17, 17), (-4, -2), (3, 7), (17, 1), (24, -8)]:
+        road.r(x, y, 2, 1, '#7e715a')
+
+    # The sloped curb and the growing side face make the rise visible from above.
+    wall.poly([(-34, -16), (-28, -16), (10, -27), (35, -27), (35, -21),
+               (10, -21), (-28, -10), (-34, -10)], '#71654f')
+    wall.line([(-34, -15), (-28, -15), (10, -26), (35, -26)], '#a59773')
+    wall.poly([(-32, 27), (-28, 27), (10, 16), (35, 16), (35, 29), (-32, 29)], '#534b3b')
+    wall.poly([(-28, 28), (10, 18), (35, 18), (35, 23), (10, 23), (-9, 28)], '#73684f')
+    wall.line([(9, 22), (9, 28)], '#4c4638')
+    wall.line([(22, 22), (22, 28)], '#4c4638')
+    roof.line([(-32, 27), (-28, 27), (10, 16), (35, 16)], '#b4a47e', 2)
+
+    # A light stone sill ends the upper landing at the outside seam.
+    wall.r(30, -21, 6, 37, '#c7b98f')
+    wall.r(33, -21, 3, 37, '#decea1')
+
+
 def draw_room(source, factory):
     w, h = source['width'], source['height']
     fields = {l['name']:l for l in source['layers']}
@@ -267,7 +295,7 @@ def draw_room(source, factory):
             p=brush('Structures',x,10 if x<13 else 8)
             p.frame(1,-8,12,5,'#9b8156'); p.r(3,-7,8,1,'#eed398')
         # Track lanes are paint, with service machines along their shoulders.
-        for x in range(3,36):
+        for x in range(3,31):
             for y in (12,15):
                 p = brush('Roads',x,y); p.r(1,12 if y==15 else 1,10,2,'#af9561')
         for x in (6,10,17,24,29):
@@ -293,14 +321,8 @@ def draw_room(source, factory):
         p.r(15,3,1,6,'#748e92')
         cabinet(event('Decor','chapter.r01.cabinet'))
         for x in (24,27,30): brush('Structures',x,1).r(1,9,20,3,'#ad9b72')
-        # Broad gradient of steel ramp slats by the daylight opening.
-        p = event('Roads','portal.r01.surface',-14,-12)
-        p.r(0,0,42,43,'#718489')
-        for i in range(0,42,5):
-            p.r(i,0,2,43,'#536169'); p.r(i+2,0,1,43,'#9dafaa')
-        stripes(p,0,0,10); stripes(p,0,40,10)
-        p=event('Structures','portal.r01.surface',19,-18)
-        p.r(0,0,4,52,'#8ca6a2'); p.r(2,0,2,52,'#bec9ac')
+        exit_id = 'portal.r01.surface'
+        surface_ramp(event('Roads', exit_id), event('Structures', exit_id), event('Occlusion', exit_id))
     else:
         pipes(brush('Structures',1,2),[(0,70),(0,4),(58,4),(58,0),(132,0)])
         pipes(brush('Structures',11,2),[(0,45),(0,4),(69,4),(69,-6),(107,-6)])

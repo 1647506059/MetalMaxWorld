@@ -12,6 +12,16 @@ export const MAP_MOVEMENT_FRAME_RATE = 0.5;
 export const MAP_MOVE_TAIL_MS = 320;
 /** Time between repeated one-cell moves while a direction is held. */
 export const MAP_MOVE_REPEAT_SECONDS = 0.28;
+export const DIRECTION_TAP_SECONDS = 0.095;
+export const WALK_TILES_PER_SECOND = 4.25;
+export const DRIVE_TILES_PER_SECOND = 4.75;
+export const MAP_CONTINUOUS_PULSE_MS = 55;
+
+/** Travel only for the part of the frame beyond the stationary turn threshold. */
+export function heldTravelDistance(heldBefore: number, dt: number, driving: boolean): number {
+    const movingTime = Math.max(0,Math.min(dt,heldBefore+dt-DIRECTION_TAP_SECONDS));
+    return movingTime * (driving ? DRIVE_TILES_PER_SECOND : WALK_TILES_PER_SECOND);
+}
 
 /** Top-left rectangle in viewport pixels, shared by Canvas and Cocos. */
 export function mapUnitRect(x: number, y: number, cameraX: number, cameraY: number, yOffset = 0):

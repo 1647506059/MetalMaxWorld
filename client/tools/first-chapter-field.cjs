@@ -19,6 +19,8 @@ const stamps = {
     equipment: [144,5,5], tools: [169,5,5], vehicle: [259,7,5],
     inn: [294,4,4], house: [294,4,4], heap: [386,3,2], wreck: [366,3,2],
 };
+// Two town-atlas decor cells authored by build_town_field_art.py.
+const pineBrush = 412, pineFenceTree = 413;
 function tradingTown(template, title, id, pine) {
     const width = pine ? 34 : 38, height = 24, gate = pine ? 19 : 12;
     const count = width*height, walk = Array(count).fill(1), drive = Array(count).fill(1);
@@ -51,7 +53,11 @@ function tradingTown(template, title, id, pine) {
             text:pine ? '老板娘放下热乎的松籽汤，给你腾了一张床。' : '店主抖了抖床铺上的黄沙。歇够了再上路。'});
     }
     if (pine) {
-        for (const [x,y] of [[3,2],[5,2],[8,2],[23,17],[26,13],[30,13],[16,17],[7,21]]) decor[y*width+x]=63;
+        for (const [x,y] of [[3,2],[5,2],[8,2],[23,17],[26,13],[30,13],[16,17],[7,21],
+            [3,20],[11,21],[15,22],[23,21],[28,21],[32,22]]) decor[y*width+x]=pineBrush;
+        // Taller conifers sit on the already blocked fence cells.
+        for (const x of [3,4,9,10,14,15,25,26,30,31]) decor[x]=pineFenceTree;
+        for (const x of [2,3,8,9,14,15,23,24,29,30]) decor[(height-1)*width+x]=pineFenceTree;
     } else {
         // Sandstone corners soften the pool without changing its original collision footprint.
         const shoreRows=[[23,25],[22,26],[22,26],[23,26]];
@@ -66,7 +72,7 @@ function tradingTown(template, title, id, pine) {
         }
         for (const [x,y] of [[21,15],[21,17],[26,14],[26,19]]) decor[y*width+x]=63;
     }
-    // A painted road is a real drivable lane. Bare sand and concrete remain freely traversable.
+    // The dirt road is a drivable lane. Bare sand and grass remain freely traversable.
     const lanes = new Set();
     const pave = (x,y) => { if (drive[y*width+x]) lanes.add(y*width+x); };
     for (let y=10;y<height;y++) for (let x=gate-1;x<=gate+2;x++) pave(x,y);
@@ -81,12 +87,12 @@ function tradingTown(template, title, id, pine) {
     }
     for (const i of lanes) {
         const mask=(lanes.has(i-width)?0:1)+(lanes.has(i+1)?0:2)+(lanes.has(i+width)?0:4)+(lanes.has(i-1)?0:8);
-        // Continue the asphalt beyond the southern edge instead of painting a curb across the exit.
+        // Continue the dirt road through the southern edge and out of town.
         roads[i]=17+(Math.floor(i/width)===height-1 ? mask & ~4 : mask);
     }
     const garage = pine ? {x:8,y:19,facing:'south'} : {x:22,y:8,facing:'south'};
     for (let dy=0;dy<2;dy++) for (let dx=0;dx<2;dx++) decor[(garage.y+dy)*width+garage.x+dx]=64;
-    const safe = { x:gate,y:height-4,facing:'north' };
+    const safe = { x:gate,y:height-3,facing:'north' };
     return {
         map:{...template,id,title,width,height,objects,walk,drive,spawns:{south_gate:safe,gate_safe:safe,garage},
             portals:[{...template.portals[0],x:gate,y:height-2,id:'portal.from.'+id,targetSpawnId:id}]},
@@ -104,9 +110,9 @@ function addFieldSites(world, manifest, town) {
             const north = source.label === '松原镇';
             const id = north ? 'r01_pine' : 'r01_dune';
             const x = source.entryX, y = source.entryY;
-            const near = [[-1,0],[0,1],[0,-1],[1,0]].find(([dx,dy]) => driveAt(world,x+dx,y+dy));
-            if (!driveAt(world,x,y) || !near) throw Error('World town entrance is not drivable: ' + id);
-            world.spawns[id] = { x: x + near[0], y: y + near[1], facing: 'west' };
+            const approach = { x:source.x+1, y:source.y+source.height, facing:'south' };
+            if (!driveAt(world,x,y) || !driveAt(world,approach.x,approach.y)) throw Error('World town entrance is not drivable: ' + id);
+            world.spawns[id] = approach;
             world.portals.push({ id: 'portal.to.' + id, x, y, targetMapId: id, targetSpawnId: 'south_gate', returnSpawnId: id,
                 trigger: {x:source.x, y:source.y+source.height-1, width:source.width, height:1} });
             obj.x = x; obj.y = y; obj.width = obj.height = 1;

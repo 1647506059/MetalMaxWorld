@@ -50,6 +50,22 @@ test('H-07 guarantees one intact unequipped gun, persists both flags, and awards
     assert.equal(world.snapshot().ecs.entities[2].components.inventory.items.filter(i => i.templateId === recovered20mm).length, 1);
 });
 
+test('the recovered 20mm finishes a small enemy on a hit and saves main gun ammunition', () => {
+    const vehicle = { secondaryGun: recovered20mm, ammo: 6 };
+    const ant = battleFixture('encounter.r01.wilderness', { vehicle });
+    assert.equal(ant.enemies()[0].definitionId, 'ant');
+    const hit = ant.shoot('secondary');
+    const shot = hit.events.find(e => e.type === 'BattleActionResolved' && e.data.weapon === 'secondary');
+    assert.ok(shot && !shot.data.miss && shot.data.damage >= 30);
+    assert.equal(hit.snapshot.battle.outcome, 'victory');
+    assert.equal(hit.snapshot.ecs.entities[1].components.vehicle.ammo, 6);
+
+    const armored = battleFixture('encounter.r01.scrap', { vehicle });
+    assert.equal(armored.enemies()[0].definitionId, 'cannon');
+    armored.shoot('secondary');
+    assert.ok(armored.enemies()[0].hp > 0 && armored.enemies()[0].hp < 19);
+});
+
 test('the rivetjaw can be defeated before reading the notice; only the guild pays its bounty, once', () => {
     const { world, shoot, send, maps } = battleFixture('encounter.r01.bounty', { source: RIVETJAW_OBJECT });
     while (world.snapshot().battle.phase === 'command') shoot();

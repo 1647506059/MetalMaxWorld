@@ -1,3 +1,0 @@
-127.0.0.1 - - [28/Oct/2026 10:30:27] "GET /vehicles/tank_r01_v02/preview.html HTTP/1.1" 200 -
-127.0.0.1 - - [28/Oct/2026 10:30:27] code 404, message File not found
-127.0.0.1 - - [28/Oct/2026 10:30:27] "GET /favicon.ico HTTP/1.1" 404 -

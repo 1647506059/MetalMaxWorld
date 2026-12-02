@@ -8,10 +8,10 @@
   "spacing": 2,
   "margin": 1,
   "columns": 16,
-  "tilecount": 351,
+  "tilecount": 378,
   "image": "interior.png",
   "imagewidth": 544,
-  "imageheight": 748,
+  "imageheight": 816,
   "tiles": [
     {
       "id": 0,
@@ -859,563 +859,671 @@
     },
     {
       "id": 211,
-      "type": "assembly-floor.roads.3.12"
+      "type": "assembly-floor.roads.33.11"
     },
     {
       "id": 212,
-      "type": "assembly-floor.roads.33.12"
+      "type": "assembly-floor.roads.34.11"
     },
     {
       "id": 213,
-      "type": "assembly-floor.roads.34.12"
+      "type": "assembly-floor.roads.35.11"
     },
     {
       "id": 214,
-      "type": "assembly-floor.roads.35.12"
+      "type": "assembly-floor.roads.36.11"
     },
     {
       "id": 215,
-      "type": "assembly-floor.roads.6.13"
+      "type": "assembly-floor.roads.3.12"
     },
     {
       "id": 216,
-      "type": "assembly-floor.roads.33.13"
+      "type": "assembly-floor.roads.31.12"
     },
     {
       "id": 217,
-      "type": "assembly-floor.roads.34.13"
+      "type": "assembly-floor.roads.32.12"
     },
     {
       "id": 218,
-      "type": "assembly-floor.roads.35.13"
+      "type": "assembly-floor.roads.33.12"
     },
     {
       "id": 219,
-      "type": "assembly-floor.roads.33.14"
+      "type": "assembly-floor.roads.34.12"
     },
     {
       "id": 220,
-      "type": "assembly-floor.roads.34.14"
+      "type": "assembly-floor.roads.35.12"
     },
     {
       "id": 221,
-      "type": "assembly-floor.roads.35.14"
+      "type": "assembly-floor.roads.36.12"
     },
     {
       "id": 222,
-      "type": "assembly-floor.roads.3.15"
+      "type": "assembly-floor.roads.6.13"
     },
     {
       "id": 223,
-      "type": "assembly-floor.roads.33.15"
+      "type": "assembly-floor.roads.31.13"
     },
     {
       "id": 224,
-      "type": "assembly-floor.roads.35.15"
+      "type": "assembly-floor.roads.32.13"
     },
     {
       "id": 225,
-      "type": "assembly-floor.structures.17.1"
+      "type": "assembly-floor.roads.33.13"
     },
     {
       "id": 226,
-      "type": "assembly-floor.structures.18.1"
+      "type": "assembly-floor.roads.34.13"
     },
     {
       "id": 227,
-      "type": "assembly-floor.structures.19.1"
+      "type": "assembly-floor.roads.35.13"
     },
     {
       "id": 228,
-      "type": "assembly-floor.structures.20.1"
+      "type": "assembly-floor.roads.31.14"
     },
     {
       "id": 229,
-      "type": "assembly-floor.structures.21.1"
+      "type": "assembly-floor.roads.32.14"
     },
     {
       "id": 230,
-      "type": "assembly-floor.structures.24.1"
+      "type": "assembly-floor.roads.33.14"
     },
     {
       "id": 231,
-      "type": "assembly-floor.structures.25.1"
+      "type": "assembly-floor.roads.34.14"
     },
     {
       "id": 232,
-      "type": "assembly-floor.structures.28.1"
+      "type": "assembly-floor.roads.35.14"
     },
     {
       "id": 233,
-      "type": "assembly-floor.structures.17.2"
+      "type": "assembly-floor.roads.36.14"
     },
     {
       "id": 234,
-      "type": "assembly-floor.structures.18.2"
+      "type": "assembly-floor.roads.3.15"
     },
     {
       "id": 235,
-      "type": "assembly-floor.structures.19.2"
+      "type": "assembly-floor.structures.17.1"
     },
     {
       "id": 236,
-      "type": "assembly-floor.structures.30.2"
+      "type": "assembly-floor.structures.18.1"
     },
     {
       "id": 237,
-      "type": "assembly-floor.structures.31.2"
+      "type": "assembly-floor.structures.19.1"
     },
     {
       "id": 238,
-      "type": "assembly-floor.structures.32.2"
+      "type": "assembly-floor.structures.20.1"
     },
     {
       "id": 239,
-      "type": "assembly-floor.structures.34.2"
+      "type": "assembly-floor.structures.21.1"
     },
     {
       "id": 240,
-      "type": "assembly-floor.structures.17.3"
+      "type": "assembly-floor.structures.24.1"
     },
     {
       "id": 241,
-      "type": "assembly-floor.structures.18.3"
+      "type": "assembly-floor.structures.25.1"
     },
     {
       "id": 242,
-      "type": "assembly-floor.structures.19.3"
+      "type": "assembly-floor.structures.28.1"
     },
     {
       "id": 243,
-      "type": "assembly-floor.structures.30.3"
+      "type": "assembly-floor.structures.17.2"
     },
     {
       "id": 244,
-      "type": "assembly-floor.structures.31.3"
+      "type": "assembly-floor.structures.18.2"
     },
     {
       "id": 245,
-      "type": "assembly-floor.structures.32.3"
+      "type": "assembly-floor.structures.19.2"
     },
     {
       "id": 246,
-      "type": "assembly-floor.structures.17.4"
+      "type": "assembly-floor.structures.30.2"
     },
     {
       "id": 247,
-      "type": "assembly-floor.structures.25.5"
+      "type": "assembly-floor.structures.31.2"
     },
     {
       "id": 248,
-      "type": "assembly-floor.structures.28.5"
+      "type": "assembly-floor.structures.32.2"
     },
     {
       "id": 249,
-      "type": "assembly-floor.structures.18.6"
+      "type": "assembly-floor.structures.34.2"
     },
     {
       "id": 250,
-      "type": "assembly-floor.structures.25.6"
+      "type": "assembly-floor.structures.17.3"
     },
     {
       "id": 251,
-      "type": "assembly-floor.structures.26.6"
+      "type": "assembly-floor.structures.18.3"
     },
     {
       "id": 252,
-      "type": "assembly-floor.structures.27.6"
+      "type": "assembly-floor.structures.19.3"
     },
     {
       "id": 253,
-      "type": "assembly-floor.structures.28.6"
+      "type": "assembly-floor.structures.30.3"
     },
     {
       "id": 254,
-      "type": "assembly-floor.structures.18.7"
+      "type": "assembly-floor.structures.31.3"
     },
     {
       "id": 255,
-      "type": "assembly-floor.structures.25.7"
+      "type": "assembly-floor.structures.32.3"
     },
     {
       "id": 256,
-      "type": "assembly-floor.structures.26.7"
+      "type": "assembly-floor.structures.17.4"
     },
     {
       "id": 257,
-      "type": "assembly-floor.structures.27.7"
+      "type": "assembly-floor.structures.25.5"
     },
     {
       "id": 258,
-      "type": "assembly-floor.structures.28.7"
+      "type": "assembly-floor.structures.28.5"
     },
     {
       "id": 259,
-      "type": "assembly-floor.structures.32.7"
+      "type": "assembly-floor.structures.18.6"
     },
     {
       "id": 260,
-      "type": "assembly-floor.structures.33.7"
+      "type": "assembly-floor.structures.25.6"
     },
     {
       "id": 261,
-      "type": "assembly-floor.structures.34.7"
+      "type": "assembly-floor.structures.26.6"
     },
     {
       "id": 262,
-      "type": "assembly-floor.structures.1.8"
+      "type": "assembly-floor.structures.27.6"
     },
     {
       "id": 263,
-      "type": "assembly-floor.structures.2.8"
+      "type": "assembly-floor.structures.28.6"
     },
     {
       "id": 264,
-      "type": "assembly-floor.structures.3.8"
+      "type": "assembly-floor.structures.18.7"
     },
     {
       "id": 265,
-      "type": "assembly-floor.structures.4.8"
+      "type": "assembly-floor.structures.25.7"
     },
     {
       "id": 266,
-      "type": "assembly-floor.structures.5.8"
+      "type": "assembly-floor.structures.26.7"
     },
     {
       "id": 267,
-      "type": "assembly-floor.structures.6.8"
+      "type": "assembly-floor.structures.27.7"
     },
     {
       "id": 268,
-      "type": "assembly-floor.structures.7.8"
+      "type": "assembly-floor.structures.28.7"
     },
     {
       "id": 269,
-      "type": "assembly-floor.structures.9.8"
+      "type": "assembly-floor.structures.32.7"
     },
     {
       "id": 270,
-      "type": "assembly-floor.structures.10.8"
+      "type": "assembly-floor.structures.33.7"
     },
     {
       "id": 271,
-      "type": "assembly-floor.structures.17.8"
+      "type": "assembly-floor.structures.34.7"
     },
     {
       "id": 272,
-      "type": "assembly-floor.structures.26.8"
+      "type": "assembly-floor.structures.1.8"
     },
     {
       "id": 273,
-      "type": "assembly-floor.structures.27.8"
+      "type": "assembly-floor.structures.2.8"
     },
     {
       "id": 274,
-      "type": "assembly-floor.structures.28.8"
+      "type": "assembly-floor.structures.3.8"
     },
     {
       "id": 275,
-      "type": "assembly-floor.structures.31.8"
+      "type": "assembly-floor.structures.4.8"
     },
     {
       "id": 276,
-      "type": "assembly-floor.structures.32.8"
+      "type": "assembly-floor.structures.5.8"
     },
     {
       "id": 277,
-      "type": "assembly-floor.structures.33.8"
+      "type": "assembly-floor.structures.6.8"
     },
     {
       "id": 278,
-      "type": "assembly-floor.structures.34.8"
+      "type": "assembly-floor.structures.7.8"
     },
     {
       "id": 279,
-      "type": "assembly-floor.structures.35.8"
+      "type": "assembly-floor.structures.9.8"
     },
     {
       "id": 280,
-      "type": "assembly-floor.structures.1.9"
+      "type": "assembly-floor.structures.10.8"
     },
     {
       "id": 281,
-      "type": "assembly-floor.structures.2.9"
+      "type": "assembly-floor.structures.17.8"
     },
     {
       "id": 282,
-      "type": "assembly-floor.structures.7.9"
+      "type": "assembly-floor.structures.26.8"
     },
     {
       "id": 283,
-      "type": "assembly-floor.structures.8.9"
+      "type": "assembly-floor.structures.27.8"
     },
     {
       "id": 284,
-      "type": "assembly-floor.structures.9.9"
+      "type": "assembly-floor.structures.28.8"
     },
     {
       "id": 285,
-      "type": "assembly-floor.structures.10.9"
+      "type": "assembly-floor.structures.31.8"
     },
     {
       "id": 286,
-      "type": "assembly-floor.structures.11.9"
+      "type": "assembly-floor.structures.32.8"
     },
     {
       "id": 287,
-      "type": "assembly-floor.structures.17.9"
+      "type": "assembly-floor.structures.33.8"
     },
     {
       "id": 288,
-      "type": "assembly-floor.structures.18.9"
+      "type": "assembly-floor.structures.34.8"
     },
     {
       "id": 289,
-      "type": "assembly-floor.structures.26.9"
+      "type": "assembly-floor.structures.35.8"
     },
     {
       "id": 290,
-      "type": "assembly-floor.structures.27.9"
+      "type": "assembly-floor.structures.1.9"
     },
     {
       "id": 291,
-      "type": "assembly-floor.structures.28.9"
+      "type": "assembly-floor.structures.2.9"
     },
     {
       "id": 292,
-      "type": "assembly-floor.structures.31.9"
+      "type": "assembly-floor.structures.7.9"
     },
     {
       "id": 293,
-      "type": "assembly-floor.structures.32.9"
+      "type": "assembly-floor.structures.8.9"
     },
     {
       "id": 294,
-      "type": "assembly-floor.structures.33.9"
+      "type": "assembly-floor.structures.9.9"
     },
     {
       "id": 295,
-      "type": "assembly-floor.structures.34.9"
+      "type": "assembly-floor.structures.10.9"
     },
     {
       "id": 296,
-      "type": "assembly-floor.structures.35.9"
+      "type": "assembly-floor.structures.11.9"
     },
     {
       "id": 297,
-      "type": "assembly-floor.structures.1.10"
+      "type": "assembly-floor.structures.17.9"
     },
     {
       "id": 298,
-      "type": "assembly-floor.structures.2.10"
+      "type": "assembly-floor.structures.18.9"
     },
     {
       "id": 299,
-      "type": "assembly-floor.structures.4.10"
+      "type": "assembly-floor.structures.26.9"
     },
     {
       "id": 300,
-      "type": "assembly-floor.structures.17.10"
+      "type": "assembly-floor.structures.27.9"
     },
     {
       "id": 301,
-      "type": "assembly-floor.structures.18.10"
+      "type": "assembly-floor.structures.28.9"
     },
     {
       "id": 302,
-      "type": "assembly-floor.structures.31.10"
+      "type": "assembly-floor.structures.31.9"
     },
     {
       "id": 303,
-      "type": "assembly-floor.structures.32.10"
+      "type": "assembly-floor.structures.32.9"
     },
     {
       "id": 304,
-      "type": "assembly-floor.structures.33.10"
+      "type": "assembly-floor.structures.33.9"
     },
     {
       "id": 305,
-      "type": "assembly-floor.structures.34.10"
+      "type": "assembly-floor.structures.34.9"
     },
     {
       "id": 306,
-      "type": "assembly-floor.structures.35.10"
+      "type": "assembly-floor.structures.35.9"
     },
     {
       "id": 307,
-      "type": "assembly-floor.structures.35.11"
+      "type": "assembly-floor.structures.1.10"
     },
     {
       "id": 308,
-      "type": "assembly-floor.structures.35.12"
+      "type": "assembly-floor.structures.2.10"
     },
     {
       "id": 309,
-      "type": "assembly-floor.structures.35.15"
+      "type": "assembly-floor.structures.4.10"
     },
     {
       "id": 310,
-      "type": "assembly-floor.decor.28.4"
+      "type": "assembly-floor.structures.17.10"
     },
     {
       "id": 311,
-      "type": "assembly-floor.decor.29.4"
+      "type": "assembly-floor.structures.18.10"
     },
     {
       "id": 312,
-      "type": "assembly-floor.decor.31.4"
+      "type": "assembly-floor.structures.31.10"
     },
     {
       "id": 313,
-      "type": "assembly-floor.decor.16.9"
+      "type": "assembly-floor.structures.32.10"
     },
     {
       "id": 314,
-      "type": "assembly-floor.decor.17.9"
+      "type": "assembly-floor.structures.33.10"
     },
     {
       "id": 315,
-      "type": "assembly-floor.decor.18.9"
+      "type": "assembly-floor.structures.34.10"
     },
     {
       "id": 316,
-      "type": "assembly-floor.decor.19.9"
+      "type": "assembly-floor.structures.35.10"
     },
     {
       "id": 317,
-      "type": "assembly-floor.decor.20.9"
+      "type": "assembly-floor.structures.32.11"
     },
     {
       "id": 318,
-      "type": "assembly-floor.decor.21.9"
+      "type": "assembly-floor.structures.33.11"
     },
     {
       "id": 319,
-      "type": "assembly-floor.decor.22.9"
+      "type": "assembly-floor.structures.34.11"
     },
     {
       "id": 320,
-      "type": "assembly-floor.decor.23.9"
+      "type": "assembly-floor.structures.35.11"
     },
     {
       "id": 321,
-      "type": "assembly-floor.decor.16.10"
+      "type": "assembly-floor.structures.36.11"
     },
     {
       "id": 322,
-      "type": "assembly-floor.decor.17.10"
+      "type": "assembly-floor.structures.31.12"
     },
     {
       "id": 323,
-      "type": "assembly-floor.decor.18.10"
+      "type": "assembly-floor.structures.32.12"
     },
     {
       "id": 324,
-      "type": "assembly-floor.decor.19.10"
+      "type": "assembly-floor.structures.33.12"
     },
     {
       "id": 325,
-      "type": "assembly-floor.decor.20.10"
+      "type": "assembly-floor.structures.35.12"
     },
     {
       "id": 326,
-      "type": "assembly-floor.decor.21.10"
+      "type": "assembly-floor.structures.36.12"
     },
     {
       "id": 327,
-      "type": "assembly-floor.decor.22.10"
+      "type": "assembly-floor.structures.32.14"
     },
     {
       "id": 328,
-      "type": "assembly-floor.decor.23.10"
+      "type": "assembly-floor.structures.33.14"
     },
     {
       "id": 329,
-      "type": "assembly-floor.decor.11.12"
+      "type": "assembly-floor.structures.34.14"
     },
     {
       "id": 330,
-      "type": "assembly-floor.decor.22.17"
+      "type": "assembly-floor.structures.35.14"
     },
     {
       "id": 331,
-      "type": "assembly-floor.decor.24.17"
+      "type": "assembly-floor.structures.36.14"
     },
     {
       "id": 332,
-      "type": "assembly-floor.decor.25.17"
+      "type": "assembly-floor.decor.28.4"
     },
     {
       "id": 333,
-      "type": "assembly-floor.decor.26.17"
+      "type": "assembly-floor.decor.29.4"
     },
     {
       "id": 334,
-      "type": "assembly-floor.decor.27.17"
+      "type": "assembly-floor.decor.31.4"
     },
     {
       "id": 335,
-      "type": "assembly-floor.decor.28.17"
+      "type": "assembly-floor.decor.16.9"
     },
     {
       "id": 336,
-      "type": "assembly-floor.decor.29.17"
+      "type": "assembly-floor.decor.17.9"
     },
     {
       "id": 337,
-      "type": "assembly-floor.occlusion.16.7"
+      "type": "assembly-floor.decor.18.9"
     },
     {
       "id": 338,
-      "type": "assembly-floor.occlusion.17.7"
+      "type": "assembly-floor.decor.19.9"
     },
     {
       "id": 339,
-      "type": "assembly-floor.occlusion.18.7"
+      "type": "assembly-floor.decor.20.9"
     },
     {
       "id": 340,
-      "type": "assembly-floor.occlusion.19.7"
+      "type": "assembly-floor.decor.21.9"
     },
     {
       "id": 341,
-      "type": "assembly-floor.occlusion.20.7"
+      "type": "assembly-floor.decor.22.9"
     },
     {
       "id": 342,
-      "type": "assembly-floor.occlusion.21.7"
+      "type": "assembly-floor.decor.23.9"
     },
     {
       "id": 343,
-      "type": "assembly-floor.occlusion.16.8"
+      "type": "assembly-floor.decor.16.10"
     },
     {
       "id": 344,
-      "type": "assembly-floor.occlusion.17.8"
+      "type": "assembly-floor.decor.17.10"
     },
     {
       "id": 345,
-      "type": "assembly-floor.occlusion.18.8"
+      "type": "assembly-floor.decor.18.10"
     },
     {
       "id": 346,
-      "type": "assembly-floor.occlusion.19.8"
+      "type": "assembly-floor.decor.19.10"
     },
     {
       "id": 347,
-      "type": "assembly-floor.occlusion.20.8"
+      "type": "assembly-floor.decor.20.10"
     },
     {
       "id": 348,
-      "type": "assembly-floor.occlusion.21.8"
+      "type": "assembly-floor.decor.21.10"
     },
     {
       "id": 349,
-      "type": "assembly-floor.occlusion.18.9"
+      "type": "assembly-floor.decor.22.10"
     },
     {
       "id": 350,
+      "type": "assembly-floor.decor.23.10"
+    },
+    {
+      "id": 351,
+      "type": "assembly-floor.decor.11.12"
+    },
+    {
+      "id": 352,
+      "type": "assembly-floor.decor.22.17"
+    },
+    {
+      "id": 353,
+      "type": "assembly-floor.decor.24.17"
+    },
+    {
+      "id": 354,
+      "type": "assembly-floor.decor.25.17"
+    },
+    {
+      "id": 355,
+      "type": "assembly-floor.decor.26.17"
+    },
+    {
+      "id": 356,
+      "type": "assembly-floor.decor.27.17"
+    },
+    {
+      "id": 357,
+      "type": "assembly-floor.decor.28.17"
+    },
+    {
+      "id": 358,
+      "type": "assembly-floor.decor.29.17"
+    },
+    {
+      "id": 359,
+      "type": "assembly-floor.occlusion.16.7"
+    },
+    {
+      "id": 360,
+      "type": "assembly-floor.occlusion.17.7"
+    },
+    {
+      "id": 361,
+      "type": "assembly-floor.occlusion.18.7"
+    },
+    {
+      "id": 362,
+      "type": "assembly-floor.occlusion.19.7"
+    },
+    {
+      "id": 363,
+      "type": "assembly-floor.occlusion.20.7"
+    },
+    {
+      "id": 364,
+      "type": "assembly-floor.occlusion.21.7"
+    },
+    {
+      "id": 365,
+      "type": "assembly-floor.occlusion.16.8"
+    },
+    {
+      "id": 366,
+      "type": "assembly-floor.occlusion.17.8"
+    },
+    {
+      "id": 367,
+      "type": "assembly-floor.occlusion.18.8"
+    },
+    {
+      "id": 368,
+      "type": "assembly-floor.occlusion.19.8"
+    },
+    {
+      "id": 369,
+      "type": "assembly-floor.occlusion.20.8"
+    },
+    {
+      "id": 370,
+      "type": "assembly-floor.occlusion.21.8"
+    },
+    {
+      "id": 371,
+      "type": "assembly-floor.occlusion.18.9"
+    },
+    {
+      "id": 372,
       "type": "assembly-floor.occlusion.19.9"
+    },
+    {
+      "id": 373,
+      "type": "assembly-floor.occlusion.32.14"
+    },
+    {
+      "id": 374,
+      "type": "assembly-floor.occlusion.33.14"
+    },
+    {
+      "id": 375,
+      "type": "assembly-floor.occlusion.34.14"
+    },
+    {
+      "id": 376,
+      "type": "assembly-floor.occlusion.35.14"
+    },
+    {
+      "id": 377,
+      "type": "assembly-floor.occlusion.36.14"
     }
   ]
 }

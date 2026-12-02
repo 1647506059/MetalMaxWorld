@@ -9,12 +9,13 @@ const { composeBattleScene, battleRegion } = loadPresentation('presentation/shar
 const { battleLog } = loadPresentation('presentation/shared/BattleLog.ts');
 const { BattleMenu } = loadPresentation('presentation/shared/BattleMenu.ts');
 const clone = x => JSON.parse(JSON.stringify(x));
-function fixture({ hp=80, sp=20, table='encounter.r01.forest', slowCrew=false, battleSeed=2000, formation }={}) {
+function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=false, battleSeed=2000, formation }={}) {
     const maps = { r01_world: { id:'r01_world',sceneKey:'World_R01',title:'Battle test',width:12,height:12,tileSize:32,contentVersion:'battle.scene.test',
         walk:Array(144).fill(1),drive:Array(144).fill(1),vehicleFootprint:2,spawns:{from_factory:{x:1,y:1,facing:'east'}},portals:[],objects:[],safeZones:[],
         encounterRules:{minSteps:1,chance:1,graceSteps:6},encounterZones:[{id:'all',x:0,y:0,width:12,height:12,enabled:true,tableId:table,backgroundKey:'battle.bg.r01.forest'}] } };
     let world = new GameWorld(maps,123), state=clone(world.snapshot());
-    state.ecs.entities[0].components.actor.hp=hp;state.ecs.entities[1].components.vehicle.sp=sp;state.random.battle=battleSeed;
+    state.ecs.entities[0].components.actor.hp=hp;
+    Object.assign(state.ecs.entities[1].components.vehicle,{sp,wear});state.random.battle=battleSeed;
     world=GameWorld.restore(maps,state);
     const start=world.dispatch(1,{type:'Move',direction:'east'});
     if(formation){const defs=require('../.logic-build/content/definitions/BattleDefinition').enemies;
@@ -54,7 +55,7 @@ test('the action log starts empty and only reveals actions at their playback imp
     const turn=f.command({type:'Attack',targetId:f.target,weapon:'main'});p.observe(turn.snapshot,turn.events);
     p.advance(299);assert.equal(battleLog(turn.snapshot,p,f.target),'');
     p.advance(1);const scene=composeBattleScene(assets,turn.snapshot,p,1300,f.target);
-    assert.deepEqual(scene.texts,[]);assert.ok(battleLog(turn.snapshot,p,f.target).includes(p.current.text));
+    assert.match(scene.texts[0].text,/装甲受损.*−\d+ SP/);assert.ok(battleLog(turn.snapshot,p,f.target).includes(p.current.text));
     assert.equal(p.records.length,1);
 });
 
@@ -249,16 +250,55 @@ test('a preemptive fatal strike emits no cannon cue and does not consume the une
     const p=new BattlePlayback();p.observe(f.before,f.start.events);p.skip();p.observe(result.snapshot,result.events);p.skip();assert.equal(p.hp,0);
 });
 
-test('blocked hits show armor feedback without damage flashes or HP/SP loss',()=>{
+test('deflected hits produce a glancing spark and light recoil without HP/SP loss',()=>{
     const f=fixture(),turn=f.command({type:'Defend'});
     const blocked=turn.events.find(e=>e.type==='BattleActionResolved'&&e.data.kind==='attack'&&!e.data.miss);
-    assert.ok(blocked);assert.equal(blocked.data.damage,0);
+    assert.ok(blocked);assert.equal(blocked.data.damage,0);assert.equal(blocked.data.vehicleImpact,'deflected');
     const p=new BattlePlayback();p.observe(f.before,f.start.events);p.skip();p.observe(turn.snapshot,[blocked]);p.advance(350);
     const scene=composeBattleScene(assets,turn.snapshot,p,1000,f.target);
-    assert.deepEqual(scene.texts,[]);assert.match(battleLog(turn.snapshot,p,f.target),/未能击穿装甲/);
+    assert.deepEqual(scene.texts.map(text=>text.text),['装甲挡住']);assert.match(battleLog(turn.snapshot,p,f.target),/未能击穿装甲/);
     const tank=scene.sprites.find(s=>s.texture==='tank-battle-atlas');
-    assert.equal(tank.alpha,1);assert.equal(tank.x,805-96,'blocked impact must not shake the tank');
+    assert.equal(tank.alpha,1);assert.equal(tank.x,805-96+4);
+    assert.ok(scene.over.some(shape=>shape.color==='#cbe4e8'&&shape.x>760));
     assert.equal(p.hp,80);assert.equal(p.sp,20);assert.ok(p.takeSounds().includes('guard'));
+});
+
+test('vehicle cues distinguish armor damage, hull damage and misses at every playback speed',()=>{
+    for (const [options, kind, status, fault] of [
+        [{sp:20}, 'armor', /装甲受损.*−\d+ SP/, ''],
+        [{sp:2,wear:14}, 'hull', /装甲击穿.*−2 SP.*乘员 −\d+ HP/, '主炮损坏'],
+        [{sp:0,wear:39}, 'hull', /装甲击穿.*乘员 −\d+ HP/, '发动机停转'],
+        [{battleSeed:1}, undefined, /^未命中$/, ''],
+    ]) {
+        const f=fixture({table:'encounter.r01.bounty',slowCrew:true,...options});
+        const turn=f.command({type:'ChangeTravelMode',mode:'walk'});
+        assert.equal(turn.ok,true,turn.error);
+        const hit=turn.events.find(event=>event.data.weapon==='enemy');
+        assert.ok(hit);assert.equal(hit.data.vehicleImpact,kind);assert.equal(hit.data.miss,!kind);
+        for (const speed of [1,2,4]) for (const reducedMotion of [false,true]) {
+            const p=new BattlePlayback();p.reducedMotion=reducedMotion;p.speed=speed;
+            p.observe(f.before,f.start.events);p.skip();p.observe(turn.snapshot,turn.events);
+            const scene=()=>composeBattleScene(assets,turn.snapshot,p,1000,f.target);
+            const tank=()=>scene().sprites.find(s=>s.texture==='tank-battle-atlas');
+            p.advance(300/speed-.5/speed);
+            assert.deepEqual(scene().texts,[]);assert.equal(p.sp,options.sp??20);assert.equal(tank().x,709);
+            p.advance(.5/speed);
+            assert.equal(p.sp,hit.data.sp);assert.equal(p.hp,hit.data.hp);
+            assert.match(scene().texts[0].text,status);assert.equal(scene().texts[1]?.text||'',fault);
+            if (!kind) { assert.equal(tank().x,709);assert.deepEqual(scene().over,[]);assert.deepEqual(p.takeSounds(),['enemy']); }
+            else {
+                assert.equal(tank().x,reducedMotion ? 709 : kind==='hull' ? 725 : 719);
+                assert.ok(scene().over.some(shape=>shape.color===(kind==='hull'?'#ff9a64':'#ffe499')));
+                assert.ok(p.takeSounds().includes('impact'));
+            }
+            const effect=scene().over;
+            p.advance(130/speed);
+            if (reducedMotion) assert.deepEqual(scene().over,effect,'reduced motion keeps one stable contact frame');
+            else if (kind) assert.notDeepEqual(scene().over,effect,'the hull recoil and sparks settle after contact');
+            p.skip();assert.deepEqual(scene().texts,[]);assert.equal(p.sp,turn.snapshot.ecs.entities[1].components.vehicle.sp);
+            assert.equal(p.hp,turn.snapshot.ecs.entities[0].components.actor.hp);
+        }
+    }
 });
 
 test('shared scene keeps killed enemies until hit/death, samples verified effect times and uses each region background',()=>{
@@ -346,4 +386,93 @@ test('compact battlefield keeps native tank scale and enemy formations out of th
         }
         assert.equal(scene.texts.some(t=>t.text.startsWith('HP ')),false,'party status belongs in its bottom window');
     }
+});
+
+function withRecoveredRoofGun(f) {
+    const { recovered20mm } = require('../.logic-build/simulation/systems/VehicleSystem');
+    const vehicle = f.world.ecs.query('vehicle')[0];
+    f.world.ecs.set(vehicle,'vehicle',{...f.world.ecs.get(vehicle,'vehicle'),secondaryGun:recovered20mm});
+    f.world.ecs.flush();
+    return f.world.snapshot();
+}
+
+const battleTankLayers = scene => scene.sprites.filter(sprite => sprite.texture === 'tank-battle-atlas');
+
+test('the recovered roof gun adds exactly one original atlas layer for the active tank pose',()=>{
+    const f=fixture(), mounted=withRecoveredRoofGun(f), p=new BattlePlayback();
+    const secondary=assets.tank.meta.battleSecondary;
+    assert.ok(secondary,'the published tank data must contain the original gun layer');
+    assert.deepEqual(secondary.muzzle,{x:38,y:24});
+    p.observe(mounted,f.start.events);p.skip();
+    const scene=state=>composeBattleScene(assets,state,p,1000,f.target);
+    const idleKey=assets.tank.animations['battle.left.idle'].frames[0];
+    const idle=scene(f.before), armed=scene(mounted);
+    assert.equal(battleTankLayers(idle).length,1);
+    assert.equal(battleTankLayers(armed).length,2);
+    assert.deepEqual(battleTankLayers(armed)[0],battleTankLayers(idle)[0]);
+    assert.deepEqual(battleTankLayers(armed)[1].frame,secondary.frames[idleKey]);
+    assert.deepEqual(armed.over,idle.over,'equipping must not also draw the old geometric gun');
+
+    const bare=clone(mounted);
+    bare.ecs.entities.find(e=>e.components.vehicle).components.vehicle.secondaryGun=null;
+    assert.deepEqual(scene(bare),idle,'removing the gun must restore the single hull layer');
+    const turn=f.command({type:'Attack',weapon:'main',targetId:f.target});
+    const shot=turn.events.find(e=>e.data.weapon==='main');
+    assert.ok(shot);
+    p.observe(turn.snapshot,[shot]);p.advance(0);
+    const fire=assets.tank.animations['battle.left.fire'];
+    const sourceRects=[];
+    for(const [index,key] of fire.frames.entries()){
+        const [hull,gun,...duplicates]=battleTankLayers(scene(turn.snapshot));
+        assert.equal(duplicates.length,0);
+        assert.deepEqual(hull.frame,assets.tank.frames[key].frame);
+        assert.deepEqual(gun.frame,secondary.frames[key]);
+        assert.deepEqual([gun.x,gun.y,gun.w,gun.h,gun.alpha],[hull.x,hull.y,hull.w,hull.h,hull.alpha]);
+        assert.notDeepEqual(gun.frame,hull.frame);
+        sourceRects.push(JSON.stringify(gun.frame));
+        if(index<fire.frames.length-1)p.advance(fire.durationsMs[index]);
+    }
+    assert.ok(new Set(sourceRects).size>1,'the main-cannon recoil poses need separate source layers');
+});
+
+test('the recovered gun fires from the atlas muzzle and reduced motion keeps a readable strike',()=>{
+    const f=fixture(), mounted=withRecoveredRoofGun(f);
+    const turn=f.command({type:'Attack',weapon:'secondary',targetId:f.target});
+    const shot=turn.events.find(e=>e.data.weapon==='secondary');
+    assert.ok(shot);assert.equal(shot.data.miss,false);
+    const muzzle=assets.tank.meta.battleSecondary.muzzle;
+    const playback=reducedMotion=>{
+        const p=new BattlePlayback();p.reducedMotion=reducedMotion;
+        p.observe(mounted,f.start.events);p.skip();p.observe(turn.snapshot,[shot]);p.advance(0);
+        assert.deepEqual(p.takeSounds(),['shot']);
+        return p;
+    };
+    const scene=p=>composeBattleScene(assets,turn.snapshot,p,1000,f.target);
+    const normal=playback(false), gentle=playback(true);
+    const glowTimes=[];
+    let warmTracer=false, gentleTracer=false;
+    for(let elapsed=5;elapsed<=245;elapsed+=5){
+        normal.advance(5);gentle.advance(5);
+        const actual=scene(normal), reduced=scene(gentle), [hull]=battleTankLayers(actual);
+        assert.equal(battleTankLayers(actual).length,2);
+        assert.equal(battleTankLayers(reduced).length,2);
+        const x=hull.x+muzzle.x*2, y=hull.y+muzzle.y*2;
+        for(const core of actual.over.filter(mark=>mark.color==='#fff2bf')){
+            assert.ok(Math.abs(core.x+core.w/2-x)<=6 && Math.abs(core.y+core.h/2-y)<=6,'flash must sit over the recovered barrel');
+            glowTimes.push(elapsed);
+        }
+        assert.ok(!reduced.over.some(mark=>mark.color==='#fff2bf'),'reduced motion has no flare');
+        warmTracer ||= actual.over.some(mark=>mark.color==='#ffe4a0' && mark.x<x && mark.x>x-140);
+        gentleTracer ||= reduced.over.some(mark=>mark.x<x && mark.x>x-140 && mark.alpha>0 && mark.alpha<1);
+    }
+    for(const [start,end] of [[85,125],[140,180],[195,235]]){
+        assert.ok(glowTimes.some(time=>time>=start && time<=end),'each round needs its own flash');
+    }
+    assert.ok(warmTracer,'short tracer must depart toward the target from the roof');
+    assert.ok(gentleTracer,'reduced motion keeps a dimmer tracer');
+    gentle.advance(75);
+    const impact=scene(gentle).over;
+    assert.ok(impact.length,'reduced motion keeps a stable impact cue');
+    gentle.advance(45);
+    assert.deepEqual(scene(gentle).over,impact);
 });
