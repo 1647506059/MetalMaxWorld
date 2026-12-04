@@ -60,7 +60,7 @@
     {
       "file": "tank-animations.json",
       "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json",
-      "sha256": "5d7a6ebd4ebefba1562e77df5ef48c3d3097b7ff5fb99fc1c495d26be4e75a96"
+      "sha256": "896bef6562c342ddd14bf279d11169e585cc16dd04e4648bb30ee044fc8a1cfa"
     },
     {
       "file": "monsters-atlas.png",

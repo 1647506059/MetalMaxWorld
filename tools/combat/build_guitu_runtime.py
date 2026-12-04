@@ -154,7 +154,6 @@ def generate():
         'meta': {
             'art': 'Guitu HD v03',
             'mapAnimationMode': 'source-frames',
-            'mapGroundedFrames': True,
             'battleContact': {'x':139,'y':167,'w':105,'nativeWidth':layout['size'][0],'nativeHeight':layout['size'][1]},
             'battleAssembly': assembly,
             'sourcePoses': poses,

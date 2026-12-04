@@ -99,17 +99,16 @@ test('the active Guitu HD map uses the approved four-direction atlas at its auth
     }
 });
 
-test('Guitu HD alternates its tread frames without moving the ground contact or shifting when parked',()=>{
+test('Guitu HD restores the original two-phase rise in all headings and settles when parked',()=>{
     const data=JSON.parse(fs.readFileSync(path.join(runtime,'tank-animations.json'),'utf8'));
-    assert.equal(data.meta.mapGroundedFrames,true);
     const unchanged=JSON.stringify(data);
     for(const heading of ['down','left','right','up']){
         const names=data.animations[heading+'.drive'].frames;
         const poses=[0,199,200,399,400].map(t=>tankMapPose(data,heading,t,true));
         assert.deepEqual(poses.map(p=>p.frame),[names[0],names[0],names[1],names[1],names[0]].map(n=>data.frames[n].frame));
-        assert.deepEqual(poses.map(p=>p.yOffset),[0,0,0,0,0]);
+        assert.deepEqual(poses.map(p=>p.yOffset),[0,0,-2,-2,0]);
         const parked=tankMapPose(data,heading,399,false);
-        assert.deepEqual(parked,poses[3]);
+        assert.deepEqual(parked,{ frame: poses[3].frame, yOffset: 0 });
         for(let i=0;i<20;i++)assert.deepEqual(tankMapPose(data,heading,399,false),parked,'waiting or foot movement cannot advance the frozen drive clock');
     }
     assert.equal(JSON.stringify(data),unchanged);

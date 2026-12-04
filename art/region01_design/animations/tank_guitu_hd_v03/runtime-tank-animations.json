@@ -2,7 +2,6 @@
   "meta": {
     "art": "Guitu HD v03",
     "mapAnimationMode": "source-frames",
-    "mapGroundedFrames": true,
     "battleContact": {
       "x": 139,
       "y": 167,
