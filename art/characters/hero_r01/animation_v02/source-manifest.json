@@ -1,6 +1,7 @@
 {
   "sourceFiles": {
     "hero-animation-sheet-imagegen-v02.png": "9c144e775c33201968302e56377a49e2b4e1fbd548edda0ac7397aa9bd3958df",
+    "right-walk-arm-swing-imagegen.png": "46e75ee64057cabbe18ea534d50d3368b4f6e0f66f8940ec58ae2200381d8d52",
     "west-passing-reference.png": "a9a867d1bc126be68a3069e386c24ce4848959037d35be35cc776b619a0e25d1",
     "west-passing-repair-imagegen.png": "1e4a693d68fb351d26d7bd61dd2f3300b8e5c16142ea5e7f396977637e617c0d"
   },
@@ -10,6 +11,7 @@
     "alpha >=200 threshold, largest connected character component extraction",
     "fit visible figure to 29px high inside 32px canvas, foot baseline at32",
     "nearest-neighbor downsampling and shared 28-color palette",
+    "composite the four right-walk sleeve and hand poses onto the original head and foot anchors",
     "exact 2x nearest-neighbor runtime copies, untrimmed frame atlas packing"
   ]
 }

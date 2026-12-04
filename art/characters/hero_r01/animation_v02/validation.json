@@ -12,6 +12,12 @@
   ],
   "binaryAlpha": true,
   "footBaseline": 32,
+  "rightWalkHandCentersX": [
+    18.62,
+    14.83,
+    9.89,
+    17.3
+  ],
   "clips": [
     {
       "clip": "down.walk",
