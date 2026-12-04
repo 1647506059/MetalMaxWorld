@@ -16,7 +16,7 @@ const color = (hex: string, alpha = 1): Color => new Color(parseInt(hex.slice(1,
 /** Cocos host for a shared battlefield and presentation-only action queue. */
 @ccclass('R01BattlePresenter')
 export class BattlePresenter extends Component {
-    private app!: Pick<GameApplication, 'send' | 'subscribeUpdates'>;
+    private app!: Pick<GameApplication, 'send' | 'sendWhenReady' | 'subscribeUpdates'>;
     private frame?: GameUpdate;
     private assets!: V1Resources;
     private root!: Node;
@@ -46,9 +46,10 @@ export class BattlePresenter extends Component {
     private error = '';
     private playback = new BattlePlayback();
     private showingEncounter = false;
+    private returningBattle = false;
     private audio: AudioSource | null = null;
 
-    bind(app: Pick<GameApplication, 'send' | 'subscribeUpdates'>, assets: V1Resources): void {
+    bind(app: Pick<GameApplication, 'send' | 'sendWhenReady' | 'subscribeUpdates'>, assets: V1Resources): void {
         this.clearView(); this.app = app; this.assets = assets;
         this.root = this.nodeAt(this.node, 'BattleOverlay', 0, 0, 1280, 720);
         this.root.addComponent(BlockInputEvents);
@@ -153,8 +154,22 @@ export class BattlePresenter extends Component {
     }
     private finishBattle(): void {
         const battle = this.frame?.snapshot.battle;
-        if (!battle || battle.phase !== 'result' || this.playback.busy) return;
-        const result = this.app.send({ type: 'FinishBattle', battleId: battle.id });
+        if (!battle || battle.phase !== 'result' || this.playback.busy || this.returningBattle) return;
+        const command = { type: 'FinishBattle', battleId: battle.id } as const;
+        const result = this.app.send(command);
+        if (result.retry === 'world-chunk-loading') {
+            const root = this.root;
+            const active = () => this.root === root && root.isValid;
+            this.returningBattle = true;
+            this.project();
+            void this.app.sendWhenReady(command, () => active() && this.frame?.snapshot.battle?.id === battle.id).then(outcome => {
+                if (!active()) return;
+                this.returningBattle = false;
+                this.error = outcome.ok ? '' : outcome.error || '返回地图失败';
+                this.project();
+            });
+            return;
+        }
         this.error = result.ok ? '' : result.error || '返回地图失败'; this.project();
     }
     update(dt: number): void {
@@ -193,12 +208,12 @@ export class BattlePresenter extends Component {
             }
         }
         const busy = this.playback.busy, ready = battle.phase === 'command' && !busy;
-        this.finish.active = battle.phase === 'result' && !busy;
+        this.finish.active = battle.phase === 'result' && !busy && !this.returningBattle;
         const units = s.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy').map(e => e.components.battleUnit!);
         if (!units.some(u => u.unitId === this.target && u.hp > 0)) this.target = '';
         const region = this.assets.battle?.backgrounds[battleRegion(battle.backgroundKey)]?.name || '锈河地区';
         this.title.string = busy ? `${region} · 第 ${Math.max(1, battle.round)} 回合 · 演出中` : battle.phase === 'command' ? `${region} · 第 ${battle.round + 1} 回合 · 选择行动` : ({ victory: '战斗胜利', defeat: '战斗失败', fled: '成功脱离' }[battle.outcome!] || '');
-        this.caption.string = this.error || (busy ? '行动演出中　空格跳过' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择敌人，或按数字键指定目标。' : '点击指令或按数字 1–6　回车选第一项　Esc 返回' : battle.outcome === 'victory' ? `奖励已结算，${this.playback.returnSeconds}秒后返回地图，也可按回车立即返回。` : '战斗已结算，按回车返回地图。');
+        this.caption.string = this.returningBattle ? '正在准备返回地图…' : this.error || (busy ? '行动演出中　空格跳过' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择敌人，或按数字键指定目标。' : '点击指令或按数字 1–6　回车选第一项　Esc 返回' : battle.outcome === 'victory' ? `奖励已结算，${this.playback.returnSeconds}秒后返回地图，也可按回车立即返回。` : '战斗已结算，按回车返回地图。');
         const draw = composeBattleScene(this.assets, s, this.playback, this.clock, this.target);
         const background = draw.sprites.find(sprite => sprite.texture === 'battle-backgrounds'); this.background.active = !!background;
         if (background) this.setFrame(this.background, background.texture, background.frame);
@@ -244,7 +259,7 @@ export class BattlePresenter extends Component {
         this.off?.(); this.off = null; this.frame = undefined; this.audio?.stop(); this.audio = null;
         if (this.root?.isValid) { this.root.active = false; this.root.destroy(); }
         this.frames.forEach(f => f.destroy()); this.frames.clear(); this.sprites = []; this.texts = []; this.targets = []; this.controls = []; this.available = [];
-        this.playback = new BattlePlayback(); this.showingEncounter = false; this.target = ''; this.error = '';
+        this.playback = new BattlePlayback(); this.showingEncounter = false; this.returningBattle = false; this.target = ''; this.error = '';
         this.menu = new BattleMenu(); this.menuIds = [];
     }
     onDestroy(): void { this.clearView(); }

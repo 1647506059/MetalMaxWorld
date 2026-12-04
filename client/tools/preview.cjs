@@ -24,10 +24,12 @@ const routes = {
     '/units.png': ['image/png', fs.readFileSync(path.join(root, 'assets/resources/maps/units-placeholder.png'))],
     '/health': ['application/json', JSON.stringify({ status: 'ready', adapter: 'browser', cocosVerified: false })],
 };
+let worldChunkManifest;
 if (firstPlayable) {
     routes['/game'] = routes['/'];
     routes['/preview'] = ['text/html; charset=utf-8', fs.readFileSync(path.join(__dirname, 'preview/device.html'))];
     const assets = path.join(root, 'assets/resources/gameplay/v1');
+    worldChunkManifest = JSON.parse(fs.readFileSync(path.join(assets, 'world-chunks.json'), 'utf8'));
     for (const role of ['merchant','guard','assistant']) for (const frame of [0,1]) {
         const file = path.join(root, 'assets/resources/characters/animation_delivery_v02',role,'frames/native','down.idle.'+frame+'.png');
         routes['/v1/npc-'+role+frame+'.png'] = ['image/png',fs.readFileSync(file)];
@@ -42,7 +44,21 @@ if (firstPlayable) {
 }
 const port = Number(process.env.MMW_PREVIEW_PORT || (firstPlayable ? 4210 : 4173));
 const server = http.createServer((req, res) => {
-    const route = routes[req.url?.split('?')[0]];
+    const pathname = req.url?.split('?')[0];
+    const chunkRequest = firstPlayable && pathname?.match(/^\/v1\/world-chunks\/(chunk_-?\d+_-?\d+)\.json$/);
+    if (chunkRequest) {
+        const fileName = chunkRequest[1], match = fileName.match(/^chunk_(-?\d+)_(-?\d+)$/);
+        const key = `${Number(match[1])},${Number(match[2])}`;
+        const resource = worldChunkManifest.chunks?.[key];
+        if (resource !== `world-chunks/${fileName}`) { res.writeHead(404); res.end('Not found'); return; }
+        const file = path.join(root, 'assets/resources/gameplay/v1', resource + '.json');
+        fs.readFile(file, (error, bytes) => {
+            if (error) { res.writeHead(error.code === 'ENOENT' ? 404 : 500); res.end('Not found'); return; }
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(bytes);
+        });
+        return;
+    }
+    const route = routes[pathname];
     if (!route) { res.writeHead(404); res.end('Not found'); return; }
     res.writeHead(200, { 'Content-Type': route[0], 'Cache-Control': 'no-store' }); res.end(route[1]);
 });

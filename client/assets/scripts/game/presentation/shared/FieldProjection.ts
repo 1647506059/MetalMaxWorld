@@ -22,7 +22,7 @@ export function fieldTile(view: MapView, layer: MapView['layers'][number], map: 
     const index = gy * view.width + gx;
     const pickupFlag = layer.name === 'Decor' && view.pickupDecorFlags?.[index];
     if (pickupFlag && flags[pickupFlag]) return 0;
-    return view.atlas === 'world' && worldTiles ? worldTiles.tileAt(layer.name, x, y) : layer.data[index];
+    return view.atlas === 'world' && worldTiles ? worldTiles.tileAt(layer.name, x, y) : layer.data[index] ?? 0;
 }
 
 type FieldObject = ReadonlyData<MapObject>;

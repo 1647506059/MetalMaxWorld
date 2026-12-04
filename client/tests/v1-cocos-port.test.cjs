@@ -50,14 +50,22 @@ test('first playable scene binding errors propagate and leases can still be rele
 test('first playable resource loader uses nearest filtering and releases all acquired leases on failure or disposal',async()=>{
     const imageKeys=['speaker-father','object-family-toolbag'];
     const maps={town:{objects:[{imageKey:imageKeys[0]},{title:'父亲修理铺'}]},lab:{objects:[{imageKey:imageKeys[1]},{imageKey:imageKeys[0]}]}};
+    const manifest = {worldId:'r01_world',size:32,tileSize:32,chunks:{'0,0':'world-chunks/chunk_0_0','1,0':'world-chunks/chunk_1_0'}};
+    const manifestPath = 'gameplay/v1/world-chunks';
     for(const fail of ['', 'world-chunks', 'hero-animations','tank-battle-atlas/texture','object-family-toolbag/texture']){
-        const state={assets:[],filters:0,signPaths:[]};class JsonAsset{}class Texture2D{}Texture2D.Filter={NEAREST:0};
+        const state={assets:[],filters:0,signPaths:[],chunkPaths:[],pendingChunk:undefined};class JsonAsset{}class Texture2D{}Texture2D.Filter={NEAREST:0};
         const cc={JsonAsset,Texture2D,resources:{load(key,type,cb){
             if(fail&&key.endsWith(fail)){cb(Error('load failure'));return;}
             if(key.startsWith('gameplay/interaction/'))state.signPaths.push(key);
-            const json=key.endsWith('/region01')?{maps}:{id:key};
+            const json=key.endsWith('/region01')?{maps}:key===manifestPath?manifest:{id:key};
             const asset={refs:0,json,addRef(){this.refs++;},decRef(){this.refs--;},setFilters(a,b){assert.equal(a,0);assert.equal(b,0);state.filters++;}};
-            state.assets.push(asset);cb(null,asset);
+            state.assets.push(asset);
+            if (key.startsWith(manifestPath + '/')) {
+                assert.equal(type, JsonAsset);
+                state.chunkPaths.push(key);
+                if (key.endsWith('/chunk_1_0')) { state.pendingChunk = () => cb(null,asset); return; }
+            }
+            cb(null,asset);
         }}};
         const {loadV1Resources}=load('infrastructure/cocos/V1Resources.ts',{'cc':cc,
             '../../presentation/shared/FieldArt':{fieldSign:(_map,object)=>object}});
@@ -66,9 +74,21 @@ test('first playable resource loader uses nearest filtering and releases all acq
             const resources=await loadV1Resources();
             assert.deepEqual(state.signPaths,imageKeys.map(key=>'gameplay/interaction/'+key+'/texture'));
             assert.equal(state.filters,17);assert.equal(state.assets.length,23);
-            assert.deepEqual(resources.worldChunks, {id:'gameplay/v1/world-chunks'});
+            assert.equal(resources.worldChunks.manifest, manifest);
+            assert.deepEqual(state.chunkPaths, [], 'asset initialization reads only the manifest');
+            await assert.rejects(resources.worldChunks.load('toString'),/区块资源无法读取/);
+            const chunkPath = 'gameplay/v1/world-chunks/chunk_0_0';
+            const first = await resources.worldChunks.load('0,0');
+            assert.deepEqual(state.chunkPaths, [chunkPath]);
+            assert.deepEqual(first.chunk, {id:chunkPath});
+            assert.equal(state.assets.at(-1).refs, 1);
+            first.release(); first.release();
+            assert.equal(state.assets.at(-1).refs, 0, 'independent chunk is released before other assets');
             assert.ok(imageKeys.every(key=>resources.textures[key]?.refs===1));
+            const pending = resources.worldChunks.load('1,0');
             resources.dispose();resources.dispose();
+            state.pendingChunk();
+            await assert.rejects(pending, /区块资源已关闭/);
         }
         assert.ok(state.assets.every(a=>a.refs===0));
     }

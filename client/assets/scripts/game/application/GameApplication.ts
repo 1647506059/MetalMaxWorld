@@ -1,14 +1,16 @@
 import type { MapObject, MapRegistry } from '../content/definitions/MapDefinition';
-import type { WorldChunkPack } from '../content/world/WorldGrid';
 import type { WorldTiles } from '../simulation/WorldStreaming';
 import { GameWorld } from '../simulation/GameWorld';
-import type { CommandResult, DomainEvent, PlayerCommand, Snapshot } from '../simulation/contracts/Contracts';
+import { HERO } from '../simulation/contracts/Contracts';
+import type { CommandResult, DomainEvent, PlayerCommand, Position, Snapshot } from '../simulation/contracts/Contracts';
 import type { NearbyObject } from '../simulation/ecs/MapEntities';
 import type { ReadonlyData } from '../simulation/ecs/World';
 import { copy, freeze } from '../simulation/ecs/World';
 import { SceneCoordinator } from './SceneCoordinator';
 import type { ScenePassage } from './SceneCoordinator';
 import type { ScenePort } from './ports/ScenePort';
+import { WorldChunkResidency } from './WorldChunkResidency';
+import type { WorldChunkFiles } from './WorldChunkResidency';
 
 export type GameSceneState = ReadonlyData<{
     busy: boolean;
@@ -35,6 +37,7 @@ const NO_EVENTS: ReadonlyData<DomainEvent[]> = Object.freeze([]);
 
 export class GameApplication {
     private readonly world: GameWorld;
+    private readonly residency?: WorldChunkResidency;
     readonly scenes: SceneCoordinator;
     private update: GameUpdate;
     private readonly listeners = new Set<Subscription>();
@@ -43,16 +46,20 @@ export class GameApplication {
     private started = false;
     private disposed = false;
 
-    constructor(maps: MapRegistry, port: ScenePort, seed = 0x524f31, restored?: unknown, timeoutMs = 15000, worldChunks?: WorldChunkPack) {
+    constructor(maps: MapRegistry, port: ScenePort, seed = 0x524f31, restored?: unknown, timeoutMs = 15000, worldChunks?: WorldChunkFiles) {
         maps = freeze(copy(maps)) as MapRegistry;
-        this.world = restored === undefined ? new GameWorld(maps, seed, worldChunks) : GameWorld.restore(maps, restored, worldChunks);
-        this.scenes = new SceneCoordinator(this.world, maps, port, result => this.publish('scene', result), timeoutMs);
+        const residency = worldChunks ? new WorldChunkResidency(worldChunks, timeoutMs) : undefined;
+        this.residency = residency;
+        this.world = restored === undefined ? new GameWorld(maps, seed, residency) : GameWorld.restore(maps, restored, residency);
+        this.scenes = new SceneCoordinator(this.world, maps, port, result => this.publish('scene', result), timeoutMs,
+            residency ? position => residency.prepare(position) : undefined);
         this.update = Object.freeze({ kind: 'initial', snapshot: this.world.snapshot(), events: NO_EVENTS,
             scene: this.sceneState(), ...this.fieldState() });
     }
     get snapshot(): ReadonlyData<Snapshot> { return this.update.snapshot; }
     get currentUpdate(): GameUpdate { return this.update; }
     get listenerCount(): number { return this.listeners.size; }
+    worldChunkDiagnostics(): ReturnType<WorldChunkResidency['diagnostics']> | undefined { return this.residency?.diagnostics(); }
 
     /** The first update contains the current state and no previously delivered events. */
     subscribeUpdates(observer: UpdateObserver): () => void {
@@ -76,9 +83,14 @@ export class GameApplication {
     }
     private publish(kind: 'command' | 'scene', result?: CommandResult): void {
         if (this.disposed) return;
-        this.update = Object.freeze({ ...this.update, kind, snapshot: result?.snapshot ?? this.snapshot,
+        const snapshot = result?.snapshot ?? this.snapshot;
+        if ((result?.ok && !snapshot.pending) || (kind === 'scene' && !this.scenes.busy)) {
+            const position = snapshot.ecs.entities.find(entity => entity.components.identity?.persistentId === HERO)?.components.position;
+            this.residency?.follow(this.world.worldTiles() ? position : undefined);
+        }
+        this.update = Object.freeze({ ...this.update, kind, snapshot,
             events: result?.events ?? NO_EVENTS, scene: kind === 'scene' ? this.sceneState() : this.update.scene,
-            ...(result?.ok ? this.fieldState() : {}) });
+            ...(result?.ok || kind === 'scene' ? this.fieldState() : {}) });
         this.enqueue(this.update, [...this.listeners]);
     }
     private enqueue(update: GameUpdate, listeners: Subscription[]): void {
@@ -114,11 +126,49 @@ export class GameApplication {
             return { ok: false, error: 'Application is not ready', events: NO_EVENTS, snapshot: this.snapshot };
         // Runtime allow-list: external UI cannot forge internal commit/abort commands.
         if (!['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'BattleAction', 'FinishBattle', 'Equipment', 'Shop', 'UseSupply'].includes(command?.type)) return { ok: false, error: 'Not a player command', events: NO_EVENTS, snapshot: this.snapshot };
+        if (this.residency) {
+            try {
+                const target = this.world.chunkDestination(command);
+                if (target && !this.residency.ready(target)) return this.waitForChunks(target);
+            } catch (error) { return this.chunkFailure(error); }
+        }
         const result = this.world.dispatch(this.snapshot.commandSequence + 1, command);
         this.publish('command', result);
         if (result.snapshot.pending) void this.completeSceneTransition();
         return result;
     }
+    private chunkFailure(error: unknown): CommandResult {
+        return { ok: false, error: '区块加载失败：' + (error instanceof Error ? error.message : String(error)),
+            events: NO_EVENTS, snapshot: this.snapshot };
+    }
+
+    private waitForChunks(target: Position): CommandResult {
+        const residency = this.residency!;
+        const failure = residency.errorAt(target);
+        void residency.prepare(target).catch(() => {});
+        if (failure) return this.chunkFailure(failure);
+        return { ok: false, error: '区块加载中…', retry: 'world-chunk-loading', events: NO_EVENTS, snapshot: this.snapshot };
+    }
+
+    /** Scripted controls may wait for the boundary; normal input remains a synchronous command. */
+    async sendWhenReady(command: PlayerCommand, shouldContinue: () => boolean = () => true): Promise<CommandResult> {
+        const cancelled = (): CommandResult => ({ ok: false, error: '命令已取消。', events: NO_EVENTS, snapshot: this.snapshot });
+        if (!shouldContinue() || this.disposed) return cancelled();
+        const sequence = this.snapshot.commandSequence;
+        const result = this.send(command);
+        if (result.retry !== 'world-chunk-loading') return result;
+        try {
+            const target = this.world.chunkDestination(command);
+            if (!target) return cancelled();
+            await this.residency!.prepare(target);
+        } catch (error) {
+            return shouldContinue() && !this.disposed && this.snapshot.commandSequence === sequence
+                ? this.chunkFailure(error) : cancelled();
+        }
+        if (!shouldContinue() || this.disposed || this.snapshot.commandSequence !== sequence) return cancelled();
+        return this.send(command);
+    }
+
     save(): ReadonlyData<Snapshot> {
         if (!this.started || this.update.scene.busy || this.update.scene.blocked || this.snapshot.pending || this.snapshot.battle) throw new Error('Save requires stable exploration');
         return this.snapshot;
@@ -128,6 +178,9 @@ export class GameApplication {
         this.disposed = true;
         this.listeners.clear();
         this.scenes.dispose();
-        this.update = Object.freeze({ ...this.update, kind: 'scene', scene: this.sceneState(), events: NO_EVENTS });
+        this.world.deactivateWorldWindow();
+        this.residency?.dispose();
+        this.update = Object.freeze({ ...this.update, kind: 'scene', scene: this.sceneState(), events: NO_EVENTS,
+            ...this.fieldState() });
     }
 }

@@ -1,7 +1,7 @@
 import { passable } from '../../content/definitions/MapDefinition';
 import type { MapDefinition } from '../../content/definitions/MapDefinition';
 import { HERO } from '../contracts/Contracts';
-import type { Components } from '../contracts/Contracts';
+import type { Components, Position } from '../contracts/Contracts';
 import { requireEntity } from '../ecs/EntityQueries';
 import type { World } from '../ecs/World';
 import { finishBattle } from './BattleSystem';
@@ -9,9 +9,20 @@ import type { Emit, GameState } from './BattleSystem';
 import { FIRST_BOSS, recoverFirstBattleEvidence } from './ChapterSystem';
 import { relocateDriver } from './TravelSystem';
 
+export function battleRecoveryDestination(ecs: World<Components>, state: GameState, map: MapDefinition): Position | undefined {
+    const battle = state.battle;
+    if (battle?.outcome !== 'defeat') return;
+    const hero = requireEntity(ecs, HERO, 'driver', 'battleCrew');
+    const mode = ecs.get(hero, 'battleCrew').checkpoint ? 'drive' : ecs.get(hero, 'driver').mode;
+    const spawnKey = battle.sourceObjectId === FIRST_BOSS ? 'from_lab' : state.flags.R01_HOME ? 'from_town' : 'from_factory';
+    const spawn = map.spawns[spawnKey] || Object.values(map.spawns).find(point => passable(map, point, mode))!;
+    return { ...spawn, mapId: battle.mapId };
+}
+
 export function completeBattle(ecs: World<Components>, state: GameState, map: MapDefinition, emit: Emit): void {
     const battle = state.battle!;
-    if (battle.outcome === 'defeat') {
+    const destination = battleRecoveryDestination(ecs, state, map);
+    if (destination) {
         const hero = requireEntity(ecs, HERO, 'actor', 'driver', 'position', 'battleCrew');
         const { vehicleEntity, inventoryEntity, checkpoint } = ecs.get(hero, 'battleCrew');
         const driver = ecs.get(hero, 'driver');
@@ -29,10 +40,7 @@ export function completeBattle(ecs: World<Components>, state: GameState, map: Ma
             }
         }
         ecs.flush();
-        const mode = checkpoint ? 'drive' : driver.mode;
-        const spawnKey = battle.sourceObjectId === FIRST_BOSS ? 'from_lab' : state.flags.R01_HOME ? 'from_town' : 'from_factory';
-        const spawn = map.spawns[spawnKey] || Object.values(map.spawns).find(point => passable(map, point, mode))!;
-        relocateDriver(ecs, HERO, { ...spawn, mapId: battle.mapId });
+        relocateDriver(ecs, HERO, destination);
     }
     const firstBattle = battle.sourceObjectId === FIRST_BOSS;
     if (firstBattle && battle.outcome === 'victory') recoverFirstBattleEvidence(ecs, state);

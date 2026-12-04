@@ -1,12 +1,13 @@
 import { GameApplication } from '../../application/GameApplication';
 import type { GameUpdate } from '../../application/GameApplication';
+import type { WorldChunkFiles } from '../../application/WorldChunkResidency';
 import { discardObsoleteChapterSaves } from '../../application/FirstChapterSave';
 import { findRoute, heldTravelDirection } from '../../application/Navigation';
 import { BrowserScenePort } from '../../infrastructure/browser/BrowserScenePort';
 import { portalAt } from '../../content/definitions/MapDefinition';
 import type { Facing, Point } from '../../content/definitions/MapDefinition';
 import type { V1Content } from '../../content/definitions/V1Content';
-import type { WorldChunkPack } from '../../content/world/WorldGrid';
+import type { PlayableWorldChunk, WorldChunkManifest } from '../../content/world/WorldGrid';
 import type { InteractionPresentation, PlayerCommand, Snapshot } from '../../simulation/contracts/Contracts';
 import type { BattleAction } from '../../simulation/contracts/BattleContracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
@@ -55,18 +56,27 @@ function frame(data: Animations, clipName: string, time: number): { frame: Rect;
 /** Real GameApplication state rendered through Canvas/DOM. No gameplay state is owned here. */
 export async function startFirstPlayablePreview(): Promise<void> {
     const $ = (id: string): HTMLElement => document.getElementById(id)!;
-    const json = async <T>(name: string): Promise<T> => {
-        const response = await fetch(`/v1/${name}.json`); if (!response.ok) throw new Error(`加载失败：${name}`); return response.json() as Promise<T>;
+    const json = async <T>(name: string, options?: RequestInit): Promise<T> => {
+        const response = await fetch(`/v1/${name}.json`, options); if (!response.ok) throw new Error(`加载失败：${name}`); return response.json() as Promise<T>;
     };
     const image = (name: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
         const value = new Image(); value.onload = () => resolve(value); value.onerror = () => reject(new Error(`图像加载失败：${name}`)); value.src = `/v1/${name}.png`;
     });
     try {
-        const [content, worldChunks, heroData, tankData, monsterData, worldAtlas, townAtlas, interiorAtlas, heroAtlas, tankMap, tankBattle, monsterAtlas, battleData, battleBackgrounds, battleEffects] = await Promise.all([
-            json<V1Content>('region01'), json<WorldChunkPack>('world-chunks'), json<Animations>('hero-animations'), json<Animations>('tank-animations'), json<Monsters>('monsters-animations'),
+        const [content, worldChunkManifest, heroData, tankData, monsterData, worldAtlas, townAtlas, interiorAtlas, heroAtlas, tankMap, tankBattle, monsterAtlas, battleData, battleBackgrounds, battleEffects] = await Promise.all([
+            json<V1Content>('region01'), json<WorldChunkManifest>('world-chunks'), json<Animations>('hero-animations'), json<Animations>('tank-animations'), json<Monsters>('monsters-animations'),
             image('world-atlas'), image('town-atlas'), image('interior-atlas'), image('hero-atlas'), image('tank-map-atlas'), image('tank-battle-atlas'), image('monsters-atlas'),
             json<BattleVisualData>('battle-data'), image('battle-backgrounds'), image('battle-effects'),
         ]);
+        const worldChunks: WorldChunkFiles = {
+            manifest: worldChunkManifest,
+            async load(key) {
+                const entries = worldChunkManifest.chunks;
+                const path = Object.prototype.hasOwnProperty.call(entries, key) ? entries[key] : undefined;
+                if (!path) throw new Error('区块资源无法读取：' + key);
+                return { chunk: await json<PlayableWorldChunk>(path, { cache: 'no-store' }), release() {} };
+            },
+        };
         const signImageKeys = new Set<string>();
         for (const map of Object.values(content.maps)) for (const object of map.objects) {
             const { imageKey } = fieldSign(map, object);
@@ -112,6 +122,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
         if (mapStage && ObserveResize) new ObserveResize(entries => measureMap(entries[0]?.contentRect)).observe(mapStage);
         const battleCanvas = $('battle-canvas') as HTMLCanvasElement, battleContext = battleCanvas.getContext('2d')!;
         let app: GameApplication, off: (() => void) | undefined, instance = '', selectedTarget = '';
+        let loadingSave = false, waitingForChunk = false, returningBattle = false;
         let movedAt = -10000, movedMode = '', attackedAt = -10000, generation = 0, autoBattle = false;
         let trackClock = 0, walkClock = 0, mapDrawAt = performance.now();
         let movement = new MapMovement(), terrain = new FieldTerrain(), latestUpdate: GameUpdate;
@@ -133,7 +144,11 @@ export async function startFirstPlayablePreview(): Promise<void> {
         let continuous = false;
         function releaseDirection(id: string): void {
             held = held.filter(input => input.id !== id);
-            if (!held.length) { heldSeconds = 0; if (continuous) movedAt = -10000; }
+            if (!held.length) {
+                heldSeconds = 0;
+                setChunkWaiting(false);
+                if (continuous) movedAt = -10000;
+            }
         }
         function holdDirection(id: string, direction: Facing): void {
             held = held.filter(input => input.id !== id);
@@ -239,6 +254,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
         function setField(id: string | null): void {
             fieldId = id; fieldPage = fieldCursor = 0;
             held = []; heldSeconds = 0;
+            setChunkWaiting(false);
         }
         function manualInput(): void {
             cancelBattleDemo = true; generation++;
@@ -248,18 +264,49 @@ export async function startFirstPlayablePreview(): Promise<void> {
             releaseLift?.(); releaseLift = undefined;
             document.body.dataset.lift = '';
         }
+        function updateLoading(): void {
+            const { scene } = latestUpdate;
+            const passage = scene.passage?.phase || '';
+            const liftStatus = liftDirection === 'down' ? '升降台下行…' : '升降台上行…';
+            $('loading').textContent = loadingSave ? '正在读取存档…'
+                : lift ? liftStatus : scene.busy && (!passage || passage === 'loading') ? '场景加载中…'
+                : waitingForChunk ? '区块加载中…' : scene.lastError;
+        }
+        function setChunkWaiting(waiting: boolean): void {
+            if (waitingForChunk === waiting) return;
+            waitingForChunk = waiting;
+            updateLoading();
+        }
         const send = (command: PlayerCommand): void => {
-            if (lift) return;
-            const result = app.send(command); if (!result.ok) message(result.error || '命令失败');
+            if (lift || loadingSave) return;
+            const result = app.send(command);
+            setChunkWaiting(result.retry === 'world-chunk-loading');
+            if (!result.ok && !result.retry) message(result.error || '命令失败');
         };
         function battleAction(action: BattleAction): void {
+            if (loadingSave) return;
             const battle = latestUpdate.snapshot.battle; if (!battle || playback.busy) return;
             const result = app.send({ type: 'BattleAction', battleId: battle.id, action });
             if (!result.ok) message(result.error || '战斗命令失败');
         }
         function finishBattle(): void {
+            if (loadingSave || returningBattle) return;
             const battle = latestUpdate.snapshot.battle;
-            if (battle?.phase === 'result' && !playback.busy) send({ type: 'FinishBattle', battleId: battle.id });
+            if (battle?.phase !== 'result' || playback.busy) return;
+            const command = { type: 'FinishBattle', battleId: battle.id } as const;
+            const activeApp = app;
+            const result = activeApp.send(command);
+            if (result.retry === 'world-chunk-loading') {
+                returningBattle = true;
+                project(latestUpdate.snapshot);
+                void activeApp.sendWhenReady(command, () => app === activeApp && !loadingSave && latestUpdate.snapshot.battle?.id === battle.id).then(outcome => {
+                    if (app !== activeApp) return;
+                    returningBattle = false;
+                    if (loadingSave) return;
+                    if (!outcome.ok) message(outcome.error || '返回地图失败');
+                    project(latestUpdate.snapshot);
+                });
+            } else if (!result.ok) message(result.error || '返回地图失败');
         }
         function choose(id: string): void {
             battleCursor = 0;
@@ -317,23 +364,22 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (fieldId !== null) drawFieldMenu(snapshot);
             const passage = latestUpdate.scene.passage?.phase || '';
             document.body.dataset.passage = passage;
-            const liftStatus = liftDirection === 'down' ? '升降台下行…' : '升降台上行…';
-            $('loading').textContent = lift ? liftStatus : latestUpdate.scene.busy && (!passage || passage === 'loading') ? '场景加载中…' : latestUpdate.scene.lastError;
+            updateLoading();
             const encounter = !!battle && playback.encounterActive;
             $('exploration').hidden = !!battle && !encounter; $('battle').hidden = !battle || encounter;
             $('encounter-flash').hidden = !encounter;
             document.body.dataset.encounter = String(encounter);
             document.body.dataset.mode = battle ? 'battle' : 'exploration'; document.body.dataset.map = snapshot.map.mapId;
-            $('save').toggleAttribute('disabled', !!lift || !!battle || latestUpdate.scene.busy);
-            $('load').toggleAttribute('disabled', !!lift);
+            $('save').toggleAttribute('disabled', loadingSave || !!lift || !!battle || latestUpdate.scene.busy);
+            $('load').toggleAttribute('disabled', loadingSave || !!lift || latestUpdate.scene.busy);
             if (!battle) return;
             menu.observe(snapshot);
             const busy = playback.busy;
             document.body.dataset.presenting = String(busy);
             $('battle-heading').textContent = busy ? `第 ${Math.max(1, battle.round)} 回合 · 演出中` : battle.phase === 'result' ? ({ victory: '战斗胜利', defeat: '战斗失败', fled: '成功脱离' }[battle.outcome!] || '') : `第 ${battle.round + 1} 回合 · 选择行动`;
-            $('battle-caption').textContent = busy ? playback.intro > 0 ? '战车驶入战场…' : '行动演出中…' : battle.phase === 'command' ? menu.page === 'targets' ? '选择左侧目标，或直接点击要攻击的敌人。' : '选择战斗指令。' : battle.outcome === 'victory' ? `奖励已结算，${playback.returnSeconds}秒后返回大地图，也可立即返回。` : '确认结算，继续探索。';
+            $('battle-caption').textContent = returningBattle ? '正在准备返回地图…' : busy ? playback.intro > 0 ? '战车驶入战场…' : '行动演出中…' : battle.phase === 'command' ? menu.page === 'targets' ? '选择左侧目标，或直接点击要攻击的敌人。' : '选择战斗指令。' : battle.outcome === 'victory' ? `奖励已结算，${playback.returnSeconds}秒后返回大地图，也可立即返回。` : '确认结算，继续探索。';
             $('battle-region').textContent = battleData.backgrounds[battleRegion(battle.backgroundKey)].name;
-            $('battle-actions').hidden = battle.phase !== 'command' && !busy; $('finish').hidden = battle.phase !== 'result' || busy;
+            $('battle-actions').hidden = battle.phase !== 'command' && !busy; $('finish').hidden = battle.phase !== 'result' || busy || returningBattle;
             const alive = snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy' && e.components.battleUnit.hp > 0);
             if (!alive.some(e => e.components.battleUnit!.unitId === selectedTarget)) selectedTarget = '';
             $('battle-log').textContent = battleLog(snapshot, playback, selectedTarget);
@@ -358,18 +404,20 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 if (entry) $(id).textContent = entry.label;
             }
         }
-        function attach(restored?: unknown): void {
-            if (restored !== undefined) { const probe = new GameApplication(content.maps, port, 123, restored, undefined, worldChunks); probe.dispose(); }
+        function createApplication(restored?: unknown): GameApplication {
+            return new GameApplication(content.maps, port, 0x524f31, restored, undefined, worldChunks);
+        }
+        function attach(candidate: GameApplication): void {
             closeInteraction(false);
             clearLift();
-            generation++; setField(null); battleCursor = 0; autoBattle = false; movedAt = attackedAt = -10000; off?.(); app?.dispose();
+            generation++; setField(null); battleCursor = 0; autoBattle = false; returningBattle = false; movedAt = attackedAt = -10000; off?.(); app?.dispose();
             trackClock = walkClock = 0; mapDrawAt = performance.now();
             movement = new MapMovement();
             terrain = new FieldTerrain();
             factoryPower = new FactoryFieldPower();
             playback = new BattlePlayback(); battleDrawAt = performance.now(); presentationStamp = '';
             menu = new BattleMenu();
-            app = new GameApplication(content.maps, port, 0x524f31, restored, undefined, worldChunks);
+            app = candidate;
             off = app.subscribeUpdates(update => {
                 latestUpdate = update;
                 const { snapshot, events } = update;
@@ -415,11 +463,29 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 const step = events.length === 1 && events[0].type === 'PositionAdvanced' ? events[0] : undefined;
                 if (!step || interaction !== previousInteraction || step.data.entered || step.data.tileCompleted || step.data.turned) project(snapshot);
             });
-            void app.start().then(async ready => {
-                if (!ready || !requestedBattleDemo) return;
-                requestedBattleDemo = false;
-                await approachFirstBattle();
-            }).catch(error => message(String(error)));
+        }
+        async function loadSave(): Promise<void> {
+            if (loadingSave || lift || latestUpdate.scene.busy) return;
+            manualInput();
+            let candidate: GameApplication | undefined;
+            try {
+                const data = JSON.parse(localStorage.getItem(SAVE_SLOT) || 'null');
+                if (!data) throw new Error('没有存档');
+                candidate = createApplication(data);
+                loadingSave = true;
+                project(latestUpdate.snapshot);
+                if (!await candidate.start()) throw new Error(candidate.currentUpdate.scene.lastError || '存档场景加载失败');
+                loadingSave = false;
+                attach(candidate);
+                candidate = undefined;
+                message('已读取探索进度。');
+            } catch (error) {
+                candidate?.dispose();
+                message('读档失败，当前进度保留：' + String(error));
+            } finally {
+                loadingSave = false;
+                project(latestUpdate.snapshot);
+            }
         }
         function drawMap(time: number, liftFrame?: ReturnType<typeof sampleLift>): void {
             // Resizing clears the canvas. Apply the dimensions only when replacing the frame.
@@ -609,7 +675,11 @@ export async function startFirstPlayablePreview(): Promise<void> {
             const path = findRoute(map, hero.position!, goal, hero.driver!.mode);
             for (const direction of path) {
                 if (token !== generation || latestUpdate.snapshot.battle) return false;
-                const result = app.send({ type: 'Move', direction }); if (!result.ok) throw new Error(result.error);
+                const result = await app.sendWhenReady({ type: 'Move', direction }, () => token === generation && !latestUpdate.snapshot.battle);
+                if (!result.ok) {
+                    if (token !== generation) return false;
+                    throw new Error(result.error);
+                }
                 if (liftClosed) {
                     await liftClosed;
                     return token === generation && !latestUpdate.snapshot.battle;
@@ -650,7 +720,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             await travel(p => p.x === 12 && p.y === 13);
         }
         async function home(): Promise<void> {
-            if (latestUpdate.snapshot.battle) return;
+            if (loadingSave || latestUpdate.snapshot.battle) return;
             if (latestUpdate.snapshot.map.mapId === 'r01_world' && !await travel(p => p.x === 65 && p.y === 51)) return;
             const homeRoom = content.maps.r01_town_room_father;
             if (!homeRoom) return;
@@ -674,6 +744,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
         }
         async function explore(): Promise<void> {
+            if (loadingSave) return;
             if (!latestUpdate.snapshot.flags.R01_HOME) { message('请先回家，在父亲修理铺报平安。'); return; }
             const room = content.maps[latestUpdate.snapshot.map.mapId];
             if (room.parentTownId === 'r01_town' && !await travel(p => !!portalAt(room,p))) return;
@@ -682,7 +753,12 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (!await travel(p => p.x === 70 && p.y === 42)) return;
             const token = ++generation;
             for (let i = 0; i < 160 && token === generation && !latestUpdate.snapshot.battle; i++) {
-                send({ type: 'Move', direction: i % 2 ? 'west' : 'east' });
+                const result = await app.sendWhenReady({ type: 'Move', direction: i % 2 ? 'west' : 'east' },
+                    () => token === generation && !latestUpdate.snapshot.battle);
+                if (!result.ok) {
+                    if (token !== generation) return;
+                    message(result.error || '命令失败');
+                }
                 if (dialogueClosed) await dialogueClosed;
                 await new Promise(resolve => setTimeout(resolve, MAP_MOVE_REPEAT_SECONDS * 1000));
             }
@@ -747,13 +823,14 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
         }
         function interact(): void {
+            if (loadingSave) return;
             const objects = latestUpdate.nearby;
             if (!objects.length) { message('附近没有可交互对象。'); return; }
             if (objects.length === 1) interactWith(objects[0].id);
             else { setField('nearby'); project(latestUpdate.snapshot); }
         }
         function openField(id: string | null): void {
-            if (lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle) return;
+            if (loadingSave || lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle) return;
             closeInteraction(false);
             manualInput(); setField(fieldId === id ? null : id); project(latestUpdate.snapshot);
         }
@@ -762,7 +839,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             fieldPage += delta; fieldCursor = 0; drawFieldMenu(latestUpdate.snapshot);
         }
         function toggleCollisionDebug(): void {
-            if (!app || lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle || fieldId !== null) return;
+            if (loadingSave || !app || lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle || fieldId !== null) return;
             collisionDebug = !collisionDebug;
             $('collision-debug').setAttribute('aria-pressed',String(collisionDebug));
             project(latestUpdate.snapshot);
@@ -801,7 +878,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
         $('battle-motion').onclick = () => { playback.reducedMotion = !playback.reducedMotion; $('battle-motion').textContent = playback.reducedMotion ? '闪烁 关' : '闪烁 开'; };
         $('auto').onclick = () => { autoBattle = !autoBattle; $('auto').textContent = autoBattle ? '停止自动指令' : '自动选择指令'; };
         $('save').onclick = () => { try { localStorage.setItem(BACKUP_SLOT, localStorage.getItem(SAVE_SLOT) || ''); localStorage.setItem(SAVE_SLOT, JSON.stringify(app.save())); message('探索进度已保存。'); } catch (e) { message(String(e)); } };
-        $('load').onclick = () => { cancelBattleDemo = true; try { const data = JSON.parse(localStorage.getItem(SAVE_SLOT) || 'null'); if (!data) throw new Error('没有存档'); attach(data); message('已读取探索进度。'); } catch (e) { message(`读档失败，当前进度保留：${String(e)}`); } };
+        $('load').onclick = () => { void loadSave(); };
         function shiftChoice(current: number, delta: number, enabled: boolean[]): number {
             for (let step = 1; step <= enabled.length; step++) {
                 const index = (Math.max(current,0) + delta*step + enabled.length) % enabled.length;
@@ -810,6 +887,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             return current;
         }
         function handleKey(key: string): void {
+            if (loadingSave) return;
             if (lift) return;
             const direction = directions[key], confirm = key === 'e' || key === 'Enter', back = key === 'Escape' || key === 'x';
             const number = /^[1-9]$/.test(key) ? Number(key)-1 : -1;
@@ -908,7 +986,10 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 message(text);
                 project(latestUpdate.snapshot);
             }
-            if (lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle || fieldId !== null) { held = []; heldSeconds = 0; }
+            if (loadingSave || lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle || fieldId !== null) {
+                held = []; heldSeconds = 0;
+                setChunkWaiting(false);
+            }
             if (held.length) {
                 const s = latestUpdate.snapshot, hero = actor(s), mode = hero.driver!.mode;
                 const distance = heldTravelDistance(heldSeconds,delta,mode === 'drive');
@@ -932,7 +1013,13 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
             requestAnimationFrame(tick);
         }
-        attach();
+        const initial = createApplication();
+        attach(initial);
+        void initial.start().then(async ready => {
+            if (!ready || app !== initial || !requestedBattleDemo) return;
+            requestedBattleDemo = false;
+            await approachFirstBattle();
+        }).catch(error => message(String(error)));
         discardObsoleteChapterSaves(localStorage, SAVE_SLOT);
         $('startup').hidden = true; requestAnimationFrame(tick);
     } catch (error) { $('startup').textContent = `初始化失败：${String(error)}`; }

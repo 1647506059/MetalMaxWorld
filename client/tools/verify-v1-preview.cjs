@@ -31,6 +31,19 @@ async function run() {
     assert.equal(await (await get('/')).text(), html, 'both game URLs must use the browser viewport');
     const content = await (await get('/v1/region01.json')).json();
     const tankData = await (await get('/v1/tank-animations.json')).json();
+    const manifest = await (await get('/v1/world-chunks.json')).json();
+    assert.equal(manifest.worldId, 'r01_world');
+    assert.equal(Object.keys(manifest.chunks).length, 90);
+    assert.ok(Object.values(manifest.chunks).every(file => /^world-chunks\/chunk_-?\d+_-?\d+$/.test(file)));
+    const chunkURL = ({ x, y }) => '/v1/' + manifest.chunks[Math.floor(x / manifest.size) + ',' + Math.floor(y / manifest.size)] + '.json';
+    const chunkRequests = new Map();
+    let chunkLoadsInFlight = 0, failChunk, blockedChunk;
+    function delayChunk(pathname) {
+        let release;
+        const waiting = new Promise(resolve => { release = resolve; });
+        blockedChunk = { pathname, waiting, started: false };
+        return release;
+    }
     const elements = new Map(), documentEvents = new Map(), windowEvents = new Map(), storage = new Map(), delays = new Map();
     storage.set('mmw.v1', '{"schemaVersion":1}');
     storage.set('mmw.v1.backup', '{"schemaVersion":1}');
@@ -91,7 +104,25 @@ async function run() {
     const realm = vm.createContext({
         document, window, Image, Audio, ResizeObserver, console, URLSearchParams, performance: { now: () => now },
         Date: class extends Date { static now() { return now; } },
-        fetch: resource => fetch(new URL(resource, url)),
+        fetch: async (resource, options) => {
+            const target = new URL(resource, url), pathname = target.pathname;
+            if (!pathname.startsWith('/v1/world-chunks/')) return fetch(target, options);
+            chunkRequests.set(pathname, (chunkRequests.get(pathname) || 0) + 1);
+            chunkLoadsInFlight++;
+            try {
+                assert.equal(options?.cache, 'no-store', 'decoded chunk residency belongs to the application');
+                if (blockedChunk?.pathname === pathname) {
+                    blockedChunk.started = true;
+                    await blockedChunk.waiting;
+                }
+                const response = pathname === failChunk ? new Response(null, { status: 503 }) : await fetch(target, options);
+                if (!response.ok) { chunkLoadsInFlight--; return response; }
+                return { ok: true, json: () => response.json().finally(() => { chunkLoadsInFlight--; }) };
+            } catch (error) {
+                chunkLoadsInFlight--;
+                throw error;
+            }
+        },
         requestAnimationFrame: callback => { animationFrame = callback; },
         setTimeout: (callback, ms) => {
             if (ms > 100 && ms !== 240 && ms !== 280) return setTimeout(callback, ms);
@@ -349,11 +380,19 @@ async function run() {
         const plan = () => findRoute(map, position(), goal, /驾驶/.test($('status').textContent) ? 'drive' : 'walk');
         let route = plan();
         for (let step = 0; step < route.length; step++) {
+            if (chunkLoadsInFlight) await pumpUntil(() => chunkLoadsInFlight === 0);
             const control = pad.find(e => e.dataset.direction === route[step]);
             const speed = /驾驶/.test($('status').textContent) ? DRIVE_TILES_PER_SECOND : WALK_TILES_PER_SECOND;
             render(); control.onpointerdown(pointer);
             frameFor(1000*(DIRECTION_TAP_SECONDS+1/speed));
+            const waitingForChunk = $('loading').textContent === '区块加载中…';
             control.onlostpointercapture(pointer);
+            if (waitingForChunk) {
+                await pumpUntil(() => chunkLoadsInFlight === 0);
+                route = plan();
+                step = -1;
+                continue;
+            }
             if (document.body.dataset.passage) passagePhases.add(document.body.dataset.passage);
             const interrupted = document.body.dataset.mode === 'battle';
             if (interrupted) {
@@ -389,6 +428,7 @@ async function run() {
     }
 
     await pumpUntil(() => $('startup').hidden && !$('save').disabled, 1000);
+    assert.equal(chunkRequests.size, 0, 'the laboratory should load the manifest without opening any overworld chunk files');
     assert.equal(storage.has('mmw.v1'), false, 'obsolete chapter save was not cleared');
     assert.equal(storage.has('mmw.v1.backup'), false, 'obsolete chapter backup was not cleared');
     if (demo) {
@@ -575,11 +615,20 @@ async function run() {
     click('equipment'); fieldButton(/^装备20mm/); assert.match($('field-summary').textContent, /副炮 20mm/);
     click('field-close'); assert.equal(mountVisible(),true); save(); const equippedRaw = storage.get('mmw.v1');
     click('equipment'); fieldButton(/^卸下20mm/); click('field-close'); assert.equal(mountVisible(),false);
-    storage.set('mmw.v1',equippedRaw); click('load'); await settle(); assert.equal(mountVisible(),true);
+    storage.set('mmw.v1',equippedRaw); click('load'); await pumpUntil(() => !$('save').disabled); assert.equal(mountVisible(),true);
     const parked = component(save(), 'vehicle.first', 'position');
     click('mode'); await walkTo(20, 4); investigate('手摇开关'); assert.ok(save().flags.R01_FACTORY_OPEN);
     await walkTo(parked.x, parked.y); click('mode'); await walkTo(34, 13);
     assert.equal(document.body.dataset.map, 'r01_world');
+    const spawn = position();
+    assert.ok(chunkRequests.get(chunkURL(spawn)), 'entering the overworld fetches the independent spawn chunk');
+    const nextEastStrip = chunkURL({ x: spawn.x + 2 * manifest.size, y: spawn.y });
+    await pumpUntil(() => chunkRequests.has(nextEastStrip));
+    assert.deepEqual(position(), spawn, 'approaching an edge preloads beyond the active window before crossing');
+    assert.ok(chunkRequests.size <= 16, 'a starting corner needs at most the active window and adjacent preload strips');
+    const merchantChunk = chunkURL(content.maps.r01_world.objects.find(object => object.id === 'npc.r01.merchant.shazhou'));
+    assert.ok(!chunkRequests.has(merchantChunk), 'the distant caravan chunk stays unloaded on initial overworld entry');
+    assert.ok(chunkRequests.size < Object.keys(manifest.chunks).length, 'entering the overworld fetches only a local window');
     render(); assert.ok(drawCalls.length > 500, 'actual map layers must render');
     const initial = save(), initialRaw = storage.get('mmw.v1');
     click('mode'); const off = physicalPosition(); render();
@@ -710,8 +759,27 @@ async function run() {
     const won = save(), wonRaw = storage.get('mmw.v1');
     assert.ok(hero(won).experience > (hero(rested).experience || 0));
     assert.equal(won.map.safeDistance, 6); assert.equal(won.ecs.entities.length, 3);
-    holdKey('ArrowRight',155); assert.notDeepEqual(save(),won);
-    storage.set('mmw.v1', wonRaw); click('load'); await settle(); assert.deepEqual(save(), won);
+    holdKey('ArrowRight',155);
+    const beforeRestore = save();
+    assert.notDeepEqual(beforeRestore, won);
+    const savedChunk = chunkURL(encounterAt);
+    failChunk = savedChunk;
+    storage.set('mmw.v1', wonRaw); click('load');
+    await pumpUntil(() => !$('save').disabled && /读档失败/.test($('interaction-copy').textContent));
+    assert.deepEqual(save(), beforeRestore, 'a failed chunk read leaves the original application and save state intact');
+    failChunk = undefined;
+
+    const previousReadCount = chunkRequests.get(savedChunk);
+    const releaseChunk = delayChunk(savedChunk);
+    storage.set('mmw.v1', wonRaw); click('load');
+    await pumpUntil(() => blockedChunk.started);
+    assert.equal($('save').disabled, true, 'restoring waits for the selected save’s actual chunk files');
+    assert.equal($('loading').textContent, '正在读取存档…');
+    releaseChunk();
+    await pumpUntil(() => !$('save').disabled);
+    blockedChunk = undefined;
+    assert.deepEqual(save(), won);
+    assert.ok(chunkRequests.get(savedChunk) > previousReadCount, 'a new application request reads its own chunk window');
     for (const corrupt of ['{broken', '{"version":"wrong"}']) {
         storage.set('mmw.v1', corrupt); click('load');
         assert.match($('interaction-copy').textContent, /读档失败，当前进度保留/);
@@ -719,6 +787,7 @@ async function run() {
     }
     if (/徒步/.test($('status').textContent)) click('mode');
     await walkTo(169,53,true);
+    assert.ok(chunkRequests.get(merchantChunk), 'approaching the distant caravan fetches its chunk');
     assert.equal(document.body.dataset.map,'r01_world','The route to camp parking must stay on the overworld');
     assert.deepEqual(position(),{x:169,y:53},'The vehicle route must reach the camp parking spot');
     assert.match($('status').textContent,/驾驶/,'The caravan approach should arrive in the tank');
@@ -740,6 +809,6 @@ async function run() {
         const bytes = new Uint8Array(await (await get(`/v1/${asset}.png`)).arrayBuffer());
         assert.deepEqual([...bytes.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
     }
-    console.log('Chapter DOM walkthrough passed: 29 individually bound NPC portraits, object artwork, speaker changes, laboratory escape, H-07, return home, shops, battle actions and save/load.');
+    console.log('Chapter DOM walkthrough passed: 29 individually bound NPC portraits, object artwork, speaker changes, laboratory escape, H-07, return home, shops, battle actions, independent world chunks and save/load.');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => { child.kill(); });

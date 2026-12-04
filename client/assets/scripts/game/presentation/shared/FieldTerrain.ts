@@ -1,4 +1,4 @@
-import { movementBarrier } from '../../content/definitions/MapDefinition';
+import { mapCell, movementBarrier } from '../../content/definitions/MapDefinition';
 import type { Bounds, MapDefinition, Point, TravelMode } from '../../content/definitions/MapDefinition';
 import { HERO } from '../../simulation/contracts/Contracts';
 import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts';
@@ -47,7 +47,7 @@ function blockedMarks(map: MapDefinition, target: Point, mode: TravelMode, flags
             const edgeX = ox+Math.max(0,Math.min(map.width-1,gx)), edgeY = oy+Math.max(0,Math.min(map.height-1,gy));
             if (gx < 0 || gx >= map.width) cells.push({x:edgeX*TILE+(gx < 0 ? 1 : TILE-3),y:edgeY*TILE+3,width:2,height:TILE-6,color});
             if (gy < 0 || gy >= map.height) cells.push({x:edgeX*TILE+3,y:edgeY*TILE+(gy < 0 ? 1 : TILE-3),width:TILE-6,height:2,color});
-        } else if (map[mode][gy*map.width+gx] !== 1) {
+        } else if (mapCell(map, gy * map.width + gx, mode) !== 1) {
             cells.push(...parkingCorners({x:x*TILE,y:y*TILE,width:TILE,height:TILE}).map(r => ({...r,color})));
         }
     }

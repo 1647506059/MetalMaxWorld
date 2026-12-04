@@ -253,9 +253,34 @@ def export_battle_and_interactions(export):
         export.copy(source, f'interactions/{category}/{source.name}')
 
 
+def read_runtime_content():
+    content = read(RUNTIME / 'region01.json')
+    manifest = read(RUNTIME / 'world-chunks.json')
+    world_id = manifest['worldId']
+    view, map_data = content['views'][world_id], content['maps'][world_id]
+    width, height, size = view['width'], view['height'], manifest['size']
+    masks = {mode: [0] * (width * height) for mode in ('walk', 'drive')}
+    layers = {layer['name']: [0] * (width * height) for layer in view['layers']}
+    for resource in manifest['chunks'].values():
+        chunk = read(RUNTIME / (resource + '.json'))
+        left = chunk['originX'] - view['originX']
+        top = chunk['originY'] - view['originY']
+        source_layers = {layer['name']: layer['data'] for layer in chunk['layers']}
+        for y in range(size):
+            a, b = y * size, (top + y) * width + left
+            for mode, data in masks.items():
+                data[b:b + size] = chunk[mode][a:a + size]
+            for name, data in layers.items():
+                data[b:b + size] = source_layers[name][a:a + size]
+    map_data.update(masks)
+    for layer in view['layers']:
+        layer['data'] = layers[layer['name']]
+    return content
+
+
 def publish(folder):
     export = ArtExport(folder)
-    content = read(RUNTIME / 'region01.json')
+    content = read_runtime_content()
     tiles = {name: export_tiles(export, content, name, tileset) for name, tileset in TILESETS.items()}
     export_interior_grids(export, content)
     export_sprites(export)

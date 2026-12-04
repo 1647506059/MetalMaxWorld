@@ -57,6 +57,7 @@ export class GameBootstrap extends Component {
     private frame?: GameUpdate;
     private ownsApplication = false;
     private loading = false;
+    private waitingForChunk = false;
     private liftUntil = 0;
     private liftDirection: 'up' | 'down' = 'up';
     onLoad(): void {
@@ -237,7 +238,7 @@ export class GameBootstrap extends Component {
         const hint = nearby.length && !this.liftUntil ? '　E 调查 · '+nearby[0].label+(nearby.length>1 ? '（附近 '+nearby.length+' 处）' : '') : '';
         const location = this.liftUntil ? '乘梯' : `${driving ? '驾驶' : '步行'} (${hero.position!.x},${hero.position!.y})`;
         const liftStatus = this.liftDirection === 'down' ? '升降台下行…' : '升降台上行…';
-        this.status.string = `${location}　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.liftUntil ? liftStatus : this.loading || frame.scene.busy ? '加载场景中…' : frame.scene.lastError ? `场景加载失败：${frame.scene.lastError}；点击“重试”。` : this.collision || this.message}\n${encounterStatus(map, hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}${hint}`;
+        this.status.string = `${location}　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.liftUntil ? liftStatus : this.loading || frame.scene.busy ? '加载场景中…' : frame.scene.lastError ? `场景加载失败：${frame.scene.lastError}；点击“重试”。` : this.waitingForChunk ? '区块加载中…' : this.collision || this.message}\n${encounterStatus(map, hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}${hint}`;
     }
     private plate(x: number, y: number, width: number, height: number, parent = this.hud): Node {
         const node = new Node('FieldHudPlate'); node.layer = Layers.Enum.UI_2D; parent.addChild(node); node.setPosition(x,y);
@@ -321,15 +322,25 @@ export class GameBootstrap extends Component {
     }
     private releaseDirection(source:string|KeyCode): void {
         this.directionHolds = this.directionHolds.filter(h => h.source !== source);
-        if (!this.directionHolds.length) this.heldSeconds = 0;
+        if (!this.directionHolds.length) {
+            this.heldSeconds = 0;
+            if (this.waitingForChunk) {
+                this.waitingForChunk = false;
+                this.refresh();
+            }
+        }
     }
     private keyUp(event: EventKeyboard): void { this.held.delete(event.keyCode); this.releaseDirection(event.keyCode); }
-    private clearKeys(): void { this.directionHolds = []; this.padTouches.clear(); this.heldSeconds = 0; this.collision = ''; }
+    private clearKeys(): void { this.directionHolds = []; this.padTouches.clear(); this.heldSeconds = 0; this.waitingForChunk = false; this.collision = ''; }
     private releaseInput(): void { this.held.clear(); this.clearKeys(); }
     private send(command: PlayerCommand): void {
         if (!this.canExplore()) return;
         const result = AppContext.application!.send(command);
-        if (!result.ok) { this.collision = ''; this.message = result.error || '命令失败'; this.refresh(); }
+        const waiting = result.retry === 'world-chunk-loading';
+        const waitingChanged = waiting !== this.waitingForChunk;
+        this.waitingForChunk = waiting;
+        if (!result.ok && !waiting) { this.collision = ''; this.message = result.error || '命令失败'; this.refresh(); }
+        else if (waitingChanged) this.refresh();
     }
     private toggleMode(): void {
         if (!this.canExplore()) return;

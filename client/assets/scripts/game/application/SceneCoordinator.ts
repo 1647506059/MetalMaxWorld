@@ -1,7 +1,7 @@
 import type { Facing, MapRegistry, Point, Spawn, TravelMode } from '../content/definitions/MapDefinition';
 import type { SceneHandle, ScenePort } from './ports/ScenePort';
 import type { GameWorld } from '../simulation/GameWorld';
-import type { CommandResult } from '../simulation/contracts/Contracts';
+import type { CommandResult, Position } from '../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../simulation/ecs/World';
 import { DIRECTIONS, HERO } from '../simulation/contracts/Contracts';
 import { continuousPoint } from '../simulation/Movement';
@@ -26,7 +26,8 @@ export class SceneCoordinator {
     private recoveryRequired = false;
     private currentPassage: ScenePassage | null = null;
     lastError = '';
-    constructor(private readonly world: GameWorld, private readonly maps: MapRegistry, private readonly port: ScenePort, private readonly changed: (result?: CommandResult) => void, private readonly timeoutMs = 15000) {}
+    constructor(private readonly world: GameWorld, private readonly maps: MapRegistry, private readonly port: ScenePort, private readonly changed: (result?: CommandResult) => void, private readonly timeoutMs = 15000,
+        private readonly prepareArea?: (position: Position) => Promise<void>) {}
     get busy(): boolean { return !this.disposed && this.running !== null; }
     get blocked(): boolean { return this.disposed || this.recoveryRequired; }
     get instanceId(): string | null { return this.active?.instanceId || null; }
@@ -52,7 +53,10 @@ export class SceneCoordinator {
         let expired = false;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const map = this.maps[mapId];
-        const loading = this.port.prepare(map, spawn, token).then(handle => {
+        const loading = Promise.resolve().then(() => this.prepareArea?.({ ...spawn, mapId })).then(() => {
+            if (expired || token !== this.generation || this.disposed) throw new Error('Stale scene preparation');
+            return this.port.prepare(map, spawn, token);
+        }).then(handle => {
             if (expired || token !== this.generation || this.disposed) { handle.dispose(); throw new Error('Stale scene preparation'); }
             return handle;
         });
@@ -73,7 +77,7 @@ export class SceneCoordinator {
         const portal = request && this.maps[request.sourceMapId].portals.find(p => p.id === request.portalId);
         const animated = !initial && !!portal?.animate && this.port.animatePassages;
         const targetMapId = initial ? source.map.mapId : request!.targetMapId;
-        const targetPoint = initial ? position : this.maps[targetMapId].spawns[request!.targetSpawnId];
+        const targetPoint = initial ? request?.returnPoint ?? position : this.maps[targetMapId].spawns[request!.targetSpawnId];
         let target: SceneHandle | null = null;
         let activationAttempted = false;
         try {
@@ -90,6 +94,14 @@ export class SceneCoordinator {
             }
             target = await this.prepare(targetMapId, targetPoint, token);
             if (token !== this.generation || this.disposed) throw new Error('Stale scene request');
+            if (initial && this.prepareArea) {
+                if (request) {
+                    await this.abortPending(request.id, token);
+                    if (token !== this.generation || this.disposed) throw new Error('Stale scene request');
+                }
+                this.world.activateWorldWindow();
+                this.changed();
+            }
             activationAttempted = true;
             // No concurrent activation and no timeout here: an engine scene launch is not cancellable.
             await target.activate();
@@ -118,8 +130,14 @@ export class SceneCoordinator {
             this.currentPassage = null;
             this.lastError = error instanceof Error ? error.message : String(error);
             if (request && this.world.snapshot().pending?.id === request.id) {
-                const aborted = this.world.dispatch(this.world.snapshot().commandSequence + 1, { type: 'AbortTransition', transitionId: request.id });
-                this.changed(aborted);
+                try { await this.abortPending(request.id, token); }
+                catch (abortError) {
+                    if (this.disposed) return false;
+                    this.recoveryRequired = true;
+                    this.lastError += '; source window recovery failed: ' + String(abortError);
+                    this.changed();
+                    return false;
+                }
             }
             if (activationAttempted) {
                 this.recoveryRequired = true;
@@ -138,6 +156,15 @@ export class SceneCoordinator {
             this.changed();
             return false;
         }
+    }
+    private async abortPending(transitionId: number, token: number): Promise<void> {
+        const command = { type: 'AbortTransition', transitionId } as const;
+        const destination = this.world.chunkDestination(command);
+        if (destination && this.prepareArea) await this.prepareArea(destination);
+        if (token !== this.generation || this.disposed) throw new Error('Stale scene request');
+        const aborted = this.world.dispatch(this.world.snapshot().commandSequence + 1, command);
+        if (!aborted.ok) throw new Error(aborted.error);
+        this.changed(aborted);
     }
     dispose(): void {
         this.disposed = true;

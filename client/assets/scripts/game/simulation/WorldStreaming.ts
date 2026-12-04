@@ -1,31 +1,53 @@
-import { address, decodeWorldChunk, windowKeys, WorldGrid } from '../content/world/WorldGrid';
-import type { WorldChunk, WorldChunkPack } from '../content/world/WorldGrid';
+import { address, windowKeys, WorldGrid } from '../content/world/WorldGrid';
+import type { PlayableWorldChunk, WorldChunkManifest, WorldChunkSource } from '../content/world/WorldGrid';
 import type { Position } from './contracts/Contracts';
 
 export interface WorldTiles {
     tileAt(layerName: string, x: number, y: number): number;
 }
 
+export type WorldChunkCache = WorldChunkSource;
+
+export class WorldChunksUnavailable extends Error {
+    constructor(readonly position: Position, readonly keys: readonly string[]) {
+        super('区域数据正在加载：' + keys.join(' / '));
+        this.name = 'WorldChunksUnavailable';
+    }
+}
+
 export interface LoadedWorldWindow {
     readonly mapId: string;
     readonly center: string;
     readonly grid: WorldGrid;
-    readonly chunks: readonly WorldChunk[];
+    readonly chunks: readonly PlayableWorldChunk[];
     readonly tiles: Readonly<WorldTiles>;
 }
 
-export function prepareWorldWindow(pack: WorldChunkPack, current: LoadedWorldWindow | null, position: Position): LoadedWorldWindow | null {
-    if (position.mapId !== pack.worldId) return null;
-    const center = address(position.x, position.y, pack.size).key;
+export function worldWindowKeys(manifest: WorldChunkManifest, position: Pick<Position, 'mapId' | 'x' | 'y'>): string[] {
+    if (position.mapId !== manifest.worldId) return [];
+    const center = address(position.x, position.y, manifest.size).key;
+    if (!Object.prototype.hasOwnProperty.call(manifest.chunks, center)) throw new Error('Uncharted world chunk ' + center);
+    return windowKeys(position.x, position.y, 1, manifest.size).filter(key => Object.prototype.hasOwnProperty.call(manifest.chunks, key));
+}
+
+export function prepareWorldWindow(cache: WorldChunkCache, current: LoadedWorldWindow | null, position: Position): LoadedWorldWindow | null {
+    const { manifest } = cache;
+    if (position.mapId !== manifest.worldId) return null;
+    const center = address(position.x, position.y, manifest.size).key;
     if (current?.center === center && current.mapId === position.mapId) return current;
-    if (!Object.prototype.hasOwnProperty.call(pack.chunks, center)) throw new Error('Uncharted world chunk ' + center);
-    const keys = windowKeys(position.x, position.y, 1, pack.size).filter(key => Object.prototype.hasOwnProperty.call(pack.chunks, key));
-    const grid = new WorldGrid(pack.worldId, pack.size, pack.tileSize);
-    const chunks = keys.map(key => current?.grid.get(key) ?? decodeWorldChunk(pack, key));
+    const chunks: PlayableWorldChunk[] = [], missing: string[] = [];
+    for (const key of worldWindowKeys(manifest, position)) {
+        const chunk = current?.chunks.find(value => value.key === key) ?? cache.get(key);
+        if (!chunk) { missing.push(key); continue; }
+        if (chunk.key !== key) throw new Error('Chunk cache returned the wrong block for ' + key);
+        chunks.push(chunk);
+    }
+    if (missing.length) throw new WorldChunksUnavailable(position, missing);
+    const grid = new WorldGrid(manifest.worldId, manifest.size, manifest.tileSize);
     for (const chunk of chunks) grid.install(chunk);
     const layersByChunk = new Map(chunks.map(chunk => [chunk.key,
         new Map(chunk.layers.map(layer => [layer.name, layer.data]))]));
-    const { size } = pack;
+    const { size } = manifest;
     const tiles = Object.freeze({
         tileAt(layerName: string, x: number, y: number): number {
             const chunkX = Math.floor(x / size), chunkY = Math.floor(y / size);

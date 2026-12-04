@@ -1,6 +1,5 @@
 import { movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { MapObject, MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
-import type { WorldChunkPack } from '../content/world/WorldGrid';
 import { chapterProgress } from '../content/definitions/ChapterProgress';
 import { MapEntities } from './ecs/MapEntities';
 import type { ActiveMapEntities, NearbyObject } from './ecs/MapEntities';
@@ -10,7 +9,7 @@ import type { ReadonlyData } from './ecs/World';
 import { Random } from './random/Random';
 import { DIRECTIONS, HERO, INVENTORY, SAVE_SCHEMA_VERSION, TANK } from './contracts/Contracts';
 import type { Command, CommandResult, Components, DomainEvent, Position, Snapshot } from './contracts/Contracts';
-import { completeBattle } from './systems/BattleRecoverySystem';
+import { battleRecoveryDestination, completeBattle } from './systems/BattleRecoverySystem';
 import { resolveTurn, validateAction } from './systems/BattleSystem';
 import type { Emit } from './systems/BattleSystem';
 import { recordCollectedPickup } from './systems/ChapterSystem';
@@ -20,8 +19,8 @@ import { applyTravel, isTravelCommand, prepareTravel, travelPosition } from './s
 import type { TravelPlan } from './systems/TravelSystem';
 import { validateEquipmentSave } from './ChapterServices';
 import { updateFieldEntity, validateFieldEntities } from './FieldEntityState';
-import { prepareWorldWindow } from './WorldStreaming';
-import type { LoadedWorldWindow, WorldTiles } from './WorldStreaming';
+import { prepareWorldWindow, WorldChunksUnavailable } from './WorldStreaming';
+import type { LoadedWorldWindow, WorldChunkCache, WorldTiles } from './WorldStreaming';
 
 /** Persistent authority. Only dispatch and its ordered systems can change gameplay state. */
 export class GameWorld {
@@ -32,13 +31,14 @@ export class GameWorld {
     private state: Omit<Snapshot, 'ecs'>;
     readonly systemOrder = Object.freeze(['command', 'movement', 'story', 'portal', 'visible-encounter', 'random-encounter', 'battle-turn', 'settlement', 'structural-flush']);
 
-    constructor(private readonly maps: MapRegistry, seed = 0x524f31, private readonly chunkPack?: WorldChunkPack) {
+    constructor(private readonly maps: MapRegistry, seed = 0x524f31, private readonly chunkCache?: WorldChunkCache) {
         this.maps = freeze(copy(maps)) as MapRegistry;
         if (!maps.r01_world?.spawns.from_factory) throw new Error('Missing factory spawn');
-        if (chunkPack) {
-            const world = maps[chunkPack.worldId];
-            if (!world || world.chunkSize !== chunkPack.size || world.tileSize !== chunkPack.tileSize || !chunkPack.chunks)
-                throw new Error('World chunk pack does not match map content');
+        if (chunkCache) {
+            const { manifest } = chunkCache;
+            const world = maps[manifest.worldId];
+            if (!world || world.chunkSize !== manifest.size || world.tileSize !== manifest.tileSize || !manifest.chunks)
+                throw new Error('World chunk manifest does not match map content');
         }
         this.mapEntities = new MapEntities(this.maps, Object.values(this.maps).filter(map => map.chunkSize).map(map => map.id));
         const lab = maps.r01_lab, map = lab || maps.r01_world;
@@ -70,14 +70,54 @@ export class GameWorld {
             random: { encounter: new Random(seed).save(), battle: new Random((seed ^ 0xabc123) >>> 0).save(), loot: new Random((seed ^ 0xdef456) >>> 0).save() },
             committedBattleIds: [], rewards: {}, mapChanges: {}, battle: null, battleSequence: 0,
         };
-        this.focusField(position);
+        this.initializeField(position);
     }
     private prepareWindow(position: Position): LoadedWorldWindow | null {
-        return this.chunkPack ? prepareWorldWindow(this.chunkPack, this.worldWindow, position) : null;
+        return this.chunkCache ? prepareWorldWindow(this.chunkCache, this.worldWindow, position) : null;
     }
     private focusField(position = travelPosition(this.ecs, HERO), prepared = this.prepareWindow(position)): void {
-        this.mapEntities.reconcile(position.mapId, position, this.state, prepared?.chunks);
+        const physical = position.mapId === this.chunkCache?.manifest.worldId;
+        this.mapEntities.reconcile(position.mapId, position, this.state, physical ? prepared?.chunks ?? [] : undefined);
         this.worldWindow = prepared;
+    }
+    private initializeField(position = travelPosition(this.ecs, HERO)): void {
+        try { this.focusField(position); }
+        catch (error) {
+            if (!(error instanceof WorldChunksUnavailable)) throw error;
+            this.focusField(position, null);
+        }
+    }
+    activateWorldWindow(): void { this.focusField(); }
+    deactivateWorldWindow(): void {
+        if (this.worldWindow) this.focusField(travelPosition(this.ecs, HERO), null);
+        this.fieldView = undefined;
+    }
+    private destination(command: Command, travel?: TravelPlan): Position | undefined {
+        if (travel?.kind === 'move' && travel.travelled > 0) return travel.to;
+        if (travel?.kind === 'mode') return travel.position;
+        const { pending, battle, map } = this.state;
+        if (command.type === 'CommitTransition' && pending && command.transitionId === pending.id) {
+            const target = this.maps[pending.targetMapId];
+            return { ...target.spawns[pending.targetSpawnId], mapId: target.id };
+        }
+        if (command.type === 'AbortTransition' && pending && command.transitionId === pending.id) return pending.returnPoint;
+        if (command.type === 'FinishBattle' && battle?.id === command.battleId && battle.phase === 'result')
+            return battleRecoveryDestination(this.ecs, this.state, this.maps[map.mapId]);
+    }
+    /** Predict a physical window without advancing the command or exposing off-chunk entities. */
+    chunkDestination(command: Command): Position | undefined {
+        const cache = this.chunkCache;
+        if (!cache) return;
+        const map = this.maps[this.state.map.mapId];
+        let travel: TravelPlan | undefined;
+        if (isTravelCommand(command) && !this.state.pending && !this.state.battle) {
+            if (!this.worldWindow && map.id === cache.manifest.worldId) return travelPosition(this.ecs, HERO);
+            const result = prepareTravel(this.ecs, HERO, map, this.state.flags, command, this.worldWindow?.grid);
+            if ('error' in result) return;
+            travel = result;
+        }
+        const position = this.destination(command, travel);
+        if (position?.mapId === cache.manifest.worldId) return position;
     }
     worldTiles(): Readonly<WorldTiles> | null { return this.worldWindow?.tiles ?? null; }
     fieldObjects(): ReadonlyData<MapObject[]> {
@@ -112,7 +152,12 @@ export class GameWorld {
     }
     dispatch(sequence: number, command: Command): CommandResult {
         const events: DomainEvent[] = [];
-        const reject = (error: string): CommandResult => ({ ok: false, error, events: freeze(events), snapshot: this.snapshot() });
+        const reject = (error: string, retry?: 'world-chunk-loading'): CommandResult => (
+            { ok: false, error, ...(retry ? { retry } : {}), events: freeze(events), snapshot: this.snapshot() }
+        );
+        const rejectWindow = (error: unknown): CommandResult => error instanceof WorldChunksUnavailable
+            ? reject(error.message, 'world-chunk-loading')
+            : reject('区域数据加载失败：' + (error instanceof Error ? error.message : String(error)));
         if (sequence !== this.state.commandSequence + 1) return reject('Command sequence must be consecutive');
         if (!command || !['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'CommitTransition', 'AbortTransition', 'BattleAction', 'FinishBattle', 'Equipment', 'UseSupply', 'Shop'].includes(command.type)) return reject('Unknown command');
         const combat = command.type === 'BattleAction' || command.type === 'FinishBattle';
@@ -127,6 +172,9 @@ export class GameWorld {
         if (this.state.pending && !internal) return reject('Scene transition in progress');
         if (internal && this.state.pending?.id !== command.transitionId) return reject('Stale transition');
         const map = this.maps[this.state.map.mapId];
+        if (!this.worldWindow && map.id === this.chunkCache?.manifest.worldId) {
+            try { this.activateWorldWindow(); } catch (error) { return rejectWindow(error); }
+        }
         let travel: TravelPlan | undefined;
         let service: Exclude<ReturnType<typeof prepareService>, { error: string }> | undefined;
         let interaction: MapObject | undefined;
@@ -144,16 +192,12 @@ export class GameWorld {
             interaction = result;
         }
         let preparedWindow: LoadedWorldWindow | null | undefined;
-        if (this.chunkPack) {
-            // Stage the target window before a move or scene commit changes the authoritative state.
-            const pending = this.state.pending;
-            const target = command.type === 'CommitTransition' && pending ? this.maps[pending.targetMapId] : undefined;
-            const position = travel?.kind === 'move' && travel.travelled > 0 ? travel.to
-                : target && pending ? { ...target.spawns[pending.targetSpawnId], mapId: target.id }
-                : command.type === 'AbortTransition' ? pending?.returnPoint : undefined;
+        if (this.chunkCache) {
+            // Stage the target window before changing position or resolving a transition/battle.
+            const position = this.destination(command, travel);
             try {
                 if (position) preparedWindow = this.prepareWindow(position);
-            } catch (error) { return reject('区域数据加载失败：' + (error instanceof Error ? error.message : String(error))); }
+            } catch (error) { return rejectWindow(error); }
         }
         this.state.commandSequence = sequence;
         this.state.tick++;
@@ -179,14 +223,13 @@ export class GameWorld {
             completeBattle(this.ecs, this.state, map, emit);
         } else if (internal) {
             resolveTransition(this.ecs, this.state, this.maps, command, emit);
-            this.focusField(travelPosition(this.ecs, HERO), preparedWindow);
         }
         this.ecs.flush();
-        this.focusField();
+        this.focusField(travelPosition(this.ecs, HERO), preparedWindow);
         return { ok: true, events: freeze(events), snapshot: this.snapshot() };
     }
 
-    static restore(maps: MapRegistry, input: unknown, chunkPack?: WorldChunkPack): GameWorld {
+    static restore(maps: MapRegistry, input: unknown, chunkCache?: WorldChunkCache): GameWorld {
         const data = copy(input) as Snapshot;
         const {contentVersion: currentVersion, previousContentVersions} = maps.r01_world;
         const savedVersion = data?.contentVersion;
@@ -214,7 +257,7 @@ export class GameWorld {
         if (!data.committedBattleIds.every(id => typeof id === 'string' && id.length > 0) || new Set(data.committedBattleIds).size !== data.committedBattleIds.length) throw new Error('Invalid battle settlement IDs');
         for (const [mapId, changes] of Object.entries(data.mapChanges)) if (!maps[mapId] || !Array.isArray(changes.resolvedIds) || !changes.resolvedIds.every(id => typeof id === 'string')) throw new Error('Invalid map changes');
         validateFieldEntities(maps, data.fieldEntityStates);
-        const world = new GameWorld(maps, undefined, chunkPack);
+        const world = new GameWorld(maps, undefined, chunkCache);
         for (const map of Object.values(world.maps)) {
             for (const object of world.mapEntities.definitions(map.id, 'pickup')) recordCollectedPickup(data, map.id, object);
         }
@@ -276,7 +319,7 @@ export class GameWorld {
         validateEquipmentSave(actor, vehicle, inventory, data.flags);
         const { ecs: _ecs, ...state } = data;
         world.state = {...state, contentVersion: currentVersion};
-        world.focusField();
+        world.initializeField();
         return world;
     }
 }

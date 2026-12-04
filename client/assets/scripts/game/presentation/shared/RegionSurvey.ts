@@ -11,6 +11,9 @@ const colors = {
     woods:'#415f50', ridge:'#746e61', building:'#af8170', floor:'#829b8f', wall:'#4a5b57',
 };
 type Terrain = keyof typeof colors;
+const worldSurveyColors: Readonly<Record<string, Terrain>> = {
+    r: 'road', m: 'ridge', f: 'woods', b: 'building', w: 'water', s: 'sand', g: 'plain',
+};
 interface TileRect { x:number; y:number; width:number; height:number; }
 interface TerrainGroup { color:string; rects:TileRect[]; }
 export interface Survey {
@@ -77,7 +80,8 @@ export function buildRegionSurvey(map:MapDefinition, snapshot:ReadonlyData<Snaps
             let tile:Terrain = 'void';
             if (col<map.width && !covered(masks,x,y)) {
                 const g=ground[v]-view.firstGid, structure=structures[v]-view.firstGid;
-                if (view.atlas==='world') tile=worldTile(g,!!roads[v],structure);
+                if (view.atlas==='world') tile=view.worldSurvey
+                    ? worldSurveyColors[view.worldSurvey[v]] ?? 'void' : worldTile(g,!!roads[v],structure);
                 else if (view.atlas==='town') tile=townTile(g,!!roads[v],structure,!!map.walk[i]);
                 else if (covered(gates,x,y)) tile='wall';
                 else if (map.walk[i]) tile=vehicleFloor[i] ? 'road' : 'floor';

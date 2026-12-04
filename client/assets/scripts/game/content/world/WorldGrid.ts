@@ -24,20 +24,39 @@ export interface PlayableWorldChunk extends WorldChunk {
     readonly objects: readonly WorldChunkObject[];
 }
 
-/** Delivered separately from regional metadata. Decode one chunk when its view becomes active. */
-export interface WorldChunkPack {
+/** Lightweight index for independently loaded world chunk resources. */
+export interface WorldChunkManifest {
     readonly worldId: string;
     readonly size: number;
     readonly tileSize: number;
     readonly chunks: Readonly<Record<string, string>>;
 }
 
-export function decodeWorldChunk(pack: WorldChunkPack, key: string): PlayableWorldChunk {
-    const encoded = Object.prototype.hasOwnProperty.call(pack.chunks, key) ? pack.chunks[key] : undefined;
-    if (typeof encoded !== 'string') throw new Error('Missing world chunk ' + key);
-    const chunk = JSON.parse(encoded) as PlayableWorldChunk;
-    if (!chunk || chunk.key !== key || chunk.worldId !== pack.worldId || chunk.size !== pack.size ||
-        chunk.tileSize !== pack.tileSize || !Array.isArray(chunk.objects)) throw new Error('Invalid playable world chunk ' + key);
+/** Synchronous access to chunks already preloaded by the host. */
+export interface WorldChunkSource {
+    readonly manifest: WorldChunkManifest;
+    get(key: string): PlayableWorldChunk | undefined;
+}
+
+function validateChunkPayload(worldId: string, size: number, tileSize: number, key: string, input: unknown): PlayableWorldChunk {
+    const chunk = input as PlayableWorldChunk | null;
+    const [chunkX, chunkY] = key.split(',').map(Number);
+    if (!chunk || typeof chunk !== 'object' || !Number.isSafeInteger(chunkX) || !Number.isSafeInteger(chunkY) ||
+        chunk.key !== key || chunk.worldId !== worldId || chunk.size !== size || chunk.tileSize !== tileSize ||
+        chunk.chunkX !== chunkX || chunk.chunkY !== chunkY || chunk.originX !== chunkX * size ||
+        chunk.originY !== chunkY * size || !Array.isArray(chunk.objects) || !Array.isArray(chunk.layers)) {
+        throw new Error('Invalid playable world chunk ' + key);
+    }
+    const count = size * size;
+    for (const values of [chunk.walk, chunk.drive]) {
+        if (!Array.isArray(values) || values.length !== count || values.some((v: number) => v !== 0 && v !== 1))
+            throw new Error('Invalid collision data in ' + key);
+    }
+    for (const layer of chunk.layers) {
+        if (!layer || typeof layer.name !== 'string' || !layer.name || !Array.isArray(layer.data) ||
+            layer.data.length !== count || layer.data.some((v: number) => !Number.isSafeInteger(v) || v < 0))
+            throw new Error('Invalid tile layer in ' + key);
+    }
     let previousOrder = -1;
     for (const entry of chunk.objects) {
         const object = entry?.object;
@@ -48,6 +67,18 @@ export function decodeWorldChunk(pack: WorldChunkPack, key: string): PlayableWor
         previousOrder = entry.order;
     }
     return chunk;
+}
+
+export function validateWorldChunk(manifest: WorldChunkManifest, key: string, input: unknown): PlayableWorldChunk {
+    if (!manifest || typeof manifest.worldId !== 'string' || !manifest.worldId ||
+        !Number.isSafeInteger(manifest.size) || manifest.size < 1 ||
+        !Number.isSafeInteger(manifest.tileSize) || manifest.tileSize < 1 ||
+        typeof key !== 'string' || !/^-?\d+,-?\d+$/.test(key) ||
+        !Object.prototype.hasOwnProperty.call(manifest.chunks, key)) throw new Error('Missing world chunk ' + key);
+    const [x, y] = key.split(',').map(Number);
+    const expectedPath = `world-chunks/chunk_${x}_${y}`;
+    if (manifest.chunks[key] !== expectedPath) throw new Error('Invalid world chunk resource path ' + key);
+    return validateChunkPayload(manifest.worldId, manifest.size, manifest.tileSize, key, input);
 }
 
 export type TravelMode = 'walk' | 'drive';

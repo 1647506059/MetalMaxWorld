@@ -132,6 +132,7 @@ export interface DomainEvent {
 export interface CommandResult {
     ok: boolean;
     error?: string;
+    retry?: 'world-chunk-loading';
     events: ReadonlyData<DomainEvent[]>;
     snapshot: ReadonlyData<Snapshot>;
 }

@@ -157,7 +157,7 @@ function build() {
     };
 }
 /** Use the authored grid boundaries and the final playable masks, outpost art and objects. */
-function buildWorldChunkPack(content, manifest) {
+function buildWorldChunks(content, manifest) {
     const world = content.maps.r01_world, view = content.views.r01_world;
     const { chunkSize: size, tileSize } = manifest;
     const chunks = {};
@@ -187,14 +187,74 @@ function buildWorldChunkPack(content, manifest) {
             coveredObjects.add(object.id);
             return [{ order, object }];
         });
-        chunks[key] = JSON.stringify({
+        chunks[key] = {
             worldId: world.id, key, chunkX, chunkY, originX, originY, size, tileSize,
             walk: extract(world.walk), drive: extract(world.drive),
             layers: view.layers.map(({ name, data }) => ({ name, data: extract(data) })), objects,
-        });
+        };
     }
     if (coveredObjects.size !== uniqueObjects.size) throw new Error('A playable world object lies outside all authored chunks');
-    return { worldId: world.id, size, tileSize, chunks };
+    const paths = Object.fromEntries(Object.keys(chunks).map(key => {
+        const [x, y] = key.split(',').map(Number);
+        return [key, `world-chunks/chunk_${x}_${y}`];
+    }));
+    return {
+        manifest: { worldId: world.id, size, tileSize, chunks: paths },
+        chunks,
+    };
+}
+
+function packMask(mask) {
+    let packed = '';
+    for (let i = 0; i < mask.length; i += 4) {
+        let value = 0;
+        for (let bit = 0; bit < 4; bit++) if (mask[i + bit]) value |= 1 << bit;
+        packed += value.toString(16);
+    }
+    return packed;
+}
+
+function worldSurveyCode(ground, road, structure) {
+    if (road) return 'r';
+    if (structure >= 97 && structure <= 102 || structure >= 46 && structure <= 55 && (structure - 46) % 3 === 0) return 'm';
+    if (structure >= 44 && structure <= 55 || structure >= 107 && structure <= 114 || ground >= 103 && ground <= 106) return 'f';
+    if (structure >= 60 && structure <= 96 || structure >= 115 && structure <= 132) return 'b';
+    if (ground >= 8 && ground <= 11) return 'w';
+    if (ground >= 4 && ground <= 7 || ground === 126) return 's';
+    return 'g';
+}
+
+/** Strip full world-only arrays from the startup region file while keeping compact navigation and survey data. */
+function buildPublishedContent(content) {
+    const map = content.maps.r01_world, view = content.views.r01_world;
+    const ground = view.layers.find(layer => layer.name === 'Ground').data;
+    const roads = view.layers.find(layer => layer.name === 'Roads').data;
+    const structures = view.layers.find(layer => layer.name === 'Structures').data;
+    const worldSurvey = Array.from({ length: map.width * map.height }, (_, i) =>
+        worldSurveyCode(ground[i] - view.firstGid, !!roads[i], structures[i] - view.firstGid)).join('');
+    const maps = { ...content.maps, r01_world: { ...map, walk: [], drive: [],
+        navigation: { walk: packMask(map.walk), drive: packMask(map.drive) } } };
+    const views = { ...content.views, r01_world: { ...view, worldSurvey,
+        layers: view.layers.map(layer => ({ ...layer, data: [] })) } };
+    return { ...content, maps, views };
+}
+
+function stableJsonMeta(uuid) {
+    return JSON.stringify({ ver: '2.0.1', importer: 'json', imported: true, uuid,
+        files: ['.json'], subMetas: {}, userData: {} }, null, 2) + '\n';
+}
+
+function stableDirectoryMeta(uuid) {
+    return JSON.stringify({ ver: '1.2.0', importer: 'directory', imported: true, uuid,
+        files: [], subMetas: {}, userData: {} }, null, 2) + '\n';
+}
+
+function stableUuid(name) {
+    const bytes = crypto.createHash('sha1').update('MetalMaxWorld:' + name).digest().subarray(0, 16);
+    bytes[6] = (bytes[6] & 0x0f) | 0x50;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = bytes.toString('hex');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 function publishFile(file, source) {
@@ -225,10 +285,24 @@ function publish() {
         throw new Error('World atlas changed. Run python tools/world/build_chapter_outposts.py from the project root.');
     const content = build();
     publishChapterTables(content.maps, publishFile);
-    publishFile(path.join(output, 'region01.json'), JSON.stringify(content));
-    const chunkPack = buildWorldChunkPack(content, read(path.join(worldDir, 'world-manifest.json')));
-    const packBytes = JSON.stringify(chunkPack);
-    publishFile(path.join(output, 'world-chunks.json'), packBytes);
+    const publishedContent = buildPublishedContent(content);
+    publishFile(path.join(output, 'region01.json'), JSON.stringify(publishedContent));
+    const worldChunks = buildWorldChunks(content, read(path.join(worldDir, 'world-manifest.json')));
+    const chunkDir = path.join(output, 'world-chunks');
+    fs.mkdirSync(chunkDir, { recursive: true });
+    publishFile(chunkDir + '.meta', stableDirectoryMeta(stableUuid('assets/resources/gameplay/v1/world-chunks')));
+    publishFile(path.join(output, 'world-chunks.json'), JSON.stringify(worldChunks.manifest));
+    const chunkFiles = new Set(Object.values(worldChunks.manifest.chunks).map(resource => path.basename(resource) + '.json'));
+    for (const name of fs.readdirSync(chunkDir)) {
+        if (/^chunk_-?\d+_-?\d+\.json(?:\.meta)?$/.test(name) &&
+            !chunkFiles.has(name.replace(/\.meta$/, ''))) fs.rmSync(path.join(chunkDir, name), { force: true });
+    }
+    for (const [key, chunk] of Object.entries(worldChunks.chunks)) {
+        const resource = worldChunks.manifest.chunks[key];
+        const file = path.join(output, resource + '.json');
+        publishFile(file, JSON.stringify(chunk));
+        publishFile(file + '.meta', stableJsonMeta(stableUuid('assets/resources/gameplay/v1/' + resource + '.json')));
+    }
     const files = {
         'world-atlas.png': outpostAtlas,
         'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01_field.png',
@@ -256,8 +330,8 @@ function publish() {
         publishFile(file, bytes);
     }
     publishFile(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
-        world: content.maps.r01_world.contentVersion, chunks: Object.keys(chunkPack.chunks).length,
-        chunkPack: { file: 'world-chunks.json', sha256: crypto.createHash('sha256').update(packBytes).digest('hex') },
+        world: content.maps.r01_world.contentVersion, chunks: Object.keys(worldChunks.chunks).length,
+        chunkManifest: { file: 'world-chunks.json', sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, 'world-chunks.json'))).digest('hex') },
         atlases: { world: 'World_R01.chapter-outposts-atlas', town: 'wasteland_r01_field', interior: 'interior_field' },
         interiors: interiorFiles.map(file => {
             const source = 'client/assets/maps/r01_interiors/' + file;
@@ -265,7 +339,7 @@ function publish() {
         }),
         assets: Object.entries(files).map(([file, source]) => ({ file, source,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));
-    console.log(`Chapter one: ${Object.keys(content.maps).length} maps, ${Object.keys(chunkPack.chunks).length} overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);
+    console.log(`Chapter one: ${Object.keys(content.maps).length} maps, ${Object.keys(worldChunks.chunks).length} overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);
 }
 if (require.main === module) {
     if (process.argv.includes('--chapter-only')) publishChapterTables(build().maps, publishFile, process.argv.includes('--check'));

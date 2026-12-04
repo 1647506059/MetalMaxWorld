@@ -68,6 +68,8 @@ export interface MapDefinition {
     encounterRules?: { minSteps: number; maxSteps?: number; chance: number; graceSteps: number };
     walk: number[];
     drive: number[];
+    /** Compact regional navigation index. Four row-major cells per hexadecimal digit, lowest bit first. */
+    navigation?: { walk: string; drive: string };
     spawns: Record<string, Spawn>;
     portals: Portal[];
     gates?: Array<Bounds & { requiresFlag: string; text: string }>;
@@ -90,6 +92,17 @@ export interface LoadedCollision {
     cell(x: number, y: number, mode: TravelMode): number | undefined;
 }
 
+export function mapCell(map: MapDefinition, index: number, mode: TravelMode): number | undefined {
+    if (!Number.isSafeInteger(index) || index < 0 || index >= map.width * map.height) return;
+    const cells = map[mode];
+    if (cells.length) return cells[index];
+    const digit = map.navigation?.[mode][Math.floor(index / 4)];
+    if (digit === undefined) return;
+    const value = Number.parseInt(digit, 16);
+    if (Number.isNaN(value)) return;
+    return (value >> (index % 4)) & 1;
+}
+
 export function passable(map: MapDefinition, p: Point, mode: TravelMode, collision?: LoadedCollision): boolean {
     if (!Number.isInteger(p.x) || !Number.isInteger(p.y)) return false;
     const x = p.x - (map.originX || 0), y = p.y - (map.originY || 0);
@@ -97,7 +110,7 @@ export function passable(map: MapDefinition, p: Point, mode: TravelMode, collisi
     if (x < 0 || y < 0 || x + size > map.width || y + size > map.height) return false;
     if (collision) return collision.canOccupy(p.x, p.y, mode, size, size) === 'passable';
     for (let dy = 0; dy < size; dy++) for (let dx = 0; dx < size; dx++) {
-        if (map[mode][(y + dy) * map.width + x + dx] !== 1) return false;
+        if (mapCell(map, (y + dy) * map.width + x + dx, mode) !== 1) return false;
     }
     return true;
 }
@@ -112,7 +125,8 @@ export function movementBarrier(map:MapDefinition, p:Point, mode:TravelMode, fla
     if (passable(map,p,mode,collision)) return;
     if (mode === 'drive' && passable(map,p,'walk',collision)) {
         const index = (p.y-(map.originY || 0))*map.width+p.x-(map.originX || 0);
-        const text = !map.drive[index] ? '前方只能步行。按 V 下车后可以通过。'
+        const driveCell = collision ? collision.cell(p.x, p.y, 'drive') : mapCell(map, index, 'drive');
+        const text = !driveCell ? '前方只能步行。按 V 下车后可以通过。'
             : '前方空间不足，战车需要 '+size+'×'+size+' 格。请沿宽路行驶，或按 V 下车。';
         return {kind:'terrain',text};
     }

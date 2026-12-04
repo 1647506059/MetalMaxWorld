@@ -178,16 +178,18 @@ test('world projection draws only live objects and uses their restored coordinat
     }
 });
 
-test('streamed world tiles never fall back to flattened terrain for an unloaded cell', () => {
+test('published world tiles are empty until the corresponding chunk is installed', () => {
     const { map, view, hero, state } = scene('r01_world');
     const ground = view.layers.find(layer => layer.name === 'Ground');
     const { x, y } = map.spawns.from_factory;
-    assert.ok(fieldTile(view,ground,map,state.flags,x,y));
+    assert.equal(ground.data.length, 0);
+    assert.equal(fieldTile(view,ground,map,state.flags,x,y), 0);
     const tiles = { tileAt: (name, atX, atY) => {
         assert.deepEqual([name,atX,atY], ['Ground',x,y]);
         return 0;
     }};
     assert.equal(fieldTile(view,ground,map,state.flags,x,y,tiles), 0);
+    assert.equal(fieldTile(view,ground,map,state.flags,x,y,{ tileAt: () => 7 }), 7);
 
     const room = scene('r01_lab');
     const layer = room.view.layers.find(value => value.name === 'Ground');

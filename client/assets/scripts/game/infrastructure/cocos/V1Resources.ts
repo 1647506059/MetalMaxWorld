@@ -1,5 +1,6 @@
 import { AudioClip, JsonAsset, resources, Texture2D } from 'cc';
-import type { WorldChunkPack } from '../../content/world/WorldGrid';
+import type { WorldChunkFiles } from '../../application/WorldChunkResidency';
+import type { PlayableWorldChunk, WorldChunkManifest } from '../../content/world/WorldGrid';
 import type { V1Content } from '../../content/definitions/V1Content';
 import type { TrackMotion } from '../../presentation/shared/TankTrackMotion';
 import type { BattleVisualData, BattleTankArt } from '../../presentation/shared/BattleScene';
@@ -13,7 +14,7 @@ export interface AnimationData {
 export interface MonsterData { monsters: Array<{ id: string; frames: Array<{ id: string; rect: { x: number; y: number; width: number; height: number } }> }> }
 export interface V1Resources {
     content: V1Content;
-    worldChunks: WorldChunkPack;
+    worldChunks: WorldChunkFiles;
     hero: AnimationData;
     tank: AnimationData;
     monsters: MonsterData;
@@ -31,7 +32,7 @@ export async function loadV1Resources(): Promise<V1Resources> {
                 (error, value) => error ? reject(error) : resolve(value)));
             asset.addRef(); leases.push(asset); return asset.json as unknown as T;
         };
-        const content = await json<V1Content>('region01'), worldChunks = await json<WorldChunkPack>('world-chunks'), hero = await json<AnimationData>('hero-animations'),
+        const content = await json<V1Content>('region01'), worldChunkManifest = await json<WorldChunkManifest>('world-chunks'), hero = await json<AnimationData>('hero-animations'),
             tank = await json<AnimationData>('tank-animations'), monsters = await json<MonsterData>('monsters-animations'),
             battle = await json<BattleVisualData>('battle-data');
         const textures: Record<string, Texture2D> = {};
@@ -58,6 +59,26 @@ export async function loadV1Resources(): Promise<V1Resources> {
             clip.addRef(); leases.push(clip); sounds[name] = clip;
         }
         let disposed = false;
+        const worldChunks: WorldChunkFiles = {
+            manifest: worldChunkManifest,
+            async load(key) {
+                const entries = worldChunkManifest.chunks;
+                const path = Object.prototype.hasOwnProperty.call(entries, key) ? entries[key] : undefined;
+                if (!path || disposed) throw new Error('区块资源无法读取：' + key);
+                const asset = await new Promise<JsonAsset>((resolve, reject) => resources.load('gameplay/v1/' + path, JsonAsset,
+                    (error, value) => error ? reject(error) : resolve(value)));
+                asset.addRef();
+                let released = false;
+                const release = (): void => {
+                    if (!released) { released = true; asset.decRef(); }
+                };
+                if (disposed) {
+                    release();
+                    throw new Error('区块资源已关闭：' + key);
+                }
+                return { chunk: asset.json as unknown as PlayableWorldChunk, release };
+            },
+        };
         return { content, worldChunks, hero, tank, monsters, battle, sounds, textures,
             dispose(): void { if (!disposed) { disposed = true; leases.forEach(asset => asset.decRef()); } } };
     } catch (error) { leases.forEach(asset => asset.decRef()); throw error; }
