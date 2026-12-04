@@ -1,0 +1,1532 @@
+{
+  "contentVersion": "r01.chapter.3",
+  "contentSource": "client/assets/resources/gameplay/v1/region01.json",
+  "contentSha256": "9f5ab00b1dbfab4984f28eed0b8c01a1f2f1ec9c4764c51cb93846d6a126b558",
+  "mapAtlases": {
+    "world": {
+      "maps": 1,
+      "slots": 206,
+      "placed": 131,
+      "usedIncludingAnimation": 170
+    },
+    "town": {
+      "maps": 23,
+      "slots": 873,
+      "placed": 180,
+      "usedIncludingAnimation": 180
+    },
+    "interior": {
+      "maps": 2,
+      "slots": 175,
+      "placed": 162,
+      "usedIncludingAnimation": 162
+    }
+  },
+  "copiedFiles": {
+    "maps/world/world-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/world-atlas.png",
+      "sha256": "ce6cd15ee4bf38d674fbf7d37d43eaabebd42be046fb9b3f5d1523e2a3ccc696",
+      "authoredSource": "art/world_r01_streamed/World_R01.chapter-outposts-atlas.png"
+    },
+    "maps/town/town-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/town-atlas.png",
+      "sha256": "762c0860fa0028838c4739cc747f41d7d61c78ae3967e59d436fdae50eece9f9",
+      "authoredSource": "client/assets/maps/r01_fc/wasteland_r01_field.png"
+    },
+    "maps/interior/interior-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/interior-atlas.png",
+      "sha256": "a834fad854b8072fddc1e85600f7f2f16e7b34c602dc54c0151eeaa9e91f5446",
+      "authoredSource": "client/assets/maps/r01_interiors/interior_field.png"
+    },
+    "maps/interior/tiled/Laboratory.tmj": {
+      "path": "client/assets/maps/r01_interiors/Laboratory.tmj",
+      "sha256": "109afba60ed815201845f1fc83f2d5e517220ca44b9cac4587692ea56ce045d6"
+    },
+    "maps/interior/tiled/AssemblyFloor.tmj": {
+      "path": "client/assets/maps/r01_interiors/AssemblyFloor.tmj",
+      "sha256": "a35aa2825bcfeccabdfe34f7b3b822b9b05df7cf2f9ffe718bd4a8ed6a9d95b4"
+    },
+    "maps/interior/tiled/interior.tsj": {
+      "path": "client/assets/maps/r01_interiors/interior.tsj",
+      "sha256": "1f1a52348c98a9114804a34615427333f144019ff42fc5094550eeb11d111d24"
+    },
+    "maps/interior/tiled/interior.png": {
+      "path": "client/assets/maps/r01_interiors/interior.png",
+      "sha256": "a834fad854b8072fddc1e85600f7f2f16e7b34c602dc54c0151eeaa9e91f5446"
+    },
+    "characters/hero/hero-animations.json": {
+      "path": "client/assets/resources/gameplay/v1/hero-animations.json",
+      "sha256": "e6e8e804860f21821d61bac09eabbec874f8bd284d57b1ca795ce88954cba325",
+      "authoredSource": "art/characters/hero_r01/animation_v02/hero-r01.animations.json"
+    },
+    "characters/hero/hero-r01-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/hero-atlas.png",
+      "sha256": "39ba96007ccd3fef216f10ab2c5436edaddbec89b787a1837bdb7076d70fdb81",
+      "authoredSource": "art/characters/hero_r01/animation_v02/hero-r01-atlas.png"
+    },
+    "characters/hero/hero-r01-atlas-native.png": {
+      "path": "art/characters/hero_r01/animation_v02/hero-r01-atlas-native.png",
+      "sha256": "78128b4a7a2f38fb819d6b226e5629c69eecfcb8c86e419422e9ea529884085b"
+    },
+    "characters/hero-r01-design-v01.png": {
+      "path": "art/characters/hero_r01/hero-r01-design-v01.png",
+      "sha256": "492d1c199ffd27db89e29bd64cc82f56ba2bb061b5fe37d825b4260142bc69a6"
+    },
+    "characters/npc/merchant/down.idle.0.png": {
+      "path": "client/assets/resources/characters/animation_delivery_v02/merchant/frames/native/down.idle.0.png",
+      "sha256": "0f6a0f34b298b05cded1afeae0f12f3e9c0f5af775399d721fa1ec80ce054f1a"
+    },
+    "characters/npc/merchant/down.idle.1.png": {
+      "path": "client/assets/resources/characters/animation_delivery_v02/merchant/frames/native/down.idle.1.png",
+      "sha256": "55ee111c772c3ffedd156d44cdbab2b85f5a8e2fb40b6a313ad7c49097ddfeb0"
+    },
+    "characters/npc/guard/down.idle.0.png": {
+      "path": "client/assets/resources/characters/animation_delivery_v02/guard/frames/native/down.idle.0.png",
+      "sha256": "894880fc93f28e8aa91ed2008a5c5c2b4f536d605105fe1a20dbd0111ffd3eb0"
+    },
+    "characters/npc/guard/down.idle.1.png": {
+      "path": "client/assets/resources/characters/animation_delivery_v02/guard/frames/native/down.idle.1.png",
+      "sha256": "7e0abfd9fa0451bae5d06a0c6adb28bac0f223e197234474a48ba64c0f144fd9"
+    },
+    "characters/npc/assistant/down.idle.0.png": {
+      "path": "client/assets/resources/characters/animation_delivery_v02/assistant/frames/native/down.idle.0.png",
+      "sha256": "75d829f100d49c1e2f95ae677fd5ed6ce750dbbc9f563e5c3c51a69d31586b1f"
+    },
+    "characters/npc/assistant/down.idle.1.png": {
+      "path": "client/assets/resources/characters/animation_delivery_v02/assistant/frames/native/down.idle.1.png",
+      "sha256": "5837e7963ce15427afe6124cf4f70c738b61e17f64fafdf824b3cf5f116d0b91"
+    },
+    "monsters/monsters-animations.json": {
+      "path": "client/assets/resources/gameplay/v1/monsters-animations.json",
+      "sha256": "0b6a78867dc563363e78d2e20f139d074dd267a4ea3e5b199a7395b5e03fc3a2",
+      "authoredSource": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json"
+    },
+    "monsters/monsters-r01-v02-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/monsters-atlas.png",
+      "sha256": "0a1d8b052ed14e9cb6576391652c047f86b89202d64a26d44967dc4b32d232eb",
+      "authoredSource": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png"
+    },
+    "vehicles/guitu/tank-animations.json": {
+      "path": "client/assets/resources/gameplay/v1/tank-animations.json",
+      "sha256": "5d7a6ebd4ebefba1562e77df5ef48c3d3097b7ff5fb99fc1c495d26be4e75a96",
+      "authoredSource": "art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json"
+    },
+    "vehicles/guitu/tank-map-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/tank-map-atlas.png",
+      "sha256": "fd557dd8822b09fd13afb42248a20fa4060496080101463e4c3981ef1b78002f",
+      "authoredSource": "art/region01_design/animations/tank_guitu_hd_v03/runtime-map-atlas.png"
+    },
+    "vehicles/guitu/tank-battle-atlas.png": {
+      "path": "client/assets/resources/gameplay/v1/tank-battle-atlas.png",
+      "sha256": "75a68d50213fbc698171862c2815112923d149d560b5a4cb457ce442844b3e2d",
+      "authoredSource": "art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png"
+    },
+    "battle/battle-data.json": {
+      "path": "client/assets/resources/gameplay/v1/battle-data.json",
+      "sha256": "b15023c6da53c9e009e967ea0a72796be88e8c18077dec0cfd4804d83b390d2b",
+      "authoredSource": "art/battle_r01_v01/battle-data.json"
+    },
+    "battle/battle-backgrounds.png": {
+      "path": "client/assets/resources/gameplay/v1/battle-backgrounds.png",
+      "sha256": "3eeb7cf1a6d9d4bbc1ebcb20854f3e23474f4b817414f55b989ed7dcc8b8fb95",
+      "authoredSource": "art/battle_r01_v01/battle-backgrounds.png"
+    },
+    "battle/battle-effects.png": {
+      "path": "client/assets/resources/gameplay/v1/battle-effects.png",
+      "sha256": "409a1750bd41d09ec3ae96577440e52014ce90f476ea42805b4ef841ec5e227d",
+      "authoredSource": "art/fc_combat/effects/fc-effects-atlas.png"
+    },
+    "interactions/objects/object-device.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-device.png",
+      "sha256": "1f5696b03e6153e332b38565e499efadc1082953387555deea6a703e45a7b999"
+    },
+    "interactions/objects/object-document.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-document.png",
+      "sha256": "be85f51f703e9001ca02c6fe058e68eb4aeaa1f7806486bd4dd0af364b3b25be"
+    },
+    "interactions/objects/object-family-toolbag.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-family-toolbag.png",
+      "sha256": "d4ed2cf6af480f6c69d8251df5835de9ca928f03421230529d88944caa701038"
+    },
+    "interactions/objects/object-sample-terminal.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-sample-terminal.png",
+      "sha256": "8a5554d39fc582f951a4ca5494b00da7225871aa84df9038dcb4293512998160"
+    },
+    "interactions/objects/object-supplies.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-supplies.png",
+      "sha256": "adda46555585faf58edb07c141159937492538adf58e5158e0527cb32f916cab"
+    },
+    "interactions/objects/object-survey.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-survey.png",
+      "sha256": "d3647a14cbcde22fe3164695f4ac09a7fc912fd7ce7ef7a9321004936877bc18"
+    },
+    "interactions/objects/object-vehicle-terminal.png": {
+      "path": "client/assets/resources/gameplay/interaction/object-vehicle-terminal.png",
+      "sha256": "7dd23cf6f69055e571a0548971001d0f853852030027ef1257ba982f4dbe5fb7"
+    },
+    "interactions/portraits/speaker-ahe.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-ahe.png",
+      "sha256": "5cb5cdb69dd89c7fdb7cbd86eb21ec091008e84ed4a2039557810aa398ae2924"
+    },
+    "interactions/portraits/speaker-dune-equipment.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-dune-equipment.png",
+      "sha256": "5827b0c19a9e1cdd28f795e10f692c76f847e269dc85df4c7456627a2b09c896"
+    },
+    "interactions/portraits/speaker-dune-inn.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-dune-inn.png",
+      "sha256": "36a5d4e2c8ba18e25b48dd759a2a7a615f7460bce1fc9e53d1f7c815f174a9b7"
+    },
+    "interactions/portraits/speaker-dune-tools.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-dune-tools.png",
+      "sha256": "16e300475e0309a09e5a3969f80d0e022035759f8783c90fce05e55b32df6a24"
+    },
+    "interactions/portraits/speaker-dune-vehicle.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-dune-vehicle.png",
+      "sha256": "3089b67235cc9d5ea66a4fb70a5326a34c8fb62ac660db9ed863297e0a542758"
+    },
+    "interactions/portraits/speaker-father.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-father.png",
+      "sha256": "2c542ffbcc3c55143996f32282ea7a60230a52009ca892dd1da4ddf4f1f72eaf"
+    },
+    "interactions/portraits/speaker-guild.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-guild.png",
+      "sha256": "dd5316d642ed4a67f851a51273eac110a04ab45d99b402e68ade7d1a99723d13"
+    },
+    "interactions/portraits/speaker-hero.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-hero.png",
+      "sha256": "2b7f00b8a0d2ceec76704ade6190bb03b4ba6e845cf05e086fa5ddcd89b4b037"
+    },
+    "interactions/portraits/speaker-laoshuan.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-laoshuan.png",
+      "sha256": "3d454a08a478df7c20f8aeeaf586ba1ecf29b171bef3b3866de578dc6b44dba6"
+    },
+    "interactions/portraits/speaker-npc.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-npc.png",
+      "sha256": "554f0f091895a5c0e11a6f6b7fee846a38ee2ddac4967c6ec1fe42a529016a7f"
+    },
+    "interactions/portraits/speaker-pine-equipment.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-pine-equipment.png",
+      "sha256": "6a9cb16cdbcedb98df39ea9aae35ebae4bf69e573b5e64b98b27c44ea92e5e6c"
+    },
+    "interactions/portraits/speaker-pine-inn.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-pine-inn.png",
+      "sha256": "92791172649cbbe560356098612b265c6e8b14fd1354249295a142e270e6546e"
+    },
+    "interactions/portraits/speaker-pine-tools.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-pine-tools.png",
+      "sha256": "5b57a06519c94ad59cd63f8f09ad6397196e3bca962a6df4b649095529566d85"
+    },
+    "interactions/portraits/speaker-pine-vehicle.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-pine-vehicle.png",
+      "sha256": "b583ae9539a531864dd818f840a6e87003cd3493def99b4ec192f88aa9564368"
+    },
+    "interactions/portraits/speaker-recycler.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-recycler.png",
+      "sha256": "2cdcad541f96a444f7525cfe3c49cd5a4f638e3dd65d32ba16d955ef01126a04"
+    },
+    "interactions/portraits/speaker-shazhou.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-shazhou.png",
+      "sha256": "df5d39f5a562adc7f53a96a1130fdfe1618bab4ee0e2983f56e0c0af693e2614"
+    },
+    "interactions/portraits/speaker-town-equipment.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-town-equipment.png",
+      "sha256": "675df47a6f52e9eb23c29a3f3d97663f136efc4cc53ec0d81764a82284def9f6"
+    },
+    "interactions/portraits/speaker-town-tools.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-town-tools.png",
+      "sha256": "5631318022a9a2230e96b53db90723877fd58b9c93f708aed08db35a40389b56"
+    },
+    "interactions/portraits/speaker-town-vehicle.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-town-vehicle.png",
+      "sha256": "167a947c4e65fcb48b2dd67b72ea1673f3b85a21eea570aeb8a3114ff783cda0"
+    },
+    "interactions/portraits/speaker-world-dry-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-dry-station.png",
+      "sha256": "41b4c2568fef7edf0f12d7ec1fb5005e026a88e2933255debe4a18aaf1e4f80d"
+    },
+    "interactions/portraits/speaker-world-dune-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-dune-station.png",
+      "sha256": "0ff7e173402a871c80c28afec006b51642d35d0f69c9c8c3749293327a306379"
+    },
+    "interactions/portraits/speaker-world-east-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-east-station.png",
+      "sha256": "2dfa383dff9b45866aad7d844e7f7d2c903ec14b6f954be2cbcc13cca2a5463d"
+    },
+    "interactions/portraits/speaker-world-ferryman.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-ferryman.png",
+      "sha256": "79aa4de401850511bbd454afe997fd6758d664246d76d87925bbca1b01e571f4"
+    },
+    "interactions/portraits/speaker-world-lake-resident.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-lake-resident.png",
+      "sha256": "1c3a7c659b7bc0e15022d0fa2075fd7c4eab80abe3d5091d669a8cd3e89eb8cb"
+    },
+    "interactions/portraits/speaker-world-north-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-north-station.png",
+      "sha256": "1b34d1d72f451d61bcc01e2d76f83d34db5a1cb24b602ab4d995489ecdebde62"
+    },
+    "interactions/portraits/speaker-world-oasis-resident.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-oasis-resident.png",
+      "sha256": "47531c0e3b8d880812e1b8fb3700215c4ac407910abfcd21244235e8c9b564b0"
+    },
+    "interactions/portraits/speaker-world-pine-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-pine-station.png",
+      "sha256": "08b6136305c593ec895c3da49ce14867ec02e72a2063661039dc50ca054f0f00"
+    },
+    "interactions/portraits/speaker-world-sand-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-sand-station.png",
+      "sha256": "4cb7a5089e75129ead61bb0454d44dbfa1bf5c518308c75070a983de9bd05fed"
+    },
+    "interactions/portraits/speaker-world-south-resident.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-south-resident.png",
+      "sha256": "c07a8c817c5d9f89b27fab7a299798d40df7f87c95d7c858014cc2b2718ef1a8"
+    },
+    "interactions/portraits/speaker-world-southwest-station.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-southwest-station.png",
+      "sha256": "09a00dafcb7df62abf0ee81f4045eb85df8234418c3cca70e06d2049d3c6cbc0"
+    },
+    "interactions/portraits/speaker-world-west-resident.png": {
+      "path": "client/assets/resources/gameplay/interaction/speaker-world-west-resident.png",
+      "sha256": "1f9021a3eb5f54fb6d1d25d51e1c7b34392e75c0ab25a02d33b648febc7250a7"
+    },
+    "legacy-ecs/prototype.png": {
+      "path": "client/assets/resources/maps/prototype.png",
+      "sha256": "70d02f2720e6823b3930102f069988d51b1348a41fa19a07dac86e66efa296ed"
+    },
+    "legacy-ecs/units-placeholder.png": {
+      "path": "client/assets/resources/maps/units-placeholder.png",
+      "sha256": "37d2b81cc88b67115db3baf27cf9250ab4cb5b756d1e6a854793e4417107a1ab"
+    },
+    "sources/original-art-provenance.json": {
+      "path": "client/assets/maps/world_r01_streamed/original-art-provenance.json",
+      "sha256": "30d3b52eb604776d7361584e681387f6ad6a1e798ef92981f0e2059ffa4a4cf0"
+    },
+    "sources/metalmax-source-LICENSE.txt": {
+      "path": "art/world_r01_streamed/references/metalmax-source-LICENSE.txt",
+      "sha256": "d9d8057daf9ee585f5dbd3319190f4f346e534c39f102ddb709efd1a9561f9ac"
+    },
+    "sources/battle/MetalMaxRemake-LICENSE.txt": {
+      "path": "art/fc_combat/source/MetalMaxRemake-LICENSE.txt",
+      "sha256": "d9d8057daf9ee585f5dbd3319190f4f346e534c39f102ddb709efd1a9561f9ac"
+    },
+    "sources/battle/MetalMaxRe-LICENSE.txt": {
+      "path": "art/fc_combat/source/MetalMaxRe-LICENSE.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "sources/runtime-source-manifest.json": {
+      "path": "client/assets/resources/gameplay/v1/source-manifest.json",
+      "sha256": "7c5ff8ef9fcebd902b41ca8a4b152a6a956cf4c02c927e3a254c18918f6b3bfa"
+    }
+  },
+  "splitFrames": {
+    "characters/hero/frames/x2/escape.down.walk.0.png": {
+      "id": "escape.down.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.down.walk.1.png": {
+      "id": "escape.down.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 70,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.down.walk.2.png": {
+      "id": "escape.down.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.down.walk.3.png": {
+      "id": "escape.down.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 206,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.down.idle.0.png": {
+      "id": "escape.down.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 274,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.down.idle.1.png": {
+      "id": "escape.down.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 342,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.left.walk.0.png": {
+      "id": "escape.left.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.left.walk.1.png": {
+      "id": "escape.left.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 70,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.left.walk.2.png": {
+      "id": "escape.left.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.left.walk.3.png": {
+      "id": "escape.left.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 206,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.left.idle.0.png": {
+      "id": "escape.left.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 274,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.left.idle.1.png": {
+      "id": "escape.left.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 342,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.right.walk.0.png": {
+      "id": "escape.right.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 138,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.right.walk.1.png": {
+      "id": "escape.right.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 70,
+        "y": 138,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.right.walk.2.png": {
+      "id": "escape.right.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 138,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.right.walk.3.png": {
+      "id": "escape.right.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 206,
+        "y": 138,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.right.idle.0.png": {
+      "id": "escape.right.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 274,
+        "y": 138,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.right.idle.1.png": {
+      "id": "escape.right.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 342,
+        "y": 138,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.up.walk.0.png": {
+      "id": "escape.up.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 206,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.up.walk.1.png": {
+      "id": "escape.up.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 70,
+        "y": 206,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.up.walk.2.png": {
+      "id": "escape.up.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 206,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.up.walk.3.png": {
+      "id": "escape.up.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 206,
+        "y": 206,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.up.idle.0.png": {
+      "id": "escape.up.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 274,
+        "y": 206,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/x2/escape.up.idle.1.png": {
+      "id": "escape.up.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas.png",
+      "rect": {
+        "x": 342,
+        "y": 206,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "characters/hero/frames/native/escape.down.walk.0.png": {
+      "id": "escape.down.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.down.walk.1.png": {
+      "id": "escape.down.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 35,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.down.walk.2.png": {
+      "id": "escape.down.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 69,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.down.walk.3.png": {
+      "id": "escape.down.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 103,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.down.idle.0.png": {
+      "id": "escape.down.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 137,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.down.idle.1.png": {
+      "id": "escape.down.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 171,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.left.walk.0.png": {
+      "id": "escape.left.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 1,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.left.walk.1.png": {
+      "id": "escape.left.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 35,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.left.walk.2.png": {
+      "id": "escape.left.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 69,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.left.walk.3.png": {
+      "id": "escape.left.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 103,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.left.idle.0.png": {
+      "id": "escape.left.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 137,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.left.idle.1.png": {
+      "id": "escape.left.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 171,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.right.walk.0.png": {
+      "id": "escape.right.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 1,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.right.walk.1.png": {
+      "id": "escape.right.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 35,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.right.walk.2.png": {
+      "id": "escape.right.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 69,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.right.walk.3.png": {
+      "id": "escape.right.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 103,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.right.idle.0.png": {
+      "id": "escape.right.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 137,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.right.idle.1.png": {
+      "id": "escape.right.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 171,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.up.walk.0.png": {
+      "id": "escape.up.walk.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 1,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.up.walk.1.png": {
+      "id": "escape.up.walk.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 35,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.up.walk.2.png": {
+      "id": "escape.up.walk.2",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 69,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.up.walk.3.png": {
+      "id": "escape.up.walk.3",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 103,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.up.idle.0.png": {
+      "id": "escape.up.idle.0",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 137,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "characters/hero/frames/native/escape.up.idle.1.png": {
+      "id": "escape.up.idle.1",
+      "atlas": "characters/hero/hero-r01-atlas-native.png",
+      "rect": {
+        "x": 171,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "monsters/r01_scrap_ant/idle_00.png": {
+      "id": "r01_scrap_ant/idle_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 48,
+        "y": 58,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_scrap_ant/idle_01.png": {
+      "id": "r01_scrap_ant/idle_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 304,
+        "y": 58,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_scrap_ant/attack_00.png": {
+      "id": "r01_scrap_ant/attack_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 560,
+        "y": 58,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_scrap_ant/attack_01.png": {
+      "id": "r01_scrap_ant/attack_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 816,
+        "y": 58,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_acid_killer_bug/idle_00.png": {
+      "id": "r01_acid_killer_bug/idle_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 48,
+        "y": 220,
+        "w": 160,
+        "h": 92
+      }
+    },
+    "monsters/r01_acid_killer_bug/idle_01.png": {
+      "id": "r01_acid_killer_bug/idle_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 304,
+        "y": 220,
+        "w": 160,
+        "h": 92
+      }
+    },
+    "monsters/r01_acid_killer_bug/attack_00.png": {
+      "id": "r01_acid_killer_bug/attack_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 560,
+        "y": 220,
+        "w": 160,
+        "h": 92
+      }
+    },
+    "monsters/r01_acid_killer_bug/attack_01.png": {
+      "id": "r01_acid_killer_bug/attack_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 816,
+        "y": 220,
+        "w": 160,
+        "h": 92
+      }
+    },
+    "monsters/r01_boiler_snail/idle_00.png": {
+      "id": "r01_boiler_snail/idle_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 48,
+        "y": 378,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_boiler_snail/idle_01.png": {
+      "id": "r01_boiler_snail/idle_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 304,
+        "y": 378,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_boiler_snail/attack_00.png": {
+      "id": "r01_boiler_snail/attack_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 560,
+        "y": 378,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_boiler_snail/attack_01.png": {
+      "id": "r01_boiler_snail/attack_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 816,
+        "y": 378,
+        "w": 160,
+        "h": 94
+      }
+    },
+    "monsters/r01_pipe_cannon/idle_00.png": {
+      "id": "r01_pipe_cannon/idle_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 50,
+        "y": 504,
+        "w": 155,
+        "h": 128
+      }
+    },
+    "monsters/r01_pipe_cannon/idle_01.png": {
+      "id": "r01_pipe_cannon/idle_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 306,
+        "y": 504,
+        "w": 155,
+        "h": 128
+      }
+    },
+    "monsters/r01_pipe_cannon/attack_00.png": {
+      "id": "r01_pipe_cannon/attack_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 562,
+        "y": 504,
+        "w": 155,
+        "h": 128
+      }
+    },
+    "monsters/r01_pipe_cannon/attack_01.png": {
+      "id": "r01_pipe_cannon/attack_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 818,
+        "y": 504,
+        "w": 155,
+        "h": 128
+      }
+    },
+    "monsters/r01_h07/idle_00.png": {
+      "id": "r01_h07/idle_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 59,
+        "y": 664,
+        "w": 138,
+        "h": 128
+      }
+    },
+    "monsters/r01_h07/idle_01.png": {
+      "id": "r01_h07/idle_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 315,
+        "y": 664,
+        "w": 138,
+        "h": 128
+      }
+    },
+    "monsters/r01_h07/attack_00.png": {
+      "id": "r01_h07/attack_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 571,
+        "y": 664,
+        "w": 138,
+        "h": 128
+      }
+    },
+    "monsters/r01_h07/attack_01.png": {
+      "id": "r01_h07/attack_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 827,
+        "y": 664,
+        "w": 138,
+        "h": 128
+      }
+    },
+    "monsters/r01_rivet_jaw/idle_00.png": {
+      "id": "r01_rivet_jaw/idle_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 60,
+        "y": 824,
+        "w": 136,
+        "h": 128
+      }
+    },
+    "monsters/r01_rivet_jaw/idle_01.png": {
+      "id": "r01_rivet_jaw/idle_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 316,
+        "y": 824,
+        "w": 136,
+        "h": 128
+      }
+    },
+    "monsters/r01_rivet_jaw/attack_00.png": {
+      "id": "r01_rivet_jaw/attack_00",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 572,
+        "y": 824,
+        "w": 136,
+        "h": 128
+      }
+    },
+    "monsters/r01_rivet_jaw/attack_01.png": {
+      "id": "r01_rivet_jaw/attack_01",
+      "atlas": "monsters/monsters-r01-v02-atlas.png",
+      "rect": {
+        "x": 828,
+        "y": 824,
+        "w": 136,
+        "h": 128
+      }
+    },
+    "vehicles/guitu/map-frames/down.drive.0.png": {
+      "id": "down.drive.0",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/down.drive.1.png": {
+      "id": "down.drive.1",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 70,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/left.drive.0.png": {
+      "id": "left.drive.0",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/left.drive.1.png": {
+      "id": "left.drive.1",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 206,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/right.drive.0.png": {
+      "id": "right.drive.0",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/right.drive.1.png": {
+      "id": "right.drive.1",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 70,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/up.drive.0.png": {
+      "id": "up.drive.0",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/map-frames/up.drive.1.png": {
+      "id": "up.drive.1",
+      "atlas": "vehicles/guitu/tank-map-atlas.png",
+      "rect": {
+        "x": 206,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "vehicles/guitu/battle-parts/chassis.png": {
+      "id": "chassis",
+      "atlas": "vehicles/guitu/tank-battle-atlas.png",
+      "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 134,
+        "h": 140
+      }
+    },
+    "vehicles/guitu/battle-parts/item.first_main_gun.png": {
+      "id": "item.first_main_gun",
+      "atlas": "vehicles/guitu/tank-battle-atlas.png",
+      "rect": {
+        "x": 138,
+        "y": 2,
+        "w": 75,
+        "h": 19
+      }
+    },
+    "vehicles/guitu/battle-parts/item.r01.long_cannon.png": {
+      "id": "item.r01.long_cannon",
+      "atlas": "vehicles/guitu/tank-battle-atlas.png",
+      "rect": {
+        "x": 215,
+        "y": 2,
+        "w": 123,
+        "h": 20
+      }
+    },
+    "vehicles/guitu/battle-parts/item.r01.20mm.png": {
+      "id": "item.r01.20mm",
+      "atlas": "vehicles/guitu/tank-battle-atlas.png",
+      "rect": {
+        "x": 340,
+        "y": 2,
+        "w": 52,
+        "h": 20
+      }
+    },
+    "battle/backgrounds/wilderness.png": {
+      "id": "wilderness",
+      "atlas": "battle/battle-backgrounds.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "battle/backgrounds/forest.png": {
+      "id": "forest",
+      "atlas": "battle/battle-backgrounds.png",
+      "rect": {
+        "x": 960,
+        "y": 0,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "battle/backgrounds/scrapyard.png": {
+      "id": "scrapyard",
+      "atlas": "battle/battle-backgrounds.png",
+      "rect": {
+        "x": 0,
+        "y": 400,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "battle/backgrounds/factory.png": {
+      "id": "factory",
+      "atlas": "battle/battle-backgrounds.png",
+      "rect": {
+        "x": 960,
+        "y": 400,
+        "w": 960,
+        "h": 400
+      }
+    },
+    "battle/effects/cannon-hit-01-00.png": {
+      "id": "cannon-hit-01-00",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-01.png": {
+      "id": "cannon-hit-01-01",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-02.png": {
+      "id": "cannon-hit-01-02",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-03.png": {
+      "id": "cannon-hit-01-03",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 288,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-04.png": {
+      "id": "cannon-hit-01-04",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 384,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-05.png": {
+      "id": "cannon-hit-01-05",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 480,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-06.png": {
+      "id": "cannon-hit-01-06",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 576,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-07.png": {
+      "id": "cannon-hit-01-07",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 672,
+        "y": 0,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-08.png": {
+      "id": "cannon-hit-01-08",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 0,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-09.png": {
+      "id": "cannon-hit-01-09",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 96,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-10.png": {
+      "id": "cannon-hit-01-10",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 192,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-01-11.png": {
+      "id": "cannon-hit-01-11",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 288,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-00.png": {
+      "id": "cannon-hit-27-00",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 384,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-01.png": {
+      "id": "cannon-hit-27-01",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 480,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-02.png": {
+      "id": "cannon-hit-27-02",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 576,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-03.png": {
+      "id": "cannon-hit-27-03",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 672,
+        "y": 96,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-04.png": {
+      "id": "cannon-hit-27-04",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 0,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-05.png": {
+      "id": "cannon-hit-27-05",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 96,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-06.png": {
+      "id": "cannon-hit-27-06",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 192,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-07.png": {
+      "id": "cannon-hit-27-07",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 288,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-08.png": {
+      "id": "cannon-hit-27-08",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 384,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-09.png": {
+      "id": "cannon-hit-27-09",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 480,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-10.png": {
+      "id": "cannon-hit-27-10",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 576,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-11.png": {
+      "id": "cannon-hit-27-11",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 672,
+        "y": 192,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-12.png": {
+      "id": "cannon-hit-27-12",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 0,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-13.png": {
+      "id": "cannon-hit-27-13",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 96,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-14.png": {
+      "id": "cannon-hit-27-14",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 192,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-15.png": {
+      "id": "cannon-hit-27-15",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 288,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-16.png": {
+      "id": "cannon-hit-27-16",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 384,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-17.png": {
+      "id": "cannon-hit-27-17",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 480,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-18.png": {
+      "id": "cannon-hit-27-18",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 576,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-19.png": {
+      "id": "cannon-hit-27-19",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 672,
+        "y": 288,
+        "w": 96,
+        "h": 96
+      }
+    },
+    "battle/effects/cannon-hit-27-20.png": {
+      "id": "cannon-hit-27-20",
+      "atlas": "battle/battle-effects.png",
+      "rect": {
+        "x": 0,
+        "y": 384,
+        "w": 96,
+        "h": 96
+      }
+    }
+  }
+}

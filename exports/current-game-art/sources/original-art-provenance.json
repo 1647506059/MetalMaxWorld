@@ -1,0 +1,1289 @@
+{
+  "source": "https://github.com/MetalMaxRemake/metalmax",
+  "commit": "21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359",
+  "upstreamDataCredit": "AFoolLove/MetalMaxRe",
+  "originalArt": "Crea-Tech / Data East, Metal Max (FC, 1991)",
+  "processing": "Original 16x16 pixels, integer 2x nearest scaling, 1px padding. Mountain backgrounds explicitly swap the grass/sand palette entry to match the underlying terrain; mountain artwork is retained. No AI redraw. Town building overlays make terrain outside the original black outlines transparent so the authored ground and road show through.",
+  "tiles": [
+    {
+      "name": "grass_0",
+      "gid": 2049,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "grass_1",
+      "gid": 2050,
+      "originalTileId": 3,
+      "nativeRgbaSha256": "85974eea6ef0bd5b265a58c0ba7c21818e81604669ea14bde16ba663f10ae317"
+    },
+    {
+      "name": "grass_2",
+      "gid": 2051,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "grass_3",
+      "gid": 2052,
+      "originalTileId": 3,
+      "nativeRgbaSha256": "85974eea6ef0bd5b265a58c0ba7c21818e81604669ea14bde16ba663f10ae317"
+    },
+    {
+      "name": "sand_0",
+      "gid": 2053,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "sand_1",
+      "gid": 2054,
+      "originalTileId": 11,
+      "nativeRgbaSha256": "03722e04d269956b7883527f92121b51464a9fd068d405b09960225748a184df"
+    },
+    {
+      "name": "sand_2",
+      "gid": 2055,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "sand_3",
+      "gid": 2056,
+      "originalTileId": 11,
+      "nativeRgbaSha256": "03722e04d269956b7883527f92121b51464a9fd068d405b09960225748a184df"
+    },
+    {
+      "name": "water_0",
+      "gid": 2057,
+      "originalTileId": 15,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e"
+    },
+    {
+      "name": "water_1",
+      "gid": 2058,
+      "originalTileId": 15,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e"
+    },
+    {
+      "name": "water_2",
+      "gid": 2059,
+      "originalTileId": 15,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e"
+    },
+    {
+      "name": "water_3",
+      "gid": 2060,
+      "originalTileId": 15,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e"
+    },
+    {
+      "name": "road_0",
+      "gid": 2061,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_0",
+      "gid": 2062,
+      "originalTileId": 15,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e"
+    },
+    {
+      "name": "road_1",
+      "gid": 2063,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_1",
+      "gid": 2064,
+      "originalTileId": 35,
+      "nativeRgbaSha256": "6da1dc83440d1c644d9e47223d97d01a611a3ef3aeb28330d27839654bb17717"
+    },
+    {
+      "name": "road_2",
+      "gid": 2065,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_2",
+      "gid": 2066,
+      "originalTileId": 112,
+      "nativeRgbaSha256": "1325cd8dd931aa8528d2c4b04285050079f6f1dc2243737d994cd3f3b371f42a"
+    },
+    {
+      "name": "road_3",
+      "gid": 2067,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_3",
+      "gid": 2068,
+      "originalTileId": 344,
+      "nativeRgbaSha256": "ed7e07f2a554d6f8d5d743d3115fb74b2431bdbbb0c24d8a8c31413a811b5a34"
+    },
+    {
+      "name": "road_4",
+      "gid": 2069,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_4",
+      "gid": 2070,
+      "originalTileId": 39,
+      "nativeRgbaSha256": "d1e87f3130ef938469185d7570cd012b358556a5a9e5d728416df288586a1f89"
+    },
+    {
+      "name": "road_5",
+      "gid": 2071,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_5",
+      "gid": 2072,
+      "originalTileId": 547,
+      "nativeRgbaSha256": "b49a9d0e128eb40a74a3396b31099aae466e6a67c1360f4a6f8f595ead44bf5a"
+    },
+    {
+      "name": "road_6",
+      "gid": 2073,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_6",
+      "gid": 2074,
+      "originalTileId": 47,
+      "nativeRgbaSha256": "fa8f0f71952b0552d8320617f634d6b83731ab62f681a4a85f44fc523c676b95"
+    },
+    {
+      "name": "road_7",
+      "gid": 2075,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_7",
+      "gid": 2076,
+      "originalTileId": 545,
+      "nativeRgbaSha256": "e4d5977d5fd8408a953f55265fde3f93b98d3d7aacac42e9e5fc932a981673d1"
+    },
+    {
+      "name": "road_8",
+      "gid": 2077,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_8",
+      "gid": 2078,
+      "originalTileId": 13,
+      "nativeRgbaSha256": "9196750ec1915297648cb7b0f05ed606c49940efbd0057aeb3a8ae4fd125bee9"
+    },
+    {
+      "name": "road_9",
+      "gid": 2079,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_9",
+      "gid": 2080,
+      "originalTileId": 31,
+      "nativeRgbaSha256": "5d6da27e028589bfe919402081b0bc596e3f4584683ca7735ec0af172aee4b4a"
+    },
+    {
+      "name": "road_10",
+      "gid": 2081,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_10",
+      "gid": 2082,
+      "originalTileId": 677,
+      "nativeRgbaSha256": "80008cf3f82d580dc4f6617daf9a7223a9289fe70498f3755dbda479da1e7a26"
+    },
+    {
+      "name": "road_11",
+      "gid": 2083,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_11",
+      "gid": 2084,
+      "originalTileId": 398,
+      "nativeRgbaSha256": "d8d6fb751d774a29c671ebe881e6945e2510ca3b9303db379ae605cfc2da50b1"
+    },
+    {
+      "name": "road_12",
+      "gid": 2085,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_12",
+      "gid": 2086,
+      "originalTileId": 85,
+      "nativeRgbaSha256": "d298138c4958ec3753f87c03260604c878dba58954880037ea5405de6c142bcc"
+    },
+    {
+      "name": "road_13",
+      "gid": 2087,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_13",
+      "gid": 2088,
+      "originalTileId": 218,
+      "nativeRgbaSha256": "57273e09be4531f1a128eb9ca0056cc165d7f4782b2e666fe26a5c981288fc42"
+    },
+    {
+      "name": "road_14",
+      "gid": 2089,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_14",
+      "gid": 2090,
+      "originalTileId": 154,
+      "nativeRgbaSha256": "480649133300a288076a53ce4f911ef3d4f6853a59481bfc8dbdcf16d63f8eb2"
+    },
+    {
+      "name": "road_15",
+      "gid": 2091,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bank_15",
+      "gid": 2092,
+      "originalTileId": 1040,
+      "nativeRgbaSha256": "910dad0d9ea38058cfdf88cfbc8ec3c60f365a248b9e3843ff997817c3a1156e"
+    },
+    {
+      "name": "tree_0",
+      "gid": 2093,
+      "originalTileId": 27,
+      "nativeRgbaSha256": "385fe3125cdd1392d4968a9f0715b6736342d29a3176e8d5138bf77d3484bdb1"
+    },
+    {
+      "name": "pine_0",
+      "gid": 2094,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "mountain_0",
+      "gid": 2095,
+      "originalTileId": 1,
+      "nativeRgbaSha256": "af9d77eb4dfb370bf50c62e5b207f45ad72cf4f036537dd4e7831407b92546aa"
+    },
+    {
+      "name": "tree_1",
+      "gid": 2096,
+      "originalTileId": 2,
+      "nativeRgbaSha256": "55f75de1c77d8991eed5dfc1d00ef08b1f391341218da4f6cdec529b8f0b69bf"
+    },
+    {
+      "name": "pine_1",
+      "gid": 2097,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "mountain_1",
+      "gid": 2098,
+      "originalTileId": 5,
+      "nativeRgbaSha256": "e96b98743245d43d17fa2b9bd33d211e06f501986c02d936c32117291bc13e07"
+    },
+    {
+      "name": "tree_2",
+      "gid": 2099,
+      "originalTileId": 27,
+      "nativeRgbaSha256": "385fe3125cdd1392d4968a9f0715b6736342d29a3176e8d5138bf77d3484bdb1"
+    },
+    {
+      "name": "pine_2",
+      "gid": 2100,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "mountain_2",
+      "gid": 2101,
+      "originalTileId": 9,
+      "nativeRgbaSha256": "74d976eb60c0fbda9b9dba8b90adede964d94c7c5d647ed96ea2613a10768bb5"
+    },
+    {
+      "name": "tree_3",
+      "gid": 2102,
+      "originalTileId": 2,
+      "nativeRgbaSha256": "55f75de1c77d8991eed5dfc1d00ef08b1f391341218da4f6cdec529b8f0b69bf"
+    },
+    {
+      "name": "pine_3",
+      "gid": 2103,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "mountain_3",
+      "gid": 2104,
+      "originalTileId": 22,
+      "nativeRgbaSha256": "6b010b72f2a1646b8e0e84e65eb1256745cbaf0617c241cc9e4168e5268c0aed"
+    },
+    {
+      "name": "reeds",
+      "gid": 2105,
+      "originalTileId": 164,
+      "nativeRgbaSha256": "5169bee3880d8e28b21d141ad66d818e23ee434808689fdf5cde26afa56bf117"
+    },
+    {
+      "name": "dune",
+      "gid": 2106,
+      "originalTileId": 180,
+      "nativeRgbaSha256": "efcd646d40287d680f5f39e24c1d0b244e978e2fa61050e1a4d01e1355636191"
+    },
+    {
+      "name": "rocks",
+      "gid": 2107,
+      "originalTileId": 321,
+      "nativeRgbaSha256": "bdf160f77e9301a5dcad662feb5cc34e8401afd7bf2e224ab093e1e7b4eb7675"
+    },
+    {
+      "name": "sign",
+      "gid": 2108,
+      "originalTileId": 269,
+      "nativeRgbaSha256": "f0eda4c0cbe64a86186677959f91eeb45f84e007b4e2e20b803bec0566b5e42c"
+    },
+    {
+      "name": "fence_h",
+      "gid": 2109,
+      "originalTileId": 799,
+      "nativeRgbaSha256": "14172d708cb78ed0f89ee1e50467824c99b727579b3389b97954df263301bca3"
+    },
+    {
+      "name": "fence_v",
+      "gid": 2110,
+      "originalTileId": 7,
+      "nativeRgbaSha256": "b4a711de8302740f8f4fcab6c617e31c63488995e4ca69c155fd44617776a8a2"
+    },
+    {
+      "name": "wreck",
+      "gid": 2111,
+      "originalTileId": 216,
+      "nativeRgbaSha256": "6ee0340510a913da3ee1aa7d2cbbea8d98abb7cdde9026030c7ddc153014d192"
+    },
+    {
+      "name": "cave",
+      "gid": 2112,
+      "originalTileId": 160,
+      "nativeRgbaSha256": "aa60b7042ae0d52e5e61503fc5465f3d44a355424baab8f6f3c07a4e8478d4b8"
+    },
+    {
+      "name": "bridge_top",
+      "gid": 2113,
+      "originalTileId": 856,
+      "nativeRgbaSha256": "71e9230c95617784bd77bb76ce0227a246686b336955c6b36f08389073abb928"
+    },
+    {
+      "name": "bridge_middle",
+      "gid": 2114,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "bridge_bottom",
+      "gid": 2115,
+      "originalTileId": 883,
+      "nativeRgbaSha256": "e1a1f97ad3a70b9141ab64d2671c864d6110477caf0472969720cb2d767313b9"
+    },
+    {
+      "name": "factory_0_0",
+      "gid": 2116,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "factory_1_0",
+      "gid": 2117,
+      "originalTileId": 1626,
+      "nativeRgbaSha256": "eaee09196fd35ec448ed68bbd33f91159bec91aece8083f27ced9febae090bf2"
+    },
+    {
+      "name": "factory_2_0",
+      "gid": 2118,
+      "originalTileId": 1627,
+      "nativeRgbaSha256": "340ee0cd875af0234d2f50f9af124310586e919af436c425c9cb482bed76088b"
+    },
+    {
+      "name": "factory_3_0",
+      "gid": 2119,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "factory_0_1",
+      "gid": 2120,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "factory_1_1",
+      "gid": 2121,
+      "originalTileId": 1647,
+      "nativeRgbaSha256": "4f7cc450b434bfd290c566686bee167f794a0496d7ac409fe74a8ba1531b53e8"
+    },
+    {
+      "name": "factory_2_1",
+      "gid": 2122,
+      "originalTileId": 1658,
+      "nativeRgbaSha256": "82a13f15c0fae455ff483b976208f73c91314346f615a793730c9147e80f217b"
+    },
+    {
+      "name": "factory_3_1",
+      "gid": 2123,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "town_0_0",
+      "gid": 2124,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "town_1_0",
+      "gid": 2125,
+      "originalTileId": 392,
+      "nativeRgbaSha256": "10e7dedd1153c78f34cbea40069297646eb9392170bf7aed6570ba2180400715",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "33b6fa71b770b1ae90aea08839de522fd31fd029955b7703868261eb09e19dbe"
+    },
+    {
+      "name": "town_2_0",
+      "gid": 2126,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "town_3_0",
+      "gid": 2127,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "town_0_1",
+      "gid": 2128,
+      "originalTileId": 566,
+      "nativeRgbaSha256": "022f77d51abd6c1ff6cd74492644e2363bea4293d60274bc3857dbb0a2dcba55",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
+    },
+    {
+      "name": "town_1_1",
+      "gid": 2129,
+      "originalTileId": 443,
+      "nativeRgbaSha256": "d66554d84fc79e77708d76f0a1f9ffae0be7d67fcc5ba02c1b665ff4f89af7b4",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "d66554d84fc79e77708d76f0a1f9ffae0be7d67fcc5ba02c1b665ff4f89af7b4"
+    },
+    {
+      "name": "town_2_1",
+      "gid": 2130,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "town_3_1",
+      "gid": 2131,
+      "originalTileId": 566,
+      "nativeRgbaSha256": "022f77d51abd6c1ff6cd74492644e2363bea4293d60274bc3857dbb0a2dcba55",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
+    },
+    {
+      "name": "town_0_2",
+      "gid": 2132,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "town_1_2",
+      "gid": 2133,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "town_2_2",
+      "gid": 2134,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "town_3_2",
+      "gid": 2135,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "backgroundMask": "outside-black-outline",
+      "sourceNativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "village_0_0",
+      "gid": 2136,
+      "originalTileId": 566,
+      "nativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
+    },
+    {
+      "name": "village_1_0",
+      "gid": 2137,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "village_2_0",
+      "gid": 2138,
+      "originalTileId": 566,
+      "nativeRgbaSha256": "294795ed932849a936ba3c297f3f60747609c4dff5dd25d8478671df6e9a1804"
+    },
+    {
+      "name": "village_0_1",
+      "gid": 2139,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "village_1_1",
+      "gid": 2140,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "village_2_1",
+      "gid": 2141,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "ruin_0_0",
+      "gid": 2142,
+      "originalTileId": 1356,
+      "nativeRgbaSha256": "ae6b7c758a3b6a661d4392d5e005b2489103203ba264a0b52fec671d566eae87"
+    },
+    {
+      "name": "ruin_1_0",
+      "gid": 2143,
+      "originalTileId": 1366,
+      "nativeRgbaSha256": "9dbf9117cb2bddfaf7c86f007041e783b2e8e837cecb81045267d174cd3cea3b"
+    },
+    {
+      "name": "ruin_0_1",
+      "gid": 2144,
+      "originalTileId": 1382,
+      "nativeRgbaSha256": "075a401b17a82b23183e214afbf10ada29672a0220719d2df4a6315f24c8388b"
+    },
+    {
+      "name": "ruin_1_1",
+      "gid": 2145,
+      "originalTileId": 1389,
+      "nativeRgbaSha256": "e74f439c7ddedefa7957dcabd5992ca46c840ae754013dd68dd86f6a14c03812"
+    },
+    {
+      "name": "mountain_sand_0",
+      "gid": 2146,
+      "originalTileId": 1,
+      "nativeRgbaSha256": "25cf34ebed61160680e6f77de587530d54cc53cadac606e240fa28e85444f42e",
+      "backgroundPaletteSwap": {
+        "from": 2,
+        "to": 0
+      }
+    },
+    {
+      "name": "mountain_sand_1",
+      "gid": 2147,
+      "originalTileId": 5,
+      "nativeRgbaSha256": "70c14095d95c1ad171d250c13011b115884ed3b61dc2f83bb06c31ab43ce806d",
+      "backgroundPaletteSwap": {
+        "from": 2,
+        "to": 0
+      }
+    },
+    {
+      "name": "mountain_sand_2",
+      "gid": 2148,
+      "originalTileId": 9,
+      "nativeRgbaSha256": "3ccf9d7b3a61ad3f0648361cd4e479253e5a2eccb22bd9687ba89b73a42999c2",
+      "backgroundPaletteSwap": {
+        "from": 2,
+        "to": 0
+      }
+    },
+    {
+      "name": "mountain_sand_3",
+      "gid": 2149,
+      "originalTileId": 22,
+      "nativeRgbaSha256": "f58aa8ea9141ffa815512563083bb0e42ca4246cf091db6b7e9bbef3b553c503",
+      "backgroundPaletteSwap": {
+        "from": 2,
+        "to": 0
+      }
+    },
+    {
+      "name": "mountain_single_grass",
+      "gid": 2150,
+      "originalTileId": 216,
+      "nativeRgbaSha256": "dabc0bc0e3e3e91b6319eb6e1c4fabcf6fbd6121a931c0e43caa70a4272060cf",
+      "backgroundPaletteSwap": {
+        "from": 0,
+        "to": 2
+      }
+    },
+    {
+      "name": "mountain_single_sand",
+      "gid": 2151,
+      "originalTileId": 216,
+      "nativeRgbaSha256": "6ee0340510a913da3ee1aa7d2cbbea8d98abb7cdde9026030c7ddc153014d192"
+    },
+    {
+      "name": "woodland_grass_0",
+      "gid": 2152,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "woodland_grass_1",
+      "gid": 2153,
+      "originalTileId": 3,
+      "nativeRgbaSha256": "85974eea6ef0bd5b265a58c0ba7c21818e81604669ea14bde16ba663f10ae317"
+    },
+    {
+      "name": "woodland_grass_2",
+      "gid": 2154,
+      "originalTileId": 26,
+      "nativeRgbaSha256": "816443541b5e49e0958910c80044f867a4f20e47043ad1066954116973a01ef3"
+    },
+    {
+      "name": "woodland_grass_3",
+      "gid": 2155,
+      "originalTileId": 3,
+      "nativeRgbaSha256": "85974eea6ef0bd5b265a58c0ba7c21818e81604669ea14bde16ba663f10ae317"
+    },
+    {
+      "name": "woodland_tree_0",
+      "gid": 2156,
+      "originalTileId": 27,
+      "nativeRgbaSha256": "385fe3125cdd1392d4968a9f0715b6736342d29a3176e8d5138bf77d3484bdb1"
+    },
+    {
+      "name": "woodland_tree_1",
+      "gid": 2157,
+      "originalTileId": 2,
+      "nativeRgbaSha256": "55f75de1c77d8991eed5dfc1d00ef08b1f391341218da4f6cdec529b8f0b69bf"
+    },
+    {
+      "name": "woodland_tree_2",
+      "gid": 2158,
+      "originalTileId": 27,
+      "nativeRgbaSha256": "385fe3125cdd1392d4968a9f0715b6736342d29a3176e8d5138bf77d3484bdb1"
+    },
+    {
+      "name": "woodland_tree_3",
+      "gid": 2159,
+      "originalTileId": 2,
+      "nativeRgbaSha256": "55f75de1c77d8991eed5dfc1d00ef08b1f391341218da4f6cdec529b8f0b69bf"
+    },
+    {
+      "name": "woodland_pine_0",
+      "gid": 2160,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "woodland_pine_1",
+      "gid": 2161,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "woodland_pine_2",
+      "gid": 2162,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "woodland_pine_3",
+      "gid": 2163,
+      "originalTileId": 285,
+      "nativeRgbaSha256": "c618ccf6265d277bfb19b247085f665a535c0297dd6b77b2172a96c77379b771"
+    },
+    {
+      "name": "stationpart_21",
+      "gid": 2164,
+      "originalTileId": 21,
+      "nativeRgbaSha256": "9c3180bedc3e53246b01aaf018eb65bec52bad496574631a0f2560ace92d5011"
+    },
+    {
+      "name": "stationpart_23",
+      "gid": 2165,
+      "originalTileId": 23,
+      "nativeRgbaSha256": "95ab8fe6fdd52e33744bbc148ff532e7faa84dae260d236a9fe300f136579f44"
+    },
+    {
+      "name": "stationpart_46",
+      "gid": 2166,
+      "originalTileId": 46,
+      "nativeRgbaSha256": "3d9b5a6a5ed4eb7a9d12157768dd61c9a7b99d72924b10b1befe5a1baba0ab80"
+    },
+    {
+      "name": "stationpart_110",
+      "gid": 2167,
+      "originalTileId": 110,
+      "nativeRgbaSha256": "32a9caeb9dc8207404d90e770b7039843c942fa1cb7fef8eb11193b0bbf3ea85"
+    },
+    {
+      "name": "stationpart_161",
+      "gid": 2168,
+      "originalTileId": 161,
+      "nativeRgbaSha256": "b7a9712a4e24fea44a195bb2ce0dfff77275363cca6df5122a604120dd6bd146"
+    },
+    {
+      "name": "stationpart_174",
+      "gid": 2169,
+      "originalTileId": 174,
+      "nativeRgbaSha256": "f7f3af4c3d1e30c649238931c8f0457795c0f571702478f9bd7f66033f1448e4"
+    },
+    {
+      "name": "stationpart_239",
+      "gid": 2170,
+      "originalTileId": 239,
+      "nativeRgbaSha256": "aaede74debcc292a8c95c646f43c807713abd1309758e1be40d60f96a2830dfc"
+    },
+    {
+      "name": "stationpart_261",
+      "gid": 2171,
+      "originalTileId": 261,
+      "nativeRgbaSha256": "a75e5f16d0dfaa04eed7e6894130e342fb36f308a6315cd88ba8e82c6811744b"
+    },
+    {
+      "name": "stationpart_298",
+      "gid": 2172,
+      "originalTileId": 298,
+      "nativeRgbaSha256": "061baba5f6d390f22e63b4977b0d255eeeb628ac040f34f78fe530d1578a7dfe"
+    },
+    {
+      "name": "stationpart_611",
+      "gid": 2173,
+      "originalTileId": 611,
+      "nativeRgbaSha256": "00840e1587e475da8c9521b2c680f187a9d06a85769f1cc96cdc4c93c311c7f3"
+    },
+    {
+      "name": "stationpart_645",
+      "gid": 2174,
+      "originalTileId": 645,
+      "nativeRgbaSha256": "7ac1c3cb5d2a01079f8ea3a45adb4a020a8a07afa163e22f766b4635c02eacd5"
+    },
+    {
+      "name": "campground",
+      "gid": 2175,
+      "originalTileId": 0,
+      "nativeRgbaSha256": "10d5f0a8532e75e8cfe2f991118fc7cdc4ef8f9a4a4a155f11c6de2cac859038"
+    },
+    {
+      "name": "merchanttent_0_0",
+      "gid": 2176,
+      "authorship": "project-original",
+      "designRecipe": "merchant_tent_pixels.v1",
+      "nativeRgbaSha256": "bba2465337fc89e19e3a6ea7b9cbd29c28c45cb0208cd53f3b7c469b0412dbd5"
+    },
+    {
+      "name": "merchanttent_1_0",
+      "gid": 2177,
+      "authorship": "project-original",
+      "designRecipe": "merchant_tent_pixels.v1",
+      "nativeRgbaSha256": "182df9e1f7cedb3860f319bd66e86e278ec60387b344543fb3cf009057de7f75"
+    },
+    {
+      "name": "merchanttent_2_0",
+      "gid": 2178,
+      "authorship": "project-original",
+      "designRecipe": "merchant_tent_pixels.v1",
+      "nativeRgbaSha256": "4d3980e63024b33ad8c715f75039e485dc5b0ccf55b3e923d38f7dabf4a58b82"
+    },
+    {
+      "name": "merchanttent_0_1",
+      "gid": 2179,
+      "authorship": "project-original",
+      "designRecipe": "merchant_tent_pixels.v1",
+      "nativeRgbaSha256": "4c8914b8316e830048d07f056c8ac806aae2a3b8b426a0a45b5e7eaa5188437a"
+    },
+    {
+      "name": "merchanttent_1_1",
+      "gid": 2180,
+      "authorship": "project-original",
+      "designRecipe": "merchant_tent_pixels.v1",
+      "nativeRgbaSha256": "9c9b37521bd3d242ac4eca79039554bae780a892ef53529246ddd9d825030784"
+    },
+    {
+      "name": "merchanttent_2_1",
+      "gid": 2181,
+      "authorship": "project-original",
+      "designRecipe": "merchant_tent_pixels.v1",
+      "nativeRgbaSha256": "552737d1a51c410e9f7b9f9261ba9511f73b2bf822e39cafb6d4dcaef0dd60d4"
+    },
+    {
+      "name": "waterframe_0_0",
+      "gid": 2182,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 0,
+      "nativeRgbaSha256": "d04bea9e8bd3d7f20e8d321117985a1eedc166f55d9b6e5f6212baca4675183b"
+    },
+    {
+      "name": "waterframe_0_1",
+      "gid": 2183,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 0,
+      "nativeRgbaSha256": "9d85411e9224317f6ce888f982e7880d15544d96f6c25bc24a5f21b5a617486e"
+    },
+    {
+      "name": "waterframe_0_2",
+      "gid": 2184,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 0,
+      "nativeRgbaSha256": "a71219cc18aaa8d46b480de8ad4d1946793dc9c58c87d9a4e9daecde24a6aa92"
+    },
+    {
+      "name": "waterframe_1_0",
+      "gid": 2185,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 1,
+      "nativeRgbaSha256": "e13c18196b1505c1eb77bd7a10a0d0b51275f350a10f63e4e9d7bd27d33c59eb"
+    },
+    {
+      "name": "waterframe_1_1",
+      "gid": 2186,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 1,
+      "nativeRgbaSha256": "f6653d0aaec5180c8689e399053c29c271bc4cacbcf579065a42509258fd1d6c"
+    },
+    {
+      "name": "waterframe_1_2",
+      "gid": 2187,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 1,
+      "nativeRgbaSha256": "dd5529e97704729e070b39989a0ea9ec7b2a4ba2b493b8933c96c307b232aae8"
+    },
+    {
+      "name": "waterframe_2_0",
+      "gid": 2188,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 2,
+      "nativeRgbaSha256": "078b88d8bb6ebf46cef524a45dde927f308165dc2694d89417d7f2794e85f6ff"
+    },
+    {
+      "name": "waterframe_2_1",
+      "gid": 2189,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 2,
+      "nativeRgbaSha256": "341879c27ff83faeacc612d56af5438bfac96816fd51af1ccdd094d4667ee110"
+    },
+    {
+      "name": "waterframe_2_2",
+      "gid": 2190,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 2,
+      "nativeRgbaSha256": "0a1325f2a76bdd596ac46949f781354ccbe8294965e0c214e217585c56568dec"
+    },
+    {
+      "name": "waterframe_3_0",
+      "gid": 2191,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 3,
+      "nativeRgbaSha256": "08933993acbb1fb92c15a753cca1f10abd123fd20f47fa8a0538f94c72ddd743"
+    },
+    {
+      "name": "waterframe_3_1",
+      "gid": 2192,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 3,
+      "nativeRgbaSha256": "0a9f068b737567c96b6f26d7e142b8b75178e20303e2c76713232b99ef86d49f"
+    },
+    {
+      "name": "waterframe_3_2",
+      "gid": 2193,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 3,
+      "nativeRgbaSha256": "39933b82d7c923f98eaabf49a174b6b3f65df11abefd87b2ada66c94f69c8366"
+    },
+    {
+      "name": "waterframe_4_0",
+      "gid": 2194,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 4,
+      "nativeRgbaSha256": "c9424568dd22d5e38829daa76338dfdc346173fd1f25b42ed582d2b447b0d044"
+    },
+    {
+      "name": "waterframe_4_1",
+      "gid": 2195,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 4,
+      "nativeRgbaSha256": "01ffacb4705937d8538db5efbec008589b25db8c00cbc1f4bc668d2239254033"
+    },
+    {
+      "name": "waterframe_4_2",
+      "gid": 2196,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 4,
+      "nativeRgbaSha256": "44ca1e1914fa3be722da90e9efbaddb7683eba724b133a81d1c967b697b017c8"
+    },
+    {
+      "name": "waterframe_5_0",
+      "gid": 2197,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 5,
+      "nativeRgbaSha256": "bd57325b08a1ee7e81aeeb9636f3bc6ef9ad65fb753fcd2196078ff35dba4d84"
+    },
+    {
+      "name": "waterframe_5_1",
+      "gid": 2198,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 5,
+      "nativeRgbaSha256": "1a3c695da0f69487be29eed965fd0c31848715bd674a99e121da02d790001c83"
+    },
+    {
+      "name": "waterframe_5_2",
+      "gid": 2199,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 5,
+      "nativeRgbaSha256": "c33a0fc19ab5935a8abcf7082b704c3bb11834468bfc910ee138388a0f306046"
+    },
+    {
+      "name": "waterframe_6_0",
+      "gid": 2200,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 6,
+      "nativeRgbaSha256": "4cb80f77bb68c54dabfe51b4e201a4ed3aefeb7bd0b20534ca48e59867ee4ed2"
+    },
+    {
+      "name": "waterframe_6_1",
+      "gid": 2201,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 6,
+      "nativeRgbaSha256": "b5524684d9649d6a40ca479550f22e98b75ee0123d7aceb8f3cdb7436280a397"
+    },
+    {
+      "name": "waterframe_6_2",
+      "gid": 2202,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 6,
+      "nativeRgbaSha256": "cc867ffa971881958b33f4c4f4eccbdb3fa0a9a61f4685fa6e9f78e0bf7c090c"
+    },
+    {
+      "name": "waterframe_7_0",
+      "gid": 2203,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 7,
+      "nativeRgbaSha256": "5d90c26497f4a5b71c03ab6b07e6b7ba2197c918d9dfb0f8988c6e91b9365deb"
+    },
+    {
+      "name": "waterframe_7_1",
+      "gid": 2204,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 7,
+      "nativeRgbaSha256": "3fac59cc6ee174765fa5ef94c289dccf71b22667c895a025a1b70898bbee1516"
+    },
+    {
+      "name": "waterframe_7_2",
+      "gid": 2205,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 7,
+      "nativeRgbaSha256": "52a76d0b9775ffef0b975c1bd9c17ea77c5f7e84185d8e2a11a1b6012eb2bd18"
+    },
+    {
+      "name": "waterframe_8_0",
+      "gid": 2206,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 8,
+      "nativeRgbaSha256": "367bb92f67fecb7c52a1bd5ba17c4472ca0e3b8a34d04b5867ec8cde171faa4a"
+    },
+    {
+      "name": "waterframe_8_1",
+      "gid": 2207,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 8,
+      "nativeRgbaSha256": "b942ff0b477f71e418ce36f8827b6f3dbc26fccad0d351e27601154e130ba43d"
+    },
+    {
+      "name": "waterframe_8_2",
+      "gid": 2208,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 8,
+      "nativeRgbaSha256": "3d1e8bd20a2f5b84f9c7bb039fb9a35bf02560e8ecb38fff29b02e24bb01f45b"
+    },
+    {
+      "name": "waterframe_9_0",
+      "gid": 2209,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 9,
+      "nativeRgbaSha256": "d501ffc072253ab7d44d5b440d0886d56e06321c50425a51a227ee07e5b1415d"
+    },
+    {
+      "name": "waterframe_9_1",
+      "gid": 2210,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 9,
+      "nativeRgbaSha256": "3ea0c227def58a41ba4ad7cab8c506f9bd7a2c3ea39ede518ca98e564bd62c09"
+    },
+    {
+      "name": "waterframe_9_2",
+      "gid": 2211,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 9,
+      "nativeRgbaSha256": "acaec9b6d2e899a34760af7ac5096fdf327a41eab1332346127e26cc667f7d77"
+    },
+    {
+      "name": "waterframe_10_0",
+      "gid": 2212,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 10,
+      "nativeRgbaSha256": "6dac08ba4e2ba7f5c6d10dd93ba13869b7c35a4e883fb430678384c7e68a4743"
+    },
+    {
+      "name": "waterframe_10_1",
+      "gid": 2213,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 10,
+      "nativeRgbaSha256": "da8d3995e9b55b11f9cecb6c34c6c548112bfb9a7147866aae81317a3d19e425"
+    },
+    {
+      "name": "waterframe_10_2",
+      "gid": 2214,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 10,
+      "nativeRgbaSha256": "ea2d7cc026cd822fa35da014aad35602bb4519d613fceed4284ba883d9340e5a"
+    },
+    {
+      "name": "waterframe_11_0",
+      "gid": 2215,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 11,
+      "nativeRgbaSha256": "5b76508e8ad3d99734630e0664636c839b28f897d3e9c8a6ff11c637e183e96d"
+    },
+    {
+      "name": "waterframe_11_1",
+      "gid": 2216,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 11,
+      "nativeRgbaSha256": "aa28368cd7b660ea73a13ccf9c4d97cf1170b196c7252a27eed1dd21a529e7e9"
+    },
+    {
+      "name": "waterframe_11_2",
+      "gid": 2217,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 11,
+      "nativeRgbaSha256": "d1b1a5d77ba78f31abe97957587b5163b68c7077069c7a65a4366a3736d53b18"
+    },
+    {
+      "name": "waterframe_12_0",
+      "gid": 2218,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 12,
+      "nativeRgbaSha256": "06b22b3747c5bbde260913f4f91c0c0dd33a2e7f241eb9045d456d883ff8acf8"
+    },
+    {
+      "name": "waterframe_12_1",
+      "gid": 2219,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 12,
+      "nativeRgbaSha256": "6723011ba39b5a05789c0fe6dfe34947f25e0dcb166d95fdea72e9a4605abb90"
+    },
+    {
+      "name": "waterframe_12_2",
+      "gid": 2220,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 12,
+      "nativeRgbaSha256": "9925f979cd0df2e1a3f74cb2acd9b24a5707d6c53907d263d32ebf98dccc46a6"
+    },
+    {
+      "name": "waterframe_13_0",
+      "gid": 2221,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 13,
+      "nativeRgbaSha256": "5d10357a4a1ee5a2685523388271521998ab8709ee0616e0e319abf3334236c6"
+    },
+    {
+      "name": "waterframe_13_1",
+      "gid": 2222,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 13,
+      "nativeRgbaSha256": "d3777f5f5714b522b0dbd1ef87b0fca6e78956557bf0769eae1ad0633fe5bab2"
+    },
+    {
+      "name": "waterframe_13_2",
+      "gid": 2223,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 13,
+      "nativeRgbaSha256": "48d527de2432e1f3d50821038eaf9df341a9f74c38cbcc6b267d545d2eee36c5"
+    },
+    {
+      "name": "waterframe_14_0",
+      "gid": 2224,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 14,
+      "nativeRgbaSha256": "78b37fb3eaf1eb98e566778df869cb8735c7d29a3cddaececcef44a596244381"
+    },
+    {
+      "name": "waterframe_14_1",
+      "gid": 2225,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 14,
+      "nativeRgbaSha256": "410a0c3ac9ebeff61fc31afce894ee31ebd61685edd81aeefa47043121fc716c"
+    },
+    {
+      "name": "waterframe_14_2",
+      "gid": 2226,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 14,
+      "nativeRgbaSha256": "2aebdf00f4a469ff143fda6e3e36c296b985d677df3e142cb027bceeed5d0d83"
+    },
+    {
+      "name": "waterframe_15_0",
+      "gid": 2227,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 0,
+      "coastMask": 15,
+      "nativeRgbaSha256": "4ce5be8fb5257252967d57bc81b54cb7ea24dcbacf4b75088d2ca8f4abae231b"
+    },
+    {
+      "name": "waterframe_15_1",
+      "gid": 2228,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 1,
+      "coastMask": 15,
+      "nativeRgbaSha256": "16f9a0618e9b89c9655c9db74b9c232132674589c5941293177117242e4ed608"
+    },
+    {
+      "name": "waterframe_15_2",
+      "gid": 2229,
+      "animationSource": "metal-max-water-animation.json",
+      "sourceSha256": "dce41d6f2638f88eef98821dbe7c122b466c754365932f200dea346c7d0f19a3",
+      "phase": 2,
+      "coastMask": 15,
+      "nativeRgbaSha256": "c44f65d532ac6bee7ba71f95449a3d0c48182e438c71b82e4312d2196e1e8bcf"
+    }
+  ]
+}

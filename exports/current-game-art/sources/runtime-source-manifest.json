@@ -1,0 +1,146 @@
+{
+  "version": "r01.chapter.3",
+  "world": "world.r01.area10.5.playable.3",
+  "chunks": 90,
+  "chunkManifest": {
+    "file": "world-chunks.json",
+    "sha256": "6e0f3b25d6409f26c2953a7fb8a7dd44882789afb3c1a8751cecd49db7ea66ea"
+  },
+  "atlases": {
+    "world": "World_R01.chapter-outposts-atlas",
+    "town": "wasteland_r01_field",
+    "interior": "interior_field"
+  },
+  "interiors": [
+    {
+      "source": "client/assets/maps/r01_interiors/Laboratory.tmj",
+      "sha256": "109afba60ed815201845f1fc83f2d5e517220ca44b9cac4587692ea56ce045d6"
+    },
+    {
+      "source": "client/assets/maps/r01_interiors/AssemblyFloor.tmj",
+      "sha256": "a35aa2825bcfeccabdfe34f7b3b822b9b05df7cf2f9ffe718bd4a8ed6a9d95b4"
+    }
+  ],
+  "assets": [
+    {
+      "file": "world-atlas.png",
+      "source": "art/world_r01_streamed/World_R01.chapter-outposts-atlas.png",
+      "sha256": "ce6cd15ee4bf38d674fbf7d37d43eaabebd42be046fb9b3f5d1523e2a3ccc696"
+    },
+    {
+      "file": "town-atlas.png",
+      "source": "client/assets/maps/r01_fc/wasteland_r01_field.png",
+      "sha256": "762c0860fa0028838c4739cc747f41d7d61c78ae3967e59d436fdae50eece9f9"
+    },
+    {
+      "file": "interior-atlas.png",
+      "source": "client/assets/maps/r01_interiors/interior_field.png",
+      "sha256": "a834fad854b8072fddc1e85600f7f2f16e7b34c602dc54c0151eeaa9e91f5446"
+    },
+    {
+      "file": "hero-atlas.png",
+      "source": "art/characters/hero_r01/animation_v02/hero-r01-atlas.png",
+      "sha256": "39ba96007ccd3fef216f10ab2c5436edaddbec89b787a1837bdb7076d70fdb81"
+    },
+    {
+      "file": "hero-animations.json",
+      "source": "art/characters/hero_r01/animation_v02/hero-r01.animations.json",
+      "sha256": "e6e8e804860f21821d61bac09eabbec874f8bd284d57b1ca795ce88954cba325"
+    },
+    {
+      "file": "tank-map-atlas.png",
+      "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-map-atlas.png",
+      "sha256": "fd557dd8822b09fd13afb42248a20fa4060496080101463e4c3981ef1b78002f"
+    },
+    {
+      "file": "tank-battle-atlas.png",
+      "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png",
+      "sha256": "75a68d50213fbc698171862c2815112923d149d560b5a4cb457ce442844b3e2d"
+    },
+    {
+      "file": "tank-animations.json",
+      "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json",
+      "sha256": "5d7a6ebd4ebefba1562e77df5ef48c3d3097b7ff5fb99fc1c495d26be4e75a96"
+    },
+    {
+      "file": "monsters-atlas.png",
+      "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png",
+      "sha256": "0a1d8b052ed14e9cb6576391652c047f86b89202d64a26d44967dc4b32d232eb"
+    },
+    {
+      "file": "monsters-animations.json",
+      "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json",
+      "sha256": "0b6a78867dc563363e78d2e20f139d074dd267a4ea3e5b199a7395b5e03fc3a2"
+    },
+    {
+      "file": "battle-backgrounds.png",
+      "source": "art/battle_r01_v01/battle-backgrounds.png",
+      "sha256": "3eeb7cf1a6d9d4bbc1ebcb20854f3e23474f4b817414f55b989ed7dcc8b8fb95"
+    },
+    {
+      "file": "battle-data.json",
+      "source": "art/battle_r01_v01/battle-data.json",
+      "sha256": "b15023c6da53c9e009e967ea0a72796be88e8c18077dec0cfd4804d83b390d2b"
+    },
+    {
+      "file": "battle-effects.png",
+      "source": "art/fc_combat/effects/fc-effects-atlas.png",
+      "sha256": "409a1750bd41d09ec3ae96577440e52014ce90f476ea42805b4ef841ec5e227d"
+    },
+    {
+      "file": "battle-encounter.mp3",
+      "source": "art/fc_combat/audio/encounter.mp3",
+      "sha256": "f0be683182d353f3f07a04ae30829dc11b108693bce3ec3b5c15587bab7810de"
+    },
+    {
+      "file": "battle-cannon-original.wav",
+      "source": "art/fc_combat/audio/cannon-fire-original.wav",
+      "sha256": "f399432e890da34788238d067f7a740ed108b00d2c96e40a89668b7f504bd5a3"
+    },
+    {
+      "file": "battle-cannon-impact-original.wav",
+      "source": "art/fc_combat/audio/cannon-impact-original.wav",
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d"
+    },
+    {
+      "file": "battle-shot.wav",
+      "source": "art/battle_r01_v01/battle-shot.wav",
+      "sha256": "e1bd6ada9377697022092ff50bb24d14d8680c801d6d36f5a26d8ec9fad4db9a"
+    },
+    {
+      "file": "battle-enemy.wav",
+      "source": "art/battle_r01_v01/battle-enemy.wav",
+      "sha256": "989c04dd22d82e933c07aae610af10dc3866f570e11404fa116610e24d34a7e3"
+    },
+    {
+      "file": "battle-impact.wav",
+      "source": "art/battle_r01_v01/battle-impact.wav",
+      "sha256": "5c77764910259b274892c37c7e33165aadc1ac93690a1337ac6a195c163211c2"
+    },
+    {
+      "file": "battle-guard.wav",
+      "source": "art/battle_r01_v01/battle-guard.wav",
+      "sha256": "beb4afc110e26b09830f734711b95a53bd20e7667ef2be0ea54faa0ea959d1ea"
+    },
+    {
+      "file": "battle-heal.wav",
+      "source": "art/battle_r01_v01/battle-heal.wav",
+      "sha256": "49d1a54280fb7d71e86987d577aacb07014cb1958c87aa67180a1dcaaadfd732"
+    },
+    {
+      "file": "battle-escape.wav",
+      "source": "art/battle_r01_v01/battle-escape.wav",
+      "sha256": "bae371e8303b88f79cf31e54cbc45305272c0bf987cf0d1f7d7a35c1141cbbfc"
+    },
+    {
+      "file": "battle-victory.wav",
+      "source": "art/battle_r01_v01/battle-victory.wav",
+      "sha256": "4ce8af51934014f2481a600f24dde98fc6cf29c6f3a696fd4906fd240a0f2685"
+    },
+    {
+      "file": "battle-defeat.wav",
+      "source": "art/battle_r01_v01/battle-defeat.wav",
+      "sha256": "83707860153d7e529f0d7eab3932934170b88a956a26e991afc6a2f710377bf2"
+    }
+  ]
+}

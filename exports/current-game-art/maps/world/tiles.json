@@ -1,0 +1,5313 @@
+{
+  "atlas": "world-atlas.png",
+  "atlasSize": [
+    544,
+    442
+  ],
+  "firstGid": 2049,
+  "tileSize": [
+    32,
+    32
+  ],
+  "columns": 16,
+  "margin": 1,
+  "spacing": 2,
+  "sourceTileset": "client/assets/maps/world_r01_streamed/overworld_fc.tsj",
+  "tilesetProperties": {},
+  "maps": {
+    "r01_world": "锈河地区"
+  },
+  "tiles": [
+    {
+      "localId": 0,
+      "gid": 2049,
+      "type": "grass_0",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/000_grass_0.png",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 16609,
+            "walkMask1": 8016,
+            "driveMask1": 8016
+          },
+          "Structures": {
+            "cells": 45,
+            "walkMask1": 45,
+            "driveMask1": 45
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 1,
+      "gid": 2050,
+      "type": "grass_1",
+      "category": "ground",
+      "png": "tiles/ground/001_grass_1.png",
+      "rect": {
+        "x": 35,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 16610,
+            "walkMask1": 7996,
+            "driveMask1": 7996
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 2,
+      "gid": 2051,
+      "type": "grass_2",
+      "category": "ground",
+      "png": "tiles/ground/002_grass_2.png",
+      "rect": {
+        "x": 69,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 16593,
+            "walkMask1": 7979,
+            "driveMask1": 7979
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 3,
+      "gid": 2052,
+      "type": "grass_3",
+      "category": "ground",
+      "png": "tiles/ground/003_grass_3.png",
+      "rect": {
+        "x": 103,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 16620,
+            "walkMask1": 8025,
+            "driveMask1": 8025
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 4,
+      "gid": 2053,
+      "type": "sand_0",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/004_sand_0.png",
+      "rect": {
+        "x": 137,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 5262,
+            "walkMask1": 3427,
+            "driveMask1": 3427
+          },
+          "Structures": {
+            "cells": 36,
+            "walkMask1": 36,
+            "driveMask1": 36
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 5,
+      "gid": 2054,
+      "type": "sand_1",
+      "category": "ground",
+      "png": "tiles/ground/005_sand_1.png",
+      "rect": {
+        "x": 171,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 5275,
+            "walkMask1": 3432,
+            "driveMask1": 3432
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 6,
+      "gid": 2055,
+      "type": "sand_2",
+      "category": "ground",
+      "png": "tiles/ground/006_sand_2.png",
+      "rect": {
+        "x": 205,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 5291,
+            "walkMask1": 3447,
+            "driveMask1": 3447
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 7,
+      "gid": 2056,
+      "type": "sand_3",
+      "category": "ground",
+      "png": "tiles/ground/007_sand_3.png",
+      "rect": {
+        "x": 239,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 5262,
+            "walkMask1": 3424,
+            "driveMask1": 3424
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 8,
+      "gid": 2057,
+      "type": "water_0",
+      "category": "ground",
+      "png": "tiles/ground/008_water_0.png",
+      "rect": {
+        "x": 273,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 1072,
+            "walkMask1": 29,
+            "driveMask1": 29
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      },
+      "animation": [
+        {
+          "localId": 133,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        },
+        {
+          "localId": 135,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 9,
+      "gid": 2058,
+      "type": "water_1",
+      "category": "ground",
+      "png": "tiles/ground/009_water_1.png",
+      "rect": {
+        "x": 307,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 1054,
+            "walkMask1": 31,
+            "driveMask1": 31
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      },
+      "animation": [
+        {
+          "localId": 133,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        },
+        {
+          "localId": 135,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 10,
+      "gid": 2059,
+      "type": "water_2",
+      "category": "ground",
+      "png": "tiles/ground/010_water_2.png",
+      "rect": {
+        "x": 341,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 1053,
+            "walkMask1": 28,
+            "driveMask1": 28
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      },
+      "animation": [
+        {
+          "localId": 133,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        },
+        {
+          "localId": 135,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 11,
+      "gid": 2060,
+      "type": "water_3",
+      "category": "ground",
+      "png": "tiles/ground/011_water_3.png",
+      "rect": {
+        "x": 375,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 1058,
+            "walkMask1": 26,
+            "driveMask1": 26
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      },
+      "animation": [
+        {
+          "localId": 133,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        },
+        {
+          "localId": 135,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 12,
+      "gid": 2061,
+      "type": "road_0",
+      "category": "roads",
+      "png": "tiles/roads/012_road_0.png",
+      "rect": {
+        "x": 409,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 3691,
+            "walkMask1": 3677,
+            "driveMask1": 3677
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 13,
+      "gid": 2062,
+      "type": "bank_0",
+      "category": "unused",
+      "png": "tiles/unused/013_bank_0.png",
+      "rect": {
+        "x": 443,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 133,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        },
+        {
+          "localId": 135,
+          "durationMs": 240
+        },
+        {
+          "localId": 134,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 14,
+      "gid": 2063,
+      "type": "road_1",
+      "category": "roads",
+      "png": "tiles/roads/014_road_1.png",
+      "rect": {
+        "x": 477,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 859,
+            "walkMask1": 837,
+            "driveMask1": 837
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 15,
+      "gid": 2064,
+      "type": "bank_1",
+      "category": "decor",
+      "png": "tiles/decor/015_bank_1.png",
+      "rect": {
+        "x": 511,
+        "y": 1,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 79,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 136,
+          "durationMs": 240
+        },
+        {
+          "localId": 137,
+          "durationMs": 240
+        },
+        {
+          "localId": 138,
+          "durationMs": 240
+        },
+        {
+          "localId": 137,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 16,
+      "gid": 2065,
+      "type": "road_2",
+      "category": "roads",
+      "png": "tiles/roads/016_road_2.png",
+      "rect": {
+        "x": 1,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 710,
+            "walkMask1": 708,
+            "driveMask1": 708
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 17,
+      "gid": 2066,
+      "type": "bank_2",
+      "category": "decor",
+      "png": "tiles/decor/017_bank_2.png",
+      "rect": {
+        "x": 35,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 229,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 139,
+          "durationMs": 240
+        },
+        {
+          "localId": 140,
+          "durationMs": 240
+        },
+        {
+          "localId": 141,
+          "durationMs": 240
+        },
+        {
+          "localId": 140,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 18,
+      "gid": 2067,
+      "type": "road_3",
+      "category": "roads",
+      "png": "tiles/roads/018_road_3.png",
+      "rect": {
+        "x": 69,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 177,
+            "walkMask1": 174,
+            "driveMask1": 174
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 19,
+      "gid": 2068,
+      "type": "bank_3",
+      "category": "decor",
+      "png": "tiles/decor/019_bank_3.png",
+      "rect": {
+        "x": 103,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 61,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 142,
+          "durationMs": 240
+        },
+        {
+          "localId": 143,
+          "durationMs": 240
+        },
+        {
+          "localId": 144,
+          "durationMs": 240
+        },
+        {
+          "localId": 143,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 20,
+      "gid": 2069,
+      "type": "road_4",
+      "category": "roads",
+      "png": "tiles/roads/020_road_4.png",
+      "rect": {
+        "x": 137,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 803,
+            "walkMask1": 800,
+            "driveMask1": 800
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 21,
+      "gid": 2070,
+      "type": "bank_4",
+      "category": "decor",
+      "png": "tiles/decor/021_bank_4.png",
+      "rect": {
+        "x": 171,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 82,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 145,
+          "durationMs": 240
+        },
+        {
+          "localId": 146,
+          "durationMs": 240
+        },
+        {
+          "localId": 147,
+          "durationMs": 240
+        },
+        {
+          "localId": 146,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 22,
+      "gid": 2071,
+      "type": "road_5",
+      "category": "unused",
+      "png": "tiles/unused/022_road_5.png",
+      "rect": {
+        "x": 205,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 23,
+      "gid": 2072,
+      "type": "bank_5",
+      "category": "unused",
+      "png": "tiles/unused/023_bank_5.png",
+      "rect": {
+        "x": 239,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 148,
+          "durationMs": 240
+        },
+        {
+          "localId": 149,
+          "durationMs": 240
+        },
+        {
+          "localId": 150,
+          "durationMs": 240
+        },
+        {
+          "localId": 149,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 24,
+      "gid": 2073,
+      "type": "road_6",
+      "category": "roads",
+      "png": "tiles/roads/024_road_6.png",
+      "rect": {
+        "x": 273,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 203,
+            "walkMask1": 200,
+            "driveMask1": 200
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 25,
+      "gid": 2074,
+      "type": "bank_6",
+      "category": "decor",
+      "png": "tiles/decor/025_bank_6.png",
+      "rect": {
+        "x": 307,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 71,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 151,
+          "durationMs": 240
+        },
+        {
+          "localId": 152,
+          "durationMs": 240
+        },
+        {
+          "localId": 153,
+          "durationMs": 240
+        },
+        {
+          "localId": 152,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 26,
+      "gid": 2075,
+      "type": "road_7",
+      "category": "unused",
+      "png": "tiles/unused/026_road_7.png",
+      "rect": {
+        "x": 341,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 27,
+      "gid": 2076,
+      "type": "bank_7",
+      "category": "decor",
+      "png": "tiles/decor/027_bank_7.png",
+      "rect": {
+        "x": 375,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 154,
+          "durationMs": 240
+        },
+        {
+          "localId": 155,
+          "durationMs": 240
+        },
+        {
+          "localId": 156,
+          "durationMs": 240
+        },
+        {
+          "localId": 155,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 28,
+      "gid": 2077,
+      "type": "road_8",
+      "category": "roads",
+      "png": "tiles/roads/028_road_8.png",
+      "rect": {
+        "x": 409,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 751,
+            "walkMask1": 750,
+            "driveMask1": 750
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 29,
+      "gid": 2078,
+      "type": "bank_8",
+      "category": "decor",
+      "png": "tiles/decor/029_bank_8.png",
+      "rect": {
+        "x": 443,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 245,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 157,
+          "durationMs": 240
+        },
+        {
+          "localId": 158,
+          "durationMs": 240
+        },
+        {
+          "localId": 159,
+          "durationMs": 240
+        },
+        {
+          "localId": 158,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 30,
+      "gid": 2079,
+      "type": "road_9",
+      "category": "roads",
+      "png": "tiles/roads/030_road_9.png",
+      "rect": {
+        "x": 477,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 160,
+            "walkMask1": 156,
+            "driveMask1": 156
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 31,
+      "gid": 2080,
+      "type": "bank_9",
+      "category": "decor",
+      "png": "tiles/decor/031_bank_9.png",
+      "rect": {
+        "x": 511,
+        "y": 35,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 74,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 160,
+          "durationMs": 240
+        },
+        {
+          "localId": 161,
+          "durationMs": 240
+        },
+        {
+          "localId": 162,
+          "durationMs": 240
+        },
+        {
+          "localId": 161,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 32,
+      "gid": 2081,
+      "type": "road_10",
+      "category": "unused",
+      "png": "tiles/unused/032_road_10.png",
+      "rect": {
+        "x": 1,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 33,
+      "gid": 2082,
+      "type": "bank_10",
+      "category": "unused",
+      "png": "tiles/unused/033_bank_10.png",
+      "rect": {
+        "x": 35,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 163,
+          "durationMs": 240
+        },
+        {
+          "localId": 164,
+          "durationMs": 240
+        },
+        {
+          "localId": 165,
+          "durationMs": 240
+        },
+        {
+          "localId": 164,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 34,
+      "gid": 2083,
+      "type": "road_11",
+      "category": "unused",
+      "png": "tiles/unused/034_road_11.png",
+      "rect": {
+        "x": 69,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 35,
+      "gid": 2084,
+      "type": "bank_11",
+      "category": "decor",
+      "png": "tiles/decor/035_bank_11.png",
+      "rect": {
+        "x": 103,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 166,
+          "durationMs": 240
+        },
+        {
+          "localId": 167,
+          "durationMs": 240
+        },
+        {
+          "localId": 168,
+          "durationMs": 240
+        },
+        {
+          "localId": 167,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 36,
+      "gid": 2085,
+      "type": "road_12",
+      "category": "roads",
+      "png": "tiles/roads/036_road_12.png",
+      "rect": {
+        "x": 137,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 179,
+            "walkMask1": 178,
+            "driveMask1": 178
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 37,
+      "gid": 2086,
+      "type": "bank_12",
+      "category": "decor",
+      "png": "tiles/decor/037_bank_12.png",
+      "rect": {
+        "x": 171,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 66,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 169,
+          "durationMs": 240
+        },
+        {
+          "localId": 170,
+          "durationMs": 240
+        },
+        {
+          "localId": 171,
+          "durationMs": 240
+        },
+        {
+          "localId": 170,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 38,
+      "gid": 2087,
+      "type": "road_13",
+      "category": "unused",
+      "png": "tiles/unused/038_road_13.png",
+      "rect": {
+        "x": 205,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 39,
+      "gid": 2088,
+      "type": "bank_13",
+      "category": "decor",
+      "png": "tiles/decor/039_bank_13.png",
+      "rect": {
+        "x": 239,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 172,
+          "durationMs": 240
+        },
+        {
+          "localId": 173,
+          "durationMs": 240
+        },
+        {
+          "localId": 174,
+          "durationMs": 240
+        },
+        {
+          "localId": 173,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 40,
+      "gid": 2089,
+      "type": "road_14",
+      "category": "unused",
+      "png": "tiles/unused/040_road_14.png",
+      "rect": {
+        "x": 273,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 41,
+      "gid": 2090,
+      "type": "bank_14",
+      "category": "decor",
+      "png": "tiles/decor/041_bank_14.png",
+      "rect": {
+        "x": 307,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 175,
+          "durationMs": 240
+        },
+        {
+          "localId": 176,
+          "durationMs": 240
+        },
+        {
+          "localId": 177,
+          "durationMs": 240
+        },
+        {
+          "localId": 176,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 42,
+      "gid": 2091,
+      "type": "road_15",
+      "category": "unused",
+      "png": "tiles/unused/042_road_15.png",
+      "rect": {
+        "x": 341,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 43,
+      "gid": 2092,
+      "type": "bank_15",
+      "category": "unused",
+      "png": "tiles/unused/043_bank_15.png",
+      "rect": {
+        "x": 375,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      },
+      "animation": [
+        {
+          "localId": 178,
+          "durationMs": 240
+        },
+        {
+          "localId": 179,
+          "durationMs": 240
+        },
+        {
+          "localId": 180,
+          "durationMs": 240
+        },
+        {
+          "localId": 179,
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "localId": 44,
+      "gid": 2093,
+      "type": "tree_0",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/044_tree_0.png",
+      "rect": {
+        "x": 409,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 2348,
+            "walkMask1": 0,
+            "driveMask1": 0
+          },
+          "Decor": {
+            "cells": 8,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 45,
+      "gid": 2094,
+      "type": "pine_0",
+      "category": "structures",
+      "png": "tiles/structures/045_pine_0.png",
+      "rect": {
+        "x": 443,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1702,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 46,
+      "gid": 2095,
+      "type": "mountain_0",
+      "category": "structures",
+      "png": "tiles/structures/046_mountain_0.png",
+      "rect": {
+        "x": 477,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 10043,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 47,
+      "gid": 2096,
+      "type": "tree_1",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/047_tree_1.png",
+      "rect": {
+        "x": 511,
+        "y": 69,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 2367,
+            "walkMask1": 0,
+            "driveMask1": 0
+          },
+          "Decor": {
+            "cells": 6,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 48,
+      "gid": 2097,
+      "type": "pine_1",
+      "category": "structures",
+      "png": "tiles/structures/048_pine_1.png",
+      "rect": {
+        "x": 1,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1707,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 49,
+      "gid": 2098,
+      "type": "mountain_1",
+      "category": "structures",
+      "png": "tiles/structures/049_mountain_1.png",
+      "rect": {
+        "x": 35,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 10054,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 50,
+      "gid": 2099,
+      "type": "tree_2",
+      "category": "structures",
+      "png": "tiles/structures/050_tree_2.png",
+      "rect": {
+        "x": 69,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 2375,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 51,
+      "gid": 2100,
+      "type": "pine_2",
+      "category": "structures",
+      "png": "tiles/structures/051_pine_2.png",
+      "rect": {
+        "x": 103,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1711,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 52,
+      "gid": 2101,
+      "type": "mountain_2",
+      "category": "structures",
+      "png": "tiles/structures/052_mountain_2.png",
+      "rect": {
+        "x": 137,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 566,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 53,
+      "gid": 2102,
+      "type": "tree_3",
+      "category": "structures",
+      "png": "tiles/structures/053_tree_3.png",
+      "rect": {
+        "x": 171,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 2353,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 54,
+      "gid": 2103,
+      "type": "pine_3",
+      "category": "structures",
+      "png": "tiles/structures/054_pine_3.png",
+      "rect": {
+        "x": 205,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1705,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 55,
+      "gid": 2104,
+      "type": "mountain_3",
+      "category": "structures",
+      "png": "tiles/structures/055_mountain_3.png",
+      "rect": {
+        "x": 239,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 475,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 56,
+      "gid": 2105,
+      "type": "reeds",
+      "category": "decor",
+      "png": "tiles/decor/056_reeds.png",
+      "rect": {
+        "x": 273,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 55,
+            "walkMask1": 55,
+            "driveMask1": 55
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 57,
+      "gid": 2106,
+      "type": "dune",
+      "category": "decor",
+      "png": "tiles/decor/057_dune.png",
+      "rect": {
+        "x": 307,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 644,
+            "walkMask1": 644,
+            "driveMask1": 643
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 58,
+      "gid": 2107,
+      "type": "rocks",
+      "category": "decor",
+      "png": "tiles/decor/058_rocks.png",
+      "rect": {
+        "x": 341,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 142,
+            "walkMask1": 142,
+            "driveMask1": 142
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 59,
+      "gid": 2108,
+      "type": "sign",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/059_sign.png",
+      "rect": {
+        "x": 375,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1,
+            "walkMask1": 1,
+            "driveMask1": 1
+          },
+          "Decor": {
+            "cells": 6,
+            "walkMask1": 6,
+            "driveMask1": 6
+          }
+        }
+      },
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 60,
+      "gid": 2109,
+      "type": "fence_h",
+      "category": "structures",
+      "png": "tiles/structures/060_fence_h.png",
+      "rect": {
+        "x": 409,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 24,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 61,
+      "gid": 2110,
+      "type": "fence_v",
+      "category": "structures",
+      "png": "tiles/structures/061_fence_v.png",
+      "rect": {
+        "x": 443,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 24,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 62,
+      "gid": 2111,
+      "type": "wreck",
+      "category": "decor",
+      "png": "tiles/decor/062_wreck.png",
+      "rect": {
+        "x": 477,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 63,
+      "gid": 2112,
+      "type": "cave",
+      "category": "unused",
+      "png": "tiles/unused/063_cave.png",
+      "rect": {
+        "x": 511,
+        "y": 103,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 64,
+      "gid": 2113,
+      "type": "bridge_top",
+      "category": "roads",
+      "png": "tiles/roads/064_bridge_top.png",
+      "rect": {
+        "x": 1,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 15,
+            "walkMask1": 15,
+            "driveMask1": 15
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 65,
+      "gid": 2114,
+      "type": "bridge_middle",
+      "category": "roads",
+      "png": "tiles/roads/065_bridge_middle.png",
+      "rect": {
+        "x": 35,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 83,
+            "walkMask1": 83,
+            "driveMask1": 83
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 66,
+      "gid": 2115,
+      "type": "bridge_bottom",
+      "category": "roads",
+      "png": "tiles/roads/066_bridge_bottom.png",
+      "rect": {
+        "x": 69,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Roads": {
+            "cells": 16,
+            "walkMask1": 16,
+            "driveMask1": 16
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 67,
+      "gid": 2116,
+      "type": "factory_0_0",
+      "category": "structures",
+      "png": "tiles/structures/067_factory_0_0.png",
+      "rect": {
+        "x": 103,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 5,
+            "walkMask1": 5,
+            "driveMask1": 5
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 68,
+      "gid": 2117,
+      "type": "factory_1_0",
+      "category": "decor",
+      "png": "tiles/decor/068_factory_1_0.png",
+      "rect": {
+        "x": 137,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 69,
+      "gid": 2118,
+      "type": "factory_2_0",
+      "category": "decor",
+      "png": "tiles/decor/069_factory_2_0.png",
+      "rect": {
+        "x": 171,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 70,
+      "gid": 2119,
+      "type": "factory_3_0",
+      "category": "structures",
+      "png": "tiles/structures/070_factory_3_0.png",
+      "rect": {
+        "x": 205,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 5,
+            "walkMask1": 5,
+            "driveMask1": 5
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 71,
+      "gid": 2120,
+      "type": "factory_0_1",
+      "category": "structures",
+      "png": "tiles/structures/071_factory_0_1.png",
+      "rect": {
+        "x": 239,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 5,
+            "walkMask1": 5,
+            "driveMask1": 5
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 72,
+      "gid": 2121,
+      "type": "factory_1_1",
+      "category": "decor",
+      "png": "tiles/decor/072_factory_1_1.png",
+      "rect": {
+        "x": 273,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 73,
+      "gid": 2122,
+      "type": "factory_2_1",
+      "category": "decor",
+      "png": "tiles/decor/073_factory_2_1.png",
+      "rect": {
+        "x": 307,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 74,
+      "gid": 2123,
+      "type": "factory_3_1",
+      "category": "structures",
+      "png": "tiles/structures/074_factory_3_1.png",
+      "rect": {
+        "x": 341,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 5,
+            "walkMask1": 5,
+            "driveMask1": 5
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 75,
+      "gid": 2124,
+      "type": "town_0_0",
+      "category": "unused",
+      "png": "tiles/unused/075_town_0_0.png",
+      "rect": {
+        "x": 375,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 76,
+      "gid": 2125,
+      "type": "town_1_0",
+      "category": "unused",
+      "png": "tiles/unused/076_town_1_0.png",
+      "rect": {
+        "x": 409,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 77,
+      "gid": 2126,
+      "type": "town_2_0",
+      "category": "unused",
+      "png": "tiles/unused/077_town_2_0.png",
+      "rect": {
+        "x": 443,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 78,
+      "gid": 2127,
+      "type": "town_3_0",
+      "category": "unused",
+      "png": "tiles/unused/078_town_3_0.png",
+      "rect": {
+        "x": 477,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 79,
+      "gid": 2128,
+      "type": "town_0_1",
+      "category": "unused",
+      "png": "tiles/unused/079_town_0_1.png",
+      "rect": {
+        "x": 511,
+        "y": 137,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 80,
+      "gid": 2129,
+      "type": "town_1_1",
+      "category": "unused",
+      "png": "tiles/unused/080_town_1_1.png",
+      "rect": {
+        "x": 1,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 81,
+      "gid": 2130,
+      "type": "town_2_1",
+      "category": "unused",
+      "png": "tiles/unused/081_town_2_1.png",
+      "rect": {
+        "x": 35,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 82,
+      "gid": 2131,
+      "type": "town_3_1",
+      "category": "unused",
+      "png": "tiles/unused/082_town_3_1.png",
+      "rect": {
+        "x": 69,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 83,
+      "gid": 2132,
+      "type": "town_0_2",
+      "category": "unused",
+      "png": "tiles/unused/083_town_0_2.png",
+      "rect": {
+        "x": 103,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 84,
+      "gid": 2133,
+      "type": "town_1_2",
+      "category": "unused",
+      "png": "tiles/unused/084_town_1_2.png",
+      "rect": {
+        "x": 137,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 85,
+      "gid": 2134,
+      "type": "town_2_2",
+      "category": "unused",
+      "png": "tiles/unused/085_town_2_2.png",
+      "rect": {
+        "x": 171,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 86,
+      "gid": 2135,
+      "type": "town_3_2",
+      "category": "unused",
+      "png": "tiles/unused/086_town_3_2.png",
+      "rect": {
+        "x": 205,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 87,
+      "gid": 2136,
+      "type": "village_0_0",
+      "category": "decor",
+      "png": "tiles/decor/087_village_0_0.png",
+      "rect": {
+        "x": 239,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 88,
+      "gid": 2137,
+      "type": "village_1_0",
+      "category": "structures",
+      "png": "tiles/structures/088_village_1_0.png",
+      "rect": {
+        "x": 273,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 7,
+            "walkMask1": 7,
+            "driveMask1": 7
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 89,
+      "gid": 2138,
+      "type": "village_2_0",
+      "category": "decor",
+      "png": "tiles/decor/089_village_2_0.png",
+      "rect": {
+        "x": 307,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 90,
+      "gid": 2139,
+      "type": "village_0_1",
+      "category": "structures",
+      "png": "tiles/structures/090_village_0_1.png",
+      "rect": {
+        "x": 341,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 7,
+            "walkMask1": 7,
+            "driveMask1": 7
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 91,
+      "gid": 2140,
+      "type": "village_1_1",
+      "category": "structures",
+      "png": "tiles/structures/091_village_1_1.png",
+      "rect": {
+        "x": 375,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 7,
+            "walkMask1": 7,
+            "driveMask1": 7
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 92,
+      "gid": 2141,
+      "type": "village_2_1",
+      "category": "structures",
+      "png": "tiles/structures/092_village_2_1.png",
+      "rect": {
+        "x": 409,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 7,
+            "walkMask1": 7,
+            "driveMask1": 7
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 93,
+      "gid": 2142,
+      "type": "ruin_0_0",
+      "category": "decor",
+      "png": "tiles/decor/093_ruin_0_0.png",
+      "rect": {
+        "x": 443,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 94,
+      "gid": 2143,
+      "type": "ruin_1_0",
+      "category": "decor",
+      "png": "tiles/decor/094_ruin_1_0.png",
+      "rect": {
+        "x": 477,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 95,
+      "gid": 2144,
+      "type": "ruin_0_1",
+      "category": "decor",
+      "png": "tiles/decor/095_ruin_0_1.png",
+      "rect": {
+        "x": 511,
+        "y": 171,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 96,
+      "gid": 2145,
+      "type": "ruin_1_1",
+      "category": "decor",
+      "png": "tiles/decor/096_ruin_1_1.png",
+      "rect": {
+        "x": 1,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 97,
+      "gid": 2146,
+      "type": "mountain_sand_0",
+      "category": "structures",
+      "png": "tiles/structures/097_mountain_sand_0.png",
+      "rect": {
+        "x": 35,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1968,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 98,
+      "gid": 2147,
+      "type": "mountain_sand_1",
+      "category": "structures",
+      "png": "tiles/structures/098_mountain_sand_1.png",
+      "rect": {
+        "x": 69,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1957,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 99,
+      "gid": 2148,
+      "type": "mountain_sand_2",
+      "category": "structures",
+      "png": "tiles/structures/099_mountain_sand_2.png",
+      "rect": {
+        "x": 103,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 74,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 100,
+      "gid": 2149,
+      "type": "mountain_sand_3",
+      "category": "structures",
+      "png": "tiles/structures/100_mountain_sand_3.png",
+      "rect": {
+        "x": 137,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 157,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 101,
+      "gid": 2150,
+      "type": "mountain_single_grass",
+      "category": "structures",
+      "png": "tiles/structures/101_mountain_single_grass.png",
+      "rect": {
+        "x": 171,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 51,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 102,
+      "gid": 2151,
+      "type": "mountain_single_sand",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/102_mountain_single_sand.png",
+      "rect": {
+        "x": 205,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 13,
+            "walkMask1": 0,
+            "driveMask1": 0
+          },
+          "Decor": {
+            "cells": 2,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 103,
+      "gid": 2152,
+      "type": "woodland_grass_0",
+      "category": "ground",
+      "png": "tiles/ground/103_woodland_grass_0.png",
+      "rect": {
+        "x": 239,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 85,
+            "walkMask1": 85,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 104,
+      "gid": 2153,
+      "type": "woodland_grass_1",
+      "category": "ground",
+      "png": "tiles/ground/104_woodland_grass_1.png",
+      "rect": {
+        "x": 273,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 89,
+            "walkMask1": 89,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 105,
+      "gid": 2154,
+      "type": "woodland_grass_2",
+      "category": "ground",
+      "png": "tiles/ground/105_woodland_grass_2.png",
+      "rect": {
+        "x": 307,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 91,
+            "walkMask1": 91,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 106,
+      "gid": 2155,
+      "type": "woodland_grass_3",
+      "category": "ground",
+      "png": "tiles/ground/106_woodland_grass_3.png",
+      "rect": {
+        "x": 341,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 88,
+            "walkMask1": 88,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 107,
+      "gid": 2156,
+      "type": "woodland_tree_0",
+      "category": "structures",
+      "png": "tiles/structures/107_woodland_tree_0.png",
+      "rect": {
+        "x": 375,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 34,
+            "walkMask1": 34,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 108,
+      "gid": 2157,
+      "type": "woodland_tree_1",
+      "category": "structures",
+      "png": "tiles/structures/108_woodland_tree_1.png",
+      "rect": {
+        "x": 409,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 30,
+            "walkMask1": 30,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 109,
+      "gid": 2158,
+      "type": "woodland_tree_2",
+      "category": "structures",
+      "png": "tiles/structures/109_woodland_tree_2.png",
+      "rect": {
+        "x": 443,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 35,
+            "walkMask1": 35,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 110,
+      "gid": 2159,
+      "type": "woodland_tree_3",
+      "category": "structures",
+      "png": "tiles/structures/110_woodland_tree_3.png",
+      "rect": {
+        "x": 477,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 30,
+            "walkMask1": 30,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 111,
+      "gid": 2160,
+      "type": "woodland_pine_0",
+      "category": "structures",
+      "png": "tiles/structures/111_woodland_pine_0.png",
+      "rect": {
+        "x": 511,
+        "y": 205,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1,
+            "walkMask1": 1,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 112,
+      "gid": 2161,
+      "type": "woodland_pine_1",
+      "category": "structures",
+      "png": "tiles/structures/112_woodland_pine_1.png",
+      "rect": {
+        "x": 1,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 2,
+            "walkMask1": 2,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 113,
+      "gid": 2162,
+      "type": "woodland_pine_2",
+      "category": "structures",
+      "png": "tiles/structures/113_woodland_pine_2.png",
+      "rect": {
+        "x": 35,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 6,
+            "walkMask1": 6,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 114,
+      "gid": 2163,
+      "type": "woodland_pine_3",
+      "category": "structures",
+      "png": "tiles/structures/114_woodland_pine_3.png",
+      "rect": {
+        "x": 69,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 5,
+            "walkMask1": 5,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 115,
+      "gid": 2164,
+      "type": "stationpart_21",
+      "category": "unused",
+      "png": "tiles/unused/115_stationpart_21.png",
+      "rect": {
+        "x": 103,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 116,
+      "gid": 2165,
+      "type": "stationpart_23",
+      "category": "unused",
+      "png": "tiles/unused/116_stationpart_23.png",
+      "rect": {
+        "x": 137,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 117,
+      "gid": 2166,
+      "type": "stationpart_46",
+      "category": "decor",
+      "png": "tiles/decor/117_stationpart_46.png",
+      "rect": {
+        "x": 171,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 5,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 118,
+      "gid": 2167,
+      "type": "stationpart_110",
+      "category": "decor",
+      "png": "tiles/decor/118_stationpart_110.png",
+      "rect": {
+        "x": 205,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 4,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 119,
+      "gid": 2168,
+      "type": "stationpart_161",
+      "category": "unused",
+      "png": "tiles/unused/119_stationpart_161.png",
+      "rect": {
+        "x": 239,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 120,
+      "gid": 2169,
+      "type": "stationpart_174",
+      "category": "multiple-layers",
+      "png": "tiles/multiple-layers/120_stationpart_174.png",
+      "rect": {
+        "x": 273,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Structures": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          },
+          "Decor": {
+            "cells": 2,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 121,
+      "gid": 2170,
+      "type": "stationpart_239",
+      "category": "decor",
+      "png": "tiles/decor/121_stationpart_239.png",
+      "rect": {
+        "x": 307,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 4,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 122,
+      "gid": 2171,
+      "type": "stationpart_261",
+      "category": "decor",
+      "png": "tiles/decor/122_stationpart_261.png",
+      "rect": {
+        "x": 341,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 123,
+      "gid": 2172,
+      "type": "stationpart_298",
+      "category": "decor",
+      "png": "tiles/decor/123_stationpart_298.png",
+      "rect": {
+        "x": 375,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 124,
+      "gid": 2173,
+      "type": "stationpart_611",
+      "category": "decor",
+      "png": "tiles/decor/124_stationpart_611.png",
+      "rect": {
+        "x": 409,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 4,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 125,
+      "gid": 2174,
+      "type": "stationpart_645",
+      "category": "decor",
+      "png": "tiles/decor/125_stationpart_645.png",
+      "rect": {
+        "x": 443,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 126,
+      "gid": 2175,
+      "type": "campground",
+      "category": "ground",
+      "png": "tiles/ground/126_campground.png",
+      "rect": {
+        "x": 477,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Ground": {
+            "cells": 48,
+            "walkMask1": 35,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": true,
+        "drive": false
+      }
+    },
+    {
+      "localId": 127,
+      "gid": 2176,
+      "type": "merchanttent_0_0",
+      "category": "decor",
+      "png": "tiles/decor/127_merchanttent_0_0.png",
+      "rect": {
+        "x": 511,
+        "y": 239,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 128,
+      "gid": 2177,
+      "type": "merchanttent_1_0",
+      "category": "decor",
+      "png": "tiles/decor/128_merchanttent_1_0.png",
+      "rect": {
+        "x": 1,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 129,
+      "gid": 2178,
+      "type": "merchanttent_2_0",
+      "category": "decor",
+      "png": "tiles/decor/129_merchanttent_2_0.png",
+      "rect": {
+        "x": 35,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 130,
+      "gid": 2179,
+      "type": "merchanttent_0_1",
+      "category": "decor",
+      "png": "tiles/decor/130_merchanttent_0_1.png",
+      "rect": {
+        "x": 69,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 131,
+      "gid": 2180,
+      "type": "merchanttent_1_1",
+      "category": "decor",
+      "png": "tiles/decor/131_merchanttent_1_1.png",
+      "rect": {
+        "x": 103,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 132,
+      "gid": 2181,
+      "type": "merchanttent_2_1",
+      "category": "decor",
+      "png": "tiles/decor/132_merchanttent_2_1.png",
+      "rect": {
+        "x": 137,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 133,
+      "gid": 2182,
+      "type": "waterframe_0_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/133_waterframe_0_0.png",
+      "rect": {
+        "x": 171,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 134,
+      "gid": 2183,
+      "type": "waterframe_0_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/134_waterframe_0_1.png",
+      "rect": {
+        "x": 205,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 135,
+      "gid": 2184,
+      "type": "waterframe_0_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/135_waterframe_0_2.png",
+      "rect": {
+        "x": 239,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": true,
+        "walk": false,
+        "drive": false
+      }
+    },
+    {
+      "localId": 136,
+      "gid": 2185,
+      "type": "waterframe_1_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/136_waterframe_1_0.png",
+      "rect": {
+        "x": 273,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 137,
+      "gid": 2186,
+      "type": "waterframe_1_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/137_waterframe_1_1.png",
+      "rect": {
+        "x": 307,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 138,
+      "gid": 2187,
+      "type": "waterframe_1_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/138_waterframe_1_2.png",
+      "rect": {
+        "x": 341,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 139,
+      "gid": 2188,
+      "type": "waterframe_2_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/139_waterframe_2_0.png",
+      "rect": {
+        "x": 375,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 140,
+      "gid": 2189,
+      "type": "waterframe_2_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/140_waterframe_2_1.png",
+      "rect": {
+        "x": 409,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 141,
+      "gid": 2190,
+      "type": "waterframe_2_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/141_waterframe_2_2.png",
+      "rect": {
+        "x": 443,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 142,
+      "gid": 2191,
+      "type": "waterframe_3_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/142_waterframe_3_0.png",
+      "rect": {
+        "x": 477,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 143,
+      "gid": 2192,
+      "type": "waterframe_3_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/143_waterframe_3_1.png",
+      "rect": {
+        "x": 511,
+        "y": 273,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 144,
+      "gid": 2193,
+      "type": "waterframe_3_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/144_waterframe_3_2.png",
+      "rect": {
+        "x": 1,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 145,
+      "gid": 2194,
+      "type": "waterframe_4_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/145_waterframe_4_0.png",
+      "rect": {
+        "x": 35,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 146,
+      "gid": 2195,
+      "type": "waterframe_4_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/146_waterframe_4_1.png",
+      "rect": {
+        "x": 69,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 147,
+      "gid": 2196,
+      "type": "waterframe_4_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/147_waterframe_4_2.png",
+      "rect": {
+        "x": 103,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 148,
+      "gid": 2197,
+      "type": "waterframe_5_0",
+      "category": "unused",
+      "png": "tiles/unused/148_waterframe_5_0.png",
+      "rect": {
+        "x": 137,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 149,
+      "gid": 2198,
+      "type": "waterframe_5_1",
+      "category": "unused",
+      "png": "tiles/unused/149_waterframe_5_1.png",
+      "rect": {
+        "x": 171,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 150,
+      "gid": 2199,
+      "type": "waterframe_5_2",
+      "category": "unused",
+      "png": "tiles/unused/150_waterframe_5_2.png",
+      "rect": {
+        "x": 205,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 151,
+      "gid": 2200,
+      "type": "waterframe_6_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/151_waterframe_6_0.png",
+      "rect": {
+        "x": 239,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 152,
+      "gid": 2201,
+      "type": "waterframe_6_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/152_waterframe_6_1.png",
+      "rect": {
+        "x": 273,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 153,
+      "gid": 2202,
+      "type": "waterframe_6_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/153_waterframe_6_2.png",
+      "rect": {
+        "x": 307,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 154,
+      "gid": 2203,
+      "type": "waterframe_7_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/154_waterframe_7_0.png",
+      "rect": {
+        "x": 341,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 155,
+      "gid": 2204,
+      "type": "waterframe_7_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/155_waterframe_7_1.png",
+      "rect": {
+        "x": 375,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 156,
+      "gid": 2205,
+      "type": "waterframe_7_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/156_waterframe_7_2.png",
+      "rect": {
+        "x": 409,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 157,
+      "gid": 2206,
+      "type": "waterframe_8_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/157_waterframe_8_0.png",
+      "rect": {
+        "x": 443,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 158,
+      "gid": 2207,
+      "type": "waterframe_8_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/158_waterframe_8_1.png",
+      "rect": {
+        "x": 477,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 159,
+      "gid": 2208,
+      "type": "waterframe_8_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/159_waterframe_8_2.png",
+      "rect": {
+        "x": 511,
+        "y": 307,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 160,
+      "gid": 2209,
+      "type": "waterframe_9_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/160_waterframe_9_0.png",
+      "rect": {
+        "x": 1,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 161,
+      "gid": 2210,
+      "type": "waterframe_9_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/161_waterframe_9_1.png",
+      "rect": {
+        "x": 35,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 162,
+      "gid": 2211,
+      "type": "waterframe_9_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/162_waterframe_9_2.png",
+      "rect": {
+        "x": 69,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 163,
+      "gid": 2212,
+      "type": "waterframe_10_0",
+      "category": "unused",
+      "png": "tiles/unused/163_waterframe_10_0.png",
+      "rect": {
+        "x": 103,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 164,
+      "gid": 2213,
+      "type": "waterframe_10_1",
+      "category": "unused",
+      "png": "tiles/unused/164_waterframe_10_1.png",
+      "rect": {
+        "x": 137,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 165,
+      "gid": 2214,
+      "type": "waterframe_10_2",
+      "category": "unused",
+      "png": "tiles/unused/165_waterframe_10_2.png",
+      "rect": {
+        "x": 171,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 166,
+      "gid": 2215,
+      "type": "waterframe_11_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/166_waterframe_11_0.png",
+      "rect": {
+        "x": 205,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 167,
+      "gid": 2216,
+      "type": "waterframe_11_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/167_waterframe_11_1.png",
+      "rect": {
+        "x": 239,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 168,
+      "gid": 2217,
+      "type": "waterframe_11_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/168_waterframe_11_2.png",
+      "rect": {
+        "x": 273,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 169,
+      "gid": 2218,
+      "type": "waterframe_12_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/169_waterframe_12_0.png",
+      "rect": {
+        "x": 307,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 170,
+      "gid": 2219,
+      "type": "waterframe_12_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/170_waterframe_12_1.png",
+      "rect": {
+        "x": 341,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 171,
+      "gid": 2220,
+      "type": "waterframe_12_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/171_waterframe_12_2.png",
+      "rect": {
+        "x": 375,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 172,
+      "gid": 2221,
+      "type": "waterframe_13_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/172_waterframe_13_0.png",
+      "rect": {
+        "x": 409,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 173,
+      "gid": 2222,
+      "type": "waterframe_13_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/173_waterframe_13_1.png",
+      "rect": {
+        "x": 443,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 174,
+      "gid": 2223,
+      "type": "waterframe_13_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/174_waterframe_13_2.png",
+      "rect": {
+        "x": 477,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 175,
+      "gid": 2224,
+      "type": "waterframe_14_0",
+      "category": "water-animation",
+      "png": "tiles/water-animation/175_waterframe_14_0.png",
+      "rect": {
+        "x": 511,
+        "y": 341,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 176,
+      "gid": 2225,
+      "type": "waterframe_14_1",
+      "category": "water-animation",
+      "png": "tiles/water-animation/176_waterframe_14_1.png",
+      "rect": {
+        "x": 1,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 177,
+      "gid": 2226,
+      "type": "waterframe_14_2",
+      "category": "water-animation",
+      "png": "tiles/water-animation/177_waterframe_14_2.png",
+      "rect": {
+        "x": 35,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 178,
+      "gid": 2227,
+      "type": "waterframe_15_0",
+      "category": "unused",
+      "png": "tiles/unused/178_waterframe_15_0.png",
+      "rect": {
+        "x": 69,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 179,
+      "gid": 2228,
+      "type": "waterframe_15_1",
+      "category": "unused",
+      "png": "tiles/unused/179_waterframe_15_1.png",
+      "rect": {
+        "x": 103,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 180,
+      "gid": 2229,
+      "type": "waterframe_15_2",
+      "category": "unused",
+      "png": "tiles/unused/180_waterframe_15_2.png",
+      "rect": {
+        "x": 137,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {},
+      "properties": {
+        "collision": false,
+        "walk": true,
+        "drive": true
+      }
+    },
+    {
+      "localId": 181,
+      "gid": 2230,
+      "type": "outpost_2230",
+      "category": "decor",
+      "png": "tiles/decor/181_outpost_2230.png",
+      "rect": {
+        "x": 171,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 3,
+            "driveMask1": 3
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 182,
+      "gid": 2231,
+      "type": "outpost_2231",
+      "category": "decor",
+      "png": "tiles/decor/182_outpost_2231.png",
+      "rect": {
+        "x": 205,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 3,
+            "driveMask1": 3
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 183,
+      "gid": 2232,
+      "type": "outpost_2232",
+      "category": "decor",
+      "png": "tiles/decor/183_outpost_2232.png",
+      "rect": {
+        "x": 239,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 3,
+            "driveMask1": 3
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 184,
+      "gid": 2233,
+      "type": "outpost_2233",
+      "category": "decor",
+      "png": "tiles/decor/184_outpost_2233.png",
+      "rect": {
+        "x": 273,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 3,
+            "driveMask1": 3
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 185,
+      "gid": 2234,
+      "type": "outpost_2234",
+      "category": "decor",
+      "png": "tiles/decor/185_outpost_2234.png",
+      "rect": {
+        "x": 307,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 4,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 186,
+      "gid": 2235,
+      "type": "outpost_2235",
+      "category": "decor",
+      "png": "tiles/decor/186_outpost_2235.png",
+      "rect": {
+        "x": 341,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 2,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 187,
+      "gid": 2236,
+      "type": "outpost_2236",
+      "category": "decor",
+      "png": "tiles/decor/187_outpost_2236.png",
+      "rect": {
+        "x": 375,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 188,
+      "gid": 2237,
+      "type": "outpost_2237",
+      "category": "decor",
+      "png": "tiles/decor/188_outpost_2237.png",
+      "rect": {
+        "x": 409,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 1,
+            "driveMask1": 1
+          }
+        }
+      },
+      "properties": {}
+    },
+    {
+      "localId": 189,
+      "gid": 2238,
+      "type": "outpost_2238",
+      "category": "decor",
+      "png": "tiles/decor/189_outpost_2238.png",
+      "rect": {
+        "x": 443,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 110
+      }
+    },
+    {
+      "localId": 190,
+      "gid": 2239,
+      "type": "outpost_2239",
+      "category": "decor",
+      "png": "tiles/decor/190_outpost_2239.png",
+      "rect": {
+        "x": 477,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 566
+      }
+    },
+    {
+      "localId": 191,
+      "gid": 2240,
+      "type": "outpost_2240",
+      "category": "decor",
+      "png": "tiles/decor/191_outpost_2240.png",
+      "rect": {
+        "x": 511,
+        "y": 375,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 611
+      }
+    },
+    {
+      "localId": 192,
+      "gid": 2241,
+      "type": "outpost_2241",
+      "category": "decor",
+      "png": "tiles/decor/192_outpost_2241.png",
+      "rect": {
+        "x": 1,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 27
+      }
+    },
+    {
+      "localId": 193,
+      "gid": 2242,
+      "type": "outpost_2242",
+      "category": "decor",
+      "png": "tiles/decor/193_outpost_2242.png",
+      "rect": {
+        "x": 35,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 1626
+      }
+    },
+    {
+      "localId": 194,
+      "gid": 2243,
+      "type": "outpost_2243",
+      "category": "decor",
+      "png": "tiles/decor/194_outpost_2243.png",
+      "rect": {
+        "x": 69,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 2,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 1627
+      }
+    },
+    {
+      "localId": 195,
+      "gid": 2244,
+      "type": "outpost_2244",
+      "category": "decor",
+      "png": "tiles/decor/195_outpost_2244.png",
+      "rect": {
+        "x": 103,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 1647
+      }
+    },
+    {
+      "localId": 196,
+      "gid": 2245,
+      "type": "outpost_2245",
+      "category": "decor",
+      "png": "tiles/decor/196_outpost_2245.png",
+      "rect": {
+        "x": 137,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 2,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 1658
+      }
+    },
+    {
+      "localId": 197,
+      "gid": 2246,
+      "type": "outpost_2246",
+      "category": "decor",
+      "png": "tiles/decor/197_outpost_2246.png",
+      "rect": {
+        "x": 171,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 3,
+            "walkMask1": 3,
+            "driveMask1": 3
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 230
+      }
+    },
+    {
+      "localId": 198,
+      "gid": 2247,
+      "type": "outpost_2247",
+      "category": "decor",
+      "png": "tiles/decor/198_outpost_2247.png",
+      "rect": {
+        "x": 205,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 245
+      }
+    },
+    {
+      "localId": 199,
+      "gid": 2248,
+      "type": "outpost_2248",
+      "category": "decor",
+      "png": "tiles/decor/199_outpost_2248.png",
+      "rect": {
+        "x": 239,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 443
+      }
+    },
+    {
+      "localId": 200,
+      "gid": 2249,
+      "type": "outpost_2249",
+      "category": "decor",
+      "png": "tiles/decor/200_outpost_2249.png",
+      "rect": {
+        "x": 273,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 4,
+            "walkMask1": 4,
+            "driveMask1": 4
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 166
+      }
+    },
+    {
+      "localId": 201,
+      "gid": 2250,
+      "type": "outpost_2250",
+      "category": "decor",
+      "png": "tiles/decor/201_outpost_2250.png",
+      "rect": {
+        "x": 307,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 392
+      }
+    },
+    {
+      "localId": 202,
+      "gid": 2251,
+      "type": "outpost_2251",
+      "category": "decor",
+      "png": "tiles/decor/202_outpost_2251.png",
+      "rect": {
+        "x": 341,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 239
+      }
+    },
+    {
+      "localId": 203,
+      "gid": 2252,
+      "type": "outpost_2252",
+      "category": "decor",
+      "png": "tiles/decor/203_outpost_2252.png",
+      "rect": {
+        "x": 375,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 261
+      }
+    },
+    {
+      "localId": 204,
+      "gid": 2253,
+      "type": "outpost_2253",
+      "category": "decor",
+      "png": "tiles/decor/204_outpost_2253.png",
+      "rect": {
+        "x": 409,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 1,
+            "walkMask1": 0,
+            "driveMask1": 0
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 174
+      }
+    },
+    {
+      "localId": 205,
+      "gid": 2254,
+      "type": "outpost_2254",
+      "category": "decor",
+      "png": "tiles/decor/205_outpost_2254.png",
+      "rect": {
+        "x": 443,
+        "y": 409,
+        "w": 32,
+        "h": 32
+      },
+      "maps": {
+        "r01_world": {
+          "Decor": {
+            "cells": 4,
+            "walkMask1": 4,
+            "driveMask1": 4
+          }
+        }
+      },
+      "properties": {
+        "fcSourceTile": 180
+      }
+    }
+  ]
+}
