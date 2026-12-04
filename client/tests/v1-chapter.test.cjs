@@ -8,6 +8,7 @@ const { chapterObjective } = require('../.logic-build/simulation/systems/Chapter
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { fieldMarkers } = loadPresentation('presentation/shared/FieldGuide.ts');
 const { fieldTile } = loadPresentation('presentation/shared/FieldProjection.ts');
+const { hasRegionalSurvey } = loadPresentation('presentation/shared/RegionSurvey.ts');
 const content = build(), maps = content.maps;
 
 function chapterRun(world = new GameWorld(maps, 0x524f31)) {
@@ -32,7 +33,7 @@ function chapterRun(world = new GameWorld(maps, 0x524f31)) {
     };
     const travelUntil = goal => {
         const map = maps[snapshot().map.mapId];
-        const route = findRoute(map, hero(), goal, part('driver').mode);
+        const route = findRoute(map, hero(), goal, part('driver').mode, snapshot().flags);
         for (const direction of route) {
             const result = send({ type:'Move', direction });
             assert.ok(result.events.some(e => e.type === 'Moved'), JSON.stringify(result.events));
@@ -96,8 +97,11 @@ function reachFactory(run) {
 }
 test('chapter can be completed from the laboratory, including mandatory dismount, optional equipment, and return visits',()=>{
     const r=chapterRun(); reachFactory(r);
+    assert.equal(hasRegionalSurvey(r.snapshot()),false);
     r.travel(12,13); assert.equal(r.snapshot().battle.sourceObjectId,'event.r01.h07'); r.battle();
     assert.ok(r.snapshot().flags.R01_H07_BATTLE); assert.ok(r.snapshot().flags.R01_EVIDENCE);
+    assert.ok(r.part('inventory').items.some(item=>item.templateId==='item.r01.route_recorder'));
+    assert.equal(hasRegionalSurvey(r.snapshot()),true);
     const recovered=()=>r.part('inventory').items.filter(i=>i.templateId==='item.r01.20mm').length;
     assert.equal(recovered(),1); r.interact('event.r01.h07'); assert.equal(recovered(),1); r.reload();
     const sp=r.part('vehicle').sp;

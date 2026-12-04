@@ -1,5 +1,6 @@
+import { activeVehicle } from '../../simulation/ecs/EntityQueries';
 import { enemies } from '../../content/definitions/BattleDefinition';
-import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import { HERO } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { recovered20mm } from '../../simulation/systems/VehicleSystem';
@@ -76,6 +77,7 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
     if (region) frame.sprites.push({ texture: 'battle-backgrounds', frame: region.frame, x: 0, y: 0, w: 960, h: 400, alpha: 1 });
     else frame.under.push({ x: 0, y: 0, w: 960, h: 400, color: '#48563d', alpha: 1 });
     const cue = playback.current, elapsed = playback.elapsed, impact = cue ? cueImpact(cue) : Infinity;
+    const partyIds = battle.partyIds ?? [HERO];
     const vehicleTarget = driving && cue?.kind === 'attack' && cue.targetId === HERO;
     const vehicleImpact = vehicleTarget && elapsed >= impact ? cue.vehicleImpact : undefined;
     const impactAge = elapsed - impact;
@@ -83,12 +85,13 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
     const visual = (id: string, hp: number): { dx: number; alpha: number } => {
         const dying = cue?.targetId === id && cue.defeated && elapsed >= impact;
         let alpha = hp <= 0 ? dying ? Math.max(0, 1 - (elapsed - impact) / 430) : 0 : 1;
-        const hit = cue?.kind === 'attack' && cue.targetId === id && !cue.miss && cue.damage > 0 &&
+        const hit = (cue?.kind === 'attack' || cue?.kind === 'splash') && cue.targetId === id && !cue.miss && cue.damage > 0 &&
             !cue.vehicleImpact && elapsed >= impact && elapsed < impact + 240;
         if (hit && !playback.reducedMotion && Math.floor((elapsed - impact) / 45) % 2) alpha *= .32;
         let dx = 0;
         if (!playback.reducedMotion) {
-            if (cue?.kind === 'attack' && cue.actorId === id && (id !== HERO || cue.weapon === 'personal')) dx = (id === HERO ? -1 : 1) * Math.round(Math.sin(Math.min(1, elapsed / 550) * Math.PI) * 18);
+            if (cue?.kind === 'attack' && cue.actorId === id && (!partyIds.includes(id) || cue.weapon === 'personal'))
+                dx = (partyIds.includes(id) ? -1 : 1) * Math.round(Math.sin(Math.min(1, elapsed / 550) * Math.PI) * 18);
             if (hit) dx += Math.floor((elapsed - impact) / 35) % 2 ? 3 : -3;
             if (cue?.kind === 'flee' && cue.success && id === HERO) { dx += Math.round(elapsed / 2); alpha = Math.max(0, 1 - elapsed / 550); }
         }
@@ -108,6 +111,7 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
         const hp = playback.enemyHp[unit.unitId] ?? unit.hp, v = visual(unit.unitId, hp);
         if (v.alpha <= 0) return;
         frame.sprites.push({ texture: 'monsters-atlas', frame: { x: r.x, y: r.y, w: r.width, h: r.height }, x: x - w / 2 + v.dx, y: y - h, w, h, alpha: v.alpha });
+        if (!playback.busy && unit.sleepActions) frame.texts.push({ text:'沉睡',x,y:y-h-14,size:16,color:'#d2c9ee' });
     });
     const main = cue?.kind === 'attack' && cue.actorId === HERO && (cue.weapon === 'main' || cue.weapon === 'special');
     const assembly = driving ? assets.tank.meta?.battleAssembly : undefined;
@@ -152,7 +156,7 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
         shape(frame.under, x + 10, y + 4, width - 20, 2, '#18211b', pv.alpha * .12);
     } else shape(frame.under, px - 16 + pv.dx, py - 4, 32, 4, '#15231e', pv.alpha * .25);
 
-    const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
+    const tank = activeVehicle(snapshot).vehicle!;
     const equipped: Readonly<Record<string, BattleTankPart | undefined>> = {
         main: assembly?.parts[tank.mainGun],
         secondary: assembly?.parts[tank.secondaryGun ?? ''],
@@ -180,6 +184,27 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
         frame.sprites.push({ texture: driving ? 'tank-battle-atlas' : 'hero-atlas', frame: partyPose.frame, x: spriteX, y: spriteY, w: pw, h: ph, alpha: pv.alpha });
         if (roofFrame) frame.sprites.push({ texture:'tank-battle-atlas', frame:roofFrame, x:spriteX+kick, y:spriteY, w:pw, h:ph, alpha:pv.alpha });
     }
+    partyIds.filter(id => id !== HERO).forEach((id, index) => {
+        const actor = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === id)?.components;
+        if (!actor?.actor || !actor.partyMember || !actor.driver) return;
+        const mounted = (playback.partyMode[id] ?? actor.driver.mode) === 'drive';
+        const attacking = cue?.actorId === id && cue.kind === 'attack' && elapsed < 440;
+        const clip = mounted ? attacking ? 'battle.left.fire' : 'battle.left.idle'
+            : attacking ? 'escape.left.walk' : 'escape.left.idle';
+        const sprite = pose(mounted ? assets.tank : assets.hero, clip, attacking ? elapsed : time);
+        const x = 802, y = index === 0 ? 153 : 365, w = mounted ? 135 : 62, h = mounted ? 86 : 65;
+        const hp = playback.partyHp[id] ?? actor.actor.hp;
+        const v = visual(id, hp);
+        centers[id] = { x, y: y - h * .55, w, h };
+        if (v.alpha > 0) {
+            shape(frame.under, x - w / 3, y - 5, 2 * w / 3, 4, '#18211b', v.alpha * .3);
+            frame.sprites.push({ texture: mounted ? 'tank-battle-atlas' : 'hero-atlas', frame: sprite.frame,
+                x: x - w / 2 + v.dx, y: y - h, w, h, alpha: v.alpha });
+        }
+        const current = id === battle.activeMemberId && !playback.busy;
+        frame.texts.push({ x: x - 39, y: y + 5, text: (current ? '▸ ' : '') + actor.partyMember.name + (hp ? '' : ' 倒地'),
+            size: 15, color: current ? '#F4D193' : '#D1D8C4' });
+    });
     if (cue) {
         const a = centers[cue.actorId], b = centers[cue.targetId];
         if (cue.kind === 'attack' && a && b) {
@@ -194,7 +219,7 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
                 const muzzle = cue.actorId === HERO && driving
                     ? equipped[cue.weapon]?.muzzle ?? assets.tank.meta?.battleMuzzle : undefined;
                 const start = muzzle ? { x: originX + muzzle.x * sx, y: originY + muzzle.y * sy }
-                    : { x: a.x + (cue.actorId === HERO ? -a.w * .43 : a.w * .35), y: a.y - 4 };
+                    : { x: a.x + (partyIds.includes(cue.actorId) ? -a.w * .43 : a.w * .35), y: a.y - 4 };
                 const x = start.x + (blast.x - start.x) * t;
                 const y = start.y + (blast.y - start.y + (cue.miss && !main && !vehicleTarget ? -60 : 0)) * t;
                 const color = cue.effect === 'acid' ? '#a3d768' : '#ffe4a0';
@@ -230,14 +255,32 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
                 }
             }
         }
+        if (cue.kind === 'splash' && !cue.miss && b && impactAge < 180) {
+            const radius = playback.reducedMotion ? 9 : 5 + Math.floor(impactAge / 12);
+            for (const side of [-1, 1]) {
+                shape(frame.over, b.x + side * radius - 3, b.y - 2, 6, 3, '#f5d794');
+                shape(frame.over, b.x - 2, b.y + side * radius - 3, 3, 6, '#f5d794');
+            }
+        }
         if (vehicleTarget && elapsed >= impact) {
             if (vehicleImpact) drawVehicleImpact(frame, cue, plate, impactAge, playback.reducedMotion);
             else if (cue.miss) frame.texts.push({ x: 825, y: 144, text: '未命中', size: 18, color: '#dfdac9' });
         }
+        if (cue.targetId !== HERO && partyIds.includes(cue.targetId) && cue.vehicleImpact && b && impactAge >= 0 && impactAge < 260) {
+            const label = cue.spDamage ? `−${cue.spDamage} SP` : cue.hpDamage ? `−${cue.hpDamage} HP`
+                : cue.vehicleImpact === 'deflected' ? '装甲挡住' : '装甲击穿';
+            frame.texts.push({ x: b.x + 20, y: b.y - 28, text: label, size: 17, color: '#F3CC7A' });
+        }
         if (elapsed >= impact && elapsed < cueDuration(cue)) {
             const b = centers[cue.targetId] || centers[HERO];
-            if ((cue.kind === 'heal' || cue.kind === 'repair') && !playback.reducedMotion) {
+            if ((cue.kind === 'heal' || cue.kind === 'repair' || cue.kind === 'cleanse') && !playback.reducedMotion) {
                 for (let i = 0; i < 6; i++) { const x = b.x + (i - 3) * 14, y = b.y + 30 - (elapsed - impact + i * 35) % 100; shape(frame.over, x, y, 3, 8, '#c6edab'); shape(frame.over, x - 2, y + 3, 7, 2, '#c6edab'); }
+            }
+            if (cue.kind === 'corrode') {
+                const y = b.y + (playback.reducedMotion ? 0 : Math.floor((elapsed - impact) / 28));
+                for (let i = 0; i < 3; i++) shape(frame.over, b.x + (i - 1) * 13, y + i * 3, 4, 5, '#a3d768');
+                const loss = cue.hpDamage ? ` −${cue.hpDamage} HP` : cue.spDamage ? ` −${cue.spDamage} SP` : '';
+                frame.texts.push({ x: b.x + 20, y: b.y - 32, text: '酸蚀' + loss, size: 18, color: '#c6edab' });
             }
         }
     }

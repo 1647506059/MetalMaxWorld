@@ -1,0 +1,7 @@
+id	name	price	unlockFlag	detail	chassis	engine	control	mainGun	secondaryGun	special	sp	ammo
+vehicle.workshop.reed	苇铃	220	R01_HOME	轻量侦察车 · 松原工坊回收型	part.r01.reed_chassis	part.first_engine	part.first_control	item.first_main_gun			38	14
+vehicle.workshop.sluice	堰巡	360	TIDEWORKS_PUMP_CLEAR	堤防抢险车 · 标配近距离副炮	part.r01.works_chassis	part.r01.cargo_engine	part.r02.aux_control	item.first_main_gun	item.machine_gun		75	14
+vehicle.workshop.wayfarer	过隘	420	PARTY_MECHANIC	长途护送车 · 预留较多装甲	part.r01.works_chassis	part.r01.cargo_engine	part.first_control	item.r01.long_cannon			81	9
+vehicle.workshop.sandfin	沙鳍	480	PARTY_FIGHTER	鸣沙快速护路车 · 轻车重火力	part.r01.reed_chassis	part.first_engine	part.r02.aux_control	item.r01.long_cannon	item.machine_gun		55	10
+vehicle.workshop.railskate	轨燕	550	WINDLOCK_PATROL_CLEAR	线检机车改装 · 预装特殊投射舱	part.r01.freight_chassis	part.r01.cargo_engine	part.first_control	item.first_main_gun		item.r01.impulse_bay	82	15
+vehicle.workshop.stonework	砧原	700	WINDLOCK_KEEPER_CLEAR	重装工程车 · 高防护与双武器座	part.r01.freight_chassis	part.r01.cargo_engine	part.r02.aux_control	item.r01.long_cannon	item.machine_gun	item.r01.impulse_bay	80	12

@@ -12,6 +12,7 @@ const columns = {
     clues: ['id', 'title', 'summary', 'targetId', 'visibility'],
     'clue-sources': ['clueId', 'npcId', 'lineId', 'trigger'],
     bounty: ['id', 'objectId', 'payout', 'landmarkId', 'routeClueId', 'collectionClueId'],
+    'field-bounties': ['id', 'mapId', 'zoneId', 'tableId', 'payout', 'label', 'areaName', 'hint'],
 };
 
 const fixedLines = [
@@ -103,13 +104,15 @@ function compileChapterNpcTables({ readTable, maps }) {
         requireText(role, 'role', where);
         if (!Object.hasOwn(personalities, personalityId)) throw Error(where + ': unknown personality ' + personalityId);
         if (!['', 'true', 'false'].includes(requiresWalk)) throw Error(where + ': requiresWalk must be true, false or blank');
-        if (!/^speaker-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(portraitKey)) throw Error(where + ': invalid portraitKey ' + portraitKey);
-        if (portraitKeys.has(portraitKey)) throw Error(where + ': duplicate or reserved portraitKey ' + portraitKey);
-        const fingerprint = interactionImage(portraitKey, imageFiles, where);
-        if (usedPortraits.has(fingerprint)) throw Error(where + ': portrait ' + portraitKey + ' duplicates ' + usedPortraits.get(fingerprint));
-        portraitKeys.add(portraitKey);
-        usedPortraits.set(fingerprint, portraitKey);
-        insert(profiles, id, { name, role, personalityId, portraitKey,
+        if (portraitKey) {
+            if (!/^speaker-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(portraitKey)) throw Error(where + ': invalid portraitKey ' + portraitKey);
+            if (portraitKeys.has(portraitKey)) throw Error(where + ': duplicate or reserved portraitKey ' + portraitKey);
+            const fingerprint = interactionImage(portraitKey, imageFiles, where);
+            if (usedPortraits.has(fingerprint)) throw Error(where + ': portrait ' + portraitKey + ' duplicates ' + usedPortraits.get(fingerprint));
+            portraitKeys.add(portraitKey);
+            usedPortraits.set(fingerprint, portraitKey);
+        }
+        insert(profiles, id, { name, role, personalityId, portraitKey: portraitKey || 'speaker-npc',
             ...(requiresWalk ? { requiresWalk: requiresWalk === 'true' } : {}) }, where);
         dialogue[id] = {};
     }
@@ -242,7 +245,20 @@ function compileChapterNpcTables({ readTable, maps }) {
         throw Error(where + ': invalid bounty route or collection clue');
     }
 
-    return { profiles, personalities, placements, lines, dialogue, clues, interactionLines, inspectionVisuals,
+    const fieldIds = new Set([id]);
+    const fieldBounties = rows('field-bounties').map(([row, location]) => {
+        for (const ident of [row.id, row.zoneId, row.tableId]) requireId(ident, location);
+        if (fieldIds.has(row.id)) throw Error(location + ': duplicate bounty ' + row.id);
+        fieldIds.add(row.id);
+        const map = Object.hasOwn(maps, row.mapId) && maps[row.mapId];
+        if (!map?.encounterRules || !map.encounterZones?.some(zone => zone.enabled && zone.id === row.zoneId))
+            throw Error(location + ': unknown or inactive encounter zone ' + row.mapId + '/' + row.zoneId);
+        requireText(row.label, 'label', location); requireText(row.areaName, 'areaName', location); requireText(row.hint, 'hint', location);
+        const reward = Number(row.payout);
+        if (!/^[1-9][0-9]*$/.test(row.payout) || !Number.isSafeInteger(reward)) throw Error(location + ': invalid bounty payout');
+        return { ...row, payout: reward };
+    });
+    return { profiles, personalities, placements, lines, dialogue, clues, interactionLines, inspectionVisuals, fieldBounties,
         bounty: { id, objectId, payout, route: route.summary, collection: collection.summary, landmarkId } };
 }
 

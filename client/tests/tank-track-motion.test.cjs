@@ -99,17 +99,22 @@ test('the active Guitu HD map uses the approved four-direction atlas at its auth
     }
 });
 
-test('Guitu HD restores the original two-phase rise in all headings and settles when parked',()=>{
+test('Guitu HD switches tread frames without jumping in height and freezes the tread phase when parked',()=>{
     const data=JSON.parse(fs.readFileSync(path.join(runtime,'tank-animations.json'),'utf8'));
+    assert.deepEqual(data,JSON.parse(fs.readFileSync(path.join(hd,'runtime-tank-animations.json'),'utf8')));
     const unchanged=JSON.stringify(data);
     for(const heading of ['down','left','right','up']){
         const names=data.animations[heading+'.drive'].frames;
-        const poses=[0,199,200,399,400].map(t=>tankMapPose(data,heading,t,true));
-        assert.deepEqual(poses.map(p=>p.frame),[names[0],names[0],names[1],names[1],names[0]].map(n=>data.frames[n].frame));
-        assert.deepEqual(poses.map(p=>p.yOffset),[0,0,-2,-2,0]);
-        const parked=tankMapPose(data,heading,399,false);
-        assert.deepEqual(parked,{ frame: poses[3].frame, yOffset: 0 });
-        for(let i=0;i<20;i++)assert.deepEqual(tankMapPose(data,heading,399,false),parked,'waiting or foot movement cannot advance the frozen drive clock');
+        const sample = (ms, moving = true, strength) => tankMapPose(data,heading,ms,moving,strength);
+        const poses = [0,100,199,200,300,399,400].map(ms => sample(ms));
+        assert.deepEqual(poses.map(p=>p.frame),[0,0,0,1,1,1,0].map(phase => data.frames[names[phase]].frame));
+        assert.equal(poses[0].yOffset,0);
+        assert.ok(Math.abs(poses[1].yOffset + 1) < 1e-9);
+        assert.equal(poses[3].yOffset,-2);
+        assert.ok(Math.abs(poses[2].yOffset - poses[3].yOffset) < .001,heading);
+        assert.ok(Math.abs(poses[5].yOffset - poses[6].yOffset) < .001,heading);
+        assert.deepEqual(sample(200,false,.5),{frame:poses[3].frame,yOffset:-1});
+        assert.deepEqual(sample(200,false),{frame:poses[3].frame,yOffset:0});
     }
     assert.equal(JSON.stringify(data),unchanged);
 });

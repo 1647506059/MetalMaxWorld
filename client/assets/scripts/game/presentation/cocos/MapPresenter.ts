@@ -1,7 +1,8 @@
+import { activeVehicle } from '../../simulation/ecs/EntityQueries';
 import { _decorator, Color, Component, Label, Layers, Node, ParticleSystem2D, Rect, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
 import { mapViews, maps } from '../../content/registries/maps.generated';
 import { AppContext } from '../../infrastructure/cocos/AppContext';
-import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import { HERO } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 
@@ -72,7 +73,7 @@ export class MapPresenter extends Component {
     private project(snapshot: ReadonlyData<Snapshot>): void {
         if (snapshot.map.mapId !== this.mapId || !this.actor || !this.tank) return;
         const hero = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
-        const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
+        const tank = activeVehicle(snapshot);
         const p = hero.position!, v = tank.position!;
         const facing = ['north', 'east', 'south', 'west'];
         this.actor.active = hero.driver!.mode === 'walk';

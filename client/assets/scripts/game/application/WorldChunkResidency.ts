@@ -46,7 +46,7 @@ export class WorldChunkResidency implements WorldChunkCache {
     get(key: string): PlayableWorldChunk | undefined { return this.leases.get(key)?.chunk; }
 
     diagnostics(): Readonly<{ resident: readonly string[]; reads: number; releases: number }> {
-        return Object.freeze({ resident: Object.freeze([...this.leases.keys()]), reads: this.reads, releases: this.releases });
+        return Object.freeze({ resident: Object.freeze(Array.from(this.leases.keys())), reads: this.reads, releases: this.releases });
     }
 
     ready(position: Position): boolean {

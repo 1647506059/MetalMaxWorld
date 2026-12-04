@@ -1,6 +1,7 @@
 import type { MapObject } from '../../content/definitions/MapDefinition';
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
 import { requireEntity } from '../ecs/EntityQueries';
+import { collectInventoryItems } from '../InventoryOwnership';
 import type { World } from '../ecs/World';
 import { HERO, INVENTORY } from '../contracts/Contracts';
 import type { Components, InteractionLine, Snapshot } from '../contracts/Contracts';
@@ -26,9 +27,13 @@ export function interactFieldSite(ecs: World<Components>, state: Omit<Snapshot, 
         else {
             const id = requireEntity(ecs, INVENTORY, 'inventory'), bag = ecs.get(id, 'inventory');
             const items = chapterProgress.grants['field.' + object.fieldAction];
-            items.forEach((templateId, i) => bag.items.push({ instanceId: object.id + '.' + i, templateId }));
-            ecs.set(id, 'inventory', bag);
-            state.flags[object.id] = true;
+            const collected=collectInventoryItems(bag.items,object.id,items,driver.vehicleId);
+            if (!collected) text = '对应库存没有空位，物资留在原处。';
+            else {
+                bag.items=collected;
+                ecs.set(id,'inventory',bag);
+                state.flags[object.id]=true;
+            }
         }
     } else if (object.fieldAction === 'camp-talk') {
         if (driver.mode !== 'walk') {

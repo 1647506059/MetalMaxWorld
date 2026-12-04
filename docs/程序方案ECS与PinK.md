@@ -170,7 +170,7 @@ client/assets/
 
 `MapAuthoring` 等编辑用组件允许使用 Cocos API，但只负责提供编辑与导出数据。地图导出后校验入口落在可通行区、车辆路线连续、对象 ID 唯一、背景引用有效。
 
-现有 `export-level` 使用倒水关卡格式，不能直接当作本项目 RPG 地图导出器。需要新增地图导出和校验能力，或先使用经过校验的手工 JSON。
+本项目地图使用 Tiled 源文件，运行 `npm run export:maps` 导出，并用 `npm run verify:maps` 检查生成结果。
 
 ### 3 地图配置示例
 

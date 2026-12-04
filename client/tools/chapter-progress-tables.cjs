@@ -1,3 +1,7 @@
+const { compilePartyMembers } = require('./chapter-party-tables.cjs');
+const { compileWorkshopServices, compileGarageVehicles, compileGarageStock } = require('./chapter-workshop-tables.cjs');
+const { compileTownServices } = require('./chapter-town-tables.cjs');
+
 const loadoutColumns = ['vehicleName', 'labHp', 'surfaceHp', 'maxHp', 'level', 'drivingTalent', 'footTalent',
     'chassis', 'engine', 'control', 'mainGun', 'secondaryGun', 'special', 'sp', 'ammo'];
 const rewardColumns = ['sourceId', 'itemId', 'quantity', 'instanceId', 'weight'];
@@ -104,9 +108,15 @@ function compileRewards(readTable, maps, items) {
 }
 
 function compileChapterProgress({ readTable, maps, items }) {
+    const startingLoadout = compileLoadout(readTable, items.vehicleEquipment);
     return {
-        startingLoadout: compileLoadout(readTable, items.vehicleEquipment),
+        startingLoadout,
         ...compileRewards(readTable, maps, items),
+        partyMembers: compilePartyMembers({ readTable, maps }),
+        workshopServices: compileWorkshopServices({ readTable, maps }),
+        garageStock: compileGarageStock({readTable,items}),
+        garageVehicles: compileGarageVehicles({ readTable, items, startingLoadout }),
+        townServices: compileTownServices({ readTable, maps, items }),
     };
 }
 

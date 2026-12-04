@@ -12,7 +12,7 @@
 
 Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口仍是 `client/assets/scene/main.scene`。方向键或 WASD 移动，E 对话或调查，V 乘降，I 整备，M 地区地图，J 旅行手记。战斗支持点击指令、数字键选项、回车确认和空格跳过演出。[Windows 游戏包](exports/MetalMaxWorld-Chapter1-Windows-x64.zip) · [第一章游玩说明](docs/第一章游玩说明.md)
 
-本机网页试玩可在 `client` 目录运行 `npm run preview:v1` 启动。首页和 `/game` 都随浏览器视口适配，可使用浏览器的设备工具栏切换手机尺寸。也可从独立的设备分辨率预览页选择预设或自定义尺寸。游戏支持键盘、鼠标和触屏方向盘。[打开第一章网页试玩](http://127.0.0.1:4210/) · [设备分辨率预览](http://127.0.0.1:4210/preview) · [三镇城门实拍](docs/previews/chapter01/web-town-gates.png)
+游戏开发与预览使用 Cocos Creator 3.8.8。打开 `client` 工程的 `assets/scene/main.scene`，点击 Creator 顶栏的预览按钮。可在编辑器内预览，也可用 Creator 生成的浏览器预览切换桌面或手机尺寸。在 Creator 的浏览器预览地址加上 `?town` 可直接进入锈河镇柜台。
 
 2026 年 12 月 2 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。实机也验证了贴墙移动、按住方向键关闭菜单，以及从背包返回整备时恢复原选项。131 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
 
@@ -26,7 +26,7 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 在 `client/` 执行 `npm run creator`，用 **Cocos Creator 3.8.8** 打开工程并运行 `assets/scene/main.scene`。方向键 / WASD 移动，E 交互，V 乘降；触控方向支持长按。右上角提供保存、读取、备份与加载重试，战斗中可选择目标、行动和确认结果。
 
-`npm run build:creator:windows` 调用本机 Creator 导入资源、构建并编译 Windows 原生程序，`npm run run:creator:windows` 启动生成的客户端；引擎路径可用环境变量 `MMW_CREATOR_EXE` 指定。独立 Canvas/DOM 预览只作为逻辑回归工具，正式交付以 Cocos 工程和原生构建为准。
+`npm run build:creator:windows` 调用本机 Creator 导入资源、构建并编译 Windows 原生程序，`npm run run:creator:windows` 启动生成的客户端。引擎路径可用环境变量 `MMW_CREATOR_EXE` 指定。
 
 ## 美术资源
 
@@ -84,9 +84,13 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 - UI：`BaseView`、抽屉动画基类、`ViewMgr`、`LayerMgr`、UI 资源加载。
 - 工具：单例、回调句柄、事件管理、计时器、链表、组件工具、列表与虚拟列表、按钮绑定、日志。
-- 全部 9 个插件：`export-ui`、`export-text`、`export-level`、`buildversion`、`gench`、`astc`、`plugin-import-2x`、`ssr-shaderfx-editor`、`骨骼查看器(creator3.x)`。
+- UI 导出扩展 `export-ui`。
 
 运行代码中不包含多渠道、平台登录、广告、支付、埋点和倒水玩法。原工程缓存、场景、构建结果和平台配置未迁入。
+
+## FunPlay Cocos MCP
+
+工程内置 FunPlay Cocos MCP 0.7.7。Creator 3.8.8 打开 `client/` 后自动启动本机 MCP 服务，项目连接地址可在 **Funplay → MCP 服务** 查看。
 
 ## 接入 UI
 
@@ -104,9 +108,7 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 - 保留原脚本 `.meta`；新文件生成独立 UUID。保留当前工程配置、项目 UUID 和主场景。
 - UI 核心移除广告 SDK、旧道具和顶部资源栏依赖，弹窗蒙层改为 Graphics 绘制，无需倒水贴图。
 - 修复 UI 导出模板路径、创建文件的异步顺序、类型导出及重复生成判断。
-- `buildversion` 删除渠道 AppId 注入。资源加密功能仍沿用原插件设计，需要匹配的运行时解密代码；本工程没有迁入解密模块，请保持该选项关闭。
-- `export-level` 保留倒水原有导出格式，尚未适配 RPG 地图或事件格式。
-- `migration-reference/ds-ui-original.zip` 保存 UI 原始代码用于对照；`plugins-source-manifest.json` 记录所有插件来源文件的 SHA-256。插件副本仅修改 UI 导出链及上述 AppId 逻辑。
+- `migration-reference/ds-ui-original.zip` 保存 UI 原始代码用于对照，`plugins-source-manifest.json` 记录最初从倒水迁入的扩展来源和 SHA-256。
 
 在工程目录运行：
 

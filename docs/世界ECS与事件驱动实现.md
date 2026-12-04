@@ -78,8 +78,7 @@ flowchart LR
 npm run typecheck:logic
 npm run check:logic-boundaries
 npm test
-npm run verify:preview
-npm run verify:preview:v1
+npm run verify:scenes
 npm run typecheck:creator -- "<Creator 3.8.8 的 engine 目录>"
 npm run build:creator:windows
 npm run verify:creator:native

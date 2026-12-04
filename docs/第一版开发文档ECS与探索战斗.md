@@ -27,7 +27,7 @@ npm run creator
 
 首次回家要经过镇民相遇点，获得 `R01_FATHER_NEWS`。主路和野外从开局就能随机遇敌。进入锈河镇后，在父亲修理铺旁交互，设置 `R01_HOME`，恢复 HP、SP 并补足至12发主炮弹药，同时开放对应的可见赏金目标。战斗中选择目标，然后使用主炮、个人武器、防御、应急包、维修包或逃跑；胜利结算停留2.8秒后自动返回，也可点击“结束战斗，返回地图”。
 
-可选的 `npm run preview:v1` 在4210端口启动独立逻辑回归工具，采用 Canvas/DOM 显示同一个 `GameApplication` 和 `GameWorld`。其中“沿路回家补给”和“出镇探索遇怪”仅规划路径并发送正常移动、交互指令；手动移动会中断自动寻路。此工具的结果与 Cocos 构建及运行验收分别记录，不作为正式客户端交付。
+Creator 探索菜单提供“沿路回家补给”和“出镇探索遇怪”。两项功能使用正常的移动、交互和场景切换指令，手动移动会中断寻路。
 
 ## 第一版范围
 
@@ -78,14 +78,13 @@ flowchart LR
 | `assets/scripts/game/application/GameApplication.ts` | 玩家API、订阅、保存与场景协调 |
 | `assets/scripts/game/application/SceneCoordinator.ts` | 串行加载、超时、失败回滚、过期准备释放 |
 | `assets/scripts/game/application/Navigation.ts` | 可选寻路输入辅助；输出仍需经过Move命令 |
-| `assets/scripts/game/presentation/browser/FirstPlayablePreview.ts` | 浏览器地图、战斗、操作与本地存储 |
 | `assets/scripts/game/presentation/cocos/GameBootstrap.ts` | Cocos启动、输入、常驻UI与应用生命周期 |
 | `assets/scripts/game/presentation/cocos/V1MapPresenter.ts` | 可见窗口瓦片池、人车和水面动画 |
 | `assets/scripts/game/presentation/cocos/BattlePresenter.ts` | 战斗图、目标选择与行动按钮 |
 | `assets/scripts/game/infrastructure/cocos/CocosV1ScenePort.ts` | 复用地点布局资源、创建独立场景实例 |
 | `assets/scripts/game/infrastructure/cocos/V1Resources.ts` | Cocos资源加载、Nearest采样与引用释放 |
 
-原阶段0至2探索原型仍可通过 `npm run preview:ecs` 在4173端口单独查看，供回归对照。第一版主入口使用4210端口与最新地图数据。
+阶段0至2探索原型的地图和走查记录保留在仓库中。现行游戏从 Creator 主场景加载第一章地图。
 
 ## ECS 数据模型
 
@@ -245,9 +244,6 @@ npm run export:v1
 npm run build:logic
 node --test tests/*.test.cjs
 npm run check:logic-boundaries
-node tools/preview.cjs --v1 --build-only
-npm run verify:preview
-npm run verify:preview:v1
 npm run verify:scenes
 npm run typecheck:creator -- 'D:\Softwares\CocosDashboard\resources\editors\Creator\3.8.8\resources\resources\3d\engine'
 npm run build:creator:windows

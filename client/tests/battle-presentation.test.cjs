@@ -9,12 +9,16 @@ const { composeBattleScene, battleRegion } = loadPresentation('presentation/shar
 const { battleLog } = loadPresentation('presentation/shared/BattleLog.ts');
 const { BattleMenu } = loadPresentation('presentation/shared/BattleMenu.ts');
 const clone = x => JSON.parse(JSON.stringify(x));
-function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=false, battleSeed=2000, formation }={}) {
+function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=false, battleSeed=2000,
+    formation, mode='drive', gear, worn }={}) {
     const maps = { r01_world: { id:'r01_world',sceneKey:'World_R01',title:'Battle test',width:12,height:12,tileSize:32,contentVersion:'battle.scene.test',
         walk:Array(144).fill(1),drive:Array(144).fill(1),vehicleFootprint:2,spawns:{from_factory:{x:1,y:1,facing:'east'}},portals:[],objects:[],safeZones:[],
         encounterRules:{minSteps:1,chance:1,graceSteps:6},encounterZones:[{id:'all',x:0,y:0,width:12,height:12,enabled:true,tableId:table,backgroundKey:'battle.bg.r01.forest'}] } };
     let world = new GameWorld(maps,123), state=clone(world.snapshot());
     state.ecs.entities[0].components.actor.hp=hp;
+    state.ecs.entities[0].components.driver.mode=mode;
+    Object.assign(state.ecs.entities[0].components.actor, worn);
+    if (gear) state.ecs.entities[2].components.inventory.items = clone(gear);
     Object.assign(state.ecs.entities[1].components.vehicle,{sp,wear});state.random.battle=battleSeed;
     world=GameWorld.restore(maps,state);
     const start=world.dispatch(1,{type:'Move',direction:'east'});
@@ -26,7 +30,7 @@ function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=
     const before=world.snapshot();
     const target=before.ecs.entities.find(e=>e.components.battleUnit?.side==='enemy').components.battleUnit.unitId;
     const command=action=>world.dispatch(world.snapshot().commandSequence+1,{type:'BattleAction',battleId:before.battle.id,action});
-    return {world,start,before,target,command};
+    return {world,maps,start,before,target,command};
 }
 const read = name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/resources/gameplay/v1',name+'.json'),'utf8'));
 const assets={hero:read('hero-animations'),tank:read('tank-animations'),monsters:read('monsters-animations'),battle:read('battle-data')};
@@ -72,20 +76,19 @@ test('the action log starts empty and only reveals actions at their playback imp
     assert.equal(p.records.length,1);
 });
 
-test('nested attack menus and cancellation spend no turn; explicit enemy confirmation dispatches the chosen weapon',()=>{
+test('vehicle commands expose six entries and weapon selection spends no turn until a target is confirmed',()=>{
     const f=fixture(),menu=new BattleMenu();menu.observe(f.before);
     const committed=JSON.stringify(f.world.snapshot());
-    assert.equal(menu.choose('attack',f.before,true),null);
-    assert.equal(menu.page,'weapons');
-    assert.deepEqual(menu.view(f.before,true).entries.map(e=>e.label),['主炮','副炮','S-E','返回']);
-    assert.deepEqual(menu.view(f.before,true).entries.map(e=>e.enabled),[true,false,false,true]);
+    assert.deepEqual(menu.view(f.before,true).entries.map(e=>e.label),['主炮','副炮','S-E','炮弹','道具','辅助']);
+    assert.deepEqual(menu.view(f.before,true).entries.map(e=>e.enabled),[true,false,false,true,true,true]);
+    menu.choose('ammo',f.before,true);assert.match(menu.view(f.before,true).context,/发.*暂无可用的特殊炮弹/);
+    menu.choose('back',f.before,true);
     menu.choose('main',f.before,true);assert.equal(menu.page,'targets');
     assert.ok(menu.view(f.before,true).context.includes(f.before.ecs.entities.find(e=>e.components.battleUnit?.unitId===f.target).components.battleUnit.name));
-    menu.choose('back',f.before,true);assert.equal(menu.page,'weapons');
     menu.choose('back',f.before,true);assert.equal(menu.page,'commands');
     assert.equal(JSON.stringify(f.world.snapshot()),committed);
-    menu.choose('attack',f.before,true);menu.choose('personal',f.before,true);
-    assert.equal(menu.page,'weapons','personal weapon must be disabled while boarded');
+    assert.equal(menu.choose('attack',f.before,true),null);
+    assert.equal(menu.page,'commands','personal weapon must be disabled while boarded');
     menu.choose('main',f.before,true);
     assert.equal(menu.choose('enemy:missing',f.before,true),null);
     assert.equal(menu.choose(`enemy:${f.target}`,f.before,false),null);
@@ -96,19 +99,24 @@ test('nested attack menus and cancellation spend no turn; explicit enemy confirm
 test('boarding submenu cancels freely, limits weapons by mode and rejects boarding away from the tank',()=>{
     const f=fixture({hp:30}),menu=new BattleMenu();menu.observe(f.before);
     const committed=JSON.stringify(f.world.snapshot());
+    menu.choose('auxiliary',f.before,true);
+    assert.deepEqual(menu.view(f.before,true).entries.map(e=>e.label),['乘降','防御','逃跑','返回']);
     menu.choose('boarding',f.before,true);assert.equal(menu.page,'boarding');
+    menu.choose('back',f.before,true);assert.equal(menu.page,'auxiliary');
     menu.choose('back',f.before,true);assert.equal(menu.page,'commands');assert.equal(JSON.stringify(f.world.snapshot()),committed);
     menu.choose('items',f.before,true);assert.deepEqual(menu.choose('heal',f.before,true),{type:'Item',itemId:'heal'});
-    menu.choose('boarding',f.before,true);assert.equal(menu.choose('disembark',f.before,false),null);
+    menu.choose('auxiliary',f.before,true);menu.choose('boarding',f.before,true);assert.equal(menu.choose('disembark',f.before,false),null);
     const action=menu.choose('disembark',f.before,true);assert.deepEqual(action,{type:'ChangeTravelMode',mode:'walk'});
     const down=f.command(action);assert.equal(down.ok,true);menu.observe(down.snapshot);
-    menu.choose('attack',down.snapshot,true);assert.equal(menu.choose('main',down.snapshot,true),null);
-    assert.deepEqual(menu.view(down.snapshot,true).entries.map(e=>e.label),['个人武器','返回']);
-    menu.choose('personal',down.snapshot,true);assert.equal(menu.page,'targets');
+    assert.deepEqual(menu.view(down.snapshot,true).entries.map(e=>e.label),['攻击','装备','道具','辅助']);
+    menu.choose('loadout',down.snapshot,true);assert.match(menu.view(down.snapshot,true).context,/武器.*防具/);
+    menu.choose('back',down.snapshot,true);
+    assert.equal(menu.choose('main',down.snapshot,true),null);
+    menu.choose('attack',down.snapshot,true);assert.equal(menu.page,'targets');
     assert.deepEqual(menu.choose(`enemy:${f.target}`,down.snapshot,true),{type:'Attack',targetId:f.target,weapon:'personal'});
-    menu.choose('boarding',down.snapshot,true);assert.deepEqual(menu.choose('board',down.snapshot,true),{type:'ChangeTravelMode',mode:'drive'});
+    menu.choose('auxiliary',down.snapshot,true);menu.choose('boarding',down.snapshot,true);assert.deepEqual(menu.choose('board',down.snapshot,true),{type:'ChangeTravelMode',mode:'drive'});
     const remote=clone(down.snapshot);remote.ecs.entities[1].components.position.x++;
-    menu.choose('boarding',remote,true);assert.match(menu.view(remote,true).context,/不在身边/);
+    menu.choose('auxiliary',remote,true);menu.choose('boarding',remote,true);assert.match(menu.view(remote,true).context,/不在身边/);
     assert.equal(menu.choose('board',remote,true),null);
 });
 
@@ -130,16 +138,126 @@ test('item availability and defensive confirmations use submenus without consumi
     const f=fixture({hp:80,sp:100}),menu=new BattleMenu();menu.observe(f.before);
     menu.choose('items',f.before,true);
     assert.equal(menu.choose('heal',f.before,true),null);assert.equal(menu.choose('repair',f.before,true),null);
-    menu.choose('back',f.before,true);menu.choose('defend',f.before,true);
+    menu.choose('back',f.before,true);menu.choose('auxiliary',f.before,true);menu.choose('defend',f.before,true);
     assert.deepEqual(menu.choose('confirm',f.before,true),{type:'Defend'});
-    menu.choose('flee',f.before,true);menu.choose('back',f.before,true);assert.equal(menu.page,'commands');
+    menu.choose('auxiliary',f.before,true);menu.choose('flee',f.before,true);menu.choose('back',f.before,true);assert.equal(menu.page,'auxiliary');
+    menu.choose('back',f.before,true);
     const empty=clone(f.before);empty.ecs.entities.find(e=>e.components.vehicle).components.vehicle.ammo=0;
-    menu.choose('attack',empty,true);assert.equal(menu.choose('main',empty,true),null);assert.equal(menu.page,'weapons');
+    assert.equal(menu.choose('main',empty,true),null);assert.equal(menu.page,'commands');
+});
+
+test('foot combat can equip and remove carried gear without a turn, and the next attack uses the new weapon',()=>{
+    const gear = [
+        { instanceId: 'pocket.carbine', templateId: 'item.r01.carbine' },
+        { instanceId: 'pocket.carbine.copy', templateId: 'item.r01.carbine' },
+        { instanceId: 'pocket.rifle', templateId: 'item.r02.short_rifle' },
+        { instanceId: 'pocket.vest', templateId: 'item.r01.vest' },
+        { instanceId: 'pocket.engine', templateId: 'part.r01.cargo_engine' },
+    ];
+    const f = fixture({ mode: 'walk', gear });
+    const inspect = new BattleMenu();
+    inspect.observe(f.before);
+    inspect.choose('loadout',f.before,true);
+    assert.deepEqual(inspect.view(f.before,true).entries.map(entry => entry.id),['back']);
+    const menu = new BattleMenu(true);
+    const playback = new BattlePlayback();
+    playback.observe(f.before,f.start.events);
+    playback.skip();
+    menu.observe(f.before);
+    menu.choose('loadout', f.before, true);
+    assert.deepEqual(menu.view(f.before,true).entries.map(entry => entry.id), ['equip:pocket.carbine','equip:pocket.rifle','equip:pocket.vest','back']);
+    assert.match(menu.view(f.before,true).entries[0].label, /攻击 16→24/);
+    assert.equal(menu.choose('equip:pocket.carbine',f.before,false), null);
+    const change = (id, expectedText) => {
+        const action = menu.choose(id,f.world.snapshot(),true);
+        assert.ok(action,id);
+        const result = f.command(action);
+        assert.equal(result.ok,true,result.error);
+        assert.deepEqual(result.events.map(e => e.type), ['BattleEquipmentChanged']);
+        assert.match(result.events[0].data.text, expectedText);
+        assert.deepEqual(result.snapshot.battle,f.before.battle);
+        assert.deepEqual(result.snapshot.random,f.before.random);
+        assert.equal(result.snapshot.ecs.entities[0].components.actor.hp,80);
+        playback.observe(result.snapshot,result.events);
+        assert.equal(playback.busy,false);
+        assert.deepEqual(playback.records,[]);
+        assert.equal(menu.page,'loadout');
+        return result.snapshot;
+    };
+    change('equip:pocket.carbine',/已装备旧式卡宾枪/);
+    assert.ok(!menu.view(f.world.snapshot(),true).entries.some(entry => entry.id === 'equip:pocket.carbine.copy'));
+    const refreshed = change('equip:pocket.rifle',/已装备短管步枪/);
+    assert.deepEqual(refreshed.ecs.entities[2].components.inventory.items.find(item=>item.instanceId==='pocket.carbine'),gear[0]);
+    const armored = change('equip:pocket.vest', /已装备防护背心/);
+    assert.equal(armored.ecs.entities[0].components.battleUnit.attack,34);
+    assert.equal(armored.ecs.entities[0].components.battleUnit.defense,8);
+    assert.match(menu.view(armored,true).context,/短管步枪.*防护背心/);
+    const unarmored = change('unequip:armor', /已卸下防护背心/);
+    assert.equal(unarmored.ecs.entities[0].components.battleUnit.defense,4);
+    assert.deepEqual(unarmored.ecs.entities[2].components.inventory.items.find(item=>item.instanceId==='pocket.vest'),gear[3]);
+    menu.choose('back',unarmored,true);
+    menu.choose('attack',unarmored,true);
+    const attack = menu.choose(`enemy:${f.target}`, unarmored, true);
+    const damage = result => result.events.find(e=>e.type==='BattleActionResolved' && e.data.weapon==='personal').data.damage;
+    const normal = fixture({ mode: 'walk' });
+    assert.equal(damage(f.command(attack)) - damage(normal.command({...attack,targetId:normal.target})),18);
+    assert.equal(f.world.snapshot().battle.round,1);
+});
+
+test('battle equipment rejects forged, stale and settled commands and preserves legacy equipped IDs safely',()=>{
+    const tool = { instanceId: 'starter.weapon', templateId: 'part.r01.cargo_engine' };
+    const equip = { type: 'Equip', action: 'equip', instanceId: tool.instanceId };
+    const f = fixture({ mode: 'walk', gear: [tool], worn: { weapon: 'item.r01.carbine' } });
+    function rejected(owner, action, error, id = owner.before.battle.id) {
+        const before = owner.world.snapshot();
+        const result = owner.world.dispatch(before.commandSequence+1,{type:'BattleAction',battleId:id,action});
+        assert.equal(result.ok,false);
+        assert.match(result.error,error);
+        assert.deepEqual(result.snapshot,before);
+    }
+    const takeOff = { type: 'Equip', action: 'unequip', slot: 'weapon' };
+    rejected(f,takeOff,/Stale battle command/,'old-battle');
+    rejected(f,equip,/背包中没有这件装备/);
+    rejected(f,{...equip,instanceId:'missing'},/背包中没有/);
+    rejected(f,{...equip,action:'bogus'},/无效的换装指令/);
+    rejected(fixture({ gear: [tool] }),equip,/请下车/);
+    const result = f.command(takeOff);
+    assert.equal(result.ok,true,result.error);
+    const spare = result.snapshot.ecs.entities[2].components.inventory.items.find(item=>item.templateId==='item.r01.carbine');
+    assert.notEqual(spare.instanceId,tool.instanceId);
+    assert.equal(f.command({type:'Flee'}).snapshot.battle.phase,'result');
+    rejected(f,takeOff,/not awaiting a command/);
+    const done = f.world.dispatch(f.world.snapshot().commandSequence+1,{type:'FinishBattle',battleId:f.before.battle.id});
+    assert.equal(done.ok,true,done.error);
+    assert.doesNotThrow(()=>GameWorld.restore(f.maps,done.snapshot));
+});
+
+test('a full pack blocks unequipping but lets the old weapon occupy the incoming weapon’s slot',()=>{
+    const spare = { instanceId:'pocket.rifle', templateId:'item.r02.short_rifle' };
+    const fillers = Array.from({length:7},(_,index)=>({ instanceId:`pocket.pad.${index}`, templateId:'item.r01.impact_pad' }));
+    const f = fixture({ mode:'walk', gear:[spare,...fillers], worn:{ weapon:'item.r01.carbine' } });
+    const menu = new BattleMenu(true);
+    menu.observe(f.before);
+    menu.choose('loadout',f.before,true);
+    const entries = menu.view(f.before,true).entries;
+    assert.equal(entries.find(entry=>entry.id==='equip:pocket.rifle').enabled,true);
+    const blocked = entries.find(entry=>entry.id==='unequip:weapon');
+    assert.equal(blocked.enabled,false);
+    assert.match(blocked.label,/库存已满/);
+    const rejected = f.command({ type:'Equip', action:'unequip', slot:'weapon' });
+    assert.equal(rejected.ok,false);
+    assert.deepEqual(rejected.snapshot,f.before);
+    const result = f.command(menu.choose('equip:pocket.rifle',f.before,true));
+    assert.equal(result.ok,true,result.error);
+    const inventory = result.snapshot.ecs.entities[2].components.inventory;
+    assert.equal(inventory.items.length,8);
+    assert.equal(inventory.equippedIds.weapon,spare.instanceId);
+    assert.ok(inventory.items.some(item=>item.templateId==='item.r01.carbine'));
 });
 
 test('target buttons group living enemies by name, count remaining enemies and keep a shot single-target',()=>{
     const f=fixture({formation:['ant','ant']}),menu=new BattleMenu();menu.observe(f.before);
-    menu.choose('attack',f.before,true);menu.choose('main',f.before,true);
+    menu.choose('main',f.before,true);
     let view=menu.view(f.before,true);assert.deepEqual(view.entries.map(e=>e.label),['拾铁巨蚁×2','返回']);
     assert.equal(view.context,'拾铁巨蚁×2');assert.doesNotMatch(view.context,/目标\s*\d/);
     const targets=f.before.ecs.entities.filter(e=>e.components.battleUnit?.side==='enemy').map(e=>e.components.battleUnit);
@@ -147,13 +265,13 @@ test('target buttons group living enemies by name, count remaining enemies and k
     const turn=f.command(action);assert.equal(turn.ok,true);
     assert.equal(turn.snapshot.ecs.entities.find(e=>e.components.battleUnit?.unitId===targets[0].unitId).components.battleUnit.hp,0);
     assert.equal(turn.snapshot.ecs.entities.find(e=>e.components.battleUnit?.unitId===targets[1].unitId).components.battleUnit.hp,targets[1].hp,'group selection must not turn the cannon into an area attack');
-    menu.choose('attack',turn.snapshot,true);menu.choose('main',turn.snapshot,true);
+    menu.choose('main',turn.snapshot,true);
     view=menu.view(turn.snapshot,true);assert.deepEqual(view.entries.map(e=>e.label),['拾铁巨蚁×1','返回']);
     assert.equal(menu.choose(`enemy:${targets[0].unitId}`,turn.snapshot,true),null);
     assert.equal(menu.choose(view.entries[0].id,turn.snapshot,true).targetId,targets[1].unitId);
-    const direct=new BattleMenu();direct.observe(f.before);direct.choose('attack',f.before,true);direct.choose('main',f.before,true);
+    const direct=new BattleMenu();direct.observe(f.before);direct.choose('main',f.before,true);
     assert.equal(direct.choose(`enemy:${targets[1].unitId}`,f.before,true).targetId,targets[1].unitId,'clicking a duplicate sprite still selects that exact living enemy');
-    const mixed=fixture({formation:['ant','snail']}),other=new BattleMenu();other.observe(mixed.before);other.choose('attack',mixed.before,true);other.choose('main',mixed.before,true);
+    const mixed=fixture({formation:['ant','snail']}),other=new BattleMenu();other.observe(mixed.before);other.choose('main',mixed.before,true);
     assert.deepEqual(other.view(mixed.before,true).entries.map(e=>e.label),['拾铁巨蚁×1','锅壳蜗牛×1','返回']);
 });
 
@@ -203,6 +321,10 @@ test('encounters flash over the map before battle entry and play the original cu
     p.skip();assert.equal(p.busy,false);assert.equal(JSON.stringify(f.world.snapshot()),before);
     const muted=new BattlePlayback();muted.sound=false;muted.reducedMotion=true;muted.observe(f.before,f.start.events);
     assert.deepEqual(muted.takeSounds(),[]);assert.equal(muted.encounterFlashAlpha,0);muted.advance(250);
+    const musicOnly = new BattlePlayback(); musicOnly.sound = false; musicOnly.encounterMusic = true;
+    musicOnly.observe(f.before,f.start.events);assert.deepEqual(musicOnly.takeSounds(),['encounter']);
+    const effectsOnly = new BattlePlayback(); effectsOnly.sound = true; effectsOnly.encounterMusic = false;
+    effectsOnly.observe(f.before,f.start.events);assert.deepEqual(effectsOnly.takeSounds(),[]);
     assert.equal(muted.encounterFlashAlpha,.5);muted.skip();assert.equal(muted.encounterActive,false);
     const resource=assets.battle.sounds.encounter;assert.equal(resource,'battle-encounter.mp3');
     const original=fs.readFileSync(path.join(__dirname,'../../art/fc_combat/audio/encounter.mp3'));

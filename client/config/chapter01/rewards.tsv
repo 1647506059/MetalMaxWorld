@@ -13,6 +13,7 @@ chapter.r01.cabinet	item.repair	1
 chapter.r01.cabinet	item.scrap	1		
 chapter.r01.evidence	item.experiment_tag	1		
 chapter.r01.evidence	item.transport_mark	1		
+chapter.r01.evidence	item.r01.route_recorder	1
 field.salvage	item.scrap	2		
 field.foot-cache	item.scrap	1		
 field.foot-cache	item.heal	1		

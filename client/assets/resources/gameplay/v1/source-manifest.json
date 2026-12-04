@@ -21,6 +21,20 @@
       "sha256": "a35aa2825bcfeccabdfe34f7b3b822b9b05df7cf2f9ffe718bd4a8ed6a9d95b4"
     }
   ],
+  "recruitment": [
+    {
+      "source": "client/assets/maps/recruitment/Tideworks.tmj",
+      "sha256": "9a8a6d61adaddb3c546364f5d1ce95f8afee196febd37d6071b82f003c44ad2c"
+    },
+    {
+      "source": "client/assets/maps/recruitment/Windlock.tmj",
+      "sha256": "975d3f115895d570a0db1ad95c0539b13113019e7fcf7d443540571c5c04f0c7"
+    },
+    {
+      "source": "client/config/chapter01/recruitment-routes.tsv",
+      "sha256": "042acf8dac8b1ec70a65a6f29e1562f97d8e0c6562af2b8c7f0ed66a4fae7185"
+    }
+  ],
   "assets": [
     {
       "file": "world-atlas.png",
@@ -40,7 +54,7 @@
     {
       "file": "hero-atlas.png",
       "source": "art/characters/hero_r01/animation_v02/hero-r01-atlas.png",
-      "sha256": "39ba96007ccd3fef216f10ab2c5436edaddbec89b787a1837bdb7076d70fdb81"
+      "sha256": "498e75c1de5cb98fed0b9d0f162982527489091b3da059dbfbe46e90124c47be"
     },
     {
       "file": "hero-animations.json",

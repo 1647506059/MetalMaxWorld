@@ -6,12 +6,14 @@ import type { GameApplication } from '../../application/GameApplication';
 import type { V1Resources } from './V1Resources';
 import { MapPresenter } from '../../presentation/cocos/MapPresenter';
 import { V1MapPresenter } from '../../presentation/cocos/V1MapPresenter';
+import type { CreatorViewport } from '../../presentation/cocos/CreatorViewport';
 
 /** Reuses scene layout assets; each visit gets a new scene and latest viewport presenter. */
 export class CocosV1ScenePort implements ScenePort {
     readonly animatePassages = true;
     private serial = 0;
-    constructor(private readonly application: () => GameApplication, private readonly assets: V1Resources) {}
+    constructor(private readonly application: () => GameApplication, private readonly assets: V1Resources,
+        private readonly viewport?: () => CreatorViewport) {}
     async prepare(map: ReadonlyData<MapDefinition>): Promise<SceneHandle> {
         const asset = await new Promise<SceneAsset>((resolve, reject) => resources.loadScene(map.sceneKey,
             (error, value) => error ? reject(error) : resolve(value)));
@@ -32,7 +34,9 @@ export class CocosV1ScenePort implements ScenePort {
                         const old = scene.getComponentInChildren(MapPresenter);
                         if (!old) throw new Error('Map scene has no projection root');
                         const root = old.node; old.enabled = false;
-                        root.addComponent(V1MapPresenter).bind(map.id, this.application(), this.assets);
+                        const presenter = root.addComponent(V1MapPresenter);
+                        if (this.viewport) presenter.bind(map.id, this.application(), this.assets, this.viewport);
+                        else presenter.bind(map.id, this.application(), this.assets);
                         resolve();
                     } catch (e) { reject(e); }
                 }));

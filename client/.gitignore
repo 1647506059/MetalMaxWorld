@@ -13,7 +13,6 @@ native
 #//////////////////////////
 node_modules/
 .logic-build/
-.preview-build/
 .validation/
 
 #//////////////////////////

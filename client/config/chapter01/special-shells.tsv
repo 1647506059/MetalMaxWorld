@@ -1,0 +1,5 @@
+id	name	target	powerPercent	effect	effectiveAgainst	effectValue	detail
+shell.fragment	破片弹	group	65				主炮发射，破片攻击同类敌群。
+shell.disruptor	扰频弹	single	35	disrupt			主炮发射，命中后令目标失去下一次行动。
+shell.drowse	安眠雾弹	single	25	sedate	organic	2	命中生物时令其沉睡，跳过两次行动。
+shell.bore	钻壳弹	single	80	pierce	mechanical	65	命中机械目标时忽略 65% 防御。

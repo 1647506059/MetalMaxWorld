@@ -1,12 +1,12 @@
-import type { EquipmentSlot } from '../../simulation/contracts/Contracts';
+import type { EquipmentSlot, PersonalEquipmentSlot } from '../../simulation/contracts/Contracts';
 import { chapterItemsData } from '../registries/chapter-items.generated';
 
 export type ItemKind = 'vehicleEquipment' | 'vehicleSupply' | 'personalEquipment' | 'personalItem';
-export type SupplyEffect = 'restoreHp' | 'restoreSp' | 'restoreMainAmmo';
+export type SupplyEffect = 'restoreHp' | 'restoreSp' | 'restoreMainAmmo' | 'cleansePerson' | 'cleanseVehicle';
 export type SupplyScope = 'any' | 'nearVehicle' | 'driving';
 export type SupplyContext = 'exploration' | 'battle';
 export type VehicleAmmo = 'main' | 'special' | 'none';
-type ShopOperation = 'buy' | 'armor' | 'ammo' | 'upgrade' | 'repair' | 'tow' | 'sell';
+type ShopOperation = 'buy' | 'armor' | 'ammo' | 'specialShell' | 'specialAmmo' | 'upgrade' | 'repair' | 'tow' | 'sell';
 
 interface ItemRow {
     id: string;
@@ -14,7 +14,7 @@ interface ItemRow {
     sell?: number;
 }
 export interface VehicleEquipmentRow extends ItemRow {
-    slot: Exclude<EquipmentSlot, 'weapon' | 'armor'> | 'chassis';
+    slot: Exclude<EquipmentSlot, PersonalEquipmentSlot> | 'chassis';
     kg: number;
     attack?: number;
     defense?: number;
@@ -26,12 +26,14 @@ export interface VehicleEquipmentRow extends ItemRow {
     upgradeWeightKg?: number;
     upgradeArmorSp?: number;
     upgradeDefense?: number;
+    shellCapacity?: number;
 }
 export interface PersonalEquipmentRow extends ItemRow {
-    slot: 'weapon' | 'armor';
+    slot: PersonalEquipmentSlot;
     attack?: number;
     defense?: number;
     defaultEquipment?: boolean;
+    target?: 'single' | 'group';
 }
 export interface SupplyFields {
     useId: string;
@@ -57,12 +59,24 @@ export interface ShopRow {
     stockKey?: string;
     unlockFlag?: string;
     sellKinds?: string;
+    scope?: 'rust-river' | 'other';
+}
+export interface SpecialShellRow {
+    id: string;
+    name: string;
+    target: 'single' | 'group';
+    powerPercent: number;
+    effect?: 'disrupt' | 'sedate' | 'pierce';
+    effectiveAgainst?: 'organic' | 'mechanical';
+    effectValue?: number;
+    detail: string;
 }
 export interface ChapterItemsData {
     vehicleEquipment: readonly VehicleEquipmentRow[];
     vehicleSupplies: readonly VehicleSupplyRow[];
     personalEquipment: readonly PersonalEquipmentRow[];
     personalItems: readonly PersonalItemRow[];
+    specialShells: readonly SpecialShellRow[];
     shops: readonly ShopRow[];
 }
 
@@ -98,8 +112,31 @@ export function chapterSupplies(context: SupplyContext): readonly ChapterSupply[
 }
 
 export const chapterShopRows: readonly Readonly<ShopRow>[] = chapterItemsData.shops;
+export const personalWeaponTarget = (weapon?: string | null): 'single' | 'group' =>
+    chapterItems[weapon || '']?.target ?? 'single';
+
+export const chapterSpecialShells: readonly Readonly<SpecialShellRow>[] = chapterItemsData.specialShells;
+export const specialShell = (id: string): Readonly<SpecialShellRow> | undefined => chapterSpecialShells.find(shell => shell.id === id);
+
+type SpecialShellLoad = { chassis: string; loadedShells?: Readonly<Record<string, number>>; shellCapacityUpgrade?: number };
+
+export const specialShellCapacity = (vehicle: SpecialShellLoad): number =>
+    (chapterItems[vehicle.chassis]?.shellCapacity ?? 0) + 2 * (vehicle.shellCapacityUpgrade ?? 0);
+
+export const specialShellCount = (vehicle: SpecialShellLoad): number =>
+    Object.values(vehicle.loadedShells ?? {}).reduce((count, amount) => count + amount, 0);
+
+export function validateSpecialShellLoad(vehicle: SpecialShellLoad): void {
+    const load = vehicle.loadedShells;
+    if (load === undefined) return;
+    if (!load || typeof load !== 'object' || Array.isArray(load) ||
+        Object.entries(load).some(([id, amount]) => !specialShell(id) || !Number.isSafeInteger(amount) || amount < 1) ||
+        specialShellCount(vehicle) > specialShellCapacity(vehicle)) throw new Error('Invalid special shell ammunition');
+}
 
 export function supplyEffectText(supply: ChapterSupply, amount?: number): string {
+    if (supply.effect === 'cleansePerson') return '清除人物酸蚀';
+    if (supply.effect === 'cleanseVehicle') return '清除战车酸蚀';
     const value = amount ?? '至多' + supply.amount;
     if (supply.effect === 'restoreHp') return '恢复' + value + ' HP';
     if (supply.effect === 'restoreSp') return '补充' + value + ' SP';
@@ -107,5 +144,6 @@ export function supplyEffectText(supply: ChapterSupply, amount?: number): string
 }
 
 export function battleSupplyCounts(items: readonly { templateId: string }[]): string {
-    return chapterSupplies('battle').map(supply => supply.name + ' ' + items.filter(item => item.templateId === supply.id).length).join('　');
+    return chapterSupplies('battle').filter(supply => supply.effect === 'restoreHp' || supply.effect === 'restoreSp')
+        .map(supply => supply.name + ' ' + items.filter(item => item.templateId === supply.id).length).join('　');
 }

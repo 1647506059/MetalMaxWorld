@@ -341,7 +341,7 @@
   },
   {
     "key": "tools",
-    "title": "商品工具店",
+    "title": "人物道具店",
     "width": 7,
     "height": 8,
     "door": {
@@ -360,7 +360,7 @@
       {
         "id": "facility.r01.tools",
         "kind": "facility",
-        "label": "商品工具店",
+        "label": "人物道具店",
         "x": 4,
         "y": 5,
         "width": 1,
@@ -682,7 +682,7 @@
   },
   {
     "key": "guild",
-    "title": "赏金猎人公会",
+    "title": "赏金猎人中心",
     "width": 10,
     "height": 9,
     "door": {
@@ -701,7 +701,7 @@
       {
         "id": "facility.r01.guild",
         "kind": "facility",
-        "label": "赏金猎人公会",
+        "label": "赏金猎人中心",
         "x": 5,
         "y": 6,
         "width": 1,
@@ -710,6 +710,26 @@
           "x": 5,
           "y": 4
         }
+      },
+      {
+        "id": "notice.r01.rivetjaw",
+        "kind": "landmark",
+        "label": "通缉海报",
+        "x": 7,
+        "y": 2,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "id": "landmark.r01.relief_memorial",
+        "kind": "landmark",
+        "label": "风路捐助纪念牌",
+        "text": "铭牌上记着第一批送达风路驿站的补给：水桶、绷带，还有替夜班点灯的人。",
+        "unlockFlag": "RELIEF_MEMORIAL",
+        "x": 3,
+        "y": 2,
+        "width": 1,
+        "height": 1
       }
     ],
     "layers": [
@@ -1722,7 +1742,7 @@
       {
         "id": "facility.r01.vehicle",
         "kind": "facility",
-        "label": "战车店",
+        "label": "战车道具柜台",
         "x": 4,
         "y": 4,
         "width": 1,
@@ -1730,6 +1750,20 @@
         "resident": {
           "x": 6,
           "y": 3
+        }
+      },
+      {
+        "id": "facility.r01.vehicle-equipment",
+        "kind": "facility",
+        "label": "战车装备柜台",
+        "text": "主炮和发动机都在右边这柜。换大件之前，先算算还剩多少载重。",
+        "x": 8,
+        "y": 4,
+        "width": 1,
+        "height": 1,
+        "resident": {
+          "x": 8,
+          "y": 2
         }
       }
     ],
@@ -1974,7 +2008,7 @@
           763,
           763,
           0,
-          773,
+          0,
           0,
           856,
           855,
@@ -2410,7 +2444,7 @@
   },
   {
     "key": "home-2",
-    "title": "东岸住家",
+    "title": "东岸酒吧",
     "width": 6,
     "height": 5,
     "door": {
@@ -2425,7 +2459,21 @@
       "x": 2,
       "y": 3
     },
-    "objects": [],
+    "objects": [
+      {
+        "id": "facility.r01.bar",
+        "kind": "facility",
+        "label": "东岸酒吧",
+        "x": 2,
+        "y": 3,
+        "width": 1,
+        "height": 1,
+        "resident": {
+          "x": 2,
+          "y": 1
+        }
+      }
+    ],
     "layers": [
       {
         "name": "Ground",
@@ -2509,14 +2557,14 @@
           843,
           771,
           0,
-          784,
-          766,
+          0,
+          782,
           844,
           843,
           0,
           0,
-          767,
-          795,
+          780,
+          780,
           844,
           843,
           0,

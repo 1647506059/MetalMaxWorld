@@ -3,13 +3,94 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
+const { chapterActions } = require('../.logic-build/simulation/ChapterServices');
 const { findRoute } = require('../.logic-build/application/Navigation');
 const { movementBarrier, passable, portalAt } = require('../.logic-build/content/definitions/MapDefinition');
 const { build } = require('../tools/export-v1-content.cjs');
+const { loadPresentation } = require('./helpers/presentation-loader.cjs');
+const { facedInteraction } = loadPresentation('presentation/shared/FieldGuide.ts');
 const { maps, views } = build();
 const towns = ['r01_town','r01_pine','r01_dune'].map(id => maps[id]);
 const atlas = JSON.parse(readFileSync(path.resolve(__dirname,'../assets/maps/r01_fc/wasteland_r01_field.tsj'),'utf8'));
 const tiles = atlas.tiles.map(tile => Object.fromEntries(tile.properties.map(p=>[p.name,p.value])));
+
+test('Rust River counters quote and accept only goods they stock, and immediate fitting is atomic', () => {
+    const seed = new GameWorld(maps).snapshot();
+    const atCounter = (roomId, id) => {
+        const room = maps[roomId], object = room.objects.find(o => o.id === id);
+        const save = structuredClone(seed);
+        const [hero,tank,bag] = save.ecs.entities.map(e => e.components);
+        hero.position = {x:object.x,y:object.y,mapId:room.id,facing:'north'};
+        if (roomId === 'r01_town_room_vehicle') tank.position = {...room.spawns.entrance,mapId:roomId};
+        save.map.mapId = roomId;
+        save.flags.R01_FIRST_TANK = true;
+        bag.inventory.money = 400;
+        const world = GameWorld.restore(maps,save);
+        const send = (offerId, equipNow) => world.dispatch(world.snapshot().commandSequence+1,
+            {type:'Shop',objectId:id,offerId,equipNow});
+        const offers = () => chapterActions(world.snapshot(),room,id)
+            .filter(o => o.shopGroup === 'buy').map(o => o.command.offerId);
+        return {world,send,offers};
+    };
+    const supplies = atCounter('r01_town_room_vehicle','facility.r01.vehicle');
+    assert.deepEqual(supplies.offers(),['buy:item.repair','buy:item.shells','buy:item.r01.armor_rinse']);
+    assert.equal(supplies.send('buy:item.r01.long_cannon').ok,false);
+    const parts = atCounter('r01_town_room_vehicle','facility.r01.vehicle-equipment');
+    assert.deepEqual(parts.offers(),['buy:item.r01.long_cannon','buy:part.r01.cargo_engine','buy:item.r01.impulse_bay']);
+    assert.equal(parts.send('buy:item.r01.impulse_bay').ok,false);
+    assert.equal(parts.send('buy:item.shells').ok,false);
+    const tools = atCounter('r01_town_room_tools','facility.r01.tools');
+    assert.deepEqual(tools.offers(),['buy:item.heal','buy:item.r01.buffer_gel','buy:item.r01.salvage_probe']);
+    assert.equal(tools.send('buy:item.repair').ok,false);
+    const armory = atCounter('r01_town_room_equipment','facility.r01.equipment');
+    const equipped = armory.send('buy:item.r01.carbine',true);
+    assert.equal(equipped.ok,true,equipped.error);
+    assert.equal(equipped.snapshot.ecs.entities[0].components.actor.weapon,'item.r01.carbine');
+    const bag = equipped.snapshot.ecs.entities[2].components.inventory;
+    assert.equal(bag.money,330);
+    assert.ok(bag.equippedIds.weapon);
+    assert.equal(armory.send('buy:item.r01.carbine',true).ok,false);
+    assert.deepEqual(armory.world.snapshot(),equipped.snapshot);
+});
+
+test('garage residents block movement and accept conversation and purchases at their visible position', () => {
+    const map = maps.r01_town_room_vehicle;
+    const counters = [
+        ['facility.r01.vehicle-equipment', 'buy:item.r01.long_cannon'],
+        ['facility.r01.vehicle', 'buy:item.repair'],
+    ];
+    for (const mode of ['walk','drive']) for (const [id,offerId] of counters) {
+        const vendor = map.objects.find(object => object.id === id);
+        const worldSeed = structuredClone(new GameWorld(maps).snapshot());
+        const [hero,tank,bag] = worldSeed.ecs.entities.map(e => e.components);
+        const {x,y} = vendor.resident;
+        const approach = {x,y:y+1,mapId:map.id,facing:'west'};
+        hero.position = approach;
+        hero.driver.mode = mode;
+        tank.position = mode === 'drive' ? {...approach} : {...map.spawns.entrance,mapId:map.id};
+        worldSeed.map.mapId = map.id;
+        worldSeed.flags.R01_FIRST_TANK = true;
+        bag.inventory.money = 400;
+        const world = GameWorld.restore(maps,worldSeed);
+        const send = command => {
+            const result = world.dispatch(world.snapshot().commandSequence+1,command);
+            assert.ok(result.ok,result.error);
+            return result;
+        };
+        assert.ok(passable(map,vendor.resident,mode));
+        for (const movement of [{type:'Move'}, {type:'Step',distance:.5}]) {
+            const blocked = send({...movement,direction:'north'});
+            assert.ok(blocked.events.some(event => event.type === 'Blocked' && /前面有人/.test(event.data.text)));
+            assert.deepEqual(blocked.snapshot.ecs.entities[0].components.position,{...approach,facing:'north'});
+        }
+        const nearbyIds = world.nearbyObjects().map(object => object.id);
+        const target = facedInteraction(map,world.snapshot().ecs.entities[0].components.position,nearbyIds,map.objects);
+        assert.equal(target?.id,id);
+        assert.ok(send({type:'Interact',objectId:id}).events.some(event => event.type === 'Interaction' && event.data.id === id));
+        const sale = send({type:'Shop',objectId:id,offerId});
+        assert.ok(sale.snapshot.ecs.entities[2].components.inventory.money < bag.inventory.money);
+    }
+});
 
 function reachable(map,mode) {
     const start=map.spawns.south_gate, points=[start], seen=new Set([start.y*map.width+start.x]);
@@ -56,7 +137,10 @@ test('every building loads its own indoor map, including two-way vehicle bays an
     const tank = state => state.ecs.entities.find(e => e.components.vehicle).components;
     const rooms = Object.values(maps).filter(map => map.parentTownId);
     assert.equal(rooms.length,20);
-    assert.equal(rooms.flatMap(room => room.objects).length,13);
+    const occupants = rooms.flatMap(room => room.objects);
+    assert.equal(occupants.filter(object => object.id !== 'landmark.r01.relief_memorial' && !object.recruitment).length,16);
+    assert.ok(occupants.some(object => object.id === 'landmark.r01.relief_memorial'));
+    assert.deepEqual(occupants.flatMap(object => object.recruitment ?? []).sort(), ['fighter','mechanic']);
     assert.ok(towns.every(town => town.objects.every(o => o.kind !== 'facility')));
     for (const map of rooms) {
         const town = maps[map.parentTownId];
@@ -66,6 +150,7 @@ test('every building loads its own indoor map, including two-way vehicle bays an
         const at = (x,y) => y*map.width+x;
         const namesAt = p => views[map.id].layers.map(layer => atlas.tiles[layer.data[at(p.x,p.y)]-1]?.type);
         for (const service of map.objects) {
+            if (service.kind === 'landmark') continue;
             const {resident} = service;
             assert.ok(resident && passable(map,resident,'walk'),map.id+' / '+service.id+' resident floor');
             assert.ok(namesAt(resident).some(name => /^(room_floor|garage_floor|room_rug)/.test(name || '')),
@@ -94,7 +179,7 @@ test('every building loads its own indoor map, including two-way vehicle bays an
             assert.equal(world.snapshot().map.mapId,map.id);
             const move = goal => {
                 const {position,driver} = actor(world.snapshot());
-                for (const direction of findRoute(map,position,goal,driver.mode)) send({type:'Move',direction});
+                for (const direction of findRoute(map,position,goal,driver.mode,world.snapshot().flags)) send({type:'Move',direction});
             };
             const entry = map.spawns.entrance;
             const shopStop = mode === 'drive' && map.id.endsWith('_room_tools');
@@ -110,7 +195,7 @@ test('every building loads its own indoor map, including two-way vehicle bays an
                 send({type:'Move',direction:'north'});
                 assert.equal(actor(world.snapshot()).position.y,stop.y,map.id);
             }
-            for (const service of map.objects) {
+            for (const service of map.objects.filter(item=>item.id!=='landmark.r01.relief_memorial')) {
                 move(p => Math.abs(p.x-service.x)<=1 && Math.abs(p.y-service.y)<=1);
                 send({type:'Interact',objectId:service.id});
             }

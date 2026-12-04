@@ -7,6 +7,11 @@ module.exports = async function walkFirstChapter(host) {
     const at = (a, b) => a.x === b.x && a.y === b.y;
     const within = (p, object, margin) => p.x >= object.x - margin && p.x < object.x + object.width + margin &&
         p.y >= object.y - margin && p.y < object.y + object.height + margin;
+    const approach = (p,object) => {
+        const dx = Math.max(object.x-p.x,0,p.x-object.x-object.width+1);
+        const dy = Math.max(object.y-p.y,0,p.y-object.y-object.height+1);
+        return dx+dy <= 1;
+    };
     const portalContains = (portal, point) => at(portal, point) || (portal.trigger && within(point, portal.trigger, 0));
 
     async function travel(goal, options = {}) {
@@ -25,7 +30,7 @@ module.exports = async function walkFirstChapter(host) {
         assert(object, 'Missing map object: ' + id);
         return object;
     };
-    async function investigate(id) {
+    async function investigate(id, action) {
         if (!map().objects.some(object => object.id === id) && id.startsWith('facility.')) {
             const townId = map().parentTownId || map().id;
             const room = Object.values(maps).find(candidate => candidate.parentTownId === townId &&
@@ -34,14 +39,15 @@ module.exports = async function walkFirstChapter(host) {
             await leaveRoom();
             const door = map().portals.find(portal => portal.targetMapId === room.id);
             assert(door, 'Missing town entrance to ' + room.id);
-            const mode = door.requiresMode || (id === 'facility.r01.vehicle' ? 'drive' : 'walk');
+            const mode = door.requiresMode || (room.id.endsWith('_room_vehicle') ? 'drive' : 'walk');
             if (mode === 'drive') await board();
             else await dismount();
             await through(room.id);
         }
         const object = objectById(id);
-        await travel(p => within(p, object, 1) && !map().portals.some(portal => portalContains(portal, p)));
+        await travel(p => approach(p,object) && !map().portals.some(portal => portalContains(portal, p)));
         await send({ type: 'Interact', objectId: id });
+        if (action) await send({ type: 'Interact', objectId: id, action });
     }
     async function stepOn(id, flag) {
         const object = objectById(id);
@@ -97,7 +103,7 @@ module.exports = async function walkFirstChapter(host) {
     await dismount(); await investigate('facility.r01.father'); has('R01_HOME');
     assert(hero().actor.hp === hero().actor.maxHp, 'Father did not restore the protagonist');
     await checkpoint('father-reunion');
-    await investigate('facility.r01.guild'); has('R01_BOUNTY_NOTICE');
+    await investigate('facility.r01.guild', 'notice'); has('R01_BOUNTY_NOTICE');
     await investigate('facility.r01.vehicle');
     const armorBefore = tank().vehicle.sp, goldBefore = bag().money;
     await send({ type: 'Shop', objectId: 'facility.r01.vehicle', offerId: 'armor' });
@@ -110,7 +116,7 @@ module.exports = async function walkFirstChapter(host) {
         await survey(); await board();
     }
     const target = objectById('visible.r01.scrap_guard');
-    await travel(p => within(p, target, 1));
+    await travel(p => approach(p,target));
     if (!snapshot().rewards['bounty.r01.rivetjaw']) {
         await send({ type: 'Interact', objectId: target.id });
         assert(snapshot().battle?.sourceObjectId === target.id, 'Visible bounty did not start');
@@ -119,10 +125,10 @@ module.exports = async function walkFirstChapter(host) {
     assert(snapshot().rewards['bounty.r01.rivetjaw'] === 'pending', 'Defeated bounty was not recorded');
     await through('r01_town'); await dismount();
     const before = bag().money;
-    await investigate('facility.r01.guild');
+    await investigate('facility.r01.guild', 'report');
     assert(snapshot().rewards['bounty.r01.rivetjaw'] === 'claimed' && bag().money > before, 'Guild did not pay the bounty');
     const after = bag().money;
-    await investigate('facility.r01.guild'); assert(bag().money === after, 'Guild paid twice');
+    await investigate('facility.r01.guild', 'report'); assert(bag().money === after, 'Guild paid twice');
     await checkpoint('bounty-claimed');
     if (host.provision) await host.provision({investigate, travel});
     await leaveRoom(); await dismount();

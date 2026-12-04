@@ -1,5 +1,5 @@
 import { movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
-import type { MapObject, MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
+import type { MapDefinition, MapObject, MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
 import { chapterProgress } from '../content/definitions/ChapterProgress';
 import { MapEntities } from './ecs/MapEntities';
 import type { ActiveMapEntities, NearbyObject } from './ecs/MapEntities';
@@ -9,15 +9,21 @@ import type { ReadonlyData } from './ecs/World';
 import { Random } from './random/Random';
 import { DIRECTIONS, HERO, INVENTORY, SAVE_SCHEMA_VERSION, TANK } from './contracts/Contracts';
 import type { Command, CommandResult, Components, DomainEvent, Position, Snapshot } from './contracts/Contracts';
-import { battleRecoveryDestination, completeBattle } from './systems/BattleRecoverySystem';
-import { resolveTurn, validateAction } from './systems/BattleSystem';
+import { BATTLE_RESCUE_PORTAL, battleRecoveryDestination, battleRescueMap, completeBattle, requestBattleRescue } from './systems/BattleRecoverySystem';
+import { applyBattleLoadout, prepareBattleLoadout, resolveTurn, validateAction } from './systems/BattleSystem';
 import type { Emit } from './systems/BattleSystem';
-import { recordCollectedPickup } from './systems/ChapterSystem';
+import { recordCollectedPickup, settleSouthRoadBattle } from './systems/ChapterSystem';
 import { afterTravel, interact, prepareInteraction, resolveTransition } from './systems/ExplorationSystem';
 import { applyService, prepareService } from './systems/PartyServiceSystem';
-import { applyTravel, isTravelCommand, prepareTravel, travelPosition } from './systems/TravelSystem';
+import { applyTravel, isTravelCommand, prepareTravel, travelMode, travelPosition } from './systems/TravelSystem';
 import type { TravelPlan } from './systems/TravelSystem';
 import { validateEquipmentSave } from './ChapterServices';
+import { applyExpedition, GARAGE_RENTAL, GARAGE_SECOND, prepareExpedition } from './systems/ExpeditionSystem';
+import { applyFieldBounty, prepareFieldBounty, settleFieldBounty } from './systems/FieldBountySystem';
+import { applyTownLife, notifyGoldGoal, prepareTownLife, recordAdventureBattle, reliefTarget, validateTownLifeSave } from './systems/TownLifeSystem';
+import { recovered20mm } from './systems/VehicleSystem';
+import { applyParty, companionIds, finishPartyBattle, followParty, prepareParty, validateParty } from './systems/PartySystem';
+import { isVehicleCargo } from './InventoryOwnership';
 import { updateFieldEntity, validateFieldEntities } from './FieldEntityState';
 import { prepareWorldWindow, WorldChunksUnavailable } from './WorldStreaming';
 import type { LoadedWorldWindow, WorldChunkCache, WorldTiles } from './WorldStreaming';
@@ -101,7 +107,8 @@ export class GameWorld {
             return { ...target.spawns[pending.targetSpawnId], mapId: target.id };
         }
         if (command.type === 'AbortTransition' && pending && command.transitionId === pending.id) return pending.returnPoint;
-        if (command.type === 'FinishBattle' && battle?.id === command.battleId && battle.phase === 'result')
+        if (command.type === 'FinishBattle' && battle?.id === command.battleId && battle.phase === 'result'
+            && !battleRescueMap(this.state, this.maps))
             return battleRecoveryDestination(this.ecs, this.state, this.maps[map.mapId]);
     }
     /** Predict a physical window without advancing the command or exposing off-chunk entities. */
@@ -140,10 +147,10 @@ export class GameWorld {
         const distance = (object: MapObject, x: number, y: number) =>
             Math.max(object.x - x, 0, x - object.x - object.width + 1) +
             Math.max(object.y - y, 0, y - object.y - object.height + 1);
-        const objects = this.mapEntities.within(map.id, position, 1, 'interaction').filter(object => {
+        const footprint = travelMode(this.ecs,HERO) === 'drive' ? map.vehicleFootprint || 1 : 1;
+        const objects = this.mapEntities.interactionsNear(map.id,position,footprint).filter(object => {
             const status = this.mapEntities.status(map.id, object.id);
-            return status?.unlocked && !status.resolved && !status.concealed &&
-                position.x <= object.x + object.width && position.y <= object.y + object.height;
+            return status?.unlocked && !status.resolved && !status.concealed;
         });
         objects.sort((a, b) => distance(a, position.x + direction.x, position.y + direction.y) -
             distance(b, position.x + direction.x, position.y + direction.y) ||
@@ -159,16 +166,17 @@ export class GameWorld {
             ? reject(error.message, 'world-chunk-loading')
             : reject('区域数据加载失败：' + (error instanceof Error ? error.message : String(error)));
         if (sequence !== this.state.commandSequence + 1) return reject('Command sequence must be consecutive');
-        if (!command || !['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'CommitTransition', 'AbortTransition', 'BattleAction', 'FinishBattle', 'Equipment', 'UseSupply', 'Shop'].includes(command.type)) return reject('Unknown command');
+        if (!command || !['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'CommitTransition', 'AbortTransition', 'BattleAction', 'FinishBattle', 'Equipment', 'UseSupply', 'Shop', 'Expedition', 'TownLife', 'FieldBounty', 'Party'].includes(command.type)) return reject('Unknown command');
         const combat = command.type === 'BattleAction' || command.type === 'FinishBattle';
-        if (this.state.battle && !combat) return reject('Finish the active battle before exploration');
+        const internal = command.type === 'CommitTransition' || command.type === 'AbortTransition';
+        const rescue = internal && this.state.pending?.portalId === BATTLE_RESCUE_PORTAL ? this.state.pending : undefined;
+        if (this.state.battle && !combat && !rescue) return reject('Finish the active battle before exploration');
         if (combat) {
             if (!this.state.battle || this.state.battle.id !== command.battleId) return reject('Stale battle command');
             if (command.type === 'BattleAction') {
                 const error = validateAction(this.ecs, this.state, command.action); if (error) return reject(error);
             } else if (this.state.battle.phase !== 'result') return reject('Battle is not settled');
         }
-        const internal = command.type === 'CommitTransition' || command.type === 'AbortTransition';
         if (this.state.pending && !internal) return reject('Scene transition in progress');
         if (internal && this.state.pending?.id !== command.transitionId) return reject('Stale transition');
         const map = this.maps[this.state.map.mapId];
@@ -177,24 +185,55 @@ export class GameWorld {
         }
         let travel: TravelPlan | undefined;
         let service: Exclude<ReturnType<typeof prepareService>, { error: string }> | undefined;
+        let battleLoadout: Exclude<ReturnType<typeof prepareBattleLoadout>, { error: string }> | undefined;
         let interaction: MapObject | undefined;
+        let expedition: Exclude<ReturnType<typeof prepareExpedition>, { error: string }> | undefined;
+        let townLife: Exclude<ReturnType<typeof prepareTownLife>, { error: string }> | undefined;
+        let fieldBounty: Exclude<ReturnType<typeof prepareFieldBounty>, string> | undefined;
+        let party: Exclude<ReturnType<typeof prepareParty>, {error:string}> | undefined;
+        const serviceCommand = command.type === 'Equipment' || command.type === 'UseSupply' || command.type === 'Shop' ? command : undefined;
         if (isTravelCommand(command)) {
             const result = prepareTravel(this.ecs, HERO, map, this.state.flags, command, this.worldWindow?.grid);
             if ('error' in result) return reject(result.error);
             travel = result;
-        } else if (command.type === 'Equipment' || command.type === 'UseSupply' || command.type === 'Shop') {
-            const result = prepareService(this.ecs, this.state, map, this.mapEntities, command, sequence);
+        } else if (command.type === 'BattleAction' && command.action.type === 'Equip') {
+            const result = prepareBattleLoadout(this.ecs, this.state, command.action);
+            if ('error' in result) return reject(result.error);
+            battleLoadout = result;
+        } else if (serviceCommand) {
+            const result = prepareService(this.ecs, this.state, map, this.mapEntities, serviceCommand, sequence,
+                map.parentTownId ? this.maps[map.parentTownId] : undefined);
             if ('error' in result) return reject(result.error);
             service = result;
+        } else if (command.type === 'Expedition') {
+            const counter = 'objectId' in command ? this.mapEntities.object(map.id, command.objectId) : undefined;
+            const result = prepareExpedition(this.ecs, this.state, map, this.maps, command, counter, this.worldWindow?.grid,
+                command.action === 'scan' ? this.fieldObjects() : undefined);
+            if ('error' in result) return reject(result.error);
+            expedition = result;
+        } else if (command.type === 'Party') {
+            const object = 'objectId' in command ? this.mapEntities.object(map.id, command.objectId) : undefined;
+            const result = prepareParty(this.ecs, this.state, map, command, object, this.worldWindow?.grid);
+            if ('error' in result) return reject(result.error);
+            party = result;
+        } else if (command.type === 'FieldBounty') {
+            const result = prepareFieldBounty(this.state,map,travelPosition(this.ecs,HERO),travelMode(this.ecs,HERO) === 'drive',
+                this.mapEntities.object(map.id,command.objectId),command);
+            if (typeof result === 'string') return reject(result);
+            fieldBounty = result;
+        } else if (command.type === 'TownLife') {
+            const result = prepareTownLife(this.ecs, this.state, map, this.mapEntities.object(map.id, command.objectId), command);
+            if ('error' in result) return reject(result.error);
+            townLife = result;
         } else if (command.type === 'Interact') {
-            const result = prepareInteraction(this.ecs, this.state, map, this.mapEntities, command.objectId);
+            const result = prepareInteraction(this.ecs, this.state, map, this.mapEntities, command.objectId, command.action);
             if (typeof result === 'string') return reject(result);
             interaction = result;
         }
         let preparedWindow: LoadedWorldWindow | null | undefined;
         if (this.chunkCache) {
             // Stage the target window before changing position or resolving a transition/battle.
-            const position = this.destination(command, travel);
+            const position = this.destination(command, expedition?.action === 'board' ? expedition.travel : travel);
             try {
                 if (position) preparedWindow = this.prepareWindow(position);
             } catch (error) { return rejectWindow(error); }
@@ -204,8 +243,11 @@ export class GameWorld {
         const emit: Emit = (type, data, presentation) => {
             events.push({ sequence: ++this.state.eventSequence, tick: this.state.tick, type, data, ...(presentation ? { presentation } : {}) });
         };
+        const passage = this.state.pending && map.portals.find(item => item.id === this.state.pending?.portalId);
         const field = { ecs: this.ecs, state: this.state, map, objects: this.mapEntities, emit };
-        if (service) {
+        if (battleLoadout) {
+            applyBattleLoadout(this.ecs, this.state, battleLoadout, emit);
+        } else if (service) {
             applyService(this.ecs, this.state, service, emit);
         } else if (travel) {
             const advance = applyTravel(this.ecs, this.state.map, travel, emit);
@@ -213,20 +255,54 @@ export class GameWorld {
                 this.focusField(advance.to, preparedWindow);
                 afterTravel(field, advance);
             }
-        } else if (interaction) {
-            interact(field, interaction, !!this.maps.r01_world.encounterRules);
+        } else if (party) {
+            applyParty(this.ecs, this.state, party, emit);
+        } else if (expedition) {
+            applyExpedition(this.ecs, this.state, expedition, emit);
+        } else if (fieldBounty && command.type === 'FieldBounty') {
+            applyFieldBounty(this.ecs, this.state, fieldBounty, command.action, emit);
+        } else if (townLife) {
+            applyTownLife(this.ecs, this.state, townLife, emit);
+        } else if (interaction && command.type === 'Interact') {
+            interact(field, interaction, !!this.maps.r01_world.encounterRules, command.action);
             if (map.chunkSize) updateFieldEntity(this.state, map.id, interaction.id,
                 previous => ({ ...previous, interactions: (previous.interactions ?? 0) + 1 }));
-        } else if (command.type === 'BattleAction') {
+        } else if (command.type === 'BattleAction' && command.action.type !== 'Equip') {
             resolveTurn(this.ecs, this.state, command.action, emit);
         } else if (command.type === 'FinishBattle') {
-            completeBattle(this.ecs, this.state, map, emit);
+            const repairShop = battleRescueMap(this.state, this.maps);
+            if (repairShop) requestBattleRescue(this.ecs, this.state, repairShop, emit);
+            else this.settleBattle(map, emit);
+        } else if (rescue) {
+            this.state.pending = null;
+            if (command.type === 'AbortTransition') {
+                emit('TransitionAborted', { transitionId: rescue.id });
+            } else {
+                const target = this.maps[rescue.targetMapId];
+                const point = { ...target.spawns[rescue.targetSpawnId], mapId: target.id };
+                this.settleBattle(map, emit, point);
+                this.state.map = { ...this.state.map, mapId: target.id, safeDistance: target.encounterRules?.graceSteps || 6, travelRemainder: 0 };
+                emit('TransitionCommitted', { transitionId: rescue.id, mapId: target.id });
+            }
         } else if (internal) {
             resolveTransition(this.ecs, this.state, this.maps, command, emit);
         }
         this.ecs.flush();
+        notifyGoldGoal(this.ecs, this.state, emit);
         this.focusField(travelPosition(this.ecs, HERO), preparedWindow);
+        if (!this.state.battle && !this.state.pending)
+            followParty(this.ecs,this.maps[this.state.map.mapId],this.state.flags,this.worldWindow?.grid,command.type==='CommitTransition' && passage?.requiresMode==='walk');
         return { ok: true, events: freeze(events), snapshot: this.snapshot() };
+    }
+
+    private settleBattle(map: MapDefinition, emit: Emit, rescue?: Position): void {
+        recordAdventureBattle(this.ecs, this.state, this.state.battle!);
+        const bounty = settleFieldBounty(this.state);
+        const road = settleSouthRoadBattle(this.state);
+        finishPartyBattle(this.ecs, this.state, !!rescue);
+        completeBattle(this.ecs, this.state, map, emit, rescue);
+        if (bounty) emit('Interaction', { id: 'FieldBounty', text: bounty });
+        if (road) emit('Interaction',{id:'SouthRoad',text:road});
     }
 
     static restore(maps: MapRegistry, input: unknown, chunkCache?: WorldChunkCache): GameWorld {
@@ -256,6 +332,9 @@ export class GameWorld {
         }
         if (!data.committedBattleIds.every(id => typeof id === 'string' && id.length > 0) || new Set(data.committedBattleIds).size !== data.committedBattleIds.length) throw new Error('Invalid battle settlement IDs');
         for (const [mapId, changes] of Object.entries(data.mapChanges)) if (!maps[mapId] || !Array.isArray(changes.resolvedIds) || !changes.resolvedIds.every(id => typeof id === 'string')) throw new Error('Invalid map changes');
+        if (data.mapChanges.r02_tideworks?.resolvedIds.includes('enemy.r02.scrap')) data.flags.TIDEWORKS_PUMP_CLEAR=true;
+        if (data.mapChanges.r03_windlock?.resolvedIds.includes('enemy.r03.patrol')) data.flags.WINDLOCK_PATROL_CLEAR = true;
+        if (data.mapChanges.r03_windlock?.resolvedIds.includes('enemy.r03.keeper')) data.flags.WINDLOCK_KEEPER_CLEAR = true;
         validateFieldEntities(maps, data.fieldEntityStates);
         const world = new GameWorld(maps, undefined, chunkCache);
         for (const map of Object.values(world.maps)) {
@@ -263,15 +342,16 @@ export class GameWorld {
         }
         world.ecs = World.restore<Components>(data.ecs);
         const ids = world.ecs.query('identity').map(e => world.ecs.get(e, 'identity').persistentId);
-        if (new Set(ids).size !== ids.length || ids.length !== 3 || ![HERO, TANK, INVENTORY].every(id => ids.includes(id))) throw new Error('Invalid persistent IDs');
+        if (new Set(ids).size !== ids.length || ids.length !== world.ecs.query().length
+            || ![HERO, TANK, INVENTORY].every(id => ids.includes(id)) || !ids.every(id => [HERO, TANK, INVENTORY, GARAGE_SECOND, GARAGE_RENTAL, ...companionIds, ...chapterProgress.garageStock.map(row=>row.id)].includes(id))) throw new Error('Invalid persistent IDs');
         const hero = requireEntity(world.ecs, HERO, 'actor', 'driver', 'position');
         const actor = world.ecs.get(hero, 'actor');
         if (world.ecs.query('battleUnit').length || world.ecs.query('battleCrew').length || world.ecs.query('battleEnemy').length) throw new Error('Transient combatants in exploration save');
         if (actor.experience !== undefined && (!Number.isSafeInteger(actor.experience) || actor.experience < 0)) throw new Error('Invalid experience');
         const driver = world.ecs.get(hero, 'driver');
-        const tank = requireEntity(world.ecs, TANK, 'vehicle', 'position');
+        const tank = requireEntity(world.ecs, driver.vehicleId, 'vehicle', 'position');
         const vehicle = world.ecs.get(tank, 'vehicle');
-        if (driver.actorId !== HERO || driver.vehicleId !== TANK || !['walk', 'drive'].includes(driver.mode)) throw new Error('Invalid driver link');
+        if (driver.actorId !== HERO || !['walk', 'drive'].includes(driver.mode)) throw new Error('Invalid driver link');
         if (![actor.hp, actor.maxHp, actor.level, actor.drivingTalent, actor.footTalent, vehicle.sp, vehicle.maxSp, vehicle.ammo].every(value => Number.isSafeInteger(value) && value >= 0) || actor.hp < 1 || actor.maxHp < 1 || actor.level < 1 || vehicle.maxSp < 1 || actor.hp > actor.maxHp || vehicle.sp > vehicle.maxSp) throw new Error('Invalid actor/vehicle state');
         if (![vehicle.mainGun, vehicle.chassis, vehicle.engine, vehicle.control].every(id => typeof id === 'string' && id.length > 0) || ![vehicle.secondaryGun, vehicle.special].every(id => id === null || (typeof id === 'string' && id.length > 0))) throw new Error('Invalid vehicle loadout');
         if (vehicle.specialAmmo !== undefined && (!Number.isSafeInteger(vehicle.specialAmmo) || vehicle.specialAmmo < 0)) throw new Error('Invalid S-E ammunition');
@@ -302,6 +382,11 @@ export class GameWorld {
         const p = world.ecs.get(hero, 'position');
         const parked = world.ecs.get(tank, 'position');
         if (p.mapId !== data.map.mapId || (driver.mode === 'drive' && JSON.stringify(p) !== JSON.stringify(parked))) throw new Error('Inconsistent map/driver positions');
+        if (driver.towedVehicleId !== undefined) {
+            if (driver.vehicleId === driver.towedVehicleId || driver.towedVehicleId === GARAGE_RENTAL
+                || world.ecs.get(requireEntity(world.ecs, driver.towedVehicleId, 'vehicle', 'position'), 'position').mapId !== parked.mapId)
+                throw new Error('Invalid towing assignment');
+        }
         const position = restorePosition(p, driver.mode);
         const tankPosition = driver.mode === 'drive' ? position : restorePosition(parked, 'drive');
         if (position !== p) world.ecs.set(hero, 'position', position);
@@ -316,7 +401,42 @@ export class GameWorld {
         world.ecs.flush();
         const inventory = world.ecs.get(requireEntity(world.ecs, INVENTORY, 'inventory'), 'inventory');
         if (!Number.isSafeInteger(inventory.money) || inventory.money < 0 || !Array.isArray(inventory.items) || !inventory.items.every(item => typeof item.instanceId === 'string' && item.instanceId.length > 0 && typeof item.templateId === 'string' && item.templateId.length > 0) || new Set(inventory.items.map(item => item.instanceId)).size !== inventory.items.length) throw new Error('Invalid inventory');
-        validateEquipmentSave(actor, vehicle, inventory, data.flags);
+        for (const item of inventory.items) {
+            if (item.ownerId === undefined) continue;
+            const kind = isVehicleCargo(item.templateId) ? 'vehicle' : 'actor';
+            const owner = world.ecs.query('identity',kind).find(entity => world.ecs.get(entity,'identity').persistentId === item.ownerId);
+            if (owner === undefined) throw new Error('Invalid inventory owner');
+        }
+        validateTownLifeSave(data.townLife, inventory);
+        if ((data.townLife?.donated ?? 0) >= reliefTarget) data.flags.RELIEF_MEMORIAL = true;
+        const fleet = world.ecs.query('vehicle', 'position', 'identity');
+
+        const cannonCount = inventory.items.filter(item => item.templateId === recovered20mm).length
+            + fleet.filter(e => world.ecs.get(e, 'vehicle').secondaryGun === recovered20mm).length;
+        if (cannonCount > 1 || (data.flags.R01_20MM_REWARD && cannonCount !== 1)) throw new Error('Invalid recovered cannon ownership');
+        const instanceKeys = new Set([...inventory.items.map(item => item.instanceId), ...Object.values(inventory.equippedIds || {}),
+            ...(data.townLife?.storage || []).map(item => item.instanceId)]);
+        const memberCount=validateParty(world.ecs,maps,data.flags,instanceKeys);
+        if (fleet.length !== ids.length - 2 - memberCount) throw new Error('Invalid fleet');
+        for (const entity of fleet) {
+            const car = world.ecs.get(entity, 'vehicle'), identity = world.ecs.get(entity, 'identity');
+            if (identity.kind !== 'vehicle' || (identity.persistentId === GARAGE_RENTAL ? car.rental !== true : car.rental !== undefined))
+                throw new Error('Invalid fleet vehicle');
+            if (entity === tank) {
+                if (car.storedMounts) throw new Error('Active vehicle has stored mounts');
+                validateEquipmentSave(actor, car, inventory, data.flags, false);
+            } else {
+                const stored = car.storedMounts;
+                if (stored && (!Object.keys(stored).every(key => ['mainGun', 'secondaryGun', 'engine', 'control', 'special'].includes(key))
+                    || Object.values(stored).some(id => instanceKeys.has(id)))) throw new Error('Invalid stored mounts');
+                validateEquipmentSave(actor, car, { ...inventory, equippedIds: stored }, data.flags, false);
+                for (const id of Object.values(stored || {})) instanceKeys.add(id);
+                const parked = world.ecs.get(entity, 'position');
+                const safe = restorePosition(parked, 'drive');
+                if (safe !== parked) world.ecs.set(entity, 'position', safe);
+            }
+        }
+        world.ecs.flush();
         const { ecs: _ecs, ...state } = data;
         world.state = {...state, contentVersion: currentVersion};
         world.initializeField();

@@ -1,5 +1,6 @@
+import { activeVehicle } from '../../simulation/ecs/EntityQueries';
 import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts';
-import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import { HERO } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 
 export interface BattleCue {
@@ -11,8 +12,9 @@ export interface BattleCue {
     mainGunBroken?: boolean;
     engineStopped?: boolean;
 }
-export const cueDuration = (cue: BattleCue): number => cue.kind === 'attack' ? cue.weapon === 'main' || cue.weapon === 'special' ? 1050 : 850 : 600;
-export const cueImpact = (cue: BattleCue): number => cue.kind === 'attack' ? 300 : cue.kind === 'guard' || cue.kind === 'flee' ? 0 : 260;
+export const cueDuration = (cue: BattleCue): number => cue.kind === 'attack' ? cue.weapon === 'main' || cue.weapon === 'special' ? 1050 : 850 : cue.kind === 'splash' ? 320 : 600;
+export const cueImpact = (cue: BattleCue): number => cue.kind === 'attack' ? 300
+    : cue.kind === 'guard' || cue.kind === 'flee' || cue.kind === 'splash' ? 0 : 260;
 export const ENCOUNTER_FLASH_MS = 500;
 export const BATTLE_ENTRY_MS = 1800;
 export const BATTLE_INTRO_MS = ENCOUNTER_FLASH_MS + BATTLE_ENTRY_MS;
@@ -27,10 +29,14 @@ export class BattlePlayback {
     sp = 0;
     mode: 'walk' | 'drive' = 'drive';
     enemyHp: Record<string, number> = {};
+    partyHp: Record<string, number> = {};
+    partySp: Record<string, number> = {};
+    partyMode: Record<string, 'walk' | 'drive'> = {};
     current: BattleCue | null = null;
     elapsed = 0;
     speed = 1;
     sound = true;
+    encounterMusic?: boolean;
     reducedMotion = false;
     intro = 0;
     resultElapsed = 0;
@@ -89,7 +95,7 @@ export class BattlePlayback {
                 this.elapsed = 0; this.applied = false; this.caption = this.current.text;
                 const sound = this.current.kind === 'attack' ? this.current.weapon === 'main' || this.current.weapon === 'special' ? 'cannon' : this.current.weapon === 'personal' || this.current.weapon === 'secondary' ? 'shot' : 'enemy'
                     : this.current.kind === 'guard' ? 'guard' : this.current.kind === 'flee' ? 'escape'
-                    : this.current.kind === 'heal' || this.current.kind === 'repair' ? 'heal' : '';
+                    : this.current.kind === 'heal' || this.current.kind === 'repair' || this.current.kind === 'cleanse' ? 'heal' : '';
                 if (sound) this.sounds.push(sound);
             }
             const cue = this.current, duration = cueDuration(cue), spent = Math.min(remaining, duration - this.elapsed);
@@ -97,12 +103,15 @@ export class BattlePlayback {
             if (!this.applied && this.elapsed >= cueImpact(cue)) {
                 this.applied = true;
                 if (cue.text) this.records.push(cue.text);
-                if (cue.hp !== undefined) this.hp = cue.hp;
-                if (cue.sp !== undefined) this.sp = cue.sp;
-                if (cue.mode !== undefined) this.mode = cue.mode;
-                if (cue.targetHp !== undefined && cue.targetId !== HERO) this.enemyHp[cue.targetId] = cue.targetHp;
+                const memberId = cue.targetId in this.partyHp ? cue.targetId : cue.actorId in this.partyHp ? cue.actorId : HERO;
+                if (cue.hp !== undefined) this.partyHp[memberId] = cue.hp;
+                if (cue.sp !== undefined) this.partySp[memberId] = cue.sp;
+                if (cue.mode !== undefined) this.partyMode[memberId] = cue.mode;
+                this.hp = this.partyHp[HERO]; this.sp = this.partySp[HERO]; this.mode = this.partyMode[HERO];
+                if (cue.targetHp !== undefined && !(cue.targetId in this.partyHp)) this.enemyHp[cue.targetId] = cue.targetHp;
                 if (cue.kind === 'attack' && (!cue.miss || cue.weapon === 'main' || cue.weapon === 'special'))
                     this.sounds.push(cue.weapon === 'main' ? 'cannonImpact' : cue.weapon === 'special' ? 'impact' : cue.damage === 0 ? 'guard' : 'impact');
+                if (cue.kind === 'splash' && !cue.miss) this.sounds.push('impact');
             }
             if (this.elapsed < duration) break;
             this.current = null;
@@ -114,12 +123,31 @@ export class BattlePlayback {
         }
     }
     skip(): void { const held = this.resultElapsed; this.advance(60000); this.resultElapsed = held; this.sounds = []; }
-    takeSounds(): string[] { const values = this.sounds; this.sounds = []; return this.sound ? values : []; }
+    takeSounds(): string[] {
+        const values = this.sounds; this.sounds = [];
+        return values.filter(name => name === 'encounter' ? this.encounterMusic ?? this.sound : this.sound);
+    }
     private sync(snapshot: ReadonlyData<Snapshot>): void {
         this.mode = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.driver!.mode;
         this.hp = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.actor!.hp;
-        this.sp = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!.sp;
+        this.sp = activeVehicle(snapshot).vehicle!.sp;
+        this.partyHp[HERO] = this.hp;
+        this.partySp[HERO] = this.sp;
+        this.partyMode[HERO] = this.mode;
+        for (const id of snapshot.battle?.partyIds ?? []) {
+            if (id === HERO) continue;
+            const person = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === id)?.components;
+            if (!person?.actor || !person.driver) continue;
+            const vehicle = person.driver.vehicleId
+                ? snapshot.ecs.entities.find(e => e.components.identity?.persistentId === person.driver?.vehicleId)?.components.vehicle : undefined;
+            this.partyHp[id] = person.actor.hp;
+            this.partySp[id] = vehicle?.sp ?? 0;
+            this.partyMode[id] = vehicle ? person.driver.mode : 'walk';
+        }
         for (const e of snapshot.ecs.entities) if (e.components.battleUnit?.side === 'enemy') this.enemyHp[e.components.battleUnit.unitId] = e.components.battleUnit.hp;
     }
-    private reset(): void { this.battleId = ''; this.current = null; this.queue = []; this.sounds = []; this.intro = 0; this.resultElapsed = 0; this.elapsed = 0; this.enemyHp = {}; this.applied = false; this.caption = ''; this.records = []; }
+    private reset(): void {
+        this.battleId = ''; this.current = null; this.queue = []; this.sounds = []; this.intro = 0; this.resultElapsed = 0; this.elapsed = 0;
+        this.enemyHp = {}; this.partyHp = {}; this.partySp = {}; this.partyMode = {}; this.applied = false; this.caption = ''; this.records = [];
+    }
 }

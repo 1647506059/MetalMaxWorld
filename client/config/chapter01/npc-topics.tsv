@@ -2,3 +2,5 @@
 npc.r01.world.shazhou	eastern_goods	打听东部装备	shazhou.eastern-goods.before-home	shazhou.eastern-goods.after-home	R01_HOME
 npc.r01.world.laoshuan	vehicle	问问战车整备	laoshuan.vehicle		
 npc.r01.world.ahe	route	打听道路与营地	ahe.route		
+npc.r01.town.bar	road	问北边的路	npc.r01.town.bar.road
+npc.r01.town.bar	town	问镇上的去处	npc.r01.town.bar.town

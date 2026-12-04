@@ -1,7 +1,8 @@
 import type { MapDefinition, MapObject, TravelMode } from '../../content/definitions/MapDefinition';
 import { contains, movementBarrier, portalAt } from '../../content/definitions/MapDefinition';
-import { H07_EVENT } from '../../content/definitions/BattleDefinition';
+import { H07_EVENT, WINDLOCK_KEEPER, WINDLOCK_PATROL } from '../../content/definitions/BattleDefinition';
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
+import { collectInventoryItems } from '../InventoryOwnership';
 import type { Components, InteractionLine, LiftTravelData, Position, Snapshot } from '../contracts/Contracts';
 import { HERO, INVENTORY } from '../contracts/Contracts';
 import { RIVETJAW_COLLECTION, chapterInteractionLines, chapterLine, chapterSpeech, inspectObject, rivetjawStatus } from '../ChapterDialogue';
@@ -16,9 +17,41 @@ export const LAB_CABLE = 'chapter.r01.hazard';
 const LAB_LIFT = 'chapter.r01.collapse';
 const LAB_LIFT_RETURN = 'chapter.r01.lift_return';
 
+export function southRoadObjective(snapshot: ReadonlyData<Snapshot>): string | undefined {
+    const flags=snapshot.flags;
+    if (!flags.R01_HOME) return;
+    if (!flags.PARTY_MECHANIC) return chapterLine(flags.TIDEWORKS_PUMP_CLEAR ? 'south-road.mechanic-return'
+        : flags.TIDEWORKS_MECHANIC_MET ? 'south-road.mechanic-clear' : 'south-road.mechanic');
+    if (!flags.PARTY_FIGHTER) return chapterLine('south-road.fighter');
+    const cleared = snapshot.mapChanges.r03_windlock?.resolvedIds;
+    if (!cleared?.includes(WINDLOCK_PATROL)) return chapterLine('south-road.clear-track');
+    return chapterLine(cleared.includes(WINDLOCK_KEEPER) ? 'south-road.keeper-cleared' : 'south-road.keeper-ready');
+}
+
+export function settleSouthRoadBattle(state: GameState): string | undefined {
+    const battle=state.battle;
+    if (battle?.outcome !== 'victory') return;
+    if (battle.sourceObjectId === WINDLOCK_PATROL) {
+        state.flags.WINDLOCK_PATROL_CLEAR = true;
+        return chapterLine('south-road.keeper-ready');
+    }
+    if (battle.sourceObjectId === WINDLOCK_KEEPER) {
+        state.flags.WINDLOCK_KEEPER_CLEAR = true;
+        return chapterLine('south-road.keeper-cleared');
+    }
+    if (battle.sourceObjectId==='enemy.r02.scrap' && !state.flags.TIDEWORKS_PUMP_CLEAR) {
+        state.flags.TIDEWORKS_PUMP_CLEAR=true;
+        return chapterLine('south-road.pump-cleared');
+    }
+}
+
 export function chapterObjective(snapshot: ReadonlyData<Snapshot>): string {
     const f = snapshot.flags;
     const driving = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)?.components.driver?.mode === 'drive';
+    if (['r02_tideworks','r03_windlock'].includes(snapshot.map.mapId)) {
+        const objective=southRoadObjective(snapshot);
+        if (objective) return objective;
+    }
     const bounty = rivetjawStatus(snapshot);
     if (bounty !== 'before-home') {
         if (bounty === 'claimed') return chapterLine('bounty.objective.claimed');
@@ -45,11 +78,15 @@ export function chapterObjective(snapshot: ReadonlyData<Snapshot>): string {
     return '沿路向东，到锈河镇的父亲修理铺报平安';
 }
 
-function giveItems(ecs: World<Components>, source: string, items: readonly string[]): void {
-    const entity = requireEntity(ecs, INVENTORY, 'inventory'), inventory = ecs.get(entity, 'inventory');
-    items.forEach((templateId, i) => inventory.items.push({ instanceId: source + '.' + i, templateId }));
-    ecs.set(entity, 'inventory', inventory);
+function giveItems(ecs: World<Components>, source: string, items: readonly string[]): boolean {
+    const entity = requireEntity(ecs,INVENTORY,'inventory'), inventory = ecs.get(entity,'inventory');
+    const vehicleId = ecs.get(requireEntity(ecs,HERO,'driver'),'driver').vehicleId;
+    const collected=collectInventoryItems(inventory.items,source,items,vehicleId);
+    if (!collected) return false;
+    inventory.items=collected;
+    ecs.set(entity,'inventory',inventory);
     ecs.flush();
+    return true;
 }
 
 export function recordCollectedPickup(state: Pick<GameState, 'flags' | 'mapChanges'>, mapId: string, object: MapObject): void {
@@ -61,6 +98,11 @@ export function recordCollectedPickup(state: Pick<GameState, 'flags' | 'mapChang
 /** Both walking over an event and pressing interact resolve the same one-shot operation. */
 export function interactChapter(ecs: World<Components>, state: GameState, map: MapDefinition,
     object: MapObject, mode: TravelMode, moveTo: (point: Position) => void, emit: Emit, approach?: Position): boolean {
+    if (object.id === 'landmark.r01.relief_memorial') {
+        const text = state.flags.RELIEF_MEMORIAL ? object.text || object.label : '墙上还留着一块空地。';
+        emit('Interaction', { id: object.id, text }, inspectObject(map.id, object, text));
+        return true;
+    }
     if (object.id === 'story.r01.townsperson') {
         const speaker = 'npc.r01.world.recycler';
         if (!state.flags.R01_FATHER_NEWS) {
@@ -98,7 +140,7 @@ export function interactChapter(ecs: World<Components>, state: GameState, map: M
             const target = object.teleportSpawnId && map.spawns[object.teleportSpawnId];
             const lowerExit = map.spawns.lift_lower_exit;
             const atLowerEntrance = !down && upperOpen && lowerExit && from.x === lowerExit.x && from.y === lowerExit.y;
-            if (!contains(object, from) && !atLowerEntrance) say(down ? '站到升降台门口，再按 E 返回下层。' : '走进升降台再搭乘。');
+            if (!down && !contains(object, from) && !atLowerEntrance) say('走进升降台再搭乘。');
             else if (!target || contains(object, target) || portalAt(map, target) || movementBarrier(map, target, 'walk', state.flags))
                 say('升降台暂时无法到站。');
             else {
@@ -145,12 +187,13 @@ export function interactChapter(ecs: World<Components>, state: GameState, map: M
         else startBattle(ecs, state, object.encounterTableId!, 'visible', FIRST_BOSS, object.backgroundKey!, emit);
         return true;
     }
-    if (object.flag) state.flags[object.flag] = true;
     const items = chapterProgress.grants[object.id] || object.grantItems;
-    if (items) {
-        giveItems(ecs, object.id, items);
-        recordCollectedPickup(state, map.id, object);
+    if (items && !giveItems(ecs,object.id,items)) {
+        say('对应库存没有空位，物资留在原处。');
+        return true;
     }
+    if (object.flag) state.flags[object.flag] = true;
+    if (items) recordCollectedPickup(state,map.id,object);
     if (object.teleportSpawnId) moveTo({ ...map.spawns[object.teleportSpawnId], mapId: map.id });
     const text = (object.text || object.label) + repairNote;
     emit(object.flag || object.teleportSpawnId ? 'Story' : 'Interaction', { id: object.id, text }, inspectObject(map.id, object, text));

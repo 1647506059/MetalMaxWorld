@@ -2,8 +2,8 @@
   "contentVersion": "r01.fc.1",
   "authoritative": "Town TMJ + TSJ + atlas PNG; TMX/TSX are generated compatibility outputs",
   "sha256": {
-    "Town_RustRiver.tmj": "1602954d9df045c7a9da0c78822a1c21f9454964410d7d6fdf6d34111bfa4d76",
-    "r01_town.rooms.json": "f28bed0d00040146283f854ba132d8510e239ca1a53c4b98dc9c6924798b77db",
+    "Town_RustRiver.tmj": "5d046f637ce0cbe2677719296ab5ba449391de45546468278ea5a941ef27fb6e",
+    "r01_town.rooms.json": "c3fc879b1dd33e09edf2afced3b7aa08456c1b962c606dba29176f26a4fba56f",
     "wasteland_r01_field.tsj": "31e65bb22f20531dd6168e2f3c9ae132afc8140bae1e51e4cbf674c055eb2cf9",
     "wasteland_r01_field.png": "762c0860fa0028838c4739cc747f41d7d61c78ae3967e59d436fdae50eece9f9"
   }

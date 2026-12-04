@@ -1,0 +1,3 @@
+role	id	flag	maxHp	drivingTalent	footTalent	levelBehind
+mechanic	actor.companion.mechanic	PARTY_MECHANIC	62	2	0	1
+fighter	actor.companion.fighter	PARTY_FIGHTER	88	0	4	1

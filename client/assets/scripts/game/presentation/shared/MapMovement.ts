@@ -1,4 +1,5 @@
-import { HERO, TANK } from '../../simulation/contracts/Contracts';
+import { activeVehicle } from '../../simulation/ecs/EntityQueries';
+import { HERO } from '../../simulation/contracts/Contracts';
 import type { DomainEvent, Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { MAP_MOVE_REPEAT_SECONDS, MAP_TILE_SIZE } from './MapScale';
@@ -62,7 +63,7 @@ export class MapMovement {
     readonly tank = new MapMotion();
     observe(snapshot: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]>, now: number): void {
         const hero = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
-        const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
+        const tank = activeVehicle(snapshot);
         const heroPoint = {mapId:hero.position!.mapId,...continuousPoint(hero.position!)};
         const tankPoint = {mapId:tank.position!.mapId,...continuousPoint(tank.position!)};
         const snap = !!snapshot.battle || events.some(e => ['PositionAdvanced', 'TravelModeChanged', 'BattleFinished', 'TransitionCommitted'].includes(e.type));
@@ -75,8 +76,9 @@ export class MapMovement {
 
 /** Pixel-aligned camera coordinates keep source pixels sharp during scrolling. */
 export function mapCamera(point: Readonly<{x:number;y:number}>, view: {originX:number;originY:number;width:number;height:number},
-    cols: number, rows: number, pixelsPerTile = MAP_TILE_SIZE): {x:number;y:number} {
+    cols: number, rows: number, pixelsPerTile = MAP_TILE_SIZE, focusInterior = false): {x:number;y:number} {
     const align = (position: number, origin: number, cells: number, visible: number): number => {
+        if (focusInterior) return Math.round((position + .5 - visible / 2) * pixelsPerTile) / pixelsPerTile;
         if (visible > cells) return Math.round((origin + (cells - visible) / 2) * pixelsPerTile) / pixelsPerTile;
         const anchor = Math.round(position * pixelsPerTile) - Math.round(visible * pixelsPerTile / 2);
         const last = Math.floor((origin + cells - visible) * pixelsPerTile);

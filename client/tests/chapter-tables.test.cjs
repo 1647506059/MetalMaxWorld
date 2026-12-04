@@ -5,6 +5,8 @@ const { build } = require('../tools/export-v1-content.cjs');
 const { buildChapterTables } = require('../tools/export-chapter-tables.cjs');
 const { chapterTableReader } = require('../tools/read-chapter-table.cjs');
 const { compileChapterItemTables } = require('../tools/chapter-item-tables.cjs');
+const { compileTownServices } = require('../tools/chapter-town-tables.cjs');
+const { compileGarageVehicles } = require('../tools/chapter-workshop-tables.cjs');
 const { discardObsoleteChapterSaves } = require('../.logic-build/application/FirstChapterSave');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { SAVE_SCHEMA_VERSION } = require('../.logic-build/simulation/contracts/Contracts');
@@ -30,6 +32,45 @@ test('invalid cross-table item references report the source row', () => {
     }
     readTable.lineNumber = reader.lineNumber;
     assert.throws(() => compileChapterItemTables({ readTable }), /shops\.tsv:\d+: unknown or untradeable item item\.missing/);
+});
+
+test('town service tables reject nonexistent counters and invalid prize items', () => {
+    const reader = chapterTableReader(path.resolve(__dirname, '../config/chapter01'));
+    const { maps } = build();
+    const { items } = buildChapterTables(maps);
+    function rowsWith(service, edits) {
+        const readTable = (filename, columns) => {
+            const rows = reader(filename, columns);
+            Object.assign(rows.find(row => row.service === service), edits);
+            return rows;
+        };
+        readTable.lineNumber = reader.lineNumber;
+        return readTable;
+    }
+    assert.throws(() => compileTownServices({ readTable: rowsWith('storage', { objectId: 'facility.missing' }), maps, items }),
+        /town-services\.tsv:\d+: unknown facility/);
+    assert.throws(() => compileTownServices({ readTable: rowsWith('vending', { prizeItemId: 'item.scrap' }), maps, items }),
+        /town-services\.tsv:\d+: prizeItemId must reference a personal consumable/);
+});
+
+test('garage vehicles must leave room for at least one armor plate', () => {
+    const { maps } = build();
+    const { items, progress } = buildChapterTables(maps);
+    const reader = chapterTableReader(path.resolve(__dirname, '../config/chapter01'));
+    const equipped = progress.startingLoadout.vehicle;
+    const parts = items.vehicleEquipment;
+    const part = id => parts.find(entry => entry.id === id);
+    const exactCapacity = part(equipped.chassis).kg + part(equipped.control).kg +
+        part(equipped.mainGun).kg + part(progress.garageVehicles.purchase.engine).kg;
+    part(progress.garageVehicles.purchase.engine).capacity = exactCapacity;
+    const readTable = (name, columns) => {
+        const rows = reader(name, columns);
+        rows.find(row => row.action === 'purchase').sp = '0';
+        return rows;
+    };
+    readTable.lineNumber = reader.lineNumber;
+    assert.throws(() => compileGarageVehicles({ readTable, items, startingLoadout: progress.startingLoadout }),
+        /garage-vehicles\.tsv:\d+: garage vehicle exceeds armor, ammunition or engine capacity/);
 });
 
 test('a new chapter clears obsolete save slots, and current saves can still be restored', () => {

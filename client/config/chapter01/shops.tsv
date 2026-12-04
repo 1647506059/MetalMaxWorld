@@ -1,19 +1,34 @@
-shopId	offerId	operation	itemId	label	detail	price	limit	priceStep	wearPerUnit	stock	stockKey	unlockFlag	sellKinds
+shopId	offerId	operation	itemId	label	detail	price	limit	priceStep	wearPerUnit	stock	stockKey	unlockFlag	sellKinds	scope
 facility.r01.equipment	buy:item.r01.carbine	buy	item.r01.carbine			70
+facility.r01.equipment	buy:item.r01.cluster_blaster	buy	item.r01.cluster_blaster		攻击同类敌群	112						R01_HOME
 facility.r01.equipment	buy:item.r01.vest	buy	item.r01.vest			50
 facility.r01.equipment	sell	sell											personalEquipment
 facility.r01.tools	buy:item.heal	buy	item.heal			20
-facility.r01.tools	buy:item.repair	buy	item.repair			40
-facility.r01.tools	buy:item.shells	buy	item.shells			24
-facility.r01.tools	sell	sell											personalItem|vehicleSupply
+facility.r01.tools	buy:item.r01.buffer_gel	buy	item.r01.buffer_gel			16
+facility.r01.tools	buy:item.repair	buy	item.repair			40								other
+facility.r01.vehicle	buy:item.repair	buy	item.repair			40								rust-river
+facility.r01.tools	buy:item.shells	buy	item.shells			24								other
+facility.r01.tools	sell	sell											personalItem|vehicleSupply	other
+facility.r01.tools	sell	sell											personalItem	rust-river
 facility.r01.vehicle	armor	armor		补装甲		1	20
 facility.r01.vehicle	ammo	ammo		装填主炮		4	4
+facility.r01.vehicle	shell:fragment	specialShell	shell.fragment			16	1					R01_HOME
+facility.r01.vehicle	shell:disruptor	specialShell	shell.disruptor			22	1					R01_HOME
+facility.r01.vehicle	shell:drowse	specialShell	shell.drowse			27	1					R01_HOME
+facility.r01.vehicle	shell:bore	specialShell	shell.bore			32	1					R01_HOME
+facility.r01.vehicle	special-ammo	specialAmmo		装填S-E		12	1					R01_HOME
 facility.r01.vehicle	upgrade	upgrade		强化底盘		100	2	60
-facility.r01.vehicle	buy:item.r01.long_cannon	buy	item.r01.long_cannon			220
-facility.r01.vehicle	buy:part.r01.cargo_engine	buy	part.r01.cargo_engine			180
+facility.r01.vehicle	buy:item.r01.long_cannon	buy	item.r01.long_cannon			220								other
+facility.r01.vehicle-equipment	buy:item.r01.long_cannon	buy	item.r01.long_cannon			220
+facility.r01.vehicle	buy:part.r01.cargo_engine	buy	part.r01.cargo_engine			180								other
+facility.r01.vehicle-equipment	buy:part.r01.cargo_engine	buy	part.r01.cargo_engine			180
 facility.r01.vehicle	buy:item.shells	buy	item.shells			24
+facility.r01.vehicle-equipment	buy:item.r01.impulse_bay	buy	item.r01.impulse_bay			250						R01_HOME
+facility.r01.vehicle	buy:item.r01.impulse_bay	buy	item.r01.impulse_bay			250						R01_HOME		other
+facility.r01.vehicle	buy:item.r01.armor_rinse	buy	item.r01.armor_rinse			22
 facility.r01.vehicle	repair	repair		维修主炮与发动机	维修车损，保留装甲与弹药。	1			2
-facility.r01.vehicle	sell	sell											vehicleEquipment
+facility.r01.vehicle	sell	sell											vehicleEquipment	other
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment
 facility.r01.father	repair	repair		维修主炮与发动机	维修车损，保留装甲与弹药。家中免工费。	0
 facility.r01.father	tow	tow		拖车回修理铺	从停车地点拖回，修复后可以再次出发	0
 npc.r01.merchant.shazhou	camp:item.r01.emergency_pack	buy	item.heal			40				8	item.r01.emergency_pack
@@ -22,3 +37,9 @@ npc.r01.merchant.shazhou	camp:item.r02.short_rifle	buy	item.r02.short_rifle			90
 npc.r01.merchant.shazhou	camp:item.r02.dust_coat	buy	item.r02.dust_coat			700				1	item.r02.dust_coat	R01_HOME
 npc.r01.merchant.shazhou	camp:part.r02.aux_control	buy	part.r02.aux_control			1400				1	part.r02.aux_control	R01_HOME
 npc.r01.merchant.shazhou	sell	sell											personalEquipment|vehicleEquipment|personalItem|vehicleSupply
+facility.r01.vehicle	sell	sell											vehicleSupply	rust-river
+facility.r01.equipment	buy:item.r01.work_helmet	buy	item.r01.work_helmet			36
+facility.r01.equipment	buy:item.r01.work_gloves	buy	item.r01.work_gloves			32
+facility.r01.equipment	buy:item.r01.rubber_boots	buy	item.r01.rubber_boots			40
+facility.r01.equipment	buy:item.r01.impact_pad	buy	item.r01.impact_pad			50
+facility.r01.tools	buy:item.r01.salvage_probe	buy	item.r01.salvage_probe		探测野外未调查的物资。	64						R01_HOME

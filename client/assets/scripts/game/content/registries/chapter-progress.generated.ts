@@ -44,7 +44,8 @@ export const chapterProgressData: ChapterProgressData = {
     ],
     "chapter.r01.evidence": [
       "item.experiment_tag",
-      "item.transport_mark"
+      "item.transport_mark",
+      "item.r01.route_recorder"
     ],
     "field.salvage": [
       "item.scrap",
@@ -102,5 +103,239 @@ export const chapterProgressData: ChapterProgressData = {
       "templateId": null,
       "until": 1
     }
-  ]
+  ],
+  "partyMembers": {
+    "mechanic": {
+      "id": "actor.companion.mechanic",
+      "flag": "PARTY_MECHANIC",
+      "maxHp": 62,
+      "drivingTalent": 2,
+      "footTalent": 0,
+      "levelBehind": 1
+    },
+    "fighter": {
+      "id": "actor.companion.fighter",
+      "flag": "PARTY_FIGHTER",
+      "maxHp": 88,
+      "drivingTalent": 0,
+      "footTalent": 4,
+      "levelBehind": 1
+    }
+  },
+  "workshopServices": {
+    "purchase": {
+      "price": 280
+    },
+    "rent": {
+      "price": 0
+    },
+    "return": {
+      "price": 0
+    },
+    "engine": {
+      "price": 160
+    },
+    "shellRack": {
+      "price": 120
+    },
+    "mount": {
+      "price": 90
+    }
+  },
+  "garageStock": [
+    {
+      "id": "vehicle.workshop.reed",
+      "name": "苇铃",
+      "unlockFlag": "R01_HOME",
+      "detail": "轻量侦察车 · 松原工坊回收型",
+      "price": 220,
+      "vehicle": {
+        "name": "苇铃",
+        "sp": 38,
+        "maxSp": 72,
+        "ammo": 14,
+        "chassis": "part.r01.reed_chassis",
+        "engine": "part.first_engine",
+        "control": "part.first_control",
+        "mainGun": "item.first_main_gun",
+        "secondaryGun": null,
+        "special": null,
+        "partDamage": {},
+        "mountSlots": [
+          "secondaryGun"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.sluice",
+      "name": "堰巡",
+      "unlockFlag": "TIDEWORKS_PUMP_CLEAR",
+      "detail": "堤防抢险车 · 标配近距离副炮",
+      "price": 360,
+      "vehicle": {
+        "name": "堰巡",
+        "sp": 75,
+        "maxSp": 123,
+        "ammo": 14,
+        "chassis": "part.r01.works_chassis",
+        "engine": "part.r01.cargo_engine",
+        "control": "part.r02.aux_control",
+        "mainGun": "item.first_main_gun",
+        "secondaryGun": "item.machine_gun",
+        "special": null,
+        "partDamage": {},
+        "mountSlots": [
+          "secondaryGun"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.wayfarer",
+      "name": "过隘",
+      "unlockFlag": "PARTY_MECHANIC",
+      "detail": "长途护送车 · 预留较多装甲",
+      "price": 420,
+      "vehicle": {
+        "name": "过隘",
+        "sp": 81,
+        "maxSp": 117,
+        "ammo": 9,
+        "chassis": "part.r01.works_chassis",
+        "engine": "part.r01.cargo_engine",
+        "control": "part.first_control",
+        "mainGun": "item.r01.long_cannon",
+        "secondaryGun": null,
+        "special": null,
+        "partDamage": {},
+        "mountSlots": [
+          "secondaryGun"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.sandfin",
+      "name": "沙鳍",
+      "unlockFlag": "PARTY_FIGHTER",
+      "detail": "鸣沙快速护路车 · 轻车重火力",
+      "price": 480,
+      "vehicle": {
+        "name": "沙鳍",
+        "sp": 55,
+        "maxSp": 72,
+        "ammo": 10,
+        "chassis": "part.r01.reed_chassis",
+        "engine": "part.first_engine",
+        "control": "part.r02.aux_control",
+        "mainGun": "item.r01.long_cannon",
+        "secondaryGun": "item.machine_gun",
+        "special": null,
+        "partDamage": {},
+        "mountSlots": [
+          "secondaryGun"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.railskate",
+      "name": "轨燕",
+      "unlockFlag": "WINDLOCK_PATROL_CLEAR",
+      "detail": "线检机车改装 · 预装特殊投射舱",
+      "price": 550,
+      "vehicle": {
+        "name": "轨燕",
+        "sp": 82,
+        "maxSp": 106,
+        "ammo": 15,
+        "chassis": "part.r01.freight_chassis",
+        "engine": "part.r01.cargo_engine",
+        "control": "part.first_control",
+        "mainGun": "item.first_main_gun",
+        "secondaryGun": null,
+        "special": "item.r01.impulse_bay",
+        "partDamage": {},
+        "mountSlots": [
+          "secondaryGun",
+          "special"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.stonework",
+      "name": "砧原",
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "detail": "重装工程车 · 高防护与双武器座",
+      "price": 700,
+      "vehicle": {
+        "name": "砧原",
+        "sp": 80,
+        "maxSp": 83,
+        "ammo": 12,
+        "chassis": "part.r01.freight_chassis",
+        "engine": "part.r01.cargo_engine",
+        "control": "part.r02.aux_control",
+        "mainGun": "item.r01.long_cannon",
+        "secondaryGun": "item.machine_gun",
+        "special": "item.r01.impulse_bay",
+        "partDamage": {},
+        "mountSlots": [
+          "secondaryGun",
+          "special"
+        ]
+      }
+    }
+  ],
+  "garageVehicles": {
+    "purchase": {
+      "name": "巡路车",
+      "engine": "part.r01.cargo_engine",
+      "secondaryGun": null,
+      "sp": 65,
+      "ammo": 8
+    },
+    "rent": {
+      "name": "工坊备车",
+      "engine": "part.r01.cargo_engine",
+      "secondaryGun": "item.machine_gun",
+      "sp": 45,
+      "ammo": 5
+    }
+  },
+  "townServices": {
+    "storage": {
+      "mapId": "r01_town_room_tools",
+      "objectId": "facility.r01.tools",
+      "limit": 32
+    },
+    "drink": {
+      "mapId": "r01_town_room_home-2",
+      "objectId": "facility.r01.bar",
+      "price": 6
+    },
+    "buyFurniture": {
+      "mapId": "r01_town_room_father",
+      "objectId": "facility.r01.father",
+      "requiresFlag": "R01_HOME",
+      "price": 60
+    },
+    "donate": {
+      "mapId": "r01_town_room_guild",
+      "objectId": "facility.r01.guild",
+      "price": 30,
+      "limit": 90
+    },
+    "vending": {
+      "mapId": "r01_town_room_tools",
+      "objectId": "facility.r01.tools",
+      "price": 18,
+      "itemId": "item.heal",
+      "prizeItemId": "item.r01.buffer_gel",
+      "prizeChancePercent": 20,
+      "fullBagRefund": 8
+    },
+    "retire": {
+      "mapId": "r01_town_room_father",
+      "objectId": "facility.r01.father",
+      "requiresFlag": "R01_HOME"
+    }
+  }
 };

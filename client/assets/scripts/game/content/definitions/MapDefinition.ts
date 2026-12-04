@@ -19,7 +19,9 @@ export interface Portal extends Point {
     blockedText?: string;
 }
 export interface MapObject extends Bounds {
-    fieldAction?: 'rest' | 'salvage' | 'foot-cache' | 'camp-talk' | 'sign';
+    recruitment?: 'mechanic' | 'fighter';
+    recoveryPoint?: true;
+    fieldAction?: 'rest' | 'salvage' | 'foot-cache' | 'camp-talk' | 'sign' | 'breach' | 'disable-cannon';
     id: string;
     kind: 'story' | 'facility' | 'visible-enemy' | 'direction' | 'landmark';
     label: string;
@@ -47,6 +49,14 @@ export interface EncounterZone extends Bounds {
     enabled: boolean;
     unlockFlag?: string;
 }
+export interface FieldCannonZone extends Bounds {
+    id: string;
+    label: string;
+    text: string;
+    disabledFlag: string;
+    damage: number;
+}
+
 export interface MapDefinition {
     id: string;
     /** Authored streaming grid size. Only maps declared here open a chunk window. */
@@ -65,6 +75,8 @@ export interface MapDefinition {
     originY?: number;
     vehicleFootprint?: number;
     safeZones?: SafeZone[];
+    cannonZones?: FieldCannonZone[];
+    evacuation?: { targetMapId: string; targetSpawnId: string; requiresFlag?: string };
     encounterRules?: { minSteps: number; maxSteps?: number; chance: number; graceSteps: number };
     walk: number[];
     drive: number[];
@@ -83,6 +95,32 @@ export function isEncounterSafe(map: MapDefinition, p: Point): boolean {
 }
 export function contains(bounds: Bounds, p: Point): boolean {
     return p.x >= bounds.x && p.y >= bounds.y && p.x < bounds.x + bounds.width && p.y < bounds.y + bounds.height;
+}
+type InteractionBounds = Bounds & Pick<MapObject, 'fieldAction' | 'resident'>;
+
+/** A staffed counter has separate positions for the customer and the resident. */
+export function residentPosition(object: Point & Pick<MapObject, 'fieldAction' | 'resident'>): Point | undefined {
+    return object.resident ?? (object.fieldAction === 'camp-talk' ? {x:object.x,y:object.y} : undefined);
+}
+
+export function interactionInReach(object: InteractionBounds, p: Point, footprint = 1): boolean {
+    if (p.x >= object.x-1 && p.x < object.x+object.width+1 && p.y >= object.y-1 && p.y < object.y+object.height+1) return true;
+    const resident = residentPosition(object);
+    if (!resident) return false;
+    const dx = Math.max(p.x-resident.x,resident.x-(p.x+footprint-1),0);
+    const dy = Math.max(p.y-resident.y,resident.y-(p.y+footprint-1),0);
+    return dx+dy === 1;
+}
+
+export function residentBlocks(map: MapDefinition, p: Point, size: number, flags: Readonly<Record<string,boolean>> = {}): boolean {
+    const occupied = {...p,width:size,height:size};
+    return map.objects?.some(object => {
+        const resident = residentPosition(object);
+        const joined=object.recruitment==='mechanic' ? flags.PARTY_MECHANIC : object.recruitment==='fighter' && flags.PARTY_FIGHTER;
+        return !!resident && !joined && (!object.unlockFlag || flags[object.unlockFlag]) &&
+            contains(occupied,resident) &&
+            !map.concealedAreas?.some(area => !flags[area.requiresFlag] && contains(area,resident));
+    }) ?? false;
 }
 export function portalAt(map: MapDefinition, point: Point): Portal | undefined {
     return map.portals.find(portal => (portal.x === point.x && portal.y === point.y) || (portal.trigger && contains(portal.trigger,point)));
@@ -122,6 +160,7 @@ export function movementBarrier(map:MapDefinition, p:Point, mode:TravelMode, fla
     if (gate) return {kind:'entry', text:gate.text};
     if (portal && ((portal.requiresFlag && !flags[portal.requiresFlag]) || (portal.requiresMode && portal.requiresMode !== mode)))
         return {kind:'entry', text:portal.blockedText || '入口还未开放，请先完成当前目标。'};
+    if (residentBlocks(map,p,size,flags)) return {kind:'terrain',text:'前面有人。按 E 交谈。'};
     if (passable(map,p,mode,collision)) return;
     if (mode === 'drive' && passable(map,p,'walk',collision)) {
         const index = (p.y-(map.originY || 0))*map.width+p.x-(map.originX || 0);

@@ -31,3 +31,4 @@ clue.r01.rivetjaw.route	npc.r01.world.west_resident	npc.r01.world.west_resident.
 clue.r01.rivetjaw.collection	npc.r01.world.south_resident	npc.r01.world.south_resident.clue	ask-bounty
 clue.r01.rivetjaw.location	npc.r01.world.ferryman	npc.r01.world.ferryman.clue	ask-bounty
 clue.r01.rivetjaw.location	npc.r01.world.oasis_resident	npc.r01.world.oasis_resident.clue	ask-bounty
+clue.r01.rivetjaw.tracks	npc.r01.town.bar	npc.r01.town.bar.clue	ask-bounty

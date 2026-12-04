@@ -511,7 +511,7 @@ def rust_rooms():
             descriptor['vehicleEntry'] = True
         return descriptor
 
-    return [
+    rooms = [
         room('equipment', '人物装备店', 761, (
             'A------Z',
             '|ggg..d!',
@@ -521,7 +521,7 @@ def rust_rooms():
             '|f.....!',
             'l^^.^^^r',
         ), (7, 12), 3, (3, 4), (3, 2)),
-        room('tools', '商品工具店', 759, (
+        room('tools', '人物道具店', 759, (
             'A-----Z',
             '|uu.cp!',
             '|...#.!',
@@ -531,7 +531,7 @@ def rust_rooms():
             '|.....!',
             'l^^^.^r',
         ), (17, 10), 4, (4, 5), (4, 3), material='adobe'),
-        room('guild', '赏金猎人公会', 760, (
+        room('guild', '赏金猎人中心', 760, (
             'A--------Z',
             '|..u.p...!',
             '|......n.!',
@@ -557,7 +557,7 @@ def rust_rooms():
             '|pm.z..zc!',
             '|...VV.s.!',
             '|...VV...!',
-            '|u..vv.t.!',
+            '|u..vv...!',
             '|...VV...!',
             '|..vvvv..!',
             'l^^^vv^^^r',
@@ -569,14 +569,27 @@ def rust_rooms():
             '|o.f.!',
             'l^^^.r',
         ), (6, 26), 4, material='timber'),
-        room('home-2', '东岸住家', 762, (
+        room('home-2', '东岸酒吧', 762, (
             'A----Z',
-            '|u.wb!',
-            '|..oB!',
+            '|u..p!',
+            '|..mm!',
             '|....!',
             'l^.^^r',
-        ), (32, 6), 2, material='adobe'),
+        ), (32, 6), 2, (2, 3), (2, 1), material='adobe'),
     ]
+    rooms_by_key = {plan['key']: plan for plan in rooms}
+    rooms_by_key['vehicle']['objects'][0]['label'] = '战车道具柜台'
+    rooms_by_key['vehicle']['objects'].append({
+        'id': 'facility.r01.vehicle-equipment', 'kind': 'facility', 'label': '战车装备柜台',
+        'text': '主炮和发动机都在右边这柜。换大件之前，先算算还剩多少载重。',
+        'x': 8, 'y': 4, 'width': 1, 'height': 1, 'resident': {'x': 8, 'y': 2},
+    })
+    rooms_by_key['guild']['objects'].append({
+        'id': 'notice.r01.rivetjaw', 'kind': 'landmark', 'label': '通缉海报',
+        'x': 7, 'y': 2, 'width': 1, 'height': 1,
+    })
+    rooms_by_key['home-2']['objects'][0]['id'] = 'facility.r01.bar'
+    return rooms
 
 
 def rebuild_rust_rooms(source, rooms):
@@ -606,16 +619,16 @@ def rebuild_rust_rooms(source, rooms):
                 if 692 <= cells['Ground'][i] <= 695:
                     cells['Ground'][i] = 796
 
-    def facade(left, bottom, size, first, door_x=None):
+    def facade(left, bottom, size, first, door_x=None, garage=False):
         for dy in range(3):
             for dx in range(size):
                 i = index(left + dx, bottom - 2 + dy)
                 slot = 0 if dx == 0 else 2 if dx == size - 1 else 1
                 cells['Structures'][i] = first + dy * 3 + slot
         if door_x is not None:
-            cells['Structures'][index(door_x, bottom)] = first + 9
-            if first == 817:
-                cells['Structures'][index(door_x + 1, bottom)] = first + 10
+            cells['Structures'][index(door_x, bottom)] = 826 if garage else first + 9
+            if garage:
+                cells['Structures'][index(door_x + 1, bottom)] = 827
 
     for i, gid in enumerate(cells['Structures']):
         if 414 <= gid <= 543:
@@ -643,9 +656,8 @@ def rebuild_rust_rooms(source, rooms):
     facade(4, doors['equipment']['y'], 8, 797, doors['equipment']['x'])
     facade(13, doors['tools']['y'], 7, 807, doors['tools']['x'])
     facade(24, doors['guild']['y'], 10, 807, doors['guild']['x'])
-    facade(3, doors['father']['y'], 4, 797)
-    facade(7, doors['father']['y'], 6, 817, doors['father']['x'])
-    facade(25, doors['vehicle']['y'], 10, 817, doors['vehicle']['x'])
+    facade(3, doors['father']['y'], 10, 797, doors['father']['x'], garage=True)
+    facade(25, doors['vehicle']['y'], 10, 807, doors['vehicle']['x'], garage=True)
     facade(2, doors['home-1']['y'], 6, 797, doors['home-1']['x'])
     facade(29, doors['home-2']['y'], 7, 807, doors['home-2']['x'])
     facade(3, 4, 3, 797)
@@ -655,6 +667,7 @@ def rebuild_rust_rooms(source, rooms):
     cells['Decor'][index(6, 12)] = RUST_ROOM_MODULES['e']
     cells['Decor'][index(16, 10)] = RUST_ROOM_MODULES['h']
     cells['Decor'][index(31, 12)] = RUST_ROOM_MODULES['n']
+    cells['Decor'][index(31, 6)] = RUST_ROOM_MODULES['q']
 
     for yard in ((5, 2, 5, 4), (13, 2, 8, 2), (24, 2, 15, 3),
                  (36, 4, 3, 10), (34, 7, 5, 10), (2, 5, 2, 9), (1, 17, 2, 6)):

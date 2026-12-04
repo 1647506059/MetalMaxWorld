@@ -60,22 +60,22 @@ export class World<C extends object> {
         return !!present && keys.every(key => present.has(componentKey(key)));
     }
     query(...keys: Array<keyof C>): Entity[] {
-        if (!keys.length) return [...this.entities.keys()].sort((a, b) => a - b);
+        if (!keys.length) return Array.from(this.entities.keys()).sort((a, b) => a - b);
         let candidates: Map<Entity, C[keyof C]> | undefined;
         for (const key of keys) {
             const column = this.columns.get(componentKey(key));
             if (!column?.size) return [];
             if (!candidates || column.size < candidates.size) candidates = column;
         }
-        return [...candidates!.keys()].filter(entity => this.has(entity, ...keys)).sort((a, b) => a - b);
+        return Array.from(candidates!.keys()).filter(entity => this.has(entity, ...keys)).sort((a, b) => a - b);
     }
     snapshot(): { nextEntity: number; entities: EntityData<C>[] } {
         if (this.deferred.length) throw new Error('Flush ECS before snapshot');
         return {
             nextEntity: this.nextEntity,
-            entities: [...this.entities].map(([entity, keys]) => ({
+            entities: Array.from(this.entities, ([entity, keys]) => ({
                 entity,
-                components: copy(Object.fromEntries([...keys].map(key => [key, this.columns.get(key)!.get(entity)]))) as Partial<C>,
+                components: copy(Object.fromEntries(Array.from(keys, key => [key, this.columns.get(key)!.get(entity)]))) as Partial<C>,
             })),
         };
     }

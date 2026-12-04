@@ -117,7 +117,7 @@ export class WorldGrid {
         integer(size, 'size'); integer(tileSize, 'tileSize');
         if (size < 1 || tileSize < 1) throw new Error('Invalid grid dimensions');
     }
-    keys(): string[] { return [...this.chunks.keys()]; }
+    keys(): string[] { return Array.from(this.chunks.keys()); }
     get(key: string): WorldChunk | undefined { return this.chunks.get(key); }
     install(chunk: WorldChunk): void {
         integer(chunk.chunkX, 'chunkX'); integer(chunk.chunkY, 'chunkY');
@@ -164,7 +164,7 @@ export class ChunkWindow {
     constructor(readonly grid: WorldGrid, private readonly load: (key: string) => Promise<WorldChunk>) {}
     async reconcile(keys: readonly string[]): Promise<{ stale: boolean; failures: string[] }> {
         const epoch = ++this.epoch, wanted = new Set(keys), failures: string[] = [];
-        const results = await Promise.all([...wanted].map(async key => {
+        const results = await Promise.all(Array.from(wanted, async key => {
             if (this.grid.get(key)) return { key, chunk: this.grid.get(key)! };
             let promise = this.pending.get(key);
             if (!promise) {

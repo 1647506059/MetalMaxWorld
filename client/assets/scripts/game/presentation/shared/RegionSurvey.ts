@@ -1,7 +1,7 @@
 import type { MapDefinition, Point } from '../../content/definitions/MapDefinition';
 import { movementBarrier } from '../../content/definitions/MapDefinition';
 import type { MapView } from '../../content/definitions/V1Content';
-import { HERO } from '../../simulation/contracts/Contracts';
+import { HERO, INVENTORY } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { fieldMarkers, FieldMarker } from './FieldGuide';
@@ -23,6 +23,8 @@ export interface Survey {
 export const surveyRoles = {site:'地标',exit:'出口',threat:'强敌',vehicle:'战车',player:'当前位置'};
 export const surveyPageSize = 4;
 export const surveyCanvas = {width:540,height:330};
+export const surveyZoomLevels = [1, 2, 4, 8] as const;
+type SurveyCanvas = typeof surveyCanvas;
 export function surveyHeading(atlas: MapView['atlas']): string {
     return atlas === 'world' ? '地区地图' : atlas === 'town' ? '城镇街区图' : '室内平面图';
 }
@@ -42,6 +44,10 @@ function townTile(ground:number,road:boolean,structure:number,walk:boolean): Ter
     if (ground >= 12 && ground <= 15) return 'water';
     if (ground >= 0 && ground <= 3) return 'sand';
     return walk ? 'floor' : 'wall';
+}
+export function hasRegionalSurvey(snapshot: ReadonlyData<Snapshot>): boolean {
+    return !snapshot.flags.R01_WAKE || !!snapshot.flags.R01_HOME || !!snapshot.flags.R01_EVIDENCE || snapshot.ecs.entities.some(entity=>
+        entity.components.identity?.persistentId===INVENTORY && entity.components.inventory?.items.some(item=>item.templateId==='item.r01.route_recorder'));
 }
 const surveyKeys:Record<MapView['atlas'], Array<[Terrain,string]>> = {
     world:[['road','道路 / 桥'],['water','水域'],['woods','林地'],['ridge','山地'],['building','建筑']],
@@ -112,7 +118,7 @@ export function buildRegionSurvey(map:MapDefinition, snapshot:ReadonlyData<Snaps
     const positionText = (player ? '白色 · 当前位置　('+player.x+', '+player.y+')' : '') +
         (vehicle ? '\n蓝色 · '+(driving ? '驾驶中' : '停车处')+'　('+vehicle.x+', '+vehicle.y+')' : '');
     return {bounds:{x:ox,y:oy,width:map.width,height:map.height},atlas:view.atlas,markers,sites,positionText,
-        terrain:[...groups].map(([type,rects])=>({color:colors[type],rects})),
+        terrain:Array.from(groups,([type,rects])=>({color:colors[type],rects})),
         key:surveyKeys[view.atlas].map(([type,name])=>({name,color:colors[type]}))};
 }
 export function surveyWindow(s:Survey,focus?:Point):TileRect {
@@ -122,10 +128,28 @@ export function surveyWindow(s:Survey,focus?:Point):TileRect {
     return {width,height,x:Math.max(b.x,Math.min(b.x+b.width-width,Math.floor(focus.x-width/2))),
         y:Math.max(b.y,Math.min(b.y+b.height-height,Math.floor(focus.y-height/2)))};
 }
+export function surveyScale(window: TileRect, canvas: SurveyCanvas): number {
+    return Math.min((canvas.width-12)/window.width,(canvas.height-12)/window.height);
+}
+export function zoomSurveyWindow(bounds: TileRect, center: Point, zoom: number, canvas: SurveyCanvas): TileRect {
+    if (zoom === 1) return bounds;
+    const scale = surveyScale(bounds,canvas)*zoom;
+    const width = Math.min(bounds.width,(canvas.width-12)/scale);
+    const height = Math.min(bounds.height,(canvas.height-12)/scale);
+    return {width,height,
+        x:Math.max(bounds.x,Math.min(bounds.x+bounds.width-width,center.x-width/2)),
+        y:Math.max(bounds.y,Math.min(bounds.y+bounds.height-height,center.y-height/2))};
+}
 export type PaintSurveyRect = (color:string,x:number,y:number,width:number,height:number)=>void;
-/** Both hosts use the same pixel geometry (north up) and crop against the visible world bounds. */
-export function paintRegionSurvey(s:Survey, window:TileRect, selected:FieldMarker|undefined, rect:PaintSurveyRect):void {
-    const {width,height}=surveyCanvas, scale=Math.min((width-12)/window.width,(height-12)/window.height);
+/** Project terrain and pins north-up into the active survey view. */
+export function paintRegionSurvey(s:Survey, window:TileRect, selected:FieldMarker|undefined, paint:PaintSurveyRect,
+    canvas = surveyCanvas):void {
+    const {width,height}=canvas, scale=surveyScale(window,canvas);
+    const rect: PaintSurveyRect = (color,x,y,w,h) => {
+        const left = Math.max(0,x), top = Math.max(0,y);
+        const right = Math.min(width,x+w), bottom = Math.min(height,y+h);
+        if (right>left && bottom>top) paint(color,left,top,right-left,bottom-top);
+    };
     const left=(width-window.width*scale)/2, top=(height-window.height*scale)/2;
     const screenX=(x:number)=>Math.round(left+(x-window.x)*scale), screenY=(y:number)=>Math.round(top+(y-window.y)*scale);
     const right=window.x+window.width, bottom=window.y+window.height;
@@ -158,7 +182,7 @@ export function paintRegionSurvey(s:Survey, window:TileRect, selected:FieldMarke
     for (const m of s.markers) if (m.role==='threat') pin(m);
     if (selected) pin(selected);
     for (const m of s.markers) if (m.role==='vehicle' || m.role==='player') pin(m);
-    if (selected) {
+    if (selected && selected.x>=window.x && selected.x<right && selected.y>=window.y && selected.y<bottom) {
         const x=screenX(selected.x+.5), y=screenY(selected.y+.5);
         for (const dx of [-1,1]) for (const dy of [-1,1]) {
             rect('#fff1ba',x+(dx<0?-10:6),y+(dy<0?-10:9),5,2);

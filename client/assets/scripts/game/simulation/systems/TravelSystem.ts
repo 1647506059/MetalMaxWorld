@@ -5,7 +5,7 @@ import type { Command, Components, DomainEvent, MapSession, Position } from '../
 import { requireEntity } from '../ecs/EntityQueries';
 import type { Entity, World } from '../ecs/World';
 import { MAX_TRAVEL_STEP, travelStep } from '../Movement';
-import { tankDriveReady, travelDestination } from './VehicleSystem';
+import { tankDriveReady, travelDestination, vehiclePartReady } from './VehicleSystem';
 
 type TravelCommand = Extract<Command, { type: 'Move' | 'Step' | 'Face' | 'ChangeTravelMode' }>;
 type TravelEmit = (type: DomainEvent['type'], data: DomainEvent['data']) => void;
@@ -66,17 +66,23 @@ function writePosition(ecs: World<Components>, traveler: Traveler, position: Pos
     ecs.flush();
 }
 
+function writeTowPosition(ecs: World<Components>, driver: Components['driver'], position: Position): void {
+    if (driver.mode === 'drive' && driver.towedVehicleId)
+        ecs.set(vehicleEntity(ecs, driver.towedVehicleId), 'position', position);
+}
+
 /** Story teleports and scene changes move the same driving pair as exploration. */
 export function relocateDriver(ecs: World<Components>, actorId: string, position: Position): void {
     const actor = driverEntity(ecs, actorId);
     const driver = ecs.get(actor, 'driver');
     const vehicle = driver.mode === 'drive' ? vehicleEntity(ecs, driver.vehicleId) : undefined;
+    writeTowPosition(ecs, driver, position);
     writePosition(ecs, { actor, vehicle }, position);
 }
 
 /** Validate a command and plan its write set before consuming a simulation tick. */
 export function prepareTravel(ecs: World<Components>, actorId: string, map: MapDefinition,
-    flags: Readonly<Record<string, boolean>>, command: TravelCommand, collision?: LoadedCollision): TravelPlan | { error: string } {
+    flags: Readonly<Record<string, boolean>>, command: TravelCommand, collision?: LoadedCollision, selectedVehicle?: string): TravelPlan | { error: string } {
     if (command.type === 'ChangeTravelMode') {
         if (command.mode !== 'walk' && command.mode !== 'drive') return { error: 'Invalid travel mode' };
     } else if (!Object.prototype.hasOwnProperty.call(DIRECTIONS, command.direction)) {
@@ -90,11 +96,12 @@ export function prepareTravel(ecs: World<Components>, actorId: string, map: MapD
     const from = ecs.get(actor, 'position');
     const mode = driver.mode;
     if (command.type === 'ChangeTravelMode') {
-        const linked = vehicleEntity(ecs, driver.vehicleId);
+        const vehicleId = command.mode === 'drive' ? selectedVehicle || driver.vehicleId : driver.vehicleId;
+        const linked = vehicleEntity(ecs, vehicleId);
         const position = travelDestination(map, from, ecs.get(linked, 'position'), mode, command.mode, flags, collision);
         if (typeof position === 'string') return { error: position };
         return { kind: 'mode', actor, vehicle: command.mode === 'drive' ? linked : undefined,
-            position, driver: { ...driver, mode: command.mode } };
+            position, driver: { ...driver, vehicleId, mode: command.mode } };
     }
 
     const vehicle = mode === 'drive' ? vehicleEntity(ecs, driver.vehicleId) : undefined;
@@ -102,8 +109,11 @@ export function prepareTravel(ecs: World<Components>, actorId: string, map: MapD
         const position = command.direction !== from.facing ? { ...from, facing: command.direction } : undefined;
         return { kind: 'face', actor, vehicle, position };
     }
-    if (vehicle !== undefined && !tankDriveReady(ecs.get(vehicle, 'vehicle')))
-        return { error: '发动机损坏。请下车回修理铺拖车。' };
+    if (vehicle !== undefined) {
+        const condition = ecs.get(vehicle, 'vehicle');
+        if (!tankDriveReady(condition)) return { error: !vehiclePartReady(condition, 'engine')
+            ? '发动机损坏。请下车回修理铺拖车。' : '战车无法自走。请检查部件和载重，或回修理铺拖车。' };
+    }
 
     const delta = DIRECTIONS[command.direction];
     const step = command.type === 'Step' ? travelStep(map, from, command.direction, command.distance, mode, flags, collision) : undefined;
@@ -141,6 +151,7 @@ export function applyTravel(ecs: World<Components>, session: MapSession, plan: T
             session.travelRemainder = tileCompleted ? Math.max(0, total - 1) : total;
         }
         if (tileCompleted) session.movedDistance++;
+        if (entered) writeTowPosition(ecs, ecs.get(plan.actor, 'driver'), { ...from, facing: to.facing });
         writePosition(ecs, plan, to);
         emit(continuous ? 'PositionAdvanced' : 'Moved', { mapId: session.mapId, x: to.x, y: to.y,
             distance: travelled, mode, entered, tileCompleted, turned });

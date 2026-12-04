@@ -160,8 +160,13 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     const overlay = () => boot.node.getChildByName('BattleOverlay');
     const active = (parent, name) => parent.children.find(node => node.name === name && node.activeInHierarchy);
     const panel = () => active(boot.node, 'FieldPanel');
+    const interaction = () => active(boot.node, 'InteractionPanel');
     const labelText = (parent, name) => active(parent,name)?.getComponent(cc.Label)?.string || '';
-    const closeField = () => { if (panel()) emit('FieldClose', panel()); };
+    const closeField = () => {
+        if (interaction()) emit('InteractionClose', interaction());
+        for (let depth = 0; depth < 4 && panel(); depth++) emit('FieldClose', panel());
+        ensure(!panel() && !interaction(), 'Field menu did not close');
+    };
     const nextFrame = () => new Promise(resolve => cc.director.once(cc.Director.EVENT_AFTER_DRAW,resolve));
     evidence.nativeInputs = {};
     const count = name => { evidence.nativeInputs[name] = (evidence.nativeInputs[name] || 0) + 1; };
@@ -185,9 +190,17 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         throw Error('Visible menu option missing: '+text);
     };
     const selectOption = text => { findOption(text).emit(cc.Node.EventType.TOUCH_END); count('menu-selection'); };
+    const selectOffer = text => { selectOption(text); selectOption('确认'); };
     const checkFieldInput = async () => {
         const start=snapshot(), original=getApp();
         emit('Menu保存');
+        await tap('KeyQ',81);
+        ensure(labelText(panel(),'PanelTitle')==='探索菜单','Q did not open the exploration menu');
+        selectOption('状态');
+        ensure(labelText(panel(),'PanelTitle')==='队伍状态','Exploration menu did not show the party status');
+        await tap('Escape',27);
+        ensure(labelText(panel(),'PanelTitle')==='探索菜单','Status did not return to the exploration menu');
+        closeField();
         await tap('KeyI',73);
         ensure(labelText(panel(),'PanelTitle')==='队伍整备','I did not open the equipment menu');
         const slot=Number(findOption('查看背包').name.slice('FieldOption'.length));
@@ -248,7 +261,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         evidence.menuChecks.push('keyboard-bag-return','held-menu-key-release','tap-faces-only','partial-stop-and-save','held-turn-at-laboratory-wall');
     };
     const send = async command => {
-        if (command.type !== 'Shop') closeField();
+        if (command.type !== 'Shop' && !(command.type === 'Interact' && command.action)) closeField();
         const before=snapshot(), events=[], previousChunks=getApp().currentUpdate.fieldChunkKeys;
         const off=getApp().subscribe((_,batch)=>events.push(...batch));
         try {
@@ -295,23 +308,32 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                 await tap('KeyV',86);
                 ensure(hero().driver.mode===command.mode,'V did not switch to '+command.mode);
             } else if (command.type === 'Interact') {
-                const object=boot.assets.content.maps[before.map.mapId].objects.find(o=>o.id===command.objectId);
-                await tap('KeyE',69);
-                if (panel() && labelText(panel(),'PanelTitle')==='调查附近') selectOption(object.label);
-                if (!snapshot().battle) {
-                    ensure(panel() && labelText(panel(),'PanelTitle')===object.label,
-                        'E opened the wrong conversation for '+object.id+': '+(panel() ? labelText(panel(),'PanelTitle') : getBoot().status.string));
-                    const dialog=labelText(panel(),'PanelBody');
+                const object=boot.assets.content.maps[before.map.mapId].objects.find(o=>o.id===command.objectId) ||
+                    boot.frame.fieldObjects.find(o=>o.id===command.objectId);
+                if (command.action) {
+                    selectOption({notice:'查看通缉令',reward:'查看抓捕奖励',report:'提交战果'}[command.action]);
+                } else {
+                    for (const key of [['ArrowUp',38],['ArrowRight',39],['ArrowDown',40],['ArrowLeft',37]]) {
+                        if (boot.interactionTarget()?.id === object.id) break;
+                        await tap(...key);
+                    }
+                    ensure(boot.interactionTarget()?.id === object.id,'Unable to face '+object.id);
+                    await tap('KeyE',69);
+                }
+                if (!snapshot().battle && (panel() || interaction())) {
+                    const dialog = interaction() ? labelText(interaction(),'InteractionBody') : labelText(panel(),'PanelBody');
                     ensure(dialog.length>0,'Blank conversation for '+object.id);
                     if (object.id==='facility.r01.father' || object.id==='facility.r01.guild') {
                         evidence.menuChecks.push({dialog:object.id,body:dialog,money:bag().money});
                         if (object.id==='facility.r01.father') await capture('father-dialogue');
                         if (snapshot().rewards['bounty.r01.rivetjaw']==='claimed' && before.rewards['bounty.r01.rivetjaw']!=='claimed') await capture('guild-payout-dialogue');
                     }
+                    for (let page = 0; page < 16 && interaction(); page++) await tap('KeyE',69);
+                    ensure(!interaction(),'Conversation did not finish for '+object.id);
                 }
             } else if (command.type === 'Shop') {
-                ensure(command.offerId==='armor' && panel() && labelText(panel(),'PanelTitle')==='战车店','Expected open vehicle shop');
-                await capture('vehicle-shop'); selectOption('补装甲');
+                ensure(command.offerId==='armor' && panel() && labelText(panel(),'PanelTitle')==='战车道具柜台','Expected open vehicle shop');
+                await capture('vehicle-shop'); selectOption('补给'); selectOffer('补装甲');
                 ensure(tank().vehicle.sp>tank(before).vehicle.sp && bag().money<bag(before).money,'Shop menu did not exchange gold for armor');
                 evidence.menuChecks.push('paid-armor-through-shop');
             } else throw Error('Missing native UI input for '+command.type);
@@ -377,7 +399,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
             const target = state.ecs.entities.map(e => e.components.battleUnit).filter(u => u?.side === 'enemy').findIndex(u => u.hp > 0);
             ensure(target >= 0, 'No living enemy to target');
             const sequence = state.commandSequence;
-            emit('攻击', overlay()); emit(weapon, overlay());
+            const command = weapon === '个人武器' ? '攻击' : weapon === '20mm机关炮' ? '副炮' : weapon;
+            emit(command, overlay());
             ensure(snapshot().commandSequence === sequence && boot.battleView.menu.page === 'targets', 'Weapon selection spent a turn');
             if (captureImages && firstBoss && turn === 0) await capture('battle-target-menu');
             emit('Enemy' + target, active(overlay(), 'Battlefield'));
@@ -407,7 +430,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         const copies = id => bag().items.filter(i=>i.templateId===id).length;
         const trade = (label,id,delta,price) => {
             const balance=bag().money,quantity=copies(id),seq=snapshot().commandSequence;
-            selectOption(label);
+            selectOffer(label);
             ensure(snapshot().commandSequence===seq+1 && bag().money===balance-price && copies(id)===quantity+delta,
                 'Wrong shop transaction for '+label);
             ledger.receipts.push({label,price,quantity:copies(id),balance:bag().money});
@@ -418,9 +441,12 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         };
         const rifle='item.r01.carbine',vest='item.r01.vest';
         await investigate('facility.r01.equipment');
+        selectOption('购买');
         trade('旧式卡宾枪 70G',rifle,1,70);
         trade('旧式卡宾枪 70G',rifle,1,70);
-        trade('出售旧式卡宾枪 35G',rifle,-1,-35);
+        emit('FieldClose',panel());selectOption('出售');
+        trade('旧式卡宾枪 35G',rifle,-1,-35);
+        emit('FieldClose',panel());selectOption('购买');
         trade('防护背心 50G',vest,1,50);
         await equipmentMenu();
         for (const [slot,id,caption] of [['weapon',rifle,'装备旧式卡宾枪'],['armor',vest,'装备防护背心']]) {
@@ -432,19 +458,25 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         ensure(labelText(panel(),'PanelBody').includes('旧式卡宾枪 / 防护背心'),'Equipment display omits bought and fitted items');
         await capture('equipped-protagonist');
         await investigate('facility.r01.tools');
+        selectOption('购买');
         trade('应急包 20G','item.heal',1,20);
-        trade('备用炮弹箱 24G','item.shells',1,24);
         await investigate('facility.r01.vehicle');
+        selectOption('购买');
+        trade('备用炮弹箱 24G','item.shells',1,24);
+        emit('FieldClose',panel());
+        selectOption('维修');
         const initial=tank().vehicle,funds=bag().money;
         const upgradeCost=100+(initial.armorUpgrade||0)*60;
-        selectOption('强化底盘 '+upgradeCost+'G');
+        selectOffer('强化底盘 '+upgradeCost+'G');
         ensure(tank().vehicle.armorUpgrade===(initial.armorUpgrade||0)+1 && tank().vehicle.maxSp>initial.maxSp &&
             tank().vehicle.sp===initial.sp && tank().vehicle.ammo===initial.ammo && bag().money===funds-upgradeCost,
             'Chassis upgrade changed supplies or did not raise the armor limit');
         ledger.receipts.push({label:'强化底盘',price:upgradeCost,balance:bag().money});
         const quote=findOption('维修主炮与发动机'), repairPrice=Math.ceil((tank().vehicle.wear||0)/2);
         const quoted=quote.getComponent(cc.Label).string;
-        const detail=labelText(panel(),quote.name.replace('FieldOption','FieldDetail'));
+        const quoteIndex=Number(quote.name.replace('FieldOption',''));
+        for (let index=0; index<quoteIndex; index++) await tap('ArrowDown',40);
+        const detail=labelText(panel(),'CounterDetail');
         ensure(quoted.includes(repairPrice+'G') && detail.includes('维修车损'),'Vehicle repair quote does not match its condition');
         ledger.repairQuote={label:quoted,detail}; await capture('workshop-quote');
         const parked=tank().position;
@@ -457,10 +489,21 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         ensure(tank().vehicle.ammo===Math.min(capacity,ammunition+4) && copies('item.shells')===boxes-1 && bag().money===balance,
             'Using a purchased shell box must consume one box and refill up to four shells');
         ledger.ammunition={before:ammunition,after:tank().vehicle.ammo};
+        await investigate('facility.r01.vehicle-equipment');
+        selectOption('购买');
+        const stock = panel().children.filter(node => node.name.startsWith('FieldOption'))
+            .map(node => node.getComponent(cc.Label).string).join(' ');
+        ensure(stock.includes('长管主炮') && stock.includes('增载发动机') && !stock.includes('炮弹箱'),'Vehicle gear stock is incorrect');
+        if (bag().money >= 180) trade('增载发动机 180G','part.r01.cargo_engine',1,180);
+        await investigate('facility.r01.bar');
+        selectOption('打听消息'); selectOption('问北边的路');
+        ensure(interaction() && labelText(interaction(),'InteractionBody').includes('旧桥'),'Bar should open the road-rumor dialogue');
+        await tap('KeyE',69);
+        ensure(panel() && labelText(panel(),'PanelTitle').includes('东岸酒吧'),'Bar menu should return after the rumor');
         ledger.closingGold=bag().money; ledger.equippedIds=bag().equippedIds;
         ensure(ledger.openingGold-ledger.receipts.reduce((total,r)=>total+r.price,0)===ledger.closingGold,'Town ledger does not balance');
         evidence.menuChecks.push('bought-and-equipped-human-gear','sold-spare-gun','bought-field-supplies',
-            'upgraded-chassis','verified-repair-quote','used-purchased-shell-box');
+            'upgraded-chassis','verified-repair-quote','used-purchased-shell-box','vehicle-equipment-counter','bar-rumor');
         await checkpoint('post-bounty-outfit');
         closeField();
     };
@@ -469,7 +512,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     ensure(evidence.passages.some(p=>p.from==='r01_factory' && p.to==='r01_world') &&
         evidence.passages.some(p=>p.from==='r01_world' && p.to==='r01_town') &&
         evidence.passages.some(p=>p.from==='r01_town' && p.to==='r01_world'),'Missing factory or town arrival checks');
-    for (const key of ['father','vehicle','guild','equipment','tools']) {
+    for (const key of ['father','vehicle','guild','equipment','tools','home-2']) {
         const id = 'r01_town_room_' + key, mode = key === 'vehicle' ? 'drive' : 'walk';
         ensure(evidence.passages.some(p=>p.from==='r01_town' && p.to===id && p.mode===mode) &&
             evidence.passages.some(p=>p.from===id && p.to==='r01_town' && p.mode===mode),

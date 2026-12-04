@@ -1,7 +1,12 @@
-id	name	slot	attack	defense	defaultEquipment	sell
+id	name	slot	attack	defense	defaultEquipment	sell	target
 item.r01.default_sidearm	随身短铳	weapon	16		true
 item.r01.default_workwear	工作服	armor		4	true
 item.r01.carbine	旧式卡宾枪	weapon	24			35
+item.r01.cluster_blaster	簇弹喷铳	weapon	22			56	group
 item.r01.vest	防护背心	armor		8		25
 item.r02.short_rifle	短管步枪	weapon	34			450
 item.r02.dust_coat	轻型防沙甲	armor		13		350
+item.r01.work_helmet	检修帽	head		2		18
+item.r01.work_gloves	帆布护手	arms		2		16
+item.r01.rubber_boots	厚底靴	legs		3		20
+item.r01.impact_pad	快拆护具	protector		4		25

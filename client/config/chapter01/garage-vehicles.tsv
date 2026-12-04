@@ -1,0 +1,3 @@
+action	name	engine	secondaryGun	sp	ammo
+purchase	巡路车	part.r01.cargo_engine		65	8
+rent	工坊备车	part.r01.cargo_engine	item.machine_gun	45	5

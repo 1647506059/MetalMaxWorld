@@ -1,0 +1,18 @@
+mapId	id	label	text	requiresFlag
+r01_world	direction.r01.south		南部旧堤通往回潮堤站。先回镇里报平安，再沿这条路向南出发。
+r01_world	portal.r01.to_tideworks		南堤暂未放行。先回锈河镇报平安，再来这里。	R01_HOME
+r02_tideworks	portal.r02.to_windlock		南渡板外的试跑道仍有危险。请先到鸣沙旅人之家和乔临会合。	PARTY_FIGHTER
+r01_pine_room_vehicle	npc.r02.mechanic.wen_lan	温缆	回潮堤站的旧泵停了，去东边的设备堆看看。	TIDEWORKS_PUMP_CLEAR
+r02_tideworks	aid.r02.pump	堤站急救铺	泵房旁搭着张干燥的铺床，急救箱放在床脚，可以在这里休整。
+r02_tideworks	sign.r02.pump	旧泵房路标	旧泵房往西。要检查停泵的原因，沿堤路绕到东边的设备堆。
+r02_tideworks	sign.r02.spillway	南渡板路标	沿渡板向南就是风阀试车场。要回锈河地区，沿堤路找到北口。
+r02_tideworks	enemy.r02.scrap	东堤游荡群	旧设备旁传来一阵硬壳刮擦声。
+r02_tideworks	cache.r02.reeds	芦苇中的旧筒	浅泥里埋着一个封口还完好的旧补给筒。
+r01_dune_room_inn	npc.r03.fighter.qiao_lin	乔临	我在鸣沙歇脚，等认识风阀的人一起去看看试跑道。	PARTY_MECHANIC
+r03_windlock	sign.r03.service	外场路标	东侧试跑道还通着旧炮带。主炮能拆下折叠路障，从步道靠近控制箱可以切断电源。
+r03_windlock	enemy.r03.patrol	试跑道游荡群	风里混着一串急促的爬行声。
+r03_windlock	cache.r03.service	废弃维护箱	箱盖被风沙磨得发亮，搭扣还能打开。
+r03_windlock	enemy.r03.keeper	风阀守门机	沿试跑道爬行的旧重型维修机正在瞄准，车体外侧焊有一面还能开合的护板。
+r03_windlock	barrier.r03.blast_screen	折叠路障	铁板卡在导轨里。靠近后可以用战车主炮拆除。
+r03_windlock	console.r03.sentry	炮带控制箱	隔着散热栅能看见还在跳动的继电器。下车后可以切断电源。
+r03_windlock	zone.r03.sentry	轨道防御炮带	旧炮塔沿着黄线监看战车，踏进炮带会损耗装甲。

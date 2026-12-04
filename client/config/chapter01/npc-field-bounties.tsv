@@ -1,0 +1,11 @@
+id	mapId	zoneId	tableId	payout	label	areaName	hint
+bounty.r01.ironback	r01_world	zone.r01.outer_forest	encounter.r01.ironback	180	铁背蜗	东线林带	城外林带有拖着铁壳的巨蜗。那里常见酸囊虫，沿着林缘走就能发现活动痕迹。
+bounty.r01.road_spike	r01_world	zone.r01.wilderness	encounter.bounty.road_spike	120	路钉群主	旧路荒地	锈河以西的旧路上有三角形齿痕。那只大蚁把路钉拖回巢，后面总跟着一只拾铁蚁。
+bounty.r01.signal_runner	r01_world	zone.r01.wilderness	encounter.bounty.signal_runner	145	三足信号车	旧路荒地	沿旧路往西，荒地夜里有短促的红光。那辆信号车会停下来架稳天线，闪过两次就准备开火。
+bounty.r01.press_claw	r01_world	zone.r01.scrapyard	encounter.bounty.press_claw	230	回收场压板机	北岸回收场	北岸回收场的围栏内有被压扁的车门。压板机开炮前会把作业灯转向路面。
+bounty.r01.ash_moth	r01_world	zone.r01.scrapyard	encounter.bounty.ash_moth	165	灰翅蚀蛾	北岸回收场	回收场的旧油桶外有一层灰色薄翅。那只蛾先喷酸再扑咬，出发前到道具店买中和补给。
+bounty.r01.branch_ant	r01_world	zone.r01.outer_forest	encounter.bounty.branch_ant	225	倒枝猎蚁	东线林带	经过东线林带时留意倒树下的回头足迹。猎蚁会在伏击前缩进树根，等它伸出来再开炮。
+bounty.r02.dry_pump	r02_tideworks	zone.r02.east	encounter.bounty.dry_pump	250	拒水旧泵	回潮堤站东设备堆	堤站东侧设备堆的旧泵拖着铁管来回滑动。它的喷口转向你时，留意下一次射击。
+bounty.r02.reed_snail	r02_tideworks	zone.r02.reeds	encounter.bounty.reed_snail	260	芦潮响螺	回潮堤站南芦苇带	堤站南侧的芦苇贴地倒伏，壳里的铁片会跟风敲响。芦苇深处适合步行，响螺开壳时防备酸雾。
+bounty.r03.rail_validator	r03_windlock	zone.r03.track	encounter.bounty.rail_validator	310	裂轨校验车	风阀试车场东跑道	风阀试车场东面的轮印呈锯齿形。校验车每次测轨后会发出两声鸣笛，接着放炮。
+bounty.r03.cellar_bug	r03_windlock	zone.r03.service	encounter.bounty.cellar_bug	295	盐背穴虫	风阀试车场西维护区	维护区的工具箱旁有蜕下的白壳。盐背穴虫占着背风的窄道，收尾前会伸出麻痹毒针。

@@ -4,6 +4,7 @@ const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { passable, portalAt } = require('../.logic-build/content/definitions/MapDefinition');
 const { RIVETJAW_OBJECT, RIVETJAW_BOUNTY, RIVETJAW_PAYOUT } = require('../.logic-build/content/definitions/BattleDefinition');
 const { chapterObjective } = require('../.logic-build/simulation/systems/ChapterSystem');
+const { chapterNpcProfile } = require('../.logic-build/simulation/ChapterDialogue');
 const { findRoute } = require('../.logic-build/application/Navigation');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { conversationTopics, journeyRecord } = loadPresentation('presentation/shared/FieldGuide.ts');
@@ -218,7 +219,8 @@ test('all 38 field sites have a reachable pedestrian interaction edge without cr
 test('each surface speaker has an individual playable bounty clue after the player returns home', () => {
     const snapshot = fieldCheckpoint(anchor, 'walk').snapshot();
     const speakers = [field, ...Object.values(maps).filter(map => map.parentTownId)].flatMap(map =>
-        map.objects.filter(o => map !== field || ['rest', 'camp-talk'].includes(o.fieldAction) || o.id === 'story.r01.townsperson')
+        map.objects.filter(o => map === field ? ['rest', 'camp-talk'].includes(o.fieldAction) || o.id === 'story.r01.townsperson'
+            : !!chapterNpcProfile(map.id, o.id, map.parentTownId))
             .map(o => ({ mapId: map.id, id: o.id })));
     const clues = new Set();
     for (const { mapId, id } of speakers) {
@@ -231,7 +233,7 @@ test('each surface speaker has an individual playable bounty clue after the play
         assert.match(clue.text, /.+：.+/);
         clues.add(clue.text.split('：')[1]);
     }
-    assert.equal(speakers.length, 29);
+    assert.equal(speakers.length, 30);
     assert.equal(clues.size, speakers.length);
     assert.deepEqual(conversationTopics('npc.r01.merchant.guard', fieldCheckpoint(anchor, 'drive').snapshot()), []);
 });
@@ -240,11 +242,12 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     const town = maps.r01_town;
     const office = maps.r01_town_room_guild;
     const guild = office.objects.find(o => o.id === 'facility.r01.guild');
+    const notice = office.objects.find(o => o.id === 'notice.r01.rivetjaw');
     const scrapyard = field.objects.find(o => o.id === 'landmark.r01.scrapyard');
     const jaw = field.objects.find(o => o.id === RIVETJAW_OBJECT);
     const exit = town.portals[0];
     const entrance = field.portals.find(p => p.targetMapId === town.id);
-    const interact = (world, object) => commands(world, { type: 'Interact', objectId: object.id })
+    const interact = (world, object, action) => commands(world, { type: 'Interact', objectId: object.id, action })
         .events.find(e => e.type === 'Interaction')?.data.text;
     const start = JSON.parse(JSON.stringify(fieldCheckpoint(field.spawns.from_town).snapshot()));
     start.map.safeDistance = 100;
@@ -258,7 +261,12 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     travel(w,p=>portalAt(town,p)?.targetMapId===office.id);
     commit(w);
     travel(w, reach(guild));
-    assert.match(interact(w, guild), /通缉「铆牙」.*300G.*向西.*向北.*向东.*东北/);
+    assert.match(interact(w, guild), /通缉单在墙上/);
+    assert.match(interact(w, guild, 'reward'), /300G/);
+    assert.match(interact(w, guild, 'report'), /还没有铆牙停机的记录/);
+    assert.equal(w.snapshot().flags.R01_BOUNTY_NOTICE, undefined);
+    travel(w, reach(notice));
+    assert.match(interact(w, notice), /通缉「铆牙」.*300G.*向西.*向北.*向东.*东北/);
     assert.equal(w.snapshot().flags.R01_BOUNTY_NOTICE, true);
     assert.match(chapterObjective(w.snapshot()), /回收场支路寻找铆牙/);
     assert.match(journeyRecord(w.snapshot()), /围栏缺口/);
@@ -293,8 +301,11 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     commit(w);
     travel(w, reach(guild));
     const before = state(w, 'inventory').money;
-    assert.match(interact(w, guild), /支付赏金 300G/);
-    assert.match(interact(w, guild), /已经结清/);
+    assert.match(interact(w, guild), /通缉单在墙上/);
+    assert.match(interact(w, guild, 'reward'), /已确认停机/);
+    assert.equal(state(w, 'inventory').money, before);
+    assert.match(interact(w, guild, 'report'), /支付赏金 300G/);
+    assert.match(interact(w, guild, 'report'), /已经结清/);
     assert.equal(state(w, 'inventory').money, before + RIVETJAW_PAYOUT);
     assert.equal(w.snapshot().rewards[RIVETJAW_BOUNTY], 'claimed');
     assert.equal(conversationTopics(guild.id, w.snapshot(), town.id)[0].label, '问回收场近况');

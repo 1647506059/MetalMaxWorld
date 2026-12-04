@@ -27,6 +27,7 @@
 ## 按项目流程交接与验收
 
 - **美术。** 以 `docs/首区像素美术样式规范.md`、`docs/像素动画交互预览规则.md` 和同类已确认素材为准。新增原创头像、立绘、怪物或场景可用 ImageGen 出稿。子代理无法调用 ImageGen 时，由具备该工具的主代理按确定的规格出图，再交回美术代理验收。瓦片、运行帧和碰撞沿用现有工具链，地图入口见 `art/region01_fc/README.md`。交付源图、预览、运行图集及对应元数据时按任务核对原生尺寸、实际游戏比例、透明边、方向、帧序和锚点。
+- **城镇地图只拼已确认的素材。** 房屋的墙面、屋檐、门窗和墙角，从用户确认可用于本项目的原版素材中选块，再用 Tiled 或现有工具链拼装。这类地图任务不得擅自调用 ImageGen、自画或程序生成替代瓦片。需要补块时，先列明建筑、部位和缺少的瓦片角色，交由用户指定素材。发布时记录来源、图块编号和拼接位置，在 Creator 检查接缝和门口通行。
 - **剧情。** 先读 `docs/世界观与主角设定.md` 和 `docs/第一区域剧情与玩法流程.md`。可入游戏的文本和条件改在 `client/config/chapter01/` 的源表。逐项核对 NPC ID、口吻、线索先后、触发条件及头像键。已有 ID 和剧情标记涉及存档或地图引用时保留兼容性。表改动由指定代理在 `client/` 运行 `npm run export:chapter` 和 `npm run verify:chapter-tables`，通过导出生成 `chapter-*.generated.ts`。
-- **开发。** 保持纯 TypeScript 逻辑和 Cocos、浏览器表现分层。按改动范围在 `client/` 选择 `npm run typecheck:logic`、`npm run check:logic-boundaries`、`npm test` 或 `npm run typecheck:creator`。改到玩家流程时按范围补跑 `npm run verify:preview:v1`，涉及 Windows 原生行为时用已有构建执行 `npm run verify:creator:native`。`npm run test:v1` 与 `npm run export:v1` 都会写入派生文件，由同一代理串行执行。
+- **开发。** 保持纯 TypeScript 逻辑和 Cocos 表现分层。游戏入口为 `client/assets/scene/main.scene`，玩家流程在 Creator 3.8.8 预览中验证。按改动范围在 `client/` 选择 `npm run typecheck:logic`、`npm run check:logic-boundaries`、`npm test` 或 `npm run typecheck:creator`。涉及 Windows 原生行为时用已有构建执行 `npm run verify:creator:native`。`npm run test:v1` 与 `npm run export:v1` 都会写入派生文件，由同一代理串行执行。
 - **交接。** 派工给出目标、参考入口、可写路径、已确认的 ID 或接口和验收标准。美术与剧情可以并行准备，先约定 `portraitKey` 或 `imageKey`，PNG 与源表各有明确负责人。并行代理各自负责不同文件，共享生成物由单一代理统一导出。子代理回报改动文件、实测结果和未验证项，主代理检查差异并做最终验收。

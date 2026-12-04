@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {loadPresentation}=require('./helpers/presentation-loader.cjs');
 const {MapMotion,mapCamera}=loadPresentation('presentation/shared/MapMovement.ts');
-const {FC_MAP_CELL_PIXELS,mapUnitRect}=loadPresentation('presentation/shared/MapScale.ts');
+const {FC_MAP_CELL_PIXELS,MapGait,mapMotionLift,mapUnitRect}=loadPresentation('presentation/shared/MapScale.ts');
 const point=(x,y=0,mapId='world')=>({x,y,mapId});
 
 test('committed grid steps render continuously at 280ms per tile without stop/start easing',()=>{
@@ -56,4 +56,23 @@ test('horizontal camera travel keeps the tank fixed onscreen across source-pixel
         assert.equal(anchors.size,1);
         assert.ok(cameraPositions.at(-1)>cameraPositions[0]);
     }
+});
+
+test('walking keeps fractional lift on the pixel-aligned map and settles over successive frames',()=>{
+    const gait = new MapGait(), stepMs = 240;
+    gait.advance(90,true);
+    const poseY = () => mapUnitRect(6,4,0,1,-mapMotionLift(gait.elapsed,stepMs,gait.strength),FC_MAP_CELL_PIXELS).y;
+    const ground = mapUnitRect(6,4,0,1).y;
+    const heights = [poseY()];
+    for (let i=0;i<6;i++) {
+        gait.advance(15,false);
+        heights.push(poseY());
+    }
+    assert.equal(gait.elapsed,90);
+    assert.equal(new Set(heights).size,7);
+    assert.equal(heights.at(-1),ground);
+    assert.ok(heights.every((y,i) => i === 0 || y > heights[i-1] && y - heights[i-1] < .25));
+    gait.advance(15,true);
+    assert.equal(gait.elapsed,105);
+    assert.ok(poseY() < ground && poseY() > ground-.1);
 });

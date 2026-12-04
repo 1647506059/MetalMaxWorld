@@ -13,7 +13,8 @@ export const chapterItemsData: ChapterItemsData = {
       "spWeightKg": 10,
       "upgradeWeightKg": 50,
       "upgradeArmorSp": 15,
-      "upgradeDefense": 2
+      "upgradeDefense": 2,
+      "shellCapacity": 4
     },
     {
       "id": "part.first_engine",
@@ -90,6 +91,55 @@ export const chapterItemsData: ChapterItemsData = {
       "kg": 0,
       "ammo": "special",
       "attack": 40
+    },
+    {
+      "id": "item.r01.impulse_bay",
+      "name": "冲击投射舱",
+      "sell": 125,
+      "slot": "special",
+      "kg": 190,
+      "ammo": "special",
+      "attack": 80,
+      "ammoCapacity": 5
+    },
+    {
+      "id": "part.r01.reed_chassis",
+      "name": "窄履底盘",
+      "slot": "chassis",
+      "kg": 1450,
+      "defense": 11,
+      "baseArmorSp": 72,
+      "spWeightKg": 10,
+      "upgradeWeightKg": 35,
+      "upgradeArmorSp": 10,
+      "upgradeDefense": 2,
+      "shellCapacity": 3
+    },
+    {
+      "id": "part.r01.works_chassis",
+      "name": "堤务底盘",
+      "slot": "chassis",
+      "kg": 2200,
+      "defense": 17,
+      "baseArmorSp": 123,
+      "spWeightKg": 10,
+      "upgradeWeightKg": 55,
+      "upgradeArmorSp": 12,
+      "upgradeDefense": 3,
+      "shellCapacity": 5
+    },
+    {
+      "id": "part.r01.freight_chassis",
+      "name": "铁路工程底盘",
+      "slot": "chassis",
+      "kg": 2500,
+      "defense": 21,
+      "baseArmorSp": 140,
+      "spWeightKg": 8,
+      "upgradeWeightKg": 70,
+      "upgradeArmorSp": 12,
+      "upgradeDefense": 3,
+      "shellCapacity": 6
     }
   ],
   "vehicleSupplies": [
@@ -111,6 +161,16 @@ export const chapterItemsData: ChapterItemsData = {
       "effect": "restoreMainAmmo",
       "amount": 4,
       "exploration": "nearVehicle"
+    },
+    {
+      "id": "item.r01.armor_rinse",
+      "name": "装甲洗剂",
+      "sell": 11,
+      "useId": "cleanse_vehicle",
+      "effect": "cleanseVehicle",
+      "amount": 1,
+      "exploration": "nearVehicle",
+      "battle": "driving"
     }
   ],
   "personalEquipment": [
@@ -136,6 +196,14 @@ export const chapterItemsData: ChapterItemsData = {
       "attack": 24
     },
     {
+      "id": "item.r01.cluster_blaster",
+      "name": "簇弹喷铳",
+      "sell": 56,
+      "slot": "weapon",
+      "attack": 22,
+      "target": "group"
+    },
+    {
       "id": "item.r01.vest",
       "name": "防护背心",
       "sell": 25,
@@ -155,6 +223,34 @@ export const chapterItemsData: ChapterItemsData = {
       "sell": 350,
       "slot": "armor",
       "defense": 13
+    },
+    {
+      "id": "item.r01.work_helmet",
+      "name": "检修帽",
+      "sell": 18,
+      "slot": "head",
+      "defense": 2
+    },
+    {
+      "id": "item.r01.work_gloves",
+      "name": "帆布护手",
+      "sell": 16,
+      "slot": "arms",
+      "defense": 2
+    },
+    {
+      "id": "item.r01.rubber_boots",
+      "name": "厚底靴",
+      "sell": 20,
+      "slot": "legs",
+      "defense": 3
+    },
+    {
+      "id": "item.r01.impact_pad",
+      "name": "快拆护具",
+      "sell": 25,
+      "slot": "protector",
+      "defense": 4
     }
   ],
   "personalItems": [
@@ -166,6 +262,17 @@ export const chapterItemsData: ChapterItemsData = {
       "useId": "heal",
       "effect": "restoreHp",
       "amount": 40,
+      "exploration": "any",
+      "battle": "any"
+    },
+    {
+      "id": "item.r01.buffer_gel",
+      "name": "缓蚀凝胶",
+      "sell": 8,
+      "category": "consumable",
+      "useId": "cleanse_person",
+      "effect": "cleansePerson",
+      "amount": 1,
       "exploration": "any",
       "battle": "any"
     },
@@ -199,6 +306,54 @@ export const chapterItemsData: ChapterItemsData = {
       "id": "item.personal_notebook",
       "name": "旧记事本",
       "category": "quest"
+    },
+    {
+      "id": "item.r01.salvage_probe",
+      "name": "物资探针",
+      "sell": 28,
+      "category": "material"
+    },
+    {
+      "id": "item.r01.route_recorder",
+      "name": "路签记录仪",
+      "category": "quest"
+    }
+  ],
+  "specialShells": [
+    {
+      "id": "shell.fragment",
+      "name": "破片弹",
+      "target": "group",
+      "powerPercent": 65,
+      "detail": "主炮发射，破片攻击同类敌群。"
+    },
+    {
+      "id": "shell.disruptor",
+      "name": "扰频弹",
+      "target": "single",
+      "powerPercent": 35,
+      "effect": "disrupt",
+      "detail": "主炮发射，命中后令目标失去下一次行动。"
+    },
+    {
+      "id": "shell.drowse",
+      "name": "安眠雾弹",
+      "target": "single",
+      "powerPercent": 25,
+      "effect": "sedate",
+      "effectiveAgainst": "organic",
+      "effectValue": 2,
+      "detail": "命中生物时令其沉睡，跳过两次行动。"
+    },
+    {
+      "id": "shell.bore",
+      "name": "钻壳弹",
+      "target": "single",
+      "powerPercent": 80,
+      "effect": "pierce",
+      "effectiveAgainst": "mechanical",
+      "effectValue": 65,
+      "detail": "命中机械目标时忽略 65% 防御。"
     }
   ],
   "shops": [
@@ -208,6 +363,15 @@ export const chapterItemsData: ChapterItemsData = {
       "operation": "buy",
       "itemId": "item.r01.carbine",
       "price": 70
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.r01.cluster_blaster",
+      "operation": "buy",
+      "itemId": "item.r01.cluster_blaster",
+      "detail": "攻击同类敌群",
+      "price": 112,
+      "unlockFlag": "R01_HOME"
     },
     {
       "shopId": "facility.r01.equipment",
@@ -231,23 +395,48 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "shopId": "facility.r01.tools",
+      "offerId": "buy:item.r01.buffer_gel",
+      "operation": "buy",
+      "itemId": "item.r01.buffer_gel",
+      "price": 16
+    },
+    {
+      "shopId": "facility.r01.tools",
       "offerId": "buy:item.repair",
       "operation": "buy",
       "itemId": "item.repair",
-      "price": 40
+      "price": 40,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.repair",
+      "operation": "buy",
+      "itemId": "item.repair",
+      "price": 40,
+      "scope": "rust-river"
     },
     {
       "shopId": "facility.r01.tools",
       "offerId": "buy:item.shells",
       "operation": "buy",
       "itemId": "item.shells",
-      "price": 24
+      "price": 24,
+      "scope": "other"
     },
     {
       "shopId": "facility.r01.tools",
       "offerId": "sell",
       "operation": "sell",
-      "sellKinds": "personalItem|vehicleSupply"
+      "sellKinds": "personalItem|vehicleSupply",
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalItem",
+      "scope": "rust-river"
     },
     {
       "shopId": "facility.r01.vehicle",
@@ -267,6 +456,51 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "shopId": "facility.r01.vehicle",
+      "offerId": "shell:fragment",
+      "operation": "specialShell",
+      "itemId": "shell.fragment",
+      "price": 16,
+      "limit": 1,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "shell:disruptor",
+      "operation": "specialShell",
+      "itemId": "shell.disruptor",
+      "price": 22,
+      "limit": 1,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "shell:drowse",
+      "operation": "specialShell",
+      "itemId": "shell.drowse",
+      "price": 27,
+      "limit": 1,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "shell:bore",
+      "operation": "specialShell",
+      "itemId": "shell.bore",
+      "price": 32,
+      "limit": 1,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
       "offerId": "upgrade",
       "operation": "upgrade",
       "label": "强化底盘",
@@ -279,10 +513,26 @@ export const chapterItemsData: ChapterItemsData = {
       "offerId": "buy:item.r01.long_cannon",
       "operation": "buy",
       "itemId": "item.r01.long_cannon",
+      "price": 220,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.r01.long_cannon",
+      "operation": "buy",
+      "itemId": "item.r01.long_cannon",
       "price": 220
     },
     {
       "shopId": "facility.r01.vehicle",
+      "offerId": "buy:part.r01.cargo_engine",
+      "operation": "buy",
+      "itemId": "part.r01.cargo_engine",
+      "price": 180,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
       "offerId": "buy:part.r01.cargo_engine",
       "operation": "buy",
       "itemId": "part.r01.cargo_engine",
@@ -296,6 +546,30 @@ export const chapterItemsData: ChapterItemsData = {
       "price": 24
     },
     {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.r01.impulse_bay",
+      "operation": "buy",
+      "itemId": "item.r01.impulse_bay",
+      "price": 250,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.r01.impulse_bay",
+      "operation": "buy",
+      "itemId": "item.r01.impulse_bay",
+      "price": 250,
+      "unlockFlag": "R01_HOME",
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.r01.armor_rinse",
+      "operation": "buy",
+      "itemId": "item.r01.armor_rinse",
+      "price": 22
+    },
+    {
       "shopId": "facility.r01.vehicle",
       "offerId": "repair",
       "operation": "repair",
@@ -306,6 +580,13 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "shopId": "facility.r01.vehicle",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment",
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
       "offerId": "sell",
       "operation": "sell",
       "sellKinds": "vehicleEquipment"
@@ -379,6 +660,50 @@ export const chapterItemsData: ChapterItemsData = {
       "offerId": "sell",
       "operation": "sell",
       "sellKinds": "personalEquipment|vehicleEquipment|personalItem|vehicleSupply"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleSupply",
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.r01.work_helmet",
+      "operation": "buy",
+      "itemId": "item.r01.work_helmet",
+      "price": 36
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.r01.work_gloves",
+      "operation": "buy",
+      "itemId": "item.r01.work_gloves",
+      "price": 32
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.r01.rubber_boots",
+      "operation": "buy",
+      "itemId": "item.r01.rubber_boots",
+      "price": 40
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.r01.impact_pad",
+      "operation": "buy",
+      "itemId": "item.r01.impact_pad",
+      "price": 50
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.r01.salvage_probe",
+      "operation": "buy",
+      "itemId": "item.r01.salvage_probe",
+      "detail": "探测野外未调查的物资。",
+      "price": 64,
+      "unlockFlag": "R01_HOME"
     }
   ]
 };

@@ -2,9 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { build } = require('../tools/export-v1-content.cjs');
-const { fieldTile, parkingCorners, projectField } = loadPresentation('presentation/shared/FieldProjection.ts');
+const { fieldTile, parkingCorners, pickupDecorUnderActors, projectField } = loadPresentation('presentation/shared/FieldProjection.ts');
 const { mapCamera } = loadPresentation('presentation/shared/MapMovement.ts');
-const { mapViewport } = loadPresentation('presentation/browser/MapViewport.ts');
+const { mapPixelZoom, MAP_TILE_SIZE } = loadPresentation('presentation/shared/MapScale.ts');
 const { GameWorld } = loadPresentation('simulation/GameWorld.ts');
 const { maps, views } = require('../assets/resources/gameplay/v1/region01.json');
 const authored = build();
@@ -26,10 +26,11 @@ function overlap(a,b) {
     return a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
 }
 
-test('town portraits stand at their authored resident tile while the visitor interacts from the other side of the counter', () => {
+test('town residents remain visible at their authored tile without portraits or names on the map', () => {
     for (const {id} of Object.values(maps).filter(map => map.parentTownId)) {
         const {map,project} = scene(id);
         for (const [index, object] of map.objects.entries()) {
+            if (object.kind !== 'facility' && !object.resident) continue;
             assert.ok(object.resident, id + ' / ' + object.id);
             assert.notDeepEqual(object.resident, {x:object.x,y:object.y});
             const {camera,objects} = project(object.x,object.y,16,11,object.id);
@@ -38,6 +39,8 @@ test('town portraits stand at their authored resident tile while the visitor int
             assert.equal(npc.center.x, Math.round((object.resident.x-camera.x)*32)+16);
             assert.equal(npc.center.y, Math.round((object.resident.y-camera.y)*32)+16);
             assert.equal(npc.selected,true);
+            assert.deepEqual(npc.sign,{});
+            assert.equal(npc.label,undefined);
         }
     }
 });
@@ -109,15 +112,30 @@ test('browser device captions follow their world anchors through camera movement
         'a caption clips at the viewport edge without moving onto the screen');
     assert.equal(afterScroll(tools).selected,true);
 
-    // Neither a crossing hero nor a tank parked behind the caption may make it blink.
-    for (const [id,x,y] of [[sample,3,3],[tools,7,5]]) {
-        assert.deepEqual(project(x,y,left)(id)?.label,initial(id).label);
-        assert.deepEqual(project(6,7,left)(id)?.label,initial(id).label);
-    }
-    Object.assign(tank,{mapId:map.id,x:3,y:3});
+    assert.equal(project(3,3,left)(sample)?.label,undefined,'a fixed caption yields to the player');
     assert.deepEqual(project(6,7,left)(sample)?.label,initial(sample).label);
+    const moved = project(7,5,left)(tools).label;
+    assert.ok(moved && !overlap(moved,{x:7*32,y:5*32,width:32,height:32}),'the pickup marker moves clear of the player');
+    assert.notDeepEqual(moved,initial(tools).label);
+    assert.deepEqual(project(6,7,left)(tools)?.label,initial(tools).label);
+    Object.assign(tank,{mapId:map.id,x:3,y:3});
+    assert.equal(project(6,7,left)(sample)?.label,undefined,'the caption also yields to a parked vehicle');
     const hangar = 'chapter.r01.tank_terminal';
     assert.equal(project(29,16,{x:16,y:8})(hangar),undefined);
+});
+
+test('the tool bag floor art yields when the player crosses it and returns until collected', () => {
+    const {map,view,state,hero,tank} = scene('r01_lab');
+    const tools=map.objects.find(o=>o.id==='chapter.r01.toolbag');
+    const decor=view.layers.find(layer=>layer.name==='Decor');
+    const variant=x=>pickupDecorUnderActors(map,view,state,{x,y:tools.y},tank);
+    const draw=(covered,flags=state.flags)=>fieldTile(view,decor,map,flags,tools.x,tools.y,null,covered);
+    assert.ok(draw(variant(tools.x-1)));
+    assert.equal(draw(variant(tools.x-.5)),0,'an interpolated sprite already overlaps the item');
+    assert.equal(draw(variant(tools.x)),0,'the sprite stays clear when standing on the item tile');
+    assert.ok(draw(variant(tools.x+1)),'stepping off the tile does not collect the item');
+    assert.equal(draw(variant(tools.x+1),{...state.flags,[tools.flag]:true}),0,'the art stays gone after collection');
+    assert.notEqual(hero.position.x,tools.x,'rendering does not modify position');
 });
 
 test('the observation window caption stays attached to its glass while focus uses the corridor trigger', () => {
@@ -197,10 +215,10 @@ test('published world tiles are empty until the corresponding chunk is installed
         fieldTile(room.view,layer,room.map,room.state.flags,room.hero.position.x,room.hero.position.y));
 });
 
-test('large browser stages stay inside the resident chunk margin', () => {
-    for (const [width,height,dpr] of [[8000,500,1], [500,5000,2], [3840,2160,1]]) {
-        const pixels = mapViewport(width,height,dpr,undefined,false,true);
-        assert.ok(pixels.width / (32 * pixels.scale) <= 60);
-        assert.ok(pixels.height / (32 * pixels.scale) <= 60);
+test('large Creator viewports stay inside the resident chunk margin', () => {
+    for (const [width,height,ratio,dpr] of [[8000,500,1,1], [500,5000,2,2], [3840,2160,1,1]]) {
+        const zoom = mapPixelZoom(width,height,ratio,dpr,true,false);
+        assert.ok(width / (MAP_TILE_SIZE * zoom) <= 60);
+        assert.ok(height / (MAP_TILE_SIZE * zoom) <= 60);
     }
 });

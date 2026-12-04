@@ -51,6 +51,7 @@ export interface ChapterNpcContent {
     interactionLines: Readonly<Record<string, readonly AuthoredTurn[]>>;
     inspectionVisuals: Readonly<Record<string, string>>;
     bounty: { id: string; objectId: string; payout: number; route: string; collection: string; landmarkId: string };
+    fieldBounties: readonly { id: string; mapId: string; zoneId: string; tableId: string; payout: number; label: string; areaName: string; hint: string }[];
 }
 
 const { profiles, placements, lines, dialogue, clues, bounty, interactionLines, inspectionVisuals } = freeze(chapterNpcsData);
@@ -58,6 +59,8 @@ const { profiles, placements, lines, dialogue, clues, bounty, interactionLines, 
 export const SCRAPYARD_LANDMARK = bounty.landmarkId;
 export const RIVETJAW_ROUTE = bounty.route;
 export const RIVETJAW_COLLECTION = bounty.collection;
+export const RIVETJAW_NOTICE = 'notice.r01.rivetjaw';
+export const HUNTER_OFFICE = 'facility.r01.guild';
 
 export function chapterLine(id: string, values: Record<string, string | number> = {}): string {
     const text = lines[id];

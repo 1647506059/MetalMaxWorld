@@ -299,8 +299,12 @@ def validate_town(logic,ts,rooms):
             assert base.route(logic, logic['spawns']['south_gate'], door, mode, footprint), room['key'] + ' outdoor ' + mode
             assert base.route(indoors, entrance, exit, mode, footprint), room['key'] + ' indoor ' + mode
         for service in room['objects']:
-            assert base.route(indoors, entrance, service, 'walk'), service['id']
-            assert base.route(indoors, entrance, service['resident'], 'walk'), service['id'] + ' resident'
+            if 'resident' in service:
+                assert base.route(indoors, entrance, service, 'walk'), service['id']
+                assert base.route(indoors, entrance, service['resident'], 'walk'), service['id'] + ' resident'
+            else:
+                assert any(base.route(indoors, entrance, {'x':service['x'] + dx, 'y':service['y'] + dy}, 'walk')
+                           for dx, dy in ((0,1),(0,-1),(1,0),(-1,0))), service['id']
     atlas=Image.open(DEST/ts['image']).convert('RGBA')
     for i in range(ts['tilecount']):
         x=i%ts['columns']*34+1;y=i//ts['columns']*34+1

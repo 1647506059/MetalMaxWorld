@@ -37,5 +37,10 @@ for (const file of scenes) {
 }
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 assert.equal(packageJson.creator.version, '3.8.8'); assert.equal(packageJson.uuid, 'd0555cef-1042-4336-956a-1b3b3f459abd'); assert.equal(packageJson.pink.uuid, 'aadf444a-d8d7-4114-9e29-695a5d2cdfbd');
-for (const plugin of ['astc', 'buildversion', 'export-level', 'export-text', 'export-ui', 'gench', 'plugin-import-2x', 'ssr-shaderfx-editor', '骨骼查看器(creator3.x)']) assert.ok(fs.existsSync(path.join(root, 'extensions', plugin, 'package.json')));
-console.log('Scene serialization, script UUID references, isolated scene roots, single main bootstrap, original project/scene UUIDs and nine plugins passed. Editor execution is not verified by this check.');
+for (const plugin of ['export-ui', 'funplay-cocos-mcp']) {
+    const directory = path.join(root, 'extensions', plugin);
+    const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'));
+    assert.equal(manifest.name, plugin);
+    assert.ok(fs.existsSync(path.join(directory, manifest.main)), `${plugin}: extension entry is missing`);
+}
+console.log('Scene serialization, script UUID references, isolated scene roots, single main bootstrap, original project/scene UUIDs and project extension entry points passed. Editor execution is not verified by this check.');

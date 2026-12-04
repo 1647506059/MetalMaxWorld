@@ -28,3 +28,4 @@ npc.r01.world.west_resident	西河村民	西河村民	personality.r01.world.west
 npc.r01.world.south_resident	南岸住户	南岸住户	personality.r01.world.south_resident		speaker-world-south-resident
 npc.r01.world.ferryman	南河船工	南河船工	personality.r01.world.ferryman		speaker-world-ferryman
 npc.r01.world.oasis_resident	绿洲住户	绿洲住户	personality.r01.world.oasis_resident		speaker-world-oasis-resident
+npc.r01.town.bar	酒吧老板	东岸酒吧老板	personality.r01.town.bar	true

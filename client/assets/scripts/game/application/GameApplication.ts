@@ -91,7 +91,7 @@ export class GameApplication {
         this.update = Object.freeze({ ...this.update, kind, snapshot,
             events: result?.events ?? NO_EVENTS, scene: kind === 'scene' ? this.sceneState() : this.update.scene,
             ...(result?.ok || kind === 'scene' ? this.fieldState() : {}) });
-        this.enqueue(this.update, [...this.listeners]);
+        this.enqueue(this.update, Array.from(this.listeners));
     }
     private enqueue(update: GameUpdate, listeners: Subscription[]): void {
         this.notifications.push({ update, listeners });
@@ -125,7 +125,7 @@ export class GameApplication {
         if (!this.started || this.update.scene.busy || this.update.scene.blocked || this.snapshot.pending)
             return { ok: false, error: 'Application is not ready', events: NO_EVENTS, snapshot: this.snapshot };
         // Runtime allow-list: external UI cannot forge internal commit/abort commands.
-        if (!['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'BattleAction', 'FinishBattle', 'Equipment', 'Shop', 'UseSupply'].includes(command?.type)) return { ok: false, error: 'Not a player command', events: NO_EVENTS, snapshot: this.snapshot };
+        if (!['Move', 'Face', 'Step', 'Wait', 'ChangeTravelMode', 'Interact', 'BattleAction', 'FinishBattle', 'Equipment', 'Shop', 'UseSupply', 'Expedition', 'TownLife', 'FieldBounty', 'Party'].includes(command?.type)) return { ok: false, error: 'Not a player command', events: NO_EVENTS, snapshot: this.snapshot };
         if (this.residency) {
             try {
                 const target = this.world.chunkDestination(command);

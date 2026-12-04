@@ -77,7 +77,7 @@ export class FieldTerrain {
         for (const o of map.objects) {
             if (o.unlockFlag && !s.flags[o.unlockFlag]) hiddenObjects.add(o.id);
         }
-        const visibility = JSON.stringify([fixturesVisible,hiddenAreas.map(a => a.requiresFlag),[...hiddenObjects]]);
+        const visibility = JSON.stringify([fixturesVisible,hiddenAreas.map(a => a.requiresFlag),Array.from(hiddenObjects)]);
         if (visibility !== this.visibility) {
             this.visibility = visibility;
             this.fixed = this.dressing.filter(r => (!r.objectId || !hiddenObjects.has(r.objectId)) && !hiddenAreas.some(a =>

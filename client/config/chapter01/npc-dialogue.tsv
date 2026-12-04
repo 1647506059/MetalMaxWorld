@@ -1,11 +1,11 @@
-﻿id	npcId	kind	text
+id	npcId	kind	text
 npc.r01.town.father.clue	npc.r01.town.father		我找你那几天，看见回收工绕开镇北的废料场。真要去追铆牙，先把归途的装甲和主炮弹补足。
 npc.r01.town.father.aftermath	npc.r01.town.father	aftermath	回收工又从北边进货了。你把车开进院子，我听听发动机漏不漏气。
 npc.r01.town.guild.clue	npc.r01.town.guild		通缉照上是台有大夹爪的履带拆解机。废料场里也有普通怪物。确认铆牙停机后回来找我，赏钱就记在这一单。
 npc.r01.town.guild.aftermath	npc.r01.town.guild	aftermath	通缉单已摘下来了。我给回收工留了一份结案的抄件。
 npc.r01.town.equipment.greeting	npc.r01.town.equipment	greeting	护具试了再买。荒地上哪块铁皮会飞起来，谁也说不准。
 npc.r01.town.equipment.clue	npc.r01.town.equipment		上次一位回收工从废料围栏的缺口逃回来，护背给刮成了两片。要去找铆牙，最好驾车穿过缺口。
-npc.r01.town.tools.greeting	npc.r01.town.tools	greeting	应急包治伤，维修包补装甲。你从路上捡来的废件也可以放秤上。
+npc.r01.town.tools.greeting	npc.r01.town.tools	greeting	应急包在这边，路上捡来的废件也能放秤上。战车补给去南边大车库。
 npc.r01.town.tools.clue	npc.r01.town.tools		回收工说，通往废料堆的轮印在围栏缺口分开了。找那串最宽的履带印，顺着它往东北。车上留一包补装甲的耗材。
 npc.r01.town.vehicle.greeting	npc.r01.town.vehicle	greeting	把车开进镇，我给你看装甲厚度和弹仓。炮弹和装甲片各有价。
 npc.r01.town.vehicle.clue	npc.r01.town.vehicle		铆牙会先把夹爪张开，下一回合才下重手。看见它张爪就准备防御。留几发主炮弹给它。
@@ -98,3 +98,37 @@ shazhou.eastern-goods.before-home	npc.r01.world.shazhou		好东西我替你留�
 shazhou.eastern-goods.after-home	npc.r01.world.shazhou		短管步枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。
 laoshuan.vehicle	npc.r01.world.laoshuan		新零件先收好，别见到插口就硬装。车况、承载和适配都得看清。你回收的机关炮有自己的用处，别急着换。
 ahe.route	npc.r01.world.ahe		往东走之前，把补给备齐。小树林得下车，密林就别硬钻了，进来时记住车停在哪。
+npc.r01.town.bar.greeting	npc.r01.town.bar	greeting	坐吧。跑北线的车队都在这儿歇脚。想问哪段路？
+npc.r01.town.bar.road	npc.r01.town.bar		早班车说旧桥还能走。要去北边回收场，过桥后找大路北侧的岔口。
+npc.r01.town.bar.town	npc.r01.town.bar		通缉单贴在东北的猎人中心。南边大车库左右两个柜台，出镇前记得看看弹仓。
+npc.r01.town.bar.clue	npc.r01.town.bar		昨晚一个回收工说，过了围栏缺口有两串车印。铆牙是履带车，跟最宽的那串往东北走。
+guild.greeting	npc.r01.town.guild	greeting	通缉单在墙上。要查赏金，或是有战果要报，就来柜台。
+guild.reward.wanted			铆牙悬赏 {payout}G。回收队确认目标停机后，持击破记录到柜台结算。
+guild.reward.pending			铆牙悬赏 {payout}G，已确认停机。请选择「提交战果」领取。
+guild.reward.claimed			铆牙悬赏 {payout}G，已结清。
+guild.report.wanted			还没有铆牙停机的记录。回收队确认后再来提交。
+town-life.bar.receipt	npc.r01.town.bar		今天煮了姜茶。坐暖和了再上路。
+town-life.lamp.receipt	npc.r01.town.father		工位灯装上了。以后修东西，再晚也看得清刻度。
+town-life.relief.receipt	npc.r01.town.guild		这份钱记到驿站账上。补水桶和绷带都还缺货。
+town-life.relief.ready	npc.r01.town.guild		钱凑足了，水桶和绷带随下一班车送走。公会内西北边挂出了风路捐助纪念牌。
+town-life.retire.closed	npc.r01.town.father		卸下出门的工具包吧。明早铺门照常开，有人等着修车。
+town-life.retire.summary			车钥匙挂回工位旁。后来每有车队从锈河出发，总有人来修理铺问起这位走过北岸的驾驶员。
+town-life.retire.road-closed			那天傍晚，你把南路清障的消息带回修理铺。父亲挪开了工作台旁的凳子，让温缆和乔临也坐下。
+town-life.retire.road-summary			回潮堤站与风阀试车场重新有了来往的车辆。你把旧工牌挂在墙上，开始替走南路的人照看车辆。离开公会之后，你仍能认出每辆车带回来的尘土来自哪里。
+town-life.retire.keeper-closed			父亲听完守门机停转的消息，把风阀工人带来的小铜钟挂上了门框。「先坐一会儿，今天听听这条路有多安静。」
+town-life.retire.keeper-summary			试跑道改成了修车与救援的练习场。乔临领着新车队熟悉窄道，温缆在站里教人听辨发动机的杂音。你留在锈河。风大的时候，铺门的铜钟会响，路过的人知道可以停下来修车。
+south-road.mechanic			回家报平安后，去松原镇战车店找维修南线水泵的温缆。
+south-road.fighter			温缆已经同行。到鸣沙镇旅店找护路人乔临，打听风阀试车场的断路。
+south-road.clear-track			乔临已经加入。从回潮堤站经南渡板进入风阀试车场，清除试跑道游荡群。
+south-road.ready			南路已经恢复通行。可以继续探索，也可回锈河修理铺，与父亲谈隐退。
+south-road.keeper-ready			南路已经恢复通行。试跑道东南端的风阀守门机却还沿旧轨开火。可以去调查，也可先回锈河修理铺。
+south-road.keeper-cleared			风阀守门机已经停转，救援车可以驶入东南端。回锈河修理铺与父亲谈隐退时，将开启风阀终局。
+companion.mechanic.before			我是温缆。你父亲托车队找过你，能回去就好。回潮堤站东边的游荡群堵住了设备堆，修泵的人进不去。你替我们清条路，我把活交接好，就能跟你走。
+companion.mechanic.ready			堤站来信了，修泵的人已经进场。你带回的运输标记，我认得那道装卸刻痕，鸣沙的乔临也许见过。我带你去找，路上替你照看车。
+companion.mechanic.joined			破损部件先别扔，留一件回收废料给我试试。真到大破，得送回工坊。先去鸣沙旅店找乔临，那段路乔临走得多。
+companion.fighter.before			我叫乔临，以前给南线车队护路。温缆还在等堤站的消息，去松原战车店找找。下游那片围栏里的路，我一个人顾不过来。
+companion.fighter.ready			温缆，你总算来了。我押的补给车被困在试车场外，带伤的人都送到这间旅店了。你们开车压住试跑道，我守住得下车走的缺口。带上我，把南线接回来。
+companion.fighter.joined			车能开的地方交给你，进窄道时让我走前面。先补好人用装备，回潮堤站南渡板那头就是试车场。清出路，还要把人带回来。
+south-road.pump-cleared			东堤游荡群已清除，修泵的人终于能靠近设备。回松原镇战车店，把消息带给温缆。
+south-road.mechanic-clear			温缆请你清理回潮堤站东边设备堆的游荡群。沿锈河南侧旧公路，从南部荒原延伸口进入堤站。
+south-road.mechanic-return			东堤已经清出维修通道。回松原镇战车店找温缆，商量结伴上路。

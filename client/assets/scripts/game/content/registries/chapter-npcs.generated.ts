@@ -179,6 +179,13 @@ export const chapterNpcsData: ChapterNpcContent = {
       "role": "绿洲住户",
       "personalityId": "personality.r01.world.oasis_resident",
       "portraitKey": "speaker-world-oasis-resident"
+    },
+    "npc.r01.town.bar": {
+      "name": "酒吧老板",
+      "role": "东岸酒吧老板",
+      "personalityId": "personality.r01.town.bar",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
     }
   },
   "personalities": {
@@ -385,6 +392,13 @@ export const chapterNpcsData: ChapterNpcContent = {
         "熟悉地方"
       ],
       "voice": "先留水和阴凉处，再指当地可辨认的地标。"
+    },
+    "personality.r01.town.bar": {
+      "traits": [
+        "善听",
+        "熟悉车队"
+      ],
+      "voice": "记得来客跑过的路线，转述见闻时会交代是谁看见的。"
     }
   },
   "placements": {
@@ -417,6 +431,7 @@ export const chapterNpcsData: ChapterNpcContent = {
     "r01_world/landmark.r01.south_village": "npc.r01.world.south_resident",
     "r01_world/landmark.r01.expansion.village_29_155": "npc.r01.world.ferryman",
     "r01_world/landmark.r01.expansion.village_198_150": "npc.r01.world.oasis_resident",
+    "r01_town_room_home-2/facility.r01.bar": "npc.r01.town.bar",
     "r01_town/facility.r01.father": "npc.r01.town.father",
     "r01_town/facility.r01.guild": "npc.r01.town.guild",
     "r01_town/facility.r01.equipment": "npc.r01.town.equipment",
@@ -429,7 +444,8 @@ export const chapterNpcsData: ChapterNpcContent = {
     "r01_dune/facility.r01.equipment": "npc.r01.dune.equipment",
     "r01_dune/facility.r01.tools": "npc.r01.dune.tools",
     "r01_dune/facility.r01.vehicle": "npc.r01.dune.vehicle",
-    "r01_dune/r01_dune.inn": "npc.r01.dune.inn"
+    "r01_dune/r01_dune.inn": "npc.r01.dune.inn",
+    "r01_town/facility.r01.bar": "npc.r01.town.bar"
   },
   "lines": {
     "npc.r01.town.father.clue": "我找你那几天，看见回收工绕开镇北的废料场。真要去追铆牙，先把归途的装甲和主炮弹补足。",
@@ -438,7 +454,7 @@ export const chapterNpcsData: ChapterNpcContent = {
     "npc.r01.town.guild.aftermath": "通缉单已摘下来了。我给回收工留了一份结案的抄件。",
     "npc.r01.town.equipment.greeting": "护具试了再买。荒地上哪块铁皮会飞起来，谁也说不准。",
     "npc.r01.town.equipment.clue": "上次一位回收工从废料围栏的缺口逃回来，护背给刮成了两片。要去找铆牙，最好驾车穿过缺口。",
-    "npc.r01.town.tools.greeting": "应急包治伤，维修包补装甲。你从路上捡来的废件也可以放秤上。",
+    "npc.r01.town.tools.greeting": "应急包在这边，路上捡来的废件也能放秤上。战车补给去南边大车库。",
     "npc.r01.town.tools.clue": "回收工说，通往废料堆的轮印在围栏缺口分开了。找那串最宽的履带印，顺着它往东北。车上留一包补装甲的耗材。",
     "npc.r01.town.vehicle.greeting": "把车开进镇，我给你看装甲厚度和弹仓。炮弹和装甲片各有价。",
     "npc.r01.town.vehicle.clue": "铆牙会先把夹爪张开，下一回合才下重手。看见它张爪就准备防御。留几发主炮弹给它。",
@@ -526,7 +542,41 @@ export const chapterNpcsData: ChapterNpcContent = {
     "shazhou.eastern-goods.before-home": "好东西我替你留着。先回锈河镇报个平安，再来谈东边的货。普通补给现在就能买。",
     "shazhou.eastern-goods.after-home": "短管步枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。",
     "laoshuan.vehicle": "新零件先收好，别见到插口就硬装。车况、承载和适配都得看清。你回收的机关炮有自己的用处，别急着换。",
-    "ahe.route": "往东走之前，把补给备齐。小树林得下车，密林就别硬钻了，进来时记住车停在哪。"
+    "ahe.route": "往东走之前，把补给备齐。小树林得下车，密林就别硬钻了，进来时记住车停在哪。",
+    "npc.r01.town.bar.greeting": "坐吧。跑北线的车队都在这儿歇脚。想问哪段路？",
+    "npc.r01.town.bar.road": "早班车说旧桥还能走。要去北边回收场，过桥后找大路北侧的岔口。",
+    "npc.r01.town.bar.town": "通缉单贴在东北的猎人中心。南边大车库左右两个柜台，出镇前记得看看弹仓。",
+    "npc.r01.town.bar.clue": "昨晚一个回收工说，过了围栏缺口有两串车印。铆牙是履带车，跟最宽的那串往东北走。",
+    "guild.greeting": "通缉单在墙上。要查赏金，或是有战果要报，就来柜台。",
+    "guild.reward.wanted": "铆牙悬赏 {payout}G。回收队确认目标停机后，持击破记录到柜台结算。",
+    "guild.reward.pending": "铆牙悬赏 {payout}G，已确认停机。请选择「提交战果」领取。",
+    "guild.reward.claimed": "铆牙悬赏 {payout}G，已结清。",
+    "guild.report.wanted": "还没有铆牙停机的记录。回收队确认后再来提交。",
+    "town-life.bar.receipt": "今天煮了姜茶。坐暖和了再上路。",
+    "town-life.lamp.receipt": "工位灯装上了。以后修东西，再晚也看得清刻度。",
+    "town-life.relief.receipt": "这份钱记到驿站账上。补水桶和绷带都还缺货。",
+    "town-life.relief.ready": "钱凑足了，水桶和绷带随下一班车送走。公会内西北边挂出了风路捐助纪念牌。",
+    "town-life.retire.closed": "卸下出门的工具包吧。明早铺门照常开，有人等着修车。",
+    "town-life.retire.summary": "车钥匙挂回工位旁。后来每有车队从锈河出发，总有人来修理铺问起这位走过北岸的驾驶员。",
+    "town-life.retire.road-closed": "那天傍晚，你把南路清障的消息带回修理铺。父亲挪开了工作台旁的凳子，让温缆和乔临也坐下。",
+    "town-life.retire.road-summary": "回潮堤站与风阀试车场重新有了来往的车辆。你把旧工牌挂在墙上，开始替走南路的人照看车辆。离开公会之后，你仍能认出每辆车带回来的尘土来自哪里。",
+    "town-life.retire.keeper-closed": "父亲听完守门机停转的消息，把风阀工人带来的小铜钟挂上了门框。「先坐一会儿，今天听听这条路有多安静。」",
+    "town-life.retire.keeper-summary": "试跑道改成了修车与救援的练习场。乔临领着新车队熟悉窄道，温缆在站里教人听辨发动机的杂音。你留在锈河。风大的时候，铺门的铜钟会响，路过的人知道可以停下来修车。",
+    "south-road.mechanic": "回家报平安后，去松原镇战车店找维修南线水泵的温缆。",
+    "south-road.fighter": "温缆已经同行。到鸣沙镇旅店找护路人乔临，打听风阀试车场的断路。",
+    "south-road.clear-track": "乔临已经加入。从回潮堤站经南渡板进入风阀试车场，清除试跑道游荡群。",
+    "south-road.ready": "南路已经恢复通行。可以继续探索，也可回锈河修理铺，与父亲谈隐退。",
+    "south-road.keeper-ready": "南路已经恢复通行。试跑道东南端的风阀守门机却还沿旧轨开火。可以去调查，也可先回锈河修理铺。",
+    "south-road.keeper-cleared": "风阀守门机已经停转，救援车可以驶入东南端。回锈河修理铺与父亲谈隐退时，将开启风阀终局。",
+    "companion.mechanic.before": "我是温缆。你父亲托车队找过你，能回去就好。回潮堤站东边的游荡群堵住了设备堆，修泵的人进不去。你替我们清条路，我把活交接好，就能跟你走。",
+    "companion.mechanic.ready": "堤站来信了，修泵的人已经进场。你带回的运输标记，我认得那道装卸刻痕，鸣沙的乔临也许见过。我带你去找，路上替你照看车。",
+    "companion.mechanic.joined": "破损部件先别扔，留一件回收废料给我试试。真到大破，得送回工坊。先去鸣沙旅店找乔临，那段路乔临走得多。",
+    "companion.fighter.before": "我叫乔临，以前给南线车队护路。温缆还在等堤站的消息，去松原战车店找找。下游那片围栏里的路，我一个人顾不过来。",
+    "companion.fighter.ready": "温缆，你总算来了。我押的补给车被困在试车场外，带伤的人都送到这间旅店了。你们开车压住试跑道，我守住得下车走的缺口。带上我，把南线接回来。",
+    "companion.fighter.joined": "车能开的地方交给你，进窄道时让我走前面。先补好人用装备，回潮堤站南渡板那头就是试车场。清出路，还要把人带回来。",
+    "south-road.pump-cleared": "东堤游荡群已清除，修泵的人终于能靠近设备。回松原镇战车店，把消息带给温缆。",
+    "south-road.mechanic-clear": "温缆请你清理回潮堤站东边设备堆的游荡群。沿锈河南侧旧公路，从南部荒原延伸口进入堤站。",
+    "south-road.mechanic-return": "东堤已经清出维修通道。回松原镇战车店找温缆，商量结伴上路。"
   },
   "dialogue": {
     "npc.r01.town.father": {
@@ -535,6 +585,7 @@ export const chapterNpcsData: ChapterNpcContent = {
     },
     "npc.r01.town.guild": {
       "aftermath": "npc.r01.town.guild.aftermath",
+      "greeting": "guild.greeting",
       "clue": "npc.r01.town.guild.clue"
     },
     "npc.r01.town.equipment": {
@@ -668,6 +719,22 @@ export const chapterNpcsData: ChapterNpcContent = {
     "npc.r01.world.oasis_resident": {
       "greeting": "npc.r01.world.oasis_resident.greeting",
       "clue": "npc.r01.world.oasis_resident.clue"
+    },
+    "npc.r01.town.bar": {
+      "greeting": "npc.r01.town.bar.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问北边的路",
+          "lineId": "npc.r01.town.bar.road"
+        },
+        {
+          "id": "town",
+          "label": "问镇上的去处",
+          "lineId": "npc.r01.town.bar.town"
+        }
+      ],
+      "clue": "npc.r01.town.bar.clue"
     }
   },
   "clues": {
@@ -820,6 +887,11 @@ export const chapterNpcsData: ChapterNpcContent = {
         {
           "npcId": "npc.r01.town.tools",
           "lineId": "npc.r01.town.tools.clue",
+          "trigger": "ask-bounty"
+        },
+        {
+          "npcId": "npc.r01.town.bar",
+          "lineId": "npc.r01.town.bar.clue",
           "trigger": "ask-bounty"
         }
       ]
@@ -984,6 +1056,108 @@ export const chapterNpcsData: ChapterNpcContent = {
     "r01_factory/chapter.r01.cabinet": "object-supplies",
     "r01_factory/chapter.r01.surface_sign": "object-survey"
   },
+  "fieldBounties": [
+    {
+      "id": "bounty.r01.ironback",
+      "mapId": "r01_world",
+      "zoneId": "zone.r01.outer_forest",
+      "tableId": "encounter.r01.ironback",
+      "payout": 180,
+      "label": "铁背蜗",
+      "areaName": "东线林带",
+      "hint": "城外林带有拖着铁壳的巨蜗。那里常见酸囊虫，沿着林缘走就能发现活动痕迹。"
+    },
+    {
+      "id": "bounty.r01.road_spike",
+      "mapId": "r01_world",
+      "zoneId": "zone.r01.wilderness",
+      "tableId": "encounter.bounty.road_spike",
+      "payout": 120,
+      "label": "路钉群主",
+      "areaName": "旧路荒地",
+      "hint": "锈河以西的旧路上有三角形齿痕。那只大蚁把路钉拖回巢，后面总跟着一只拾铁蚁。"
+    },
+    {
+      "id": "bounty.r01.signal_runner",
+      "mapId": "r01_world",
+      "zoneId": "zone.r01.wilderness",
+      "tableId": "encounter.bounty.signal_runner",
+      "payout": 145,
+      "label": "三足信号车",
+      "areaName": "旧路荒地",
+      "hint": "沿旧路往西，荒地夜里有短促的红光。那辆信号车会停下来架稳天线，闪过两次就准备开火。"
+    },
+    {
+      "id": "bounty.r01.press_claw",
+      "mapId": "r01_world",
+      "zoneId": "zone.r01.scrapyard",
+      "tableId": "encounter.bounty.press_claw",
+      "payout": 230,
+      "label": "回收场压板机",
+      "areaName": "北岸回收场",
+      "hint": "北岸回收场的围栏内有被压扁的车门。压板机开炮前会把作业灯转向路面。"
+    },
+    {
+      "id": "bounty.r01.ash_moth",
+      "mapId": "r01_world",
+      "zoneId": "zone.r01.scrapyard",
+      "tableId": "encounter.bounty.ash_moth",
+      "payout": 165,
+      "label": "灰翅蚀蛾",
+      "areaName": "北岸回收场",
+      "hint": "回收场的旧油桶外有一层灰色薄翅。那只蛾先喷酸再扑咬，出发前到道具店买中和补给。"
+    },
+    {
+      "id": "bounty.r01.branch_ant",
+      "mapId": "r01_world",
+      "zoneId": "zone.r01.outer_forest",
+      "tableId": "encounter.bounty.branch_ant",
+      "payout": 225,
+      "label": "倒枝猎蚁",
+      "areaName": "东线林带",
+      "hint": "经过东线林带时留意倒树下的回头足迹。猎蚁会在伏击前缩进树根，等它伸出来再开炮。"
+    },
+    {
+      "id": "bounty.r02.dry_pump",
+      "mapId": "r02_tideworks",
+      "zoneId": "zone.r02.east",
+      "tableId": "encounter.bounty.dry_pump",
+      "payout": 250,
+      "label": "拒水旧泵",
+      "areaName": "回潮堤站东设备堆",
+      "hint": "堤站东侧设备堆的旧泵拖着铁管来回滑动。它的喷口转向你时，留意下一次射击。"
+    },
+    {
+      "id": "bounty.r02.reed_snail",
+      "mapId": "r02_tideworks",
+      "zoneId": "zone.r02.reeds",
+      "tableId": "encounter.bounty.reed_snail",
+      "payout": 260,
+      "label": "芦潮响螺",
+      "areaName": "回潮堤站南芦苇带",
+      "hint": "堤站南侧的芦苇贴地倒伏，壳里的铁片会跟风敲响。芦苇深处适合步行，响螺开壳时防备酸雾。"
+    },
+    {
+      "id": "bounty.r03.rail_validator",
+      "mapId": "r03_windlock",
+      "zoneId": "zone.r03.track",
+      "tableId": "encounter.bounty.rail_validator",
+      "payout": 310,
+      "label": "裂轨校验车",
+      "areaName": "风阀试车场东跑道",
+      "hint": "风阀试车场东面的轮印呈锯齿形。校验车每次测轨后会发出两声鸣笛，接着放炮。"
+    },
+    {
+      "id": "bounty.r03.cellar_bug",
+      "mapId": "r03_windlock",
+      "zoneId": "zone.r03.service",
+      "tableId": "encounter.bounty.cellar_bug",
+      "payout": 295,
+      "label": "盐背穴虫",
+      "areaName": "风阀试车场西维护区",
+      "hint": "维护区的工具箱旁有蜕下的白壳。盐背穴虫占着背风的窄道，收尾前会伸出麻痹毒针。"
+    }
+  ],
   "bounty": {
     "id": "bounty.r01.rivetjaw",
     "objectId": "visible.r01.scrap_guard",

@@ -1,9 +1,10 @@
-import { isEncounterSafe, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
+import { isEncounterSafe, movementBarrier, portalAt } from '../content/definitions/MapDefinition';
 import type { Facing, MapDefinition, Point, TravelMode } from '../content/definitions/MapDefinition';
 import { DIRECTIONS } from '../simulation/contracts/Contracts';
 
 /** Optional input assistance. Its output still goes through normal Move commands. */
-export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) => boolean, mode: TravelMode): Facing[] {
+export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) => boolean, mode: TravelMode,
+    flags: Readonly<Record<string,boolean>> = {}): Facing[] {
     const safe = (point: Point): boolean => isEncounterSafe(map, point);
     // A reachable safe route wins over a shorter route through random encounters.
     if (safe(from)) { const path = search(true); if (path) return path; }
@@ -30,7 +31,8 @@ export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) 
             if (at !== start && portalAt(map,p)) continue;
             directions.forEach((d, i) => {
                 const next = { x: p.x + d.dx, y: p.y + d.dy };
-                if ((safeOnly && !safe(next)) || !passable(map, next, mode)) return;
+                // An interaction may aim at the doorway itself, even if it still needs a permit.
+                if ((safeOnly && !safe(next)) || movementBarrier(map, next, mode, flags, null)) return;
                 const k = index(next); if (previous[k] !== -1) return;
                 previous[k] = at; via[k] = i; queue.push(k);
             });

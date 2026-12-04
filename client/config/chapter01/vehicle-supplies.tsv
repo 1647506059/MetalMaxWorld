@@ -1,3 +1,4 @@
 id	name	sell	useId	effect	amount	exploration	battle
 item.repair	装甲补充包	20	repair	restoreSp	35	nearVehicle	driving
 item.shells	备用炮弹箱	12	shells	restoreMainAmmo	4	nearVehicle
+item.r01.armor_rinse	装甲洗剂	11	cleanse_vehicle	cleanseVehicle	1	nearVehicle	driving

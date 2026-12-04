@@ -3,9 +3,32 @@ const assert = require('node:assert/strict');
 const { build } = require('../tools/export-v1-content.cjs');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
-const { buildRegionSurvey,paintRegionSurvey,surveyCanvas,surveyWindow } = loadPresentation('presentation/shared/RegionSurvey.ts');
+const { buildRegionSurvey,paintRegionSurvey,surveyCanvas,surveyScale,surveyWindow,zoomSurveyWindow } = loadPresentation('presentation/shared/RegionSurvey.ts');
 const {maps,views}=build();
 const inside=(r,x,y)=>x>=r.x && x<r.x+r.width && y>=r.y && y<r.y+r.height;
+
+test('survey magnification holds the requested scale, clamps panning and clips edge markers',()=>{
+    const bounds={x:-96,y:-52,width:320,height:288};
+    const canvas={width:850,height:460};
+    const center={x:20,y:30};
+    assert.deepEqual(zoomSurveyWindow(bounds,center,1,canvas),bounds);
+    for (const zoom of [2,4,8]) {
+        const area=zoomSurveyWindow(bounds,center,zoom,canvas);
+        assert.ok(inside(area,center.x,center.y));
+        assert.ok(Math.abs(surveyScale(area,canvas)/surveyScale(bounds,canvas)-zoom)<1e-10);
+        assert.equal(zoomSurveyWindow(bounds,{x:-999,y:-999},zoom,canvas).x,bounds.x);
+        const far=zoomSurveyWindow(bounds,{x:999,y:999},zoom,canvas);
+        assert.equal(far.y+far.height,bounds.y+bounds.height);
+    }
+    const marker={id:'edge',name:'边缘',x:bounds.x,y:bounds.y,role:'exit',color:'#ff0000'};
+    const area=zoomSurveyWindow(bounds,marker,8,canvas);
+    const rectangles=[];
+    paintRegionSurvey({terrain:[],markers:[marker]},area,marker,(color,x,y,w,h)=>{
+        assert.ok(x>=0 && y>=0 && x+w<=canvas.width && y+h<=canvas.height);
+        rectangles.push(color);
+    },canvas);
+    assert.ok(rectangles.includes(marker.color));
+});
 
 test('the survey takes its road, river, woodland and ridge colors from the authored overworld layers and projects negative coordinates',()=>{
     const {r01_lab,...legacyMaps}=maps;

@@ -24,19 +24,21 @@ function engine() {
     class Component { isValid = true; }
     class UITransform {
         setContentSize(w,h) { this.width=w; this.height=h; }
+        get contentSize() { return {width:this.width,height:this.height}; }
         hitTest(p) { return Math.abs(p.x-this.node.position.x)<=this.width/2 && Math.abs(p.y-this.node.position.y)<=this.height/2; }
     }
-    class Label { static Overflow = { CLAMP: 2 }; isValid = true; string = ''; }
+    class Label { static Overflow = { CLAMP: 2, SHRINK: 3, RESIZE_HEIGHT: 4 }; isValid = true; string = ''; }
     class Camera {}
     class Sprite { static SizeMode = { CUSTOM: 1 }; }
     class AudioSource { played=[];playOneShot(clip){this.played.push(clip);}stop(){} }
     class Graphics { rect() {} fill() {} clear() {} }
     class SpriteFrame { isValid = true; destroy() { this.isValid = false; } }
     class Node {
-        static EventType = { TOUCH_START:'start', TOUCH_MOVE:'move', TOUCH_END:'end', TOUCH_CANCEL:'cancel' };
+        static EventType = { TOUCH_START:'start', TOUCH_MOVE:'move', TOUCH_END:'end', TOUCH_CANCEL:'cancel', MOUSE_WHEEL:'wheel' };
         constructor(name='') { this.name=name; this.children=[]; this.events=new Map(); this.components=new Map(); this.isValid=true; this.active=true; }
         addChild(node) { this.children.push(node); }
         setPosition(x,y) { this.position={x,y}; }
+        setScale(x,y,z) { this.scale={x,y,z}; }
         addComponent(Type) { const c=new Type(); c.node=this; this.components.set(Type,c); return c; }
         getComponent(Type) { return this.components.get(Type) || null; }
         getComponentInChildren(Type) { return this.getComponent(Type) || this.children.map(n=>n.getComponentInChildren(Type)).find(Boolean); }
@@ -50,10 +52,11 @@ function engine() {
         EditBox:class{static EventType={EDITING_RETURN:'editing-return'};},
         BlockInputEvents:class{}, Color:class{constructor(...values){this.values=values;}fromHEX(hex){this.hex=hex;return this;}}, Rect:class{},
         _decorator:{ccclass:()=>Type=>Type}, Layers:{Enum:{UI_2D:1,DEFAULT:2}}, director:{addPersistRootNode(){}},
+        screen:{windowSize:{width:1280,height:720},devicePixelRatio:1}, view:{setDesignResolutionSize(){}}, ResolutionPolicy:{SHOW_ALL:2},
         Input:{EventType:{KEY_DOWN:'down',KEY_UP:'up'}},Game:{EVENT_HIDE:'hide'},input,game,
         KeyCode:{ARROW_UP:1,KEY_W:2,ARROW_RIGHT:3,KEY_D:4,ARROW_DOWN:5,KEY_S:6,ARROW_LEFT:7,KEY_A:8,
-            KEY_E:9,KEY_V:10,KEY_R:11,KEY_I:12,KEY_M:13,KEY_J:14,KEY_X:15,ENTER:16,ESCAPE:17,SPACE:18,F3:19,
-            DIGIT_1:31,DIGIT_2:32,DIGIT_3:33,DIGIT_4:34,DIGIT_5:35,DIGIT_6:36},
+            KEY_E:9,KEY_V:10,KEY_R:11,KEY_I:12,KEY_M:13,KEY_J:14,KEY_X:15,ENTER:16,ESCAPE:17,SPACE:18,F3:19,KEY_Q:20,KEY_T:21,
+            DIGIT_1:31,DIGIT_2:32,DIGIT_3:33,DIGIT_4:34,DIGIT_5:35,DIGIT_6:36,DIGIT_7:37,DIGIT_8:38,DIGIT_9:39},
         sys:{localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}},
     };
     return {cc,store};
@@ -69,27 +72,41 @@ function content(minSteps=1000) {
 }
 function actor(app) { return app.snapshot.ecs.entities.find(e=>e.components.identity.persistentId===contracts.HERO).components; }
 const settle = () => new Promise(resolve=>setImmediate(resolve));
-async function bootstrapFixture() {
+async function bootstrapFixture(preferences) {
     const {cc,store}=engine(),context={application:null,collisionDebug:false},state={loadFailures:0,sceneFailures:0,binds:0};
+    if (preferences) store.set('mmw.cocos.preferences',JSON.stringify(preferences));
     const assets={content:content(),dispose(){}};
+    const viewport=load('CreatorViewport.ts',{cc});
     class Port { async prepare(){ if(state.sceneFailures-->0)throw Error('scene unavailable');return {instanceId:'test',async activate(){},dispose(){}}; } }
-    class BattleView { bind(){state.binds++;} }
+    class BattleView { bind(){state.binds++;} setAudioPreferences(sound,music){state.audio={sound,music};} }
     const {GameBootstrap}=load('GameBootstrap.ts',{
         cc,'../../../load':{default:class{}},'../../application/GameApplication':{GameApplication},
         '../../application/FirstChapterSave':require('../.logic-build/application/FirstChapterSave'),
         '../../application/Navigation':require('../.logic-build/application/Navigation'),
         '../../infrastructure/cocos/AppContext':{AppContext:context},'../../infrastructure/cocos/CocosV1ScenePort':{CocosV1ScenePort:Port},
         '../../infrastructure/cocos/V1Resources':{async loadV1Resources(){if(state.loadFailures-->0)throw Error('resource unavailable');return assets;}},
-        './BattlePresenter':{BattlePresenter:BattleView},'../../simulation/contracts/Contracts':contracts,
+        './BattlePresenter':{BattlePresenter:BattleView},'./CreatorViewport':viewport,'../../simulation/contracts/Contracts':contracts,
+        'cc/env':{PREVIEW:false},
+        '../../simulation/ecs/World':require('../.logic-build/simulation/ecs/World'),
+        '../../simulation/ecs/EntityQueries':require('../.logic-build/simulation/ecs/EntityQueries'),
+        './FieldRoute':loadPresentation('presentation/cocos/FieldRoute.ts'),
         './FieldPanel':load('FieldPanel.ts',{cc,'../shared/FieldGuide':loadPresentation('presentation/shared/FieldGuide.ts'),
             '../shared/FieldArt':loadPresentation('presentation/shared/FieldArt.ts'),
             '../shared/RegionSurvey':loadPresentation('presentation/shared/RegionSurvey.ts')}),
+        '../shared/CounterMenu':loadPresentation('presentation/shared/CounterMenu.ts'),
         '../shared/FieldArt':loadPresentation('presentation/shared/FieldArt.ts'),
         '../shared/FieldCollisionDebug':loadPresentation('presentation/shared/FieldCollisionDebug.ts'),
         '../shared/FieldGuide':loadPresentation('presentation/shared/FieldGuide.ts'),
         '../../simulation/ChapterServices':require('../.logic-build/simulation/ChapterServices'),
+        '../../simulation/InventoryOwnership':require('../.logic-build/simulation/InventoryOwnership'),
+        '../../simulation/ActorProgression':require('../.logic-build/simulation/ActorProgression'),
+        '../../simulation/ChapterDialogue':require('../.logic-build/simulation/ChapterDialogue'),
+        '../../content/definitions/ChapterItems':require('../.logic-build/content/definitions/ChapterItems'),
         '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
         '../../simulation/systems/ChapterSystem':require('../.logic-build/simulation/systems/ChapterSystem'),
+        '../../simulation/systems/ExpeditionSystem':require('../.logic-build/simulation/systems/ExpeditionSystem'),
+        '../../simulation/systems/TownLifeSystem':require('../.logic-build/simulation/systems/TownLifeSystem'),
+        '../../simulation/systems/PartySystem':require('../.logic-build/simulation/systems/PartySystem'),
         '../shared/EncounterStatus':loadPresentation('presentation/shared/EncounterStatus.ts'),
         '../shared/MapLift':loadPresentation('presentation/shared/MapLift.ts'),
         '../shared/MapScale':loadPresentation('presentation/shared/MapScale.ts'),
@@ -97,6 +114,125 @@ async function bootstrapFixture() {
     const boot=new GameBootstrap();boot.node=new cc.Node('Canvas');boot.node.addComponent(cc.Camera);
     return {boot,cc,store,state,context,assets,async start(){boot.onLoad();await settle();}};
 }
+test('Creator viewport fills portrait and landscape frames with a bottom overlay over the map',()=>{
+    const {cc}=engine();
+    const renderWindow={width:1280,height:720};
+    const resizes=[];
+    cc.director.root={mainWindow:renderWindow,resize(width,height){resizes.push([width,height]);Object.assign(renderWindow,{width,height});}};
+    const {creatorViewportFor,syncCreatorViewport}=load('CreatorViewport.ts',{cc});
+    const desktop=syncCreatorViewport();
+    assert.equal(syncCreatorViewport(),desktop);
+    for(const [w,h] of [[1280,720],[844,390],[540,720],[390,844],[320,568]]) {
+        const v=creatorViewportFor(w,h,2);
+        assert.ok(Math.abs(v.width/v.height-w/h)<1e-6);
+        assert.ok(Math.abs(v.width*v.scale-w*2)<1e-6);
+        for(const box of [v.map,v.rail]) {
+            assert.ok(Math.abs(box.x)+box.width/2<=v.width/2);
+            assert.ok(Math.abs(box.y)+box.height/2<=v.height/2);
+        }
+        assert.equal(v.map.width,v.width-v.margin*2);
+        assert.ok(Math.abs(v.map.y-v.map.height/2-(v.rail.y-v.rail.height/2))<1e-6);
+        assert.ok(v.rail.y+v.rail.height/2 < v.map.y+v.map.height/2);
+    }
+    cc.screen.windowSize={width:740,height:420};
+    assert.notEqual(syncCreatorViewport(),desktop);
+    syncCreatorViewport();
+    assert.deepEqual(resizes,[[740,420]],'a late fullscreen size should update the render window once');
+});
+test('the exploration status is hidden until requested and opens over the same portrait map',async()=>{
+    const f=await bootstrapFixture();
+    f.cc.screen.windowSize={width:390,height:844};
+    await f.start();
+    const {boot, cc}=f, panel=boot.panel;
+    const map=boot.viewport.map, state=f.context.application.snapshot;
+    const tap=k=>{const event={keyCode:cc.KeyCode[k]};cc.input.emit('down',event);cc.input.emit('up',event);};
+    const overlay=boot.node.children.find(node=>node.name==='FieldOverlayLayer');
+    assert.equal(panel.active,false);
+    assert.ok(!boot.node.children.some(node=>node.name==='GameStatus'||node.name==='Objective'));
+    assert.equal(boot.notice.node.active,false);
+    assert.equal(boot.exploration.active,false);
+    tap('KEY_T');
+    assert.equal(panel.showingStatus,true);
+    assert.ok(overlay.children.includes(panel.root));
+    const size=panel.root.getComponent(cc.UITransform);
+    assert.equal(panel.root.position.y-size.height*panel.root.scale.y/2,map.y-map.height/2);
+    assert.match(panel.root.children.find(node=>node.name==='PanelBody').getComponent(cc.Label).string,/当前目标.*HP/s);
+    assert.equal(boot.viewport.map,map);
+    assert.equal(f.context.application.snapshot,state);
+    tap('KEY_T');
+    assert.equal(panel.active,false);
+    const button=boot.menus['状态'].node;
+    button.emit('end');
+    assert.equal(panel.showingStatus,true);
+    tap('ESCAPE');
+    assert.equal(panel.active,false);
+    assert.equal(boot.viewport.map,map);
+    assert.equal(boot.exploration.active,false);
+    boot.menus['操作'].node.emit('end');
+    assert.equal(boot.exploration.active,true);
+    boot.menus['操作'].node.emit('end');
+    assert.equal(boot.exploration.active,false);
+    assert.equal(boot.viewport.map,map);
+    f.boot.onDestroy();
+});
+
+test('Creator dialogue pages block movement and restore the menu continuation after the final line',async()=>{
+    const f=await bootstrapFixture();await f.start();
+    const panel=f.boot.panel, app=f.context.application;
+    const tap=k=>{const event={keyCode:f.cc.KeyCode[k]}; f.cc.input.emit('down',event); f.cc.input.emit('up',event);};
+    const text=()=>panel.interactionNode.children.find(node=>node.name==='InteractionBody').getComponent(f.cc.Label).string;
+    panel.showInteraction({mapId:'r01_world',objectId:'test',lines:[
+        {kind:'speech',speakerName:'试验员',text:'第一句。'},{kind:'speech',speakerName:'试验员',text:'第二句。'},
+    ]},()=>panel.show('服务','对话已完成。'));
+    const sequence=app.snapshot.commandSequence;
+    assert.equal(text(),'第一句。');
+    assert.equal(panel.interactionNode.position.x,f.boot.viewport.rail.x);
+    assert.equal(panel.interactionNode.position.y,f.boot.viewport.rail.y);
+    tap('ARROW_RIGHT'); f.boot.update(.1);
+    assert.equal(app.snapshot.commandSequence,sequence);
+    tap('KEY_E'); assert.equal(text(),'第二句。');
+    tap('ENTER'); assert.equal(panel.interactionActive,false); assert.equal(panel.active,true);
+    f.boot.onDestroy();
+});
+test('Creator reveals complete dialogue pages and keeps the same panel during resize and page changes',async()=>{
+    const f=await bootstrapFixture(); await f.start();
+    const {boot,cc}=f, panel=boot.panel;
+    const pending=new Map();
+    cc.Texture2D=class { static Filter={NEAREST:0}; };
+    cc.resources={load(path,_type,done){pending.set(path.split('/').at(-2),done);}};
+    const texture={addRef(){},decRef(){},setFilters(){}};
+    cc.SpriteFrame=class { rect={width:24,height:32}; destroy(){} };
+    const speech=(text,portraitKey)=>({kind:'speech',speakerName:'试验员',portraitKey,text});
+    const open=lines=>panel.showInteraction({mapId:'r01_world',objectId:'test',lines});
+    open([speech('第一句。','first'),speech('第二句。','missing')]);
+    const node=panel.interactionNode;
+    const body=node.children.find(child=>child.name==='InteractionBody').getComponent(cc.Label);
+    const portrait=node.children.find(child=>child.name==='InteractionVisual').getComponent(cc.Sprite);
+    assert.equal(node.active,false);
+    panel.advanceInteraction();
+    pending.get('first')(null,texture); await settle();
+    assert.ok(node.active && portrait.spriteFrame);
+    assert.equal(body.string,'第一句。');
+    cc.screen.windowSize={width:390,height:844}; boot.update(.016);
+    assert.equal(panel.interactionNode,node);
+    assert.equal(node.position.y,boot.viewport.rail.y);
+    panel.advanceInteraction();
+    assert.equal(body.string,'第一句。');
+    pending.get('missing')(Error('missing portrait')); await settle();
+    assert.equal(panel.interactionNode,node);
+    assert.ok(node.active);
+    assert.equal(body.string,'第二句。');
+    assert.equal(portrait.spriteFrame,null);
+    open([speech('已关闭。','late')]);
+    const closed=panel.interactionNode;
+    assert.equal(closed,node);
+    assert.equal(body.string,'第二句。');
+    panel.cancelInteraction();
+    pending.get('late')(null,texture); await settle();
+    assert.equal(closed.active,false);
+    assert.equal(panel.interactionActive,false);
+    boot.onDestroy();
+});
 test('Cocos collision debug toggles by F3 and by the exploration control without advancing the world',async()=>{
     const f=await bootstrapFixture();await f.start();
     const sequence=f.context.application.snapshot.commandSequence;
@@ -114,10 +250,10 @@ test('Cocos collision debug toggles by F3 and by the exploration control without
 });
 test('Cocos retries initial resource failure and touch holds stop on cancel/loading without stale movement',async()=>{
     const f=await bootstrapFixture();f.state.loadFailures=1;await f.start();
-    assert.equal(f.context.application,null);assert.match(f.boot.status.string,/初始化失败/);
+    assert.equal(f.context.application,null);assert.match(f.boot.statusText,/初始化失败/);
     await f.boot.retry();const app=f.context.application;assert.ok(app);
-    assert.match(f.boot.status.string,/沿主路回锈河镇/);assert.doesNotMatch(f.boot.status.string,/正在加载|加载场景中/);
-    assert.match(f.boot.status.string,/随机遇怪.*0\/1000/);
+    assert.match(f.boot.statusText,/沿主路回锈河镇/);assert.doesNotMatch(f.boot.statusText,/正在加载|加载场景中/);
+    assert.match(f.boot.statusText,/随机遇怪.*0\/1000/);
     const pad=f.boot.exploration.children.find(n=>n.name==='Moveeast');
     const pos=()=>continuousPoint(actor(app).position);
     pad.emit('start');f.boot.update(.07);assert.equal(pos().x,1);
@@ -125,13 +261,13 @@ test('Cocos retries initial resource failure and touch holds stop on cancel/load
     f.boot.update(.09);assert.equal(pos().x,1,'a short press only faces east');
     pad.emit('start');f.boot.update(.07);f.boot.update(.07);
     const partial=pos().x;assert.ok(partial>1 && partial<1.5);
-    assert.match(f.boot.status.string,/随机遇怪.*0\/1000/);
+    assert.match(f.boot.statusText,/随机遇怪.*0\/1000/);
     pad.emit('cancel');f.boot.update(1);assert.equal(pos().x,partial);
     f.cc.input.emit('down',{keyCode:f.cc.KeyCode.ARROW_RIGHT});assert.equal(pos().x,partial);
-    f.cc.input.emit('down',{keyCode:f.cc.KeyCode.KEY_E});assert.match(f.boot.status.string,/附近没有/);
+    f.cc.input.emit('down',{keyCode:f.cc.KeyCode.KEY_E});assert.match(f.boot.statusText,/请面向/);
     for(let i=0;i<4;i++)f.boot.update(.07);
     assert.ok(pos().x>2 && pos().x<2.25);
-    assert.match(f.boot.status.string,/随机遇怪.*1\/1000/);
+    assert.match(f.boot.statusText,/随机遇怪.*1\/1000/);
     const stopped=pos().x;
     f.cc.game.emit('hide');f.boot.update(1);assert.equal(pos().x,stopped);
     pad.emit('start');f.boot.loading=true;f.boot.update(1);f.boot.loading=false;f.boot.update(1);
@@ -150,9 +286,9 @@ test('Cocos saves and restores via application validation; malformed saves and f
     await f.boot.load(false);assert.notEqual(f.context.application,previous);assert.equal(previous.listenerCount,0);
     assert.equal(actor(f.context.application).position.x,2);assert.equal(f.state.binds,2);
     const current=f.context.application;f.store.set('mmw.cocos.v1','{"invalid":true}');
-    await f.boot.load(false);assert.equal(f.context.application,current);assert.match(f.boot.status.string,/读取失败，当前进度已保留/);
+    await f.boot.load(false);assert.equal(f.context.application,current);assert.match(f.boot.statusText,/读取失败，当前进度已保留/);
     f.state.sceneFailures=1;await f.boot.load(true);assert.equal(f.context.application,current);assert.equal(actor(current).position.x,2);
-    assert.equal(current.scenes.blocked,false);assert.match(f.boot.status.string,/读取失败，当前进度已保留/);
+    assert.equal(current.scenes.blocked,false);assert.match(f.boot.statusText,/读取失败，当前进度已保留/);
     await f.boot.load(true);assert.equal(actor(f.context.application).position.x,1);
     f.boot.onDestroy();
 });
@@ -172,16 +308,15 @@ test('a blocked turn aims at the counter and held keys do not confirm a dialogue
     assert.deepEqual(actor(app).position,{mapId:'r01_world',x:1,y:1,facing:'east'});
     assert.equal(app.snapshot.ecs.entities.find(e=>e.components.vehicle).components.position.facing,'east');
     assert.equal(app.snapshot.map.movedDistance,0);assert.equal(app.snapshot.map.encounterDistance,0);
-    assert.match(f.boot.status.string,/战车需要 2×2 格/);
-    assert.match(f.boot.status.string,/E 调查 · 柜台（附近 2 处）/);
+    assert.match(f.boot.statusText,/战车需要 2×2 格/);
+    assert.match(f.boot.statusText,/E 交互/);
+    assert.doesNotMatch(f.boot.statusText,/柜台|路牌/);
     down('KEY_E');down('KEY_E');
     const panel=f.boot.panel;
-    const label=name=>panel.root.children.find(n=>n.name===name).getComponent(f.cc.Label).string;
-    assert.equal(label('PanelTitle'),'调查附近');
-    assert.match(label('FieldOption0'),/柜台/);assert.match(label('FieldOption1'),/路牌/);
-    up('KEY_E');down('KEY_E');down('KEY_E');
-    assert.equal(label('PanelTitle'),'柜台');assert.match(label('PanelBody'),/柜台的对话/);
-    down('ENTER');assert.equal(panel.active,false);
+    const inspect=name=>panel.interactionNode.children.find(n=>n.name===name).getComponent(f.cc.Label).string;
+    assert.equal(panel.active,false,'A facing interaction starts without a nearby-target list');
+    assert.equal(inspect('InteractionTitle'),'柜台');assert.match(inspect('InteractionBody'),/柜台的对话/);
+    down('ENTER');assert.equal(panel.interactionActive,false);
     down('ARROW_RIGHT');
     const seq=app.snapshot.commandSequence;
     for(let i=0;i<8;i++) f.boot.update(.1);
@@ -211,7 +346,7 @@ test('holding perpendicular directions follows terrain one cell at a time and re
         assert.equal(actor(app).position.x,barrier==='terrain'?3:2);
         assert.equal(actor(app).position.y,1);
         assert.equal(app.snapshot.map.movedDistance-steps,barrier==='terrain'?2:0);
-        if(barrier!=='terrain')assert.match(f.boot.status.string,barrier==='gate'?/闸门正关闭/:/请先取得通行证/);
+        if(barrier!=='terrain')assert.match(f.boot.statusText,barrier==='gate'?/闸门正关闭/:/请先取得通行证/);
         key('up','ARROW_UP');key('up','KEY_D');beat();
         assert.equal(actor(app).position.x,barrier==='terrain'?5:3);
         f.boot.onDestroy();
@@ -270,20 +405,160 @@ test('equipment pages support keyboard and whole-row touches, preserve focus on 
     box.node.emit('editing-return');assert.equal(app.snapshot.commandSequence,savedSeq);
     const bag=goToOption('查看背包'),page=panel.page,stale=child('FieldRow'+bag);
     tap('KEY_W');tap('KEY_S');
-    stale.emit('end');assert.equal(title(),'随身背包');assert.match(child('PanelBody').getComponent(f.cc.Label).string,/×/);
+    stale.emit('end');assert.equal(title(),'携行库存');assert.match(child('PanelBody').getComponent(f.cc.Label).string,/选择人物/);
     tap('ESCAPE');assert.equal(title(),'队伍整备');assert.equal(panel.focus,bag);assert.equal(panel.page,page);
     stale.emit('end');assert.equal(title(),'队伍整备','a destroyed row cannot reopen the bag');
-    tap('ENTER');assert.equal(title(),'随身背包');tap('KEY_E');assert.equal(title(),'队伍整备');
+    tap('ENTER');assert.equal(title(),'携行库存');tap('KEY_E');assert.equal(title(),'主角的库存');
+    tap('ESCAPE');tap('ESCAPE');assert.equal(title(),'队伍整备');
     key('down','ARROW_LEFT');tap('KEY_X');key('down','ARROW_LEFT');
     for(let i=0;i<6;i++) f.boot.update(.1);
     assert.equal(app.snapshot.commandSequence,savedSeq);
     f.boot.onDestroy();
 });
+test('one Creator exploration menu keeps the direct shortcuts and opens grouped counter services',async()=>{
+    const f=await bootstrapFixture(),map=f.assets.content.maps.r01_world;
+    map.objects.push({id:'facility.r01.vehicle',kind:'facility',x:2,y:1,width:1,height:1,label:'战车店',resident:{x:3,y:1}});
+    const create=f.boot.createApplication.bind(f.boot);
+    f.boot.createApplication=()=>{
+        const initial=create(), saved=structuredClone(initial.snapshot);
+        initial.dispose();
+        saved.ecs.entities.find(e=>e.components.inventory).components.inventory.money=500;
+        return create(saved);
+    };
+    await f.start();
+    const app=f.context.application,panel=f.boot.panel;
+    const tap=k=>{const event={keyCode:f.cc.KeyCode[k]};f.cc.input.emit('down',event);f.cc.input.emit('up',event);};
+    const child=name=>panel.root.children.find(n=>n.name===name);
+    const label=name=>child(name).getComponent(f.cc.Label).string;
+    tap('ENTER');assert.equal(label('PanelTitle'),'探索菜单');
+    assert.deepEqual(panel.options.map(option=>option.label),['交谈','调查','乘降','状态','整备','道具','炮弹','地图','手记']);
+    assert.equal(panel.options[0].enabled,false);
+    tap('DIGIT_4');assert.equal(label('PanelTitle'),'队伍状态');
+    tap('ESCAPE');tap('DIGIT_7');assert.equal(label('PanelTitle'),'战车炮弹');
+    tap('ESCAPE');tap('DIGIT_8');assert.ok(child('MapSurvey'));tap('ESCAPE');
+    tap('DIGIT_9');assert.equal(label('PanelTitle'),'旅行手记');tap('ESCAPE');
+    tap('ESCAPE');tap('ARROW_RIGHT');tap('ENTER');
+    assert.equal(panel.options[0].enabled,true);assert.equal(panel.options[1].enabled,false);
+    tap('DIGIT_1');assert.equal(panel.interactionActive,false);
+    assert.equal(label('CounterSpeaker'),'战车店');
+    assert.equal(label('PanelTitle'),'战车店','Greeting and service options should be open together');
+    tap('ESCAPE');assert.equal(label('PanelTitle'),'探索菜单');
+    tap('KEY_E');
+    assert.equal(label('PanelTitle'),'战车店');
+    assert.equal(panel.root.position.x,f.boot.viewport.rail.x);
+    assert.equal(panel.root.position.y,f.boot.viewport.rail.y);
+    assert.deepEqual(panel.options.map(option=>option.label),['购买','出售','战车补给','维修与改造']);
+    const sequence=app.snapshot.commandSequence;
+    tap('DIGIT_1');assert.match(label('PanelTitle'),/购买/);assert.match(label('FieldOption0'),/长管主炮/);
+    tap('ARROW_DOWN');tap('KEY_E');assert.match(label('FieldOption0'),/确认购买/);
+    tap('KEY_X');assert.match(label('PanelTitle'),/购买/);
+    assert.match(label('FieldOption1'),/^▶/);
+    tap('ESCAPE');tap('DIGIT_3');assert.match(label('PanelTitle'),/补给/);assert.match(label('FieldOption0'),/补装甲/);
+    tap('ESCAPE');tap('DIGIT_4');assert.match(label('PanelTitle'),/维修/);assert.ok(panel.options.some(option=>option.label.includes('维修主炮')));
+    assert.equal(app.snapshot.commandSequence,sequence);
+    tap('ESCAPE');tap('ESCAPE');assert.equal(label('PanelTitle'),'探索菜单');
+    tap('KEY_Q');tap('KEY_I');assert.equal(label('PanelTitle'),'队伍整备');tap('ESCAPE');
+    tap('KEY_M');assert.ok(child('MapSurvey'));tap('KEY_M');assert.equal(panel.active,false);
+    tap('KEY_J');assert.equal(label('PanelTitle'),'旅行手记');
+    f.boot.onDestroy();
+});
+test('Creator survey fits the viewport and keeps zoom through a resize until overview is selected',async()=>{
+    const f=await bootstrapFixture();
+    await f.start();
+    const panel=f.boot.panel;
+    const input={keyCode:f.cc.KeyCode.KEY_M};
+    f.cc.input.emit('down',input); f.cc.input.emit('up',input);
+    const find=name=>panel.root.children.find(node=>node.name===name);
+    const size=node=>node.getComponent(f.cc.UITransform).contentSize;
+    const zoom=()=>find('MapZoomLevel').getComponent(f.cc.Label).string;
+    assert.equal(size(panel.root).width,f.boot.viewport.map.width);
+    assert.ok(size(find('MapSurvey')).height>330);
+    assert.equal(zoom(),'1×');
+    find('MapZoomIn').emit('end');
+    assert.equal(zoom(),'2×');
+    find('MapSurvey').emit('wheel',{getScrollY:()=>1});
+    assert.equal(zoom(),'4×');
+    find('MapSurvey').emit('move',{getUIDelta:()=>({x:60,y:-40})});
+    f.cc.screen.windowSize={width:393,height:852};
+    f.boot.update(.016);
+    assert.equal(size(panel.root).width,f.boot.viewport.map.width);
+    assert.ok(size(find('MapSurvey')).width<size(panel.root).width);
+    assert.equal(zoom(),'4×');
+    find('MapOverview').emit('end');
+    assert.equal(zoom(),'1×');
+    f.boot.onDestroy();
+});
+test('Creator opens the adventure record and returns from a confirmed retirement without replacing the save',async()=>{
+    const f=await bootstrapFixture(), game=f.assets.content, room='r01_town_room_father';
+    game.maps[room]={...game.maps.r01_world,id:room,parentTownId:'r01_town',objects:[
+        {id:'facility.r01.father',kind:'facility',x:2,y:1,width:1,height:1,label:'父亲修理铺',resident:{x:3,y:1}},
+    ],encounterZones:[]};
+    game.views[room]={...game.views.r01_world,atlas:'interior'};
+    const create=f.boot.createApplication.bind(f.boot);
+    f.boot.createApplication=restored=>{
+        if(restored)return create(restored);
+        const initial=create(), saved=structuredClone(initial.snapshot);
+        initial.dispose();
+        const hero=saved.ecs.entities.find(entry=>entry.components.driver).components;
+        hero.driver.mode='walk';
+        hero.position={...hero.position,mapId:room,facing:'east'};
+        saved.map.mapId=room;
+        saved.flags.R01_FATHER_NEWS=true;
+        saved.flags.R01_HOME=true;
+        return create(saved);
+    };
+    await f.start();
+    const app=f.context.application,panel=f.boot.panel;
+    const tap=k=>{const event={keyCode:f.cc.KeyCode[k]};f.cc.input.emit('down',event);f.cc.input.emit('up',event);};
+    const label=name=>panel.root.children.find(n=>n.name===name).getComponent(f.cc.Label).string;
+    const select=text=>{
+        const index=panel.options.findIndex(option=>option.label===text);
+        assert.ok(index>=0,`${text}: ${panel.options.map(option=>option.label).join(', ')}; ${f.boot.message}`);
+        tap('DIGIT_'+(index+1));
+    };
+    tap('KEY_J'); select('讨伐记录');
+    assert.equal(label('PanelTitle'),'讨伐记录');
+    assert.match(label('PanelBody'),/获胜 0 场/);
+    select('设定金币目标');
+    assert.equal(label('PanelTitle'),'设定金币目标');
+    const input=panel.root.children.find(n=>n.name==='GoldGoalInput').getComponent(f.cc.EditBox);
+    input.string='-5';
+    input.node.emit('editing-return');
+    assert.match(label('RenameHint'),/请输入/);
+    input.string='100';
+    input.node.emit('editing-return');
+    assert.equal(label('PanelTitle'),'讨伐记录');
+    assert.match(label('PanelBody'),/100 G/);
+    assert.equal(app.snapshot.townLife.goldGoal,100);
+    tap('ESCAPE'); tap('ESCAPE');
+    f.boot.menus.保存.node.emit('end');
+    const stored=f.store.get('mmw.cocos.v1');
+    assert.ok(stored);
+    tap('KEY_E');
+    for(let page=0;panel.interactionActive && page<6;page++) tap('KEY_E');
+    select('结束猎人生涯');
+    assert.equal(label('PanelTitle'),'隐退');
+    const before=app.snapshot;
+    select('确认隐退');
+    assert.match(label('PanelTitle'),/隐退结局/);
+    select('继续探索');
+    assert.equal(panel.active,false);
+    assert.deepEqual(app.snapshot.map,before.map);
+    assert.deepEqual(app.snapshot.ecs,before.ecs);
+    assert.equal(f.store.get('mmw.cocos.v1'),stored);
+    assert.equal(f.store.has('mmw.cocos.v1.backup'),false);
+    f.boot.onDestroy();
+});
 test('Cocos battle controls follow legal actions, show rewards, finish once and release subscriptions on rebind',async()=>{
     const {cc}=engine(),maps=content(1).maps;
     const port={async prepare(){return {instanceId:'test',async activate(){},dispose(){}};}};
-    const app=new GameApplication(maps,port,123);await app.start();
+    const initial=new GameApplication(maps,port,123);await initial.start();
+    const save=JSON.parse(JSON.stringify(initial.save()));initial.dispose();
+    save.ecs.entities.find(e=>e.components.inventory).components.inventory.items.push({instanceId:'test.carbine',templateId:'item.r01.carbine'});
+    const app=new GameApplication(maps,port,123,save);await app.start();
     const {BattlePresenter}=load('BattlePresenter.ts',{
+        './CreatorViewport':load('CreatorViewport.ts',{cc}),
+        '../../simulation/ecs/EntityQueries':require('../.logic-build/simulation/ecs/EntityQueries'),
         '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
         '../../content/definitions/ChapterItems':require('../.logic-build/content/definitions/ChapterItems'),
         cc,'../../infrastructure/cocos/V1Resources':{animationFrame:()=>({x:0,y:0,w:32,h:32})},
@@ -295,13 +570,14 @@ test('Cocos battle controls follow legal actions, show rewards, finish once and 
     });
     const presenter=new BattlePresenter();presenter.node=new cc.Node();
     const assets={sounds:{encounter:'original-encounter'},textures:{},
+        battle:require('../assets/resources/gameplay/v1/battle-data.json'),
         hero:require('../assets/resources/gameplay/v1/hero-animations.json'),
         tank:require('../assets/resources/gameplay/v1/tank-animations.json'),
         monsters:{monsters:Object.values(definitions.enemies).map(e=>({id:e.spriteId,frames:Array(2).fill({rect:{x:0,y:0,width:32,height:32}})}))}};
     presenter.bind(app,assets);assert.equal(presenter.root.active,false);
     assert.equal(presenter.log.horizontalAlign,0);assert.equal(presenter.status.horizontalAlign,0);
     for(const name of ['CommandHeading','InformationHeading'])assert.ok(presenter.root.children.some(n=>n.name===name));
-    assert.ok(!presenter.root.children.some(n=>n.name==='PartyHeading'));
+    assert.ok(!presenter.root.children.some(n=>['PartyHeading','BattleMast','BattleChapter'].includes(n.name)));
     app.send({type:'Move',direction:'east'});assert.ok(app.snapshot.battle);assert.equal(presenter.root.active,true);
     assert.equal(presenter.playback.encounterActive,true);assert.ok(presenter.root.children.every(n=>!n.active));
     presenter.update(.1);presenter.update(.1);presenter.update(.1);presenter.update(.1);presenter.update(.1);
@@ -312,24 +588,54 @@ test('Cocos battle controls follow legal actions, show rewards, finish once and 
     assert.match(presenter.status.string,/主角 HP 80\/80.*归途 SP/);
     assert.equal(presenter.log.string,'');
     assert.ok(presenter.texts.every(label=>!label.node.active),'battle actors must have no nameplates, bars or floating text');
+    for(const [width,height] of [[1280,720],[852,393],[393,852],[320,568]]) {
+        cc.screen.windowSize={width,height};presenter.update(0);
+        const {stage,stageScale,commands,info,headerHeight}=presenter.layout;
+        const {width:viewportWidth,height:viewportHeight}=presenter.viewport;
+        const backdrop=presenter.background.getComponent(cc.UITransform).contentSize;
+        assert.equal(stage.width,viewportWidth);
+        assert.ok(stage.height>=viewportHeight*.55);
+        assert.equal(stage.y+stage.height/2,viewportHeight/2);
+        assert.ok(Math.abs(backdrop.width/backdrop.height-960/400)<.001);
+        assert.ok(backdrop.width*stageScale>=stage.width-.001);
+        assert.ok((backdrop.height/2-Math.abs(presenter.background.position.y))*stageScale>=stage.height/2-.001);
+        assert.ok(headerHeight<stage.height/3);
+        assert.equal(commands.y,info.y);
+        assert.ok(commands.y+commands.height/2<stage.y-stage.height/2);
+    }
     const click=label=>{const n=presenter.controls.find(n=>n.name===label&&n.active);assert.ok(n,label);n.emit('end');return n;};
     const before=app.snapshot.commandSequence;click('道具');click('应急包');assert.equal(app.snapshot.commandSequence,before);click('返回');
-    click('乘降');click('返回');assert.equal(app.snapshot.commandSequence,before);
+    click('辅助');click('乘降');click('返回');assert.equal(app.snapshot.commandSequence,before);
     click('乘降');click('下车');assert.equal(actor(app).driver.mode,'walk');animate();assert.match(presenter.status.string,/徒步中/);
-    click('攻击');assert.ok(!presenter.controls.some(n=>n.name==='主炮'&&n.active));assert.equal(presenter.menu.page,'weapons');click('返回');
-    click('乘降');click('上车');animate();assert.equal(actor(app).driver.mode,'drive');assert.match(presenter.status.string,/归途 SP/);
+    assert.deepEqual(presenter.controls.filter(n=>n.active).map(n=>n.name),['攻击','装备','道具','辅助']);
+    presenter.keyboard('east');presenter.keyboard('confirm');assert.equal(presenter.menu.page,'loadout');
+    assert.match(presenter.context.string,/武器.*防具/);
+    const loadout=app.snapshot, enemyHp=loadout.ecs.entities.filter(e=>e.components.battleUnit?.side==='enemy').map(e=>e.components.battleUnit.hp);
+    const equipLabel=presenter.controls.find(n=>n.active&&n.name.includes('装备旧式卡宾枪')).name;
+    click(equipLabel);assert.equal(actor(app).actor.weapon,'item.r01.carbine');
+    assert.equal(app.snapshot.battle.round,loadout.battle.round);assert.equal(presenter.playback.busy,false);
+    assert.equal(actor(app).actor.hp,actor({snapshot:loadout}).actor.hp);
+    assert.deepEqual(app.snapshot.ecs.entities.filter(e=>e.components.battleUnit?.side==='enemy').map(e=>e.components.battleUnit.hp),enemyHp);
+    assert.match(presenter.caption.string,/旧式卡宾枪/);assert.equal(presenter.menu.page,'loadout');click('返回');
+    click('攻击');assert.equal(presenter.menu.page,'targets');click('返回');
+    click('辅助');click('乘降');click('上车');animate();assert.equal(actor(app).driver.mode,'drive');assert.match(presenter.status.string,/归途 SP/);
     const boarded=app.snapshot.commandSequence;
-    click('攻击');assert.deepEqual(presenter.controls.filter(n=>n.active).map(n=>n.name),['主炮','副炮','S-E','返回']);click('返回');
-    click('攻击');click('主炮');assert.equal(app.snapshot.commandSequence,boarded);assert.equal(presenter.menu.page,'targets');
-    assert.ok(presenter.targets.some(n=>n.active));click('返回');click('返回');assert.equal(presenter.menu.page,'commands');
+    assert.deepEqual(presenter.controls.filter(n=>n.active).map(n=>n.name),['主炮','副炮','S-E','炮弹','道具','辅助']);
+    cc.screen.windowSize={width:390,height:844};presenter.update(0);
+    const stageGeometry=()=>({position:presenter.stage.position,scale:presenter.stage.scale,size:presenter.stage.getComponent(cc.UITransform).contentSize});
+    const stage=stageGeometry();
+    click('主炮');assert.equal(app.snapshot.commandSequence,boarded);assert.equal(presenter.menu.page,'targets');
+    assert.deepEqual(stageGeometry(),stage);
+    assert.ok(presenter.targets.some(n=>n.active));click('返回');assert.equal(presenter.menu.page,'commands');
     for(let i=0;i<30&&app.snapshot.battle.phase==='command';i++){
-        if(actor(app).driver.mode==='drive'&&app.snapshot.ecs.entities[1].components.vehicle.ammo<=0){click('乘降');click('下车');animate();continue;}
-        click('攻击');click(actor(app).driver.mode==='drive'?'主炮':'个人武器');
+        if(actor(app).driver.mode==='drive'&&app.snapshot.ecs.entities[1].components.vehicle.ammo<=0){click('辅助');click('乘降');click('下车');animate();continue;}
+        click(actor(app).driver.mode==='drive'?'主炮':'攻击');
         const target=presenter.controls.find(n=>n.active&&/×\d+$/.test(n.name));assert.ok(target);
-        assert.doesNotMatch(target.name,/目标\s*\d/);assert.equal(target.getComponent(cc.UITransform).width,288);
+        assert.doesNotMatch(target.name,/目标\s*\d/);assert.ok(target.getComponent(cc.UITransform).width>=220);
         const control=click(target.name);
         const sequence=app.snapshot.commandSequence;control.emit('end');assert.equal(app.snapshot.commandSequence,sequence,'double input during animation must not take another turn');
         animate();
+        assert.deepEqual(stageGeometry(),stage,'logs and results must preserve stage geometry');
     }
     assert.equal(app.snapshot.battle.outcome,'victory');assert.match(presenter.log.string,/获得 .*G、.*经验/);
     const won=app.snapshot,position=actor(app).position,money=won.ecs.entities.find(e=>e.components.inventory).components.inventory.money;
@@ -343,4 +649,86 @@ test('Cocos battle controls follow legal actions, show rewards, finish once and 
     const oldRoot=presenter.root,frames=[...presenter.frames.values()],next=new GameApplication(maps,port,123);await next.start();
     presenter.bind(next,assets);assert.equal(app.listenerCount,0);assert.equal(oldRoot.isValid,false);assert.ok(frames.every(f=>!f.isValid));
     presenter.onDestroy();assert.equal(next.listenerCount,0);app.dispose();next.dispose();
+});
+
+test('Creator settings persist audio independently and can fast-forward a revealing dialogue', async () => {
+    const f=await bootstrapFixture({messageSpeed:18,sound:false,encounterMusic:true});
+    await f.start();
+    const panel=f.boot.panel;
+    assert.deepEqual(f.state.audio,{sound:false,music:true});
+    f.boot.settingsMenu();
+    panel.choose(panel.options.findIndex(option=>option.label==='战斗入场音乐'));
+    assert.deepEqual(f.state.audio,{sound:false,music:false});
+    assert.deepEqual(JSON.parse(f.store.get('mmw.cocos.preferences')),{messageSpeed:18,sound:false,encounterMusic:false});
+    panel.showInteraction({mapId:'r01_world',objectId:'test',lines:[
+        {kind:'speech',speakerName:'试验员',text:'甲乙丙丁戊己'},
+        {kind:'speech',speakerName:'试验员',text:'末句'},
+    ]});
+    const dialogue=()=>panel.interactionNode.children.find(node=>node.name==='InteractionBody').getComponent(f.cc.Label).string;
+    assert.equal(dialogue(),'');
+    f.boot.update(.12);
+    assert.equal(dialogue(),'甲乙');
+    panel.advanceInteraction();
+    assert.equal(dialogue(),'甲乙丙丁戊己');
+    panel.advanceInteraction();
+    assert.equal(dialogue(),'');
+    f.boot.update(.2);
+    assert.equal(dialogue(),'末句');
+    panel.advanceInteraction();
+    assert.equal(panel.interactionActive,false);
+    f.boot.onDestroy();
+});
+
+test('Creator archive confirmation deletes only the chosen slot and new game keeps other saves', async () => {
+    const f=await bootstrapFixture();await f.start();
+    const first='mmw.cocos.v1',second=first+'.slot2';
+    f.boot.save(first); f.boot.save(first);
+    f.context.application.send({type:'Move',direction:'east'});
+    f.boot.save(second); f.boot.save(second);
+    const originalFirst=f.store.get(first), active=f.context.application;
+    const panel=f.boot.panel;
+    const choose=label=>{
+        let index=panel.options.findIndex(option=>option.label===label);
+        if(index<0&&panel.pageCount>1){panel.turn(1);index=panel.options.findIndex(option=>option.label===label);}
+        assert.notEqual(index,-1,label);panel.choose(index);
+    };
+    f.boot.archiveMenu();
+    choose('删除档案');
+    choose('档案二');
+    choose('取消');
+    assert.ok(f.store.get(second+'.backup'));
+    choose('档案二');
+    choose('确认删除档案二');
+    assert.equal(f.store.has(second),false);
+    assert.equal(f.store.has(second+'.backup'),false);
+    assert.equal(f.store.get(first),originalFirst);
+    assert.equal(f.context.application,active);
+    choose('开始新游戏');
+    choose('确认开始新游戏');
+    await settle();
+    assert.notEqual(f.context.application,active);
+    assert.equal(actor(f.context.application).position.x,1);
+    assert.equal(f.store.get(first),originalFirst);
+    assert.equal(f.store.get(first+'.backup'),originalFirst);
+    f.boot.onDestroy();
+});
+
+test('Cocos archive two stores and restores progress independently from the shortcut slot', async () => {
+    const f=await bootstrapFixture(); await f.start();
+    const first='mmw.cocos.v1', second=first+'.slot2';
+    f.boot.save();
+    const original=f.store.get(first);
+    assert.ok(original);
+    f.context.application.send({type:'Move',direction:'east'});
+    f.boot.save(second);
+    f.context.application.send({type:'Move',direction:'east'});
+    f.boot.save(second);
+    assert.equal(f.store.get(first),original);
+    assert.equal(f.store.has(first+'.backup'),false);
+    assert.equal(actor(f.context.application).position.x,3);
+    await f.boot.load(true,second);
+    assert.equal(actor(f.context.application).position.x,2);
+    await f.boot.load(false,first);
+    assert.equal(actor(f.context.application).position.x,1);
+    f.boot.onDestroy();
 });

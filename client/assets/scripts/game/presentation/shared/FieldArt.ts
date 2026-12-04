@@ -1,5 +1,6 @@
 import type { Bounds, MapDefinition, MapObject, Point } from '../../content/definitions/MapDefinition';
-import { chapterNpcProfile, inspectionImageKey } from '../../simulation/ChapterDialogue';
+import { inspectionImageKey } from '../../simulation/ChapterDialogue';
+import { isFieldPerson } from './FieldGuide';
 import type { FieldDressing, FieldTheme } from './FieldArtTypes';
 import { factoryFieldTheme } from './FactoryFieldArt';
 import { outpostFieldDressing, outpostFieldTheme } from './OutpostFieldArt';
@@ -26,9 +27,8 @@ export interface FieldSign {
     imageKey?: string;
 }
 
-export function fieldSign(map: MapDefinition, object: Pick<MapObject, 'id' | 'pickup' | 'fieldAction' | 'label'>): FieldSign {
-    const npc = chapterNpcProfile(map.id, object.id, map.parentTownId);
-    if (npc) return { title: npc.name, imageKey: npc.portraitKey };
+export function fieldSign(map: MapDefinition, object: Pick<MapObject, 'id' | 'pickup' | 'fieldAction' | 'label' | 'resident' | 'x' | 'y'>): FieldSign {
+    if (isFieldPerson(map, object)) return {};
     if (object.pickup) return { imageKey: inspectionImageKey(map.id, object) };
     return { title: object.label };
 }

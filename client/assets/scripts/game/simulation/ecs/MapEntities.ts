@@ -1,4 +1,4 @@
-import { contains } from '../../content/definitions/MapDefinition';
+import { contains, interactionInReach } from '../../content/definitions/MapDefinition';
 import type { Bounds, EncounterZone, MapDefinition, MapObject, MapRegistry, Point } from '../../content/definitions/MapDefinition';
 import { chapterNpcsData } from '../../content/registries/chapter-npcs.generated';
 import { address, chunkKey, windowKeys } from '../../content/world/WorldGrid';
@@ -220,6 +220,18 @@ export class MapEntities {
         });
     }
 
+    interactionsNear(mapId: string, point: Point, footprint: number): MapObject[] {
+        const index = this.indexes.get(mapId);
+        if (!index) return [];
+        const {ecs} = index;
+        return this.sourcesAt(index,point,footprint).flatMap(order => {
+            const entity = index.byOrder.get(order);
+            if (entity === undefined || !ecs.has(entity,'interaction')) return [];
+            const object = ecs.get(entity,'definition');
+            return interactionInReach(object,point,footprint) ? [object] : [];
+        });
+    }
+
     wildAt(mapId: string, point: Point): WildFieldEntity[] {
         const index = this.indexes.get(mapId);
         if (!index?.streamed) return [];
@@ -246,19 +258,19 @@ export class MapEntities {
         if (!index?.streamed) return undefined;
         if (!index.projection) {
             const { ecs, loadedChunks } = index;
-            const entities = [...index.byOrder].sort(([a], [b]) => a - b).map(([, entity]) => ({
+            const entities = Array.from(index.byOrder).sort(([a], [b]) => a - b).map(([, entity]) => ({
                 id: ecs.get(entity, 'identity').id,
                 definition: ecs.get(entity, 'definition'),
                 capabilities: capabilities.filter(capability => ecs.has(entity, capability)),
                 status: ecs.get(entity, 'status'),
             }));
             index.projection = freeze({
-                chunkKeys: [...loadedChunks.keys()].sort((a, b) => {
+                chunkKeys: Array.from(loadedChunks.keys()).sort((a, b) => {
                     const [ax, ay] = a.split(',').map(Number), [bx, by] = b.split(',').map(Number);
                     return ay - by || ax - bx;
                 }),
                 entities,
-                wildCount: [...loadedChunks.values()].reduce((total, chunk) => total + chunk.wild.length, 0),
+                wildCount: Array.from(loadedChunks.values()).reduce((total, chunk) => total + chunk.wild.length, 0),
             });
         }
         return index.projection;
@@ -272,12 +284,12 @@ export class MapEntities {
         for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
             for (const source of index.loadedChunks.get(chunkKey(x, y))?.objects ?? []) candidates.add(source.order);
         }
-        return [...candidates].sort((a, b) => a - b);
+        return Array.from(candidates).sort((a, b) => a - b);
     }
 
     private load(index: MapIndex, window: ReadonlyMap<string, readonly WorldChunkObject[]>, progress: MapEntityProgress): void {
         const { ecs, map, loadedChunks, byOrder } = index;
-        if (window.size !== loadedChunks.size || [...window].some(([key, objects]) => loadedChunks.get(key)?.objects !== objects)) {
+        if (window.size !== loadedChunks.size || Array.from(window).some(([key, objects]) => loadedChunks.get(key)?.objects !== objects)) {
             const wanted = new Map<number, MapObject>();
             for (const sources of window.values()) {
                 for (const { order, object } of sources) if (!wanted.has(order)) wanted.set(order, object);

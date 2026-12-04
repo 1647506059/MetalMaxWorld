@@ -6,16 +6,27 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `vehicle-equipment.tsv`、`vehicle-supplies.tsv` | 战车零部件和车用补给。重量为 kg，主炮容量为发数 |
+| `vehicle-equipment.tsv`、`vehicle-supplies.tsv` | 战车零部件和车用补给。重量为 kg，主炮和底盘特种弹仓容量以发计 |
+| `special-shells.tsv` | 主炮特种弹的攻击范围、威力比例与命中效果。通过 `shops.tsv` 的 `specialShell` 服务装填 |
 | `personal-equipment.tsv`、`personal-items.tsv` | 人物装备、应急包、废料和剧情物品。空槽基础装备标记为 `defaultEquipment` |
 | `shops.tsv` | 货架、服务、价格、限购和解锁条件。调整单个店铺售价时编辑这里 |
 | `starting-loadout.tsv`、`rewards.tsv` | 新游戏初始配装、一次性调查奖励、H-07 固定掉落和普通战斗掉落权重 |
+| `party-members.tsv` | 温缆和乔临的入队 HP、驾驶与步战天赋，以及比主角低几级 |
+| `recruitment-routes.tsv` | 南路地图和招募对象的标记、提示与开放条件。修改后运行 `npm run export:v1` |
+| `garage-stock.tsv` | 车库追加车型、解锁条件、价格、部件和初始装甲弹药 |
+| `workshop-services.tsv`、`garage-vehicles.tsv` | 车库交易与改造价格、出售及出租战车的配装与初始装甲、弹药 |
+| `town-services.tsv` | 寄存、酒吧、家具、捐助、售货和隐退的柜台与开放条件，以及价格、寄存容量、捐助目标和售货奖品 |
 | `npc-profiles.tsv`、`npc-personalities.tsv`、`npc-placements.tsv` | NPC 身份、专属头像、性格和口吻，以及地图对象到全局 NPC ID 的绑定 |
 | `npc-dialogue.tsv`、`npc-topics.tsv` | 问候、剧情台词、话题和剧情条件 |
 | `npc-interactions.tsv`、`interaction-objects.tsv` | 网页信息栏的逐句顺序、发言人和交互对象图像 |
 | `npc-clues.tsv`、`npc-clue-sources.tsv`、`npc-bounty.tsv` | 线索事实、提供线索的 NPC 与台词、铆牙通缉和赏金 |
+| `npc-field-bounties.tsv` | 其余野外通缉的目标、赏金、地图、遇敌区和线索。不同委托可以共享遇敌区，各自独立记录领取和战果 |
 
 物品模板 ID、货架限购键和一次性奖励来源引用会进入存档或被存档引用，改名时优先编辑显示字段。探索和战斗从道具的 `exploration` 和 `battle` 字段读取可用条件，留空表示该场景不可用。`rewards.tsv` 中普通战斗的空物品行表示无掉落，H-07 固定奖励前的既有剧情门槛由游戏逻辑处理。
+
+车库车型的底盘、C 装置和主炮取自 `starting-loadout.tsv`。各车型的名称、发动机、副炮、初始装甲和主炮弹药在 `garage-vehicles.tsv` 单独填写。
+
+已入队的成员与已登记的战车保留存档里的状态。新入队或登记时读取表中的初始值。柜台价格按当前表执行，捐助按实际剩余金额补齐，寄存容量调低后仍可取回已寄存的物品。
 
 配置表版本使用第二版探索存档。新版首次启动清理第一章的旧格式存档及备份，从回收准备室开始。
 

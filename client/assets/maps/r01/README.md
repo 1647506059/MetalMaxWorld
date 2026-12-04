@@ -14,7 +14,6 @@
 ```powershell
 npm run export:maps
 npm run verify:maps
-npm run preview:ecs
 ```
 
 导出更新 `assets/content/maps/*.json`、`maps.generated.ts`、运行时图集副本和 SVG。验证包括来源哈希、重复 ID、入口安全点、步行与车辆可达、双格宽车辆路段、设施可达，以及驾驶回家路线不能绕过镇民点。逻辑车辆占一格，首版主路预留两格宽。

@@ -7,6 +7,7 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const interiorFiles = ['Laboratory.tmj', 'AssemblyFloor.tmj'];
 const outpostTiles = require('./chapter-outpost-tiles.json');
 const { addTownRooms } = require('./town-rooms.cjs');
+const { addRecruitmentMaps, recruitmentSources } = require('./recruitment-maps.cjs');
 const { publishChapterTables } = require('./export-chapter-tables.cjs');
 const previousTowns = [require('./pre-rebuild-town-layouts.json'), require('./pre-house-rebuild-town-layouts.json')];
 const outpostAtlas = 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png';
@@ -123,8 +124,9 @@ function build() {
     const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, {...town,objects:facilityTemplates}, townView);
     const townRooms = addTownRooms({r01_town:town,...field.maps},{r01_town:rustRooms,...field.rooms},
         read(path.join(townDir, 'wasteland_r01_field.tsj')));
+    const recruitment = addRecruitmentMaps(world, townRooms.maps, root);
     assembleOutposts(manifest, layers);
-    const maps = { r01_world: world, r01_town: town, ...field.maps,...townRooms.maps,
+    const maps = { r01_world: world, r01_town: town, ...field.maps,...townRooms.maps, ...recruitment.maps,
         ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) };
     for (const map of Object.values(maps)) {
         map.contentVersion = world.contentVersion;
@@ -152,7 +154,7 @@ function build() {
         }
     }
     return { version: 'r01.chapter.3', maps,
-        views: { ...field.views, ...townRooms.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
+        views: { ...field.views, ...townRooms.views, ...recruitment.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
             r01_world: { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers },
             r01_town: { width: town.width, height: town.height, originX: 0, originY: 0,
                 atlas: 'town', firstGid: 1, layers: townView.layers } },
@@ -341,6 +343,8 @@ function publish() {
             const source = 'client/assets/maps/r01_interiors/' + file;
             return { source, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(project, source))).digest('hex') };
         }),
+        recruitment: recruitmentSources.map(file => ({ source: `client/${file}`,
+            sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex') })),
         assets: Object.entries(files).map(([file, source]) => ({ file, source,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));
     console.log(`Chapter one: ${Object.keys(content.maps).length} maps, ${Object.keys(worldChunks.chunks).length} overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);

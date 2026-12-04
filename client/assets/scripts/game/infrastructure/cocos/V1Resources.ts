@@ -2,12 +2,12 @@ import { AudioClip, JsonAsset, resources, Texture2D } from 'cc';
 import type { WorldChunkFiles } from '../../application/WorldChunkResidency';
 import type { PlayableWorldChunk, WorldChunkManifest } from '../../content/world/WorldGrid';
 import type { V1Content } from '../../content/definitions/V1Content';
-import type { TrackMotion } from '../../presentation/shared/TankTrackMotion';
+import type { TankMapAnimationMeta } from '../../presentation/shared/TankMapPose';
 import type { BattleVisualData, BattleTankArt } from '../../presentation/shared/BattleScene';
 import { fieldSign } from '../../presentation/shared/FieldArt';
 export interface FrameRect { x: number; y: number; w: number; h: number }
 export interface AnimationData {
-    meta?: BattleTankArt & { trackMotion?: TrackMotion; mapAnimationMode?: string };
+    meta?: BattleTankArt & TankMapAnimationMeta;
     frames: Record<string, { frame: FrameRect; atlas?: string }>;
     animations: Record<string, { frames: string[]; durationsMs: number[]; loop: boolean }>;
 }
