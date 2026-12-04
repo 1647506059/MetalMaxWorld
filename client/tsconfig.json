@@ -3,7 +3,8 @@
   "compilerOptions": {
     "strict": false,
     "skipLibCheck": true,
-    "lib": ["ES2019", "DOM"]
+    "lib": ["ES2019", "DOM"],
+    "moduleResolution": "bundler"
   },
   "include": ["assets/**/*.ts", "ui.d.ts/**/*.d.ts"],
   "exclude": ["node_modules", "extensions", "library", "temp", "build"]

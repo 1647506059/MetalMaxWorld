@@ -1,0 +1,4 @@
+# Local Python bytecode and preview run logs
+__pycache__/
+*.pyc
+/docs/previews/**/*.log
