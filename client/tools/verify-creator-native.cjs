@@ -249,6 +249,10 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                 // the same application command with a full cell for an exact checkpoint.
                 const moved=getApp().send(command);
                 ensure(moved.ok,'Route command failed: '+moved.error);
+                if (moved.events.some(event=>event.type==='LiftTravel')) {
+                    ensure(getBoot().liftUntil>Date.now(),'The lift should start its Cocos presentation');
+                    await wait(()=>!getBoot().liftUntil,'lift travel');
+                }
                 if (moved.snapshot.pending && getApp().scenes.passage) {
                     const scenes=getApp().scenes, leaving=scenes.passage;
                     ensure(leaving.phase==='departure' && leaving.mapId===before.map.mapId && scenes.busy,
@@ -272,7 +276,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                 await tap('KeyE',69);
                 if (panel() && labelText(panel(),'PanelTitle')==='调查附近') selectOption(object.label);
                 if (!snapshot().battle) {
-                    ensure(panel() && labelText(panel(),'PanelTitle')===object.label,'E opened the wrong conversation for '+object.id);
+                    ensure(panel() && labelText(panel(),'PanelTitle')===object.label,
+                        'E opened the wrong conversation for '+object.id+': '+(panel() ? labelText(panel(),'PanelTitle') : getBoot().status.string));
                     const dialog=labelText(panel(),'PanelBody');
                     ensure(dialog.length>0,'Blank conversation for '+object.id);
                     if (object.id==='facility.r01.father' || object.id==='facility.r01.guild') {
