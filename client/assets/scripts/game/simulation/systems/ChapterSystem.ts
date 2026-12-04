@@ -3,11 +3,13 @@ import { contains, movementBarrier, portalAt } from '../../content/definitions/M
 import { H07_EVENT } from '../../content/definitions/BattleDefinition';
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
 import type { Components, InteractionLine, LiftTravelData, Position, Snapshot } from '../contracts/Contracts';
-import { HERO } from '../contracts/Contracts';
+import { HERO, INVENTORY } from '../contracts/Contracts';
 import { RIVETJAW_COLLECTION, chapterInteractionLines, chapterLine, chapterSpeech, inspectObject, rivetjawStatus } from '../ChapterDialogue';
+import { requireEntity } from '../ecs/EntityQueries';
 import type { ReadonlyData, World } from '../ecs/World';
 import { startBattle } from './BattleSystem';
 import type { Emit, GameState } from './BattleSystem';
+import { linkedVehicleEntity, travelPosition } from './TravelSystem';
 
 export const FIRST_BOSS = H07_EVENT;
 export const LAB_CABLE = 'chapter.r01.hazard';
@@ -44,7 +46,7 @@ export function chapterObjective(snapshot: ReadonlyData<Snapshot>): string {
 }
 
 function giveItems(ecs: World<Components>, source: string, items: readonly string[]): void {
-    const entity = ecs.query('inventory')[0], inventory = ecs.get(entity, 'inventory');
+    const entity = requireEntity(ecs, INVENTORY, 'inventory'), inventory = ecs.get(entity, 'inventory');
     items.forEach((templateId, i) => inventory.items.push({ instanceId: source + '.' + i, templateId }));
     ecs.set(entity, 'inventory', inventory);
     ecs.flush();
@@ -92,7 +94,7 @@ export function interactChapter(ecs: World<Components>, state: GameState, map: M
         else if (down && !upperOpen) say('先搭乘下层升降台，打开上层通道。');
         else if (mode !== 'walk') say('按 V 停车下车，再步行搭乘升降台。');
         else {
-            const from = ecs.get(ecs.query('actor')[0], 'position');
+            const from = travelPosition(ecs, HERO);
             const target = object.teleportSpawnId && map.spawns[object.teleportSpawnId];
             const lowerExit = map.spawns.lift_lower_exit;
             const atLowerEntrance = !down && upperOpen && lowerExit && from.x === lowerExit.x && from.y === lowerExit.y;
@@ -127,7 +129,8 @@ export function interactChapter(ecs: World<Components>, state: GameState, map: M
     }
     let repairNote = '';
     if (object.id === 'chapter.r01.factory_switch') {
-        const tank = ecs.query('vehicle')[0], vehicle = ecs.get(tank, 'vehicle');
+        const driver = requireEntity(ecs, HERO, 'driver');
+        const tank = linkedVehicleEntity(ecs, driver), vehicle = ecs.get(tank, 'vehicle');
         if (ecs.get(tank, 'position').mapId === map.id && vehicle.wear) {
             vehicle.wear = 0; ecs.set(tank, 'vehicle', vehicle); ecs.flush();
             repairNote = '维修台已修复停在装配层的战车部件。';
@@ -172,14 +175,14 @@ export function visitFather(ecs: World<Components>, state: GameState, mode: Trav
         reply('Interaction', chapterLine('father.drive'));
         return;
     }
-    const hero = ecs.query('actor')[0], actor = ecs.get(hero, 'actor');
+    const hero = requireEntity(ecs, HERO, 'actor', 'driver'), actor = ecs.get(hero, 'actor');
     actor.hp = actor.maxHp;
     ecs.set(hero, 'actor', actor);
     if (state.flags.R01_HOME) {
         reply('Rested', chapterLine('father.rest'), chapterInteractionLines('father.rest'));
         return;
     }
-    const tank = ecs.query('vehicle')[0], vehicle = ecs.get(tank, 'vehicle');
+    const tank = linkedVehicleEntity(ecs, hero), vehicle = ecs.get(tank, 'vehicle');
     const parked = ecs.get(tank, 'position');
     const inTown = parked.mapId === state.map.mapId;
     state.flags.R01_HOME = true;

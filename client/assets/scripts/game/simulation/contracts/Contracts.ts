@@ -20,6 +20,13 @@ export interface Components {
     position: Position;
     actor: { hp: number; maxHp: number; level: number; drivingTalent: number; footTalent: number; experience?: number; weapon?: string | null; armor?: string | null };
     battleUnit: BattleUnit;
+    battleCrew: {
+        vehicleEntity: number;
+        inventoryEntity: number;
+        enemiesByUnitId: Record<string, number>;
+        checkpoint?: Pick<Components, 'actor' | 'vehicle' | 'inventory'>;
+    };
+    battleEnemy: true;
     vehicle: { sp: number; maxSp: number; mainGun: string; secondaryGun: string | null; special: string | null; chassis: string; engine: string; control: string; ammo: number; specialAmmo?: number; name?: string; wear?: number; armorUpgrade?: number };
     inventory: { items: Array<{ instanceId: string; templateId: string }>; money: number; equippedIds?: Partial<Record<EquipmentSlot, string>>; campPurchases?: Record<string, number> };
     driver: { actorId: string; vehicleId: string; mode: TravelMode };

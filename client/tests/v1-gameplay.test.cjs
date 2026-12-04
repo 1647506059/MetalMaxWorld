@@ -131,6 +131,12 @@ test('encounter feedback shows road encounters, town safety and battle grace',()
 
 test('battle is ECS data; invalid/stale commands are atomic; exploration and unstable saves are locked',()=>{
     const {world:w,maps}=fixture({ammo:0});enter(w);
+    const entities = w.snapshot().ecs.entities;
+    const hero = entities.find(e => e.components.driver);
+    const crew = hero.components.battleCrew;
+    assert.equal(crew.vehicleEntity, entities.find(e => e.components.vehicle).entity);
+    assert.equal(crew.inventoryEntity, entities.find(e => e.components.inventory).entity);
+    assert.deepEqual(Object.values(crew.enemiesByUnitId), entities.filter(e => e.components.battleEnemy).map(e => e.entity));
     assert.ok(w.snapshot().ecs.entities.some(e=>e.components.identity.kind==='enemy'));
     const before=w.snapshot();assert.equal(send(w,{type:'Move',direction:'east'}).ok,false);
     assert.equal(send(w,{type:'FinishBattle',battleId:before.battle.id}).ok,false);
@@ -146,8 +152,13 @@ test('victory commits gold/experience/drops once, cleans combatants and returns 
     assert.equal(act(w,{type:'Defend'}).ok,false);assert.deepEqual(w.snapshot(),settled);
     assert.equal(send(w,{type:'FinishBattle',battleId:settled.battle.id}).ok,true);
     assert.deepEqual(component(w,'position'),position);assert.equal(w.snapshot().battle,null);
-    assert.equal(w.snapshot().ecs.entities.length,3);assert.equal(w.snapshot().ecs.entities.some(e=>e.components.battleUnit),false);
+    assert.equal(w.snapshot().ecs.entities.length,3);
+    assert.ok(w.snapshot().ecs.entities.every(({ components }) => !components.battleUnit && !components.battleCrew && !components.battleEnemy));
     assert.deepEqual(GameWorld.restore(maps,w.snapshot()).snapshot(),w.snapshot());
+    const malformed = structuredClone(w.snapshot());
+    malformed.ecs.entities.find(({ components }) => components.driver).components.battleCrew =
+        { vehicleEntity: 2, inventoryEntity: 3, enemiesByUnitId: {} };
+    assert.throws(() => GameWorld.restore(maps, malformed), /Transient combatants/);
     for(let i=0;i<6;i++)send(w,{type:'Move',direction:i%2?'north':'south'});
     assert.equal(w.snapshot().battle,null);assert.equal(w.snapshot().map.encounterDistance,0);
 });

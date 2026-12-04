@@ -1,6 +1,8 @@
 import type { MapObject } from '../../content/definitions/MapDefinition';
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
+import { requireEntity } from '../ecs/EntityQueries';
 import type { World } from '../ecs/World';
+import { HERO, INVENTORY } from '../contracts/Contracts';
 import type { Components, InteractionLine, Snapshot } from '../contracts/Contracts';
 import type { Emit } from './BattleSystem';
 import { chapterGreeting, chapterLine, chapterSpeech, inspectObject } from '../ChapterDialogue';
@@ -8,7 +10,7 @@ import { chapterGreeting, chapterLine, chapterSpeech, inspectObject } from '../C
 export function interactFieldSite(ecs: World<Components>, state: Omit<Snapshot, 'ecs'>, object: MapObject,
     emit: Emit, parentTownId?: string): boolean {
     if (!object.fieldAction) return false;
-    const hero = ecs.query('actor')[0], driver = ecs.get(hero, 'driver');
+    const hero = requireEntity(ecs, HERO, 'actor', 'driver'), driver = ecs.get(hero, 'driver');
     const greeting = chapterGreeting(state, object.id, parentTownId);
     let text = greeting ? `${greeting.speakerName}：${greeting.text}` : object.text || object.label;
     let lines: InteractionLine[] | undefined = greeting ? [greeting] : undefined;
@@ -22,7 +24,7 @@ export function interactFieldSite(ecs: World<Components>, state: Omit<Snapshot, 
         if (driver.mode === 'drive') text = '把车停好，下车调查这里的物资。';
         else if (state.flags[object.id]) text = '你已经搜过这里，物资箱空了。';
         else {
-            const id = ecs.query('inventory')[0], bag = ecs.get(id, 'inventory');
+            const id = requireEntity(ecs, INVENTORY, 'inventory'), bag = ecs.get(id, 'inventory');
             const items = chapterProgress.grants['field.' + object.fieldAction];
             items.forEach((templateId, i) => bag.items.push({ instanceId: object.id + '.' + i, templateId }));
             ecs.set(id, 'inventory', bag);
