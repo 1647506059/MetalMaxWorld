@@ -1,6 +1,7 @@
 import { GameApplication } from '../../application/GameApplication';
+import type { GameUpdate } from '../../application/GameApplication';
 import { discardObsoleteChapterSaves } from '../../application/FirstChapterSave';
-import { findRoute } from '../../application/Navigation';
+import { findRoute, heldTravelDirection } from '../../application/Navigation';
 import { BrowserScenePort } from '../../infrastructure/browser/BrowserScenePort';
 import { portalAt } from '../../content/definitions/MapDefinition';
 import type { Facing, Point } from '../../content/definitions/MapDefinition';
@@ -22,7 +23,7 @@ import { BattlePlayback } from '../shared/BattlePlayback';
 import { battleLog } from '../shared/BattleLog';
 import { BattleMenu } from '../shared/BattleMenu';
 import { encounterStatus } from '../shared/EncounterStatus';
-import { bagSummary, conversationTopics, heldTravelDirection, journeyRecord, nearbyObjects } from '../shared/FieldGuide';
+import { bagSummary, conversationTopics, journeyRecord } from '../shared/FieldGuide';
 import { fieldTile, parkingCorners, projectField } from '../shared/FieldProjection';
 import { FieldTerrain } from '../shared/FieldTerrain';
 import { FIELD_COLLISION_MARK, FIELD_COLLISION_TINT, FieldCollisionWindow, fieldCollisionColors, fieldCollisionKinds, fieldCollisionLabels } from '../shared/FieldCollisionDebug';
@@ -112,7 +113,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
         let app: GameApplication, off: (() => void) | undefined, instance = '', selectedTarget = '';
         let movedAt = -10000, movedMode = '', attackedAt = -10000, generation = 0, autoBattle = false;
         let trackClock = 0, walkClock = 0, mapDrawAt = performance.now();
-        let movement = new MapMovement(), terrain = new FieldTerrain(), latestSnapshot: ReadonlyData<Snapshot>;
+        let movement = new MapMovement(), terrain = new FieldTerrain(), latestUpdate: GameUpdate;
         let factoryPower = new FactoryFieldPower();
         let theme = worldFieldTheme;
         let playback = new BattlePlayback(), battleDrawAt = performance.now(), presentationStamp = '';
@@ -137,9 +138,9 @@ export async function startFirstPlayablePreview(): Promise<void> {
             held = held.filter(input => input.id !== id);
             held.push({id,direction});
         }
-        const actor = (s = app.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
-        const tank = (s = app.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
-        const inventory = (s = app.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
+        const actor = (s = latestUpdate.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
+        const tank = (s = latestUpdate.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
+        const inventory = (s = latestUpdate.snapshot) => s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
         const messagePanel = $('message'), interactionVisual = $('interaction-visual') as HTMLImageElement;
         const interactionTitle = $('interaction-title'), interactionCopy = $('interaction-copy'), interactionFeedback = $('interaction-feedback');
         const interactionNext = $('interaction-next'), interactionClose = $('interaction-close');
@@ -198,7 +199,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             const closedInteraction = !!interaction;
             resetInteraction();
             renderMessage(text);
-            if (closedInteraction) project(app.snapshot);
+            if (closedInteraction) project(latestUpdate.snapshot);
         }
         function showInteraction(presentation: InteractionPresentation): void {
             if (!presentation.lines.length) return;
@@ -220,10 +221,10 @@ export async function startFirstPlayablePreview(): Promise<void> {
             resetInteraction();
             renderMessage();
             if (!restoreField) return;
-            if (selection && !app.snapshot.battle && !app.scenes.busy) {
+            if (selection && !latestUpdate.snapshot.battle && !latestUpdate.scene.busy) {
                 setField(selection.id); fieldPage = selection.page; fieldCursor = selection.cursor;
             }
-            project(app.snapshot);
+            project(latestUpdate.snapshot);
         }
         function advanceInteraction(): void {
             if (!interaction) return;
@@ -231,7 +232,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             else {
                 interaction.page++;
                 renderMessage();
-                project(app.snapshot);
+                project(latestUpdate.snapshot);
             }
         }
         function setField(id: string | null): void {
@@ -251,17 +252,17 @@ export async function startFirstPlayablePreview(): Promise<void> {
             const result = app.send(command); if (!result.ok) message(result.error || '命令失败');
         };
         function battleAction(action: BattleAction): void {
-            const battle = app.snapshot.battle; if (!battle || playback.busy) return;
+            const battle = latestUpdate.snapshot.battle; if (!battle || playback.busy) return;
             const result = app.send({ type: 'BattleAction', battleId: battle.id, action });
             if (!result.ok) message(result.error || '战斗命令失败');
         }
         function finishBattle(): void {
-            const battle = app.snapshot.battle;
+            const battle = latestUpdate.snapshot.battle;
             if (battle?.phase === 'result' && !playback.busy) send({ type: 'FinishBattle', battleId: battle.id });
         }
         function choose(id: string): void {
             battleCursor = 0;
-            const s = app.snapshot, action = menu.choose(id, s, s.battle?.phase === 'command' && !playback.busy);
+            const s = latestUpdate.snapshot, action = menu.choose(id, s, s.battle?.phase === 'command' && !playback.busy);
             selectedTarget = menu.target;
             if (action) battleAction(action); else project(s);
         }
@@ -284,7 +285,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (nextInterior !== interiorView || nextRoom !== roomView) {
                 interiorView = nextInterior; roomView = nextRoom; mapViewportDirty = true;
             }
-            const nearby = nearbyObjects(map,snapshot);
+            const nearby = latestUpdate.nearby;
             const owned = !snapshot.flags.R01_WAKE || !!snapshot.flags.R01_FIRST_TANK;
             const driving = hero.driver!.mode === 'drive';
             document.body.dataset.atlas = atlas;
@@ -306,22 +307,22 @@ export async function startFirstPlayablePreview(): Promise<void> {
             $('field-panel').hidden = fieldId === null;
             mapCanvas.hidden = fieldId !== null;
             $('collision-legend').hidden = !collisionDebug || fieldId !== null || !!battle;
-            $('collision-debug').toggleAttribute('disabled', !!lift || !!dialogueClosed || fieldId !== null || !!battle || app.scenes.busy);
+            $('collision-debug').toggleAttribute('disabled', !!lift || !!dialogueClosed || fieldId !== null || !!battle || latestUpdate.scene.busy);
             if (collisionDebug) {
                 const footprint = map.vehicleFootprint || 1;
                 $('collision-footprint').textContent = footprint === 1 ? '战车按当前格判定' : `战车按左上格及 ${footprint}×${footprint} 占位判定`;
             }
             if (fieldId !== null) drawFieldMenu(snapshot);
-            const passage = app.scenes.passage?.phase || '';
+            const passage = latestUpdate.scene.passage?.phase || '';
             document.body.dataset.passage = passage;
             const liftStatus = liftDirection === 'down' ? '升降台下行…' : '升降台上行…';
-            $('loading').textContent = lift ? liftStatus : app.scenes.busy && (!passage || passage === 'loading') ? '场景加载中…' : app.scenes.lastError;
+            $('loading').textContent = lift ? liftStatus : latestUpdate.scene.busy && (!passage || passage === 'loading') ? '场景加载中…' : latestUpdate.scene.lastError;
             const encounter = !!battle && playback.encounterActive;
             $('exploration').hidden = !!battle && !encounter; $('battle').hidden = !battle || encounter;
             $('encounter-flash').hidden = !encounter;
             document.body.dataset.encounter = String(encounter);
             document.body.dataset.mode = battle ? 'battle' : 'exploration'; document.body.dataset.map = snapshot.map.mapId;
-            $('save').toggleAttribute('disabled', !!lift || !!battle || app.scenes.busy);
+            $('save').toggleAttribute('disabled', !!lift || !!battle || latestUpdate.scene.busy);
             $('load').toggleAttribute('disabled', !!lift);
             if (!battle) return;
             menu.observe(snapshot);
@@ -367,7 +368,9 @@ export async function startFirstPlayablePreview(): Promise<void> {
             playback = new BattlePlayback(); battleDrawAt = performance.now(); presentationStamp = '';
             menu = new BattleMenu();
             app = new GameApplication(content.maps, port, 0x524f31, restored);
-            off = app.subscribe((snapshot, events) => {
+            off = app.subscribeUpdates(update => {
+                latestUpdate = update;
+                const { snapshot, events } = update;
                 const now = performance.now(), map = content.maps[snapshot.map.mapId];
                 const previousInteraction = interaction;
                 const liftEvent = events.find(event => event.type === 'LiftTravel');
@@ -384,7 +387,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 }
                 if (interaction && (snapshot.battle || snapshot.pending || interaction.presentation.mapId !== snapshot.map.mapId))
                     closeInteraction(false);
-                latestSnapshot = snapshot; movement.observe(snapshot,events,now);
+                movement.observe(snapshot,events,now);
                 terrain.observe(map,snapshot,events,now);
                 factoryPower.observe(map,snapshot.flags,now);
                 playback.observe(snapshot, events);
@@ -421,10 +424,10 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (mapViewportDirty) applyMapViewport();
             const hideUpper = !!liftFrame?.hideUpper;
             const s = hideUpper
-                ? { ...latestSnapshot, flags: { ...latestSnapshot.flags, R01_FALL: false } } : latestSnapshot;
+                ? { ...latestUpdate.snapshot, flags: { ...latestUpdate.snapshot.flags, R01_FALL: false } } : latestUpdate.snapshot;
             const hero = actor(s), vehicle = tank(s), p = hero.position!, view = content.views[s.map.mapId];
             const map = content.maps[s.map.mapId];
-            const passage = mapPassage(app.scenes.passage,s.map.mapId);
+            const passage = mapPassage(latestUpdate.scene.passage,s.map.mapId);
             const heroDisplay = liftFrame?.position || passage?.position || movement.hero.sample(time);
             const tankDisplay = passage?.mode === 'drive' ? passage.position : movement.tank.sample(time);
             const moving = time - movedAt < (continuous ? MAP_CONTINUOUS_PULSE_MS : MAP_MOVE_TAIL_MS);
@@ -459,7 +462,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 }
             };
             view.layers.filter(l => l.name !== 'Occlusion').forEach(layer);
-            const field = projectField(map, view, s, camera, heroDisplay, tankDisplay, width, height, 'world');
+            const field = projectField(map, view, s, camera, heroDisplay, tankDisplay, width, height,
+                { focusedId: latestUpdate.nearby[0]?.id, signPlacement: 'world' });
             if (field.parking && !passage && !liftFrame) {
                 ctx.fillStyle = '#c3ae75';
                 for (const r of parkingCorners(field.parking)) ctx.fillRect(r.x,r.y,r.width,r.height);
@@ -564,7 +568,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
         }
         function drawBattle(time: number): void {
-            const s = latestSnapshot; if (!s.battle) return;
+            const s = latestUpdate.snapshot; if (!s.battle) return;
             playback.advance(Math.min(100, Math.max(0, time - battleDrawAt))); battleDrawAt = time;
             for (const name of playback.takeSounds()) {
                 const clip = sounds[name];
@@ -599,24 +603,24 @@ export async function startFirstPlayablePreview(): Promise<void> {
             ctx.textAlign = 'start';
         }
         async function travel(goal: (p: Point) => boolean): Promise<boolean> {
-            const s = app.snapshot, map = content.maps[s.map.mapId], hero = actor(s), token = ++generation;
+            const s = latestUpdate.snapshot, map = content.maps[s.map.mapId], hero = actor(s), token = ++generation;
             const path = findRoute(map, hero.position!, goal, hero.driver!.mode);
             for (const direction of path) {
-                if (token !== generation || app.snapshot.battle) return false;
+                if (token !== generation || latestUpdate.snapshot.battle) return false;
                 const result = app.send({ type: 'Move', direction }); if (!result.ok) throw new Error(result.error);
                 if (liftClosed) {
                     await liftClosed;
-                    return token === generation && !app.snapshot.battle;
+                    return token === generation && !latestUpdate.snapshot.battle;
                 }
                 if (dialogueClosed) await dialogueClosed;
-                if (token !== generation || app.snapshot.battle) return false;
-                if (app.snapshot.pending) {
-                    const ready = await app.scenes.transition();
-                    return ready && token === generation && !app.snapshot.battle;
+                if (token !== generation || latestUpdate.snapshot.battle) return false;
+                if (latestUpdate.snapshot.pending) {
+                    const ready = await app.completeSceneTransition();
+                    return ready && token === generation && !latestUpdate.snapshot.battle;
                 }
                 await new Promise(resolve => setTimeout(resolve, MAP_MOVE_REPEAT_SECONDS * 1000));
             }
-            return token === generation && !app.snapshot.battle;
+            return token === generation && !latestUpdate.snapshot.battle;
         }
         async function approachFirstBattle(): Promise<void> {
             const lab = content.maps.r01_lab;
@@ -632,10 +636,10 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 if (cancelBattleDemo || !await travel(p => p.x === stop.x && p.y === stop.y)) return;
                 if (stop.investigate) {
                     const objectId = 'chapter.r01.' + stop.investigate;
-                    if (!nearbyObjects(lab, app.snapshot).some(o => o.id === objectId)) throw new Error('找不到调查对象：' + objectId);
+                    if (!latestUpdate.nearby.some(o => o.id === objectId)) throw new Error('找不到调查对象：' + objectId);
                     send({ type: 'Interact', objectId });
                 }
-                if (!app.snapshot.flags[stop.flag]) throw new Error('未完成研究所路线：' + stop.flag);
+                if (!latestUpdate.snapshot.flags[stop.flag]) throw new Error('未完成研究所路线：' + stop.flag);
             }
             const parked = tank().position!;
             if (cancelBattleDemo || !await travel(p => nearVehicle({ ...parked, ...p }, parked, lab.vehicleFootprint))) return;
@@ -644,13 +648,13 @@ export async function startFirstPlayablePreview(): Promise<void> {
             await travel(p => p.x === 12 && p.y === 13);
         }
         async function home(): Promise<void> {
-            if (app.snapshot.battle) return;
-            if (app.snapshot.map.mapId === 'r01_world' && !await travel(p => p.x === 65 && p.y === 51)) return;
+            if (latestUpdate.snapshot.battle) return;
+            if (latestUpdate.snapshot.map.mapId === 'r01_world' && !await travel(p => p.x === 65 && p.y === 51)) return;
             const homeRoom = content.maps.r01_town_room_father;
             if (!homeRoom) return;
-            const location = content.maps[app.snapshot.map.mapId];
+            const location = content.maps[latestUpdate.snapshot.map.mapId];
             if (location.parentTownId === 'r01_town' && location !== homeRoom && !await travel(p => !!portalAt(location,p))) return;
-            if (app.snapshot.map.mapId === 'r01_town') {
+            if (latestUpdate.snapshot.map.mapId === 'r01_town') {
                 const town = content.maps.r01_town;
                 const doorway = town.portals.find(portal => portal.targetMapId === homeRoom.id)!;
                 if (actor().driver!.mode === 'drive') {
@@ -660,22 +664,22 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 }
                 if (!await travel(p => portalAt(town,p) === doorway)) return;
             }
-            if (app.snapshot.map.mapId === homeRoom.id) {
+            if (latestUpdate.snapshot.map.mapId === homeRoom.id) {
                 const father = homeRoom.objects.find(o => o.id === 'facility.r01.father')!;
-                if (!app.snapshot.battle && actor().driver!.mode === 'drive') send({type:'ChangeTravelMode',mode:'walk'});
-                if (!app.snapshot.battle && await travel(p => Math.abs(p.x-father.x)<=1 && Math.abs(p.y-father.y)<=1))
+                if (!latestUpdate.snapshot.battle && actor().driver!.mode === 'drive') send({type:'ChangeTravelMode',mode:'walk'});
+                if (!latestUpdate.snapshot.battle && await travel(p => Math.abs(p.x-father.x)<=1 && Math.abs(p.y-father.y)<=1))
                     send({ type: 'Interact', objectId: father.id });
             }
         }
         async function explore(): Promise<void> {
-            if (!app.snapshot.flags.R01_HOME) { message('请先回家，在父亲修理铺报平安。'); return; }
-            const room = content.maps[app.snapshot.map.mapId];
+            if (!latestUpdate.snapshot.flags.R01_HOME) { message('请先回家，在父亲修理铺报平安。'); return; }
+            const room = content.maps[latestUpdate.snapshot.map.mapId];
             if (room.parentTownId === 'r01_town' && !await travel(p => !!portalAt(room,p))) return;
-            if (app.snapshot.map.mapId === 'r01_town' && !await travel(p => p.x === 20 && p.y === 27)) return;
-            if (app.snapshot.map.mapId !== 'r01_world' || app.snapshot.battle) return;
+            if (latestUpdate.snapshot.map.mapId === 'r01_town' && !await travel(p => p.x === 20 && p.y === 27)) return;
+            if (latestUpdate.snapshot.map.mapId !== 'r01_world' || latestUpdate.snapshot.battle) return;
             if (!await travel(p => p.x === 70 && p.y === 42)) return;
             const token = ++generation;
-            for (let i = 0; i < 160 && token === generation && !app.snapshot.battle; i++) {
+            for (let i = 0; i < 160 && token === generation && !latestUpdate.snapshot.battle; i++) {
                 send({ type: 'Move', direction: i % 2 ? 'west' : 'east' });
                 if (dialogueClosed) await dialogueClosed;
                 await new Promise(resolve => setTimeout(resolve, MAP_MOVE_REPEAT_SECONDS * 1000));
@@ -699,12 +703,12 @@ export async function startFirstPlayablePreview(): Promise<void> {
             };
             if (id === 'nearby') {
                 $('field-summary').textContent = '选择调查对象';
-                nearbyObjects(map,s).forEach(o => add(o.label,true,() => interactWith(o.id)));
+                latestUpdate.nearby.forEach(o => add(o.label,true,() => interactWith(o.id)));
             } else {
                 $('field-summary').textContent = id ? (map.objects.find(o => o.id === id)?.label || '')+'　'+inventory(s).money+'G'
                     : equipmentSummary(s)+'\n背包　'+bagSummary(s);
                 if (id) conversationTopics(id,s,map.parentTownId).forEach(topic => add(topic.label,true,() => {
-                    showInteraction(topic.presentation); project(app.snapshot);
+                    showInteraction(topic.presentation); project(latestUpdate.snapshot);
                 }));
                 chapterActions(s,map,id).forEach(o => add(o.label+' · '+o.detail,o.enabled,() => send(o.command)));
                 if (!id && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)) add('战车命名',true,() => {
@@ -728,8 +732,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
         function interactWith(id: string): void {
             setField(null);
             send({type:'Interact',objectId:id});
-            const s = app.snapshot, map = content.maps[s.map.mapId];
-            if (s.battle || s.pending || !nearbyObjects(map,s).some(o => o.id === id)) return;
+            const s = latestUpdate.snapshot, map = content.maps[s.map.mapId];
+            if (s.battle || s.pending || !latestUpdate.nearby.some(o => o.id === id)) return;
             if (conversationTopics(id,s,map.parentTownId).length || chapterActions(s,map,id).length) {
                 if (dialogueClosed && interaction) interaction.returnField = { id, page: 0, cursor: 0 };
                 else {
@@ -739,25 +743,25 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
         }
         function interact(): void {
-            const s = app.snapshot, objects = nearbyObjects(content.maps[s.map.mapId],s);
+            const objects = latestUpdate.nearby;
             if (!objects.length) { message('附近没有可交互对象。'); return; }
             if (objects.length === 1) interactWith(objects[0].id);
-            else { setField('nearby'); project(s); }
+            else { setField('nearby'); project(latestUpdate.snapshot); }
         }
         function openField(id: string | null): void {
-            if (lift || dialogueClosed || app.scenes.busy || app.snapshot.battle) return;
+            if (lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle) return;
             closeInteraction(false);
-            manualInput(); setField(fieldId === id ? null : id); project(app.snapshot);
+            manualInput(); setField(fieldId === id ? null : id); project(latestUpdate.snapshot);
         }
         function pageBy(delta: number): void {
             if ($('field-navigation').hidden || (delta < 0 ? $('field-prev') : $('field-next')).hasAttribute('disabled')) return;
-            fieldPage += delta; fieldCursor = 0; drawFieldMenu(app.snapshot);
+            fieldPage += delta; fieldCursor = 0; drawFieldMenu(latestUpdate.snapshot);
         }
         function toggleCollisionDebug(): void {
-            if (!app || lift || dialogueClosed || app.scenes.busy || app.snapshot.battle || fieldId !== null) return;
+            if (!app || lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle || fieldId !== null) return;
             collisionDebug = !collisionDebug;
             $('collision-debug').setAttribute('aria-pressed',String(collisionDebug));
-            project(app.snapshot);
+            project(latestUpdate.snapshot);
         }
         $('equipment').onclick = () => openField('');
         $('survey').onclick = () => openField('survey');
@@ -772,8 +776,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (event?.target === interactionNext || event?.target === interactionClose) return;
             if (dialogueClosed) advanceInteraction();
         };
-        $('home').onclick = () => { manualInput(); setField(null); project(app.snapshot); void home().catch(e => message(String(e))); };
-        $('explore').onclick = () => { manualInput(); setField(null); project(app.snapshot); void explore().catch(e => message(String(e))); };
+        $('home').onclick = () => { manualInput(); setField(null); project(latestUpdate.snapshot); void home().catch(e => message(String(e))); };
+        $('explore').onclick = () => { manualInput(); setField(null); project(latestUpdate.snapshot); void explore().catch(e => message(String(e))); };
         $('interact').onclick = () => { if (interaction) advanceInteraction(); else { manualInput(); interact(); } };
         $('mode').onclick = () => { manualInput(); send({ type: 'ChangeTravelMode', mode: actor().driver!.mode === 'drive' ? 'walk' : 'drive' }); };
         for (const id of menuButtons) $(id).onclick = () => choose(id);
@@ -781,14 +785,14 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (menu.page !== 'targets' || playback.busy) return;
             const bounds = battleCanvas.getBoundingClientRect(), x = (event.clientX - bounds.left) * 960 / bounds.width,
                 y = (event.clientY - bounds.top) * 400 / bounds.height;
-            const units = app.snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
+            const units = latestUpdate.snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
             units.forEach((e, i) => { const slot = battleEnemySlot(units.length, i);
                 if (Math.abs(x - slot.x) <= 90 && y >= slot.y - 132 && y <= slot.y) choose(`enemy:${e.components.battleUnit!.unitId}`);
             });
         };
         $('finish').onclick = finishBattle;
         $('battle-speed').onclick = () => { playback.speed = playback.speed === 4 ? 1 : playback.speed * 2; $('battle-speed').textContent = `速度 ${playback.speed}×`; };
-        $('battle-skip').onclick = () => { playback.skip(); project(app.snapshot); };
+        $('battle-skip').onclick = () => { playback.skip(); project(latestUpdate.snapshot); };
         $('battle-sound').onclick = () => { playback.sound = !playback.sound; $('battle-sound').textContent = playback.sound ? '音效 开' : '音效 关'; };
         $('battle-motion').onclick = () => { playback.reducedMotion = !playback.reducedMotion; $('battle-motion').textContent = playback.reducedMotion ? '闪烁 关' : '闪烁 开'; };
         $('auto').onclick = () => { autoBattle = !autoBattle; $('auto').textContent = autoBattle ? '停止自动指令' : '自动选择指令'; };
@@ -805,19 +809,19 @@ export async function startFirstPlayablePreview(): Promise<void> {
             if (lift) return;
             const direction = directions[key], confirm = key === 'e' || key === 'Enter', back = key === 'Escape' || key === 'x';
             const number = /^[1-9]$/.test(key) ? Number(key)-1 : -1;
-            const battle = app.snapshot.battle;
+            const battle = latestUpdate.snapshot.battle;
             if (battle) {
                 if (playback.busy) { if (key === ' ') $('battle-skip').click(); return; }
                 if (battle.phase === 'result') { if (confirm) finishBattle(); return; }
-                const entries = menu.view(app.snapshot,true).entries;
+                const entries = menu.view(latestUpdate.snapshot,true).entries;
                 if (direction) {
                     battleCursor = shiftChoice(battleCursor,direction === 'south' || direction === 'east' ? 1 : -1,entries.map(e => e.enabled));
-                    project(app.snapshot);
+                    project(latestUpdate.snapshot);
                 } else if (back) choose('back');
                 else if (confirm || number >= 0) { const entry = entries[confirm ? battleCursor : number]; if (entry?.enabled) choose(entry.id); }
                 return;
             }
-            if (app.scenes.busy) return;
+            if (latestUpdate.scene.busy) return;
             if (interaction && (confirm || back)) {
                 if (confirm) advanceInteraction(); else closeInteraction();
                 return;
@@ -844,7 +848,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             button.onpointerdown = e => {
                 if (e.button !== 0 || lift || dialogueClosed) return;
                 manualInput(); button.setPointerCapture(e.pointerId);
-                if (fieldId === null && !app.snapshot.battle && !app.scenes.busy) holdDirection('touch'+e.pointerId,directions[key]);
+                if (fieldId === null && !latestUpdate.snapshot.battle && !latestUpdate.scene.busy) holdDirection('touch'+e.pointerId,directions[key]);
                 handleKey(key);
             };
             button.onpointermove = e => {
@@ -881,7 +885,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             event.preventDefault(); if (event.repeat) return;
             if (lift) return;
             if (!dialogueClosed) manualInput();
-            if (directions[key] && !dialogueClosed && fieldId === null && !app.snapshot.battle && !app.scenes.busy)
+            if (directions[key] && !dialogueClosed && fieldId === null && !latestUpdate.snapshot.battle && !latestUpdate.scene.busy)
                 holdDirection(key,directions[key]);
             handleKey(key);
         });
@@ -891,30 +895,31 @@ export async function startFirstPlayablePreview(): Promise<void> {
         let lastAuto = 0;
         function tick(time: number): void {
             const delta = Math.min((time - previous) / 1000, 0.1); previous = time;
-            let liftFrame = sampleLift(lift, latestSnapshot.map.mapId, time);
+            let liftFrame = sampleLift(lift, latestUpdate.snapshot.map.mapId, time);
             if (liftFrame) document.body.dataset.lift = liftFrame.phase;
             else if (lift) {
                 const text = liftNotice;
                 clearLift();
                 movedAt = -10000;
                 message(text);
-                project(latestSnapshot);
+                project(latestUpdate.snapshot);
             }
-            if (lift || dialogueClosed || app.scenes.busy || latestSnapshot.battle || fieldId !== null) { held = []; heldSeconds = 0; }
+            if (lift || dialogueClosed || latestUpdate.scene.busy || latestUpdate.snapshot.battle || fieldId !== null) { held = []; heldSeconds = 0; }
             if (held.length) {
-                const distance = heldTravelDistance(heldSeconds,delta,actor(latestSnapshot).driver!.mode === 'drive');
+                const s = latestUpdate.snapshot, hero = actor(s), mode = hero.driver!.mode;
+                const distance = heldTravelDistance(heldSeconds,delta,mode === 'drive');
                 heldSeconds += delta;
-                const direction = heldTravelDirection(content.maps[latestSnapshot.map.mapId],latestSnapshot,held.map(input => input.direction));
+                const direction = heldTravelDirection(content.maps[s.map.mapId],hero.position!,mode,s.flags,held.map(input => input.direction));
                 if (direction && distance > 0) send({type:'Step',direction,distance});
-                if (lift && !liftFrame) liftFrame = sampleLift(lift, latestSnapshot.map.mapId, time);
+                if (lift && !liftFrame) liftFrame = sampleLift(lift, latestUpdate.snapshot.map.mapId, time);
             }
-            if (latestSnapshot.battle) {
+            if (latestUpdate.snapshot.battle) {
                 drawBattle(time);
-                if (autoBattle && !playback.busy && time - lastAuto > 700 && latestSnapshot.battle!.phase === 'command') {
+                if (autoBattle && !playback.busy && time - lastAuto > 700 && latestUpdate.snapshot.battle!.phase === 'command') {
                     lastAuto = time;
                     if (actor().actor!.hp < 35 && inventory().items.some(i => i.templateId === 'item.heal')) battleAction({ type: 'Item', itemId: 'heal' });
                     else if (actor().driver!.mode === 'drive' && tank().vehicle!.ammo <= 0) battleAction({ type: 'ChangeTravelMode', mode: 'walk' });
-                    else battleAction({ type: 'Attack', targetId: selectedTarget || latestSnapshot.ecs.entities.find(e => e.components.battleUnit?.side === 'enemy' && e.components.battleUnit.hp > 0)!.components.battleUnit!.unitId, weapon: actor().driver!.mode === 'drive' && tank().vehicle!.ammo > 0 ? 'main' : 'personal' });
+                    else battleAction({ type: 'Attack', targetId: selectedTarget || latestUpdate.snapshot.ecs.entities.find(e => e.components.battleUnit?.side === 'enemy' && e.components.battleUnit.hp > 0)!.components.battleUnit!.unitId, weapon: actor().driver!.mode === 'drive' && tank().vehicle!.ammo > 0 ? 'main' : 'personal' });
                 }
                 if (playback.victoryReady) finishBattle();
             } else {

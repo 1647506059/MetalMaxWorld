@@ -55,7 +55,7 @@ export class MapPresenter extends Component {
             const label = node.addComponent(Label); label.string = `${object.kind === 'visible-enemy' ? '◆ ' : ''}${object.label}`; label.fontSize = 13; label.lineHeight = 18; label.color = new Color(255, 243, 198);
             this.place(node, object.x, object.y); node.setPosition(node.position.x, node.position.y + 12);
         }
-        this.unsubscribe = app.subscribe((snapshot, events) => {
+        this.unsubscribe = app.subscribeUpdates(({ snapshot, events }) => {
             this.project(snapshot);
             if (snapshot.map.mapId === this.mapId && events.some(event => event.type === 'Moved' && event.data.mode === 'drive')) this.dust?.resetSystem();
         });

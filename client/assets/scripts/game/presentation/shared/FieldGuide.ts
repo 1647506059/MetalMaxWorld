@@ -1,25 +1,11 @@
 import type { Facing, MapDefinition, MapObject } from '../../content/definitions/MapDefinition';
-import { movementBarrier } from '../../content/definitions/MapDefinition';
-import { DIRECTIONS, HERO, INVENTORY, TANK } from '../../simulation/contracts/Contracts';
+import { HERO, INVENTORY, TANK } from '../../simulation/contracts/Contracts';
 import type { InteractionTopic, Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { chapterItems } from '../../simulation/systems/VehicleSystem';
 import { bountyLine, chapterConversationTopics, chapterJournalClue, rivetjawStatus } from '../../simulation/ChapterDialogue';
 
 type Save = ReadonlyData<Snapshot>;
-/** Repeat a cardinal step along the other held axis when the preferred one hits terrain. */
-export function heldTravelDirection(map:MapDefinition, s:Save, held:readonly Facing[]): Facing | undefined {
-    const latest = held[held.length-1];
-    if (held.length < 2) return latest;
-    const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
-    const barrier = (dir:Facing) => {
-        const d = DIRECTIONS[dir], p = hero.position!;
-        return movementBarrier(map,{x:p.x+d.x,y:p.y+d.y},hero.driver!.mode,s.flags);
-    };
-    if (barrier(latest)?.kind !== 'terrain') return latest;
-    const other = [...held].reverse().find(dir => !!DIRECTIONS[dir].x !== !!DIRECTIONS[latest].x);
-    return other && !barrier(other) ? other : latest;
-}
 export function conversationTopics(id: string, s: Save, parentTownId?: string): InteractionTopic[] {
     const mode = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.driver!.mode;
     return chapterConversationTopics(s,id,parentTownId,mode);
@@ -43,14 +29,6 @@ export function journeyRecord(s: Save): string {
 }
 export function fieldConcealed(map: MapDefinition, flags: Readonly<Record<string, boolean>>, x: number, y: number): boolean {
     return !!map.concealedAreas?.some(a => !flags[a.requiresFlag] && x >= a.x && x < a.x + a.width && y >= a.y && y < a.y + a.height);
-}
-export function nearbyObjects(map: MapDefinition, s: Save): MapObject[] {
-    const p = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.position!;
-    const d = DIRECTIONS[p.facing], resolved = s.mapChanges[map.id]?.resolvedIds || [];
-    const distance = (o: MapObject, x: number, y: number) => Math.max(o.x-x, 0, x-o.x-o.width+1) + Math.max(o.y-y, 0, y-o.y-o.height+1);
-    return map.objects.filter(o => !fieldConcealed(map,s.flags,o.x,o.y) && (!o.unlockFlag || s.flags[o.unlockFlag]) && !resolved.includes(o.id)
-        && p.x >= o.x-1 && p.x <= o.x+o.width && p.y >= o.y-1 && p.y <= o.y+o.height)
-        .sort((a,b) => distance(a,p.x+d.x,p.y+d.y)-distance(b,p.x+d.x,p.y+d.y) || distance(a,p.x,p.y)-distance(b,p.x,p.y));
 }
 export function bagSummary(s: Save): string {
     const bag = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;

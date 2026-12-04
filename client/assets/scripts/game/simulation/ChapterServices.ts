@@ -1,5 +1,5 @@
 import { passable } from '../content/definitions/MapDefinition';
-import type { MapDefinition } from '../content/definitions/MapDefinition';
+import type { MapDefinition, MapObject } from '../content/definitions/MapDefinition';
 import { chapterItems, chapterShopRows, chapterSupplies, chapterSupply, defaultPersonalEquipment, supplyEffectText } from '../content/definitions/ChapterItems';
 import type { ShopRow } from '../content/definitions/ChapterItems';
 import type { ChapterCommand, Components, EquipmentSlot, Position, Snapshot } from './contracts/Contracts';
@@ -108,8 +108,7 @@ function atVehicle(p: ServiceParty, map: MapDefinition): boolean {
     return (!p.flags.R01_WAKE || !!p.flags.R01_FIRST_TANK) &&
         (p.driver.mode === 'drive' || nearVehicle(p.hero, p.tank, map.vehicleFootprint));
 }
-function reachShop(p: ServiceParty, map: MapDefinition, id: string): boolean {
-    const object = map.objects.find(o => o.id === id);
+function reachShop(p: ServiceParty, map: MapDefinition, object: MapObject | null): boolean {
     return p.hero.mapId === map.id && !!object && p.hero.x >= object.x - 1 && p.hero.x <= object.x + object.width &&
         p.hero.y >= object.y - 1 && p.hero.y <= object.y + object.height;
 }
@@ -144,7 +143,8 @@ function equip(p: ServiceParty, map: MapDefinition, slot: EquipmentSlot, item: S
 }
 
 /** Both the UI quotes and the authoritative command handler use the same checks and prices. */
-export function prepareChapterAction(current: ServiceParty, map: MapDefinition, cmd: ChapterCommand): ServiceResult {
+export function prepareChapterAction(current: ServiceParty, map: MapDefinition, cmd: ChapterCommand,
+    shop: MapObject | null = cmd.type === 'Shop' ? map.objects.find(object => object.id === cmd.objectId) ?? null : null): ServiceResult {
     const p = copy(current);
     const bag = p.inventory;
     const done = (message: string): ServiceResult => ({ ok: true, party: p, text: message, equip20mm: p.vehicle.secondaryGun === recovered20mm });
@@ -179,7 +179,7 @@ export function prepareChapterAction(current: ServiceParty, map: MapDefinition, 
         bag.items.splice(index, 1);
         return done('使用' + supply.name + '，' + supplyEffectText(supply, plan.amount) + '。');
     }
-    if (cmd.type !== 'Shop' || !reachShop(p, map, cmd.objectId)) return fail('请靠近对应的店员。');
+    if (cmd.type !== 'Shop' || !reachShop(p, map, shop)) return fail('请靠近对应的店员。');
     if (cmd.objectId === SHOP.camp && p.driver.mode !== 'walk') return fail('请下车进入商队营地。');
     const offer = shopOffers(cmd.objectId, p).find(o => o.id === cmd.offerId);
     if (!offer) return fail('此处没有这项服务。');

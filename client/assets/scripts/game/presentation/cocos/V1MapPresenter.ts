@@ -1,5 +1,5 @@
 import { _decorator, Color, Component, Graphics, Label, Layers, Mask, Node, Rect, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
-import type { GameApplication } from '../../application/GameApplication';
+import type { GameApplication, GameUpdate } from '../../application/GameApplication';
 import type { MapDefinition, Point } from '../../content/definitions/MapDefinition';
 import { AppContext } from '../../infrastructure/cocos/AppContext';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
@@ -11,8 +11,6 @@ import { MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVE_TAIL_MS, MAP_CONTINUOUS_PULSE_MS
 import { MapMovement, mapCamera } from '../shared/MapMovement';
 import { mapPassage } from '../shared/MapPassage';
 import { createLiftTravel, sampleLift } from '../shared/MapLift';
-import type { Snapshot } from '../../simulation/contracts/Contracts';
-import type { ReadonlyData } from '../../simulation/ecs/World';
 import { fieldPortrait } from '../shared/FieldGuide';
 import { fieldTile, parkingCorners, projectField } from '../shared/FieldProjection';
 import { FieldTerrain } from '../shared/FieldTerrain';
@@ -28,7 +26,6 @@ const POOL_COLS = COLS + 1, POOL_ROWS = ROWS + 1;
 /** Camera-window projection of immutable state. Nodes/frames are pooled, not ECS entities. */
 @ccclass('R01V1MapPresenter')
 export class V1MapPresenter extends Component {
-    private app!: GameApplication;
     private assets!: V1Resources;
     private mapId = '';
     private off: (() => void) | null = null;
@@ -41,7 +38,7 @@ export class V1MapPresenter extends Component {
     private movement = new MapMovement();
     private lift: ReturnType<typeof createLiftTravel>;
     private liftHidesUpper = false;
-    private snapshot!: ReadonlyData<Snapshot>;
+    private frame?: GameUpdate;
     private layerRoots: Node[] = [];
     private viewport!: Node;
     private gridX = NaN;
@@ -68,8 +65,9 @@ export class V1MapPresenter extends Component {
     private portraits: Array<{ node: Node; key: string } | null> = [];
     private passageShade!: Graphics;
     private waterPhase = -1;
-    bind(mapId: string, app: GameApplication, assets: V1Resources): void {
-        this.app = app; this.assets = assets; this.mapId = mapId;
+    bind(mapId: string, app: Pick<GameApplication, 'subscribeUpdates'>, assets: V1Resources): void {
+        this.off?.();
+        this.assets = assets; this.mapId = mapId;
         this.viewport = new Node('MapViewport'); this.viewport.layer = Layers.Enum.DEFAULT; this.node.addChild(this.viewport);
         this.viewport.addComponent(UITransform).setContentSize(COLS*TILE,ROWS*TILE);
         this.viewport.addComponent(Mask).type = Mask.Type.GRAPHICS_RECT;
@@ -149,12 +147,15 @@ export class V1MapPresenter extends Component {
             ...(map.concealedAreas ?? []).map(area => area.requiresFlag),
             ...Object.values(view.pickupDecorFlags ?? {}),
         ])];
-        this.off = app.subscribe((snapshot, events) => {
-            if (tileFlags.some(flag => this.snapshot?.flags[flag] !== snapshot.flags[flag])) this.gridX = NaN;
+        this.off = app.subscribeUpdates(update => {
+            const previous = this.frame?.snapshot;
+            this.frame = update;
+            const { snapshot, events } = update;
+            if (tileFlags.some(flag => previous?.flags[flag] !== snapshot.flags[flag])) this.gridX = NaN;
             const lift = events.find(event => event.type === 'LiftTravel');
             if (lift && snapshot.map.mapId === mapId)
                 this.lift = createLiftTravel(lift.data, this.movement.hero.sample(this.clock), Date.now());
-            this.snapshot = snapshot; this.movement.observe(snapshot, events, this.clock);
+            this.movement.observe(snapshot, events, this.clock);
             if (snapshot.map.mapId === mapId) {
                 this.terrain.observe(map,snapshot,events,this.clock);
                 this.factoryPower.observe(map,snapshot.flags,this.clock);
@@ -204,18 +205,19 @@ export class V1MapPresenter extends Component {
         }
     }
     update(dt: number): void {
-        if (!this.app || !this.actor) return;
+        if (!this.frame || !this.actor) return;
+        const { snapshot, scene } = this.frame;
         const ms = Math.min(dt, 0.1) * 1000; this.clock += ms;
-        if (this.snapshot.map.mapId !== this.mapId) return;
+        if (snapshot.map.mapId !== this.mapId) return;
         const lift = sampleLift(this.lift,this.mapId,Date.now());
         if (this.lift && !lift) { this.lift = undefined; this.movedAt = -1000; }
         const hideUpper = !!lift?.hideUpper;
         if (this.liftHidesUpper !== hideUpper) { this.liftHidesUpper = hideUpper; this.gridX = NaN; }
-        const s = hideUpper ? { ...this.snapshot, flags: { ...this.snapshot.flags, R01_FALL: false } } : this.snapshot;
+        const s = hideUpper ? { ...snapshot, flags: { ...snapshot.flags, R01_FALL: false } } : snapshot;
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
         const view = this.assets.content.views[this.mapId], map = this.assets.content.maps[this.mapId], p = hero.position!;
-        const passage = mapPassage(this.app.scenes.passage,this.mapId);
+        const passage = mapPassage(scene.passage,this.mapId);
         const heroDisplay = lift?.position || passage?.position || this.movement.hero.sample(this.clock);
         const tankDisplay = passage?.mode === 'drive' ? passage.position : this.movement.tank.sample(this.clock);
         const camera = mapCamera(heroDisplay, view, COLS, ROWS), cameraX = camera.x, cameraY = camera.y;
@@ -245,7 +247,7 @@ export class V1MapPresenter extends Component {
         }
         const width = COLS*TILE, height = ROWS*TILE;
         this.drawCollisionDebug(map,s.flags,camera,width,height);
-        const field = projectField(map,view,s,camera,heroDisplay,tankDisplay,width,height);
+        const field = projectField(map,view,s,camera,heroDisplay,tankDisplay,width,height, { focusedId: this.frame.nearby[0]?.id });
         this.parking.active = !!field.parking && !passage && !lift;
         if (field.parking) this.parking.setPosition(field.parking.x-width/2,height/2-field.parking.y);
         const mapLeft = (view.originX-cameraX)*TILE-width/2, mapTop = height/2-(view.originY-cameraY)*TILE;

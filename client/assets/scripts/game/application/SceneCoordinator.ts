@@ -1,7 +1,7 @@
 import type { Facing, MapRegistry, Point, Spawn, TravelMode } from '../content/definitions/MapDefinition';
 import type { SceneHandle, ScenePort } from './ports/ScenePort';
 import type { GameWorld } from '../simulation/GameWorld';
-import type { DomainEvent } from '../simulation/contracts/Contracts';
+import type { CommandResult } from '../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../simulation/ecs/World';
 import { DIRECTIONS, HERO } from '../simulation/contracts/Contracts';
 import { continuousPoint } from '../simulation/Movement';
@@ -26,8 +26,8 @@ export class SceneCoordinator {
     private recoveryRequired = false;
     private currentPassage: ScenePassage | null = null;
     lastError = '';
-    constructor(private readonly world: GameWorld, private readonly maps: MapRegistry, private readonly port: ScenePort, private readonly changed: (events?: ReadonlyData<DomainEvent[]>) => void, private readonly timeoutMs = 15000) {}
-    get busy(): boolean { return this.running !== null; }
+    constructor(private readonly world: GameWorld, private readonly maps: MapRegistry, private readonly port: ScenePort, private readonly changed: (result?: CommandResult) => void, private readonly timeoutMs = 15000) {}
+    get busy(): boolean { return !this.disposed && this.running !== null; }
     get blocked(): boolean { return this.disposed || this.recoveryRequired; }
     get instanceId(): string | null { return this.active?.instanceId || null; }
     get passage(): Readonly<ScenePassage> | null { return this.currentPassage; }
@@ -39,11 +39,14 @@ export class SceneCoordinator {
         if (this.running) return this.running;
         if (this.disposed || (!initial && (this.recoveryRequired || !this.world.snapshot().pending))) return Promise.resolve(false);
         const token = ++this.generation;
-        this.running = this.run(initial, token).finally(() => {
+        let complete!: (result: boolean | Promise<boolean>) => void;
+        const running = new Promise<boolean>(resolve => { complete = resolve; }).finally(() => {
             this.running = null; this.currentPassage = null; this.changed();
         });
+        this.running = running;
         this.changed();
-        return this.running;
+        complete(this.disposed ? false : this.run(initial, token));
+        return running;
     }
     private async prepare(mapId: string, spawn: ReadonlyData<Spawn>, token: number): Promise<SceneHandle> {
         let expired = false;
@@ -59,8 +62,7 @@ export class SceneCoordinator {
     }
     private async showPassage(passage: Omit<ScenePassage, 'startedAt'>): Promise<void> {
         this.currentPassage = { ...passage, startedAt: Date.now() };
-        // launch() publishes the first stage after marking the coordinator busy.
-        if (this.running) this.changed();
+        this.changed();
         if (passage.durationMs) await new Promise<void>(resolve => setTimeout(resolve, passage.durationMs));
     }
     private async run(initial: boolean, token: number): Promise<boolean> {
@@ -92,16 +94,16 @@ export class SceneCoordinator {
             // No concurrent activation and no timeout here: an engine scene launch is not cancellable.
             await target.activate();
             if (token !== this.generation || this.disposed) throw new Error('Stale scene activation');
+            let result: CommandResult | undefined;
             if (!initial) {
-                const result = this.world.dispatch(this.world.snapshot().commandSequence + 1, { type: 'CommitTransition', transitionId: request!.id });
+                result = this.world.dispatch(this.world.snapshot().commandSequence + 1, { type: 'CommitTransition', transitionId: request!.id });
                 if (!result.ok) throw new Error(result.error);
-                this.changed(result.events);
             }
             this.active?.dispose();
             this.active = target;
             this.recoveryRequired = false;
             this.lastError = '';
-            this.changed();
+            this.changed(result);
             if (animated) {
                 const d = DIRECTIONS[targetPoint.facing];
                 const from = { x: targetPoint.x - d.x * .85, y: targetPoint.y - d.y * .85 };
@@ -117,7 +119,7 @@ export class SceneCoordinator {
             this.lastError = error instanceof Error ? error.message : String(error);
             if (request && this.world.snapshot().pending?.id === request.id) {
                 const aborted = this.world.dispatch(this.world.snapshot().commandSequence + 1, { type: 'AbortTransition', transitionId: request.id });
-                this.changed(aborted.events);
+                this.changed(aborted);
             }
             if (activationAttempted) {
                 this.recoveryRequired = true;
@@ -142,5 +144,6 @@ export class SceneCoordinator {
         ++this.generation;
         this.active?.dispose();
         this.active = null;
+        this.currentPassage = null;
     }
 }

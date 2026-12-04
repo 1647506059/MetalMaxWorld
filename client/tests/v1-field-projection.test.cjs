@@ -14,10 +14,10 @@ function scene(id, content = { maps, views }) {
     const tank = state.ecs.entities.find(e => e.components.vehicle).components.position;
     const map = content.maps[id], view = content.views[id];
     state.map.mapId = hero.position.mapId = id;
-    const project = (x,y,cols,rows) => {
+    const project = (x,y,cols,rows,focusedId) => {
         Object.assign(hero.position,{x,y});
         const camera = mapCamera(hero.position,view,cols,rows);
-        return {camera,...projectField(map,view,state,camera,hero.position,tank,cols*32,rows*32)};
+        return {camera,...projectField(map,view,state,camera,hero.position,tank,cols*32,rows*32,{focusedId})};
     };
     return {map,view,state,hero,tank,project};
 }
@@ -31,7 +31,7 @@ test('town portraits stand at their authored resident tile while the visitor int
         for (const [index, object] of map.objects.entries()) {
             assert.ok(object.resident, id + ' / ' + object.id);
             assert.notDeepEqual(object.resident, {x:object.x,y:object.y});
-            const {camera,objects} = project(object.x,object.y,16,11);
+            const {camera,objects} = project(object.x,object.y,16,11,object.id);
             const npc = objects.find(o => o.index === index);
             assert.ok(npc?.portrait, id + ' / ' + object.id);
             assert.equal(npc.center.x, Math.round((object.resident.x-camera.x)*32)+16);
@@ -88,7 +88,8 @@ test('browser device captions follow their world anchors through camera movement
     const sample = 'chapter.r01.record', tools = 'chapter.r01.toolbag';
     const project = (x,y,camera,width = 512,height = 352) => {
         Object.assign(hero.position,{x,y});
-        const {objects} = projectField(map,view,state,camera,hero.position,tank,width,height,'world');
+        const {objects} = projectField(map,view,state,camera,hero.position,tank,width,height,
+            { signPlacement: 'world', focusedId: x === 6 && y === 7 ? tools : undefined });
         return id => objects.find(o => map.objects[o.index].id === id);
     };
     const left = {x:0,y:0}, scrolled = {x:4,y:1.25};
@@ -126,7 +127,8 @@ test('the observation window caption stays attached to its glass while focus use
     assert.deepEqual([window.x,window.y,window.width,window.height], [14,5,3,3]);
     const caption = (signPlacement, actor, camera) => {
         Object.assign(hero.position,actor);
-        return projectField(map,view,state,camera,hero.position,tank,700,500,signPlacement).objects.find(object => object.index === index);
+        return projectField(map,view,state,camera,hero.position,tank,700,500,
+            { signPlacement, focusedId: actor.y === 6 ? window.id : undefined }).objects.find(object => object.index === index);
     };
     for (const placement of ['world','viewport']) {
         const start = caption(placement,{x:16,y:6},{x:0,y:0});

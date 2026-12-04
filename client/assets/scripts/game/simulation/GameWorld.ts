@@ -1,6 +1,8 @@
 import { contains, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
-import type { MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
+import type { MapObject, MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
 import { chapterProgress } from '../content/definitions/ChapterProgress';
+import { MapEntities, withinInteractionReach } from './ecs/MapEntities';
+import type { NearbyObject } from './ecs/MapEntities';
 import { copy, freeze, World } from './ecs/World';
 import type { ReadonlyData } from './ecs/World';
 import { Random } from './random/Random';
@@ -20,6 +22,7 @@ import { tankDriveReady, travelDestination } from './systems/VehicleSystem';
 /** Persistent authority. Only dispatch and its ordered systems can change gameplay state. */
 export class GameWorld {
     private ecs: World<Components>;
+    private readonly mapEntities: MapEntities;
     private state: Omit<Snapshot, 'ecs'>;
     private firstBattleCheckpoint: Pick<Components, 'actor' | 'vehicle' | 'inventory'> | null = null;
     readonly systemOrder = Object.freeze(['command', 'movement', 'story', 'portal', 'visible-encounter', 'random-encounter', 'battle-turn', 'settlement', 'structural-flush']);
@@ -27,6 +30,7 @@ export class GameWorld {
     constructor(private readonly maps: MapRegistry, seed = 0x524f31) {
         this.maps = freeze(copy(maps)) as MapRegistry;
         if (!maps.r01_world?.spawns.from_factory) throw new Error('Missing factory spawn');
+        this.mapEntities = new MapEntities(this.maps);
         const lab = maps.r01_lab, map = lab || maps.r01_world;
         const position: Position = { ...(lab ? lab.spawns.awakening : map.spawns.from_factory), mapId: map.id };
         const tankPosition = lab ? { ...lab.spawns.tank, mapId: lab.id } : position;
@@ -58,6 +62,21 @@ export class GameWorld {
         };
     }
     snapshot(): ReadonlyData<Snapshot> { return freeze({ ...copy(this.state), ecs: this.ecs.snapshot() }); }
+    nearbyObjects(): ReadonlyData<NearbyObject[]> {
+        const map = this.maps[this.state.map.mapId], position = this.position(), direction = DIRECTIONS[position.facing];
+        const resolved = new Set(this.state.mapChanges[map.id]?.resolvedIds);
+        const distance = (object: MapObject, x: number, y: number) =>
+            Math.max(object.x - x, 0, x - object.x - object.width + 1) +
+            Math.max(object.y - y, 0, y - object.y - object.height + 1);
+        const objects = this.mapEntities.within(map.id, position, 1, 'interaction').filter(object =>
+            !resolved.has(object.id) && (!object.unlockFlag || this.state.flags[object.unlockFlag]) &&
+            position.x <= object.x + object.width && position.y <= object.y + object.height &&
+            !map.concealedAreas?.some(area => !this.state.flags[area.requiresFlag] && contains(area, object)));
+        objects.sort((a, b) => distance(a, position.x + direction.x, position.y + direction.y) -
+            distance(b, position.x + direction.x, position.y + direction.y) ||
+            distance(a, position.x, position.y) - distance(b, position.x, position.y));
+        return freeze(objects.map(({ id, label, x, y }) => ({ id, label, x, y })));
+    }
     private entity(id: string): number {
         const entity = this.ecs.query('identity').find(e => this.ecs.get(e, 'identity').persistentId === id);
         if (entity === undefined) throw new Error(`Unknown persistent ID ${id}`);
@@ -107,20 +126,22 @@ export class GameWorld {
             const plan = prepareChapterAction({
                 actor: this.ecs.get(hero, 'actor'), vehicle: this.ecs.get(tank, 'vehicle'), inventory: this.ecs.get(this.entity(INVENTORY), 'inventory'),
                 hero: this.position(), tank: this.ecs.get(tank, 'position'), driver: this.ecs.get(hero, 'driver'), flags: this.state.flags, sequence,
-            }, map, command);
+            }, map, command, command.type === 'Shop' ? this.mapEntities.object(map.id, command.objectId) ?? null : null);
             if ('error' in plan) return reject(plan.error);
             service = plan;
         }
+        let interaction: MapObject | undefined;
         if (command.type === 'Interact') {
-            const object = map.objects.find(o => o.id === command.objectId);
+            const object = this.mapEntities.object(map.id, command.objectId);
             const p = this.position();
-            if (!object || p.x < object.x - 1 || p.x >= object.x + object.width + 1 || p.y < object.y - 1 || p.y >= object.y + object.height + 1) return reject('Object is out of reach');
+            if (!object || !withinInteractionReach(object, p)) return reject('Object is out of reach');
             if (object.pickup && this.state.mapChanges[map.id]?.resolvedIds.includes(object.id)) return reject('已经拾取。');
             if (object.id === LAB_CABLE) {
                 const horizontal = Math.max(0, object.x - p.x, p.x - (object.x + object.width - 1));
                 const vertical = Math.max(0, object.y - p.y, p.y - (object.y + object.height - 1));
                 if (horizontal + vertical > 1) return reject('请走到电缆旁再维修。');
             }
+            interaction = object;
         }
         this.state.commandSequence = sequence;
         this.state.tick++;
@@ -163,16 +184,16 @@ export class GameWorld {
             }
             if (travelled > 0) {
                 // Fixed priority: story, portal, visible encounter (phase 3), random encounter (phase 3).
-                const story = entered && map.objects.find(o => o.kind === 'story' && o.id !== LAB_CABLE && contains(o, to)
+                const story = entered && this.mapEntities.within(map.id, to, 0, 'storyTrigger').find(o => o.id !== LAB_CABLE
                     && (o.flag ? !this.state.flags[o.flag] : !!o.teleportSpawnId));
-                const h07 = entered && map.objects.find(o => o.id === FIRST_BOSS && !this.state.flags.R01_H07_BATTLE && contains(o, to));
+                const h07 = entered && !this.state.flags.R01_H07_BATTLE && this.mapEntities.object(map.id, FIRST_BOSS);
                 if (story) {
                     if (!interactChapter(this.ecs, this.state, map, story, this.mode(), p => this.setPosition(p), emit, from)) {
                         this.state.flags[story.flag!] = true;
                         const text = story.text || story.label;
                         emit('Story', { id: story.id, text }, inspectObject(map.id, story, text));
                     }
-                } else if (h07) {
+                } else if (h07 && contains(h07, to)) {
                     interactChapter(this.ecs, this.state, map, h07, this.mode(), p => this.setPosition(p), emit);
                 } else if (portal) {
                     const safe = map.spawns[portal.returnSpawnId];
@@ -183,7 +204,7 @@ export class GameWorld {
                     };
                     emit('TransitionRequested', { transitionId: this.state.pending.id, portalId: portal.id, targetMapId: portal.targetMapId });
                 } else if (tileCompleted && map.encounterRules) {
-                    encounterStep(this.ecs, this.state, map, to, emit);
+                    encounterStep(this.ecs, this.state, map, to, this.mapEntities.within(map.id, to, 0, 'visibleEncounter'), emit);
                 } else if (tileCompleted && this.state.map.safeDistance > 0) {
                     this.state.map.safeDistance--;
                 } else if (tileCompleted && map.encounterZones.some(zone => zone.enabled && contains(zone, to))) {
@@ -198,7 +219,7 @@ export class GameWorld {
             if (command.mode === 'drive') this.ecs.set(this.entity(TANK), 'position', nextPosition!);
             emit('TravelModeChanged', { mode: command.mode });
         } else if (command.type === 'Interact') {
-            const object = map.objects.find(o => o.id === command.objectId)!;
+            const object = interaction!;
             const resolved = this.state.mapChanges[map.id]?.resolvedIds || [];
             if (interactChapter(this.ecs, this.state, map, object, this.mode(), p => this.setPosition(p), emit)
                 || interactFieldSite(this.ecs, this.state, object, emit, map.parentTownId)) {
@@ -310,8 +331,10 @@ export class GameWorld {
         }
         if (!data.committedBattleIds.every(id => typeof id === 'string' && id.length > 0) || new Set(data.committedBattleIds).size !== data.committedBattleIds.length) throw new Error('Invalid battle settlement IDs');
         for (const [mapId, changes] of Object.entries(data.mapChanges)) if (!maps[mapId] || !Array.isArray(changes.resolvedIds) || !changes.resolvedIds.every(id => typeof id === 'string')) throw new Error('Invalid map changes');
-        for (const map of Object.values(maps)) for (const object of map.objects) recordCollectedPickup(data, map.id, object);
         const world = new GameWorld(maps);
+        for (const map of Object.values(world.maps)) {
+            for (const object of world.mapEntities.query(map.id, 'pickup')) recordCollectedPickup(data, map.id, object);
+        }
         world.ecs = World.restore<Components>(data.ecs);
         const ids = world.ecs.query('identity').map(e => world.ecs.get(e, 'identity').persistentId);
         if (new Set(ids).size !== ids.length || ids.length !== 3 || ![HERO, TANK, INVENTORY].every(id => ids.includes(id))) throw new Error('Invalid persistent IDs');

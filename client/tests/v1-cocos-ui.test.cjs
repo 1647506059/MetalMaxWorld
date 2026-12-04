@@ -77,6 +77,7 @@ async function bootstrapFixture() {
     const {GameBootstrap}=load('GameBootstrap.ts',{
         cc,'../../../load':{default:class{}},'../../application/GameApplication':{GameApplication},
         '../../application/FirstChapterSave':require('../.logic-build/application/FirstChapterSave'),
+        '../../application/Navigation':require('../.logic-build/application/Navigation'),
         '../../infrastructure/cocos/AppContext':{AppContext:context},'../../infrastructure/cocos/CocosV1ScenePort':{CocosV1ScenePort:Port},
         '../../infrastructure/cocos/V1Resources':{async loadV1Resources(){if(state.loadFailures-->0)throw Error('resource unavailable');return assets;}},
         './BattlePresenter':{BattlePresenter:BattleView},'../../simulation/contracts/Contracts':contracts,

@@ -1,5 +1,5 @@
 import { _decorator, AudioSource, BlockInputEvents, Color, Component, Graphics, Label, LabelOutline, Layers, Node, Rect, Sprite, SpriteFrame, UITransform } from 'cc';
-import type { GameApplication } from '../../application/GameApplication';
+import type { GameApplication, GameUpdate } from '../../application/GameApplication';
 import { battleSupplyCounts } from '../../content/definitions/ChapterItems';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
 import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
@@ -16,7 +16,8 @@ const color = (hex: string, alpha = 1): Color => new Color(parseInt(hex.slice(1,
 /** Cocos host for a shared battlefield and presentation-only action queue. */
 @ccclass('R01BattlePresenter')
 export class BattlePresenter extends Component {
-    private app!: GameApplication;
+    private app!: Pick<GameApplication, 'send' | 'subscribeUpdates'>;
+    private frame?: GameUpdate;
     private assets!: V1Resources;
     private root!: Node;
     private stage!: Node;
@@ -47,7 +48,7 @@ export class BattlePresenter extends Component {
     private showingEncounter = false;
     private audio: AudioSource | null = null;
 
-    bind(app: GameApplication, assets: V1Resources): void {
+    bind(app: Pick<GameApplication, 'send' | 'subscribeUpdates'>, assets: V1Resources): void {
         this.clearView(); this.app = app; this.assets = assets;
         this.root = this.nodeAt(this.node, 'BattleOverlay', 0, 0, 1280, 720);
         this.root.addComponent(BlockInputEvents);
@@ -66,8 +67,8 @@ export class BattlePresenter extends Component {
         for (let i = 0; i < 3; i++) {
             const node = this.nodeAt(this.stage, `Enemy${i}`, 0, 0, 180, 132);
             node.on(Node.EventType.TOUCH_END, () => {
-                const units = app.snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
-                const unit = units[i]?.components.battleUnit;
+                const units = this.frame?.snapshot.ecs.entities.filter(e => e.components.battleUnit?.side === 'enemy');
+                const unit = units?.[i]?.components.battleUnit;
                 if (unit) this.choose(`enemy:${unit.unitId}`);
             }); this.targets.push(node);
         }
@@ -99,9 +100,11 @@ export class BattlePresenter extends Component {
         }
         this.finish = button('结束战斗，返回地图', -440, -252, 300, () => this.finishBattle());
         if (assets.sounds && AudioSource) this.audio = this.root.addComponent(AudioSource);
-        this.playback.observe(app.snapshot);
-        this.off = app.subscribe((snapshot, events) => { this.playback.observe(snapshot, events); this.project(); });
-        this.project();
+        this.off = app.subscribeUpdates(update => {
+            this.frame = update;
+            this.playback.observe(update.snapshot, update.events);
+            this.project();
+        });
     }
     private nodeAt(parent: Node, name: string, x: number, y: number, w: number, h: number): Node {
         const node = new Node(name); node.layer = Layers.Enum.UI_2D; parent.addChild(node); node.setPosition(x, y);
@@ -125,18 +128,20 @@ export class BattlePresenter extends Component {
         graphics.clear(); for (const r of shapes) { graphics.fillColor = color(r.color, r.alpha); graphics.rect(r.x - 480, 200 - r.y - r.h, r.w, r.h); graphics.fill(); }
     }
     private action(action: BattleAction): void {
-        const battle = this.app.snapshot.battle; if (!battle || battle.phase !== 'command' || this.playback.busy) return;
+        const battle = this.frame?.snapshot.battle; if (!battle || battle.phase !== 'command' || this.playback.busy) return;
         const result = this.app.send({ type: 'BattleAction', battleId: battle.id, action });
         this.error = result.ok ? '' : result.error || '命令失败'; this.project();
     }
     private choose(id: string): void {
-        const s = this.app.snapshot;
+        const s = this.frame?.snapshot;
+        if (!s) return;
         const action = this.menu.choose(id, s, s.battle?.phase === 'command' && !this.playback.busy);
         this.target = this.menu.target;
         if (action) this.action(action); else this.project();
     }
     keyboard(index: number | 'confirm' | 'back' | 'skip'): void {
-        const s = this.app.snapshot;
+        const s = this.frame?.snapshot;
+        if (!s) return;
         if (!s.battle) return;
         if (index === 'skip') { this.playback.skip(); this.project(); return; }
         if (this.playback.busy) return;
@@ -147,20 +152,21 @@ export class BattlePresenter extends Component {
         if (entry?.enabled) this.choose(entry.id);
     }
     private finishBattle(): void {
-        const battle = this.app.snapshot.battle;
+        const battle = this.frame?.snapshot.battle;
         if (!battle || battle.phase !== 'result' || this.playback.busy) return;
         const result = this.app.send({ type: 'FinishBattle', battleId: battle.id });
         this.error = result.ok ? '' : result.error || '返回地图失败'; this.project();
     }
     update(dt: number): void {
-        if (!this.app) return;
+        if (!this.frame?.snapshot.battle) return;
         const ms = Math.min(dt, .1) * 1000; this.clock += ms; this.playback.advance(ms);
         for (const sound of this.playback.takeSounds()) if (this.assets.sounds?.[sound]) this.audio?.playOneShot(this.assets.sounds[sound], .45);
         if (this.playback.victoryReady) this.finishBattle();
         this.project();
     }
     private project(): void {
-        const s = this.app.snapshot, battle = s.battle; this.root.active = !!battle; if (!battle) return;
+        const s = this.frame?.snapshot, battle = s?.battle;
+        this.root.active = !!battle; if (!s || !battle) return;
         this.menu.observe(s);
         if (this.playback.encounterActive) {
             this.showingEncounter = true;
@@ -235,7 +241,7 @@ export class BattlePresenter extends Component {
         this.log.string = this.error || battleLog(s, this.playback, this.target);
     }
     private clearView(): void {
-        this.off?.(); this.off = null; this.audio?.stop(); this.audio = null;
+        this.off?.(); this.off = null; this.frame = undefined; this.audio?.stop(); this.audio = null;
         if (this.root?.isValid) { this.root.active = false; this.root.destroy(); }
         this.frames.forEach(f => f.destroy()); this.frames.clear(); this.sprites = []; this.texts = []; this.targets = []; this.controls = []; this.available = [];
         this.playback = new BattlePlayback(); this.showingEncounter = false; this.target = ''; this.error = '';

@@ -6,7 +6,7 @@ const { findRoute } = require('../.logic-build/application/Navigation');
 const { passable, portalAt } = require('../.logic-build/content/definitions/MapDefinition');
 const { chapterObjective } = require('../.logic-build/simulation/systems/ChapterSystem');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
-const { nearbyObjects, fieldMarkers } = loadPresentation('presentation/shared/FieldGuide.ts');
+const { fieldMarkers } = loadPresentation('presentation/shared/FieldGuide.ts');
 const { fieldTile } = loadPresentation('presentation/shared/FieldProjection.ts');
 const content = build(), maps = content.maps;
 
@@ -49,15 +49,17 @@ function chapterRun(world = new GameWorld(maps, 0x524f31)) {
     const reload = () => {
         const stable = snapshot(); world = GameWorld.restore(maps, stable); assert.deepEqual(snapshot(), stable);
     };
-    return { snapshot, part, hero, dispatch, send, battle, travel, travelUntil, interact, mode, commit, reload };
+    const nearby = () => world.nearbyObjects();
+    return { snapshot, nearby, part, hero, dispatch, send, battle, travel, travelUntil, interact, mode, commit, reload };
 }
-function assertPickupVisibility(snapshot, objectId, visible) {
+function assertPickupVisibility(run, objectId, visible) {
+    const snapshot = run.snapshot();
     const { mapId } = snapshot.map;
     const map = maps[mapId], view = content.views[mapId];
     const { x, y } = map.objects.find(o => o.id === objectId);
     const decor = view.layers.find(layer => layer.name === 'Decor');
     assert.equal(Boolean(fieldTile(view, decor, map, snapshot.flags, x, y)), visible, 'pickup art');
-    assert.equal(nearbyObjects(map, snapshot).some(o => o.id === objectId), visible, 'investigation target');
+    assert.equal(run.nearby().some(o => o.id === objectId), visible, 'investigation target');
     assert.equal(fieldMarkers(map, snapshot).some(o => o.id === objectId), visible, 'overview marker');
 }
 function reachFactory(run) {
@@ -121,9 +123,9 @@ test('chapter can be completed from the laboratory, including mandatory dismount
     assert.deepEqual(r.hero(),{...maps.r01_factory.spawns.from_surface,mapId:'r01_factory'});
     r.travel(27,9); r.mode('walk'); r.travel(28,5);
     const notebook = 'chapter.r01.notebook';
-    assertPickupVisibility(r.snapshot(), notebook, true);
+    assertPickupVisibility(r, notebook, true);
     r.interact(notebook);
-    assertPickupVisibility(r.snapshot(), notebook, false);
+    assertPickupVisibility(r, notebook, false);
     assert.equal(r.dispatch({type:'Interact', objectId:notebook}).ok,false);
     const factory = maps.r01_factory, view = content.views.r01_factory;
     const desk = view.layers.find(layer => layer.name === 'Structures');
@@ -134,7 +136,7 @@ test('chapter can be completed from the laboratory, including mandatory dismount
 test('the toolbag grant resolves the world pickup and survives a reload without duplicating supplies', () => {
     const r = chapterRun(), objectId = 'chapter.r01.toolbag';
     r.travel(7,7);
-    assertPickupVisibility(r.snapshot(), objectId, true);
+    assertPickupVisibility(r, objectId, true);
     const first = r.interact(objectId);
     assert.equal(first.events[0].presentation.objectId, objectId);
     const collected = r.snapshot();
@@ -142,11 +144,11 @@ test('the toolbag grant resolves the world pickup and survives a reload without 
     assert.deepEqual(collected.mapChanges.r01_lab.resolvedIds, [objectId]);
     assert.deepEqual(r.part('inventory').items.map(item => item.templateId),
         ['item.family_toolbag', 'item.parts_list', 'item.heal', 'item.heal']);
-    assertPickupVisibility(collected, objectId, false);
+    assertPickupVisibility(r, objectId, false);
     assert.equal(r.dispatch({ type:'Interact', objectId }).ok, false);
     assert.deepEqual(r.snapshot(), collected);
     r.reload();
-    assertPickupVisibility(r.snapshot(), objectId, false);
+    assertPickupVisibility(r, objectId, false);
 
     const previous = structuredClone(collected);
     delete previous.mapChanges.r01_lab;

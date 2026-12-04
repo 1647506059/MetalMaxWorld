@@ -1,4 +1,5 @@
 import { GameApplication } from '../../application/GameApplication';
+import type { GameUpdate } from '../../application/GameApplication';
 import { maps, mapViews } from '../../content/registries/maps.generated';
 import { BrowserScenePort } from '../../infrastructure/browser/BrowserScenePort';
 import { HERO, TANK } from '../../simulation/contracts/Contracts';
@@ -17,6 +18,7 @@ const atlas = new Image(); atlas.src = '/atlas.png';
 const units = new Image(); units.src = '/units.png';
 const TILE = 24;
 let instance = '', displayedMap = '', app: GameApplication;
+let frameState: GameUpdate;
 let demo = false, demoGeneration = 0;
 const port = new BrowserScenePort((mapId, instanceId) => {
     displayedMap = mapId; instance = instanceId;
@@ -27,11 +29,11 @@ const port = new BrowserScenePort((mapId, instanceId) => {
     draw();
 });
 let unsubscribe: (() => void) | undefined;
-function actor(snapshot = app.snapshot) { return snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components; }
+function actor(snapshot = frameState.snapshot) { return snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components; }
 function message(text: string): void { log.textContent = text; }
 function draw(): void {
     if (!app || !displayedMap || !atlas.complete || !units.complete) return;
-    const snapshot = app.snapshot, map = maps[displayedMap], view = mapViews[displayedMap as keyof typeof mapViews];
+    const snapshot = frameState.snapshot, map = maps[displayedMap], view = mapViews[displayedMap as keyof typeof mapViews];
     canvas.width = map.width * TILE; canvas.height = map.height * TILE;
     context.imageSmoothingEnabled = false;
     const drawLayer = (name: string): void => view.layers.find(layer => layer.name === name)!.data.forEach((gid, i) => {
@@ -68,20 +70,23 @@ function project(snapshot: ReadonlyData<Snapshot>): void {
     status.textContent = `${hero.driver!.mode === 'drive' ? '驾驶初车' : '步行'}　(${hero.position!.x}, ${hero.position!.y})　HP ${hero.actor!.hp}/${hero.actor!.maxHp}　SP ${tank.sp}/${tank.maxSp}　移动 ${snapshot.map.movedDistance} 格　主炮 ${tank.ammo} 发　副炮位空`;
     document.querySelector('#flags')!.textContent = snapshot.flags.R01_FATHER_NEWS ? '已得知父亲寻人 · 返家剧情待后续阶段接入' : '沿旧路寻找回家的方向';
     document.body.dataset.map = snapshot.map.mapId; document.body.dataset.instance = instance;
-    if (app.scenes.lastError) message(app.scenes.lastError);
-    const state = document.querySelector('#loading')!; state.textContent = app.scenes.busy ? '正在加载…' : app.scenes.blocked ? '加载中断，可点击重试' : '';
+    if (frameState.scene.lastError) message(frameState.scene.lastError);
+    const state = document.querySelector('#loading')!; state.textContent = frameState.scene.busy ? '正在加载…' : frameState.scene.blocked ? '加载中断，可点击重试' : '';
     draw();
 }
 function attach(restored?: unknown): void {
     unsubscribe?.(); app?.dispose(); displayedMap = ''; instance = '';
     app = new GameApplication(maps, port, 0x524f31, restored);
-    unsubscribe = app.subscribe((snapshot, events) => { events.forEach(event => { if (typeof event.data.text === 'string') message(event.data.text); }); project(snapshot); });
+    unsubscribe = app.subscribeUpdates(update => {
+        frameState = update;
+        update.events.forEach(event => { if (typeof event.data.text === 'string') message(event.data.text); });
+        project(update.snapshot);
+    });
     void app.start();
 }
 function send(command: PlayerCommand): void { const result = app.send(command); if (!result.ok) message(result.error || '命令失败'); }
 function interact(): void {
-    const snapshot = app.snapshot, p = actor().position!;
-    const object = maps[snapshot.map.mapId].objects.find(o => p.x >= o.x - 1 && p.x < o.x + o.width + 1 && p.y >= o.y - 1 && p.y < o.y + o.height + 1);
+    const object = frameState.nearby[0];
     if (object) send({ type: 'Interact', objectId: object.id }); else message('附近没有可交互对象');
 }
 function toggle(): void { send({ type: 'ChangeTravelMode', mode: actor().driver!.mode === 'drive' ? 'walk' : 'drive' }); }
@@ -103,14 +108,14 @@ async function demoTrips(rounds: number, delay = 45): Promise<void> {
     try {
         if (actor().driver!.mode === 'walk') { message('请先回到车辆并乘车后演示'); return; }
         for (let i = 0; i < rounds * 2; i++) {
-            const mapId = app.snapshot.map.mapId;
+            const mapId = frameState.snapshot.map.mapId;
             for (const direction of route(mapId, actor().position!, maps[mapId].portals[0])) {
                 if (generation !== demoGeneration) return;
                 send({ type: 'Move', direction });
                 if (delay) await new Promise(resolve => setTimeout(resolve, delay));
             }
-            await app.scenes.transition();
-            if (app.snapshot.map.mapId === mapId) throw new Error(app.scenes.lastError || '场景未切换');
+            await app.completeSceneTransition();
+            if (frameState.snapshot.map.mapId === mapId) throw new Error(frameState.scene.lastError || '场景未切换');
         }
         message(`已完成 ${rounds} 次往返；人物、车辆、库存、剧情标记保留。当前 ${instance}`);
     } catch (error) { message(String(error)); } finally { demo = false; }
@@ -131,7 +136,7 @@ window.addEventListener('blur', () => { held = []; });
 document.addEventListener('visibilitychange', () => { held = []; elapsed = 0; });
 function frame(time: number): void {
     elapsed += Math.min((time - previous) / 1000, 0.1); previous = time;
-    if (app.scenes.busy) { held = []; elapsed = 0; }
+    if (frameState.scene.busy) { held = []; elapsed = 0; }
     if (elapsed > 0.14) { elapsed = 0; const direction = directions[held[held.length - 1]]; if (direction && !demo) send({ type: 'Move', direction }); }
     requestAnimationFrame(frame);
 }
@@ -141,7 +146,7 @@ document.querySelector<HTMLButtonElement>('#mode')!.onclick = toggle;
 document.querySelector<HTMLButtonElement>('#demo')!.onclick = () => { void demoTrips(1); };
 document.querySelector<HTMLButtonElement>('#demo-five')!.onclick = () => { void demoTrips(5); };
 document.querySelector<HTMLButtonElement>('#fail')!.onclick = () => { port.failNext = true; message('下一次入镇或出镇将演示加载失败恢复。'); };
-document.querySelector<HTMLButtonElement>('#retry')!.onclick = () => { void app.scenes.recover(); };
+document.querySelector<HTMLButtonElement>('#retry')!.onclick = () => { void app.recoverScene(); };
 document.querySelector<HTMLButtonElement>('#save')!.onclick = () => { try { localStorage.setItem('mmw.r01.preview.backup', localStorage.getItem('mmw.r01.preview') || ''); localStorage.setItem('mmw.r01.preview', JSON.stringify(app.save())); message('稳定探索快照已保存在本机预览槽'); } catch (error) { message(String(error)); } };
 document.querySelector<HTMLButtonElement>('#load')!.onclick = () => {
     try {
@@ -154,5 +159,5 @@ document.querySelector<HTMLButtonElement>('#load')!.onclick = () => {
 atlas.onload = draw; units.onload = draw;
 attach(); requestAnimationFrame(frame);
 // Read-only diagnostics and normal-command demo entry used by the preview smoke test.
-Object.defineProperty(window, 'r01Preview', { value: { snapshot: () => app.snapshot, diagnostics: () => ({ instance, listeners: app.listenerCount, busy: app.scenes.busy, error: app.scenes.lastError }), demoTrips, send } });
+Object.defineProperty(window, 'r01Preview', { value: { snapshot: () => frameState.snapshot, diagnostics: () => ({ instance, listeners: app.listenerCount, busy: frameState.scene.busy, error: frameState.scene.lastError }), demoTrips, send } });
 }

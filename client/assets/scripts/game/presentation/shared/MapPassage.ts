@@ -1,7 +1,7 @@
-import type { ScenePassage } from '../../application/SceneCoordinator';
+import type { GameSceneState } from '../../application/GameApplication';
 
 /** Project one side of a doorway using the same motion and fade in both hosts. */
-export function mapPassage(passage: Readonly<ScenePassage> | null, mapId: string, now = Date.now()) {
+export function mapPassage(passage: GameSceneState['passage'], mapId: string, now = Date.now()) {
     if (!passage || mapId !== passage.mapId) return null;
     const t = passage.durationMs ? Math.max(0, Math.min(1, (now-passage.startedAt)/passage.durationMs)) : 1;
     const { from, to, facing, mode, phase } = passage;

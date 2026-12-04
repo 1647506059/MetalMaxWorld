@@ -1,5 +1,7 @@
-import { isEncounterSafe, passable, portalAt } from '../content/definitions/MapDefinition';
+import { isEncounterSafe, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { Facing, MapDefinition, Point, TravelMode } from '../content/definitions/MapDefinition';
+import { DIRECTIONS } from '../simulation/contracts/Contracts';
+
 /** Optional input assistance. Its output still goes through normal Move commands. */
 export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) => boolean, mode: TravelMode): Facing[] {
     const safe = (point: Point): boolean => isEncounterSafe(map, point);
@@ -35,4 +37,18 @@ export function findRoute(map: MapDefinition, from: Point, goal: (point: Point) 
         }
         return null;
     }
+}
+
+/** Repeat a cardinal step along the other held axis when the preferred one hits terrain. */
+export function heldTravelDirection(map: MapDefinition, position: Point, mode: TravelMode,
+    flags: Readonly<Record<string, boolean>>, held: readonly Facing[]): Facing | undefined {
+    const latest = held[held.length-1];
+    if (held.length < 2) return latest;
+    const barrier = (dir:Facing) => {
+        const d = DIRECTIONS[dir];
+        return movementBarrier(map, { x: position.x + d.x, y: position.y + d.y }, mode, flags);
+    };
+    if (barrier(latest)?.kind !== 'terrain') return latest;
+    const other = [...held].reverse().find(dir => !!DIRECTIONS[dir].x !== !!DIRECTIONS[latest].x);
+    return other && !barrier(other) ? other : latest;
 }

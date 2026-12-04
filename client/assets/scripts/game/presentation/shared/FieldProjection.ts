@@ -4,7 +4,7 @@ import { HERO, TANK } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { nearVehicle } from '../../simulation/systems/VehicleSystem';
-import { fieldConcealed, fieldPortrait, nearbyObjects } from './FieldGuide';
+import { fieldConcealed, fieldPortrait } from './FieldGuide';
 import { fieldSign, fieldSignLayout } from './FieldArt';
 import type { FieldSign } from './FieldArt';
 import { MAP_TILE_SIZE as TILE } from './MapScale';
@@ -78,11 +78,11 @@ function distance(point: Point, object: MapObject): number {
 
 /** Use top-left viewport pixels for sprites and labels on both hosts. */
 export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<Snapshot>, camera: Point,
-    heroDisplay: Point, tankDisplay: Point, width: number, height: number, signPlacement: 'viewport' | 'world' = 'viewport') {
+    heroDisplay: Point, tankDisplay: Point, width: number, height: number,
+    { focusedId, signPlacement = 'viewport' }: { focusedId?: string; signPlacement?: 'viewport' | 'world' } = {}) {
     const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
     const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.position!;
     const resolved = s.mapChanges[map.id]?.resolvedIds || [];
-    const focused = nearbyObjects(map,s)[0]?.id;
     const tankVisible = tank.mapId === map.id && !fieldConcealed(map,s.flags,tank.x,tank.y);
     const walking = hero.driver!.mode === 'walk';
     const rect = (point: Point): Bounds => ({
@@ -111,7 +111,7 @@ export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<
         const labelVisible = !fixedLabel ? centerVisible : signPlacement === 'world' ? overlaps(fixedLabel, viewport)
             : fixedLabel.x >= 0 && fixedLabel.x + fixedLabel.width <= width && fixedLabel.y >= 0 && fixedLabel.y + fixedLabel.height <= height;
         if (!labelVisible && (center.x < -radius || center.x >= width+radius || center.y < -radius || center.y >= height+radius)) return;
-        const object: FieldObjectView = { index, center, portrait, sign, selected: o.id === focused };
+        const object: FieldObjectView = { index, center, portrait, sign, selected: o.id === focusedId };
         objects.push(object);
         if (portrait) occupied.push({x:center.x-radius, y:center.y-radius, width:2*radius, height:2*radius});
         const d = distance(heroDisplay, o);

@@ -1,6 +1,8 @@
 import { _decorator, Camera, Color, Component, director, EventKeyboard, EventTouch, game, Game, Graphics, input, Input, KeyCode, Label, Layers, Node, sys, UITransform } from 'cc';
 import UILoad from '../../../load';
 import { GameApplication } from '../../application/GameApplication';
+import type { GameUpdate } from '../../application/GameApplication';
+import { heldTravelDirection } from '../../application/Navigation';
 import { discardObsoleteChapterSaves } from '../../application/FirstChapterSave';
 import { AppContext } from '../../infrastructure/cocos/AppContext';
 import { CocosV1ScenePort } from '../../infrastructure/cocos/CocosV1ScenePort';
@@ -16,7 +18,7 @@ import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import { chapterObjective } from '../../simulation/systems/ChapterSystem';
 import { chapterActions, equipmentSummary } from '../../simulation/ChapterServices';
 import { vehicleAmmoCapacity, vehicleName } from '../../simulation/systems/VehicleSystem';
-import { bagSummary, conversationTopics, heldTravelDirection, journeyRecord, nearbyObjects } from '../shared/FieldGuide';
+import { bagSummary, conversationTopics, journeyRecord } from '../shared/FieldGuide';
 import { FieldPanel } from './FieldPanel';
 import { fieldCollisionColors, fieldCollisionKinds, fieldCollisionLabels } from '../shared/FieldCollisionDebug';
 import type { FieldOption } from './FieldPanel';
@@ -52,6 +54,7 @@ export class GameBootstrap extends Component {
     private padTouches = new Set<string>();
     private heldSeconds = 0;
     private off: (() => void) | null = null;
+    private frame?: GameUpdate;
     private ownsApplication = false;
     private loading = false;
     private liftUntil = 0;
@@ -146,7 +149,7 @@ export class GameBootstrap extends Component {
             this.attach(app);
             if (await app.start()) {
                 discardObsoleteChapterSaves(sys.localStorage, SAVE_SLOT);
-                this.message = app.snapshot.map.mapId === 'r01_lab'
+                this.message = this.frame!.snapshot.map.mapId === 'r01_lab'
                     ? '手腕上的编号还在。终端闪着“适配失败，移交回收”。　方向键 / WASD 移动，靠近地标按 E。'
                     : '沿主路回锈河镇。方向键 / WASD 移动，E 交互，V 乘降。';
             }
@@ -168,9 +171,11 @@ export class GameBootstrap extends Component {
         AppContext.application = app; this.ownsApplication = true;
         if (!this.battleView) this.battleView = this.node.addComponent(BattlePresenter);
         this.battleView.bind(app, this.assets!);
-        this.off = app.subscribe((snapshot, events) => {
+        this.off = app.subscribeUpdates(update => {
+            this.frame = update;
+            const { snapshot, events, scene } = update;
             const previousCollision = this.collision;
-            if (snapshot.battle || snapshot.pending || app.scenes.busy) this.clearKeys();
+            if (snapshot.battle || snapshot.pending || scene.busy) this.clearKeys();
             events.forEach(event => {
                 if (event.type === 'Blocked') { this.collision = String(event.data.text || ''); return; }
                 if (event.type === 'Moved' || event.type === 'PositionAdvanced' || event.type === 'TravelModeChanged') this.collision = '';
@@ -198,17 +203,17 @@ export class GameBootstrap extends Component {
     }
     private refresh(): void {
         if (!this.status?.isValid) return;
-        const app = AppContext.application, s = app?.snapshot;
+        const frame = this.frame, s = frame?.snapshot;
         // Exploration labels can contain multiline event logs; stop rendering
         // them during battle rather than relying on an overlay to clip overflow.
         this.node.children.forEach(node => { const label = node.getComponent(Label); if (label) label.enabled = !s?.battle; });
         this.hud.active = !s?.battle;
-        const stable = !!app && !this.liftUntil && !this.loading && !app.scenes.busy && !app.scenes.blocked && !s!.battle;
+        const stable = !!frame && !this.liftUntil && !this.loading && !frame.scene.busy && !frame.scene.blocked && !s!.battle;
         const menuEnabled: Record<string, boolean> = { 保存: stable, 读取: stable, 备份: stable,
-            重试: !this.loading && !app?.scenes.busy && (!app || !!app.scenes.lastError || app.scenes.blocked) };
+            重试: !this.loading && !frame?.scene.busy && (!frame || !!frame.scene.lastError || frame.scene.blocked) };
         Object.keys(this.menus).forEach(name => { this.menus[name].color = menuEnabled[name] ? new Color(255, 236, 181) : new Color(115, 125, 130); });
         if (this.exploration) this.exploration.active = !!s && !s.battle && !this.loading;
-        if (!s || !this.assets || !app) { this.paintHud(worldFieldTheme); this.status.string = this.message; return; }
+        if (!frame || !s || !this.assets) { this.paintHud(worldFieldTheme); this.status.string = this.message; return; }
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const vehicle = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
         const inventory = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
@@ -227,11 +232,11 @@ export class GameBootstrap extends Component {
         this.paintHud(theme);
         const title = theme.title || map.title;
         this.fieldTitle.string = theme.area === title ? title : `${theme.area}　 /　 ${title}`;
-        const nearby = nearbyObjects(map,s);
+        const nearby = frame.nearby;
         const hint = nearby.length && !this.liftUntil ? '　E 调查 · '+nearby[0].label+(nearby.length>1 ? '（附近 '+nearby.length+' 处）' : '') : '';
         const location = this.liftUntil ? '乘梯' : `${driving ? '驾驶' : '步行'} (${hero.position!.x},${hero.position!.y})`;
         const liftStatus = this.liftDirection === 'down' ? '升降台下行…' : '升降台上行…';
-        this.status.string = `${location}　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.liftUntil ? liftStatus : this.loading || app.scenes.busy ? '加载场景中…' : app.scenes.lastError ? `场景加载失败：${app.scenes.lastError}；点击“重试”。` : this.collision || this.message}\n${encounterStatus(map, hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}${hint}`;
+        this.status.string = `${location}　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.liftUntil ? liftStatus : this.loading || frame.scene.busy ? '加载场景中…' : frame.scene.lastError ? `场景加载失败：${frame.scene.lastError}；点击“重试”。` : this.collision || this.message}\n${encounterStatus(map, hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}${hint}`;
     }
     private plate(x: number, y: number, width: number, height: number, parent = this.hud): Node {
         const node = new Node('FieldHudPlate'); node.layer = Layers.Enum.UI_2D; parent.addChild(node); node.setPosition(x,y);
@@ -258,8 +263,8 @@ export class GameBootstrap extends Component {
         label.color = new Color().fromHEX(fieldText); return label;
     }
     private canExplore(): boolean {
-        const app = AppContext.application;
-        return !!app && !this.liftUntil && !this.panel.active && !this.loading && !app.scenes.busy && !app.scenes.blocked && !app.snapshot.battle;
+        const frame = this.frame;
+        return !!frame && !this.liftUntil && !this.panel.active && !this.loading && !frame.scene.busy && !frame.scene.blocked && !frame.snapshot.battle;
     }
     private direction(key: KeyCode): Facing | undefined {
         return ({ [KeyCode.ARROW_UP]: 'north', [KeyCode.KEY_W]: 'north', [KeyCode.ARROW_RIGHT]: 'east', [KeyCode.KEY_D]: 'east', [KeyCode.ARROW_DOWN]: 'south', [KeyCode.KEY_S]: 'south', [KeyCode.ARROW_LEFT]: 'west', [KeyCode.KEY_A]: 'west' } as Record<number, Facing>)[key];
@@ -268,7 +273,7 @@ export class GameBootstrap extends Component {
         const k = event.keyCode;
         if (this.held.has(k)) return;
         this.held.add(k);
-        if (AppContext.application?.snapshot.battle) {
+        if (this.frame?.snapshot.battle) {
             if (k >= KeyCode.DIGIT_1 && k <= KeyCode.DIGIT_6) this.battleView?.keyboard(k-KeyCode.DIGIT_1);
             else if (k === KeyCode.ENTER) this.battleView?.keyboard('confirm');
             else if (k === KeyCode.ESCAPE) this.battleView?.keyboard('back');
@@ -328,41 +333,40 @@ export class GameBootstrap extends Component {
     private toggleMode(): void {
         if (!this.canExplore()) return;
         this.clearKeys();
-        const hero = AppContext.application!.snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
+        const hero = this.frame!.snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         this.send({ type: 'ChangeTravelMode', mode: hero.driver!.mode === 'drive' ? 'walk' : 'drive' });
     }
     private interact(): void {
         if (!this.canExplore() || !this.assets) return;
         this.collision = '';
-        const s = AppContext.application!.snapshot;
-        const objects = nearbyObjects(this.assets.content.maps[s.map.mapId],s);
+        const objects = this.frame!.nearby;
         if (!objects.length) { this.message = '附近没有可交互的对象。靠近人物、设施或调查标记后按 E。'; this.refresh(); return; }
         this.clearKeys();
         const choose = (id: string) => {
             this.panel.close(); const app = AppContext.application!;
             const result = app.send({ type:'Interact',objectId:id });
             if (!result.ok) { this.message = result.error || '交互失败'; this.refresh(); return; }
-            if (!app.snapshot.battle && !app.snapshot.pending) this.fieldMenu(id);
+            if (!this.frame!.snapshot.battle && !this.frame!.snapshot.pending) this.fieldMenu(id);
         };
         if (objects.length === 1) choose(objects[0].id);
         else this.panel.show('调查附近','选择要交谈的人或调查的位置。',objects.map(o => ({ label:o.label, select:() => choose(o.id) })));
     }
     private openMap(): void {
         if (!this.canExplore() || !this.assets) return;
-        this.clearKeys(); const s = AppContext.application!.snapshot;
+        this.clearKeys(); const s = this.frame!.snapshot;
         this.panel.map(this.assets.content.maps[s.map.mapId],s,this.assets.content.views[s.map.mapId]);
     }
     private journal(): void {
         if (!this.canExplore()) return;
-        const s = AppContext.application!.snapshot;
+        const s = this.frame!.snapshot;
         this.clearKeys();
         this.panel.show('旅行手记',journeyRecord(s)+'\n\n当前目标　'+chapterObjective(s));
     }
     private fieldMenu(id?: string, keepPage = false): void {
-        const app = AppContext.application;
-        if (!app || !this.assets || this.liftUntil || this.loading || app.scenes.busy || app.snapshot.battle) return;
+        const app = AppContext.application, frame = this.frame;
+        if (!app || !frame || !this.assets || this.liftUntil || this.loading || frame.scene.busy || frame.snapshot.battle) return;
         this.clearKeys();
-        const s = app.snapshot, map = this.assets.content.maps[s.map.mapId], object = map.objects.find(o => o.id === id);
+        const s = frame.snapshot, map = this.assets.content.maps[s.map.mapId], object = map.objects.find(o => o.id === id);
         const options: FieldOption[] = chapterActions(s,map,id).map(o => ({...o,select:() => {
             const r = app.send(o.command);
             if (!r.ok) this.message = r.error || '操作未完成';
@@ -407,7 +411,7 @@ export class GameBootstrap extends Component {
             // Validate the complete snapshot before replacing any current app or scene.
             candidate = this.createApplication(JSON.parse(value));
             this.loading = true; this.refresh();
-            if (!await candidate.start()) throw new Error(candidate.scenes.lastError || '存档场景加载失败');
+            if (!await candidate.start()) throw new Error(candidate.currentUpdate.scene.lastError || '存档场景加载失败');
             if (!this.isValid) { candidate.dispose(); return; }
             this.attach(candidate); previous.dispose();
             this.message = backup ? '已恢复上一份备份。' : '已读取存档。';
@@ -417,7 +421,7 @@ export class GameBootstrap extends Component {
             // Failed launch may replace the view; restore the previous stable application.
             if (candidate && this.isValid) {
                 if (AppContext.application === candidate) this.attach(previous);
-                await previous.scenes.recover();
+                await previous.recoverScene();
             }
         } finally { this.loading = false; if (this.isValid) this.refresh(); }
     }
@@ -425,21 +429,22 @@ export class GameBootstrap extends Component {
         if (this.loading || this.liftUntil) return;
         const app = AppContext.application;
         if (!app) { await this.initialize(); return; }
-        if (app.scenes.busy || app.snapshot.battle || (!app.scenes.lastError && !app.scenes.blocked)) return;
+        const frame = this.frame;
+        if (!frame || frame.scene.busy || frame.snapshot.battle || (!frame.scene.lastError && !frame.scene.blocked)) return;
         this.clearKeys(); this.loading = true; this.refresh();
-        try { await app.scenes.recover(); } finally { this.loading = false; if (this.isValid) this.refresh(); }
+        try { await app.recoverScene(); } finally { this.loading = false; if (this.isValid) this.refresh(); }
     }
     update(dt: number): void {
         if (this.liftUntil && Date.now() >= this.liftUntil) { this.liftUntil = 0; this.refresh(); }
         this.collisionLegend.active = AppContext.collisionDebug && !this.panel.active;
-        if (this.panel.active || AppContext.application?.snapshot.battle) return;
+        if (this.panel.active || this.frame?.snapshot.battle) return;
         if (!this.canExplore()) { this.clearKeys(); return; }
         if (!this.directionHolds.length) return;
-        const delta = Math.min(dt, 0.1), s = AppContext.application!.snapshot;
+        const delta = Math.min(dt, 0.1), s = this.frame!.snapshot;
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const distance = heldTravelDistance(this.heldSeconds,delta,hero.driver!.mode === 'drive');
         this.heldSeconds += delta;
-        const direction = heldTravelDirection(this.assets!.content.maps[s.map.mapId],s,this.directionHolds.map(h => h.facing));
+        const direction = heldTravelDirection(this.assets!.content.maps[s.map.mapId],hero.position!,hero.driver!.mode,s.flags,this.directionHolds.map(h => h.facing));
         if (direction && distance > 0) this.send({type:'Step',direction,distance});
     }
     onDestroy(): void {
