@@ -2,6 +2,10 @@
   "version": "r01.chapter.3",
   "world": "world.r01.area10.5.playable.3",
   "chunks": 90,
+  "chunkPack": {
+    "file": "world-chunks.json",
+    "sha256": "89b097446a4260d2efa2432334e12106bddfcd0b6081ff21bd7a538f16e5d529"
+  },
   "atlases": {
     "world": "World_R01.chapter-outposts-atlas",
     "town": "wasteland_r01_field",

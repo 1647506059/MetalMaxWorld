@@ -1,4 +1,6 @@
-import type { MapRegistry } from '../content/definitions/MapDefinition';
+import type { MapObject, MapRegistry } from '../content/definitions/MapDefinition';
+import type { WorldChunkPack } from '../content/world/WorldGrid';
+import type { WorldTiles } from '../simulation/WorldStreaming';
 import { GameWorld } from '../simulation/GameWorld';
 import type { CommandResult, DomainEvent, PlayerCommand, Snapshot } from '../simulation/contracts/Contracts';
 import type { NearbyObject } from '../simulation/ecs/MapEntities';
@@ -21,6 +23,9 @@ export interface GameUpdate {
     readonly events: ReadonlyData<DomainEvent[]>;
     readonly scene: GameSceneState;
     readonly nearby: ReadonlyData<NearbyObject[]>;
+    readonly fieldObjects: ReadonlyData<MapObject[]>;
+    readonly fieldChunkKeys: readonly string[];
+    readonly worldTiles: Readonly<WorldTiles> | null;
 }
 
 export type Observer = (snapshot: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]>) => void;
@@ -38,12 +43,12 @@ export class GameApplication {
     private started = false;
     private disposed = false;
 
-    constructor(maps: MapRegistry, port: ScenePort, seed = 0x524f31, restored?: unknown, timeoutMs = 15000) {
+    constructor(maps: MapRegistry, port: ScenePort, seed = 0x524f31, restored?: unknown, timeoutMs = 15000, worldChunks?: WorldChunkPack) {
         maps = freeze(copy(maps)) as MapRegistry;
-        this.world = restored === undefined ? new GameWorld(maps, seed) : GameWorld.restore(maps, restored);
+        this.world = restored === undefined ? new GameWorld(maps, seed, worldChunks) : GameWorld.restore(maps, restored, worldChunks);
         this.scenes = new SceneCoordinator(this.world, maps, port, result => this.publish('scene', result), timeoutMs);
         this.update = Object.freeze({ kind: 'initial', snapshot: this.world.snapshot(), events: NO_EVENTS,
-            scene: this.sceneState(), nearby: this.world.nearbyObjects() });
+            scene: this.sceneState(), ...this.fieldState() });
     }
     get snapshot(): ReadonlyData<Snapshot> { return this.update.snapshot; }
     get currentUpdate(): GameUpdate { return this.update; }
@@ -65,11 +70,15 @@ export class GameApplication {
         const { busy, blocked, instanceId, passage, lastError } = this.scenes;
         return freeze({ busy, blocked, instanceId, passage: passage ? copy(passage) : null, lastError });
     }
+    private fieldState(): Pick<GameUpdate, 'nearby' | 'fieldObjects' | 'fieldChunkKeys' | 'worldTiles'> {
+        return { nearby: this.world.nearbyObjects(), fieldObjects: this.world.fieldObjects(),
+            fieldChunkKeys: Object.freeze([...this.world.fieldChunkKeys()]), worldTiles: this.world.worldTiles() };
+    }
     private publish(kind: 'command' | 'scene', result?: CommandResult): void {
         if (this.disposed) return;
-        this.update = Object.freeze({ kind, snapshot: result?.snapshot ?? this.snapshot,
+        this.update = Object.freeze({ ...this.update, kind, snapshot: result?.snapshot ?? this.snapshot,
             events: result?.events ?? NO_EVENTS, scene: kind === 'scene' ? this.sceneState() : this.update.scene,
-            nearby: result?.ok ? this.world.nearbyObjects() : this.update.nearby });
+            ...(result?.ok ? this.fieldState() : {}) });
         this.enqueue(this.update, [...this.listeners]);
     }
     private enqueue(update: GameUpdate, listeners: Subscription[]): void {

@@ -1,3 +1,5 @@
+import type { MapObject } from '../definitions/MapDefinition';
+
 /** Engine-free global coordinates and chunk cache. A chunk edge is never a portal. */
 export interface TileLayer { readonly name: string; readonly data: readonly number[]; }
 export interface WorldChunk {
@@ -13,6 +15,41 @@ export interface WorldChunk {
     readonly drive: readonly number[];
     readonly layers: readonly TileLayer[];
 }
+export interface WorldChunkObject {
+    readonly order: number;
+    readonly object: MapObject;
+}
+
+export interface PlayableWorldChunk extends WorldChunk {
+    readonly objects: readonly WorldChunkObject[];
+}
+
+/** Delivered separately from regional metadata. Decode one chunk when its view becomes active. */
+export interface WorldChunkPack {
+    readonly worldId: string;
+    readonly size: number;
+    readonly tileSize: number;
+    readonly chunks: Readonly<Record<string, string>>;
+}
+
+export function decodeWorldChunk(pack: WorldChunkPack, key: string): PlayableWorldChunk {
+    const encoded = Object.prototype.hasOwnProperty.call(pack.chunks, key) ? pack.chunks[key] : undefined;
+    if (typeof encoded !== 'string') throw new Error('Missing world chunk ' + key);
+    const chunk = JSON.parse(encoded) as PlayableWorldChunk;
+    if (!chunk || chunk.key !== key || chunk.worldId !== pack.worldId || chunk.size !== pack.size ||
+        chunk.tileSize !== pack.tileSize || !Array.isArray(chunk.objects)) throw new Error('Invalid playable world chunk ' + key);
+    let previousOrder = -1;
+    for (const entry of chunk.objects) {
+        const object = entry?.object;
+        if (!object || !Number.isSafeInteger(entry.order) || entry.order <= previousOrder ||
+            typeof object.id !== 'string' || !object.id ||
+            ![object.x, object.y, object.width, object.height].every(Number.isFinite) ||
+            object.width <= 0 || object.height <= 0) throw new Error('Invalid chunk object in ' + key);
+        previousOrder = entry.order;
+    }
+    return chunk;
+}
+
 export type TravelMode = 'walk' | 'drive';
 export type Occupancy = 'passable' | 'blocked' | 'unloaded';
 

@@ -1,4 +1,5 @@
 import { AudioClip, JsonAsset, resources, Texture2D } from 'cc';
+import type { WorldChunkPack } from '../../content/world/WorldGrid';
 import type { V1Content } from '../../content/definitions/V1Content';
 import type { TrackMotion } from '../../presentation/shared/TankTrackMotion';
 import type { BattleVisualData, BattleTankArt } from '../../presentation/shared/BattleScene';
@@ -12,6 +13,7 @@ export interface AnimationData {
 export interface MonsterData { monsters: Array<{ id: string; frames: Array<{ id: string; rect: { x: number; y: number; width: number; height: number } }> }> }
 export interface V1Resources {
     content: V1Content;
+    worldChunks: WorldChunkPack;
     hero: AnimationData;
     tank: AnimationData;
     monsters: MonsterData;
@@ -29,7 +31,7 @@ export async function loadV1Resources(): Promise<V1Resources> {
                 (error, value) => error ? reject(error) : resolve(value)));
             asset.addRef(); leases.push(asset); return asset.json as unknown as T;
         };
-        const content = await json<V1Content>('region01'), hero = await json<AnimationData>('hero-animations'),
+        const content = await json<V1Content>('region01'), worldChunks = await json<WorldChunkPack>('world-chunks'), hero = await json<AnimationData>('hero-animations'),
             tank = await json<AnimationData>('tank-animations'), monsters = await json<MonsterData>('monsters-animations'),
             battle = await json<BattleVisualData>('battle-data');
         const textures: Record<string, Texture2D> = {};
@@ -56,7 +58,7 @@ export async function loadV1Resources(): Promise<V1Resources> {
             clip.addRef(); leases.push(clip); sounds[name] = clip;
         }
         let disposed = false;
-        return { content, hero, tank, monsters, battle, sounds, textures,
+        return { content, worldChunks, hero, tank, monsters, battle, sounds, textures,
             dispose(): void { if (!disposed) { disposed = true; leases.forEach(asset => asset.decRef()); } } };
     } catch (error) { leases.forEach(asset => asset.decRef()); throw error; }
 }

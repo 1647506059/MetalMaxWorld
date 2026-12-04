@@ -58,7 +58,8 @@ const requestTransition: TravelEffect = ({ state, map, emit }, { portal }) => {
 const checkEncounter: TravelEffect = ({ ecs, state, map, objects, emit }, { to, tileCompleted }) => {
     if (!tileCompleted) return false;
     if (map.encounterRules) {
-        encounterStep(ecs, state, map, to, objects.within(map.id, to, 0, 'visibleEncounter'), emit);
+        encounterStep(ecs, state, map, to, objects.within(map.id, to, 0, 'visibleEncounter'), emit,
+            map.chunkSize ? objects.wildAt(map.id, to) : undefined);
     } else if (state.map.safeDistance > 0) {
         state.map.safeDistance--;
     } else if (map.encounterZones.some(zone => zone.enabled && contains(zone, to))) {
@@ -95,7 +96,7 @@ export function interact({ ecs, state, map, emit }: FieldContext, object: MapObj
         || interactFieldSite(ecs, state, object, emit, map.parentTownId)) return;
     if (map.encounterRules && object.kind === 'visible-enemy' && object.encounterTableId &&
         (!object.unlockFlag || state.flags[object.unlockFlag]) && !resolved) {
-        startBattle(ecs, state, object.encounterTableId, 'visible', object.id, object.backgroundKey || 'battle.bg.r01.scrapyard', emit);
+        startBattle(ecs, state, object.encounterTableId, 'visible', object.id, object.backgroundKey || 'battle.bg.r01.scrapyard', emit, map.chunkSize ? object.id : undefined);
         return;
     }
     if (object.id === 'facility.r01.father' && chapterEnabled) {

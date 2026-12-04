@@ -6,6 +6,7 @@ import { BrowserScenePort } from '../../infrastructure/browser/BrowserScenePort'
 import { portalAt } from '../../content/definitions/MapDefinition';
 import type { Facing, Point } from '../../content/definitions/MapDefinition';
 import type { V1Content } from '../../content/definitions/V1Content';
+import type { WorldChunkPack } from '../../content/world/WorldGrid';
 import type { InteractionPresentation, PlayerCommand, Snapshot } from '../../simulation/contracts/Contracts';
 import type { BattleAction } from '../../simulation/contracts/BattleContracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
@@ -61,8 +62,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
         const value = new Image(); value.onload = () => resolve(value); value.onerror = () => reject(new Error(`图像加载失败：${name}`)); value.src = `/v1/${name}.png`;
     });
     try {
-        const [content, heroData, tankData, monsterData, worldAtlas, townAtlas, interiorAtlas, heroAtlas, tankMap, tankBattle, monsterAtlas, battleData, battleBackgrounds, battleEffects] = await Promise.all([
-            json<V1Content>('region01'), json<Animations>('hero-animations'), json<Animations>('tank-animations'), json<Monsters>('monsters-animations'),
+        const [content, worldChunks, heroData, tankData, monsterData, worldAtlas, townAtlas, interiorAtlas, heroAtlas, tankMap, tankBattle, monsterAtlas, battleData, battleBackgrounds, battleEffects] = await Promise.all([
+            json<V1Content>('region01'), json<WorldChunkPack>('world-chunks'), json<Animations>('hero-animations'), json<Animations>('tank-animations'), json<Monsters>('monsters-animations'),
             image('world-atlas'), image('town-atlas'), image('interior-atlas'), image('hero-atlas'), image('tank-map-atlas'), image('tank-battle-atlas'), image('monsters-atlas'),
             json<BattleVisualData>('battle-data'), image('battle-backgrounds'), image('battle-effects'),
         ]);
@@ -87,14 +88,14 @@ export async function startFirstPlayablePreview(): Promise<void> {
         }
         const narrow = window.matchMedia?.('(max-width: 600px)');
         const mapStage = document.getElementById('map-stage');
-        let interiorView = false;
+        let interiorView = false, streamedView = false;
         let roomView: { width: number; height: number } | undefined;
         let stageSize: { width: number; height: number } | undefined;
         let mapScale = 1;
         let mapViewportDirty = true;
         const applyMapViewport = (): void => {
             mapViewportDirty = false;
-            const viewport = stageSize && mapViewport(stageSize.width, stageSize.height, window.devicePixelRatio, roomView, interiorView);
+            const viewport = stageSize && mapViewport(stageSize.width, stageSize.height, window.devicePixelRatio, roomView, interiorView, streamedView);
             const width = viewport?.width ?? (narrow?.matches ? 512 : 960);
             const height = viewport?.height ?? (narrow?.matches ? 352 : interiorView ? 416 : 576);
             mapScale = viewport?.scale ?? 1;
@@ -282,8 +283,9 @@ export async function startFirstPlayablePreview(): Promise<void> {
             $('status').textContent = `${hero.driver!.mode === 'drive' ? '驾驶'+vehicleName(vehicle) : '徒步'}　Lv.${hero.actor!.level}\nHP ${battle ? playback.hp : hero.actor!.hp}/${hero.actor!.maxHp}${car}${battle ? '' : `\n${bag.money}G　经验 ${hero.actor!.experience || 0}`}`;
             $('battle-party').textContent = `主角 HP ${playback.hp}/${hero.actor!.maxHp}${playback.mode === 'drive' ? `　${vehicleName(vehicle)} SP ${playback.sp}/${vehicle.maxSp}` : '　徒步中'}\n主炮 ${shells}　${battleSupplyCounts(bag.items)}`;
             const nextInterior = atlas === 'interior', nextRoom = map.parentTownId ? content.views[map.id] : undefined;
-            if (nextInterior !== interiorView || nextRoom !== roomView) {
-                interiorView = nextInterior; roomView = nextRoom; mapViewportDirty = true;
+            const nextStreamed = !!latestUpdate.worldTiles;
+            if (nextInterior !== interiorView || nextRoom !== roomView || nextStreamed !== streamedView) {
+                interiorView = nextInterior; roomView = nextRoom; streamedView = nextStreamed; mapViewportDirty = true;
             }
             const nearby = latestUpdate.nearby;
             const owned = !snapshot.flags.R01_WAKE || !!snapshot.flags.R01_FIRST_TANK;
@@ -357,7 +359,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             }
         }
         function attach(restored?: unknown): void {
-            if (restored !== undefined) { const probe = new GameApplication(content.maps, port, 123, restored); probe.dispose(); }
+            if (restored !== undefined) { const probe = new GameApplication(content.maps, port, 123, restored, undefined, worldChunks); probe.dispose(); }
             closeInteraction(false);
             clearLift();
             generation++; setField(null); battleCursor = 0; autoBattle = false; movedAt = attackedAt = -10000; off?.(); app?.dispose();
@@ -367,7 +369,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             factoryPower = new FactoryFieldPower();
             playback = new BattlePlayback(); battleDrawAt = performance.now(); presentationStamp = '';
             menu = new BattleMenu();
-            app = new GameApplication(content.maps, port, 0x524f31, restored);
+            app = new GameApplication(content.maps, port, 0x524f31, restored, undefined, worldChunks);
             off = app.subscribeUpdates(update => {
                 latestUpdate = update;
                 const { snapshot, events } = update;
@@ -452,7 +454,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             ctx.imageSmoothingEnabled = false; ctx.fillStyle = fieldInk; ctx.fillRect(0, 0, width, height);
             const layer = (tiles: typeof view.layers[number]): void => {
                 for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-                    const gid = fieldTile(view, tiles, map, s.flags, gridX+x, gridY+y); if (!gid) continue;
+                    const gid = fieldTile(view, tiles, map, s.flags, gridX+x, gridY+y, latestUpdate.worldTiles); if (!gid) continue;
                     let id = gid - view.firstGid;
                     if (view.atlas === 'world') {
                         const animation = content.waterAnimations.find(a => a.localId === id);
@@ -463,7 +465,7 @@ export async function startFirstPlayablePreview(): Promise<void> {
             };
             view.layers.filter(l => l.name !== 'Occlusion').forEach(layer);
             const field = projectField(map, view, s, camera, heroDisplay, tankDisplay, width, height,
-                { focusedId: latestUpdate.nearby[0]?.id, signPlacement: 'world' });
+                { focusedId: latestUpdate.nearby[0]?.id, signPlacement: 'world', fieldObjects: latestUpdate.fieldObjects });
             if (field.parking && !passage && !liftFrame) {
                 ctx.fillStyle = '#c3ae75';
                 for (const r of parkingCorners(field.parking)) ctx.fillRect(r.x,r.y,r.width,r.height);
@@ -705,12 +707,13 @@ export async function startFirstPlayablePreview(): Promise<void> {
                 $('field-summary').textContent = '选择调查对象';
                 latestUpdate.nearby.forEach(o => add(o.label,true,() => interactWith(o.id)));
             } else {
-                $('field-summary').textContent = id ? (map.objects.find(o => o.id === id)?.label || '')+'　'+inventory(s).money+'G'
+                const object = id ? latestUpdate.fieldObjects.find(o => o.id === id) : undefined;
+                $('field-summary').textContent = id ? (object?.label || '')+'　'+inventory(s).money+'G'
                     : equipmentSummary(s)+'\n背包　'+bagSummary(s);
                 if (id) conversationTopics(id,s,map.parentTownId).forEach(topic => add(topic.label,true,() => {
                     showInteraction(topic.presentation); project(latestUpdate.snapshot);
                 }));
-                chapterActions(s,map,id).forEach(o => add(o.label+' · '+o.detail,o.enabled,() => send(o.command)));
+                chapterActions(s,map,id,object ?? null).forEach(o => add(o.label+' · '+o.detail,o.enabled,() => send(o.command)));
                 if (!id && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)) add('战车命名',true,() => {
                     const name = window.prompt('战车名称',vehicleName(tank().vehicle!));
                     if (name !== null) send({type:'Equipment',action:'name',name});
@@ -734,7 +737,8 @@ export async function startFirstPlayablePreview(): Promise<void> {
             send({type:'Interact',objectId:id});
             const s = latestUpdate.snapshot, map = content.maps[s.map.mapId];
             if (s.battle || s.pending || !latestUpdate.nearby.some(o => o.id === id)) return;
-            if (conversationTopics(id,s,map.parentTownId).length || chapterActions(s,map,id).length) {
+            const object = latestUpdate.fieldObjects.find(o => o.id === id);
+            if (conversationTopics(id,s,map.parentTownId).length || chapterActions(s,map,id,object ?? null).length) {
                 if (dialogueClosed && interaction) interaction.returnField = { id, page: 0, cursor: 0 };
                 else {
                     closeInteraction(false);

@@ -39,7 +39,7 @@ export function bagSummary(s: Save): string {
     });
     return [...counts].map(([name,n]) => name + ' ×' + n).join('　') || '背包是空的';
 }
-export function fieldPortrait(object: MapObject): string | undefined {
+export function fieldPortrait(object: Pick<MapObject, 'id' | 'kind' | 'fieldAction' | 'resident'>): string | undefined {
     if (object.kind === 'visible-enemy') return object.id === 'event.r01.h07' ? 'r01_h07' : 'r01_rivet_jaw';
     if ((object.fieldAction === 'rest' && object.resident) || object.id === 'npc.r01.merchant.shazhou' || object.id === 'facility.r01.tools') return 'merchant';
     if (object.id === 'npc.r01.merchant.guard' || ['facility.r01.father','facility.r01.vehicle','story.r01.townsperson'].includes(object.id)) return 'guard';

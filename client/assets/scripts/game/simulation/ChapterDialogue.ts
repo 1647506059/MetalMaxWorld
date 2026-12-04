@@ -84,7 +84,7 @@ export function chapterInteractionLines(id: string): readonly InteractionLine[] 
     return interactionLines[id].map(line => line.kind === 'speech' ? chapterSpeech(line.speakerId, line.text) : line);
 }
 
-export function inspectionImageKey(mapId: string, object: MapObject): string {
+export function inspectionImageKey(mapId: string, object: Pick<MapObject, 'id' | 'fieldAction'>): string {
     return inspectionVisuals[`${mapId}/${object.id}`]
         || (object.fieldAction === 'salvage' || object.fieldAction === 'foot-cache' ? 'object-supplies' : 'object-survey');
 }

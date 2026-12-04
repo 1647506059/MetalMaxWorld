@@ -11,17 +11,23 @@ import { MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVE_TAIL_MS, MAP_CONTINUOUS_PULSE_MS
 import { MapMovement, mapCamera } from '../shared/MapMovement';
 import { mapPassage } from '../shared/MapPassage';
 import { createLiftTravel, sampleLift } from '../shared/MapLift';
-import { fieldPortrait } from '../shared/FieldGuide';
 import { fieldTile, parkingCorners, projectField } from '../shared/FieldProjection';
 import { FieldTerrain } from '../shared/FieldTerrain';
 import { FIELD_COLLISION_MARK, FIELD_COLLISION_TINT, FieldCollisionWindow, fieldCollisionColors, fieldCollisionKinds } from '../shared/FieldCollisionDebug';
 import { FactoryFieldPower } from '../shared/FactoryFieldPower';
 import { factoryRampOffset } from '../shared/FactoryFieldArt';
-import { fieldInk, fieldSign, fieldSignLayout, fieldText, fieldTheme, paintFieldSign } from '../shared/FieldArt';
+import { fieldInk, fieldSignLayout, fieldText, fieldTheme, paintFieldSign } from '../shared/FieldArt';
 import type { FieldSign } from '../shared/FieldArt';
 const { ccclass } = _decorator;
 const COLS = 32, ROWS = 18, TILE = MAP_TILE_SIZE;
 const POOL_COLS = COLS + 1, POOL_ROWS = ROWS + 1;
+
+interface ObjectNodes {
+    definition: FieldSign;
+    plate: Graphics;
+    portrait?: { node: Node; key: string };
+    style?: string;
+}
 
 /** Camera-window projection of immutable state. Nodes/frames are pooled, not ECS entities. */
 @ccclass('R01V1MapPresenter')
@@ -61,8 +67,9 @@ export class V1MapPresenter extends Component {
     private powerMarks?: ReturnType<FactoryFieldPower['sample']>;
     private mountedGun!: Graphics;
     private mountedPose = '';
-    private signs: Array<{ definition: FieldSign; plate: Graphics; style?: string }> = [];
-    private portraits: Array<{ node: Node; key: string } | null> = [];
+    private objectSigns!: Node;
+    private objectPortraits!: Node;
+    private readonly objectNodes = new Map<string, ObjectNodes>();
     private passageShade!: Graphics;
     private waterPhase = -1;
     bind(mapId: string, app: Pick<GameApplication, 'subscribeUpdates'>, assets: V1Resources): void {
@@ -108,32 +115,10 @@ export class V1MapPresenter extends Component {
         collision.addComponent(UITransform).setContentSize(POOL_COLS*TILE,POOL_ROWS*TILE);
         this.collisionInk = collision.addComponent(Graphics); collision.active = false;
         const map = assets.content.maps[mapId];
-        for (const object of map.objects) {
-            const key = fieldPortrait(object);
-            this.portraits.push(key ? { key, node:this.sprite(actors,object.id+'.sprite', key.startsWith('r01_') ? 48 : TILE, key.startsWith('r01_') ? 48 : TILE) } : null);
-            const node = new Node(object.id); node.layer = Layers.Enum.DEFAULT; this.viewport.addChild(node);
-            const definition = fieldSign(map, object);
-            const { width, height, imageSize, textOffset } = fieldSignLayout(definition);
-            node.addComponent(UITransform).setContentSize(width,height);
-            this.signs.push({definition,plate:node.addComponent(Graphics)});
-            if (definition.imageKey) {
-                const texture = assets.textures[definition.imageKey];
-                const image = this.sprite(node, definition.imageKey, imageSize, imageSize);
-                image.setPosition(2+(imageSize-width)/2,0);
-                image.getComponent(Sprite)!.spriteFrame = this.spriteFrame(definition.imageKey, texture,
-                    {x:0,y:0,w:texture.width,h:texture.height});
-            }
-            if (definition.title) {
-                const caption = new Node('Caption'); caption.layer = node.layer; node.addChild(caption); caption.setPosition(textOffset,0);
-                caption.addComponent(UITransform).setContentSize(width-2*Math.abs(textOffset),height);
-                const label = caption.addComponent(Label); label.fontSize = 13; label.lineHeight = 17;
-                label.horizontalAlign = Label.HorizontalAlign.CENTER;
-                label.verticalAlign = Label.VerticalAlign.CENTER;
-                label.color = new Color().fromHEX(fieldText);
-                label.string = definition.title;
-            }
-            node.active = false;
-        }
+        this.objectSigns = new Node('FieldObjectSigns'); this.objectSigns.layer = this.viewport.layer;
+        this.viewport.addChild(this.objectSigns);
+        this.objectPortraits = new Node('FieldObjectPortraits'); this.objectPortraits.layer = actors.layer;
+        actors.addChild(this.objectPortraits);
         this.vehicle = this.sprite(actors, 'LatestTank', TANK_MAP_SIZE, TANK_MAP_SIZE);
         for (let i = 0; i < 4; i++) this.trackNodes.push(this.sprite(this.vehicle, `TrackPatch.${i}`, 1, 1));
         const mount = new Node('SecondaryGun'); mount.layer = this.vehicle.layer; this.vehicle.addChild(mount);
@@ -148,15 +133,25 @@ export class V1MapPresenter extends Component {
             ...Object.values(view.pickupDecorFlags ?? {}),
         ])];
         this.off = app.subscribeUpdates(update => {
-            const previous = this.frame?.snapshot;
+            const previous = this.frame;
             this.frame = update;
             const { snapshot, events } = update;
-            if (tileFlags.some(flag => previous?.flags[flag] !== snapshot.flags[flag])) this.gridX = NaN;
+            if (previous?.worldTiles !== update.worldTiles ||
+                tileFlags.some(flag => previous?.snapshot.flags[flag] !== snapshot.flags[flag])) this.gridX = NaN;
             const lift = events.find(event => event.type === 'LiftTravel');
             if (lift && snapshot.map.mapId === mapId)
                 this.lift = createLiftTravel(lift.data, this.movement.hero.sample(this.clock), Date.now());
             this.movement.observe(snapshot, events, this.clock);
             if (snapshot.map.mapId === mapId) {
+                if (previous?.fieldObjects !== update.fieldObjects) {
+                    const activeIds = new Set(update.fieldObjects.map(object => object.id));
+                    for (const [id,nodes] of this.objectNodes) {
+                        if (!activeIds.has(id)) {
+                            this.destroyObjectNodes(nodes);
+                            this.objectNodes.delete(id);
+                        }
+                    }
+                }
                 this.terrain.observe(map,snapshot,events,this.clock);
                 this.factoryPower.observe(map,snapshot.flags,this.clock);
             }
@@ -169,6 +164,81 @@ export class V1MapPresenter extends Component {
             }
             if (events.some(e => e.type === 'TravelModeChanged' || e.type === 'BattleStarted' || e.type === 'BattleFinished')) this.movedAt = -1000;
         });
+    }
+    private createObjectNodes(id: string, definition: FieldSign, key?: string): ObjectNodes {
+        const node = new Node(id); node.layer = this.objectSigns.layer; this.objectSigns.addChild(node);
+        const { width, height, imageSize, textOffset } = fieldSignLayout(definition);
+        node.addComponent(UITransform).setContentSize(width,height);
+        const plate = node.addComponent(Graphics);
+        if (definition.imageKey) {
+            const texture = this.assets.textures[definition.imageKey];
+            const image = this.sprite(node, definition.imageKey, imageSize, imageSize);
+            image.setPosition(2+(imageSize-width)/2,0);
+            image.getComponent(Sprite)!.spriteFrame = this.spriteFrame(definition.imageKey, texture,
+                {x:0,y:0,w:texture.width,h:texture.height});
+        }
+        if (definition.title) {
+            const caption = new Node('Caption'); caption.layer = node.layer; node.addChild(caption); caption.setPosition(textOffset,0);
+            caption.addComponent(UITransform).setContentSize(width-2*Math.abs(textOffset),height);
+            const label = caption.addComponent(Label); label.fontSize = 13; label.lineHeight = 17;
+            label.horizontalAlign = Label.HorizontalAlign.CENTER;
+            label.verticalAlign = Label.VerticalAlign.CENTER;
+            label.color = new Color().fromHEX(fieldText);
+            label.string = definition.title;
+        }
+        let portrait: ObjectNodes['portrait'];
+        if (key) {
+            const size = key.startsWith('r01_') ? 48 : TILE;
+            portrait = { key, node: this.sprite(this.objectPortraits,id+'.sprite',size,size) };
+        }
+        return { definition, plate, portrait };
+    }
+    private destroyObjectNodes({plate, portrait}: ObjectNodes): void {
+        plate.node.active = false; plate.node.destroy();
+        if (portrait) { portrait.node.active = false; portrait.node.destroy(); }
+    }
+    private drawObjectNodes(placements: ReturnType<typeof projectField>['objects'], theme: ReturnType<typeof fieldTheme>,
+        width: number, height: number, hideSigns: boolean): void {
+        const visible = new Set(placements.map(object => object.id));
+        for (const [id, nodes] of this.objectNodes) {
+            if (visible.has(id)) continue;
+            nodes.plate.node.active = false;
+            if (nodes.portrait) nodes.portrait.node.active = false;
+        }
+        for (const object of placements) {
+            let nodes = this.objectNodes.get(object.id);
+            const box = hideSigns ? undefined : object.label;
+            if (!nodes && !box && !object.portrait) continue;
+            if (!nodes || nodes.definition.title !== object.sign.title || nodes.definition.imageKey !== object.sign.imageKey ||
+                nodes.portrait?.key !== object.portrait) {
+                if (nodes) this.destroyObjectNodes(nodes);
+                nodes = this.createObjectNodes(object.id, object.sign, object.portrait);
+                this.objectNodes.set(object.id,nodes);
+            }
+            const { plate, portrait } = nodes;
+            plate.node.active = !!box;
+            if (box) {
+                plate.node.setPosition(box.x+box.width/2-width/2,height/2-box.y-box.height/2);
+                const style = theme.panel+theme.line+theme.accent+Number(!!object.selected);
+                if (nodes.style !== style) {
+                    nodes.style = style; plate.clear();
+                    paintFieldSign(nodes.definition,theme,{...box,x:0,y:0},!!object.selected,(color,x,y,w,h) => {
+                        plate.fillColor = new Color().fromHEX(color);
+                        plate.rect(x-box.width/2,box.height/2-y-h,w,h); plate.fill();
+                    });
+                }
+            }
+            if (!portrait) continue;
+            portrait.node.active = true;
+            portrait.node.setPosition(object.center.x-width/2,height/2-object.center.y);
+            const index = Math.floor(this.clock/500)%2;
+            let tex = portrait.key+index, rect = {x:0,y:0,w:32,h:32};
+            if (portrait.key.startsWith('r01_')) {
+                const frame = this.assets.monsters.monsters.find(m => m.id === portrait.key)!.frames[index].rect;
+                tex = 'monsters-atlas'; rect = {x:frame.x,y:frame.y,w:frame.width,h:frame.height};
+            }
+            portrait.node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(portrait.key+index,this.assets.textures[tex],rect);
+        }
     }
     private sprite(parent: Node, name: string, width: number, height: number): Node {
         const node = new Node(name); node.layer = Layers.Enum.DEFAULT; parent.addChild(node);
@@ -206,7 +276,7 @@ export class V1MapPresenter extends Component {
     }
     update(dt: number): void {
         if (!this.frame || !this.actor) return;
-        const { snapshot, scene } = this.frame;
+        const { snapshot, scene, fieldObjects, worldTiles } = this.frame;
         const ms = Math.min(dt, 0.1) * 1000; this.clock += ms;
         if (snapshot.map.mapId !== this.mapId) return;
         const lift = sampleLift(this.lift,this.mapId,Date.now());
@@ -230,7 +300,7 @@ export class V1MapPresenter extends Component {
             view.layers.forEach((layer, layerIndex) => {
                 for (let i = 0; i < POOL_COLS * POOL_ROWS; i++) {
                     const node = this.tiles[layerIndex][i], x = i % POOL_COLS, y = Math.floor(i / POOL_COLS);
-                    const gid = fieldTile(view,layer,map,s.flags,gridX+x,gridY+y);
+                    const gid = fieldTile(view,layer,map,s.flags,gridX+x,gridY+y,worldTiles);
                     node.active = !!gid; if (!gid) continue;
                     let id = gid - view.firstGid;
                     if (view.atlas === 'world') { const a = this.assets.content.waterAnimations.find(a => a.localId === id); if (a) { this.waterTiles.push({node,frames:a.frames}); id = a.frames[phase % a.frames.length].localId; } }
@@ -247,7 +317,7 @@ export class V1MapPresenter extends Component {
         }
         const width = COLS*TILE, height = ROWS*TILE;
         this.drawCollisionDebug(map,s.flags,camera,width,height);
-        const field = projectField(map,view,s,camera,heroDisplay,tankDisplay,width,height, { focusedId: this.frame.nearby[0]?.id });
+        const field = projectField(map,view,s,camera,heroDisplay,tankDisplay,width,height, { focusedId: this.frame.nearby[0]?.id, fieldObjects });
         this.parking.active = !!field.parking && !passage && !lift;
         if (field.parking) this.parking.setPosition(field.parking.x-width/2,height/2-field.parking.y);
         const mapLeft = (view.originX-cameraX)*TILE-width/2, mapTop = height/2-(view.originY-cameraY)*TILE;
@@ -278,36 +348,7 @@ export class V1MapPresenter extends Component {
                 this.powerInk.fill();
             }
         }
-        const objects = new Map(field.objects.map(o => [o.index,o] as const));
-        const theme = fieldTheme(map,p);
-        this.signs.forEach((sign, i) => {
-            const object = objects.get(i), box = lift ? undefined : object?.label;
-            const plate = sign.plate;
-            plate.node.active = !!box;
-            if (box) {
-                plate.node.setPosition(box.x+box.width/2-width/2,height/2-box.y-box.height/2);
-                const style = theme.panel+theme.line+theme.accent+Number(!!object.selected);
-                if (sign.style !== style) {
-                    sign.style = style; plate.clear();
-                    paintFieldSign(sign.definition,theme,{...box,x:0,y:0},!!object.selected,(color,x,y,w,h) => {
-                        plate.fillColor = new Color().fromHEX(color);
-                        plate.rect(x-box.width/2,box.height/2-y-h,w,h); plate.fill();
-                    });
-                }
-            }
-            const portrait = this.portraits[i];
-            if (!portrait) return;
-            portrait.node.active = !!object;
-            if (!object) return;
-            portrait.node.setPosition(object.center.x-width/2,height/2-object.center.y);
-            const index = Math.floor(this.clock/500)%2;
-            let tex = portrait.key+index, rect = {x:0,y:0,w:32,h:32};
-            if (portrait.key.startsWith('r01_')) {
-                const frame = this.assets.monsters.monsters.find(m => m.id === portrait.key)!.frames[index].rect;
-                tex = 'monsters-atlas'; rect = {x:frame.x,y:frame.y,w:frame.width,h:frame.height};
-            }
-            portrait.node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(portrait.key+index,this.assets.textures[tex],rect);
-        });
+        this.drawObjectNodes(field.objects,fieldTheme(map,p),width,height,!!lift);
         const moving = this.clock - this.movedAt < (this.continuous ? MAP_CONTINUOUS_PULSE_MS : MAP_MOVE_TAIL_MS);
         const movementMode = lift ? 'walk' : passage?.mode || this.movedMode;
         const driving = (passage ? passage.moving : moving || this.movement.tank.moving)

@@ -1,5 +1,5 @@
 import { passable } from '../content/definitions/MapDefinition';
-import type { MapDefinition, MapObject } from '../content/definitions/MapDefinition';
+import type { Bounds, MapDefinition } from '../content/definitions/MapDefinition';
 import { chapterItems, chapterShopRows, chapterSupplies, chapterSupply, defaultPersonalEquipment, supplyEffectText } from '../content/definitions/ChapterItems';
 import type { ShopRow } from '../content/definitions/ChapterItems';
 import type { ChapterCommand, Components, EquipmentSlot, Position, Snapshot } from './contracts/Contracts';
@@ -108,7 +108,7 @@ function atVehicle(p: ServiceParty, map: MapDefinition): boolean {
     return (!p.flags.R01_WAKE || !!p.flags.R01_FIRST_TANK) &&
         (p.driver.mode === 'drive' || nearVehicle(p.hero, p.tank, map.vehicleFootprint));
 }
-function reachShop(p: ServiceParty, map: MapDefinition, object: MapObject | null): boolean {
+function reachShop(p: ServiceParty, map: MapDefinition, object: Bounds | null): boolean {
     return p.hero.mapId === map.id && !!object && p.hero.x >= object.x - 1 && p.hero.x <= object.x + object.width &&
         p.hero.y >= object.y - 1 && p.hero.y <= object.y + object.height;
 }
@@ -144,7 +144,7 @@ function equip(p: ServiceParty, map: MapDefinition, slot: EquipmentSlot, item: S
 
 /** Both the UI quotes and the authoritative command handler use the same checks and prices. */
 export function prepareChapterAction(current: ServiceParty, map: MapDefinition, cmd: ChapterCommand,
-    shop: MapObject | null = cmd.type === 'Shop' ? map.objects.find(object => object.id === cmd.objectId) ?? null : null): ServiceResult {
+    shop: Bounds | null = cmd.type === 'Shop' ? map.objects.find(object => object.id === cmd.objectId) ?? null : null): ServiceResult {
     const p = copy(current);
     const bag = p.inventory;
     const done = (message: string): ServiceResult => ({ ok: true, party: p, text: message, equip20mm: p.vehicle.secondaryGun === recovered20mm });
@@ -235,10 +235,10 @@ export function prepareChapterAction(current: ServiceParty, map: MapDefinition, 
     return done(offer.label + '完成。' + (offer.price ? (offer.price < 0 ? '收入' : '支付') + Math.abs(offer.price) + 'G。' : ''));
 }
 
-export function chapterActions(snapshot: ReadonlyData<Snapshot>, map: MapDefinition, objectId?: string): ChapterAction[] {
+export function chapterActions(snapshot: ReadonlyData<Snapshot>, map: MapDefinition, objectId?: string, shop?: Bounds | null): ChapterAction[] {
     const p = partyFromSnapshot(snapshot);
     const action = (label: string, detail: string, command: ChapterCommand): ChapterAction => {
-        const plan = prepareChapterAction(p, map, command);
+        const plan = prepareChapterAction(p, map, command, shop);
         return { label, detail: 'error' in plan ? detail + ' · ' + plan.error : detail, command, enabled: plan.ok && !snapshot.battle && !snapshot.pending };
     };
     if (objectId) return shopOffers(objectId, p).map(o => action(o.label + ' ' + Math.abs(o.price) + 'G', o.detail,

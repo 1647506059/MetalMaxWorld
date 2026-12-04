@@ -1,4 +1,4 @@
-/* Compile authored source data into one first-playable content asset. No source map is changed. */
+/* Compile authored source data into first-playable content assets. No source map is changed. */
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -10,6 +10,7 @@ const { addTownRooms } = require('./town-rooms.cjs');
 const { publishChapterTables } = require('./export-chapter-tables.cjs');
 const previousTowns = [require('./pre-rebuild-town-layouts.json'), require('./pre-house-rebuild-town-layouts.json')];
 const outpostAtlas = 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png';
+const worldDir = path.join(root, 'assets/maps/world_r01_streamed');
 
 function assembleOutposts(manifest, layers) {
     const bounds = manifest.authoredBounds;
@@ -65,13 +66,12 @@ function readInterior(file, contentVersion) {
     return { map, view };
 }
 function build() {
-    const dir = path.join(root, 'assets/maps/world_r01_streamed');
-    const manifest = read(path.join(dir, 'world-manifest.json'));
+    const manifest = read(path.join(worldDir, 'world-manifest.json'));
     const bounds = manifest.authoredBounds, n = bounds.width * bounds.height;
     const layers = ['Ground', 'Roads', 'Structures', 'Decor', 'Occlusion'].map(name => ({ name, data: Array(n).fill(0) }));
     const walk = Array(n).fill(0), drive = Array(n).fill(0);
     for (const entry of manifest.chunks) {
-        const bytes = fs.readFileSync(path.join(dir, entry.file));
+        const bytes = fs.readFileSync(path.join(worldDir, entry.file));
         if (crypto.createHash('sha256').update(bytes).digest('hex') !== entry.sha256) throw new Error(`Stale chunk ${entry.file}`);
         const chunk = JSON.parse(bytes);
         for (let y = 0; y < chunk.size; y++) for (let x = 0; x < chunk.size; x++) {
@@ -88,7 +88,7 @@ function build() {
         encounterTableId: o.kind === 'visible-enemy' ? 'encounter.r01.bounty' : undefined,
     }));
     const world = { id: 'r01_world', sceneKey: 'World_R01', title: '锈河地区', width: bounds.width,
-        height: bounds.height, tileSize: 32, originX: bounds.x, originY: bounds.y,
+        height: bounds.height, tileSize: manifest.tileSize, chunkSize: manifest.chunkSize, originX: bounds.x, originY: bounds.y,
         vehicleFootprint: 1, contentVersion: manifest.version + '.playable.3',
         previousContentVersions: previousTowns.map(data => data.contentVersion), walk, drive,
         spawns: manifest.spawns, portals: manifest.portals, objects,
@@ -106,7 +106,7 @@ function build() {
     town.vehicleFootprint = 1;
     const rustRooms = read(path.join(townDir, 'r01_town.rooms.json'));
     const townView = read(path.join(townDir, 'r01_town.view.json'));
-    const tileset = read(path.join(dir, 'overworld_fc.tsj'));
+    const tileset = read(path.join(worldDir, 'overworld_fc.tsj'));
     const interiors = interiorFiles.map(file => readInterior(file, world.contentVersion));
     const rustRiverGate = world.portals.find(p => p.targetMapId === 'r01_town');
     rustRiverGate.trigger = { x:66, y:50, width:4, height:1 };
@@ -156,6 +156,47 @@ function build() {
             frames: t.animation.map(f => ({ localId: f.tileid, durationMs: f.duration })) })),
     };
 }
+/** Use the authored grid boundaries and the final playable masks, outpost art and objects. */
+function buildWorldChunkPack(content, manifest) {
+    const world = content.maps.r01_world, view = content.views.r01_world;
+    const { chunkSize: size, tileSize } = manifest;
+    const chunks = {};
+    const uniqueObjects = new Set(world.objects.map(object => object.id));
+    if (uniqueObjects.size !== world.objects.length) throw new Error('Duplicate playable world object ID');
+    const coveredObjects = new Set();
+    for (const entry of manifest.chunks) {
+        const { key, chunkX, chunkY, originX, originY } = entry;
+        const left = originX - view.originX, top = originY - view.originY;
+        if (key in chunks || key !== [chunkX, chunkY].join(',') || originX !== chunkX * size ||
+            originY !== chunkY * size || left < 0 || top < 0 ||
+            left + size > view.width || top + size > view.height) throw new Error('Invalid playable chunk bounds ' + key);
+        function extract(data) {
+            const cells = [];
+            for (let y = 0; y < size; y++) {
+                const first = (top + y) * view.width + left;
+                cells.push(...data.slice(first, first + size));
+            }
+            return cells;
+        }
+        const right = originX + size, bottom = originY + size;
+        const containsPoint = point => point && point.x >= originX && point.x < right && point.y >= originY && point.y < bottom;
+        const objects = world.objects.flatMap((object, order) => {
+            const overlaps = object.x < right && object.x + object.width > originX &&
+                object.y < bottom && object.y + object.height > originY;
+            if (!overlaps && !containsPoint(object.resident) && !containsPoint(object.labelAnchor)) return [];
+            coveredObjects.add(object.id);
+            return [{ order, object }];
+        });
+        chunks[key] = JSON.stringify({
+            worldId: world.id, key, chunkX, chunkY, originX, originY, size, tileSize,
+            walk: extract(world.walk), drive: extract(world.drive),
+            layers: view.layers.map(({ name, data }) => ({ name, data: extract(data) })), objects,
+        });
+    }
+    if (coveredObjects.size !== uniqueObjects.size) throw new Error('A playable world object lies outside all authored chunks');
+    return { worldId: world.id, size, tileSize, chunks };
+}
+
 function publishFile(file, source) {
     const bytes = Buffer.isBuffer(source) ? source : Buffer.from(source);
     if (fs.existsSync(file) && fs.readFileSync(file).equals(bytes)) return;
@@ -185,6 +226,9 @@ function publish() {
     const content = build();
     publishChapterTables(content.maps, publishFile);
     publishFile(path.join(output, 'region01.json'), JSON.stringify(content));
+    const chunkPack = buildWorldChunkPack(content, read(path.join(worldDir, 'world-manifest.json')));
+    const packBytes = JSON.stringify(chunkPack);
+    publishFile(path.join(output, 'world-chunks.json'), packBytes);
     const files = {
         'world-atlas.png': outpostAtlas,
         'town-atlas.png': 'client/assets/maps/r01_fc/wasteland_r01_field.png',
@@ -212,14 +256,16 @@ function publish() {
         publishFile(file, bytes);
     }
     publishFile(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
-        world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'World_R01.chapter-outposts-atlas', town: 'wasteland_r01_field', interior: 'interior_field' },
+        world: content.maps.r01_world.contentVersion, chunks: Object.keys(chunkPack.chunks).length,
+        chunkPack: { file: 'world-chunks.json', sha256: crypto.createHash('sha256').update(packBytes).digest('hex') },
+        atlases: { world: 'World_R01.chapter-outposts-atlas', town: 'wasteland_r01_field', interior: 'interior_field' },
         interiors: interiorFiles.map(file => {
             const source = 'client/assets/maps/r01_interiors/' + file;
             return { source, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(project, source))).digest('hex') };
         }),
         assets: Object.entries(files).map(([file, source]) => ({ file, source,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));
-    console.log(`Chapter one: ${Object.keys(content.maps).length} maps, 90 overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);
+    console.log(`Chapter one: ${Object.keys(content.maps).length} maps, ${Object.keys(chunkPack.chunks).length} overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);
 }
 if (require.main === module) {
     if (process.argv.includes('--chapter-only')) publishChapterTables(build().maps, publishFile, process.argv.includes('--check'));

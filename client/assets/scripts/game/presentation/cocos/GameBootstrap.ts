@@ -161,7 +161,7 @@ export class GameBootstrap extends Component {
     private createApplication(restored?: unknown): GameApplication {
         const assets = this.assets!;
         let app: GameApplication;
-        app = new GameApplication(assets.content.maps, new CocosV1ScenePort(() => app, assets), 0x524f31, restored);
+        app = new GameApplication(assets.content.maps, new CocosV1ScenePort(() => app, assets), 0x524f31, restored, undefined, assets.worldChunks);
         return app;
     }
     private attach(app: GameApplication): void {
@@ -192,8 +192,9 @@ export class GameBootstrap extends Component {
                 if (event.type === 'Story' && !snapshot.battle && !snapshot.pending) {
                     this.clearKeys();
                     if (typeof event.data.id === 'string' && POWER_STORIES.has(event.data.id)) return;
-                    const object = this.assets!.content.maps[snapshot.map.mapId].objects.find(o => o.id === event.data.id);
-                    this.panel.show(object?.label || '剧情',this.message);
+                    const object = update.fieldObjects.find(o => o.id === event.data.id);
+                    const inspection = event.presentation?.lines.find(line => line.kind === 'inspect');
+                    this.panel.show(object?.label || (inspection?.kind === 'inspect' ? inspection.objectName : '剧情'),this.message);
                 }
             });
             if (snapshot.battle || snapshot.pending) this.panel.close();
@@ -342,14 +343,14 @@ export class GameBootstrap extends Component {
         const objects = this.frame!.nearby;
         if (!objects.length) { this.message = '附近没有可交互的对象。靠近人物、设施或调查标记后按 E。'; this.refresh(); return; }
         this.clearKeys();
-        const choose = (id: string) => {
+        const choose = ({ id, label }: typeof objects[number]) => {
             this.panel.close(); const app = AppContext.application!;
             const result = app.send({ type:'Interact',objectId:id });
             if (!result.ok) { this.message = result.error || '交互失败'; this.refresh(); return; }
-            if (!this.frame!.snapshot.battle && !this.frame!.snapshot.pending) this.fieldMenu(id);
+            if (!this.frame!.snapshot.battle && !this.frame!.snapshot.pending) this.fieldMenu(id, false, label);
         };
-        if (objects.length === 1) choose(objects[0].id);
-        else this.panel.show('调查附近','选择要交谈的人或调查的位置。',objects.map(o => ({ label:o.label, select:() => choose(o.id) })));
+        if (objects.length === 1) choose(objects[0]);
+        else this.panel.show('调查附近','选择要交谈的人或调查的位置。',objects.map(o => ({ label:o.label, select:() => choose(o) })));
     }
     private openMap(): void {
         if (!this.canExplore() || !this.assets) return;
@@ -362,12 +363,13 @@ export class GameBootstrap extends Component {
         this.clearKeys();
         this.panel.show('旅行手记',journeyRecord(s)+'\n\n当前目标　'+chapterObjective(s));
     }
-    private fieldMenu(id?: string, keepPage = false): void {
+    private fieldMenu(id?: string, keepPage = false, resultLabel?: string): void {
         const app = AppContext.application, frame = this.frame;
         if (!app || !frame || !this.assets || this.liftUntil || this.loading || frame.scene.busy || frame.snapshot.battle) return;
         this.clearKeys();
-        const s = frame.snapshot, map = this.assets.content.maps[s.map.mapId], object = map.objects.find(o => o.id === id);
-        const options: FieldOption[] = chapterActions(s,map,id).map(o => ({...o,select:() => {
+        const s = frame.snapshot, map = this.assets.content.maps[s.map.mapId], object = frame.fieldObjects.find(o => o.id === id);
+        if (id && !object && !resultLabel) { this.panel.close(); return; }
+        const options: FieldOption[] = chapterActions(s,map,id,object ?? null).map(o => ({...o,select:() => {
             const r = app.send(o.command);
             if (!r.ok) this.message = r.error || '操作未完成';
             this.fieldMenu(id,true); this.refresh();
@@ -383,9 +385,9 @@ export class GameBootstrap extends Component {
                 this.fieldMenu(id,true); this.refresh();
             })});
         if (!id) options.push({label:'查看背包', detail:bag.items.length+' 件物品', select:() => this.panel.showBag(bagSummary(s))});
-        const body = object ? this.message + (options.length ? '\n持有金钱　'+bag.money+' G' : '')
+        const body = id ? this.message + (options.length ? '\n持有金钱　'+bag.money+' G' : '')
             : equipmentSummary(s)+'\n持有金钱　'+bag.money+' G　　背包　'+bag.items.length+' 件';
-        this.panel.show(object?.label || '队伍整备',body,options,keepPage,keepPage && !object ? this.message : '');
+        this.panel.show(object?.label || resultLabel || '队伍整备',body,options,keepPage,keepPage && !id ? this.message : '');
     }
     private save(): void {
         this.clearKeys();

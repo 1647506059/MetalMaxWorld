@@ -48,6 +48,14 @@ export interface TransitionRequest {
 }
 export const SAVE_SCHEMA_VERSION = 2;
 
+export interface FieldEntityState {
+    interactions?: number;
+    encounters?: number;
+    victories?: number;
+    lastOutcome?: 'victory' | 'defeat' | 'fled';
+    survivors?: Array<{ definitionId: string; hp: number }>;
+}
+
 export interface Snapshot {
     schemaVersion: typeof SAVE_SCHEMA_VERSION;
     contentVersion: string;
@@ -64,6 +72,7 @@ export interface Snapshot {
     committedBattleIds: string[];
     rewards: Record<string, 'pending' | 'claimed'>;
     mapChanges: Record<string, { resolvedIds: string[] }>;
+    fieldEntityStates?: Record<string, Record<string, FieldEntityState>>;
     battle: BattleState | null;
     battleSequence: number;
 }

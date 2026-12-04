@@ -56,7 +56,7 @@ function draw(): void {
     }
     drawLayer('Occlusion');
     context.font = '12px sans-serif'; context.lineWidth = 3;
-    for (const object of map.objects) {
+    for (const object of snapshot.map.mapId === displayedMap ? frameState.fieldObjects : []) {
         const x = object.x * TILE, y = object.y * TILE;
         const text = (object.kind === 'visible-enemy' ? '◆ ' : '') + object.label;
         context.strokeStyle = '#24241c'; context.strokeText(text, x - 5, y - 6); context.fillStyle = '#fff3c6'; context.fillText(text, x - 5, y - 6);

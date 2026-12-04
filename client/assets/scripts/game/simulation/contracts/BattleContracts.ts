@@ -16,6 +16,7 @@ export interface BattleState {
     mapId: string;
     source: 'random' | 'visible';
     sourceObjectId: string | null;
+    fieldEntityId?: string;
     backgroundKey: string;
     round: number;
     phase: 'command' | 'result';

@@ -50,7 +50,7 @@ test('first playable scene binding errors propagate and leases can still be rele
 test('first playable resource loader uses nearest filtering and releases all acquired leases on failure or disposal',async()=>{
     const imageKeys=['speaker-father','object-family-toolbag'];
     const maps={town:{objects:[{imageKey:imageKeys[0]},{title:'父亲修理铺'}]},lab:{objects:[{imageKey:imageKeys[1]},{imageKey:imageKeys[0]}]}};
-    for(const fail of ['', 'hero-animations','tank-battle-atlas/texture','object-family-toolbag/texture']){
+    for(const fail of ['', 'world-chunks', 'hero-animations','tank-battle-atlas/texture','object-family-toolbag/texture']){
         const state={assets:[],filters:0,signPaths:[]};class JsonAsset{}class Texture2D{}Texture2D.Filter={NEAREST:0};
         const cc={JsonAsset,Texture2D,resources:{load(key,type,cb){
             if(fail&&key.endsWith(fail)){cb(Error('load failure'));return;}
@@ -65,7 +65,8 @@ test('first playable resource loader uses nearest filtering and releases all acq
         else{
             const resources=await loadV1Resources();
             assert.deepEqual(state.signPaths,imageKeys.map(key=>'gameplay/interaction/'+key+'/texture'));
-            assert.equal(state.filters,17);assert.equal(state.assets.length,22);
+            assert.equal(state.filters,17);assert.equal(state.assets.length,23);
+            assert.deepEqual(resources.worldChunks, {id:'gameplay/v1/world-chunks'});
             assert.ok(imageKeys.every(key=>resources.textures[key]?.refs===1));
             resources.dispose();resources.dispose();
         }

@@ -1,4 +1,4 @@
-import type { MapDefinition, TravelMode } from '../../content/definitions/MapDefinition';
+import type { LoadedCollision, MapDefinition, TravelMode } from '../../content/definitions/MapDefinition';
 import { movementBarrier, passable, portalAt } from '../../content/definitions/MapDefinition';
 import { chapterItems, defaultPersonalEquipment } from '../../content/definitions/ChapterItems';
 import type { ChapterSupply, SupplyContext, VehicleAmmo } from '../../content/definitions/ChapterItems';
@@ -72,17 +72,17 @@ export function nearVehicle(position: Position, parked: Position, footprint?: nu
 }
 /** Dismount on the visible vehicle's tile when it is a legal place to stand. */
 export function travelDestination(map: MapDefinition, hero: Position, tank: Position, current: TravelMode,
-    target: TravelMode, flags: Record<string, boolean>): Position | string {
+    target: TravelMode, flags: Record<string, boolean>, collision?: LoadedCollision): Position | string {
     if (current === target) return target === 'walk' ? '你已经在车外。' : '你已经在车内。';
     const size = map.vehicleFootprint || 1;
     if (target === 'drive') {
         if (flags.R01_WAKE && !flags.R01_FIRST_TANK) return '先接通维护库电源，并检查战车终端。';
         if (!nearVehicle(hero, tank, map.vehicleFootprint)) return '请走到停放的战车旁再登车。';
-        if (!passable(map, tank, 'drive')) return '车辆停放点无法通行。';
+        if (!passable(map, tank, 'drive', collision)) return '车辆停放点无法通行。';
         return { ...tank, facing: hero.facing };
     }
     const canDismount = (point: {x:number;y:number}) =>
-        !portalAt(map,point) && !movementBarrier(map,point,'walk',flags);
+        !portalAt(map,point) && !movementBarrier(map,point,'walk',flags,undefined,collision);
     if (canDismount(tank)) return { ...tank, facing:hero.facing };
     if (map.vehicleFootprint === undefined) return '周围没有可以落脚的位置。';
     const sides = [hero.facing, 'south', 'west', 'east', 'north'];

@@ -26,7 +26,7 @@ export interface FieldSign {
     imageKey?: string;
 }
 
-export function fieldSign(map: MapDefinition, object: MapObject): FieldSign {
+export function fieldSign(map: MapDefinition, object: Pick<MapObject, 'id' | 'pickup' | 'fieldAction' | 'label'>): FieldSign {
     const npc = chapterNpcProfile(map.id, object.id, map.parentTownId);
     if (npc) return { title: npc.name, imageKey: npc.portraitKey };
     if (object.pickup) return { imageKey: inspectionImageKey(map.id, object) };

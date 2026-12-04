@@ -1,5 +1,5 @@
 import { movementBarrier } from '../content/definitions/MapDefinition';
-import type { Facing, MapDefinition, Point, TravelMode } from '../content/definitions/MapDefinition';
+import type { Facing, LoadedCollision, MapDefinition, Point, TravelMode } from '../content/definitions/MapDefinition';
 import { DIRECTIONS } from './contracts/Contracts';
 import type { Position } from './contracts/Contracts';
 
@@ -11,10 +11,10 @@ export function continuousPoint(p: Readonly<Position>): Point {
 export const MAX_TRAVEL_STEP = 0.5;
 
 export function travelStep(map: MapDefinition, from: Position, direction: Facing, distance: number, mode: TravelMode,
-    flags: Readonly<Record<string, boolean>>) {
+    flags: Readonly<Record<string, boolean>>, collision?: LoadedCollision) {
     const delta = DIRECTIONS[direction];
     const neighbour = {x:from.x + delta.x, y:from.y + delta.y};
-    const barrier = movementBarrier(map,neighbour,mode,flags);
+    const barrier = movementBarrier(map,neighbour,mode,flags,undefined,collision);
     const start = continuousPoint(from);
     // Stop at the current cell centre before a blocked footprint. Reversal is
     // still possible when a previous turn left an offset toward that obstacle.

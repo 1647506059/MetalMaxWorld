@@ -1,5 +1,5 @@
 import { movementBarrier, portalAt } from '../../content/definitions/MapDefinition';
-import type { MapDefinition, Portal, TravelMode } from '../../content/definitions/MapDefinition';
+import type { LoadedCollision, MapDefinition, Portal, TravelMode } from '../../content/definitions/MapDefinition';
 import { DIRECTIONS } from '../contracts/Contracts';
 import type { Command, Components, DomainEvent, MapSession, Position } from '../contracts/Contracts';
 import { requireEntity } from '../ecs/EntityQueries';
@@ -76,7 +76,7 @@ export function relocateDriver(ecs: World<Components>, actorId: string, position
 
 /** Validate a command and plan its write set before consuming a simulation tick. */
 export function prepareTravel(ecs: World<Components>, actorId: string, map: MapDefinition,
-    flags: Readonly<Record<string, boolean>>, command: TravelCommand): TravelPlan | { error: string } {
+    flags: Readonly<Record<string, boolean>>, command: TravelCommand, collision?: LoadedCollision): TravelPlan | { error: string } {
     if (command.type === 'ChangeTravelMode') {
         if (command.mode !== 'walk' && command.mode !== 'drive') return { error: 'Invalid travel mode' };
     } else if (!Object.prototype.hasOwnProperty.call(DIRECTIONS, command.direction)) {
@@ -91,7 +91,7 @@ export function prepareTravel(ecs: World<Components>, actorId: string, map: MapD
     const mode = driver.mode;
     if (command.type === 'ChangeTravelMode') {
         const linked = vehicleEntity(ecs, driver.vehicleId);
-        const position = travelDestination(map, from, ecs.get(linked, 'position'), mode, command.mode, flags);
+        const position = travelDestination(map, from, ecs.get(linked, 'position'), mode, command.mode, flags, collision);
         if (typeof position === 'string') return { error: position };
         return { kind: 'mode', actor, vehicle: command.mode === 'drive' ? linked : undefined,
             position, driver: { ...driver, mode: command.mode } };
@@ -106,11 +106,11 @@ export function prepareTravel(ecs: World<Components>, actorId: string, map: MapD
         return { error: '发动机损坏。请下车回修理铺拖车。' };
 
     const delta = DIRECTIONS[command.direction];
-    const step = command.type === 'Step' ? travelStep(map, from, command.direction, command.distance, mode, flags) : undefined;
+    const step = command.type === 'Step' ? travelStep(map, from, command.direction, command.distance, mode, flags, collision) : undefined;
     const to = step?.position ?? { ...from, x: from.x + delta.x, y: from.y + delta.y, facing: command.direction };
     const entered = from.x !== to.x || from.y !== to.y;
     const portal = entered ? portalAt(map, to) : undefined;
-    const barrier = step ? step.stopped : movementBarrier(map, to, mode, flags, portal ?? null);
+    const barrier = step ? step.stopped : movementBarrier(map, to, mode, flags, portal ?? null, collision);
     const obstacle = step?.neighbour ?? to;
     return { kind: 'move', actor, vehicle, from, to, mode, entered, portal, continuous: !!step,
         travelled: step?.travelled ?? (barrier ? 0 : 1),

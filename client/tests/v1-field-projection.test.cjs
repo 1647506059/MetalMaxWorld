@@ -4,6 +4,7 @@ const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { build } = require('../tools/export-v1-content.cjs');
 const { fieldTile, parkingCorners, projectField } = loadPresentation('presentation/shared/FieldProjection.ts');
 const { mapCamera } = loadPresentation('presentation/shared/MapMovement.ts');
+const { mapViewport } = loadPresentation('presentation/browser/MapViewport.ts');
 const { GameWorld } = loadPresentation('simulation/GameWorld.ts');
 const { maps, views } = require('../assets/resources/gameplay/v1/region01.json');
 const authored = build();
@@ -157,4 +158,47 @@ test('parking corners match the occupied tile only while boarding is available',
     assert.equal(project(tank.x+2,tank.y+2,16,11).parking,undefined);
     hero.driver.mode = 'drive';
     assert.equal(project(tank.x,tank.y,16,11).parking,undefined);
+});
+
+test('world projection draws only live objects and uses their restored coordinates', () => {
+    const { map, view, state, hero, tank } = scene('r01_world');
+    const authored = map.objects.find(object => object.id === 'story.r01.townsperson');
+    const { x, y } = authored;
+    const live = { ...authored, resident: { x: x + 1, y: y + 1 } };
+    const camera = { x: x - 3, y: y - 3 };
+    Object.assign(hero.position, { x, y });
+    for (const signPlacement of ['viewport','world']) {
+        const render = fieldObjects => projectField(map,view,state,camera,hero.position,tank,384,384,
+            { signPlacement, fieldObjects, focusedId: live.id }).objects;
+        assert.deepEqual(render([]), []);
+        const [resident] = render([live]);
+        assert.equal(resident.id, live.id);
+        assert.equal(resident.selected, true);
+        assert.deepEqual(resident.center, { x: 4 * 32 + 16, y: 4 * 32 + 16 });
+    }
+});
+
+test('streamed world tiles never fall back to flattened terrain for an unloaded cell', () => {
+    const { map, view, hero, state } = scene('r01_world');
+    const ground = view.layers.find(layer => layer.name === 'Ground');
+    const { x, y } = map.spawns.from_factory;
+    assert.ok(fieldTile(view,ground,map,state.flags,x,y));
+    const tiles = { tileAt: (name, atX, atY) => {
+        assert.deepEqual([name,atX,atY], ['Ground',x,y]);
+        return 0;
+    }};
+    assert.equal(fieldTile(view,ground,map,state.flags,x,y,tiles), 0);
+
+    const room = scene('r01_lab');
+    const layer = room.view.layers.find(value => value.name === 'Ground');
+    assert.equal(fieldTile(room.view,layer,room.map,room.state.flags,room.hero.position.x,room.hero.position.y,tiles),
+        fieldTile(room.view,layer,room.map,room.state.flags,room.hero.position.x,room.hero.position.y));
+});
+
+test('large browser stages stay inside the resident chunk margin', () => {
+    for (const [width,height,dpr] of [[8000,500,1], [500,5000,2], [3840,2160,1]]) {
+        const pixels = mapViewport(width,height,dpr,undefined,false,true);
+        assert.ok(pixels.width / (32 * pixels.scale) <= 60);
+        assert.ok(pixels.height / (32 * pixels.scale) <= 60);
+    }
 });

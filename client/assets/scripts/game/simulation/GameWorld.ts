@@ -1,8 +1,9 @@
-import { contains, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
+import { movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { MapObject, MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
+import type { WorldChunkPack } from '../content/world/WorldGrid';
 import { chapterProgress } from '../content/definitions/ChapterProgress';
 import { MapEntities } from './ecs/MapEntities';
-import type { NearbyObject } from './ecs/MapEntities';
+import type { ActiveMapEntities, NearbyObject } from './ecs/MapEntities';
 import { requireEntity } from './ecs/EntityQueries';
 import { copy, freeze, World } from './ecs/World';
 import type { ReadonlyData } from './ecs/World';
@@ -18,18 +19,28 @@ import { applyService, prepareService } from './systems/PartyServiceSystem';
 import { applyTravel, isTravelCommand, prepareTravel, travelPosition } from './systems/TravelSystem';
 import type { TravelPlan } from './systems/TravelSystem';
 import { validateEquipmentSave } from './ChapterServices';
+import { updateFieldEntity, validateFieldEntities } from './FieldEntityState';
+import { prepareWorldWindow } from './WorldStreaming';
+import type { LoadedWorldWindow, WorldTiles } from './WorldStreaming';
 
 /** Persistent authority. Only dispatch and its ordered systems can change gameplay state. */
 export class GameWorld {
     private ecs: World<Components>;
     private readonly mapEntities: MapEntities;
+    private worldWindow: LoadedWorldWindow | null = null;
+    private fieldView?: { source: ReadonlyData<ActiveMapEntities>; objects: ReadonlyData<MapObject[]> };
     private state: Omit<Snapshot, 'ecs'>;
     readonly systemOrder = Object.freeze(['command', 'movement', 'story', 'portal', 'visible-encounter', 'random-encounter', 'battle-turn', 'settlement', 'structural-flush']);
 
-    constructor(private readonly maps: MapRegistry, seed = 0x524f31) {
+    constructor(private readonly maps: MapRegistry, seed = 0x524f31, private readonly chunkPack?: WorldChunkPack) {
         this.maps = freeze(copy(maps)) as MapRegistry;
         if (!maps.r01_world?.spawns.from_factory) throw new Error('Missing factory spawn');
-        this.mapEntities = new MapEntities(this.maps);
+        if (chunkPack) {
+            const world = maps[chunkPack.worldId];
+            if (!world || world.chunkSize !== chunkPack.size || world.tileSize !== chunkPack.tileSize || !chunkPack.chunks)
+                throw new Error('World chunk pack does not match map content');
+        }
+        this.mapEntities = new MapEntities(this.maps, Object.values(this.maps).filter(map => map.chunkSize).map(map => map.id));
         const lab = maps.r01_lab, map = lab || maps.r01_world;
         const position: Position = { ...(lab ? lab.spawns.awakening : map.spawns.from_factory), mapId: map.id };
         const tankPosition = lab ? { ...lab.spawns.tank, mapId: lab.id } : position;
@@ -59,18 +70,41 @@ export class GameWorld {
             random: { encounter: new Random(seed).save(), battle: new Random((seed ^ 0xabc123) >>> 0).save(), loot: new Random((seed ^ 0xdef456) >>> 0).save() },
             committedBattleIds: [], rewards: {}, mapChanges: {}, battle: null, battleSequence: 0,
         };
+        this.focusField(position);
+    }
+    private prepareWindow(position: Position): LoadedWorldWindow | null {
+        return this.chunkPack ? prepareWorldWindow(this.chunkPack, this.worldWindow, position) : null;
+    }
+    private focusField(position = travelPosition(this.ecs, HERO), prepared = this.prepareWindow(position)): void {
+        this.mapEntities.reconcile(position.mapId, position, this.state, prepared?.chunks);
+        this.worldWindow = prepared;
+    }
+    worldTiles(): Readonly<WorldTiles> | null { return this.worldWindow?.tiles ?? null; }
+    fieldObjects(): ReadonlyData<MapObject[]> {
+        const map = this.maps[this.state.map.mapId];
+        const field = this.mapEntities.active(map.id);
+        if (!field) { this.fieldView = undefined; return map.objects; }
+        if (this.fieldView?.source !== field) {
+            this.fieldView = { source: field, objects: freeze(field.entities
+                .filter(({ status }) => status.unlocked && !status.resolved && !status.concealed)
+                .map(({ definition }) => definition)) };
+        }
+        return this.fieldView.objects;
+    }
+    fieldChunkKeys(): readonly string[] {
+        return this.mapEntities.active(this.state.map.mapId)?.chunkKeys ?? [];
     }
     snapshot(): ReadonlyData<Snapshot> { return freeze({ ...copy(this.state), ecs: this.ecs.snapshot() }); }
     nearbyObjects(): ReadonlyData<NearbyObject[]> {
         const map = this.maps[this.state.map.mapId], position = travelPosition(this.ecs, HERO), direction = DIRECTIONS[position.facing];
-        const resolved = new Set(this.state.mapChanges[map.id]?.resolvedIds);
         const distance = (object: MapObject, x: number, y: number) =>
             Math.max(object.x - x, 0, x - object.x - object.width + 1) +
             Math.max(object.y - y, 0, y - object.y - object.height + 1);
-        const objects = this.mapEntities.within(map.id, position, 1, 'interaction').filter(object =>
-            !resolved.has(object.id) && (!object.unlockFlag || this.state.flags[object.unlockFlag]) &&
-            position.x <= object.x + object.width && position.y <= object.y + object.height &&
-            !map.concealedAreas?.some(area => !this.state.flags[area.requiresFlag] && contains(area, object)));
+        const objects = this.mapEntities.within(map.id, position, 1, 'interaction').filter(object => {
+            const status = this.mapEntities.status(map.id, object.id);
+            return status?.unlocked && !status.resolved && !status.concealed &&
+                position.x <= object.x + object.width && position.y <= object.y + object.height;
+        });
         objects.sort((a, b) => distance(a, position.x + direction.x, position.y + direction.y) -
             distance(b, position.x + direction.x, position.y + direction.y) ||
             distance(a, position.x, position.y) - distance(b, position.x, position.y));
@@ -97,7 +131,7 @@ export class GameWorld {
         let service: Exclude<ReturnType<typeof prepareService>, { error: string }> | undefined;
         let interaction: MapObject | undefined;
         if (isTravelCommand(command)) {
-            const result = prepareTravel(this.ecs, HERO, map, this.state.flags, command);
+            const result = prepareTravel(this.ecs, HERO, map, this.state.flags, command, this.worldWindow?.grid);
             if ('error' in result) return reject(result.error);
             travel = result;
         } else if (command.type === 'Equipment' || command.type === 'UseSupply' || command.type === 'Shop') {
@@ -109,6 +143,18 @@ export class GameWorld {
             if (typeof result === 'string') return reject(result);
             interaction = result;
         }
+        let preparedWindow: LoadedWorldWindow | null | undefined;
+        if (this.chunkPack) {
+            // Stage the target window before a move or scene commit changes the authoritative state.
+            const pending = this.state.pending;
+            const target = command.type === 'CommitTransition' && pending ? this.maps[pending.targetMapId] : undefined;
+            const position = travel?.kind === 'move' && travel.travelled > 0 ? travel.to
+                : target && pending ? { ...target.spawns[pending.targetSpawnId], mapId: target.id }
+                : command.type === 'AbortTransition' ? pending?.returnPoint : undefined;
+            try {
+                if (position) preparedWindow = this.prepareWindow(position);
+            } catch (error) { return reject('区域数据加载失败：' + (error instanceof Error ? error.message : String(error))); }
+        }
         this.state.commandSequence = sequence;
         this.state.tick++;
         const emit: Emit = (type, data, presentation) => {
@@ -119,21 +165,28 @@ export class GameWorld {
             applyService(this.ecs, this.state, service, emit);
         } else if (travel) {
             const advance = applyTravel(this.ecs, this.state.map, travel, emit);
-            if (advance) afterTravel(field, advance);
+            if (advance) {
+                this.focusField(advance.to, preparedWindow);
+                afterTravel(field, advance);
+            }
         } else if (interaction) {
             interact(field, interaction, !!this.maps.r01_world.encounterRules);
+            if (map.chunkSize) updateFieldEntity(this.state, map.id, interaction.id,
+                previous => ({ ...previous, interactions: (previous.interactions ?? 0) + 1 }));
         } else if (command.type === 'BattleAction') {
             resolveTurn(this.ecs, this.state, command.action, emit);
         } else if (command.type === 'FinishBattle') {
             completeBattle(this.ecs, this.state, map, emit);
         } else if (internal) {
             resolveTransition(this.ecs, this.state, this.maps, command, emit);
+            this.focusField(travelPosition(this.ecs, HERO), preparedWindow);
         }
         this.ecs.flush();
+        this.focusField();
         return { ok: true, events: freeze(events), snapshot: this.snapshot() };
     }
 
-    static restore(maps: MapRegistry, input: unknown): GameWorld {
+    static restore(maps: MapRegistry, input: unknown, chunkPack?: WorldChunkPack): GameWorld {
         const data = copy(input) as Snapshot;
         const {contentVersion: currentVersion, previousContentVersions} = maps.r01_world;
         const savedVersion = data?.contentVersion;
@@ -160,9 +213,10 @@ export class GameWorld {
         }
         if (!data.committedBattleIds.every(id => typeof id === 'string' && id.length > 0) || new Set(data.committedBattleIds).size !== data.committedBattleIds.length) throw new Error('Invalid battle settlement IDs');
         for (const [mapId, changes] of Object.entries(data.mapChanges)) if (!maps[mapId] || !Array.isArray(changes.resolvedIds) || !changes.resolvedIds.every(id => typeof id === 'string')) throw new Error('Invalid map changes');
-        const world = new GameWorld(maps);
+        validateFieldEntities(maps, data.fieldEntityStates);
+        const world = new GameWorld(maps, undefined, chunkPack);
         for (const map of Object.values(world.maps)) {
-            for (const object of world.mapEntities.query(map.id, 'pickup')) recordCollectedPickup(data, map.id, object);
+            for (const object of world.mapEntities.definitions(map.id, 'pickup')) recordCollectedPickup(data, map.id, object);
         }
         world.ecs = World.restore<Components>(data.ecs);
         const ids = world.ecs.query('identity').map(e => world.ecs.get(e, 'identity').persistentId);
@@ -222,6 +276,7 @@ export class GameWorld {
         validateEquipmentSave(actor, vehicle, inventory, data.flags);
         const { ecs: _ecs, ...state } = data;
         world.state = {...state, contentVersion: currentVersion};
+        world.focusField();
         return world;
     }
 }

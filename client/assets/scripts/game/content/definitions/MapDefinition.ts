@@ -49,6 +49,8 @@ export interface EncounterZone extends Bounds {
 }
 export interface MapDefinition {
     id: string;
+    /** Authored streaming grid size. Only maps declared here open a chunk window. */
+    chunkSize?: number;
     sceneKey: string;
     title: string;
     parentTownId?: string;
@@ -83,26 +85,32 @@ export function contains(bounds: Bounds, p: Point): boolean {
 export function portalAt(map: MapDefinition, point: Point): Portal | undefined {
     return map.portals.find(portal => (portal.x === point.x && portal.y === point.y) || (portal.trigger && contains(portal.trigger,point)));
 }
-export function passable(map: MapDefinition, p: Point, mode: TravelMode): boolean {
+export interface LoadedCollision {
+    canOccupy(x: number, y: number, mode: TravelMode, width?: number, height?: number): 'passable' | 'blocked' | 'unloaded';
+    cell(x: number, y: number, mode: TravelMode): number | undefined;
+}
+
+export function passable(map: MapDefinition, p: Point, mode: TravelMode, collision?: LoadedCollision): boolean {
     if (!Number.isInteger(p.x) || !Number.isInteger(p.y)) return false;
     const x = p.x - (map.originX || 0), y = p.y - (map.originY || 0);
     const size = mode === 'drive' ? map.vehicleFootprint || 1 : 1;
     if (x < 0 || y < 0 || x + size > map.width || y + size > map.height) return false;
+    if (collision) return collision.canOccupy(p.x, p.y, mode, size, size) === 'passable';
     for (let dy = 0; dy < size; dy++) for (let dx = 0; dx < size; dx++) {
         if (map[mode][(y + dy) * map.width + x + dx] !== 1) return false;
     }
     return true;
 }
 export function movementBarrier(map:MapDefinition, p:Point, mode:TravelMode, flags:Readonly<Record<string,boolean>>,
-    portal:Portal|null = portalAt(map,p) || null): {kind:'entry'|'terrain';text:string} | undefined {
+    portal:Portal|null = portalAt(map,p) || null, collision?: LoadedCollision): {kind:'entry'|'terrain';text:string} | undefined {
     const size = mode === 'drive' ? map.vehicleFootprint || 1 : 1;
     const gate = map.gates?.find(g => !flags[g.requiresFlag] && p.x < g.x+g.width && p.x+size > g.x &&
         p.y < g.y+g.height && p.y+size > g.y);
     if (gate) return {kind:'entry', text:gate.text};
     if (portal && ((portal.requiresFlag && !flags[portal.requiresFlag]) || (portal.requiresMode && portal.requiresMode !== mode)))
         return {kind:'entry', text:portal.blockedText || '入口还未开放，请先完成当前目标。'};
-    if (passable(map,p,mode)) return;
-    if (mode === 'drive' && passable(map,p,'walk')) {
+    if (passable(map,p,mode,collision)) return;
+    if (mode === 'drive' && passable(map,p,'walk',collision)) {
         const index = (p.y-(map.originY || 0))*map.width+p.x-(map.originX || 0);
         const text = !map.drive[index] ? '前方只能步行。按 V 下车后可以通过。'
             : '前方空间不足，战车需要 '+size+'×'+size+' 格。请沿宽路行驶，或按 V 下车。';

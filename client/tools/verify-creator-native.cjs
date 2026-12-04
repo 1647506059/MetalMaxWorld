@@ -97,6 +97,9 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     const getBoot = () => cc.director.getScene()?.getComponentInChildren(bootstrapModule.GameBootstrap);
     await wait(() => getApp() && getBoot() && !getBoot().loading && !getApp().scenes.busy, 'initial map');
     const boot = getBoot(), fileUtils = jsb.fileUtils;
+    const pack = boot.assets.worldChunks;
+    ensure(pack?.worldId === 'r01_world' && pack.size === 32 && Object.keys(pack.chunks).length === 90,
+        'The native resource loader did not open the playable world chunk pack');
     ensure(cc.sys.isNative, 'The test must execute inside native Cocos JSB');
     const actualWritable = fileUtils.getWritablePath();
     ensure(actualWritable.replace(/\\/g, '/').toLowerCase().startsWith(expectedWritable.replace(/\\/g, '/').toLowerCase()), 'Native writable path is not isolated');
@@ -116,7 +119,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         return { file, resolvedPath };
     });
     const evidence = { native: cc.sys.isNative, writablePath: actualWritable, loadedFiles,
-        engineVersion: cc.ENGINE_VERSION || cc.VERSION, checkpoints: [], commands: {}, battleActions: [], menuChecks: [], captures: [], cannonExplosions: [], passages: [] };
+        engineVersion: cc.ENGINE_VERSION || cc.VERSION, checkpoints: [], commands: {}, battleActions: [], menuChecks: [], captures: [], cannonExplosions: [], passages: [], worldStreaming: { loaded: 0, released: 0, maxActive: 0 } };
     const capture = async name => {
         if (!captureImages) return;
         const cameras = [...new Set([...cc.director.getScene().getComponentsInChildren(cc.Camera),
@@ -241,7 +244,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     };
     const send = async command => {
         if (command.type !== 'Shop') closeField();
-        const before=snapshot(), events=[];
+        const before=snapshot(), events=[], previousChunks=getApp().currentUpdate.fieldChunkKeys;
         const off=getApp().subscribe((_,batch)=>events.push(...batch));
         try {
             if (command.type === 'Move') {
@@ -249,6 +252,15 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                 // the same application command with a full cell for an exact checkpoint.
                 const moved=getApp().send(command);
                 ensure(moved.ok,'Route command failed: '+moved.error);
+                if (moved.snapshot.map.mapId === pack.worldId) {
+                    const { fieldChunkKeys, worldTiles } = getApp().currentUpdate, p = hero().position;
+                    const center = Math.floor(p.x / pack.size) + ',' + Math.floor(p.y / pack.size);
+                    ensure(fieldChunkKeys.includes(center) && fieldChunkKeys.length <= 9 && worldTiles?.tileAt('Ground',p.x,p.y),
+                        'The native explorer must draw from its active world chunk window');
+                    evidence.worldStreaming.loaded += fieldChunkKeys.filter(key => !previousChunks.includes(key)).length;
+                    evidence.worldStreaming.released += previousChunks.filter(key => !fieldChunkKeys.includes(key)).length;
+                    evidence.worldStreaming.maxActive = Math.max(evidence.worldStreaming.maxActive, fieldChunkKeys.length);
+                }
                 if (moved.events.some(event=>event.type==='LiftTravel')) {
                     ensure(getBoot().liftUntil>Date.now(),'The lift should start its Cocos presentation');
                     await wait(()=>!getBoot().liftUntil,'lift travel');
@@ -492,6 +504,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     // Repair only the isolated test storage; gameplay remains exclusively command-driven.
     cc.sys.localStorage.setItem('mmw.cocos.v1', saved);
     mark('bad-save-preserved');
+    ensure(evidence.worldStreaming.loaded > 0 && evidence.worldStreaming.released > 0,
+        'The route must load and unload world chunks in the native game');
     evidence.finalSnapshot = snapshot(); evidence.finalScene = cc.director.getScene().name;
     return evidence;
 }

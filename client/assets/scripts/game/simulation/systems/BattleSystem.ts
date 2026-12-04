@@ -6,6 +6,7 @@ import type { Components, DomainEvent, InteractionPresentation, Snapshot } from 
 import type { BattleAction, BattleState, BattleUnit } from '../contracts/BattleContracts';
 import { requireEntity } from '../ecs/EntityQueries';
 import type { Entity, World } from '../ecs/World';
+import { updateFieldEntity } from '../FieldEntityState';
 import { Random } from '../random/Random';
 import { bountyLine, chapterSpeech, rivetjawStatus } from '../ChapterDialogue';
 import { applyChassisDamage, applySupply, driverDefense, mainGunReady, personalAttack, personalDefense, planSupply,
@@ -41,11 +42,15 @@ function note(battle: BattleState, text: string): void { battle.log.push(text); 
 
 /** Transient combatants live in the same ECS; no engine, timers or view callbacks. */
 export function startBattle(ecs: World<Components>, state: GameState, tableId: string,
-    source: 'random' | 'visible', sourceObjectId: string | null, backgroundKey: string, emit: Emit): void {
+    source: 'random' | 'visible', sourceObjectId: string | null, backgroundKey: string, emit: Emit, fieldEntityId?: string, survivors?: ReadonlyArray<Readonly<Pick<BattleUnit, 'definitionId' | 'hp'>>>): void {
     const table = encounterTables[tableId];
     if (!table?.length || state.battle) throw new Error('Invalid encounter table or overlapping battle');
-    let roll = draw(state, 'encounter') * table.reduce((sum, e) => sum + e.weight, 0);
-    const group = table.find(e => (roll -= e.weight) < 0) || table[table.length - 1];
+    let group = survivors;
+    if (!group) {
+        let roll = draw(state, 'encounter') * table.reduce((sum, e) => sum + e.weight, 0);
+        const encounter = table.find(e => (roll -= e.weight) < 0) || table[table.length - 1];
+        group = encounter.enemies.map(definitionId => ({ definitionId, hp: enemies[definitionId].hp }));
+    }
     const heroEntity = requireEntity(ecs, HERO, 'actor', 'driver');
     const driver = ecs.get(heroEntity, 'driver');
     const tankEntity = requireEntity(ecs, driver.vehicleId, 'vehicle');
@@ -54,25 +59,28 @@ export function startBattle(ecs: World<Components>, state: GameState, tableId: s
     const driving = driver.mode === 'drive';
     const id = `battle.${++state.battleSequence}`;
     state.battle = { id, mapId: state.map.mapId, source, sourceObjectId, backgroundKey,
+        ...(fieldEntityId ? { fieldEntityId } : {}),
         round: 0, phase: 'command', outcome: null, gold: 0, experience: 0, loot: [], log: [] };
     ecs.set(heroEntity, 'battleUnit', { battleId: id, unitId: HERO, side: 'party', definitionId: 'hero',
         name: driving ? `${vehicleName(vehicle)}与主角` : '主角', hp: actor.hp + (driving ? vehicle.sp : 0),
         maxHp: actor.maxHp + (driving ? vehicle.maxSp : 0), attack: personalAttack(actor),
         defense: driving ? driverDefense(vehicle) : personalDefense(actor), speed: driving ? 10 : 12, guarding: false });
     const enemiesByUnitId: Record<string, Entity> = {};
-    group.enemies.forEach((key, index) => {
+    group.forEach(({ definitionId: key, hp }, index) => {
         const definition = enemies[key];
         const unitId = `${id}.enemy.${index}`;
         enemiesByUnitId[unitId] = ecs.create({ identity: { persistentId: unitId, kind: 'enemy', templateId: key },
             battleEnemy: true,
             battleUnit: { battleId: id, unitId, side: 'enemy', definitionId: key,
-                name: definition.name, hp: definition.hp, maxHp: definition.hp,
+                name: definition.name, hp, maxHp: definition.hp,
                 attack: definition.attack, defense: definition.defense, speed: definition.speed, guarding: false } });
     });
     const checkpoint = sourceObjectId === H07_EVENT ? { actor, vehicle, inventory: ecs.get(inventoryEntity, 'inventory') } : undefined;
     ecs.set(heroEntity, 'battleCrew', { vehicleEntity: tankEntity, inventoryEntity, enemiesByUnitId, checkpoint });
     ecs.flush(); state.map.encounterDistance = 0;
-    note(state.battle, `遭遇 ${group.enemies.map(key => enemies[key].name).join('、')}`);
+    if (fieldEntityId) updateFieldEntity(state, state.map.mapId, fieldEntityId, previous =>
+        ({ ...previous, encounters: (previous.encounters ?? 0) + 1 }));
+    note(state.battle, '遭遇 ' + group.map(({ definitionId }) => enemies[definitionId].name).join('、'));
     emit('BattleStarted', { battleId: id, source, text: state.battle.log[0] });
 }
 
@@ -200,6 +208,19 @@ function settle(ecs: World<Components>, state: GameState, crew: Crew, outcome: '
     ecs.set(inv, 'inventory', inventory); ecs.flush();
     syncParty(ecs, crew);
     state.committedBattleIds.push(battle.id);
+    if (battle.fieldEntityId) {
+        const survivors = battle.source === 'random' && outcome !== 'victory'
+            ? Object.values(enemiesByUnitId).flatMap(entity => {
+                const unit = battleEnemy(ecs, battle, entity);
+                return unit && unit.hp > 0 ? [{ definitionId: unit.definitionId, hp: unit.hp }] : [];
+            }) : [];
+        updateFieldEntity(state, battle.mapId, battle.fieldEntityId, previous => {
+            const { survivors: _priorSurvivors, ...saved } = previous;
+            return { ...saved, lastOutcome: outcome,
+                ...(outcome === 'victory' ? { victories: (previous.victories ?? 0) + 1 } : {}),
+                ...(survivors.length ? { survivors } : {}) };
+        });
+    }
     emit('BattleSettled', { battleId: battle.id, outcome, gold: battle.gold, experience: battle.experience,
         text: battle.log[battle.log.length - 1] });
 }
