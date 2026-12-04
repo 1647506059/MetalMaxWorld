@@ -46,7 +46,11 @@ function readInterior(file, contentVersion) {
         const point = { x: o.x / tile, y: o.y / tile };
         const bounds = { ...point, width: o.width / tile, height: o.height / tile };
         if (o.type === 'spawn') map.spawns[o.name] = { ...point, facing: fields.facing };
-        else if (o.type === 'portal') map.portals.push({ ...point, id: o.name, ...fields });
+        else if (o.type === 'portal') {
+            const portal = { ...point, id: o.name, ...fields };
+            if (bounds.width > 1 || bounds.height > 1) portal.trigger = bounds;
+            map.portals.push(portal);
+        }
         else if (o.type === 'gate') map.gates.push({ ...bounds, ...fields });
         else if (o.type === 'concealed') map.concealedAreas.push({ ...bounds, ...fields });
         else {

@@ -6459,8 +6459,8 @@
           "type": "portal",
           "x": 1120,
           "y": 480,
-          "width": 32,
-          "height": 32,
+          "width": 64,
+          "height": 64,
           "rotation": 0,
           "visible": true,
           "properties": [

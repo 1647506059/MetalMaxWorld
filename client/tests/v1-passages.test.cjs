@@ -28,6 +28,42 @@ test('every arrival and return sits one tile from the paired physical door with 
     }
 });
 
+test('the laboratory transfer opens from both lanes and from a save parked inside the east opening', () => {
+    const lab = maps.r01_lab;
+    const atGate = (x, y, mode = 'drive', firstTank = true) => {
+        const snapshot = JSON.parse(JSON.stringify(new GameWorld(maps).snapshot()));
+        Object.assign(snapshot.flags, { R01_FALL: true, R01_BULKHEAD: true, R01_FIRST_TANK: firstTank });
+        hero(snapshot).driver.mode = mode;
+        hero(snapshot).position = { mapId: lab.id, x, y, facing: 'east' };
+        tank(snapshot).position = { ...hero(snapshot).position };
+        return GameWorld.restore(maps, snapshot);
+    };
+
+    for (const world of [atGate(34, 16, 'walk'), atGate(34, 16, 'drive', false)]) {
+        const result = world.dispatch(1, { type: 'Step', direction: 'east', distance: 0.5 });
+        assert.equal(result.snapshot.pending, null);
+        assert.ok(result.events.some(event => event.type === 'Blocked'));
+    }
+
+    for (const [x, y, direction] of [[34, 15, 'east'], [34, 16, 'east'], [36, 16, 'north']]) {
+        const world = atGate(x, y);
+        const first = world.dispatch(1, { type: 'Step', direction, distance: 0.4 });
+        assert.equal(first.ok, true);
+        assert.equal(first.snapshot.pending, null);
+        const second = world.dispatch(2, { type: 'Step', direction, distance: 0.2 });
+        const pending = second.snapshot.pending;
+        assert.equal(pending?.portalId, 'portal.r01.lab_transfer');
+        assert.deepEqual(pending.returnPoint, { ...lab.spawns.transfer_safe, mapId: lab.id });
+
+        const arrived = world.dispatch(3, { type: 'CommitTransition', transitionId: pending.id });
+        const factory = maps.r01_factory;
+        const arrival = { ...factory.spawns.from_lab, mapId: factory.id };
+        assert.equal(arrived.snapshot.map.mapId, factory.id);
+        assert.deepEqual(hero(arrived.snapshot).position, arrival);
+        assert.deepEqual(tank(arrived.snapshot).position, arrival);
+    }
+});
+
 test('leaving Rust River can route away from the entrance without running straight back into town',()=> {
     const world = maps.r01_world, start = world.spawns.from_town;
     const route = findRoute(world,start,p=>p.x===70 && p.y===42,'drive');

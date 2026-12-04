@@ -55,11 +55,13 @@ test('gates block their own tiles and entrances impose their actual mode require
 test('open floor beside the laboratory transit gate stays drivable up to actual walls', () => {
     const lab = maps.r01_lab;
     const cells = projectFieldCollision(lab,{R01_FALL:true,R01_FIRST_TANK:true},{x:31,y:11},7*TILE,9*TILE);
-    for (const [x,y] of [[35,12],[35,13],[34,14],[35,14],[36,14],[36,15],[36,16],[32,17],[33,17],[34,17],[35,17]]) {
+    for (const [x,y] of [[35,12],[35,13],[34,14],[35,14],[36,14],[32,17],[33,17],[34,17],[35,17]]) {
         assert.equal(cellAt(cells,x,y).kind,'both',`open transit floor ${x},${y}`);
     }
-    for (const [x,y] of [[36,12],[37,14],[36,17]]) assert.equal(cellAt(cells,x,y).kind,'blocked');
-    assert.equal(cellAt(cells,35,15).kind,'drive','the transfer entrance still requires a vehicle');
+    for (const [x,y] of [[36,12],[37,14],[37,15],[37,16],[36,17]]) assert.equal(cellAt(cells,x,y).kind,'blocked');
+    for (const y of [15,16]) for (const x of [35,36]) {
+        assert.equal(cellAt(cells,x,y).kind,'drive',`vehicle-only transfer entrance ${x},${y}`);
+    }
 });
 
 test('the overlay clips fractional view edges and does not disclose concealed areas', () => {

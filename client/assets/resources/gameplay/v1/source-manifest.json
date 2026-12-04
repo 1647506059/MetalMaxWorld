@@ -14,7 +14,7 @@
   "interiors": [
     {
       "source": "client/assets/maps/r01_interiors/Laboratory.tmj",
-      "sha256": "109afba60ed815201845f1fc83f2d5e517220ca44b9cac4587692ea56ce045d6"
+      "sha256": "87d07bea6c1aa9e7c45de61de27e39fb800b6c26fb2d63e1c938c1cc6f244d0d"
     },
     {
       "source": "client/assets/maps/r01_interiors/AssemblyFloor.tmj",
