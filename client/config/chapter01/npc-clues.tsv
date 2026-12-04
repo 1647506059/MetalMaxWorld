@@ -1,0 +1,10 @@
+﻿id	title	summary	targetId	visibility
+clue.r01.father_search	回收工带来父亲的消息	你已失联数日，父亲找过旧路的回收点，目前在锈河镇西南的修理铺等消息。	r01_town_room_father	father-news
+clue.r01.rivetjaw.route	铆牙通缉与路线	出锈河镇沿大路向西，在拐角向北。接上通旧桥的横路后向东，走北岔进回收场支路。过了围栏缺口，往东北找。	landmark.r01.scrapyard	bounty-notice
+clue.r01.rivetjaw.location	铆牙的活动范围	铆牙在锈河镇北侧的回收场活动。	landmark.r01.scrapyard	heard
+clue.r01.rivetjaw.identity	铆牙是什么	铆牙是带夹爪的履带拆解机，和回收场的普通怪物可以区分。	visible.r01.scrap_guard	heard
+clue.r01.rivetjaw.fence_gap	回收场围栏缺口	从回收场围栏南边的缺口进入。	landmark.r01.scrapyard	heard
+clue.r01.rivetjaw.tracks	顺履带印追查	从围栏缺口顺最宽的履带印往东北走。	landmark.r01.scrapyard	heard
+clue.r01.rivetjaw.claw	留意张开的夹爪	铆牙先张开夹爪，下一回合重击。看到它张爪就准备防御。	visible.r01.scrap_guard	heard
+clue.r01.rivetjaw.preparation	出击前检查车辆	保持足够的装甲和主炮弹，带上装甲补给。	visible.r01.scrap_guard	heard
+clue.r01.rivetjaw.collection	到公会领取赏金	回锈河镇东北的猎人公会领赏	r01_town_room_guild	heard

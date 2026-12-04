@@ -2,6 +2,7 @@ import { AudioClip, JsonAsset, resources, Texture2D } from 'cc';
 import type { V1Content } from '../../content/definitions/V1Content';
 import type { TrackMotion } from '../../presentation/shared/TankTrackMotion';
 import type { BattleVisualData, BattleTankArt } from '../../presentation/shared/BattleScene';
+import { fieldSign } from '../../presentation/shared/FieldArt';
 export interface FrameRect { x: number; y: number; w: number; h: number }
 export interface AnimationData {
     meta?: BattleTankArt & { trackMotion?: TrackMotion; mapAnimationMode?: string };
@@ -36,6 +37,12 @@ export async function loadV1Resources(): Promise<V1Resources> {
             .map(name => ({name,path:'gameplay/v1/'+name}));
         for (const role of ['merchant','guard','assistant']) for (const frame of [0,1])
             texturePaths.push({name:role+frame,path:'characters/animation_delivery_v02/'+role+'/frames/native/down.idle.'+frame});
+        const signImages = new Set<string>();
+        for (const map of Object.values(content.maps)) for (const object of map.objects) {
+            const { imageKey } = fieldSign(map, object);
+            if (imageKey) signImages.add(imageKey);
+        }
+        for (const name of signImages) texturePaths.push({name,path:'gameplay/interaction/'+name});
         for (const {name,path} of texturePaths) {
             const texture = await new Promise<Texture2D>((resolve, reject) => resources.load(path+'/texture', Texture2D,
                 (error, value) => error ? reject(error) : resolve(value)));

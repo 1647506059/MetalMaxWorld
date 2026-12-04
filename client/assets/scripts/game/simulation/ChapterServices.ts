@@ -1,26 +1,27 @@
 import { passable } from '../content/definitions/MapDefinition';
 import type { MapDefinition } from '../content/definitions/MapDefinition';
+import { chapterItems, chapterShopRows, chapterSupplies, chapterSupply, defaultPersonalEquipment, supplyEffectText } from '../content/definitions/ChapterItems';
+import type { ShopRow } from '../content/definitions/ChapterItems';
 import type { ChapterCommand, Components, EquipmentSlot, Position, Snapshot } from './contracts/Contracts';
 import { HERO, INVENTORY, TANK } from './contracts/Contracts';
 import { copy } from './ecs/World';
 import type { ReadonlyData } from './ecs/World';
-import { MERCHANT_CATALOG } from './MerchantTrade';
-import { chapterItems, driverDefense, mainGunReady, nearVehicle, personalAttack, personalDefense, recovered20mm,
-    recovered20mmInstance, tankAmmoCapacity, tankDriveReady, vehicleLoad, vehicleName } from './systems/VehicleSystem';
+import { applySupply, chassisEquipment, driverDefense, mainGunReady, nearVehicle, personalAttack, personalDefense, planSupply,
+    recovered20mm, recovered20mmInstance, tankDriveReady, vehicleAmmoCapacity, vehicleLoad, vehicleName } from './systems/VehicleSystem';
 
-const SHOP = { person: 'facility.r01.equipment', vehicle: 'facility.r01.vehicle', tools: 'facility.r01.tools',
-    father: 'facility.r01.father', camp: 'npc.r01.merchant.shazhou' };
+const SHOP = { father: 'facility.r01.father', camp: 'npc.r01.merchant.shazhou' };
 const BAG_LIMIT = 20;
 const humanSlots: EquipmentSlot[] = ['weapon', 'armor'];
-const slotNames: Record<EquipmentSlot, string> = {
-    weapon: '人用武器', armor: '防具', mainGun: '主炮', secondaryGun: '副炮', special: '特殊武器', engine: '发动机', control: 'C装置',
+const slotNames: Record<EquipmentSlot | 'chassis', string> = {
+    weapon: '人用武器', armor: '防具', mainGun: '主炮', secondaryGun: '副炮', special: '特殊武器', engine: '发动机', control: 'C装置', chassis: '底盘',
 };
+const upgradeLimit = Math.max(0, ...chapterShopRows.filter(row => row.operation === 'upgrade').map(row => row.limit!));
 export interface ServiceParty {
     actor: Components['actor']; vehicle: Components['vehicle']; inventory: Components['inventory'];
     hero: Position; tank: Position; driver: Components['driver']; flags: Record<string, boolean>; sequence: number;
 }
 export interface ChapterAction { label: string; detail: string; command: ChapterCommand; enabled: boolean; }
-interface Offer { id: string; label: string; detail: string; price: number; item?: string; campProduct?: string; }
+interface Offer { id: string; label: string; detail: string; price: number; item?: string; amount?: number; row?: Readonly<ShopRow>; }
 export type ServiceResult = { ok: true; party: ServiceParty; text: string; equip20mm: boolean } | { ok: false; error: string };
 const fail = (error: string): ServiceResult => ({ ok: false, error });
 function partyFromSnapshot(snapshot: ReadonlyData<Snapshot>): ServiceParty {
@@ -37,56 +38,75 @@ function describeItem(id: string): string {
     if (!item) return id;
     if (item.slot) {
         const parts = [slotNames[item.slot]];
-        if (item.attack) parts.push('单体攻击 ' + item.attack);
-        if (item.defense) parts.push((item.slot === 'armor' ? '防御 ' : '防御 +') + item.defense);
-        if (item.capacity) parts.push('承载 ' + item.capacity + 'kg');
-        if (item.kg) parts.push(item.kg + 'kg');
+        if (item.attack !== undefined) parts.push('单体攻击 ' + item.attack);
+        if (item.defense !== undefined) parts.push((item.slot === 'armor' ? '防御 ' : '防御 +') + item.defense);
+        if (item.capacity !== undefined) parts.push('承载 ' + item.capacity + 'kg');
+        if (item.kg !== undefined && item.kg > 0) parts.push(item.kg + 'kg');
         return parts.join(' · ');
     }
-    if (id === 'item.heal') return '主角恢复至多40 HP';
-    if (id === 'item.repair') return '补充至多35 SP，需在车旁使用';
-    if (id === 'item.shells') return '补充至多4发主炮弹，需在车旁使用';
+    const supply = chapterSupply(id);
+    if (supply) {
+        const condition = supply.exploration === 'nearVehicle' ? '，需在车旁使用' : supply.exploration === 'driving' ? '，需乘车使用' : '';
+        return supplyEffectText(supply) + condition;
+    }
     return item.name;
 }
 function shopOffers(id: string, p: ServiceParty): Offer[] {
-    const buy = (item: string, price: number): Offer => ({
-        id: 'buy:' + item, label: chapterItems[item].name, detail: describeItem(item), price, item,
-    });
     const offers: Offer[] = [];
-    if (id === SHOP.tools) offers.push(buy('item.heal', 20), buy('item.repair', 40), buy('item.shells', 24));
-    if (id === SHOP.person) offers.push(buy('item.r01.carbine', 70), buy('item.r01.vest', 50));
-    if (id === SHOP.vehicle) {
-        const armor = Math.max(0, Math.min(20, p.vehicle.maxSp - p.vehicle.sp));
-        const shells = Math.max(0, Math.min(4, tankAmmoCapacity - p.vehicle.ammo));
-        offers.push({ id: 'armor', label: '补装甲 +' + armor + ' SP', detail: '每片1G，每次最多补20片', price: armor },
-            { id: 'ammo', label: '装填主炮 +' + shells + '发', detail: '每发4G，每次最多4发', price: shells * 4 },
-            { id: 'upgrade', label: '强化底盘', detail: '每级防御+2、装甲设计上限+15、车重+50kg，最多两级', price: 100 + (p.vehicle.armorUpgrade || 0) * 60 },
-            buy('item.r01.long_cannon', 220), buy('part.r01.cargo_engine', 180), buy('item.shells', 24));
-    }
-    if (id === SHOP.vehicle || id === SHOP.father) offers.push(
-        { id: 'repair', label: '维修主炮与发动机', detail: '维修车损，保留装甲与弹药。家中免工费。', price: id === SHOP.father ? 0 : Math.ceil((p.vehicle.wear || 0) / 2) },
-    );
-    if (id === SHOP.father) offers.push({ id: 'tow', label: '拖车回修理铺', detail: '从停车地点拖回，修复后可以再次出发', price: 0 });
-    if (id === SHOP.camp) for (const product of MERCHANT_CATALOG) {
-        const item = product.id === 'item.r01.emergency_pack' ? 'item.heal' : product.id === 'item.r01.repair_pack' ? 'item.repair' : product.id;
-        const left = product.stock - (p.inventory.campPurchases?.[product.id] || 0);
-        offers.push({ ...buy(item, product.price), id: 'camp:' + product.id, campProduct: product.id,
-            detail: describeItem(item) + ' · 余' + left + '件' + (product.unlockFlag && !p.flags[product.unlockFlag] ? ' · 报平安后到货' : '') });
-    }
-    if (id === SHOP.tools || id === SHOP.person || id === SHOP.vehicle || id === SHOP.camp) {
-        for (const itemId of new Set(p.inventory.items.map(i => i.templateId))) {
-            const item = chapterItems[itemId];
-            if (!item?.sell) continue;
-            const allowed = id === SHOP.camp || (id === SHOP.person ? !!item.slot && humanSlots.includes(item.slot)
-                : id === SHOP.vehicle ? !!item.slot && !humanSlots.includes(item.slot) : !item.slot);
-            if (allowed) offers.push({ id: 'sell:' + itemId, label: '出售' + item.name, detail: '从背包出售一件', price: -item.sell, item: itemId });
+    for (const row of chapterShopRows) {
+        if (row.shopId !== id) continue;
+        const offer: Offer = { id: row.offerId, label: row.label || '', detail: row.detail || '', price: row.price || 0, row };
+        switch (row.operation) {
+            case 'buy': {
+                const item = chapterItems[row.itemId!];
+                offer.item = item.id;
+                offer.label ||= item.name;
+                offer.detail ||= describeItem(item.id);
+                if (row.stockKey) {
+                    const left = Math.max(0, row.stock! - (p.inventory.campPurchases?.[row.stockKey] || 0));
+                    offer.detail += ' · 余' + left + '件';
+                }
+                if (row.unlockFlag && !p.flags[row.unlockFlag]) offer.detail += row.unlockFlag === 'R01_HOME' ? ' · 报平安后到货' : ' · 满足条件后到货';
+                break;
+            }
+            case 'sell': {
+                const kinds = row.sellKinds!.split('|');
+                for (const itemId of new Set(p.inventory.items.map(item => item.templateId))) {
+                    const item = chapterItems[itemId];
+                    if (item?.sell && kinds.includes(item.kind)) offers.push({
+                        id: 'sell:' + itemId, label: '出售' + item.name, detail: '从背包出售一件', price: -item.sell, item: itemId,
+                    });
+                }
+                continue;
+            }
+            case 'armor':
+            case 'ammo': {
+                const armor = row.operation === 'armor';
+                const missing = armor ? p.vehicle.maxSp - p.vehicle.sp : vehicleAmmoCapacity(p.vehicle) - p.vehicle.ammo;
+                offer.amount = Math.max(0, Math.min(row.limit!, missing));
+                offer.label += ' +' + offer.amount + (armor ? ' SP' : '发');
+                offer.detail ||= (armor ? '每片' : '每发') + row.price + 'G，每次最多' + row.limit + (armor ? '片' : '发');
+                offer.price *= offer.amount;
+                break;
+            }
+            case 'upgrade': {
+                const chassis = chassisEquipment(p.vehicle);
+                offer.detail ||= '每级防御+' + chassis.upgradeDefense + '、装甲设计上限+' + chassis.upgradeArmorSp +
+                    '、车重+' + chassis.upgradeWeightKg + 'kg，最多' + row.limit + '级';
+                offer.price += (p.vehicle.armorUpgrade || 0) * row.priceStep!;
+                break;
+            }
+            case 'repair':
+                if (row.wearPerUnit) offer.price *= Math.ceil((p.vehicle.wear || 0) / row.wearPerUnit);
+                break;
         }
+        offers.push(offer);
     }
     return offers;
 }
 function atVehicle(p: ServiceParty, map: MapDefinition): boolean {
     return (!p.flags.R01_WAKE || !!p.flags.R01_FIRST_TANK) &&
-        (p.driver.mode === 'drive' || nearVehicle(p.hero, p.tank, map.vehicleFootprint || 1));
+        (p.driver.mode === 'drive' || nearVehicle(p.hero, p.tank, map.vehicleFootprint));
 }
 function reachShop(p: ServiceParty, map: MapDefinition, id: string): boolean {
     const object = map.objects.find(o => o.id === id);
@@ -94,9 +114,10 @@ function reachShop(p: ServiceParty, map: MapDefinition, id: string): boolean {
         p.hero.y >= object.y - 1 && p.hero.y <= object.y + object.height;
 }
 function equip(p: ServiceParty, map: MapDefinition, slot: EquipmentSlot, item: ServiceParty['inventory']['items'][number] | null): string | undefined {
-    if (!(slot in slotNames)) return '没有这个装备槽。';
+    if (!Object.prototype.hasOwnProperty.call(slotNames, slot) || (slot as string) === 'chassis') return '没有这个装备槽。';
     if (!humanSlots.includes(slot) && !atVehicle(p, map)) return '请在战车旁更换部件。';
     if (!item && !['weapon', 'armor', 'secondaryGun', 'special'].includes(slot)) return '此部件只能替换。';
+    if (item && chapterItems[item.templateId]?.defaultEquipment) return '此装备是角色的基础配置。';
     const old = mountedItem(p, slot);
     if (!item && !old) return '这个槽位为空。';
     if (item && old === item.templateId) return '已经装备同型部件。';
@@ -113,6 +134,7 @@ function equip(p: ServiceParty, map: MapDefinition, slot: EquipmentSlot, item: S
         else p.vehicle[slot] = item?.templateId || null;
         const load = vehicleLoad(p.vehicle);
         if (load.kg > load.capacity || p.vehicle.sp > load.armorLimit) return '超出发动机承载。可改装增载发动机后再换装。';
+        if (slot === 'mainGun' && p.vehicle.ammo > vehicleAmmoCapacity(p.vehicle)) return '现有炮弹超过新主炮的弹仓容量。';
         p.vehicle.maxSp = load.armorLimit;
     }
     if (item) ids[slot] = item.instanceId;
@@ -140,34 +162,34 @@ export function prepareChapterAction(current: ServiceParty, map: MapDefinition, 
             : cmd.action === 'install20mm' ? bag.items.find(i => i.templateId === recovered20mm) : undefined;
         const slot = cmd.action === 'unequip' ? cmd.slot : cmd.action === 'remove20mm' ? 'secondaryGun' : chapterItems[item?.templateId || '']?.slot;
         if (installing && !item) return fail('背包中没有这件装备。');
-        if (!slot || !Object.prototype.hasOwnProperty.call(slotNames, slot)) return fail('没有可用的装备槽。');
+        if (!slot || slot === 'chassis' || !Object.prototype.hasOwnProperty.call(slotNames, slot)) return fail('没有可用的装备槽。');
         if (cmd.action === 'remove20mm' && p.vehicle.secondaryGun !== recovered20mm) return fail('副炮槽未安装20mm机关炮。');
         const error = equip(p, map, slot, item || null);
         return error ? fail(error) : done(installing ? '已装备' + chapterItems[item!.templateId].name + '。' : '已卸下' + slotNames[slot] + '，放回背包。');
     }
     if (cmd.type === 'UseSupply') {
-        if (!['heal', 'repair', 'shells'].includes(cmd.itemId)) return fail('没有这种道具。');
-        if (cmd.itemId !== 'heal' && !atVehicle(p, map)) return fail('请到自己的战车旁使用。');
-        const id = 'item.' + cmd.itemId, index = bag.items.findIndex(item => item.templateId === id);
-        if (index < 0) return fail('背包中没有' + chapterItems[id].name + '。');
-        let restored: number;
-        if (cmd.itemId === 'heal') { restored = Math.min(40, p.actor.maxHp - p.actor.hp); p.actor.hp += restored; }
-        else if (cmd.itemId === 'repair') { restored = Math.min(35, p.vehicle.maxSp - p.vehicle.sp); p.vehicle.sp += restored; }
-        else { restored = Math.min(4, tankAmmoCapacity - p.vehicle.ammo); p.vehicle.ammo += restored; }
-        if (restored <= 0) return fail('已经补满。');
+        const supply = chapterSupply(cmd.itemId);
+        if (!supply?.exploration) return fail('没有这种道具。');
+        const plan = planSupply(supply, 'exploration', p.actor, p.vehicle, { driving: p.driver.mode === 'drive', atVehicle: atVehicle(p, map) });
+        if (plan.error === 'vehicle') return fail(supply.exploration === 'driving' ? '请在车内使用。' : '请到自己的战车旁使用。');
+        const index = bag.items.findIndex(item => item.templateId === supply.id);
+        if (index < 0) return fail('背包中没有' + supply.name + '。');
+        if (plan.error) return fail('已经补满。');
+        applySupply(supply, plan.amount, p.actor, p.vehicle);
         bag.items.splice(index, 1);
-        return done('使用' + chapterItems[id].name + '，补充' + restored + (cmd.itemId === 'heal' ? ' HP。' : cmd.itemId === 'repair' ? ' SP。' : '发主炮弹。'));
+        return done('使用' + supply.name + '，' + supplyEffectText(supply, plan.amount) + '。');
     }
     if (cmd.type !== 'Shop' || !reachShop(p, map, cmd.objectId)) return fail('请靠近对应的店员。');
     if (cmd.objectId === SHOP.camp && p.driver.mode !== 'walk') return fail('请下车进入商队营地。');
     const offer = shopOffers(cmd.objectId, p).find(o => o.id === cmd.offerId);
     if (!offer) return fail('此处没有这项服务。');
-    if (offer.campProduct) {
-        const product = MERCHANT_CATALOG.find(v => v.id === offer.campProduct)!;
-        if (product.unlockFlag && !p.flags[product.unlockFlag]) return fail('先回锈河镇报平安。');
-        const sold = bag.campPurchases?.[product.id] || 0;
-        if (sold >= product.stock) return fail('这趟商队已经售罄。');
-        bag.campPurchases = { ...bag.campPurchases, [product.id]: sold + 1 };
+    const row = offer.row;
+    if (row?.unlockFlag && !p.flags[row.unlockFlag])
+        return fail(row.unlockFlag === 'R01_HOME' ? '先回锈河镇报平安。' : '还未满足解锁条件。');
+    if (row?.stockKey) {
+        const sold = bag.campPurchases?.[row.stockKey] || 0;
+        if (sold >= row.stock!) return fail('这趟商队已经售罄。');
+        bag.campPurchases = { ...bag.campPurchases, [row.stockKey]: sold + 1 };
     }
     if (bag.money < offer.price) return fail('持有金钱不足。');
     if (!Number.isSafeInteger(bag.money - offer.price)) return fail('金钱数额超出可用范围。');
@@ -183,7 +205,7 @@ export function prepareChapterAction(current: ServiceParty, map: MapDefinition, 
     } else {
         if (p.flags.R01_WAKE && !p.flags.R01_FIRST_TANK) return fail('尚未取得战车。');
         if (cmd.objectId === SHOP.father && !p.flags.R01_HOME) return fail('先向父亲报平安。');
-        if (offer.id === 'tow') {
+        if (row?.operation === 'tow') {
             if (p.driver.mode === 'drive' || atVehicle(p, map)) return fail('战车已经在这里。');
             const garage = map.spawns.garage || map.spawns.gate_safe;
             if (!garage || !passable(map, garage, 'drive')) return fail('没有可用的车位。');
@@ -191,19 +213,19 @@ export function prepareChapterAction(current: ServiceParty, map: MapDefinition, 
             p.tank = { ...garage, mapId: map.id };
         } else {
             if (p.tank.mapId !== map.id) return fail('先把战车开进镇，或去父亲修理铺拖车。');
-            if (offer.id === 'armor') {
+            if (row?.operation === 'armor') {
                 if (p.vehicle.sp >= p.vehicle.maxSp) return fail('装甲已满。');
-                p.vehicle.sp += offer.price;
-            } else if (offer.id === 'ammo') {
-                if (p.vehicle.ammo >= tankAmmoCapacity) return fail('弹仓已满。');
-                p.vehicle.ammo += offer.price / 4;
-            } else if (offer.id === 'upgrade') {
-                if ((p.vehicle.armorUpgrade || 0) >= 2) return fail('本地底盘强化已达上限。');
+                p.vehicle.sp += offer.amount!;
+            } else if (row?.operation === 'ammo') {
+                if (p.vehicle.ammo >= vehicleAmmoCapacity(p.vehicle)) return fail('弹仓已满。');
+                p.vehicle.ammo += offer.amount!;
+            } else if (row?.operation === 'upgrade') {
+                if ((p.vehicle.armorUpgrade || 0) >= row.limit!) return fail('本地底盘强化已达上限。');
                 p.vehicle.armorUpgrade = (p.vehicle.armorUpgrade || 0) + 1;
                 const load = vehicleLoad(p.vehicle);
                 if (load.kg > load.capacity || load.armorLimit < p.vehicle.sp) return fail('强化后超载，请先更换发动机。');
                 p.vehicle.maxSp = load.armorLimit;
-            } else if (offer.id === 'repair') {
+            } else if (row?.operation === 'repair') {
                 if (!p.vehicle.wear) return fail('部件状态良好。');
                 p.vehicle.wear = 0;
             }
@@ -222,13 +244,13 @@ export function chapterActions(snapshot: ReadonlyData<Snapshot>, map: MapDefinit
     if (objectId) return shopOffers(objectId, p).map(o => action(o.label + ' ' + Math.abs(o.price) + 'G', o.detail,
         { type: 'Shop', objectId, offerId: o.id }));
     const actions: ChapterAction[] = [];
-    for (const itemId of ['heal', 'repair', 'shells'] as const) {
-        const key = 'item.' + itemId, count = p.inventory.items.filter(i => i.templateId === key).length;
-        actions.push(action(chapterItems[key].name + ' ×' + count, describeItem(key), { type: 'UseSupply', itemId }));
+    for (const supply of chapterSupplies('exploration')) {
+        const count = p.inventory.items.filter(i => i.templateId === supply.id).length;
+        actions.push(action(supply.name + ' ×' + count, describeItem(supply.id), { type: 'UseSupply', itemId: supply.useId }));
     }
     for (const id of new Set(p.inventory.items.map(i => i.templateId))) {
         const slot = chapterItems[id]?.slot;
-        if (!slot) continue;
+        if (!slot || slot === 'chassis' || chapterItems[id].defaultEquipment) continue;
         const item = p.inventory.items.find(i => i.templateId === id)!;
         const old = mountedItem(p, slot), oldName = chapterItems[old || '']?.name || '空';
         actions.push(action('装备' + chapterItems[id].name, '当前' + oldName + ' → ' + describeItem(id),
@@ -243,11 +265,11 @@ export function chapterActions(snapshot: ReadonlyData<Snapshot>, map: MapDefinit
 export function equipmentSummary(snapshot: ReadonlyData<Snapshot>): string {
     const p = partyFromSnapshot(snapshot), v = p.vehicle, load = vehicleLoad(v);
     const name = (id?: string | null, empty = '空') => chapterItems[id || '']?.name || empty;
-    const hero = '主角 Lv.' + p.actor.level + '　' + name(p.actor.weapon, '随身短铳') + ' / ' + name(p.actor.armor, '工作服') +
+    const hero = '主角 Lv.' + p.actor.level + '　' + name(p.actor.weapon, defaultPersonalEquipment.weapon.name) + ' / ' + name(p.actor.armor, defaultPersonalEquipment.armor.name) +
         '　攻' + personalAttack(p.actor) + ' 防' + personalDefense(p.actor);
     if (p.flags.R01_WAKE && !p.flags.R01_FIRST_TANK) return hero + '\n尚未取得战车';
     const state = !tankDriveReady(v) ? '发动机停转' : !mainGunReady(v) ? '主炮损坏' : v.wear ? '部件磨损' : '完好';
-    return hero + '\n' + vehicleName(v) + '　' + state + '　SP ' + v.sp + '/' + v.maxSp + '　弹 ' + v.ammo + '/' + tankAmmoCapacity +
+    return hero + '\n' + vehicleName(v) + '　' + state + '　SP ' + v.sp + '/' + v.maxSp + '　弹 ' + v.ammo + '/' + vehicleAmmoCapacity(v) +
         '　防' + driverDefense(v) + '\n' + name(v.mainGun) + ' / 副炮 ' + name(v.secondaryGun) + ' / S-E ' + name(v.special) +
         '\n' + name(v.engine) + ' / ' + name(v.control) + '　载重 ' + load.kg + '/' + load.capacity + 'kg　底盘 +' + (v.armorUpgrade || 0);
 }
@@ -259,11 +281,19 @@ export function validateEquipmentSave(actor: Components['actor'], vehicle: Compo
     if (vehicle.name !== undefined && (typeof vehicle.name !== 'string' || !vehicle.name.trim() || vehicle.name !== vehicle.name.trim() ||
         Array.from(vehicle.name).length > 8 || /[\u0000-\u001f\u007f]/.test(vehicle.name))) throw new Error('Invalid vehicle name');
     if (vehicle.wear !== undefined && !within(vehicle.wear, 0, 40)) throw new Error('Invalid vehicle wear');
-    if (vehicle.armorUpgrade !== undefined && !within(vehicle.armorUpgrade, 0, 2)) throw new Error('Invalid chassis upgrade');
+    if (vehicle.armorUpgrade !== undefined && !within(vehicle.armorUpgrade, 0, upgradeLimit)) throw new Error('Invalid chassis upgrade');
     for (const slot of ['weapon', 'armor'] as const) {
         const id = actor[slot];
-        if (id !== undefined && id !== null && chapterItems[id]?.slot !== slot) throw new Error('Invalid personal equipment');
+        if (id !== undefined && id !== null && (chapterItems[id]?.slot !== slot || chapterItems[id].defaultEquipment))
+            throw new Error('Invalid personal equipment');
     }
+    for (const slot of ['chassis', 'engine', 'control', 'mainGun', 'secondaryGun', 'special'] as const) {
+        const id = vehicle[slot];
+        if (id !== null && chapterItems[id]?.slot !== slot) throw new Error('Invalid vehicle equipment');
+    }
+    if (vehicle.ammo > vehicleAmmoCapacity(vehicle)) throw new Error('Invalid main cannon ammunition');
+    if (bag.items.some(item => !chapterItems[item.templateId] || chapterItems[item.templateId].defaultEquipment))
+        throw new Error('Invalid inventory item template');
     if (bag.equippedIds !== undefined) {
         if (!bag.equippedIds || typeof bag.equippedIds !== 'object' || Array.isArray(bag.equippedIds)) throw new Error('Invalid equipped instances');
         const ids = new Set(bag.items.map(i => i.instanceId));
@@ -284,8 +314,8 @@ export function validateEquipmentSave(actor: Components['actor'], vehicle: Compo
     if (bag.campPurchases !== undefined) {
         if (!bag.campPurchases || typeof bag.campPurchases !== 'object' || Array.isArray(bag.campPurchases)) throw new Error('Invalid camp stock');
         for (const [key, count] of Object.entries(bag.campPurchases)) {
-            const product = MERCHANT_CATALOG.find(i => i.id === key);
-            if (!product || !within(count, 0, product.stock)) throw new Error('Invalid camp stock');
+            const product = chapterShopRows.find(row => row.stockKey === key);
+            if (!product || !within(count, 0, product.stock!)) throw new Error('Invalid camp stock');
         }
     }
 }

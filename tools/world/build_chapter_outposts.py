@@ -1,4 +1,4 @@
-"""Compose the chapter-one field icons from the native overworld tiles."""
+"""Compose the chapter-one field icons from the existing FC pixel data."""
 
 from __future__ import annotations
 
@@ -8,13 +8,14 @@ import hashlib
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD = ROOT / 'client/assets/maps/world_r01_streamed'
 TOWN = ROOT / 'client/assets/maps/r01_fc/wasteland_r01_field.png'
 ATLAS = ROOT / 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png'
 PATCH = ROOT / 'client/tools/chapter-outpost-tiles.json'
+ORIGINAL_PIXELS = ROOT / 'art/world_r01_streamed/references/metal-max-pixels.json'
 FIRST_GID = 2049
 NATIVE = 16
 STRIDE = 34
@@ -67,10 +68,24 @@ class TileKit:
         self.count = world_tiles['tilecount']
         self.ids = {tile['type']: FIRST_GID + tile['id'] for tile in world_tiles['tiles']}
         self.added = []
+        self.source = read_json(ORIGINAL_PIXELS)
+        self.originals = {}
 
     def add(self, name, tile):
         self.ids[name] = FIRST_GID + self.count + len(self.added)
         self.added.append(pad_cell(tile))
+
+    def original(self, tile_id):
+        """Append the supplied FC tile once, with its original pixels and palette."""
+        if tile_id not in self.originals:
+            tile = Image.new('RGBA', (NATIVE, NATIVE))
+            colors = self.source['palette']
+            tile.putdata([((colors[index] >> 16) & 255, (colors[index] >> 8) & 255,
+                           colors[index] & 255, 255) for index in self.source['tiles'][tile_id]])
+            name = f'original_{tile_id}'
+            self.add(name, tile)
+            self.originals[tile_id] = self.ids[name]
+        return self.originals[tile_id]
 
     def add_native_fragments(self):
         sand = (254, 209, 142, 255)
@@ -131,6 +146,12 @@ class Site:
         for x, y in cells:
             self.place(x, y, self.cell(x, y)[2])
 
+    def replace_stamp(self, x, y, gid, solid):
+        walk, _, original = self.cell(x, y)
+        if not original or walk != int(not solid):
+            raise ValueError(f'{self.source["id"]}: gate stamp does not match its collision at ({x},{y})')
+        self.tiles[x, y] = (gid, True)
+
     def rectangle(self, x, y, width, height):
         self.retain(*((x + dx, y + dy) for dy in range(height) for dx in range(width)))
 
@@ -175,6 +196,27 @@ STATION_ICONS = {
     ),
 }
 
+# Each town's four solid silhouette cells have their own FC components.
+# The open southern row remains the entrance for every existing caravan lane.
+TOWN_GATES = {
+    'landmark.r01.town': ((1, -2), (1627, 245, 1658, 443), 166),
+    'landmark.r01.expansion.town_118_-53': ((0, 0), (110, 566, 611, 27), None),
+    'landmark.r01.expansion.town_172_110': ((0, 0), (392, 239, 261, 174), 180),
+}
+
+
+def town_gate(site):
+    (left, top), silhouette, paving = TOWN_GATES[site.source['id']]
+    solid_tiles = dict(zip(((1, 0), (0, 1), (1, 1), (3, 1)), silhouette))
+    for y in range(3):
+        for x in range(4):
+            tile_id = solid_tiles.get((x, y))
+            solid = tile_id is not None
+            if not solid and y == 2:
+                tile_id = paving
+            gid = 0 if tile_id is None else site.kit.original(tile_id)
+            site.replace_stamp(left + x, top + y, gid, solid)
+
 
 def scrapyard(site):
     # The roadside object is a clue. These are the five actual wreck cells inside the fence.
@@ -203,30 +245,13 @@ def lumberyard(site):
 
 
 def factory_entrance(site):
-    # Keep the loading door in the facade and meet the yard at ground level.
-    ink, shade, stone = '#000000', '#585858', '#a1a1a1'
-    door_gid = site.cell(2, 1)[2]
-    door = native_cell(site.kit.world, door_gid - FIRST_GID)
-    frame = ImageDraw.Draw(door)
-    frame.rectangle((3, 9, 11, 14), fill=ink)
-    frame.line((3, 9, 11, 9), fill=stone)
-    frame.line((3, 10, 3, 14), fill=shade)
-    frame.line((11, 10, 11, 14), fill=shade)
-    frame.line((3, 15, 11, 15), fill='#99917c')
-    site.kit.add('factory_loading_door', door)
-    site.tile(2, 1, 'factory_loading_door')
-
-    # A thin strip of level paving ties the doorway to the middle of the return lane.
-    landing = Image.new('RGBA', (2 * NATIVE, NATIVE))
-    paving = ImageDraw.Draw(landing)
-    paving.rectangle((2, 0, 26, 5), fill='#99917c')
-    paving.line((15, 0, 15, 5), fill='#817a68')
-    paving.line((7, 4, 8, 4), fill='#817a68')
-    paving.line((21, 2, 22, 2), fill='#817a68')
-    for col in range(2):
-        name = f'factory_landing_{col}'
-        site.kit.add(name, landing.crop((col * NATIVE, 0, (col + 1) * NATIVE, NATIVE)))
-        site.tile(2 + col, 2, name, structure=False)
+    # Direct FC industrial panels and a stock metal apron across the return lanes.
+    for x, y, tile_id in [(1, 0, 1626), (2, 0, 1627), (1, 1, 1647), (2, 1, 1658)]:
+        site.place(x, y, site.kit.original(tile_id))
+    for x in (2, 3, 4):
+        if not site.cell(x, 2)[1]:
+            raise ValueError('Factory apron crossed a blocked return lane')
+        site.place(x, 2, site.kit.original(230), structure=False)
 
 
 def compose(site):
@@ -234,6 +259,8 @@ def compose(site):
     name = source.get('visualTemplate', source['id'].split('.')[-1])
     if source['id'] == 'landmark.r01.factory':
         factory_entrance(site)
+    elif source['id'] in TOWN_GATES:
+        town_gate(site)
     elif name in STATION_ICONS:
         for x, y, tile in STATION_ICONS[name]:
             site.tile(x, y, tile)
@@ -277,6 +304,7 @@ def build():
         if (source['kind'] in ('waystation', 'lumberyard', 'merchantCamp')
                 or source.get('visualTemplate') in ('factory', 'ruin', 'village')
                 or source['id'] == 'landmark.r01.factory'
+                or source['id'] in TOWN_GATES
                 or source['id'].split('.')[-1] in ('abandoned_hamlet', 'south_village', 'foot_cache', 'scrapyard')):
             site = Site(source, chunks, kit)
             compose(site)
@@ -284,6 +312,7 @@ def build():
     patch = {
         'baseSha256': hashlib.sha256((WORLD / 'overworld_fc.png').read_bytes()).hexdigest(),
         'tileCount': kit.count + len(kit.added),
+        'originalTiles': {str(gid): tile_id for tile_id, gid in kit.originals.items()},
         'sites': sites,
     }
     return kit.atlas(), patch

@@ -1,416 +1,560 @@
-"""Paint the two authored chapter maps at 16 px, then export padded 2x Tiled tiles.
+"""Compose the chapter's authored interiors from original FC background tiles.
 
-The Walk, Drive and Events layers in each TMJ are authoritative. Coordinates below
-are in map tiles; furniture attached to an investigation follows its event anchor.
+The original snapshot supplies every visible pixel. Walk, Drive, Events, scene
+dimensions and tile coordinates come from the existing TMJ files.
 """
+import argparse
+import hashlib
+import io
 import json
+from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'client/assets/maps/r01_interiors'
+REFERENCE = ROOT / 'art/world_r01_streamed/references/metal-max-pixels.json'
 PREVIEW = ROOT / 'docs/previews/chapter01'
-LAYERS = ['Ground', 'Roads', 'Structures', 'Decor', 'Occlusion']
-TILE = 16
-INK = '#18202a'
-BLACK = '#101820'
-STEEL = '#596975'
-LIGHT = '#95a9a9'
-CREAM = '#d4cfad'
-CYAN = '#69c5b9'
-GOLD = '#d6a858'
-RUST = '#905641'
+LAYERS = ('Ground', 'Roads', 'Structures', 'Decor', 'Occlusion')
+TILE, STRIDE, COLUMNS = 16, 34, 16
 
 
-class Brush:
-    """Integer primitives relative to a machine, wall panel or tile origin."""
-    def __init__(self, image, x=0, y=0):
-        self.d = ImageDraw.Draw(image)
-        self.x, self.y = x, y
-
-    def r(self, x, y, w, h, color):
-        self.d.rectangle((self.x+x, self.y+y, self.x+x+w-1, self.y+y+h-1), fill=color)
-
-    def line(self, points, color, width=1):
-        self.d.line([(self.x+x, self.y+y) for x, y in points], fill=color, width=width)
-
-    def poly(self, points, color):
-        self.d.polygon([(self.x+x, self.y+y) for x, y in points], fill=color)
-
-    def oval(self, x, y, w, h, color):
-        self.d.ellipse((self.x+x, self.y+y, self.x+x+w-1, self.y+y+h-1), fill=color)
-
-    def frame(self, x, y, w, h, face, top=LIGHT):
-        self.r(x,y,w,h,INK); self.r(x+1,y+1,w-3,h-3,face)
-        self.r(x+1,y+1,w-3,1,top); self.r(x+1,y+2,1,h-4,top)
+@dataclass(frozen=True)
+class Stamp:
+    index: int
+    crop: tuple[int, int, int, int] | None = None
+    offset: tuple[int, int] = (0, 0)
+    rotation: int = 0
 
 
-def floor_tile(p, x, y, kind):
-    shade = (x*3+y*5) % 7
-    factory = kind in ('plant', 'shop')
-    base, seam, light = {
-        'clinical': ('#708383', '#506267', '#91a09a'),
-        'hall': ('#596e76', '#40535f', '#72868a'),
-        'hangar': ('#485a60', '#34474e', '#607276'),
-        'plant': ('#706454', '#544e45', '#897b61'),
-        'shop': ('#847a68', '#605c53', '#9a8d75'),
-    }[kind]
-    p.r(0,0,16,16,base)
-    p.r(0,15,16,1,seam); p.r(15,0,1,15,seam)
-    p.r(0,0,14,1,light)
-    if kind == 'clinical':
-        p.r(7,0,1,15,seam); p.r(0,7,15,1,seam)
-        if shade == 2: p.r(2,9,3,1,light)
-    elif shade in (0, 4):
-        p.r(2,2,1,1,seam); p.r(12,12,1,1,seam)
-        if factory: p.line([(4,11),(6,10),(8,10)],light)
-    elif shade == 3:
-        p.line([(3,6),(5,6),(6,5)],seam)
+# Use one profile for horizontal lips, returns and corners. The north wall is
+# taller at its floor-facing edge, as in the original industrial cutaways.
+NORTH_FACE = Stamp(433)
+SOUTH_CAP = Stamp(433, (0, 7, 16, 12))
+WEST_RETURN = Stamp(433, (4, 0, 9, 16), (11, 0), 270)
+EAST_RETURN = Stamp(433, (7, 0, 12, 16), rotation=90)
+NORTH_WEST_JOINT = Stamp(433, (11, 0, 16, 16), (11, 0))
+NORTH_EAST_JOINT = Stamp(433, (0, 0, 5, 16))
+SOUTH_WEST_JOINT = Stamp(433, (11, 7, 16, 12), (11, 0))
+SOUTH_EAST_JOINT = Stamp(433, (0, 7, 5, 12))
+TRACK_NORTH = Stamp(936, (0, 0, 16, 6), (0, 10))
+TRACK_SOUTH = Stamp(936, (0, 0, 16, 6))
+SILL_WEST = Stamp(128, (7, 0, 11, 16), (6, 0), 270)
+SILL_EAST = Stamp(128, (7, 0, 11, 16), (5, 0), 90)
+SILL_FOOT = Stamp(128, (0, 7, 16, 11), (0, 6))
+FLOOR_GRATE = Stamp(497, (1, 2, 15, 14), (1, 2))
+SHORT_STRIPE = Stamp(736, (0, 0, 16, 5), (0, 11))
+LEDGER = Stamp(1036, (3, 2, 13, 12), (3, 2))
+PLAN = Stamp(1071, (3, 3, 13, 13), (3, 2))
 
 
-def bulkhead(p, x, factory):
-    face, top, trim = ('#554b4a','#817465','#a0997f') if factory else ('#354d59','#617781','#9aa8a4')
-    p.r(0,0,16,16,INK); p.r(0,1,16,3,top)
-    p.r(0,4,16,9,face); p.r(0,4,16,1,trim); p.r(0,13,16,1,'#27323a')
-    if x%4 == 1:
-        p.r(3,6,10,5,'#253038')
-        for i in (4,6,8,10): p.r(i,7,1,3,top)
+def wall_return_span(on_right, top, bottom):
+    profile = WEST_RETURN if on_right else EAST_RETURN
+    left, _, right, _ = profile.crop
+    return Stamp(profile.index, (left, top, right, bottom),
+                 (profile.offset[0], top), profile.rotation)
+
+
+def wall_rail(row, left, right):
+    return Stamp(433, (0, 8, right - left, 9), (left, row))
+
+
+def joined_wall_return(on_right, north, south):
+    # Keep the side rail attached to both the cap and the tall wall face.
+    top = 1 if north and not south else 0
+    bottom = 13 if south and not north else TILE
+    left, right = (11, 15) if on_right else (1, 5)
+    rails = ([1] if north else []) + ([8, 12] if south else [])
+    return (wall_return_span(on_right, top, bottom),
+            *(wall_rail(row, left, right) for row in rails))
+
+
+def outside_wall_corner(on_right, tall):
+    # Exterior corners touch the horizontal course on the room side and
+    # the vertical edge on the adjacent row. The seam turns at the same
+    # x coordinate as that edge instead of stopping at the crop.
+    if tall:
+        profile = NORTH_WEST_JOINT if on_right else NORTH_EAST_JOINT
+        top, bottom = 8, TILE
+        rails = (8, 12)
     else:
-        p.r(2,7,1,1,trim); p.r(13,10,1,1,trim)
-    p.r(15,1,1,13,INK)
+        profile = SOUTH_WEST_JOINT if on_right else SOUTH_EAST_JOINT
+        top, bottom = 0, 2
+        rails = (1,)
+    left, right = (14, TILE) if on_right else (0, 2)
+    return (profile, wall_return_span(on_right, top, bottom),
+            *(wall_rail(row, left, right) for row in rails))
 
 
-def console(p, warm=False):
-    p.r(3,13,13,3,'#30393c'); p.frame(1,2,13,11,STEEL)
-    p.frame(3,0,10,7,'#21424d',CREAM)
-    p.r(5,2,6,2,'#91bf96' if not warm else GOLD)
-    p.r(4,8,8,1,INK); p.r(4,10,2,1,CYAN); p.r(8,10,3,1,GOLD)
-    p.r(2,13,2,2,INK); p.r(11,13,2,2,INK)
+def png(image):
+    file = io.BytesIO()
+    image.save(file, format='PNG')
+    return file.getvalue()
 
 
-def bed(p):
-    # Head raised on a wheeled steel frame, blanket folded back at the foot.
-    p.r(3,17,25,3,'#465859')
-    for x in (3,23):
-        p.r(x,10,3,8,STEEL); p.oval(x,16,4,4,INK)
-    p.frame(0,5,28,10,'#a7b5a7'); p.r(3,5,7,7,'#dee1c9')
-    p.r(4,5,5,1,'#f0ead3'); p.r(11,6,15,7,'#5c9995')
-    p.r(12,6,1,6,'#91c4b6'); p.r(21,11,5,2,'#477976')
-    p.r(0,3,2,11,STEEL); p.r(25,10,2,5,LIGHT)
-    p.r(28,-4,1,18,STEEL); p.r(25,-4,5,1,LIGHT)
-    p.r(24,-3,3,6,'#c4d8c7'); p.r(25,0,2,2,CYAN)
+def encode_json(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
-def toolcase(p):
-    p.r(2,12,14,3,'#3a4748'); p.frame(1,7,13,7,'#80543b',GOLD)
-    p.r(5,4,6,1,INK); p.r(5,5,1,2,INK); p.r(10,5,1,2,INK)
-    p.r(1,10,12,1,'#583c32'); p.r(4,9,2,3,CREAM); p.r(10,9,2,3,CREAM)
+def property_(name, value, kind='string'):
+    return {'name': name, 'type': kind, 'value': value}
 
 
-def specimen_window(p):
-    p.frame(0,0,66,22,'#22333c','#8a9895')
-    p.r(3,3,60,14,'#49777b'); p.r(3,3,60,2,'#34606a')
-    for x in (7,28,48):
-        p.r(x,5,12,10,'#719c97'); p.r(x+1,5,10,2,'#98beb1')
-        p.r(x+4,8,4,4,'#3e6468'); p.r(x+3,11,7,3,'#3e6468')
-        p.line([(x+1,12),(x+6,7)],'#90b0a3')
-    for x in (23,44): p.r(x,2,3,15,INK); p.r(x,2,1,15,LIGHT)
-    p.r(1,17,63,3,STEEL); p.r(6,20,11,1,CYAN); p.r(48,20,9,1,'#a45242')
+class Atlas:
+    def __init__(self):
+        self.reference_bytes = REFERENCE.read_bytes()
+        self.raw = json.loads(self.reference_bytes)
+        self.palette = [((p >> 16) & 255, (p >> 8) & 255, p & 255, 255) for p in self.raw['palette']]
+        self.ids = {}
+        self.recipes = []
+        self.sources = {}
+        self.images = []
+        self.tiles = []
+
+    def gid(self, stamp):
+        if isinstance(stamp, int):
+            stamp = Stamp(stamp)
+        recipe = stamp if isinstance(stamp, tuple) else (stamp,)
+        existing = self.ids.get(recipe)
+        if existing is not None:
+            return existing
+        image = Image.new('RGBA', (TILE, TILE))
+        for part in recipe:
+            self.paste(image, part)
+        gid = len(self.images) + 1
+        self.ids[recipe] = gid
+        self.recipes.append(recipe)
+        self.images.append(image)
+        provenance = [property_('nativePixelSha256', hashlib.sha256(image.tobytes()).hexdigest())]
+        if len(recipe) == 1:
+            stamp = recipe[0]
+            provenance.insert(0, property_('fcSourceTile', stamp.index, 'int'))
+            if stamp.rotation:
+                provenance.append(property_('rotateCCW', stamp.rotation, 'int'))
+            if stamp.crop:
+                provenance.extend((property_('cropLTRB', ','.join(map(str, stamp.crop))),
+                                   property_('destinationXY', ','.join(map(str, stamp.offset)))))
+        else:
+            source_recipe = [{'tile': p.index, 'cropLTRB': p.crop, 'destinationXY': p.offset, 'rotateCCW': p.rotation}
+                             for p in recipe]
+            provenance.extend((
+                property_('fcSourceTiles', ','.join(str(i) for i in sorted({p.index for p in recipe}))),
+                property_('fcCompositeRecipe', json.dumps(source_recipe, separators=(',', ':'))),
+            ))
+        self.tiles.append({'id': gid - 1, 'type': f'fc.interior.{recipe[0].index}.{gid}', 'properties': provenance})
+        return gid
+
+    def paste(self, image, stamp):
+        key = (stamp.index, stamp.rotation)
+        source = self.sources.get(key)
+        if source is None:
+            source = self.decode(stamp)
+            self.sources[key] = source
+        if stamp.crop:
+            source = source.crop(stamp.crop)
+        image.alpha_composite(source, stamp.offset)
+
+    def decode(self, stamp):
+        source = Image.new('RGBA', (TILE, TILE))
+        source.putdata([self.palette[p] for p in self.raw['tiles'][stamp.index]])
+        if stamp.rotation == 90:
+            return source.transpose(Image.Transpose.ROTATE_90)
+        if stamp.rotation == 270:
+            return source.transpose(Image.Transpose.ROTATE_270)
+        return source
+
+    def export(self):
+        rows = (len(self.images) + COLUMNS - 1) // COLUMNS
+        atlas = Image.new('RGBA', (COLUMNS * STRIDE, rows * STRIDE))
+        for i, source in enumerate(self.images):
+            cell = source.resize((TILE * 2, TILE * 2), Image.Resampling.NEAREST)
+            # Duplicate the last source pixel into Tiled's one-pixel gutter.
+            padded = Image.new('RGBA', (STRIDE, STRIDE))
+            padded.paste(cell, (1, 1))
+            for y in range(STRIDE):
+                cy = min(31, max(0, y - 1))
+                padded.putpixel((0, y), cell.getpixel((0, cy)))
+                padded.putpixel((33, y), cell.getpixel((31, cy)))
+            for x in range(1, 33):
+                padded.putpixel((x, 0), cell.getpixel((x - 1, 0)))
+                padded.putpixel((x, 33), cell.getpixel((x - 1, 31)))
+            atlas.paste(padded, (i % COLUMNS * STRIDE, i // COLUMNS * STRIDE))
+        metadata = dict(type='tileset', version=1.4, tiledversion='1.4.3', name='chapter01_fc_interior',
+                        tilewidth=32, tileheight=32, spacing=2, margin=1, columns=COLUMNS,
+                        tilecount=len(self.images), image='interior.png', imagewidth=atlas.width, imageheight=atlas.height,
+                        properties=[
+                            property_('fcSource', self.raw['source']),
+                            property_('fcCommit', self.raw['commit']),
+                            property_('originalArt', self.raw['originalArt']),
+                            property_('upstreamDataCredit', self.raw['upstreamDataCredit']),
+                            property_('repositorySnapshot', REFERENCE.relative_to(ROOT).as_posix()),
+                            property_('repositorySnapshotSha256', hashlib.sha256(self.reference_bytes).hexdigest()),
+                        ], tiles=self.tiles)
+        return atlas, metadata
 
 
-def pump(p, warm=False):
-    p.frame(0,2,23,18,'#465d63' if not warm else '#66574b')
-    p.r(3,5,7,10,'#26373e'); p.oval(4,5,6,6,CREAM)
-    p.line([(7,8),(8,6)],RUST); p.r(5,12,4,1,'#9ab199')
-    p.r(13,4,6,12,INK)
-    for y in (5,8,11,14): p.r(14,y,5,1,STEEL)
-    p.r(0,18,23,3,INK); p.r(2,19,3,1,GOLD); p.r(18,19,3,1,GOLD)
-    p.r(5,-3,4,5,STEEL); p.r(4,-3,6,2,LIGHT)
+class Room:
+    def __init__(self, source, atlas):
+        layers = {layer['name']: layer for layer in source['layers']}
+        self.width, self.height = source['width'], source['height']
+        self.walk = layers['Walk']['data']
+        self.layers = {name: [0] * (self.width * self.height) for name in LAYERS}
+        self.events = {o['name']: (round(o['x'] / source['tilewidth']), round(o['y'] / source['tileheight']))
+                       for o in layers['Events']['objects']}
+        self.atlas = atlas
+
+    def open(self, x, y):
+        return 0 <= x < self.width and 0 <= y < self.height and bool(self.walk[y * self.width + x])
+
+    def put(self, layer, x, y, stamp):
+        if not (0 <= x < self.width and 0 <= y < self.height):
+            raise ValueError(f'{layer} tile outside map: {x}, {y}')
+        self.layers[layer][y * self.width + x] = self.atlas.gid(stamp)
+
+    def row(self, layer, x, y, stamps):
+        for dx, stamp in enumerate(stamps):
+            self.put(layer, x + dx, y, stamp)
+
+    def props(self, layer, placements):
+        for x, y, stamp in placements:
+            self.put(layer, x, y, stamp)
+
+    def at_event(self, layer, name, stamp, dx=0, dy=0):
+        x, y = self.events[name]
+        self.put(layer, x + dx, y + dy, stamp)
+
+    def trim(self, layer, x, y, stamp):
+        gid = self.layers[layer][y * self.width + x]
+        pieces = self.atlas.recipes[gid - 1] if gid else ()
+        self.put(layer, x, y, (*pieces, stamp))
+
+    def shell(self, floor):
+        for y in range(self.height):
+            for x in range(self.width):
+                opened = self.open(x, y)
+                self.put('Ground', x, y, floor(x, y) if opened else 249)
+                if opened:
+                    continue
+                west, east = self.open(x - 1, y), self.open(x + 1, y)
+                north, south = self.open(x, y - 1), self.open(x, y + 1)
+                face = []
+                if south:
+                    face.append(NORTH_FACE)
+                if north:
+                    face.append(SOUTH_CAP)
+                if east:
+                    face.extend(joined_wall_return(True, north, south))
+                if west:
+                    face.extend(joined_wall_return(False, north, south))
+                if not south:
+                    if not east and self.open(x + 1, y + 1):
+                        face.extend(outside_wall_corner(True, tall=True))
+                    if not west and self.open(x - 1, y + 1):
+                        face.extend(outside_wall_corner(False, tall=True))
+                if not north:
+                    if not east and self.open(x + 1, y - 1):
+                        face.extend(outside_wall_corner(True, tall=False))
+                    if not west and self.open(x - 1, y - 1):
+                        face.extend(outside_wall_corner(False, tall=False))
+                if face:
+                    self.put('Structures', x, y, tuple(face))
+
+    def mount(self, x, y, fixture):
+        """Mount equipment within the wall face, leaving the joined rails exposed."""
+        walled = not self.open(x, y)
+        left = 5 if walled and self.open(x - 1, y) else 1
+        right = 11 if walled and self.open(x + 1, y) else 15
+        self.trim('Structures', x, y, Stamp(fixture, (left, 0, right, 8), (left, 0)))
+
+    def mount_row(self, x, y, fixtures):
+        for dx, fixture in enumerate(fixtures):
+            self.mount(x + dx, y, fixture)
+
+    def horizontal_opening(self, x, y, east, sill=True):
+        """Two-cell portal mouth in the wall, with jambs outside the tank lane."""
+        wall_x = x + (1 if east else -1)
+        for dy in (0, 1):
+            # The dark recess is outside the collision grid. Keep the inset door sill clear.
+            self.layers['Structures'][(y + dy) * self.width + wall_x] = 0
+            if sill:
+                self.put('Roads', x, y + dy, SILL_EAST if east else SILL_WEST)
+        for dy, corner in ((-1, NORTH_WEST_JOINT if east else NORTH_EAST_JOINT),
+                           (2, SOUTH_WEST_JOINT if east else SOUTH_EAST_JOINT)):
+            self.trim('Structures', wall_x, y + dy, corner)
+            self.trim('Structures', wall_x, y + dy, Stamp(128, (0, 8, 16, 12), (0, 8 if dy < 0 else 0)))
+
+    def foot_opening(self, x, y):
+        # The shell has already joined the side jambs into the adjacent walls.
+        self.put('Roads', x, y, SILL_FOOT)
+
+    def occlude_border(self):
+        """Cover sprite overhang at the corners and wall edges of walking cells."""
+        for y in range(self.height):
+            for x in range(self.width):
+                if self.open(x, y) or not any(self.open(x + dx, y + dy)
+                                               for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                    continue
+                i = y * self.width + x
+                # Copy the rendered border, including the opaque void beneath a thin wall cap.
+                gids = [self.layers[name][i] for name in LAYERS]
+                parts = tuple(part for gid in gids if gid for part in self.atlas.recipes[gid - 1])
+                self.put('Occlusion', x, y, parts)
+
+    def ramp(self):
+        """Align the original deck, raised lip and landing to the vehicle draw height."""
+        x, y = self.events['portal.r01.surface']
+        start, end = x * TILE - 28, x * TILE + 10
+        low_edge = y * TILE
+        self.horizontal_opening(x + 1, y, east=True, sill=False)
+        tiles = defaultdict(list)
+
+        def run(px, top, bottom, material):
+            tx, dx = divmod(px, TILE)
+            while top < bottom:
+                ty, dy = divmod(top, TILE)
+                source_y = top % TILE
+                length = min(bottom - top, TILE - source_y, TILE - dy)
+                crop = (dx, source_y, dx + 1, source_y + length)
+                tiles[(tx, ty)].append(Stamp(material, crop, (dx, dy)))
+                top += length
+
+        # The tested crest is 11 native pixels above the approach. The dark
+        # face below the slope joins the floor and exposes the landing edge.
+        for px in range((x - 3) * TILE, (x + 2) * TILE):
+            rise = round(11 * max(0, min(1, (px - start) / (end - start))))
+            deck_top = low_edge - rise
+            deck_bottom = deck_top + 2 * TILE
+            if rise:
+                run(px, deck_bottom, low_edge + 2 * TILE, 1116)
+            run(px, deck_top, deck_bottom, 713 if start <= px < end else 90)
+            if px >= start:
+                run(px, deck_top, deck_top + 2, 936)
+                run(px, deck_bottom - 2, deck_bottom, 936)
+            if px in (start, start + 1, end, end + 1, (x + 2) * TILE - 2, (x + 2) * TILE - 1):
+                run(px, deck_top + 2, deck_bottom - 2, 1351)
+        for (tx, ty), pieces in tiles.items():
+            self.put('Roads', tx, ty, tuple(pieces))
+        # Carry both lips into the solid gate jamb instead of ending in black.
+        self.trim('Structures', x + 2, y - 1, Stamp(936, (0, 5, 12, 7), (0, 5)))
+        self.trim('Structures', x + 2, y + 1, Stamp(1116, (0, 5, 12, 16), (0, 5)))
+        self.put('Decor', x - 3, y + 1, 1255)
+
+    def compose(self):
+        image = Image.new('RGBA', (self.width * TILE, self.height * TILE))
+        for data in self.layers.values():
+            for i, gid in enumerate(data):
+                if gid:
+                    cell = self.atlas.images[gid - 1]
+                    image.alpha_composite(cell, (i % self.width * TILE, i // self.width * TILE))
+        return image.convert('RGB')
 
 
-def tool_wall(p):
-    p.frame(0,0,30,15,'#6e6453','#b8a88a')
-    for x, col in ((4,LIGHT),(10,GOLD),(17,LIGHT),(23,RUST)):
-        p.r(x+1,4,2,8,col); p.r(x,3,1,3,col); p.r(x+3,3,1,3,col)
-    p.frame(0,14,31,9,'#67513e',CREAM); p.r(3,18,11,1,INK); p.r(17,18,9,1,INK)
+def lab_floor(x, y):
+    if y >= 12:
+        return 713 if (x * 3 + y) % 11 == 0 else 90
+    if x < 10:
+        return 384 if (y in (3, 8) and x < 9) or x == 9 else 90
+    if x >= 25:
+        return 713 if (5 * x + y) % 4 == 0 else 90
+    return 713 if (x + 3 * y) % 9 == 0 else 90
 
 
-def cabinet(p):
-    p.frame(0,0,16,17,'#47636a')
-    p.r(8,3,1,12,INK)
-    for x in (3,10):
-        p.r(x,4,3,1,INK); p.r(x,6,3,1,INK); p.r(x,10,2,2,GOLD)
-    p.r(0,15,16,2,INK)
+def lift_platform(room, cabin, opens_west):
+    x, y = room.events[cabin]
+    if not all(room.open(tx, ty) for tx in range(x - 1, x + 2) for ty in range(y - 1, y + 2)):
+        raise ValueError(f'Lift berth crosses blocked terrain: {cabin}')
+
+    for ty in range(y - 1, y + 2):
+        room.row('Roads', x - 1, ty, [803, 803, 803])
+    room.put('Roads', x, y, (Stamp(803), Stamp(936, (2, 2, 14, 14), (2, 2))))
+
+    # Short rails enclose the deck on three sides. Its striped threshold lines
+    # up with the opening players enter on the lower floor or leave upstairs.
+    lip_start = Stamp(1189, (0, 0, 16, 4), (0, 0))
+    lip_end = Stamp(1189, (0, 0, 16, 4), (0, 12))
+    for tx in range(x - 1, x + 2):
+        room.put('Decor', tx, y - 1, lip_start)
+        room.put('Decor', tx, y + 1, lip_end)
+
+    entrance = x - 1 if opens_west else x + 1
+    rear = x + 1 if opens_west else x - 1
+    entrance_left = 0 if opens_west else 12
+    stripe_rotation = 90 if opens_west else 270
+    stripe = Stamp(736, (entrance_left, 0, entrance_left + 4, 16), (entrance_left, 0), stripe_rotation)
+    room.put('Decor', entrance, y, stripe)
+
+    rear_left = 16 - entrance_left - 4
+    rear_rail = Stamp(433, (rear_left, 0, rear_left + 4, 16), (rear_left, 0), 90)
+    for ty in range(y - 1, y + 2):
+        room.trim('Decor', rear, ty, rear_rail)
+    room.trim('Decor', rear, y, Stamp(169, (3, 2, 12, 11), (4, 3)))
 
 
-def lever(p):
-    p.frame(1,2,13,13,STEEL)
-    p.r(3,4,3,2,CYAN); p.r(8,4,3,2,GOLD); p.r(5,8,6,5,INK)
-    p.line([(7,11),(10,7)],CREAM,2); p.r(9,6,3,2,'#cd704b')
+def lab_isolation_room(room):
+    x, y = room.events['concealed.r01.isolation']
+    room.mount_row(x, y - 1, [1189, 128, 433, 1245, 433, 128, 433, 1245, 433])
+    room.props('Structures', [(x + 3, y + 1, 1707), (x + 7, y + 1, 141)])
+    # The striped inset and the existing sill mark the same two-cell opening.
+    # The jambs remain in the shell; only the equipment and floor beyond them
+    # are concealed while the isolation gate is locked.
+    threshold = (Stamp(803), Stamp(736, (0, 0, 4, 16), rotation=90))
+    for ty in (y + 2, y + 3):
+        room.row('Roads', x, ty, [threshold, 803])
+    room.props('Roads', [(x + dx, y, FLOOR_GRATE) for dx in (2, 3, 6, 7)])
+    room.row('Roads', x + 6, y + 4, [803, 803, 803])
+    lift_platform(room, 'lift_lower_cabin', opens_west=True)
 
 
-def paperwork(p, blue):
-    p.r(2,12,2,4,INK); p.r(13,12,2,4,INK)
-    p.frame(0,4,17,9,'#84654c','#c3a17a')
-    p.r(3,5,9,6,'#57919c' if blue else '#d3bb8c')
-    if blue: p.line([(4,9),(4,6),(9,6),(9,8),(7,8)],'#bbd3c1')
-    else:
-        p.r(4,6,1,5,'#704e41'); p.r(6,6,4,1,'#7a6654'); p.r(6,8,3,1,'#7a6654')
-    p.r(13,6,2,4,STEEL)
+def laboratory(room):
+    room.shell(lab_floor)
+    room.mount_row(2, 2, [583, 583, 583, 433, 129, 130, 283, 128])
+    room.put('Structures', 4, 4, 61)
+    room.at_event('Structures', 'chapter.r01.record', 223)
+    room.at_event('Decor', 'chapter.r01.toolbag', 465)
+    room.row('Roads', 10, 6, [132] * 3)
+    x, y = room.events['gate.r01.escape']
+    room.mount(x, y - 1, 188)
+    for dy in (0, 1):
+        room.put('Roads', x, y + dy, SILL_EAST)
+
+    # Window glass and console cases are mounted above the same wall rail.
+    room.mount_row(13, 2, [129, 1073, 1073, 309, 1073, 1073, 131])
+    room.props('Structures', [(16, 3, 141), (18, 3, 168)])
+    # Register the shared grate before room-specific tiles to preserve its map GID.
+    room.atlas.gid(FLOOR_GRATE)
+    # Fixed junction mounted just above the cable that the field presenter repairs.
+    x, y = room.events['chapter.r01.hazard']
+    room.trim('Structures', x, y - 1, Stamp(141, (3, 1, 13, 8), (3, 1)))
+
+    lab_isolation_room(room)
+
+    # Maintenance hangar. Fixed machinery sits against the wall and behind the pit lip.
+    room.mount_row(21, 11, [1793, 129, 130, 131, 433, 433, 1793, 433,
+                           433, 1275, 433, 130, 131, 433, 1275, 433])
+    room.props('Structures', [(24, 12, 131), (25, 12, 169)])
+    # Keep the shared original barrel's GID for the assembly floor.
+    room.atlas.gid(360)
+    lift_platform(room, 'lift_upper_cabin', opens_west=False)
+    room.at_event('Decor', 'chapter.r01.power', Stamp(141, (3, 1, 13, 10), (3, 1)))
+    room.at_event('Decor', 'chapter.r01.tank_terminal', Stamp(223, (2, 1, 14, 10), (2, 1)))
+    room.row('Roads', 25, 17, [TRACK_NORTH] * 9)
+    room.row('Roads', 25, 19, [TRACK_SOUTH] * 9)
+    room.row('Roads', 22, 18, [FLOOR_GRATE, FLOOR_GRATE, FLOOR_GRATE])
+    room.props('Roads', [(26, 14, 656), (27, 14, 656), (27, 16, SHORT_STRIPE), (31, 16, SHORT_STRIPE)])
+    x, y = room.events['portal.r01.lab_transfer']
+    room.horizontal_opening(x + 1, y, east=True)
+    room.put('Decor', x - 1, y, 976)
 
 
-def conveyor(p, length):
-    width = length*TILE
-    p.r(0,8,width,7,'#3b3837'); p.frame(0,1,width,11,'#353e40','#a09272')
-    for x in range(2,width-4,5):
-        p.r(x,4,3,5,'#827d69'); p.r(x,4,1,4,'#a09675')
-    p.r(2,10,width-4,1,'#bc915b')
-    for x in range(5,width-3,22): p.r(x,12,3,3,INK)
+def factory_floor(x, y):
+    if y <= 7:
+        if y <= 5 and 26 <= x <= 33:
+            return 857
+        if y in (5, 6, 7) and x in (20, 27):
+            return 446
+        return 384 if y == 2 else 90
+    if y in (13, 14):
+        return 713 if (x + y) % 8 == 0 else 90
+    return 713 if (3 * x + 5 * y) % 8 == 0 else 90
 
 
-def gantry(p):
-    p.frame(0,0,88,6,'#756650',GOLD)
-    for x in range(2,81,10): p.line([(x,4),(x+4,1),(x+8,4)],'#383d3c')
-    p.frame(40,1,13,6,STEEL); p.r(44,6,2,11,INK); p.r(48,6,1,11,LIGHT)
-    p.frame(42,16,10,6,'#ab7846',GOLD)
-    p.line([(46,22),(46,25),(50,26),(52,23)],INK,2)
+def factory(room):
+    room.shell(factory_floor)
+    room.mount_row(18, 1, [433, 130, 131, 433, 128, 129, 433, 434,
+                           1622, 1622, 615, 1622, 607, 1622, 1622, 1622])
+    room.at_event('Structures', 'chapter.r01.factory_switch', 181)
+    room.at_event('Structures', 'chapter.r01.notebook', 867)
+    room.at_event('Decor', 'chapter.r01.notebook', LEDGER)
+    room.at_event('Structures', 'chapter.r01.plans', 866)
+    room.at_event('Decor', 'chapter.r01.plans', PLAN)
+    room.foot_opening(20, 7)
+    room.put('Roads', 20, 7, 812)
+    room.put('Roads', 20, 6, 803)
+    room.foot_opening(27, 7)
+
+    # Transfer airlock and a gate between the two rail yards.
+    room.mount_row(2, 9, [1793, 129, 130, 131, 433, 434, 433, 128, 1275, 433, 434])
+    room.props('Structures', [(4, 11, 360), (5, 11, 443), (6, 11, 170), (13, 11, 1793)])
+    room.mount(15, 11, 1583)
+    x, y = room.events['portal.r01.factory_lab']
+    room.horizontal_opening(x - 1, y, east=False)
+    room.at_event('Roads', 'chapter.r01.back_sign', 1048, dx=2, dy=1)
+    room.row('Roads', 4, 12, [TRACK_NORTH] * 27)
+    room.row('Roads', 4, 15, [TRACK_SOUTH] * 27)
+    room.row('Roads', 12, 13, [132] * 3)
+    room.row('Roads', 12, 14, [132] * 3)
+    room.at_event('Roads', 'gate.r01.h07', SHORT_STRIPE, dy=3)
+
+    # Recessed equipment and conveyor stay outside the usable vehicle floor.
+    room.mount_row(16, 7, [1793, 130, 129, 131])
+    room.mount_row(21, 7, [1200, 125, 125, 125, 125, 1200])
+    room.mount_row(28, 7, [128, 433, 1793])
+    room.props('Structures', [(17, 9, 141), (23, 9, 169), (29, 9, 177),
+                              (31, 9, 1189), (32, 9, 360), (33, 9, 1793), (34, 9, 170)])
+    room.row('Roads', 17, 10, [FLOOR_GRATE] * 5)
+    room.row('Roads', 25, 10, [FLOOR_GRATE] * 4)
+    room.put('Structures', 18, 17, 170)
+    room.at_event('Decor', 'chapter.r01.cabinet', 803)
+    room.row('Roads', 21, 18, [FLOOR_GRATE] * 5)
+
+    room.ramp()
 
 
-def circulation_fan(p, warm=False):
-    p.frame(0,0,28,25,'#494347' if warm else '#30424a',STEEL)
-    p.oval(3,2,21,20,INK); p.oval(5,4,17,16,'#5e594f' if warm else '#465f67')
-    blades = [[(13,12),(9,5),(14,5),(16,8)], [(13,12),(21,10),(20,15),(15,15)],
-              [(13,12),(13,20),(9,17),(10,14)], [(13,12),(5,13),(6,9),(10,9)]]
-    for blade in blades: p.poly(blade,'#a0916e' if warm else '#809a97')
-    p.oval(11,10,5,5,INK); p.r(13,12,1,1,CREAM)
-    for x in (4,22): p.r(x,3,1,19,'#455058')
-    p.r(3,7,20,1,'#404950'); p.r(3,17,20,1,'#404950')
+def update_file(path, data, check):
+    if path.is_file() and path.read_bytes() == data:
+        return
+    if check:
+        raise ValueError(f'Stale interior output: {path.relative_to(ROOT)}')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
 
 
-def pipes(p, points, warm=False):
-    # Elbows, shadow and collars are separate bands, retaining the metal profile at 1x.
-    p.line([(x+2,y+2) for x,y in points],INK,5)
-    p.line(points,'#665550' if warm else '#344e5a',5)
-    p.line([(x,y-1) for x,y in points],'#9b7458' if warm else '#66858a')
-    for (x,y),(end,finish) in zip(points,points[1:]):
-        if y == finish:
-            for cx in range(min(x,end)+8,max(x,end)-2,19):
-                p.r(cx,y-3,3,7,'#45484a'); p.r(cx,y-3,1,6,LIGHT if not warm else '#a98b68')
-
-
-def pressure_vat(p, hot=False):
-    # Pressure vessel with a domed cap, sight glass, riveted rings and a drain valve.
-    p.r(4,35,22,5,INK); p.r(6,34,4,7,STEEL); p.r(21,34,4,7,STEEL)
-    p.oval(2,4,28,34,INK); p.oval(4,4,24,30,'#906f51' if hot else '#537881')
-    p.r(4,13,24,16,'#947957' if hot else '#537881'); p.r(6,10,3,19,'#b69463' if hot else '#88aaaa')
-    for y in (12,28):
-        p.r(2,y,28,3,INK); p.r(3,y,26,1,'#a99578')
-        for x in (5,13,21): p.r(x,y+1,1,1,'#c5b69a')
-    p.frame(12,15,8,11,'#334953'); p.r(15,18,2,6,'#d38e4c' if hot else CYAN)
-    p.r(12,2,8,4,STEEL); p.r(10,1,12,2,LIGHT)
-    p.line([(25,34),(31,34),(31,23)],STEEL,2)
-    p.r(28,22,7,2,'#b46247')
-
-
-def bench_press(p):
-    p.frame(0,0,30,7,'#72614b',CREAM); stripes(p,2,3,6)
-    p.r(2,7,4,19,STEEL); p.r(5,7,2,19,'#a39c84')
-    p.r(24,7,4,19,STEEL); p.r(24,7,1,19,'#a39c84')
-    p.r(12,6,7,9,INK); p.r(13,7,4,7,'#c0b89a'); p.frame(9,13,14,5,'#8d7960')
-    p.frame(0,23,30,7,'#71614f'); p.r(5,23,19,2,GOLD)
-
-
-def stripes(p, x, y, count):
-    p.r(x,y,count*4+2,4,'#393838')
-    for i in range(count):
-        p.line([(x+4*i,y+3),(x+4*i+3,y)],GOLD,2)
-
-
-def surface_ramp(road, wall, roof):
-    # The deck gains eleven source pixels of height between the floor joint and the landing.
-    road.r(-48, -11, 20, 39, '#827962')
-    road.line([(-48, -11), (-28, -11)], '#a59877')
-    road.poly([(-28, -11), (10, -22), (10, 16), (-28, 27)], '#95876e')
-    road.r(10, -22, 26, 39, '#ada07e')
-    road.r(20, -22, 16, 39, '#b6a98a')
-    road.line([(-28, -10), (-28, 26)], '#716652')
-    road.line([(-10, -15), (-10, 21)], '#867860')
-    road.line([(15, -21), (15, 15)], '#97896f')
-    for x, y in [(-43, -4), (-38, 16), (-24, 3), (-17, 17), (-4, -2), (3, 7), (17, 1), (24, -8)]:
-        road.r(x, y, 2, 1, '#7e715a')
-
-    # The sloped curb and the growing side face make the rise visible from above.
-    wall.poly([(-34, -16), (-28, -16), (10, -27), (35, -27), (35, -21),
-               (10, -21), (-28, -10), (-34, -10)], '#71654f')
-    wall.line([(-34, -15), (-28, -15), (10, -26), (35, -26)], '#a59773')
-    wall.poly([(-32, 27), (-28, 27), (10, 16), (35, 16), (35, 29), (-32, 29)], '#534b3b')
-    wall.poly([(-28, 28), (10, 18), (35, 18), (35, 23), (10, 23), (-9, 28)], '#73684f')
-    wall.line([(9, 22), (9, 28)], '#4c4638')
-    wall.line([(22, 22), (22, 28)], '#4c4638')
-    roof.line([(-32, 27), (-28, 27), (10, 16), (35, 16)], '#b4a47e', 2)
-
-    # A light stone sill ends the upper landing at the outside seam.
-    wall.r(30, -21, 6, 37, '#c7b98f')
-    wall.r(33, -21, 3, 37, '#decea1')
-
-
-def draw_room(source, factory):
-    w, h = source['width'], source['height']
-    fields = {l['name']:l for l in source['layers']}
-    walk = fields['Walk']['data']
-    events = {o['name']:(round(o['x']/source['tilewidth']),round(o['y']/source['tileheight']))
-              for o in fields['Events']['objects']}
-    images = {name: Image.new('RGBA',(w*TILE,h*TILE)) for name in LAYERS}
-    def brush(layer, x, y, dx=0, dy=0): return Brush(images[layer], x*TILE+dx, y*TILE+dy)
-    def event(layer, name, dx=0, dy=0): return brush(layer,*events[name],dx,dy)
-    def open_cell(x,y): return 0 <= x < w and 0 <= y < h and walk[y*w+x]
-    for y in range(h):
-        for x in range(w):
-            p = brush('Ground',x,y)
-            if open_cell(x,y):
-                kind = ('shop' if y<8 else 'plant') if factory else ('clinical' if x<11 else 'hall') if y<11 else 'hangar'
-                floor_tile(p,x,y,kind)
-                if not open_cell(x,y-1): p.r(0,0,16,2,'#484a42' if factory else '#425257')
-                if not open_cell(x-1,y): p.r(0,0,2,15,'#45453f' if factory else '#3c4c52')
-                continue
-            p.r(0,0,16,16,'#1b1c23' if factory else '#172129')
-            t = brush('Structures',x,y)
-            if open_cell(x,y+1): bulkhead(t,x,factory)
-            elif open_cell(x-1,y) or open_cell(x+1,y):
-                edge = 0 if open_cell(x-1,y) else 12
-                t.r(edge,0,4,16,'#544c48' if factory else '#344954'); t.r(edge+1,0,1,15,STEEL)
-            elif open_cell(x,y-1):
-                t.r(0,0,16,4,'#81715c' if factory else '#627a80'); t.r(0,1,15,1,INK)
-    if factory:
-        pipes(brush('Structures',2,8),[(1,34),(1,5),(86,5),(86,22),(145,22)],True)
-        circulation_fan(brush('Structures',9,8,4,2),True)
-        pipes(brush('Structures',25,4),[(8,31),(8,45),(54,45),(54,27)],True)
-        pressure_vat(brush('Structures',32,8,-8,-5),True)
-        pressure_vat(brush('Structures',34,8,-6,-2),True)
-        bench_press(brush('Structures',27,8,-7,-5))
-        # Reserve the whole turning lane for vehicles; approach lamps sit on the wall.
-        for x in (4,9,18,25,33):
-            p=brush('Structures',x,10 if x<13 else 8)
-            p.frame(1,-8,12,5,'#9b8156'); p.r(3,-7,8,1,'#eed398')
-        # Track lanes are paint, with service machines along their shoulders.
-        for x in range(3,31):
-            for y in (12,15):
-                p = brush('Roads',x,y); p.r(1,12 if y==15 else 1,10,2,'#af9561')
-        for x in (6,10,17,24,29):
-            p = brush('Roads',x,13); p.line([(3,3),(8,7),(3,11)],'#968866',2)
-        conveyor(brush('Decor',16,9,3,2),7)
-        conveyor(brush('Decor',22,17,2,0),7)
-        for x in (17,23,29):
-            p = brush('Structures',x,9)
-            pump(p,True)
-        gantry(brush('Occlusion',16,8,0,-4))
-        for x in (4,7):
-            p=brush('Structures',x,10); p.frame(1,0,14,14,'#69524b')
-            p.r(3,4,10,2,'#a97557'); p.r(3,9,10,2,STEEL)
-        p = event('Decor','event.r01.h07',-13,1)
-        p.r(0,0,3,12,'#6e443e'); p.r(0,0,12,3,'#875343')
-        tool_wall(brush('Structures',18,2,-1,-5))
-        lever(event('Decor','chapter.r01.factory_switch'))
-        paperwork(event('Decor','chapter.r01.notebook'),False)
-        paperwork(event('Decor','chapter.r01.plans'),True)
-        p = event('Structures','chapter.r01.plans',-9,-22)
-        p.frame(0,0,28,12,'#406b74',GOLD)
-        p.line([(3,8),(3,3),(12,3),(12,7),(20,7),(20,4),(24,4)],'#a7c2b7')
-        p.r(15,3,1,6,'#748e92')
-        cabinet(event('Decor','chapter.r01.cabinet'))
-        for x in (24,27,30): brush('Structures',x,1).r(1,9,20,3,'#ad9b72')
-        exit_id = 'portal.r01.surface'
-        surface_ramp(event('Roads', exit_id), event('Structures', exit_id), event('Occlusion', exit_id))
-    else:
-        pipes(brush('Structures',1,2),[(0,70),(0,4),(58,4),(58,0),(132,0)])
-        pipes(brush('Structures',11,2),[(0,45),(0,4),(69,4),(69,-6),(107,-6)])
-        circulation_fan(brush('Structures',18,1,7,1))
-        pipes(brush('Structures',26,3),[(1,8),(1,-6),(78,-6),(78,2)])
-        bed(brush('Decor',3,6)); bed(brush('Structures',5,3))
-        console(event('Decor','chapter.r01.record')); toolcase(event('Decor','chapter.r01.toolbag'))
-        cabinet(brush('Structures',8,3))
-        # Ivory medic cross and twin ceiling strips distinguish the recovery room.
-        p=brush('Structures',2,2); p.frame(0,3,14,11,'#776460'); p.r(6,4,3,8,CREAM); p.r(3,7,9,2,CREAM)
-        for x in (4,7,14,18):
-            p=brush('Structures',x,2); p.r(2,3,18,4,INK); p.r(3,4,16,1,'#cce1ce')
-        specimen_window(event('Structures','chapter.r01.accident',-12,-30))
-        for x in (20,24):
-            p=brush('Structures',x,5,-1,-9); p.frame(0,2,7,7,'#753e38')
-            p.r(2,2,3,2,'#f0a368'); p.r(1,8,6,2,STEEL)
-        for x in (13,16,19):
-            p=brush('Decor',x,7); p.r(2,12,8,2,'#9bb8ac')
-        lever(event('Decor','chapter.r01.bulkhead'))
-        for x in (10,20,24):
-            p=brush('Structures',x,5)
-            p.frame(0,1,4,13,STEEL); p.r(1,3,2,4,'#e77b53')
-        p=event('Roads','chapter.r01.collapse',-14,16)
-        p.poly([(0,3),(11,7),(20,1),(31,8),(45,7),(53,17),(38,23),(24,18),(12,25),(5,16)],'#202730')
-        p.line([(1,2),(12,6),(21,0),(32,7),(43,5)],'#a1987c',2)
-        for x,y in [(3,20),(14,1),(29,18),(41,14),(49,3)]: p.poly([(x,y),(x+5,y-2),(x+8,y+2),(x+2,y+4)],'#717576')
-        pump(event('Decor','chapter.r01.power',-4,-2))
-        console(event('Decor','chapter.r01.tank_terminal'))
-        circulation_fan(brush('Structures',20,11,-6,0))
-        pressure_vat(brush('Structures',22,11,-2,5))
-        pressure_vat(brush('Structures',24,11,-2,5))
-        pipes(brush('Structures',23,11),[(0,5),(0,0),(30,0),(30,5)])
-        # Perimeter cabling on the bottom wall picks out the depth of the maintenance pit.
-        pipes(brush('Structures',21,20),[(0,3),(0,8),(70,8),(70,12),(182,12),(182,7),(222,7)])
-        for x in (22,24,27,30):
-            p=brush('Structures',x,11); p.r(0,5,29,3,STEEL); p.r(0,5,28,1,LIGHT)
-            p.r(3,4,3,5,'#798d8d')
-        p=event('Roads','tank',-14,-7)
-        for dx,dy,sx,sy in [(0,0,1,1),(50,0,-1,1),(0,50,1,-1),(50,50,-1,-1)]:
-            p.line([(dx+9*sx,dy),(dx,dy),(dx,dy+8*sy)],'#c3ae75',2)
-        for y in (14,17): stripes(brush('Roads',26,y),1,4,5)
-        gantry(brush('Occlusion',26,12,0,-5)); tool_wall(brush('Structures',33,12))
-        for x in range(32,36):
-            p=brush('Roads',x,15); p.line([(4,2),(10,7),(4,12)],'#a6a78a',2)
-    return images
+def update_sprite_frame(image_path, size, check):
+    meta_path = image_path.with_suffix('.png.meta')
+    metadata = json.loads(meta_path.read_text(encoding='utf-8'))
+    frame = next(sub['userData'] for sub in metadata['subMetas'].values() if sub['importer'] == 'sprite-frame')
+    width, height = size
+    x, y = width / 2, height / 2
+    frame.update(width=width, height=height, rawWidth=width, rawHeight=height)
+    frame['vertices'].update(
+        rawPosition=[-x, -y, 0, x, -y, 0, -x, y, 0, x, y, 0],
+        uv=[0, height, width, height, 0, 0, width, 0], minPos=[-x, -y, 0], maxPos=[x, y, 0],
+    )
+    update_file(meta_path, encode_json(metadata), check)
 
 
 def main():
-    PREVIEW.mkdir(parents=True,exist_ok=True)
-    ids, tiles, names = {}, [], []
-    for filename, preview, factory in [('Laboratory','laboratory',False),('AssemblyFloor','assembly-floor',True)]:
-        path = SOURCE / (filename+'.tmj')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='verify original tile selection, TMJ layers and padded atlas')
+    check = parser.parse_args().check
+    atlas = Atlas()
+    rooms = {}
+    for filename, preview, layout in [('Laboratory', 'laboratory', laboratory), ('AssemblyFloor', 'assembly-floor', factory)]:
+        path = SOURCE / (filename + '.tmj')
         source = json.loads(path.read_text(encoding='utf-8'))
-        images = draw_room(source,factory)
-        composite = Image.new('RGBA', images['Ground'].size)
+        room = Room(source, atlas)
+        layout(room)
+        rooms[filename] = (path, preview, source, room)
+    for filename, (path, preview, source, room) in rooms.items():
+        if filename == 'Laboratory':
+            room.mount(36, 18, 360)
+            room.occlude_border()
         for layer in source['layers']:
-            name = layer['name']
-            if name not in images: continue
-            image = images[name]; composite.alpha_composite(image)
-            data = []
-            for y in range(source['height']):
-                for x in range(source['width']):
-                    tile = image.crop((x*16,y*16,x*16+16,y*16+16)); key = tile.tobytes()
-                    if not tile.getbbox(): data.append(0); continue
-                    if key not in ids:
-                        ids[key] = len(tiles)+1; tiles.append(tile)
-                        names.append(f'{preview}.{name.lower()}.{x}.{y}')
-                    data.append(ids[key])
-            layer['data'] = data
-        source['tilesets'] = [{'firstgid':1,'source':'interior.tsj'}]
-        path.write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        composite.convert('RGB').save(PREVIEW/(preview+'.png'))
-    atlas = Image.new('RGBA',(16*34,((len(tiles)+15)//16)*34))
-    for i,tile in enumerate(tiles):
-        tile = tile.resize((32,32),Image.Resampling.NEAREST)
-        # Duplicate each edge pixel through the gutter to prevent interpolation bleed.
-        padded = Image.new('RGBA',(34,34)); padded.paste(tile,(1,1))
-        for x in range(34):
-            for y in [0,33]: padded.putpixel((x,y),tile.getpixel((min(31,max(0,x-1)),min(31,max(0,y-1)))))
-        for y in range(1,33):
-            padded.putpixel((0,y),tile.getpixel((0,y-1))); padded.putpixel((33,y),tile.getpixel((31,y-1)))
-        atlas.paste(padded,(i%16*34,i//16*34))
-    atlas.save(SOURCE/'interior.png')
-    info = dict(type='tileset', version=1.4, tiledversion='1.4.3', name='chapter01_interior',
-        tilewidth=32,tileheight=32,spacing=2,margin=1,columns=16,tilecount=len(tiles),image='interior.png',
-        imagewidth=atlas.width,imageheight=atlas.height,tiles=[{'id':i,'type':name} for i,name in enumerate(names)])
-    (SOURCE/'interior.tsj').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
-    print(f'{len(tiles)} unique tiles, {atlas.width} x {atlas.height} atlas')
+            if layer['name'] in room.layers:
+                layer['data'] = room.layers[layer['name']]
+        update_file(path, encode_json(source), check)
+        update_file(PREVIEW / (preview + '.png'), png(room.compose()), check)
+    image, metadata = atlas.export()
+    data = png(image)
+    update_file(SOURCE / 'interior.tsj', encode_json(metadata), check)
+    for name in ('interior.png', 'interior_field.png'):
+        path = SOURCE / name
+        update_file(path, data, check)
+        update_sprite_frame(path, image.size, check)
+    print(f'{len(atlas.images)} provenanced FC tile stamps, {image.width} x {image.height} atlas.')
 
 
 if __name__ == '__main__':

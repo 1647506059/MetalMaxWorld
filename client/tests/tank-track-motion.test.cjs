@@ -5,7 +5,7 @@ const path = require('node:path');
 const ts = require('typescript');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { tankMapPose } = loadPresentation('presentation/shared/TankMapPose.ts');
-const { FC_MAP_CELL_PIXELS, MAP_PIXEL_SCALE, MAP_TILE_SIZE, MAP_UNIT_SIZE, mapUnitRect } = loadPresentation('presentation/shared/MapScale.ts');
+const { FC_MAP_CELL_PIXELS, MAP_PIXEL_SCALE, MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVEMENT_FRAME_RATE, mapUnitRect } = loadPresentation('presentation/shared/MapScale.ts');
 const source = fs.readFileSync(path.join(__dirname, '../assets/scripts/game/presentation/shared/TankTrackMotion.ts'), 'utf8');
 const moduleValue = { exports: {} };
 new Function('exports', ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText)(moduleValue.exports);
@@ -19,8 +19,7 @@ test('FC map proportions keep actors and terrain at one cell with a shared ancho
     assert.deepEqual([a.x-scroll.x,a.y-scroll.y],[MAP_TILE_SIZE,MAP_TILE_SIZE]);
     assert.equal(mapUnitRect(31,33,15,24,-2).y,a.y-2);
 });
-// Legacy generated tanks still use the optional band compositor. Original FC
-// art uses its actual two source frames and must not scroll arbitrary pixels.
+// The optional band compositor remains available for legacy authored maps.
 const motion = {nativeSize:32,stepMs:60,bands:{
     down:[{x:4,y:4,w:2,h:16},{x:25,y:4,w:2,h:16}],
     up:[{x:4,y:4,w:2,h:16},{x:25,y:4,w:2,h:16}],
@@ -64,8 +63,12 @@ test('opposite headings scroll in opposite directions and a frozen clock preserv
     assert.deepEqual(tankTrackPatches(base, undefined, 'down', 1000), []);
 });
 
-test('active original FC tank preserves its source movement frames and distinct tread phases',()=>{
-    const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/resources/gameplay/v1/tank-animations.json'),'utf8'));
+const runtime = path.join(__dirname,'../assets/resources/gameplay/v1');
+const originals = path.join(__dirname,'../../art/region01_design/animations/tank_fc_original');
+const hd = path.join(__dirname,'../../art/region01_design/animations/tank_guitu_hd_v03');
+
+test('the archived FC tank preserves its source movement frames and distinct tread phases',()=>{
+    const data = JSON.parse(fs.readFileSync(path.join(originals,'tank-fc-layered.animations.json'),'utf8'));
     assert.equal(data.version,'tank.fc.original.1');assert.equal(data.meta.mapAnimationMode,'source-frames');
     assert.equal(data.meta.tool,'original FC pixel extraction');
     assert.equal(data.meta.trackMotion,undefined,'original source frames must not be altered by a synthetic track overlay');
@@ -75,19 +78,38 @@ test('active original FC tank preserves its source movement frames and distinct 
         assert.deepEqual([a.frame.w,a.frame.h,b.frame.w,b.frame.h],[64,64,64,64]);
         assert.notEqual(a.pixelSha256,b.pixelSha256,'source phases must actually animate the treads');
         assert.deepEqual(data.animations[heading+'.idle'].frames,[clip.frames[0]]);
+        const secondPhase = clip.durationsMs[0] / MAP_MOVEMENT_FRAME_RATE;
+        assert.equal(tankMapPose(data,heading,secondPhase,true).yOffset,-2);
+        assert.equal(tankMapPose(data,heading,secondPhase,false).yOffset,0);
     }
 });
 
-test('source tank treads and suspension run at half rate and settle without restarting the parked phase',()=>{
-    const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/resources/gameplay/v1/tank-animations.json'),'utf8'));
+test('the active Guitu HD map uses the approved four-direction atlas at its authored crop positions',()=>{
+    const data = JSON.parse(fs.readFileSync(path.join(runtime,'tank-animations.json'),'utf8'));
+    const atlas = fs.readFileSync(path.join(runtime,'tank-map-atlas.png'));
+    assert.deepEqual(atlas,fs.readFileSync(path.join(hd,'runtime-map-atlas.png')));
+    assert.equal(data.meta.mapAnimationMode,'source-frames');
+    assert.equal(data.meta.trackMotion,undefined,'do not scroll arbitrary pixels of the authored HD treads');
+    for (const [heading,[x,y]] of Object.entries({down:[2,2],left:[138,2],right:[2,70],up:[138,70]})) {
+        const { frames } = data.animations[heading+'.drive'];
+        assert.deepEqual(frames.map(name=>data.frames[name].frame),[
+            {x,y,w:64,h:64}, {x:x+68,y,w:64,h:64},
+        ]);
+        assert.deepEqual(data.animations[heading+'.idle'].frames,[frames[0]]);
+    }
+});
+
+test('Guitu HD alternates its tread frames without moving the ground contact or shifting when parked',()=>{
+    const data=JSON.parse(fs.readFileSync(path.join(runtime,'tank-animations.json'),'utf8'));
+    assert.equal(data.meta.mapGroundedFrames,true);
     const unchanged=JSON.stringify(data);
     for(const heading of ['down','left','right','up']){
         const names=data.animations[heading+'.drive'].frames;
         const poses=[0,199,200,399,400].map(t=>tankMapPose(data,heading,t,true));
         assert.deepEqual(poses.map(p=>p.frame),[names[0],names[0],names[1],names[1],names[0]].map(n=>data.frames[n].frame));
-        assert.deepEqual(poses.map(p=>p.yOffset),[0,0,-2,-2,0]);
+        assert.deepEqual(poses.map(p=>p.yOffset),[0,0,0,0,0]);
         const parked=tankMapPose(data,heading,399,false);
-        assert.deepEqual(parked.frame,data.frames[names[1]].frame);assert.equal(parked.yOffset,0);
+        assert.deepEqual(parked,poses[3]);
         for(let i=0;i<20;i++)assert.deepEqual(tankMapPose(data,heading,399,false),parked,'waiting or foot movement cannot advance the frozen drive clock');
     }
     assert.equal(JSON.stringify(data),unchanged);

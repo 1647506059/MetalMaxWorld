@@ -1,4 +1,7 @@
 /* Populate the authored R01 field landmarks and connect the two trading towns. */
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+
 const stops = {
     waystation: ['rest', '守站人递来一碗清水。床铺收拾好了，在这里歇一会儿吧。'],
     lumberyard: ['salvage', '木料堆后还压着一只工具箱，里面的旧零件可以卖给工具店。'],
@@ -10,98 +13,334 @@ const shops = {
     'facility.r01.vehicle': '整备员：装甲片、炮弹和部件分开计价。把车开过来，我给你看看。',
     'facility.r01.tools': '店员：应急包治伤，维修包补装甲。收来的废料也可以在这里换钱。',
 };
+const shopLabels = {equipment:'人物装备店',tools:'商品工具店',vehicle:'战车店'};
 function driveAt(map, x, y) {
     const ix = x - map.originX, iy = y - map.originY;
-    return [0, 1].every(dx => [0, 1].every(dy => map.drive[(iy + dy) * map.width + ix + dx] === 1));
+    const size = map.vehicleFootprint ?? 1;
+    if (ix < 0 || iy < 0 || ix + size > map.width || iy + size > map.height) return false;
+    for (let dy = 0; dy < size; dy++) for (let dx = 0; dx < size; dx++) {
+        if (map.drive[(iy + dy) * map.width + ix + dx] !== 1) return false;
+    }
+    return true;
 }
-// Native 32px building stamps in the authored wasteland_r01 town tileset.
-const stamps = {
-    equipment: [144,5,5], tools: [169,5,5], vehicle: [259,7,5],
-    inn: [294,4,4], house: [294,4,4], heap: [386,3,2], wreck: [366,3,2],
+// Each building plan is north-up. The characters select matching original
+// pieces from the town tileset, which also defines surface and wall collision.
+const roomTiles = {
+    '.':759, ':':760, ',':761, ';':762, '+':763, '*':764,
+    b:766, B:795, o:767, s:768, p:769, c:770, h:771, k:772, t:773, d:774, i:775,
+    u:777, g:778, x:779, r:780, f:781, w:782, a:783, q:784, z:785, P:569,
 };
-// Two town-atlas decor cells authored by build_town_field_art.py.
-const pineBrush = 412, pineFenceTree = 413;
-function tradingTown(template, title, id, pine) {
-    const width = pine ? 34 : 38, height = 24, gate = pine ? 19 : 12;
-    const count = width*height, walk = Array(count).fill(1), drive = Array(count).fill(1);
-    const layers = ['Ground','Roads','Structures','Decor','Occlusion'].map(name => ({name,data:Array(count).fill(0)}));
-    const [ground,roads,structures,decor] = layers.map(l => l.data);
+const roomWallStarts = {timber:828,adobe:840,steel:852};
+const wallOffsets = {
+    A:0, F:0, M:0, '-':1, '=':1, '~':1, C:2, H:2, N:2,
+    '[':3, '(':3, ']':4, ')':4, _:10,
+};
+const features = {
+    pineCanopy: 564, trunk: 566, woodFence: 567, uprightFence: 568, timber: 570, crate: 571, stool: 572, well: 573,
+    drum: 583, cactus: 584, rock: 585, wheel: 587,
+    parking: 748,
+};
+const facadeTiles = {timber:[797,806],adobe:[807,816],steel:[817,826]};
+const facadeSigns = {equipment:778,tools:777,inn:775};
+const townLayers = (count) => ['Ground','Roads','Structures','Decor','Occlusion'].map(name => ({name,data:Array(count).fill(0)}));
+const pineTown = {
+    id: 'r01_pine', size: [34,24], gate: 19, ground: 560, roadTile: 732, facade:'timber',
+    garage: {x:8,y:19,facing:'south'},
+    garageApron: [6,19,5,2],
+    services: [ ['equipment',5,9,5,7], ['tools',14,8,15,6], ['inn',27,8,27,6], ['vehicle',7,17,6,17] ],
+    buildings: [
+        // Armory, with stocked display bays and a service desk off the front aisle.
+        [2,5,'equipment','松原装备店',3,[
+            'F======H',
+            '[h..k..]',
+            '[..,.,g]',
+            '[.dd..k]',
+            '[..,,,,]',
+            '[k,,.s.]',
+            '###.####',
+        ]],
+        // Stock shelves enclose the offset aisles inside the continuous outside wall.
+        [11,4,'tools','松原工具店',3,[
+            'A--------C',
+            '[hah.cahh]',
+            '[a.....th]',
+            '[.ddd..th]',
+            '[..,,.t..]',
+            '[hPPPkPPa]',
+            '[hq....at]',
+            '###.######',
+        ]],
+        // Lodge with a sitting room, reception, and a rear pair of sleeping bays.
+        [23,2,'inn','松原旅人之家',4,[
+            'F=======H',
+            '[bq...qb]',
+            '[B..q..B]',
+            '[_..h.._]',
+            '[o....fw]',
+            '[s.dd..i]',
+            '[p..,o..]',
+            '[..zz.s.]',
+            '####.####',
+        ]],
+        // Timber-yard workshop. The two vehicle lanes continue into the service court.
+        [3,13,'vehicle','松原战车工棚',4,[
+            'A-------C',
+            '[xq.++xh]',
+            '[t..**.a]',
+            '[f..++..]',
+            '[x..**..]',
+            '####++###',
+        ]],
+        // Two cottages and a larger family house, each with its own room.
+        [1,1,'home-1','林边人家',3,[
+            'F=====H',
+            '(bpo.f)',
+            '(B.z..)',
+            '###.###',
+        ]],
+        [13,14,'home-2','伐木工住处',3,[
+            'F====H',
+            '(bc..)',
+            '(B.zp)',
+            '(...o)',
+            '###.##',
+        ]],
+        [25,15,'home-3','松原居民家',2,[
+            'F=====H',
+            '(bfq.b)',
+            '(B.c.B)',
+            '(o.z.f)',
+            '(s.p..)',
+            '##.####',
+        ]],
+    ],
+    lanes: [ [18,12,4,12], [10,12,14,3], [5,19,16,3], [4,12,8,1],
+        [13,11,4,3], [20,11,5,3], [20,21,12,2] ],
+    footpath: [ [8,3,3,1], [10,10,3,2], [25,11,4,2], [1,12,2,6] ],
+    trees: [ [2,2], [5,2], [8,1], [10,1], [11,2], [12,1], [14,1], [17,3], [20,1], [28,1],
+        [5,5], [8,4], [12,4], [16,3], [19,5], [23,5],
+        [2,17], [3,20], [13,21], [15,20], [25,17], [26,20], [31,20] ],
+    props: [ ['woodFence',22,16], ['woodFence',23,16], ['timber',21,15], ['timber',22,15], ['timber',23,15],
+        ['crate',24,16], ['stool',29,11], ['stool',24,11], ['woodFence',11,4], ['wheel',4,22] ],
+    inn: '老板娘放下热乎的松籽汤，给你腾了一张床。',
+};
+const duneTown = {
+    id: 'r01_dune', size: [38,24], gate: 12, ground: 684, roadTile: 544, facade:'adobe',
+    garage: {x:22,y:8,facing:'south'},
+    garageApron: [20,8,5,2],
+    services: [ ['tools',5,9,5,7], ['vehicle',21,6,20,6], ['equipment',30,10,30,8], ['inn',5,19,5,17] ],
+    buildings: [
+        // Pantry and connected stock aisle behind the supply counters.
+        [2,4,'tools','鸣沙工具商铺',3,[
+            'M~~~~~~~N',
+            '(aa.hth.)',
+            '(w..h.a.)',
+            '(h......)',
+            '(drr...r)',
+            '(PPPPPPP)',
+            '(w;..u..)',
+            '###.#####',
+        ]],
+        // Sand-cleaning garage. Equipment stays in the wings beside the long paved bay.
+        [17,1,'vehicle','鸣沙战车车库',4,[
+            'A-------C',
+            '[ax.++qw]',
+            '[w..**.h]',
+            '[..r++a.]',
+            '[.t.**..]',
+            '[...++x.]',
+            '####++###',
+        ]],
+        // Armory with a small fitting area open to the waiting aisle.
+        [28,5,'equipment','鸣沙装备店',2,[
+            'M~~~~~~N',
+            '(h.g..k)',
+            '(k,.,kp)',
+            '(q...s.)',
+            '(.rr...)',
+            '(.;;...)',
+            '(o.z.s.)',
+            '##.#####',
+        ]],
+        // Inn with screened sleeping rooms and water by the street door.
+        [2,13,'inn','鸣沙旅人之家',3,[
+            'M~~~~~~~N',
+            '(bq...qb)',
+            '(B..q..B)',
+            '(..p.q..)',
+            '(o...f,w)',
+            '(.rr.i..)',
+            '(..,,.s.)',
+            '(w..z.o.)',
+            '###.#####',
+        ]],
+        [29,1,'home-1','鸣沙北街民居',2,[
+            'M~~~~N',
+            '(o.bp)',
+            '(.zBf)',
+            '##.###',
+        ]],
+        [30,16,'home-2','鸣沙南街民居',2,[
+            'M~~~~~N',
+            '(bqp..)',
+            '(B.h..)',
+            '(o...w)',
+            '(f..zs)',
+            '##.####',
+        ]],
+    ],
+    awnings: [[18,14],[27,15]],
+    lanes: [ [11,16,4,8], [11,14,5,2], [12,12,5,2], [14,10,11,2], [19,8,5,3],
+        [23,11,9,3], [7,11,8,3], [5,10,3,3], [7,16,5,4], [11,6,3,4] ],
+    footpath: [ [5,12,2,1], [5,22,6,1], [16,14,2,2], [17,15,5,2],
+        [27,16,3,2], [27,22,7,1], [34,1,3,4] ],
+    props: [ ['well',20,17], ['stool',19,16],
+        ['drum',17,13], ['crate',10,16], ['wheel',25,9], ['cactus',4,3],
+        ['cactus',33,5], ['cactus',34,9], ['cactus',34,20], ['cactus',3,14],
+        ['rock',4,4], ['rock',35,8], ['rock',35,15], ['rock',7,3], ['rock',9,18] ],
+    inn: '店主抖了抖床铺上的黄沙。歇够了再上路。',
+};
+function roomWallOffset(row, x, y, exit, doorWidth) {
+    if (row[x] !== '#') return wallOffsets[row[x]];
+    if (y === exit.y && x === exit.x-1) return 8;
+    if (y === exit.y && x === exit.x+doorWidth) return 9;
+    if (x === 0 || row[x-1] === ' ') return 5;
+    if (x === row.length-1 || row[x+1] === ' ') return 7;
+    return 6;
+}
+function composeRoom(layout, building, tiles) {
+    const [x,y,key,title,opening,plan] = building;
+    const width = plan[0].length, vehicle = key === 'vehicle';
+    const exit = {x:opening,y:plan.length-1};
+    const spawn = {x:opening,y:exit.y-1};
+    const door = {x:x+opening,y:y+exit.y};
+    const rows = vehicle ? [...plan,' '.repeat(opening)+'++'+' '.repeat(width-opening-2)] : plan;
+    const height = rows.length, layers = townLayers(width*height);
+    const ground = layers[0].data, structures = layers[2].data;
+    const floor = vehicle ? 763 : layout.facade === 'adobe' ? 762 : 759;
+    const wallStart = roomWallStarts[vehicle ? 'steel' : layout.facade];
+    for (const [rowY,row] of rows.entries()) for (const [rowX,cell] of Array.from(row).entries()) {
+        if (cell === ' ') continue;
+        const wall = roomWallOffset(row,rowX,rowY,exit,vehicle ? 2 : 1);
+        const gid = wall === undefined ? roomTiles[cell] : wallStart+wall;
+        if (!gid || !tiles[gid] || row.length !== width) throw Error(`Invalid ${layout.id} room cell ${key} ${rowX},${rowY}`);
+        const index = rowY*width+rowX;
+        const fixture = cell === 'P' || !tiles[gid].walk;
+        if (wall === undefined || wall >= 10) ground[index] = fixture ? floor : gid;
+        if (fixture) structures[index] = gid;
+    }
+    const service = layout.services.find(([kind])=>kind===key);
     const objects = [];
-    const block = i => { walk[i]=drive[i]=0; };
+    if (service) {
+        const [kind,shopX,shopY,residentX,residentY] = service;
+        const point = {x:shopX-x,y:shopY-y,width:1,height:1,kind:'facility',resident:{x:residentX-x,y:residentY-y}};
+        if (kind === 'inn') objects.push({...point,id:layout.id+'.inn',fieldAction:'rest',label:'旅人之家',text:layout.inn});
+        else {
+            const id = 'facility.r01.'+kind;
+            objects.push({...point,id,label:shopLabels[kind],text:shops[id]});
+        }
+    }
+    return {key,title,door,exit,spawn,width,height,layers,objects,
+        ...(vehicle ? {vehicle:true} : {}), ...(key === 'tools' ? {vehicleEntry:true} : {})};
+}
+function tradingTown(template, title, layout, tiles) {
+    const { id, gate, garage } = layout;
+    const [width,height] = layout.size;
+    const count = width*height;
+    const layers = townLayers(count);
+    const [ground,roads,structures,decor,occlusion] = layers.map(layer => layer.data);
+    const pine = layout === pineTown;
+    const index = (x,y) => y*width+x;
     for (let y=0;y<height;y++) for (let x=0;x<width;x++) {
-        const i = y*width+x;
-        ground[i] = (pine ? 5 : 1) + ((x*13+y*7+x*y)%4);
+        const i = index(x,y);
+        ground[i] = layout.ground + ((x*13+y*7+x*y)%4);
         if (y === 0 || x === 0 || x === width-1 || (y === height-1 && (x<gate-1 || x>gate+2))) {
-            structures[i] = y === 0 || y === height-1 ? 53 : 54; block(i);
+            structures[i] = pine ? (y === 0 || y === height-1 ? features.woodFence : features.uprightFence) : features.rock;
         }
     }
-    const blocks = pine ? [
-        ['equipment',3,4],['tools',12,3],['inn',25,4],['vehicle',4,14],['house',27,15],['heap',12,16],
-    ] : [
-        ['tools',3,4],['vehicle',18,3],['equipment',28,5],['inn',3,15],['house',30,16],['wreck',18,17],
-    ];
-    for (const [kind,x,y] of blocks) {
-        const [gid,w,h] = stamps[kind];
-        for (let dy=0;dy<h;dy++) for (let dx=0;dx<w;dx++) {
-            const i=(y+dy)*width+x+dx;
-            structures[i]=gid+dy*w+dx; block(i);
+    const rooms = layout.buildings.map(building=>composeRoom(layout,building,tiles));
+    for (const room of rooms) {
+        const [first,doorTile] = facadeTiles[room.vehicle ? 'steel' : layout.facade];
+        const left = room.door.x-room.exit.x, top = room.door.y-2;
+        // Widen the matching left/middle/right FC facade to the width needed by the parcel.
+        for (let dy=0;dy<3;dy++) for (let dx=0;dx<room.width;dx++) {
+            const x=left+dx, y=top+dy;
+            if (x<=0 || y<=0 || x>=width-1 || y>=height-1) throw Error(`Invalid ${id} facade cell ${room.key} ${x},${y}`);
+            const side = dx === 0 ? 0 : dx === room.width-1 ? 2 : 1;
+            structures[index(x,y)]=first+dy*3+side;
         }
-        const point = {x:x+Math.floor(w/2),y:y+h,width:1,height:1,kind:'facility'};
-        const shopId = 'facility.r01.'+kind;
-        if (shops[shopId]) objects.push({...template.objects.find(o=>o.id===shopId),...point,text:shops[shopId]});
-        else if (kind === 'inn') objects.push({...point,id:id+'.inn',fieldAction:'rest',label:'旅人之家',
-            text:pine ? '老板娘放下热乎的松籽汤，给你腾了一张床。' : '店主抖了抖床铺上的黄沙。歇够了再上路。'});
+        structures[index(room.door.x,room.door.y)] = doorTile;
+        if (room.vehicle) structures[index(room.door.x+1,room.door.y)] = doorTile+1;
+        const sign = facadeSigns[room.key];
+        if (sign) decor[index(room.door.x+1,room.door.y-1)] = sign;
     }
-    if (pine) {
-        for (const [x,y] of [[3,2],[5,2],[8,2],[23,17],[26,13],[30,13],[16,17],[7,21],
-            [3,20],[11,21],[15,22],[23,21],[28,21],[32,22]]) decor[y*width+x]=pineBrush;
-        // Taller conifers sit on the already blocked fence cells.
-        for (const x of [3,4,9,10,14,15,25,26,30,31]) decor[x]=pineFenceTree;
-        for (const x of [2,3,8,9,14,15,23,24,29,30]) decor[(height-1)*width+x]=pineFenceTree;
-    } else {
+    for (const [x,y] of layout.awnings || []) {
+        structures[index(x,y)] = 574;
+        structures[index(x+1,y)] = 575;
+        structures[index(x,y+1)] = 576;
+        structures[index(x+1,y+1)] = 577;
+    }
+    for (const [kind,x,y] of layout.props) {
+        if (!structures[index(x,y)]) decor[index(x,y)] = features[kind];
+    }
+    for (const [x,y] of layout.trees || []) {
+        if (structures[index(x,y)] || structures[index(x,y+1)]) continue;
+        structures[index(x,y+1)] = features.trunk;
+        occlusion[index(x,y)] = features.pineCanopy;
+    }
+    if (!pine) {
         // Sandstone corners soften the pool without changing its original collision footprint.
         const shoreRows=[[23,25],[22,26],[22,26],[23,26]];
         const waterAt=(x,y)=>y>=15 && y<15+shoreRows.length && x>=shoreRows[y-15][0] && x<=shoreRows[y-15][1];
         for (let y=15;y<=18;y++) for (let x=22;x<=26;x++) {
-            const i=y*width+x;
-            block(i);
-            if (!waterAt(x,y)) { structures[i]=49+(x+y)%4; continue; }
-            ground[i]=13+(x+y)%4;
+            const i=index(x,y);
+            if (!waterAt(x,y)) { structures[i]=features.rock; continue; }
             const mask=(waterAt(x,y-1)?0:1)+(waterAt(x+1,y)?0:2)+(waterAt(x,y+1)?0:4)+(waterAt(x-1,y)?0:8);
-            if (mask) decor[i]=68+mask;
-        }
-        for (const [x,y] of [[21,15],[21,17],[26,14],[26,19]]) decor[y*width+x]=63;
-    }
-    // The dirt road is a drivable lane. Bare sand and grass remain freely traversable.
-    const lanes = new Set();
-    const pave = (x,y) => { if (drive[y*width+x]) lanes.add(y*width+x); };
-    for (let y=10;y<height;y++) for (let x=gate-1;x<=gate+2;x++) pave(x,y);
-    for (let y=10;y<=12;y++) for (let x=3;x<width-3;x++) pave(x,y);
-    for (const door of objects) {
-        if (door.y<=12) {
-            for (let y=door.y;y<=10;y++) for (let x=door.x;x<=door.x+1;x++) pave(x,y);
-        } else {
-            for (let y=door.y;y<=door.y+1;y++)
-                for (let x=Math.min(gate,door.x);x<=Math.max(gate,door.x)+1;x++) pave(x,y);
+            ground[i]=mask ? 700+mask : 696+(x+y)%4;
         }
     }
-    for (const i of lanes) {
-        const mask=(lanes.has(i-width)?0:1)+(lanes.has(i+1)?0:2)+(lanes.has(i+width)?0:4)+(lanes.has(i-1)?0:8);
-        // Continue the dirt road through the southern edge and out of town.
-        roads[i]=17+(Math.floor(i/width)===height-1 ? mask & ~4 : mask);
+    function pave(regions, tile, keepRoad) {
+        const lane = new Set();
+        for (const [x,y,w,h] of regions) for (let dy=0;dy<h;dy++) for (let dx=0;dx<w;dx++) {
+            const i=index(x+dx,y+dy);
+            if (tiles[ground[i]].drive && (!keepRoad || !roads[i])) lane.add(i);
+        }
+        for (const i of lane) {
+            const mask = (lane.has(i-width)?0:1)+(lane.has(i+1)?0:2)+(lane.has(i+width)?0:4)+(lane.has(i-1)?0:8);
+            roads[i]=tile+(Math.floor(i/width)===height-1 ? mask & ~4 : mask);
+        }
     }
-    const garage = pine ? {x:8,y:19,facing:'south'} : {x:22,y:8,facing:'south'};
-    for (let dy=0;dy<2;dy++) for (let dx=0;dx<2;dx++) decor[(garage.y+dy)*width+garage.x+dx]=64;
+    pave(layout.lanes,layout.roadTile,false);
+    pave(layout.footpath,716,true);
+    // The parking bay sits one cell to the side of the garage mouth.
+    // A continuous level apron joins the two and leaves room to line up a tank.
+    const [apronX,apronY,apronWidth,apronDepth] = layout.garageApron;
+    for (let y=apronY; y<apronY+apronDepth; y++) for (let x=apronX; x<apronX+apronWidth; x++) {
+        const i=index(x,y);
+        ground[i] = 688+(x+y)%4;
+        roads[i] = 0;
+    }
+    for (let dy=0;dy<2;dy++) for (let dx=0;dx<2;dx++) decor[index(garage.x+dx,garage.y+dy)]=features.parking;
+    const walk = Array(count).fill(0), drive = Array(count).fill(0);
+    for (const {data} of layers) for (const [i,gid] of data.entries()) {
+        if (gid && tiles[gid].collision) {
+            walk[i]=Number(tiles[gid].walk);
+            drive[i]=Number(tiles[gid].drive);
+        }
+    }
     const safe = { x:gate,y:height-3,facing:'north' };
     return {
-        map:{...template,id,title,width,height,objects,walk,drive,spawns:{south_gate:safe,gate_safe:safe,garage},
+        map:{...template,id,title,width,height,objects:[],walk,drive,spawns:{south_gate:safe,gate_safe:safe,garage},
             portals:[{...template.portals[0],x:gate,y:height-2,id:'portal.from.'+id,targetSpawnId:id}]},
-        view:{width,height,originX:0,originY:0,atlas:'town',firstGid:1,layers}
+        view:{width,height,originX:0,originY:0,atlas:'town',firstGid:1,layers}, rooms,
     };
 }
 function addFieldSites(world, manifest, town) {
-    const maps = {}, views = {};
+    const maps = {}, views = {}, rooms = {};
     const objects = new Map(world.objects.map(o => [o.id, o]));
+    const townTiles = JSON.parse(readFileSync(join(__dirname,'../assets/maps/r01_fc/wasteland_r01_field.tsj'),'utf8'));
+    const traversal = Object.fromEntries(townTiles.tiles.map(tile => [tile.id+1,
+        Object.fromEntries(tile.properties.map(prop => [prop.name,prop.value]))]));
     for (const source of manifest.objectIndex) {
         const obj = objects.get(source.id) || { id: source.id, kind: source.kind === 'npc' ? 'facility' : 'landmark',
             label: source.label, x: source.x, y: source.y, width: source.width, height: source.height };
@@ -117,9 +356,10 @@ function addFieldSites(world, manifest, town) {
                 trigger: {x:source.x, y:source.y+source.height-1, width:source.width, height:1} });
             obj.x = x; obj.y = y; obj.width = obj.height = 1;
             obj.text = source.label + '城门。沿城门地标入镇，南门返回荒野。';
-            const settlement = tradingTown(town,source.label,id,north);
+            const settlement = tradingTown(town,source.label,north ? pineTown : duneTown,traversal);
             maps[id] = settlement.map;
             views[id] = settlement.view;
+            rooms[id] = settlement.rooms;
             continue;
         }
         let stop = stops[source.kind];
@@ -147,6 +387,6 @@ function addFieldSites(world, manifest, town) {
         while (right+1<settlement.width && settlement.walk[row+right+1]) right++;
         exit.trigger={x:left,y:exit.y,width:right-left+1,height:settlement.height-exit.y};
     }
-    return { maps, views };
+    return { maps, views, rooms };
 }
 module.exports = { addFieldSites };

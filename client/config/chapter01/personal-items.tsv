@@ -1,0 +1,8 @@
+id	name	category	sell	useId	effect	amount	exploration	battle
+item.heal	应急包	consumable	10	heal	restoreHp	40	any	any
+item.scrap	可回收废料	material	15
+item.family_toolbag	父亲的工具包	quest
+item.parts_list	零件清单	quest
+item.experiment_tag	实验标签	quest
+item.transport_mark	运输标记	quest
+item.personal_notebook	旧记事本	quest

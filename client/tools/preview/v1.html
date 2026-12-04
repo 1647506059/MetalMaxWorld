@@ -7,20 +7,40 @@
     *{box-sizing:border-box}
     :root{color-scheme:dark;font:15px/1.5 "Microsoft YaHei",system-ui,sans-serif}
     body{--accent:#c7d59d;--panel:#202b22;--line:#53634a;--muted:#b9c0ad;margin:0;background:#101917;color:#f2e9cd}
-    main{max-width:1312px;margin:auto;padding:clamp(10px,2vw,28px)}
+    main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:clamp(8px,1.2vw,18px)}
     [hidden]{display:none!important}
     h1,h2,h3,p{margin:0}h1{font-size:clamp(18px,2vw,26px);letter-spacing:.05em}h2{font-size:19px}h3{font-size:15px}
     .mast,.map-heading,.field-heading,.battle-header,.toolbar,.pad-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .mast{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}.mast span{font-size:14px;color:var(--muted)}
-    .game-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(226px,275px);gap:14px;align-items:start}
+    .mast{flex:none;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}.mast span{font-size:14px;color:var(--muted)}
+    .game-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(226px,20vw,300px);grid-template-rows:minmax(0,1fr);gap:12px}
     .map-shell,.rail,.battle-window,#battle{border:2px solid var(--line);background:var(--panel);min-width:0}
-    .map-heading{padding:8px 12px 8px 14px;border-bottom:2px solid var(--line);box-shadow:inset 4px 0 var(--accent);flex-wrap:wrap}
-    #location{font-size:clamp(15px,1.6vw,20px)}#map-class{color:var(--accent);font-size:13px;border:1px solid var(--line);padding:1px 7px}
+    .map-shell{position:relative;min-height:0;display:flex;flex-direction:column}
+    .map-shell>header,#collision-legend,#message{flex:none}
+    .rail{min-height:0;overflow:auto}
+    .map-heading{padding:8px 12px 8px 14px;border-bottom:2px solid var(--line);box-shadow:inset 4px 0 var(--accent)}
+    #location{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(15px,1.6vw,20px)}
+    #map-class{flex:none;color:var(--accent);font-size:13px;border:1px solid var(--line);padding:1px 7px}
     #collision-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;padding:5px 10px;border-bottom:1px solid var(--line);font-size:13px}
     #collision-legend span{display:inline-flex;align-items:center;gap:5px}#collision-legend span::before{content:"";width:9px;height:9px;background:currentColor}
     #collision-footprint{color:var(--muted);font-size:12px}#collision-debug[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:#283a2c}
-    canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}#map{width:100%;background:#171e21}
-    #message{padding:10px 14px;min-height:45px;border-top:2px solid var(--line);white-space:pre-line;color:#f2e9cd}
+    canvas{display:block;image-rendering:pixelated}
+    #map-stage{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#171e21}
+    #map-stage:has(> #map[hidden]){display:none}
+    #map{position:absolute;inset:0;width:100%;height:100%}
+    #message{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;min-height:45px;max-height:36dvh;overflow:auto;border-top:2px solid var(--line);color:#f2e9cd;background:var(--panel)}
+    .map-shell:has(#map:not([hidden]))>#message{position:absolute;inset:auto 0 0;z-index:1}
+    #message[data-interaction="plain"]{display:block}
+    #message[data-interaction="dialogue"],#message[data-interaction="investigation"]{min-height:92px;background:#171f1b}
+    #interaction-visual{grid-column:1;display:block;width:68px;height:68px;object-fit:contain;image-rendering:pixelated;padding:3px;background:#101715;border:1px solid var(--line)}
+    #message[data-interaction="dialogue"] #interaction-visual{border-color:var(--accent)}
+    .interaction-text{grid-column:2;min-width:0}
+    #message:has(#interaction-visual[hidden]) .interaction-text{grid-column:1/3}
+    #interaction-title{margin:0 0 3px;color:var(--accent);font-size:16px;line-height:1.35}
+    #interaction-copy{white-space:pre-line;overflow-wrap:anywhere}
+    #interaction-feedback{margin-top:4px;white-space:pre-line}
+    .interaction-controls{grid-column:3;align-self:end;display:flex;justify-content:flex-end;gap:6px}
+    .interaction-controls:has(#interaction-next[hidden]):has(#interaction-close[hidden]){display:none}
+    .interaction-controls button{white-space:nowrap}
     .rail>section,.rail>details{padding:12px 14px;border-bottom:1px solid var(--line)}.rail>:last-child{border-bottom:0}
     .rail h3{margin-bottom:5px;color:var(--accent)}#status,#battle-party{font-variant-numeric:tabular-nums;white-space:pre-line}
     #danger,#loading,.hint,.subtle{font-size:13px;color:var(--muted)}#danger:not(:empty){margin-top:5px}
@@ -34,24 +54,35 @@
     .pad-controls .hint{max-width:96px}.toolbar{justify-content:flex-start;flex-wrap:wrap}.toolbar button{flex:auto}
     summary{cursor:pointer;color:var(--muted)}details[open]>summary{margin-bottom:8px}
     .field-heading{border-bottom:1px solid var(--line);padding:7px 12px}.field-heading button{min-height:30px}
-    #field-panel{padding-bottom:4px}#field-summary{padding:10px 14px;white-space:pre-line}#field-actions{display:grid;gap:4px;padding:0 12px 8px}
+    #field-panel{flex:1 1 0;min-height:0;overflow:auto;padding-bottom:4px}#field-summary{padding:10px 14px;white-space:pre-line}#field-actions{display:grid;gap:4px;padding:0 12px 8px}
     #field-actions button{text-align:left;min-height:36px}#field-navigation{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 8px 10px}
     #field-actions button::before{content:attr(data-slot);display:inline-block;min-width:1.4em;color:var(--accent);font:13px monospace}
     #survey-content{padding:8px}#loading:not(:empty){margin-top:6px}
-    #battle{padding:clamp(8px,1.6vw,18px);background:#0d1110;max-width:1000px;margin:auto}#battle-region,#battle-caption,#menu-context{color:#ebce8c}
-    #battle-canvas{width:100%;margin:8px auto;background:#090c0d}#battle-caption{text-align:center;min-height:25px;margin-bottom:6px}
-    .battle-windows{display:grid;grid-template-columns:minmax(170px,.8fr) 1.5fr;gap:8px}.battle-window{background:#101516;padding:10px 12px}
+    #battle{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(90px,1fr) auto auto;gap:8px;overflow:auto;padding:clamp(8px,1.6vw,18px);background:#0d1110}#battle-region,#battle-caption,#menu-context{color:#ebce8c}
+    #battle-stage{display:grid;place-items:center;container-type:size;min-width:0;min-height:0;background:#090c0d}
+    #battle-canvas{width:min(100cqw,240cqh);height:auto;aspect-ratio:12 / 5}#battle-caption{text-align:center;min-height:25px}
+    .battle-windows{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(0,1.5fr);gap:8px;max-height:48dvh;overflow:auto}.battle-window{background:#101516;padding:10px 12px}
     .battle-window h3{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:7px;color:var(--accent)}
     #battle-actions{display:grid;grid-template-columns:1fr 1fr;gap:3px}#battle-actions button{text-align:left}#targets{display:grid;gap:3px;grid-column:1/-1}
     #battle-log{white-space:pre-line;max-height:120px;overflow:auto;font-size:14px}#menu-context{font-size:14px}#auto{margin-top:8px}
-    #encounter-flash{position:fixed;inset:0;width:100vw;height:100vh;z-index:10}
+    #encounter-flash{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
     @media(max-width:740px){
-      main{padding:8px}.mast{margin-bottom:8px;padding:3px 2px 6px}.game-layout{display:flex;flex-direction:column;gap:7px}.map-shell,.rail{width:100%}
-      .rail{display:grid;grid-template-columns:1fr 1fr}.rail>section,.rail>details{padding:7px 9px}.rail .controls{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px}.action-grid{flex:1}.pad-controls{margin:0}.pad-controls .hint{display:none}
-      .rail>details{grid-column:1/-1}.map-heading{padding:4px 8px}#message{min-height:32px;padding:5px 8px}.battle-header{align-items:flex-start;flex-wrap:wrap}
-      .battle-window{padding:7px}.battle-windows{grid-template-columns:minmax(116px,.8fr) minmax(0,1.15fr)}
+      main{padding:8px}.mast{margin-bottom:8px;padding:3px 2px 6px}.game-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(268px,46dvh);gap:7px}
+      .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.rail>section,.rail>details{padding:7px 9px}.rail .controls{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px}.action-grid{flex:1}.pad-controls{margin:0}.pad-controls .hint{display:none}
+      .rail>details{grid-column:1/-1}.map-heading{padding:4px 8px}.battle-header{align-items:flex-start;flex-wrap:wrap}
+      #message{grid-template-columns:auto minmax(0,1fr);gap:7px 10px;min-height:32px;padding:7px 8px}
+      #message[data-interaction="dialogue"],#message[data-interaction="investigation"]{min-height:70px}
+      #interaction-visual{width:54px;height:54px;align-self:start}
+      #interaction-title{font-size:15px}.interaction-controls{grid-column:1/-1}
+      .battle-window{padding:7px}.battle-windows{grid-template-columns:minmax(116px,.8fr) minmax(0,1.15fr)}.pad{grid-template-columns:repeat(3,40px)}.pad button{min-height:40px}
     }
-    @media(max-width:740px){.pad{grid-template-columns:repeat(3,40px)}.pad button{min-height:40px}}
+    @media(max-height:540px){
+      main{padding:6px}.mast{margin-bottom:6px;padding-bottom:4px}.game-layout{gap:6px}
+      .rail>section,.rail>details{padding:5px 8px}.rail h3{margin-bottom:2px}.map-heading{padding-block:3px}
+    }
+    @media(min-width:741px) and (max-height:540px){
+      .rail{display:flex;flex-direction:column}.rail>section,.rail>details{flex:none}.rail>.controls{order:-1}
+    }
     @media(max-width:420px){.action-grid{gap:3px}.action-grid button{font-size:14px;min-height:32px}.rail .controls{gap:6px}}
   </style>
 </head>
@@ -67,13 +98,24 @@
           <span id="collision-key-both"></span><span id="collision-key-walk"></span>
           <span id="collision-key-drive"></span><span id="collision-key-blocked"></span><small id="collision-footprint"></small>
         </div>
-        <canvas id="map" width="960" height="576" aria-label="探索地图"></canvas>
+        <div id="map-stage"><canvas id="map" width="960" height="576" aria-label="探索地图"></canvas></div>
+        <section id="message" data-interaction="plain" aria-label="互动信息">
+          <img id="interaction-visual" alt="" hidden>
+          <div class="interaction-text" aria-live="polite" aria-atomic="true">
+            <h3 id="interaction-title" hidden></h3>
+            <p id="interaction-copy">手腕上还系着样本编号。终端上写着“适配失败，移交回收”。</p>
+            <p id="interaction-feedback" class="subtle" hidden></p>
+          </div>
+          <div class="interaction-controls">
+            <button id="interaction-next" class="primary" hidden>继续</button>
+            <button id="interaction-close" hidden>收起</button>
+          </div>
+        </section>
         <section id="field-panel" hidden aria-label="探索菜单">
           <header class="field-heading"><h2 id="field-title"></h2><button id="field-close">返回探索</button></header>
           <div id="survey-content" hidden></div><div id="field-summary"></div><div id="field-actions"></div>
           <div id="field-navigation" hidden><button id="field-prev">上一页</button><span id="field-page"></span><button id="field-next">下一页</button></div>
         </section>
-        <div id="message" aria-live="polite">手腕上还系着样本编号。终端上写着“适配失败，移交回收”。</div>
       </div>
       <aside class="rail" id="world-status">
         <section><h3>当前目标</h3><p id="progress"></p><div id="danger"></div><div id="loading"></div></section>
@@ -98,7 +140,7 @@
       <div class="battle-header"><div><small id="battle-region"></small><h2 id="battle-heading"></h2></div>
         <div class="toolbar"><button id="battle-speed">速度 1×</button><button id="battle-skip">跳过演出</button><button id="battle-sound">音效 开</button><button id="battle-motion">闪烁 开</button></div>
       </div>
-      <canvas id="battle-canvas" width="960" height="400" aria-label="战斗场景"></canvas>
+      <div id="battle-stage"><canvas id="battle-canvas" width="960" height="400" aria-label="战斗场景"></canvas></div>
       <div id="battle-caption" aria-live="polite"></div>
       <div class="battle-windows">
         <section class="battle-window"><h3 id="command-heading">战斗指令</h3>

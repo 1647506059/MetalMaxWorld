@@ -1,0 +1,250 @@
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const columns = {
+    personalities: ['id', 'traits', 'voice'],
+    profiles: ['id', 'name', 'role', 'personalityId', 'requiresWalk', 'portraitKey'],
+    placements: ['mapId', 'objectId', 'npcId'],
+    dialogue: ['id', 'npcId', 'kind', 'text'],
+    interactions: ['sequence', 'order', 'kind', 'speakerId', 'text'],
+    topics: ['npcId', 'id', 'label', 'lineId', 'alternateLineId', 'requiresFlag'],
+    clues: ['id', 'title', 'summary', 'targetId', 'visibility'],
+    'clue-sources': ['clueId', 'npcId', 'lineId', 'trigger'],
+    bounty: ['id', 'objectId', 'payout', 'landmarkId', 'routeClueId', 'collectionClueId'],
+};
+
+const fixedLines = [
+    'townsperson.first', 'townsperson.after-home', 'townsperson.revisit',
+    'father.before-news', 'father.drive', 'father.rest', 'father.home', 'father.home-vehicle',
+    'father.homeless-vehicle', 'father.home-end', 'camp.drive', 'camp.shazhou.before-home',
+    'guild.before-home', 'guild.claimed', 'guild.pending', 'guild.wanted',
+    'scrapyard.before-home', 'scrapyard.wanted', 'scrapyard.pending', 'scrapyard.claimed',
+    'bounty.label.wanted', 'bounty.label.pending', 'bounty.label.claimed', 'bounty.pending', 'bounty.aftermath',
+    'bounty.journal.claimed', 'bounty.journal.pending', 'bounty.journal.wanted', 'bounty.journal.unseen',
+    'bounty.objective.claimed', 'bounty.objective.wanted', 'bounty.objective.unseen',
+];
+
+const bountyPlaceholders = ['payout', 'route', 'collection'];
+const fatherSearchClue = 'clue.r01.father_search';
+const bountyRouteClue = 'clue.r01.rivetjaw.route';
+const interactionSequences = ['townsperson.first', 'father.home', 'father.home-end', 'father.rest'];
+const interactionArt = path.join(__dirname, '../assets/resources/gameplay/interaction');
+const heroPortrait = 'speaker-hero';
+
+function requireId(id, where) {
+    if (!/^[a-z][a-z0-9_]*(?:[.-][a-z0-9_]+)+$/.test(id)) throw Error(where + ': invalid ID ' + id);
+}
+
+function requireText(text, field, where) {
+    if (!text.trim()) throw Error(where + ': ' + field + ' must contain text');
+}
+
+function insert(record, key, value, where) {
+    if (Object.hasOwn(record, key)) throw Error(where + ': duplicate key ' + key);
+    record[key] = value;
+}
+
+function interactionImage(key, files, where) {
+    const filename = key + '.png';
+    if (!files.has(filename)) throw Error(where + ': missing interaction PNG ' + filename);
+    const bytes = fs.readFileSync(path.join(interactionArt, filename));
+    if (bytes.length < 33 || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
+        || bytes.toString('ascii', 12, 16) !== 'IHDR' || !bytes.readUInt32BE(16) || !bytes.readUInt32BE(20)) {
+        throw Error(where + ': invalid interaction PNG ' + filename);
+    }
+    return crypto.createHash('sha256').update(bytes).digest('hex');
+}
+
+function validatePlaceholders(text, id, kind, isBountyTopic, where) {
+    const allowed = id === 'father.home-vehicle' ? ['sp', 'maxSp', 'ammo'] :
+        (isBountyTopic || kind === 'aftermath' || /^(?:guild\.|scrapyard\.|bounty\.(?:journal\.|pending$|aftermath$))/.test(id))
+            ? bountyPlaceholders : [];
+    const withoutPlaceholders = text.replace(/\{([a-z][a-zA-Z]*)\}/g, (_match, key) => {
+        if (!allowed.includes(key)) throw Error(where + ': unsupported dialogue placeholder ' + key);
+        return '';
+    });
+    if (/[{}]/.test(withoutPlaceholders)) throw Error(where + ': malformed dialogue placeholder');
+}
+
+function compileChapterNpcTables({ readTable, maps }) {
+    function rows(table) {
+        const filename = 'npc-' + table + '.tsv';
+        return readTable(filename, columns[table]).map(row => [row, filename + ':' + readTable.lineNumber(row)]);
+    }
+
+    const profiles = {}, personalities = {}, placements = {}, lines = {}, dialogue = {}, clues = {};
+    const interactionLines = {}, inspectionVisuals = {};
+    const mapList = Object.values(maps);
+    const objectIds = new Set(mapList.flatMap(map => map.objects.map(object => object.id)));
+    const placed = new Set();
+    const lineOwners = new Map();
+    const imageFiles = new Set(fs.readdirSync(interactionArt, { withFileTypes: true })
+        .filter(entry => entry.isFile()).map(entry => entry.name));
+    const portraitKeys = new Set([heroPortrait, 'speaker-npc']);
+    const usedPortraits = new Map([[interactionImage(heroPortrait, imageFiles, 'protagonist'), heroPortrait]]);
+    const flags = new Set(['R01_WAKE', 'R01_FATHER_NEWS', 'R01_HOME', 'R01_BOUNTY_NOTICE', 'R01_H07_BATTLE', 'R01_EVIDENCE']);
+    for (const map of mapList) {
+        for (const object of map.objects) if (object.flag) flags.add(object.flag);
+    }
+
+    for (const [{ id, traits: rawTraits, voice }, where] of rows('personalities')) {
+        requireId(id, where);
+        requireText(voice, 'voice', where);
+        const traits = rawTraits.split('|').map(value => value.trim());
+        if (traits.some(value => !value) || new Set(traits).size !== traits.length) {
+            throw Error(where + ': traits must be distinct, non-empty values separated by |');
+        }
+        insert(personalities, id, { traits, voice }, where);
+    }
+    for (const [{ id, name, role, personalityId, requiresWalk, portraitKey }, where] of rows('profiles')) {
+        requireId(id, where);
+        requireText(name, 'name', where);
+        requireText(role, 'role', where);
+        if (!Object.hasOwn(personalities, personalityId)) throw Error(where + ': unknown personality ' + personalityId);
+        if (!['', 'true', 'false'].includes(requiresWalk)) throw Error(where + ': requiresWalk must be true, false or blank');
+        if (!/^speaker-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(portraitKey)) throw Error(where + ': invalid portraitKey ' + portraitKey);
+        if (portraitKeys.has(portraitKey)) throw Error(where + ': duplicate or reserved portraitKey ' + portraitKey);
+        const fingerprint = interactionImage(portraitKey, imageFiles, where);
+        if (usedPortraits.has(fingerprint)) throw Error(where + ': portrait ' + portraitKey + ' duplicates ' + usedPortraits.get(fingerprint));
+        portraitKeys.add(portraitKey);
+        usedPortraits.set(fingerprint, portraitKey);
+        insert(profiles, id, { name, role, personalityId, portraitKey,
+            ...(requiresWalk ? { requiresWalk: requiresWalk === 'true' } : {}) }, where);
+        dialogue[id] = {};
+    }
+    const bindingRows = rows('placements');
+    for (const [{ mapId, objectId, npcId }, where] of bindingRows) {
+        if (!Object.hasOwn(profiles, npcId)) throw Error(where + ': unknown NPC ' + npcId);
+        if (!Object.hasOwn(maps, mapId) || !maps[mapId].objects.some(object => object.id === objectId)) {
+            throw Error(where + ': no matching map object ' + mapId + '/' + objectId);
+        }
+        insert(placements, mapId + '/' + objectId, npcId, where);
+        placed.add(npcId);
+    }
+    for (const [{ mapId, objectId, npcId }, where] of bindingRows) {
+        const parent = maps[mapId].parentTownId;
+        if (!parent) continue;
+        const alias = parent + '/' + objectId;
+        if (placements[alias] && placements[alias] !== npcId) throw Error(where + ': ambiguous town placement ' + alias);
+        placements[alias] = npcId;
+    }
+    for (const npcId of Object.keys(profiles)) {
+        if (!placed.has(npcId)) throw Error('npc-placements.tsv: no map placement for ' + npcId);
+    }
+
+    const dialogueRows = rows('dialogue');
+    for (const [{ id, npcId, kind, text }, where] of dialogueRows) {
+        requireId(id, where);
+        requireText(text, 'text', where);
+        if (npcId && !Object.hasOwn(profiles, npcId)) throw Error(where + ': unknown NPC ' + npcId);
+        if (kind && (!npcId || !['greeting', 'aftermath'].includes(kind))) {
+            throw Error(where + ': kind must be greeting, aftermath or blank');
+        }
+        insert(lines, id, text, where);
+        lineOwners.set(id, npcId);
+        if (kind) insert(dialogue[npcId], kind, id, where);
+    }
+    for (const id of fixedLines) {
+        if (!Object.hasOwn(lines, id)) throw Error('npc-dialogue.tsv: missing line ' + id);
+    }
+    for (const [{ sequence, order, kind, speakerId, text }, where] of rows('interactions')) {
+        if (!Object.hasOwn(lines, sequence)) throw Error(where + ': unknown dialogue sequence ' + sequence);
+        requireText(text, 'text', where);
+        validatePlaceholders(text, sequence, '', false, where);
+        const turns = (interactionLines[sequence] ||= []);
+        if (order !== String(turns.length + 1)) throw Error(where + ': order must increase from 1 within each sequence');
+        if (kind === 'speech' && (speakerId === 'actor.protagonist' || Object.hasOwn(profiles, speakerId))) {
+            turns.push({ kind, speakerId, text });
+        } else if (kind === 'narration' && !speakerId) turns.push({ kind, text });
+        else throw Error(where + ': expected a known speaker for speech or no speaker for narration');
+    }
+    for (const sequence of interactionSequences) {
+        if (!Object.hasOwn(interactionLines, sequence)) throw Error('npc-interactions.tsv: missing sequence ' + sequence);
+    }
+    const visualTable = 'interaction-objects.tsv';
+    for (const row of readTable(visualTable, ['mapId', 'objectId', 'imageKey'])) {
+        const { mapId, objectId, imageKey } = row, where = visualTable + ':' + readTable.lineNumber(row);
+        if (!Object.hasOwn(maps, mapId) || !maps[mapId].objects.some(object => object.id === objectId)) {
+            throw Error(where + ': no matching map object ' + mapId + '/' + objectId);
+        }
+        if (!/^object-[a-z0-9-]+$/.test(imageKey)) throw Error(where + ': invalid object image key ' + imageKey);
+        interactionImage(imageKey, imageFiles, where);
+        insert(inspectionVisuals, mapId + '/' + objectId, imageKey, where);
+    }
+    for (const map of Object.values(maps)) for (const object of map.objects) {
+        const placement = map.id + '/' + object.id;
+        if (object.pickup && !Object.hasOwn(inspectionVisuals, placement)) {
+            throw Error(visualTable + ': missing image for pickup ' + placement);
+        }
+    }
+    for (const [{ npcId, id, label, lineId, alternateLineId, requiresFlag }, where] of rows('topics')) {
+        if (!Object.hasOwn(profiles, npcId)) throw Error(where + ': unknown NPC ' + npcId);
+        if (!/^[a-z][a-z0-9_]*$/.test(id)) throw Error(where + ': invalid topic ID ' + id);
+        requireText(label, 'label', where);
+        if (lineOwners.get(lineId) !== npcId || alternateLineId && lineOwners.get(alternateLineId) !== npcId) {
+            throw Error(where + ': topic line must belong to ' + npcId);
+        }
+        if (Boolean(alternateLineId) !== Boolean(requiresFlag) || requiresFlag && !flags.has(requiresFlag)) {
+            throw Error(where + ': alternate line requires a known flag');
+        }
+        const topics = (dialogue[npcId].topics ||= []);
+        if (topics.some(topic => topic.id === id)) throw Error(where + ': duplicate topic ' + id + ' for ' + npcId);
+        topics.push({ id, label, lineId, ...(alternateLineId ? { alternateLineId, requiresFlag } : {}) });
+    }
+
+    for (const [{ id, title, summary, targetId, visibility }, where] of rows('clues')) {
+        requireId(id, where);
+        requireText(title, 'title', where);
+        requireText(summary, 'summary', where);
+        if (targetId && !Object.hasOwn(maps, targetId) && !objectIds.has(targetId)) throw Error(where + ': unknown clue target ' + targetId);
+        if (!['father-news', 'bounty-notice', 'heard'].includes(visibility)) throw Error(where + ': invalid visibility ' + visibility);
+        insert(clues, id, { title, summary, ...(targetId ? { targetId } : {}), visibility, sources: [] }, where);
+    }
+    const bountyTopicLines = new Set();
+    for (const [{ clueId, npcId, lineId, trigger }, where] of rows('clue-sources')) {
+        if (!Object.hasOwn(clues, clueId)) throw Error(where + ': unknown clue ' + clueId);
+        if (!Object.hasOwn(profiles, npcId)) throw Error(where + ': unknown NPC ' + npcId);
+        if (lineOwners.get(lineId) !== npcId) throw Error(where + ': clue source line must belong to ' + npcId);
+        const sources = clues[clueId].sources;
+        if (sources.some(source => source.lineId === lineId)) throw Error(where + ': duplicate source for clue ' + clueId);
+        if (!['encounter', 'notice', 'ask-bounty'].includes(trigger)) throw Error(where + ': invalid clue trigger ' + trigger);
+        sources.push({ npcId, lineId, trigger });
+        if (trigger === 'ask-bounty') {
+            const current = dialogue[npcId].clue;
+            if (current && current !== lineId) throw Error(where + ': ambiguous bounty topic for ' + npcId);
+            dialogue[npcId].clue = lineId;
+            bountyTopicLines.add(lineId);
+        }
+    }
+    for (const [id, clue] of Object.entries(clues)) {
+        if (!clue.sources.length) throw Error('npc-clue-sources.tsv: no source for clue ' + id);
+    }
+    for (const [{ id, kind, text }, where] of dialogueRows) {
+        validatePlaceholders(text, id, kind, bountyTopicLines.has(id), where);
+    }
+    if (clues[fatherSearchClue]?.visibility !== 'father-news' || clues[bountyRouteClue]?.visibility !== 'bounty-notice') {
+        throw Error('npc-clues.tsv: missing father or bounty journal clue');
+    }
+
+    const bountyRows = rows('bounty');
+    if (bountyRows.length !== 1) throw Error('npc-bounty.tsv: expected one bounty');
+    const [[{ id, objectId, payout: rawPayout, landmarkId, routeClueId, collectionClueId }, where]] = bountyRows;
+    requireId(id, where);
+    const payout = Number(rawPayout);
+    if (!/^[1-9][0-9]*$/.test(rawPayout) || !Number.isSafeInteger(payout)) throw Error(where + ': payout must be a positive integer');
+    const worldObjects = maps.r01_world?.objects || [];
+    if (!worldObjects.some(object => object.id === objectId && object.kind === 'visible-enemy')) throw Error(where + ': unknown bounty enemy ' + objectId);
+    if (!worldObjects.some(object => object.id === landmarkId && object.kind === 'landmark')) throw Error(where + ': unknown bounty landmark ' + landmarkId);
+    const route = Object.hasOwn(clues, routeClueId) && clues[routeClueId];
+    const collection = Object.hasOwn(clues, collectionClueId) && clues[collectionClueId];
+    if (!route || route.visibility !== 'bounty-notice' || !collection || collection.visibility !== 'heard') {
+        throw Error(where + ': invalid bounty route or collection clue');
+    }
+
+    return { profiles, personalities, placements, lines, dialogue, clues, interactionLines, inspectionVisuals,
+        bounty: { id, objectId, payout, route: route.summary, collection: collection.summary, landmarkId } };
+}
+
+module.exports = { compileChapterNpcTables };
+

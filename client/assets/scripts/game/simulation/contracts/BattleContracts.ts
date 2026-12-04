@@ -30,5 +30,5 @@ export type BattleAction =
     | { type: 'Attack'; targetId: string; weapon: BattleWeapon }
     | { type: 'ChangeTravelMode'; mode: 'walk' | 'drive' }
     | { type: 'Defend' }
-    | { type: 'Item'; itemId: 'heal' | 'repair' }
+    | { type: 'Item'; itemId: string }
     | { type: 'Flee' };

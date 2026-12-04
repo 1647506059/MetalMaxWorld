@@ -37,7 +37,8 @@ function launch(args, log, detached = false, binary = executable, cwd = root) {
 }
 
 function verifySceneBindings(dataRoot) {
-    return ['assets/scene/main.scene', 'assets/resources/scenes/World_R01.scene', 'assets/resources/scenes/Town_RustRiver.scene'].map(source => {
+    return ['assets/scene/main.scene', 'assets/resources/scenes/World_R01.scene',
+        'assets/resources/scenes/Town_RustRiver.scene', 'assets/resources/scenes/Town_Interior.scene'].map(source => {
         const uuid = JSON.parse(fs.readFileSync(path.join(root, source + '.meta'), 'utf8')).uuid;
         const bundle = source.includes('/resources/') ? 'resources' : 'main';
         const file = path.join(dataRoot, 'assets', bundle, 'import', uuid.slice(0, 2), uuid + '.json');

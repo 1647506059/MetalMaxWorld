@@ -1,6 +1,6 @@
 {
-  "version": "r01.chapter.1",
-  "world": "world.r01.area10.5.playable.1",
+  "version": "r01.chapter.3",
+  "world": "world.r01.area10.5.playable.3",
   "chunks": 90,
   "atlases": {
     "world": "World_R01.chapter-outposts-atlas",
@@ -10,28 +10,28 @@
   "interiors": [
     {
       "source": "client/assets/maps/r01_interiors/Laboratory.tmj",
-      "sha256": "04014af11e7263fea213f474489eb4236ef44e92373d8f0a3c085175a90c46fb"
+      "sha256": "109afba60ed815201845f1fc83f2d5e517220ca44b9cac4587692ea56ce045d6"
     },
     {
       "source": "client/assets/maps/r01_interiors/AssemblyFloor.tmj",
-      "sha256": "a3759702bdfe38e9a7dad7038bf86534e9f734850c7170d175868a32dcbc4c0d"
+      "sha256": "a35aa2825bcfeccabdfe34f7b3b822b9b05df7cf2f9ffe718bd4a8ed6a9d95b4"
     }
   ],
   "assets": [
     {
       "file": "world-atlas.png",
       "source": "art/world_r01_streamed/World_R01.chapter-outposts-atlas.png",
-      "sha256": "c9a7d56e67263d36b883ea9af5733493e5e83af6174f6beb7227a65a0126e04a"
+      "sha256": "ce6cd15ee4bf38d674fbf7d37d43eaabebd42be046fb9b3f5d1523e2a3ccc696"
     },
     {
       "file": "town-atlas.png",
       "source": "client/assets/maps/r01_fc/wasteland_r01_field.png",
-      "sha256": "8225093b967d69dbeb4f08ee5c5c0ce629cd2b9ac7bb39d95a60736d672bdc47"
+      "sha256": "762c0860fa0028838c4739cc747f41d7d61c78ae3967e59d436fdae50eece9f9"
     },
     {
       "file": "interior-atlas.png",
       "source": "client/assets/maps/r01_interiors/interior_field.png",
-      "sha256": "9b3fe026a0d43bc179733aa02813d11fc021fdf4b8b57dc06db10552431d8e52"
+      "sha256": "a834fad854b8072fddc1e85600f7f2f16e7b34c602dc54c0151eeaa9e91f5446"
     },
     {
       "file": "hero-atlas.png",
@@ -45,18 +45,18 @@
     },
     {
       "file": "tank-map-atlas.png",
-      "source": "art/region01_design/animations/tank_fc_original/tank-fc-original-map-atlas.png",
-      "sha256": "433d5a86b5debf49b86e4dcb76f767a8b0d6486c48722ced2722f920062dd4dd"
+      "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-map-atlas.png",
+      "sha256": "fd557dd8822b09fd13afb42248a20fa4060496080101463e4c3981ef1b78002f"
     },
     {
       "file": "tank-battle-atlas.png",
-      "source": "art/region01_design/animations/tank_fc_original/tank-fc-layered-battle-atlas.png",
-      "sha256": "55923f3e73179fcc3f72d47451b3c7f38a5907c8e96d378cf521c6192e80b773"
+      "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png",
+      "sha256": "75a68d50213fbc698171862c2815112923d149d560b5a4cb457ce442844b3e2d"
     },
     {
       "file": "tank-animations.json",
-      "source": "art/region01_design/animations/tank_fc_original/tank-fc-layered.animations.json",
-      "sha256": "582538e61041b89df67b4b563740628ab66622c266300ee75be38f4167dfbfb9"
+      "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json",
+      "sha256": "5d7a6ebd4ebefba1562e77df5ef48c3d3097b7ff5fb99fc1c495d26be4e75a96"
     },
     {
       "file": "monsters-atlas.png",

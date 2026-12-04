@@ -1,0 +1,411 @@
+{
+  "baselineCommit": "a15d71c",
+  "chapterVersion": "r01.chapter.2",
+  "compatiblePriorContentVersion": "world.r01.area10.5.playable.1",
+  "tileArchive": {
+    "source": "https://github.com/MetalMaxRemake/metalmax",
+    "commit": "21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359",
+    "totalProvidedTiles": 1904
+  },
+  "originalAtlasCellsVerified": {
+    "town": 335,
+    "interior": 127,
+    "interiorComposites": 75,
+    "exterior": 17
+  },
+  "perMap": {
+    "r01_town": {
+      "visibleAtlasCells": 149,
+      "sourceTiles": 52
+    },
+    "r01_pine": {
+      "visibleAtlasCells": 116,
+      "sourceTiles": 42
+    },
+    "r01_dune": {
+      "visibleAtlasCells": 129,
+      "sourceTiles": 52
+    },
+    "r01_lab": {
+      "visibleAtlasCells": 63,
+      "sourceTiles": 36
+    },
+    "r01_factory": {
+      "visibleAtlasCells": 80,
+      "sourceTiles": 42
+    }
+  },
+  "atlases": {
+    "world": {
+      "dimensions": [
+        544,
+        442
+      ],
+      "sha256": "ce6cd15ee4bf38d674fbf7d37d43eaabebd42be046fb9b3f5d1523e2a3ccc696"
+    },
+    "town": {
+      "dimensions": [
+        544,
+        1598
+      ],
+      "sha256": "5d1fefe00754661a55783525964064c9f39da15e847d163bc78e2817109a3dff"
+    },
+    "interior": {
+      "dimensions": [
+        544,
+        272
+      ],
+      "sha256": "73285a26c325928b3f744fd6d034f5eeebb20235daf38b3ebadebc271f857846"
+    }
+  },
+  "browser": {
+    "desktop": 32,
+    "narrow": 5,
+    "sampleGroups": {
+      "town": 16,
+      "interior": 12,
+      "world-gate": 4
+    },
+    "failedRequests": []
+  },
+  "browserControlCheck": {
+    "passages": [
+      {
+        "target": "r01_town",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "target": "r01_pine",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "target": "r01_dune",
+        "entered": true,
+        "exited": true
+      }
+    ],
+    "wallAndStairChecks": {
+      "enteredPineShop": {
+        "x": 5,
+        "y": 9
+      },
+      "rearWallBlocked": true,
+      "sideWallBlocked": true,
+      "tankBlockedOnStair": true,
+      "maintenanceLanding": {
+        "x": 20,
+        "y": 4
+      },
+      "closedRampBlocked": true,
+      "openRampExited": true
+    },
+    "previousSave": {
+      "from": {
+        "x": 2,
+        "y": 2
+      },
+      "to": {
+        "x": 6,
+        "y": 2,
+        "mapId": "r01_town",
+        "facing": "south"
+      },
+      "gold": 77
+    },
+    "failed": []
+  },
+  "layoutCompatibility": {
+    "passed": true,
+    "maps": {
+      "r01_town": {
+        "Ground": 0,
+        "Roads": 0,
+        "Structures": 0,
+        "Decor": 6,
+        "Occlusion": 0
+      },
+      "r01_pine": {
+        "Ground": 10,
+        "Roads": 10,
+        "Structures": 0,
+        "Decor": 6,
+        "Occlusion": 0
+      },
+      "r01_dune": {
+        "Ground": 10,
+        "Roads": 8,
+        "Structures": 0,
+        "Decor": 6,
+        "Occlusion": 0
+      },
+      "r01_lab": {
+        "Ground": 273,
+        "Roads": 57,
+        "Structures": 159,
+        "Decor": 12,
+        "Occlusion": 6
+      },
+      "r01_factory": {
+        "Ground": 360,
+        "Roads": 100,
+        "Structures": 168,
+        "Decor": 9,
+        "Occlusion": 4
+      }
+    },
+    "latticeChanges": {
+      "r01_town": {
+        "walk": {
+          "cells": 0,
+          "examples": []
+        },
+        "drive": {
+          "cells": 0,
+          "examples": []
+        }
+      },
+      "r01_pine": {
+        "walk": {
+          "cells": 0,
+          "examples": []
+        },
+        "drive": {
+          "cells": 0,
+          "examples": []
+        }
+      },
+      "r01_dune": {
+        "walk": {
+          "cells": 0,
+          "examples": []
+        },
+        "drive": {
+          "cells": 0,
+          "examples": []
+        }
+      },
+      "r01_lab": {
+        "walk": {
+          "cells": 0,
+          "examples": []
+        },
+        "drive": {
+          "cells": 0,
+          "examples": []
+        }
+      },
+      "r01_factory": {
+        "walk": {
+          "cells": 0,
+          "examples": []
+        },
+        "drive": {
+          "cells": 0,
+          "examples": []
+        }
+      }
+    },
+    "runtimeSha256": "6574af02099a3ccf39b6f6b4ad689349da050d72cba321b4ea0444dbd4a6d876"
+  },
+  "browserGameplayCheck": {
+    "passed": true,
+    "script": "npm run verify:preview:v1"
+  },
+  "automatedTestsPassed": 158,
+  "sameCameraComparisons": {
+    "r01_pine-gate": {
+      "dimensions": [
+        960,
+        576
+      ],
+      "pixelsChanged": 68240
+    },
+    "factory-ramp-open": {
+      "dimensions": [
+        960,
+        416
+      ],
+      "pixelsChanged": 49512
+    }
+  },
+  "windows": {
+    "engineVersion": "3.8.8",
+    "checks": [
+      "laboratory-awakening",
+      "first-vehicle",
+      "h07-encounter",
+      "h07-victory",
+      "first-upgrade",
+      "factory-survivor-on-the-road",
+      "father-reunion",
+      "rivetjaw-encounter",
+      "rivetjaw-victory",
+      "bounty-claimed",
+      "post-bounty-outfit",
+      "save-restored",
+      "bad-save-preserved"
+    ],
+    "mapSamples": [
+      "r01_town-gate",
+      "r01_town-facility-r01-guild",
+      "r01_pine-gate",
+      "r01_pine-facility-r01-tools",
+      "r01_pine-facility-r01-vehicle",
+      "r01_dune-gate",
+      "r01_dune-facility-r01-vehicle",
+      "r01_dune-r01-dune-inn",
+      "lab-awake",
+      "lab-observation",
+      "lab-lift",
+      "lab-dark-bay",
+      "lab-powered",
+      "factory-h07",
+      "factory-switch",
+      "factory-office",
+      "factory-ramp-closed",
+      "factory-ramp-open",
+      "approach-from_factory",
+      "approach-from_town",
+      "approach-r01_pine",
+      "approach-r01_dune"
+    ],
+    "passages": [
+      {
+        "from": "r01_lab",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 4,
+          "y": 13,
+          "facing": "east"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 68,
+          "y": 51,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 33,
+          "y": 13,
+          "facing": "west"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_pine",
+        "mode": "drive",
+        "entry": {
+          "x": 19,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_pine",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 119,
+          "y": -50,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_dune",
+        "mode": "drive",
+        "entry": {
+          "x": 12,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_dune",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 173,
+          "y": 113,
+          "facing": "south"
+        }
+      }
+    ],
+    "previousTownSave": {
+      "old": {
+        "x": 2,
+        "y": 2,
+        "facing": "south",
+        "mapId": "r01_town"
+      },
+      "current": {
+        "x": 6,
+        "y": 2,
+        "mapId": "r01_town",
+        "facing": "south"
+      },
+      "gold": 77
+    },
+    "uncaughtErrors": 0,
+    "verifiedViews": {
+      "r01_town": "73bc5c19",
+      "r01_pine": "ce62dbfb",
+      "r01_dune": "4edca02c",
+      "r01_lab": "26d4f0e3",
+      "r01_factory": "71469ce5"
+    },
+    "executableSha256": "8ff724d7a9ad014f5989a06504bdb23256c00fe76c6e633488cff41e1d7b2c70"
+  }
+}

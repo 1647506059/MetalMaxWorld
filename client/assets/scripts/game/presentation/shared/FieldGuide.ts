@@ -1,12 +1,10 @@
 import type { Facing, MapDefinition, MapObject } from '../../content/definitions/MapDefinition';
 import { movementBarrier } from '../../content/definitions/MapDefinition';
 import { DIRECTIONS, HERO, INVENTORY, TANK } from '../../simulation/contracts/Contracts';
-import type { Snapshot } from '../../simulation/contracts/Contracts';
+import type { InteractionTopic, Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { chapterItems } from '../../simulation/systems/VehicleSystem';
-import { merchantDialogue } from '../../simulation/MerchantTrade';
-import { chapterBountyTopic, RIVETJAW_COLLECTION, RIVETJAW_ROUTE, rivetjawStatus } from '../../simulation/ChapterDialogue';
-import { RIVETJAW_PAYOUT } from '../../content/definitions/BattleDefinition';
+import { bountyLine, chapterConversationTopics, chapterJournalClue, rivetjawStatus } from '../../simulation/ChapterDialogue';
 
 type Save = ReadonlyData<Snapshot>;
 /** Repeat a cardinal step along the other held axis when the preferred one hits terrain. */
@@ -22,29 +20,25 @@ export function heldTravelDirection(map:MapDefinition, s:Save, held:readonly Fac
     const other = [...held].reverse().find(dir => !!DIRECTIONS[dir].x !== !!DIRECTIONS[latest].x);
     return other && !barrier(other) ? other : latest;
 }
-export function conversationTopics(id: string, s: Save): Array<{label:string;text:string}> {
-    const camp = id.startsWith('npc.r01.merchant.');
+export function conversationTopics(id: string, s: Save, parentTownId?: string): InteractionTopic[] {
     const mode = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.driver!.mode;
-    if (mode !== 'walk' && (camp || id === 'facility.r01.father' && s.flags.R01_WAKE)) return [];
-    const topics = camp ? merchantDialogue(s,id).options.filter(o => !['goods','close'].includes(o.id))
-        .map(o => ({label:o.label, text:merchantDialogue(s,id,o.id).text})) : [];
-    const bounty = chapterBountyTopic(s,id);
-    if (bounty) topics.unshift(bounty);
-    return topics;
+    return chapterConversationTopics(s,id,parentTownId,mode);
 }
 export function journeyRecord(s: Save): string {
     const records: Array<[string,string]> = [
         ['R01_WAKE','从废弃的回收准备室醒来'],['R01_TOOLBAG','找回印着修理铺标记的工具包'],
-        ['R01_ALARM','目睹实验失控'],['R01_FALL','逃入隔离维护库'],['R01_FIRST_TANK','取得第一辆战车'],
+        ['R01_ALARM','目睹实验失控'],['R01_BULKHEAD','修好破裂电缆，打开隔离门'],
+        ['R01_FALL','搭乘升降台进入上层维护库'],['R01_FIRST_TANK','取得第一辆战车'],
         ['R01_H07_BATTLE','击败 H-07，回收 20mm 机关炮'],['R01_FACTORY_OPEN','打通地表转运坡道'],
-        ['R01_FATHER_NEWS','回收工带来父亲的消息'],['R01_HOME','回到修理铺，与父亲团聚'],
     ];
     const log = records.filter(([flag]) => s.flags[flag]).map(([,text]) => text);
+    const fatherNews = chapterJournalClue(s,'clue.r01.father_search');
+    if (fatherNews) log.push(fatherNews.title);
+    if (s.flags.R01_HOME) log.push('回到修理铺，与父亲团聚');
     const bounty = rivetjawStatus(s);
-    if (bounty === 'claimed') log.push('铆牙　已领赏 '+RIVETJAW_PAYOUT+'G');
-    else if (bounty === 'pending') log.push('铆牙　已击败，'+RIVETJAW_COLLECTION);
-    else if (bounty === 'wanted') log.push(s.flags.R01_BOUNTY_NOTICE
-        ? '通缉　铆牙 · '+RIVETJAW_PAYOUT+'G\n'+RIVETJAW_ROUTE : '可在锈河镇东北的猎人公会打听通缉');
+    if (bounty === 'claimed' || bounty === 'pending') log.push(bountyLine(`bounty.journal.${bounty}`));
+    else if (bounty === 'wanted') log.push(bountyLine(chapterJournalClue(s,'clue.r01.rivetjaw.route')
+        ? 'bounty.journal.wanted' : 'bounty.journal.unseen'));
     return log.join('\n');
 }
 export function fieldConcealed(map: MapDefinition, flags: Readonly<Record<string, boolean>>, x: number, y: number): boolean {
@@ -60,18 +54,16 @@ export function nearbyObjects(map: MapDefinition, s: Save): MapObject[] {
 }
 export function bagSummary(s: Save): string {
     const bag = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
-    const storyNames: Record<string,string> = { 'item.experiment_tag':'实验标签', 'item.parts_list':'零件清单',
-        'item.transport_mark':'运输标记', 'item.personal_notebook':'旧记事本' };
     const counts = new Map<string, number>();
     bag.items.forEach(i => {
-        const name = chapterItems[i.templateId]?.name || storyNames[i.templateId] || '调查物品';
+        const name = chapterItems[i.templateId]?.name || '调查物品';
         counts.set(name,(counts.get(name) || 0)+1);
     });
     return [...counts].map(([name,n]) => name + ' ×' + n).join('　') || '背包是空的';
 }
 export function fieldPortrait(object: MapObject): string | undefined {
     if (object.kind === 'visible-enemy') return object.id === 'event.r01.h07' ? 'r01_h07' : 'r01_rivet_jaw';
-    if (object.id === 'npc.r01.merchant.shazhou' || object.id === 'facility.r01.tools') return 'merchant';
+    if ((object.fieldAction === 'rest' && object.resident) || object.id === 'npc.r01.merchant.shazhou' || object.id === 'facility.r01.tools') return 'merchant';
     if (object.id === 'npc.r01.merchant.guard' || ['facility.r01.father','facility.r01.vehicle','story.r01.townsperson'].includes(object.id)) return 'guard';
     if (object.id === 'npc.r01.merchant.assistant' || ['facility.r01.guild','facility.r01.equipment'].includes(object.id)) return 'assistant';
     return undefined;

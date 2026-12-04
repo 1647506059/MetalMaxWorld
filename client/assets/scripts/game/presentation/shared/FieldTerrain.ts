@@ -10,11 +10,12 @@ import { MAP_TILE_SIZE as TILE } from './MapScale';
 
 interface Mark extends Bounds { color: string }
 type Flags = Readonly<Record<string, boolean>>;
-interface Fixture { flag: string; whenOpen: boolean; marks: Mark[] }
+interface Fixture { flag: string; marks: Mark[] }
 
 function fixtures(map: MapDefinition): Fixture[] {
     const result: Fixture[] = [];
     for (const gate of map.gates || []) {
+        if (map.id === 'r01_lab' && gate.requiresFlag === 'R01_BULKHEAD') continue;
         const vertical = gate.height >= gate.width, length = (vertical ? gate.height : gate.width)*TILE;
         const marks: Mark[] = [];
         const bar = (across: number, along: number, width: number, height: number, color: string): void => {
@@ -28,18 +29,7 @@ function fixtures(map: MapDefinition): Fixture[] {
         }
         bar(7,1,16,5,'#3b494b'); bar(7,length-6,16,5,'#3b494b');
         bar(10,2,4,2,'#ed936b'); bar(10,length-5,4,2,'#ed936b');
-        result.push({flag:gate.requiresFlag, whenOpen:false, marks});
-    }
-    const cable = map.objects.find(o => o.id === 'chapter.r01.hazard');
-    if (cable?.requiresFlag) {
-        const marks: Mark[] = [], length = cable.height*TILE;
-        for (let dy=0; dy<length; dy+=4) {
-            const offset = [4,8,12,16,12,8][(dy/4)%6];
-            marks.push({x:cable.x*TILE+offset,y:cable.y*TILE+dy,width:10,height:4,color:'#332e29'});
-            marks.push({x:cable.x*TILE+offset+2,y:cable.y*TILE+dy,width:6,height:2,
-                color:dy%16 < 8 ? '#eec774' : '#af7450'});
-        }
-        result.push({flag:cable.requiresFlag, whenOpen:true, marks});
+        result.push({flag:gate.requiresFlag, marks});
     }
     return result;
 }
@@ -81,7 +71,7 @@ export class FieldTerrain {
             this.map = map; this.fixtures = fixtures(map); this.dressing = fieldDressing(map);
             this.visibility = undefined; this.fixed = []; this.until = 0;
         }
-        const fixturesVisible = this.fixtures.map(f => !!s.flags[f.flag] === f.whenOpen);
+        const fixturesVisible = this.fixtures.map(f => !s.flags[f.flag]);
         const hiddenAreas = map.concealedAreas?.filter(a => !s.flags[a.requiresFlag]) || [];
         const hiddenObjects = new Set(s.mapChanges[map.id]?.resolvedIds || []);
         for (const o of map.objects) {

@@ -29,6 +29,8 @@
         "preview:ecs": "node tools/preview.cjs",
         "preview:v1": "node tools/preview.cjs --v1",
         "export:v1": "node tools/export-v1-content.cjs",
+        "export:chapter": "node tools/export-v1-content.cjs --chapter-only",
+        "verify:chapter-tables": "node tools/export-v1-content.cjs --chapter-only --check",
         "test:v1": "npm run export:v1 && npm run build:logic && node --test tests/v1-*.test.cjs",
         "test": "npm run build:logic && node --test tests/*.test.cjs"
     },

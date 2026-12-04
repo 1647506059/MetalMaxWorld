@@ -18,7 +18,8 @@ test('every arrival and return sits one tile from the paired physical door with 
         const safeReturn = source.spawns[portal.returnSpawnId];
         assert.equal(portal.animate,true,portal.id);
         for (const [map,spawn,other] of [[target,arrival,source],[source,safeReturn,target]]) {
-            assert.ok(passable(map,spawn,'walk') && passable(map,spawn,'drive'),portal.id);
+            assert.ok(passable(map,spawn,'walk'),portal.id);
+            if (portal.requiresMode !== 'walk') assert.ok(passable(map,spawn,'drive'),portal.id);
             assert.equal(portalAt(map,spawn),undefined,portal.id);
             const heading = DIRECTIONS[spawn.facing];
             const doorstep = {x:spawn.x-heading.x,y:spawn.y-heading.y};

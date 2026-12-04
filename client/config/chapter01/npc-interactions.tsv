@@ -1,0 +1,13 @@
+sequence	order	kind	speakerId	text
+townsperson.first	1	speech	npc.r01.world.recycler	是你？你这几天跑哪儿去了！你爹一直在找你，能问的人都问过了。
+townsperson.first	2	speech	actor.protagonist	几天……他现在在哪儿？
+townsperson.first	3	speech	npc.r01.world.recycler	回铺子等消息去了。别在这儿磨蹭，快回去，让他知道你还活着。沿旧路向东过桥，到锈河镇西南找他的修理铺。
+father.home	1	narration		父亲放下扳手，走到你面前。
+father.home	2	speech	npc.r01.town.father	站住……你小子？先让我看看，伤在哪儿了？
+father.home	3	speech	actor.protagonist	爸，我回来了。
+father.home	4	speech	npc.r01.town.father	回来就好。车的事，等你坐下来再说。
+father.home	5	narration		你说起地下的事故，父亲替你包好伤口。
+father.home-end	1	speech	npc.r01.town.father	街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。
+father.home-end	2	narration		第一章完成。
+father.rest	1	speech	npc.r01.town.father	先躺一会儿。扳手我放在老地方，醒了再看车。
+father.rest	2	narration		你休息到天亮，HP 已恢复。

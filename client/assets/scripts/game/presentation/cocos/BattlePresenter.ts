@@ -1,8 +1,9 @@
 import { _decorator, AudioSource, BlockInputEvents, Color, Component, Graphics, Label, LabelOutline, Layers, Node, Rect, Sprite, SpriteFrame, UITransform } from 'cc';
 import type { GameApplication } from '../../application/GameApplication';
+import { battleSupplyCounts } from '../../content/definitions/ChapterItems';
 import type { V1Resources, FrameRect } from '../../infrastructure/cocos/V1Resources';
 import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
-import { vehicleName } from '../../simulation/systems/VehicleSystem';
+import { vehicleAmmoCapacity, vehicleName } from '../../simulation/systems/VehicleSystem';
 import type { BattleAction } from '../../simulation/contracts/BattleContracts';
 import { BattlePlayback } from '../shared/BattlePlayback';
 import { battleLog } from '../shared/BattleLog';
@@ -230,7 +231,7 @@ export class BattlePresenter extends Component {
             node.name = entry.label; node.getComponent(Label)!.string = ` ${entry.label}`;
             node.getComponent(Label)!.color = color(entry.enabled ? '#fff2cc' : '#69716e');
         });
-        this.status.string = `主角 HP ${this.playback.hp}/${hero.actor!.maxHp}${driving ? `　${vehicleName(tank)} SP ${this.playback.sp}/${tank.maxSp}` : '　徒步中'}\n主炮 ${tank.ammo} 发　应急包 ${items.filter(i => i.templateId === 'item.heal').length}　维修包 ${items.filter(i => i.templateId === 'item.repair').length}`;
+        this.status.string = `主角 HP ${this.playback.hp}/${hero.actor!.maxHp}${driving ? `　${vehicleName(tank)} SP ${this.playback.sp}/${tank.maxSp}` : '　徒步中'}\n主炮 ${tank.ammo}/${vehicleAmmoCapacity(tank)}发　${battleSupplyCounts(items)}`;
         this.log.string = this.error || battleLog(s, this.playback, this.target);
     }
     private clearView(): void {

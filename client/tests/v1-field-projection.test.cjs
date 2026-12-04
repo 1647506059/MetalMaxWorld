@@ -1,16 +1,18 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
+const { build } = require('../tools/export-v1-content.cjs');
 const { fieldTile, parkingCorners, projectField } = loadPresentation('presentation/shared/FieldProjection.ts');
 const { mapCamera } = loadPresentation('presentation/shared/MapMovement.ts');
 const { GameWorld } = loadPresentation('simulation/GameWorld.ts');
 const { maps, views } = require('../assets/resources/gameplay/v1/region01.json');
+const authored = build();
 
-function scene(id) {
-    const state = JSON.parse(JSON.stringify(new GameWorld(maps, 7).snapshot()));
+function scene(id, content = { maps, views }) {
+    const state = JSON.parse(JSON.stringify(new GameWorld(content.maps, 7).snapshot()));
     const hero = state.ecs.entities.find(e => e.components.driver).components;
     const tank = state.ecs.entities.find(e => e.components.vehicle).components.position;
-    const map = maps[id], view = views[id];
+    const map = content.maps[id], view = content.views[id];
     state.map.mapId = hero.position.mapId = id;
     const project = (x,y,cols,rows) => {
         Object.assign(hero.position,{x,y});
@@ -23,29 +25,51 @@ function overlap(a,b) {
     return a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
 }
 
-test('the unrevealed hangar and its overhanging pipes use the same void tiles as the outside walls', () => {
-    const {map,view,state,project} = scene('r01_lab');
-    const layer = view.layers.find(l => l.name === 'Structures');
-    assert.ok(layer.data[10*view.width+23], 'the top of the pipe extends above the hangar wall');
-    const bounds = map.concealedAreas[0];
-    for (let y=bounds.y; y<bounds.y+bounds.height; y++) for (let x=bounds.x; x<bounds.x+bounds.width; x++) {
-        for (const tileLayer of view.layers) {
-            assert.equal(fieldTile(view,tileLayer,map,state.flags,x,y),tileLayer.name === 'Ground' ? tileLayer.data[0] : 0);
+test('town portraits stand at their authored resident tile while the visitor interacts from the other side of the counter', () => {
+    for (const {id} of Object.values(maps).filter(map => map.parentTownId)) {
+        const {map,project} = scene(id);
+        for (const [index, object] of map.objects.entries()) {
+            assert.ok(object.resident, id + ' / ' + object.id);
+            assert.notDeepEqual(object.resident, {x:object.x,y:object.y});
+            const {camera,objects} = project(object.x,object.y,16,11);
+            const npc = objects.find(o => o.index === index);
+            assert.ok(npc?.portrait, id + ' / ' + object.id);
+            assert.equal(npc.center.x, Math.round((object.resident.x-camera.x)*32)+16);
+            assert.equal(npc.center.y, Math.round((object.resident.y-camera.y)*32)+16);
+            assert.equal(npc.selected,true);
         }
     }
+});
+
+test('every rebuilt hangar layer is hidden before the fall and revealed with the tank afterward', () => {
+    const {map,view,state,project} = scene('r01_lab');
+    const bounds = map.concealedAreas.find(area => area.requiresFlag === 'R01_FALL');
+    const afterFall = {...state.flags,[bounds.requiresFlag]:true};
+    let revealedStructures = 0;
+    for (let y=bounds.y; y<bounds.y+bounds.height; y++) for (let x=bounds.x; x<bounds.x+bounds.width; x++) {
+        for (const layer of view.layers) {
+            const gid = layer.data[y*view.width+x];
+            assert.equal(fieldTile(view,layer,map,state.flags,x,y),layer.name === 'Ground' ? layer.data[0] : 0);
+            assert.equal(fieldTile(view,layer,map,afterFall,x,y),gid);
+            if (layer.name === 'Structures' && gid) revealedStructures++;
+        }
+    }
+    assert.ok(revealedStructures > 0, 'the hangar contains authored machinery and walls');
     assert.equal(project(23,16,32,18).tankVisible,false);
-    state.flags.R01_FALL = true;
-    assert.equal(fieldTile(view,layer,map,state.flags,23,10),layer.data[10*view.width+23]);
+    state.flags[bounds.requiresFlag] = true;
     assert.equal(project(23,16,32,18).tankVisible,true);
 });
 
 test('nearby laboratory captions are distinct on desktop and phone, and never overlap the walking hero', () => {
-    const {map,view,project} = scene('r01_lab');
+    const {map,view,state,project} = scene('r01_lab',authored);
     for (const [cols,rows] of [[32,18],[30,18],[16,11]]) {
         const captions = (x,y) => project(x,y,cols,rows).objects.filter(o=>o.label).map(o=>map.objects[o.index].label);
         assert.deepEqual(captions(4,7),['样本终端','父亲的工具包']);
-        assert.ok(captions(27,4).includes('破裂电缆'));
-        assert.ok(captions(27,4).includes('旧升降台'));
+        assert.ok(captions(21,7).includes('破裂电缆'));
+        assert.ok(!captions(27,6).includes('旧升降台'));
+        state.flags.R01_BULKHEAD = true;
+        assert.ok(captions(27,6).includes('旧升降台'));
+        delete state.flags.R01_BULKHEAD;
         for (let y=0; y<view.height; y++) for (let x=0; x<view.width; x++) {
             if (!map.walk[y*view.width+x]) continue;
             const {objects,camera} = project(x,y,cols,rows);
@@ -59,16 +83,73 @@ test('nearby laboratory captions are distinct on desktop and phone, and never ov
     }
 });
 
-test('parking corners match the four sides of the two-cell tank only while boarding is available', () => {
+test('browser device captions follow their world anchors through camera movement and clipping', () => {
+    const {map,view,state,hero,tank} = scene('r01_lab');
+    const sample = 'chapter.r01.record', tools = 'chapter.r01.toolbag';
+    const project = (x,y,camera,width = 512,height = 352) => {
+        Object.assign(hero.position,{x,y});
+        const {objects} = projectField(map,view,state,camera,hero.position,tank,width,height,'world');
+        return id => objects.find(o => map.objects[o.index].id === id);
+    };
+    const left = {x:0,y:0}, scrolled = {x:4,y:1.25};
+    const initial = project(4,7,left);
+    assert.ok(initial(sample)?.label);
+    assert.ok(initial(tools)?.label);
+    const afterScroll = project(6,7,scrolled);
+    for (const id of [sample,tools]) {
+        const start = initial(id).label, moved = afterScroll(id).label;
+        assert.deepEqual(moved, {...start,x:start.x-4*32,y:start.y-40});
+        assert.equal(moved.x-afterScroll(id).center.x,start.x-initial(id).center.x);
+        assert.equal(moved.y-afterScroll(id).center.y,start.y-initial(id).center.y);
+    }
+    const spill = afterScroll(sample);
+    assert.ok(spill.center.x < 0 && spill.label.x < 0 && spill.label.x + spill.label.width > 0,
+        'a caption clips at the viewport edge without moving onto the screen');
+    assert.equal(afterScroll(tools).selected,true);
+
+    // Neither a crossing hero nor a tank parked behind the caption may make it blink.
+    for (const [id,x,y] of [[sample,3,3],[tools,7,5]]) {
+        assert.deepEqual(project(x,y,left)(id)?.label,initial(id).label);
+        assert.deepEqual(project(6,7,left)(id)?.label,initial(id).label);
+    }
+    Object.assign(tank,{mapId:map.id,x:3,y:3});
+    assert.deepEqual(project(6,7,left)(sample)?.label,initial(sample).label);
+    const hangar = 'chapter.r01.tank_terminal';
+    assert.equal(project(29,16,{x:16,y:8})(hangar),undefined);
+});
+
+test('the observation window caption stays attached to its glass while focus uses the corridor trigger', () => {
+    const {map,view,state,hero,tank} = scene('r01_lab',authored);
+    const index = map.objects.findIndex(object => object.id === 'chapter.r01.accident');
+    const window = map.objects[index];
+    assert.deepEqual(window.labelAnchor, { x: 16, y: 2 });
+    assert.deepEqual([window.x,window.y,window.width,window.height], [14,5,3,3]);
+    const caption = (signPlacement, actor, camera) => {
+        Object.assign(hero.position,actor);
+        return projectField(map,view,state,camera,hero.position,tank,700,500,signPlacement).objects.find(object => object.index === index);
+    };
+    for (const placement of ['world','viewport']) {
+        const start = caption(placement,{x:16,y:6},{x:0,y:0});
+        assert.equal(start.selected,true);
+        assert.equal(start.label.x + start.label.width / 2, (window.labelAnchor.x + .5) * 32);
+        assert.equal(start.label.y, (window.labelAnchor.y + 1) * 32 + 4);
+        const moved = caption(placement,{x:16,y:6},{x:3,y:1});
+        assert.deepEqual(moved.label,{...start.label,x:start.label.x-96,y:start.label.y-32});
+        assert.equal(caption(placement,{x:16,y:2},{x:0,y:0}).selected,false);
+        assert.ok(caption(placement,{x:16,y:13},{x:0,y:0}).label,'the range is measured from the corridor');
+    }
+});
+
+test('parking corners match the occupied tile only while boarding is available', () => {
     const {hero,tank,state,project} = scene('r01_lab');
     state.flags.R01_FALL = true;
     assert.equal(project(tank.x+2,tank.y+1,16,11).parking,undefined);
     state.flags.R01_FIRST_TANK = true;
-    for (const [dx,dy] of [[-1,0],[0,-1],[2,1],[1,2]]) {
+    for (const [dx,dy] of [[-1,0],[0,-1],[1,0],[0,1]]) {
         const {parking} = project(tank.x+dx,tank.y+dy,16,11);
-        assert.equal(parking.width,64); assert.equal(parking.height,64);
+        assert.equal(parking.width,32); assert.equal(parking.height,32);
         for (const r of parkingCorners(parking)) {
-            assert.ok(r.x >= parking.x && r.x+r.width <= parking.x+64 && r.y >= parking.y && r.y+r.height <= parking.y+64);
+            assert.ok(r.x >= parking.x && r.x+r.width <= parking.x+32 && r.y >= parking.y && r.y+r.height <= parking.y+32);
         }
     }
     assert.equal(project(tank.x+2,tank.y+2,16,11).parking,undefined);

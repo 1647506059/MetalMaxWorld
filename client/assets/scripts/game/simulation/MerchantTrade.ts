@@ -1,15 +1,22 @@
 /** Engine-free merchant prototype. This state is separate from the formal GameWorld save. */
+import { chapterItems, chapterShopRows, chapterSupply, supplyEffectText } from '../content/definitions/ChapterItems';
+
 export interface MerchantProduct {
     id: string; name: string; price: number; stock: number; region: 'r01' | 'r02';
     category: string; description: string; unlockFlag?: string;
 }
-export const MERCHANT_CATALOG: readonly MerchantProduct[] = Object.freeze([
-    { id: 'item.r01.emergency_pack', name: '应急包', price: 40, stock: 8, region: 'r01', category: '补给', description: '人用应急物资；本轮购买入包，恢复效果待接入。' },
-    { id: 'item.r01.repair_pack', name: '维修包', price: 90, stock: 4, region: 'r01', category: '补给', description: '基础维修耗材；本轮购买入包，维修使用待接入。' },
-    { id: 'item.r02.short_rifle', name: '短管步枪', price: 900, stock: 1, region: 'r02', category: '人用武器', unlockFlag: 'R01_HOME', description: '从东部带来的下一区域白兵武器，整趟旅程仅一件；伤害与装配待正式数值确认。' },
-    { id: 'item.r02.dust_coat', name: '轻型防沙甲', price: 700, stock: 1, region: 'r02', category: '人用防具', unlockFlag: 'R01_HOME', description: '下一区域轻型防护装备，提前限量出售；防御与穿戴接口待接入。' },
-    { id: 'part.r02.aux_control', name: '辅助C装置·巡航Ⅰ', price: 1400, stock: 1, region: 'r02', category: '战车C装置', unlockFlag: 'R01_HOME', description: '下一区域的辅助控制部件；购买不自动安装，需确认适配、载重和正式装配规则。' },
-].map(product => Object.freeze(product)) as MerchantProduct[]);
+export const MERCHANT_CATALOG: readonly MerchantProduct[] = Object.freeze(
+    chapterShopRows.filter(row => row.shopId === 'npc.r01.merchant.shazhou' && row.operation === 'buy').map(row => {
+        const item = chapterItems[row.itemId!], supply = chapterSupply(item.id);
+        const category = item.slot === 'weapon' ? '人用武器' : item.slot === 'armor' ? '人用防具'
+            : item.slot === 'control' ? '战车C装置' : '补给';
+        return Object.freeze<MerchantProduct>({
+            id: row.stockKey || row.offerId, name: row.label || item.name, price: row.price!, stock: row.stock!,
+            region: item.id.includes('.r02.') ? 'r02' : 'r01', category, unlockFlag: row.unlockFlag,
+            description: row.detail || (supply ? supplyEffectText(supply) : category),
+        });
+    }),
+);
 
 export interface MerchantState {
     version: 1; gold: number; capacity: number;

@@ -1,0 +1,30 @@
+﻿id	name	role	personalityId	requiresWalk	portraitKey
+npc.r01.town.father	父亲	维修师、主角的父亲	personality.r01.town.father		speaker-father
+npc.r01.town.guild	公会办事员	猎人公会办事员	personality.r01.town.guild		speaker-guild
+npc.r01.town.equipment	装备店掌柜	人物装备店掌柜	personality.r01.town.equipment		speaker-town-equipment
+npc.r01.town.tools	工具店店员	工具店店员	personality.r01.town.tools		speaker-town-tools
+npc.r01.town.vehicle	战车店整备员	战车店整备员	personality.r01.town.vehicle		speaker-town-vehicle
+npc.r01.pine.equipment	松原装备店掌柜	人物装备店掌柜	personality.r01.pine.equipment		speaker-pine-equipment
+npc.r01.pine.tools	松原工具店店员	工具店店员	personality.r01.pine.tools		speaker-pine-tools
+npc.r01.pine.vehicle	松原战车店整备员	战车店整备员	personality.r01.pine.vehicle		speaker-pine-vehicle
+npc.r01.pine.inn	松原旅店老板娘	旅店老板娘	personality.r01.pine.inn		speaker-pine-inn
+npc.r01.dune.equipment	鸣沙装备店掌柜	人物装备店掌柜	personality.r01.dune.equipment		speaker-dune-equipment
+npc.r01.dune.tools	鸣沙工具店店员	工具店店员	personality.r01.dune.tools		speaker-dune-tools
+npc.r01.dune.vehicle	鸣沙战车店整备员	战车店整备员	personality.r01.dune.vehicle		speaker-dune-vehicle
+npc.r01.dune.inn	鸣沙旅店店主	旅店店主	personality.r01.dune.inn		speaker-dune-inn
+npc.r01.world.recycler	回收工	熟悉主角父亲的回收工	personality.r01.world.recycler		speaker-recycler
+npc.r01.world.shazhou	砂舟	流动商人	personality.r01.world.shazhou	true	speaker-shazhou
+npc.r01.world.laoshuan	老栓	修理兼护卫	personality.r01.world.laoshuan	true	speaker-laoshuan
+npc.r01.world.ahe	阿禾	营地伙计	personality.r01.world.ahe	true	speaker-ahe
+npc.r01.world.pine_station	松林守站人	松林驿站守站人	personality.r01.world.pine_station		speaker-world-pine-station
+npc.r01.world.north_station	北岭守站人	北岭驿站守站人	personality.r01.world.north_station		speaker-world-north-station
+npc.r01.world.dry_station	旱原守站人	旱原驿站守站人	personality.r01.world.dry_station		speaker-world-dry-station
+npc.r01.world.east_station	东林守站人	东林驿站守站人	personality.r01.world.east_station		speaker-world-east-station
+npc.r01.world.southwest_station	西南守站人	西南驿站守站人	personality.r01.world.southwest_station		speaker-world-southwest-station
+npc.r01.world.sand_station	沙海守站人	沙海驿站守站人	personality.r01.world.sand_station		speaker-world-sand-station
+npc.r01.world.dune_station	流沙守站人	流沙驿站守站人	personality.r01.world.dune_station		speaker-world-dune-station
+npc.r01.world.lake_resident	湖畔村民	湖畔村民	personality.r01.world.lake_resident		speaker-world-lake-resident
+npc.r01.world.west_resident	西河村民	西河村民	personality.r01.world.west_resident		speaker-world-west-resident
+npc.r01.world.south_resident	南岸住户	南岸住户	personality.r01.world.south_resident		speaker-world-south-resident
+npc.r01.world.ferryman	南河船工	南河船工	personality.r01.world.ferryman		speaker-world-ferryman
+npc.r01.world.oasis_resident	绿洲住户	绿洲住户	personality.r01.world.oasis_resident		speaker-world-oasis-resident

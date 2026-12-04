@@ -1,0 +1,1493 @@
+{
+  "chapterVersion": "r01.chapter.3",
+  "compatiblePriorContentVersions": [
+    "world.r01.area10.5.playable.1",
+    "world.r01.area10.5.playable.2"
+  ],
+  "tileArchive": {
+    "source": "https://github.com/MetalMaxRemake/metalmax",
+    "commit": "21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359"
+  },
+  "townAtlas": {
+    "dimensions": [
+      544,
+      1870
+    ],
+    "sha256": "762c0860fa0028838c4739cc747f41d7d61c78ae3967e59d436fdae50eece9f9",
+    "stablePriorCells": 827,
+    "originalAtlasCellsVerified": 460
+  },
+  "towns": {
+    "r01_town": {
+      "visibleAtlasCells": 78,
+      "sourceTiles": 49
+    },
+    "r01_pine": {
+      "visibleAtlasCells": 64,
+      "sourceTiles": 37
+    },
+    "r01_dune": {
+      "visibleAtlasCells": 77,
+      "sourceTiles": 44
+    }
+  },
+  "rooms": {
+    "r01_town_room_equipment": {
+      "title": "人物装备店",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_town_room_tools": {
+      "title": "商品工具店",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_town_room_guild": {
+      "title": "赏金猎人公会",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_town_room_father": {
+      "title": "父亲修理铺",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_town_room_vehicle": {
+      "title": "战车店",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_town_room_home-1": {
+      "title": "南街住家",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_town_room_home-2": {
+      "title": "东岸住家",
+      "parent": "r01_town",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_equipment": {
+      "title": "松原装备店",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_tools": {
+      "title": "松原工具店",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_inn": {
+      "title": "松原旅人之家",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_vehicle": {
+      "title": "松原战车工棚",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_home-1": {
+      "title": "林边人家",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_home-2": {
+      "title": "伐木工住处",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_pine_room_home-3": {
+      "title": "松原居民家",
+      "parent": "r01_pine",
+      "scene": "Town_Interior"
+    },
+    "r01_dune_room_tools": {
+      "title": "鸣沙工具商铺",
+      "parent": "r01_dune",
+      "scene": "Town_Interior"
+    },
+    "r01_dune_room_vehicle": {
+      "title": "鸣沙战车车库",
+      "parent": "r01_dune",
+      "scene": "Town_Interior"
+    },
+    "r01_dune_room_equipment": {
+      "title": "鸣沙装备店",
+      "parent": "r01_dune",
+      "scene": "Town_Interior"
+    },
+    "r01_dune_room_inn": {
+      "title": "鸣沙旅人之家",
+      "parent": "r01_dune",
+      "scene": "Town_Interior"
+    },
+    "r01_dune_room_home-1": {
+      "title": "鸣沙北街民居",
+      "parent": "r01_dune",
+      "scene": "Town_Interior"
+    },
+    "r01_dune_room_home-2": {
+      "title": "鸣沙南街民居",
+      "parent": "r01_dune",
+      "scene": "Town_Interior"
+    }
+  },
+  "residents": {
+    "r01_town_room_equipment": [
+      {
+        "id": "facility.r01.equipment",
+        "resident": {
+          "x": 3,
+          "y": 2
+        },
+        "visitor": {
+          "x": 3,
+          "y": 4
+        }
+      }
+    ],
+    "r01_town_room_tools": [
+      {
+        "id": "facility.r01.tools",
+        "resident": {
+          "x": 4,
+          "y": 3
+        },
+        "visitor": {
+          "x": 4,
+          "y": 5
+        }
+      }
+    ],
+    "r01_town_room_guild": [
+      {
+        "id": "facility.r01.guild",
+        "resident": {
+          "x": 5,
+          "y": 4
+        },
+        "visitor": {
+          "x": 5,
+          "y": 6
+        }
+      }
+    ],
+    "r01_town_room_father": [
+      {
+        "id": "facility.r01.father",
+        "resident": {
+          "x": 7,
+          "y": 4
+        },
+        "visitor": {
+          "x": 5,
+          "y": 5
+        }
+      }
+    ],
+    "r01_town_room_vehicle": [
+      {
+        "id": "facility.r01.vehicle",
+        "resident": {
+          "x": 6,
+          "y": 3
+        },
+        "visitor": {
+          "x": 4,
+          "y": 4
+        }
+      }
+    ],
+    "r01_pine_room_equipment": [
+      {
+        "id": "facility.r01.equipment",
+        "resident": {
+          "x": 3,
+          "y": 2
+        },
+        "visitor": {
+          "x": 3,
+          "y": 4
+        }
+      }
+    ],
+    "r01_pine_room_tools": [
+      {
+        "id": "facility.r01.tools",
+        "resident": {
+          "x": 4,
+          "y": 2
+        },
+        "visitor": {
+          "x": 3,
+          "y": 4
+        }
+      }
+    ],
+    "r01_pine_room_inn": [
+      {
+        "id": "r01_pine.inn",
+        "resident": {
+          "x": 4,
+          "y": 4
+        },
+        "visitor": {
+          "x": 4,
+          "y": 6
+        }
+      }
+    ],
+    "r01_pine_room_vehicle": [
+      {
+        "id": "facility.r01.vehicle",
+        "resident": {
+          "x": 3,
+          "y": 4
+        },
+        "visitor": {
+          "x": 4,
+          "y": 4
+        }
+      }
+    ],
+    "r01_dune_room_tools": [
+      {
+        "id": "facility.r01.tools",
+        "resident": {
+          "x": 3,
+          "y": 3
+        },
+        "visitor": {
+          "x": 3,
+          "y": 5
+        }
+      }
+    ],
+    "r01_dune_room_vehicle": [
+      {
+        "id": "facility.r01.vehicle",
+        "resident": {
+          "x": 3,
+          "y": 5
+        },
+        "visitor": {
+          "x": 4,
+          "y": 5
+        }
+      }
+    ],
+    "r01_dune_room_equipment": [
+      {
+        "id": "facility.r01.equipment",
+        "resident": {
+          "x": 2,
+          "y": 3
+        },
+        "visitor": {
+          "x": 2,
+          "y": 5
+        }
+      }
+    ],
+    "r01_dune_room_inn": [
+      {
+        "id": "r01_dune.inn",
+        "resident": {
+          "x": 3,
+          "y": 4
+        },
+        "visitor": {
+          "x": 3,
+          "y": 6
+        }
+      }
+    ]
+  },
+  "otherMapViewsUnchanged": true,
+  "browser": {
+    "desktop": 27,
+    "narrow": 7,
+    "failedRequests": []
+  },
+  "browserControlCheck": {
+    "passages": [
+      {
+        "target": "r01_town",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "target": "r01_pine",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "target": "r01_dune",
+        "entered": true,
+        "exited": true
+      }
+    ],
+    "doorways": [
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_equipment",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_tools",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_guild",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_father",
+        "mode": "drive",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_vehicle",
+        "mode": "drive",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_home-1",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_town",
+        "room": "r01_town_room_home-2",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_equipment",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_tools",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_inn",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_vehicle",
+        "mode": "drive",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_home-1",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_home-2",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_pine",
+        "room": "r01_pine_room_home-3",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_dune",
+        "room": "r01_dune_room_tools",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_dune",
+        "room": "r01_dune_room_vehicle",
+        "mode": "drive",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_dune",
+        "room": "r01_dune_room_equipment",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_dune",
+        "room": "r01_dune_room_inn",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_dune",
+        "room": "r01_dune_room_home-1",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      },
+      {
+        "town": "r01_dune",
+        "room": "r01_dune_room_home-2",
+        "mode": "walk",
+        "entered": true,
+        "exited": true
+      }
+    ],
+    "services": [
+      {
+        "mapId": "r01_town_room_equipment",
+        "id": "facility.r01.equipment",
+        "tiles": {
+          "resident": {
+            "x": 3,
+            "y": 2
+          },
+          "visitor": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "装备店掌柜：护具试了再买。荒地上哪块铁皮会飞起来，谁也说不准。",
+        "summary": "人物装备店　0G",
+        "actions": [
+          "打听铆牙",
+          "旧式卡宾枪 70G · 人用武器 · 单体攻击 24 · 持有金钱不足。",
+          "防护背心 50G · 防具 · 防御 8 · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_town_room_tools",
+        "id": "facility.r01.tools",
+        "tiles": {
+          "resident": {
+            "x": 4,
+            "y": 3
+          },
+          "visitor": {
+            "x": 4,
+            "y": 5
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "工具店店员：应急包治伤，维修包补装甲。你从路上捡来的废件也可以放秤上。",
+        "summary": "商品工具店　0G",
+        "actions": [
+          "打听铆牙",
+          "应急包 20G · 主角恢复至多40 HP · 持有金钱不足。",
+          "装甲补充包 40G · 补充至多35 SP，需在车旁使用 · 持有金钱不足。",
+          "备用炮弹箱 24G · 补充至多4发主炮弹，需在车旁使用 · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_town_room_guild",
+        "id": "facility.r01.guild",
+        "tiles": {
+          "resident": {
+            "x": 5,
+            "y": 4
+          },
+          "visitor": {
+            "x": 5,
+            "y": 6
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "公会办事员：通缉「铆牙」，赏金 300G。出锈河镇沿大路向西，在拐角向北。接上通旧桥的横路后向东，走北岔进回收场支路。过了围栏缺口，往东北找。处理完回来领赏。",
+        "summary": "赏金猎人公会　0G",
+        "actions": [
+          "打听铆牙"
+        ]
+      },
+      {
+        "mapId": "r01_town_room_father",
+        "id": "facility.r01.father",
+        "tiles": {
+          "resident": {
+            "x": 7,
+            "y": 4
+          },
+          "visitor": {
+            "x": 5,
+            "y": 5
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "父亲：先躺一会儿。扳手我放在老地方，醒了再看车。\n你休息到天亮，HP 已恢复。",
+        "summary": "父亲修理铺　0G",
+        "actions": [
+          "打听铆牙",
+          "维修主炮与发动机 0G · 维修车损，保留装甲与弹药。家中免工费。 · 先把战车开进镇，或去父亲修理铺拖车。",
+          "拖车回修理铺 0G · 从停车地点拖回，修复后可以再次出发 · 没有可用的车位。"
+        ]
+      },
+      {
+        "mapId": "r01_town_room_vehicle",
+        "id": "facility.r01.vehicle",
+        "tiles": {
+          "resident": {
+            "x": 6,
+            "y": 3
+          },
+          "visitor": {
+            "x": 4,
+            "y": 4
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "战车店整备员：把车开进镇，我给你看装甲厚度和弹仓。炮弹和装甲片各有价。",
+        "summary": "战车店　0G",
+        "actions": [
+          "打听铆牙",
+          "补装甲 +20 SP 20G · 每片1G，每次最多补20片 · 持有金钱不足。",
+          "装填主炮 +0发 0G · 每发4G，每次最多4发 · 先把战车开进镇，或去父亲修理铺拖车。",
+          "强化底盘 100G · 每级防御+2、装甲设计上限+15、车重+50kg，最多两级 · 持有金钱不足。",
+          "长管主炮 220G · 主炮 · 单体攻击 74 · 520kg · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_pine_room_equipment",
+        "id": "facility.r01.equipment",
+        "tiles": {
+          "resident": {
+            "x": 3,
+            "y": 2
+          },
+          "visitor": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "松原装备店掌柜：林边常挂破袖口。试试这件护衣，抬一抬胳膊。",
+        "summary": "人物装备店　0G",
+        "actions": [
+          "打听铆牙",
+          "旧式卡宾枪 70G · 人用武器 · 单体攻击 24 · 持有金钱不足。",
+          "防护背心 50G · 防具 · 防御 8 · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_pine_room_tools",
+        "id": "facility.r01.tools",
+        "tiles": {
+          "resident": {
+            "x": 4,
+            "y": 2
+          },
+          "visitor": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "松原工具店店员：有松脂粘住了箱扣。你要补给，我拿干净的这箱。",
+        "summary": "商品工具店　0G",
+        "actions": [
+          "打听铆牙",
+          "应急包 20G · 主角恢复至多40 HP · 持有金钱不足。",
+          "装甲补充包 40G · 补充至多35 SP，需在车旁使用 · 持有金钱不足。",
+          "备用炮弹箱 24G · 补充至多4发主炮弹，需在车旁使用 · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_pine_room_inn",
+        "id": "r01_pine.inn",
+        "tiles": {
+          "resident": {
+            "x": 4,
+            "y": 4
+          },
+          "visitor": {
+            "x": 4,
+            "y": 6
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "松原旅店老板娘：松籽汤在炉上。把外套晾起来，床已经铺好了。　体力已恢复。",
+        "summary": "旅人之家　0G",
+        "actions": [
+          "打听铆牙"
+        ]
+      },
+      {
+        "mapId": "r01_pine_room_vehicle",
+        "id": "facility.r01.vehicle",
+        "tiles": {
+          "resident": {
+            "x": 3,
+            "y": 4
+          },
+          "visitor": {
+            "x": 4,
+            "y": 4
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "松原战车店整备员：木刺卷进履带得挑干净。弹仓也打开，我一道看。",
+        "summary": "战车店　0G",
+        "actions": [
+          "打听铆牙",
+          "补装甲 +20 SP 20G · 每片1G，每次最多补20片 · 持有金钱不足。",
+          "装填主炮 +0发 0G · 每发4G，每次最多4发 · 先把战车开进镇，或去父亲修理铺拖车。",
+          "强化底盘 100G · 每级防御+2、装甲设计上限+15、车重+50kg，最多两级 · 持有金钱不足。",
+          "长管主炮 220G · 主炮 · 单体攻击 74 · 520kg · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_dune_room_tools",
+        "id": "facility.r01.tools",
+        "tiles": {
+          "resident": {
+            "x": 3,
+            "y": 3
+          },
+          "visitor": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "鸣沙工具店店员：开盖前先把沙拍掉。应急包和装甲补充包在不同的箱子里。",
+        "summary": "商品工具店　0G",
+        "actions": [
+          "打听铆牙",
+          "应急包 20G · 主角恢复至多40 HP · 持有金钱不足。",
+          "装甲补充包 40G · 补充至多35 SP，需在车旁使用 · 持有金钱不足。",
+          "备用炮弹箱 24G · 补充至多4发主炮弹，需在车旁使用 · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_dune_room_vehicle",
+        "id": "facility.r01.vehicle",
+        "tiles": {
+          "resident": {
+            "x": 3,
+            "y": 5
+          },
+          "visitor": {
+            "x": 4,
+            "y": 5
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "鸣沙战车店整备员：先清进气口里的细沙。要补装甲还是要装填主炮？",
+        "summary": "战车店　0G",
+        "actions": [
+          "打听铆牙",
+          "补装甲 +20 SP 20G · 每片1G，每次最多补20片 · 持有金钱不足。",
+          "装填主炮 +0发 0G · 每发4G，每次最多4发 · 先把战车开进镇，或去父亲修理铺拖车。",
+          "强化底盘 100G · 每级防御+2、装甲设计上限+15、车重+50kg，最多两级 · 持有金钱不足。",
+          "长管主炮 220G · 主炮 · 单体攻击 74 · 520kg · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_dune_room_equipment",
+        "id": "facility.r01.equipment",
+        "tiles": {
+          "resident": {
+            "x": 2,
+            "y": 3
+          },
+          "visitor": {
+            "x": 2,
+            "y": 5
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "鸣沙装备店掌柜：先把领口扣严。这里一阵风就能把沙灌进背心。",
+        "summary": "人物装备店　0G",
+        "actions": [
+          "打听铆牙",
+          "旧式卡宾枪 70G · 人用武器 · 单体攻击 24 · 持有金钱不足。",
+          "防护背心 50G · 防具 · 防御 8 · 持有金钱不足。"
+        ]
+      },
+      {
+        "mapId": "r01_dune_room_inn",
+        "id": "r01_dune.inn",
+        "tiles": {
+          "resident": {
+            "x": 3,
+            "y": 4
+          },
+          "visitor": {
+            "x": 3,
+            "y": 6
+          }
+        },
+        "before": "已读取探索进度。",
+        "text": "鸣沙旅店店主：床铺上的沙刚抖掉。先喝口水，壶搁在门边。　体力已恢复。",
+        "summary": "旅人之家　0G",
+        "actions": [
+          "打听铆牙"
+        ]
+      }
+    ],
+    "saves": [
+      {
+        "version": "world.r01.area10.5.playable.1",
+        "from": {
+          "x": 2,
+          "y": 2
+        },
+        "to": {
+          "x": 4,
+          "y": 6,
+          "mapId": "r01_town",
+          "facing": "south"
+        },
+        "gold": 77
+      },
+      {
+        "version": "world.r01.area10.5.playable.2",
+        "from": {
+          "x": 6,
+          "y": 2
+        },
+        "to": {
+          "x": 6,
+          "y": 6,
+          "mapId": "r01_town",
+          "facing": "south"
+        },
+        "gold": 77
+      }
+    ],
+    "failed": []
+  },
+  "wallLayoutChecks": {
+    "passed": true,
+    "collisionAndPortalsIdentical": true,
+    "changedRoomLayers": {
+      "r01_town_room_equipment": {
+        "Ground": 25,
+        "Roads": 0,
+        "Structures": 25,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_town_room_tools": {
+        "Ground": 25,
+        "Roads": 0,
+        "Structures": 25,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_town_room_guild": {
+        "Ground": 33,
+        "Roads": 0,
+        "Structures": 33,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_town_room_father": {
+        "Ground": 35,
+        "Roads": 0,
+        "Structures": 35,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_town_room_vehicle": {
+        "Ground": 30,
+        "Roads": 0,
+        "Structures": 30,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_town_room_home-1": {
+        "Ground": 17,
+        "Roads": 0,
+        "Structures": 17,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_town_room_home-2": {
+        "Ground": 17,
+        "Roads": 0,
+        "Structures": 17,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_equipment": {
+        "Ground": 25,
+        "Roads": 0,
+        "Structures": 25,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_tools": {
+        "Ground": 23,
+        "Roads": 0,
+        "Structures": 42,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_inn": {
+        "Ground": 31,
+        "Roads": 0,
+        "Structures": 35,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_vehicle": {
+        "Ground": 24,
+        "Roads": 0,
+        "Structures": 24,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_home-1": {
+        "Ground": 17,
+        "Roads": 0,
+        "Structures": 17,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_home-2": {
+        "Ground": 17,
+        "Roads": 0,
+        "Structures": 17,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_pine_room_home-3": {
+        "Ground": 21,
+        "Roads": 0,
+        "Structures": 22,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_dune_room_tools": {
+        "Ground": 29,
+        "Roads": 0,
+        "Structures": 30,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_dune_room_vehicle": {
+        "Ground": 26,
+        "Roads": 0,
+        "Structures": 26,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_dune_room_equipment": {
+        "Ground": 27,
+        "Roads": 0,
+        "Structures": 27,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_dune_room_inn": {
+        "Ground": 31,
+        "Roads": 0,
+        "Structures": 34,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_dune_room_home-1": {
+        "Ground": 15,
+        "Roads": 0,
+        "Structures": 15,
+        "Decor": 0,
+        "Occlusion": 0
+      },
+      "r01_dune_room_home-2": {
+        "Ground": 21,
+        "Roads": 0,
+        "Structures": 22,
+        "Decor": 0,
+        "Occlusion": 0
+      }
+    }
+  },
+  "automatedTestsPassed": 160,
+  "browserGameplayCheck": {
+    "passed": true,
+    "script": "npm run verify:preview:v1"
+  },
+  "windows": {
+    "engineVersion": "3.8.8",
+    "checks": [],
+    "mapSamples": [
+      "r01_town-gate",
+      "r01_town_room_equipment",
+      "r01_town_room_tools",
+      "r01_town_room_guild",
+      "r01_town_room_father",
+      "r01_town_room_vehicle",
+      "r01_town_room_home-1",
+      "r01_town_room_home-2",
+      "r01_pine-gate",
+      "r01_pine_room_equipment",
+      "r01_pine_room_tools",
+      "r01_pine_room_inn",
+      "r01_pine_room_vehicle",
+      "r01_pine_room_home-1",
+      "r01_pine_room_home-2",
+      "r01_pine_room_home-3",
+      "r01_dune-gate",
+      "r01_dune_room_tools",
+      "r01_dune_room_vehicle",
+      "r01_dune_room_equipment",
+      "r01_dune_room_inn",
+      "r01_dune_room_home-1",
+      "r01_dune_room_home-2",
+      "approach-from_factory",
+      "approach-from_town",
+      "approach-r01_pine",
+      "approach-r01_dune"
+    ],
+    "passages": [
+      {
+        "from": "r01_world",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 33,
+          "y": 13,
+          "facing": "west"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 68,
+          "y": 51,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_pine",
+        "mode": "drive",
+        "entry": {
+          "x": 19,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_pine",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 119,
+          "y": -50,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_dune",
+        "mode": "drive",
+        "entry": {
+          "x": 12,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_dune",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 173,
+          "y": 113,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_father",
+        "mode": "drive",
+        "entry": {
+          "x": 5,
+          "y": 6,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_father",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 8,
+          "y": 22,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_pine",
+        "to": "r01_pine_room_inn",
+        "mode": "walk",
+        "entry": {
+          "x": 4,
+          "y": 7,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_pine_room_inn",
+        "to": "r01_pine",
+        "mode": "walk",
+        "entry": {
+          "x": 27,
+          "y": 11,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_dune",
+        "to": "r01_dune_room_home-2",
+        "mode": "walk",
+        "entry": {
+          "x": 2,
+          "y": 4,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_dune_room_home-2",
+        "to": "r01_dune",
+        "mode": "walk",
+        "entry": {
+          "x": 32,
+          "y": 22,
+          "facing": "south"
+        }
+      }
+    ],
+    "previousTownSaves": [
+      {
+        "version": "world.r01.area10.5.playable.1",
+        "old": {
+          "x": 2,
+          "y": 2,
+          "facing": "south",
+          "mapId": "r01_town"
+        },
+        "current": {
+          "x": 4,
+          "y": 6,
+          "mapId": "r01_town",
+          "facing": "south"
+        },
+        "gold": 77
+      },
+      {
+        "version": "world.r01.area10.5.playable.2",
+        "old": {
+          "x": 6,
+          "y": 2,
+          "facing": "south",
+          "mapId": "r01_town"
+        },
+        "current": {
+          "x": 6,
+          "y": 6,
+          "mapId": "r01_town",
+          "facing": "south"
+        },
+        "gold": 77
+      }
+    ],
+    "uncaughtErrors": 0,
+    "liveWallDoorways": [
+      {
+        "id": "r01_town_room_father",
+        "mode": "drive",
+        "enteredInterior": true,
+        "returnedToTown": true
+      },
+      {
+        "id": "r01_pine_room_inn",
+        "mode": "walk",
+        "enteredInterior": true,
+        "returnedToTown": true
+      },
+      {
+        "id": "r01_dune_room_home-2",
+        "mode": "walk",
+        "enteredInterior": true,
+        "returnedToTown": true
+      }
+    ],
+    "verifiedViews": {
+      "r01_town": "71d2c80d",
+      "r01_pine": "90cb3c21",
+      "r01_dune": "227e493d",
+      "r01_town_room_equipment": "18fb08d9",
+      "r01_town_room_tools": "885c0e9b",
+      "r01_town_room_guild": "2374b5af",
+      "r01_town_room_father": "5c20d1a1",
+      "r01_town_room_vehicle": "c9c3a0f9",
+      "r01_town_room_home-1": "5936562c",
+      "r01_town_room_home-2": "54ebcbd2",
+      "r01_pine_room_equipment": "f92b1e86",
+      "r01_pine_room_tools": "b27bef24",
+      "r01_pine_room_inn": "c1c59227",
+      "r01_pine_room_vehicle": "02a09b1a",
+      "r01_pine_room_home-1": "f71b23ea",
+      "r01_pine_room_home-2": "97b43f5b",
+      "r01_pine_room_home-3": "95b4e850",
+      "r01_dune_room_tools": "528fa029",
+      "r01_dune_room_vehicle": "fb886679",
+      "r01_dune_room_equipment": "c617eefb",
+      "r01_dune_room_inn": "1ebe2e21",
+      "r01_dune_room_home-1": "89f5a459",
+      "r01_dune_room_home-2": "159f219b"
+    },
+    "executableSha256": "a3f19f15d6469e456fff8af574c7c4249f0593a834a66240f79638dc3bc1f894"
+  },
+  "indoorSceneGameplayRegression": {
+    "passed": true,
+    "checks": [
+      "laboratory-awakening",
+      "first-vehicle",
+      "h07-encounter",
+      "h07-victory",
+      "first-upgrade",
+      "factory-survivor-on-the-road",
+      "father-reunion",
+      "rivetjaw-encounter",
+      "rivetjaw-victory",
+      "bounty-claimed",
+      "post-bounty-outfit",
+      "save-restored",
+      "bad-save-preserved"
+    ],
+    "passages": [
+      {
+        "from": "r01_lab",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 4,
+          "y": 13,
+          "facing": "east"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_father",
+        "mode": "walk",
+        "entry": {
+          "x": 5,
+          "y": 6,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_father",
+        "to": "r01_town",
+        "mode": "walk",
+        "entry": {
+          "x": 8,
+          "y": 22,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_guild",
+        "mode": "walk",
+        "entry": {
+          "x": 5,
+          "y": 7,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_guild",
+        "to": "r01_town",
+        "mode": "walk",
+        "entry": {
+          "x": 29,
+          "y": 13,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_vehicle",
+        "mode": "drive",
+        "entry": {
+          "x": 4,
+          "y": 6,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_vehicle",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 29,
+          "y": 23,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 68,
+          "y": 51,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_guild",
+        "mode": "walk",
+        "entry": {
+          "x": 5,
+          "y": 7,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_guild",
+        "to": "r01_town",
+        "mode": "walk",
+        "entry": {
+          "x": 29,
+          "y": 13,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_equipment",
+        "mode": "walk",
+        "entry": {
+          "x": 3,
+          "y": 5,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_equipment",
+        "to": "r01_town",
+        "mode": "walk",
+        "entry": {
+          "x": 7,
+          "y": 13,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_tools",
+        "mode": "walk",
+        "entry": {
+          "x": 4,
+          "y": 6,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_tools",
+        "to": "r01_town",
+        "mode": "walk",
+        "entry": {
+          "x": 17,
+          "y": 11,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_town_room_vehicle",
+        "mode": "drive",
+        "entry": {
+          "x": 4,
+          "y": 6,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town_room_vehicle",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 29,
+          "y": 23,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_factory",
+        "mode": "drive",
+        "entry": {
+          "x": 33,
+          "y": 13,
+          "facing": "west"
+        }
+      },
+      {
+        "from": "r01_factory",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 31,
+          "y": 33,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_town",
+        "mode": "drive",
+        "entry": {
+          "x": 20,
+          "y": 26,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_town",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 68,
+          "y": 51,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_pine",
+        "mode": "drive",
+        "entry": {
+          "x": 19,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_pine",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 119,
+          "y": -50,
+          "facing": "south"
+        }
+      },
+      {
+        "from": "r01_world",
+        "to": "r01_dune",
+        "mode": "drive",
+        "entry": {
+          "x": 12,
+          "y": 21,
+          "facing": "north"
+        }
+      },
+      {
+        "from": "r01_dune",
+        "to": "r01_world",
+        "mode": "drive",
+        "entry": {
+          "x": 173,
+          "y": 113,
+          "facing": "south"
+        }
+      }
+    ]
+  }
+}

@@ -1,14 +1,17 @@
 import { enemies, encounterTables, enemyMove, earlySmallEnemies, H07_EVENT, RIVETJAW_BOUNTY, RIVETJAW_OBJECT, RIVETJAW_PAYOUT } from '../../content/definitions/BattleDefinition';
+import { chapterItems, chapterSupply, supplyEffectText } from '../../content/definitions/ChapterItems';
+import { chapterProgress } from '../../content/definitions/ChapterProgress';
 import { HERO, INVENTORY, TANK } from '../contracts/Contracts';
-import type { Components, DomainEvent, Snapshot } from '../contracts/Contracts';
+import type { Components, DomainEvent, InteractionPresentation, Snapshot } from '../contracts/Contracts';
 import type { BattleAction, BattleState, BattleUnit } from '../contracts/BattleContracts';
 import { World } from '../ecs/World';
 import { Random } from '../random/Random';
-import { RIVETJAW_ROUTE, rivetjawStatus } from '../ChapterDialogue';
-import { applyChassisDamage, chapterItems, driverDefense, mainGunReady, personalAttack, personalDefense, recovered20mm, recovered20mmInstance, tankDriveReady, vehicleAttack, vehicleName } from './VehicleSystem';
+import { bountyLine, chapterSpeech, rivetjawStatus } from '../ChapterDialogue';
+import { applyChassisDamage, applySupply, driverDefense, mainGunReady, personalAttack, personalDefense, planSupply,
+    recovered20mm, recovered20mmInstance, tankDriveReady, vehicleAttack, vehicleName, vehicleWeaponAmmo } from './VehicleSystem';
 
 export type GameState = Omit<Snapshot, 'ecs'>;
-export type Emit = (type: DomainEvent['type'], data: DomainEvent['data']) => void;
+export type Emit = (type: DomainEvent['type'], data: DomainEvent['data'], presentation?: InteractionPresentation) => void;
 function entity(ecs: World<Components>, id: string): number {
     const found = ecs.query('identity').find(e => ecs.get(e, 'identity').persistentId === id);
     if (found === undefined) throw new Error(`Missing ${id}`);
@@ -75,16 +78,19 @@ export function validateAction(ecs: World<Components>, state: GameState, action:
             const vehicle = ecs.get(tank, 'vehicle');
             if (!vehicle[action.weapon === 'main' ? 'mainGun' : action.weapon === 'secondary' ? 'secondaryGun' : 'special']) return 'Weapon is not equipped';
             if (action.weapon === 'main' && !mainGunReady(vehicle)) return '主炮已损坏，请选副炮或下车作战。';
-            if (action.weapon === 'main' && vehicle.ammo <= 0) return 'Main cannon is out of ammunition';
-            if (action.weapon === 'special' && (vehicle.specialAmmo || 0) <= 0) return 'S-E is out of ammunition';
+            const ammo = vehicleWeaponAmmo(vehicle, action.weapon);
+            if (ammo === 'main' && vehicle.ammo <= 0) return 'Main cannon is out of ammunition';
+            if (ammo === 'special' && (vehicle.specialAmmo || 0) <= 0) return 'S-E is out of ammunition';
         }
     }
     if (action.type === 'Item') {
-        if (!['heal', 'repair'].includes(action.itemId)) return 'Unknown battle item';
-        if (!ecs.get(entity(ecs, INVENTORY), 'inventory').items.some(i => i.templateId === `item.${action.itemId}`)) return 'No such item in inventory';
-        const actor = ecs.get(entity(ecs, HERO), 'actor'), vehicle = ecs.get(entity(ecs, TANK), 'vehicle');
-        if (action.itemId === 'repair' && ecs.get(entity(ecs, HERO), 'driver').mode !== 'drive') return 'Repair requires boarding';
-        if (action.itemId === 'repair' ? vehicle.sp >= vehicle.maxSp : actor.hp >= actor.maxHp) return 'Already at maximum';
+        const supply = chapterSupply(action.itemId);
+        if (!supply?.battle) return 'Unknown battle item';
+        if (!ecs.get(entity(ecs, INVENTORY), 'inventory').items.some(i => i.templateId === supply.id)) return 'No such item in inventory';
+        const actor = ecs.get(hero, 'actor'), vehicle = ecs.get(tank, 'vehicle');
+        const plan = planSupply(supply, 'battle', actor, vehicle, { driving, atVehicle: driving });
+        if (plan.error === 'vehicle') return 'Repair requires boarding';
+        if (plan.error === 'full') return 'Already at maximum';
     }
     return undefined;
 }
@@ -105,20 +111,16 @@ function syncParty(ecs: World<Components>): void {
 /** A legacy save may already have cleared the visible machine before the guild existed. */
 export function claimRivetjawBounty(ecs: World<Components>, state: GameState, emit: Emit): void {
     const status = rivetjawStatus(state);
-    let text: string;
-    if (status === 'before-home') text = '公会办事员：你父亲在柜台留过寻人启事。先去镇西南的修理铺见他，我替你把纸条收起来。';
-    else if (status === 'claimed') text = '公会办事员：铆牙的赏金已经结清。今早有辆运料车去了北边，车主说终于敢走原路了。';
-    else if (status === 'pending') {
+    const text = bountyLine(`guild.${status}`);
+    if (status === 'pending') {
         const inv = entity(ecs, INVENTORY), inventory = ecs.get(inv, 'inventory');
         inventory.money += RIVETJAW_PAYOUT;
         ecs.set(inv, 'inventory', inventory); ecs.flush();
         state.rewards[RIVETJAW_BOUNTY] = 'claimed';
-        text = `公会办事员：北线的回收队已经确认铆牙停机。通缉单盖个章，支付赏金 ${RIVETJAW_PAYOUT}G。`;
-    } else {
-        state.flags.R01_BOUNTY_NOTICE = true;
-        text = `公会办事员：通缉「铆牙」，赏金 ${RIVETJAW_PAYOUT}G。${RIVETJAW_ROUTE}处理完回来领赏。`;
-    }
-    emit('Interaction', { id: RIVETJAW_BOUNTY, text });
+    } else if (status === 'wanted') state.flags.R01_BOUNTY_NOTICE = true;
+    emit('Interaction', { id: RIVETJAW_BOUNTY, text }, {
+        mapId: state.map.mapId, objectId: 'facility.r01.guild', lines: [chapterSpeech('npc.r01.town.guild', text)],
+    });
 }
 
 function settle(ecs: World<Components>, state: GameState, outcome: 'victory' | 'defeat' | 'fled', emit: Emit): void {
@@ -151,7 +153,7 @@ function settle(ecs: World<Components>, state: GameState, outcome: 'victory' | '
             }
         } else {
             const roll = draw(state, 'loot');
-            const templateId = roll < .4 ? 'item.heal' : roll < .7 ? 'item.scrap' : null;
+            const templateId = chapterProgress.battleLoot.find(drop => roll < drop.until)?.templateId;
             if (templateId) {
                 inventory.items.push({ instanceId: `${battle.id}.loot.0`, templateId });
                 battle.loot.push(templateId); drops.push(chapterItems[templateId].name);
@@ -274,9 +276,14 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
                         emit('BattleActionResolved', { battleId: battle.id, kind: 'disabled', actorId: HERO, text });
                         continue;
                     }
-                    vehicle.ammo--; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); mainFired = true;
+                    mainFired = true;
                 }
-                if (action.weapon === 'special') { const vehicle = ecs.get(tank, 'vehicle'); vehicle.specialAmmo = (vehicle.specialAmmo || 0) - 1; ecs.set(tank, 'vehicle', vehicle); ecs.flush(); }
+                if (action.weapon !== 'personal') {
+                    const ammo = vehicleWeaponAmmo(vehicle, action.weapon);
+                    if (ammo === 'main') vehicle.ammo--;
+                    else if (ammo === 'special') vehicle.specialAmmo = (vehicle.specialAmmo || 0) - 1;
+                    if (ammo !== 'none') { ecs.set(tank, 'vehicle', vehicle); ecs.flush(); }
+                }
                 const power = action.weapon === 'personal' ? personalAttack(ecs.get(hero, 'actor')) : vehicleAttack(vehicle, action.weapon);
                 attack(unit, target, power, action.weapon);
             }
@@ -293,19 +300,21 @@ export function resolveTurn(ecs: World<Components>, state: GameState, action: Ba
                 actorId: HERO, mode: action.mode, hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
                 text: battle.log[battle.log.length - 1] });
         } else if (action.type === 'Item') {
-            const beforeHp = ecs.get(hero, 'actor').hp, beforeSp = ecs.get(tank, 'vehicle').sp;
+            const supply = chapterSupply(action.itemId)!;
+            const actor = ecs.get(hero, 'actor'), vehicle = ecs.get(tank, 'vehicle');
+            const driving = ecs.get(hero, 'driver').mode === 'drive';
+            const plan = planSupply(supply, 'battle', actor, vehicle, { driving, atVehicle: driving });
+            if (plan.error) continue;
             const inventory = ecs.get(inv, 'inventory');
-            const index = inventory.items.findIndex(i => i.templateId === `item.${action.itemId}`);
+            const index = inventory.items.findIndex(i => i.templateId === supply.id);
             inventory.items.splice(index, 1); ecs.set(inv, 'inventory', inventory);
-            if (action.itemId === 'heal') {
-                const actor = ecs.get(hero, 'actor'); actor.hp = Math.min(actor.maxHp, actor.hp + 40); ecs.set(hero, 'actor', actor);
-            } else {
-                const vehicle = ecs.get(tank, 'vehicle'); vehicle.sp = Math.min(vehicle.maxSp, vehicle.sp + 35); ecs.set(tank, 'vehicle', vehicle);
-            }
-            ecs.flush(); syncParty(ecs); note(battle, action.itemId === 'heal' ? '使用应急包，恢复至多40HP。' : '使用维修包，恢复至多35SP。');
-            emit('BattleActionResolved', { battleId: battle.id, kind: action.itemId, actorId: HERO, targetId: HERO,
-                hp: ecs.get(hero, 'actor').hp, sp: ecs.get(tank, 'vehicle').sp,
-                value: action.itemId === 'heal' ? ecs.get(hero, 'actor').hp - beforeHp : ecs.get(tank, 'vehicle').sp - beforeSp,
+            applySupply(supply, plan.amount, actor, vehicle);
+            if (supply.effect === 'restoreHp') ecs.set(hero, 'actor', actor);
+            else ecs.set(tank, 'vehicle', vehicle);
+            const kind = supply.effect === 'restoreHp' ? 'heal' : supply.effect === 'restoreSp' ? 'repair' : 'shells';
+            ecs.flush(); syncParty(ecs); note(battle, '使用' + supply.name + '，' + supplyEffectText(supply, plan.amount) + '。');
+            emit('BattleActionResolved', { battleId: battle.id, kind, actorId: HERO, targetId: HERO,
+                hp: actor.hp, sp: vehicle.sp, value: plan.amount,
                 text: battle.log[battle.log.length - 1] });
         } else if (action.type === 'Defend') note(battle, '本回合防御，受到的伤害减半。');
         if (ecs.get(hero, 'actor').hp <= 0) { settle(ecs, state, 'defeat', emit); break; }

@@ -7,13 +7,13 @@
 
 Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口仍是 `client/assets/scene/main.scene`。方向键或 WASD 移动，E 对话或调查，V 乘降，I 整备，M 地区地图，J 旅行手记。战斗支持点击指令、数字键选项、回车确认和空格跳过演出。[Windows 游戏包](exports/MetalMaxWorld-Chapter1-Windows-x64.zip) · [第一章游玩说明](docs/第一章游玩说明.md)
 
-本机网页试玩可在 `client` 目录运行 `npm run preview:v1` 启动。浏览器支持键盘、鼠标和触屏方向盘。[打开第一章网页试玩](http://127.0.0.1:4210/) · [三镇城门实拍](docs/previews/chapter01/web-town-gates.png)
+本机网页试玩可在 `client` 目录运行 `npm run preview:v1` 启动。首页和 `/game` 都随浏览器视口适配，可使用浏览器的设备工具栏切换手机尺寸。也可从独立的设备分辨率预览页选择预设或自定义尺寸。游戏支持键盘、鼠标和触屏方向盘。[打开第一章网页试玩](http://127.0.0.1:4210/) · [设备分辨率预览](http://127.0.0.1:4210/preview) · [三镇城门实拍](docs/previews/chapter01/web-town-gates.png)
 
 2026 年 12 月 2 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。实机也验证了贴墙移动、按住方向键关闭菜单，以及从背包返回整备时恢复原选项。131 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
 
 ## 第一版可玩闭环（历史版本）
 
-[第一版开发文档 ECS 与探索战斗](docs/第一版开发文档ECS与探索战斗.md)：已实现纯 TypeScript ECS 驱动的首区行走、2×2 战车碰撞、乘降、回家补给、步数遇敌、回合战斗和奖励结算。逻辑与 Cocos / 浏览器表现分离，使用最新首区地图、主角 v02、FC 原版初始坦克和怪物 v02。
+[第一版开发文档 ECS 与探索战斗](docs/第一版开发文档ECS与探索战斗.md)：已实现纯 TypeScript ECS 驱动的首区行走、逐格战车通行、乘降、回家补给、步数遇敌、回合战斗和奖励结算。逻辑与 Cocos / 浏览器表现分离，使用最新首区地图、主角 v02、高清归途战车和怪物 v02。
 
 [战斗场景实现与验收](docs/战斗场景实现与验收.md)：四区域背景、按出手顺序的攻击／命中／退场演出、HP/SP反馈、音效、加速与跳过、胜败返回。59项测试及Creator 3.8.8原生走查通过，附[原生实机画面](docs/previews/battle-v1/battle-command.png)。
 
@@ -25,11 +25,11 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 ## 美术资源
 
-[FC 原版初始坦克](art/region01_design/animations/tank_fc_original/README.md)是游戏运行时使用的首车。地图四向、两帧履带与战斗侧视像素取自原版。[造型预览](art/region01_design/animations/tank_fc_original/tank-fc-original-review.png) · [资源包](exports/tank-fc-original.zip)
+[FC 原版初始坦克](art/region01_design/animations/tank_fc_original/README.md)作为首车的像素造型参考，含地图四向、两帧履带与战斗侧视。[造型预览](art/region01_design/animations/tank_fc_original/tank-fc-original-review.png) · [资源包](exports/tank-fc-original.zip)
 
 [FC 战斗特效与音效素材 v3](art/fc_combat/README.md)：已下载[网上完整攻击图集](art/fc_combat/downloads/metal-max-attack-animation.png)（1600 × 2432 PNG），预览页可查看全部原图分组。已修正图块库读取和错序问题，普通爆炸与大型爆炸两组主炮命中效果共 33 帧，保留 66 个引擎帧的时序和固定锚点，附 53 个编号音效、[交互预览与试听](art/fc_combat/preview.html)、Cocos 使用说明及客户端副本。旧版错误组合及归档包已删除；第三类主炮动画、完整炮口与弹道、65 个 WAV 原包及人物和怪物音效对应表仍待补齐。
 
-“归途”后续高清战斗图统一使用 2026-12-02 确认的车体。[定稿与生成规则](art/region01_design/animations/tank_guitu_hd_v03/README.md) · [战车换装预览](art/region01_design/animations/tank_guitu_hd_v03/preview.html) · [大世界行驶对照](art/region01_design/animations/tank_guitu_hd_v03/map-preview.html)
+游戏中的“归途”使用 2026-12-02 确认的高清车体与四向行驶图。战斗按当前配置装配炮管，开局使用 45炮。[定稿与生成规则](art/region01_design/animations/tank_guitu_hd_v03/README.md) · [战车换装预览](art/region01_design/animations/tank_guitu_hd_v03/preview.html) · [大世界行驶对照](art/region01_design/animations/tank_guitu_hd_v03/map-preview.html)
 
 大地图使用 `overworld_fc` 的 181 格瓦片。[地图瓦片资源包](exports/latest-map-tiles.zip)
 
@@ -37,9 +37,11 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 [FC 村庄房屋与森林扩展](art/fc_village_forest/README.md)：新增 17 个物件模板与 211 格工程图块，包含村庄地标、多种民居、树木、森林边缘及拼接示例。
 
-[锈河镇瓦片资源](art/region01_fc/README.md)：独立城镇沿用的 411 格图集、16 px 原生与 32 px 工程单块及镇内预览。大地图使用上面的 `overworld_fc`。
+第一章城镇与工厂使用仓库保存的 FC 初代图块拼装。三镇的房门通往独立的住宅、店铺、旅店和车库场景。北岸地下研究所和回收厂装配层使用配套的墙角、门洞、楼梯与坡道。 [城镇房屋实拍与验收](docs/previews/chapter01-houses/README.md) · [工厂拼接验收](docs/previews/chapter01-wall-stair-review/README.md) · [城镇源图与导出说明](art/region01_fc/README.md)
 
 ## 玩法与剧情文档
+
+第一章的[探索地图提示与互动信息栏](client/config/chapter01/README.md#探索地图提示与互动信息栏)
 
 [横版战斗界面设计](docs/横版战斗界面设计.md)：实验室战斗布局初稿、敌左我右阵型、底部指令／日志／队伍状态三栏，以及交互、美术交付与验收要求，附历史参考原图。
 

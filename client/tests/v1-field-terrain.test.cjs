@@ -20,9 +20,8 @@ function move(world,direction) {
 }
 const pixelIn = (r,cell) => r.x>=cell.x*32 && r.y>=cell.y*32 && r.x<(cell.x+cell.width)*32 && r.y<(cell.y+cell.height)*32;
 
-test('every interior story gate has a matching closed barrier and clears on the same flag as movement', () => {
-    const locations = [['r01_lab','R01_TOOLBAG',9,6,'east','walk'],['r01_lab','R01_ALARM',19,6,'east','walk'],
-        ['r01_lab','R01_BULKHEAD',23,6,'east','walk'],['r01_factory','R01_H07_BATTLE',16,13,'west','drive']];
+test('the factory fight barrier clears on the same flag as movement', () => {
+    const locations = [['r01_factory','R01_H07_BATTLE',16,13,'west','drive']];
     for (const [id,flag,x,y,facing,mode] of locations) {
         const map=maps[id], gate=map.gates.find(g=>g.requiresFlag===flag), ink=new FieldTerrain();
         const locked=move(at(id,x,y,mode,{...opened,[flag]:false}),facing);
@@ -39,32 +38,44 @@ test('every interior story gate has a matching closed barrier and clears on the 
     }
 });
 
-test('live cable covers both retreat tiles; the marked floor immediately south remains a normal route', () => {
-    const map=maps.r01_lab, ink=new FieldTerrain(), hazard=map.objects.find(o=>o.id==='chapter.r01.hazard');
-    for (const y of [4,5,6]) {
-        const world=at(map.id,25,y,'walk',{...opened,R01_FALL:false}), result=move(world,'east');
-        ink.observe(map,result.snapshot,result.events,100);
-        const cell={x:26,y,width:1,height:1};
-        assert.equal(ink.sample(110).some(r=>pixelIn(r,cell)),y<6);
-        const p=result.snapshot.ecs.entities.find(e=>e.components.driver).components.position;
-        assert.deepEqual([p.x,p.y],y<6 ? [map.spawns[hazard.teleportSpawnId].x,map.spawns[hazard.teleportSpawnId].y] : [26,6]);
+test('the laboratory isolation gate blocks both corridor tiles until the cable is repaired', () => {
+    const map=maps.r01_lab;
+    assert.equal(map.gates.length, 1);
+    const [gate]=map.gates;
+    assert.equal(gate.requiresFlag,'R01_BULKHEAD');
+    assert.equal(gate.height,2);
+    for (const y of [gate.y,gate.y+1]) {
+        assert.ok(move(at(map.id,gate.x-1,y,'walk',{...opened,R01_BULKHEAD:false}),'east').events.some(event=>event.type==='Blocked'));
+        assert.ok(move(at(map.id,gate.x-1,y,'walk'),'east').events.some(event=>event.type==='Moved'));
     }
 });
 
-test('collision marks the solid second column of a 2×2 tank and expires or clears when the driver moves', () => {
-    const map=maps.r01_lab, world=at(map.id,22,12,'drive'), ink=new FieldTerrain();
+test('the floor beside the laboratory breaker accepts the tank and only the actual obstacle is highlighted', () => {
+    const map=maps.r01_lab, world=at(map.id,23,13,'drive'), ink=new FieldTerrain();
+    const approach=move(world,'north'); assert.ok(approach.events.some(e=>e.type==='Moved'));
+    const {position}=approach.snapshot.ecs.entities.find(e=>e.components.driver).components;
+    assert.deepEqual([position.x,position.y],[23,12]);
     const hit=move(world,'east'); assert.ok(hit.events.some(e=>e.type==='Blocked'));
     ink.observe(map,hit.snapshot,hit.events,100);
     const marks=ink.sample(110);
     assert.ok(marks.filter(r=>r.color==='#ff9c68').length>0);
     assert.ok(marks.filter(r=>r.color==='#ff9c68').every(r=>pixelIn(r,{x:24,y:12,width:1,height:1})));
-    assert.ok(marks.some(r=>r.color==='#d5c59a' && pixelIn(r,{x:23,y:13,width:2,height:1})));
+    assert.ok(!marks.some(r=>r.color==='#d5c59a'));
     assert.ok(!ink.sample(801).some(r=>r.color==='#ff9c68'));
     ink.observe(map,hit.snapshot,hit.events,900);
     const south=move(world,'south'); ink.observe(map,south.snapshot,south.events,920);
     assert.ok(!ink.sample(930).some(r=>r.color==='#ff9c68'));
     ink.observe(map,hit.snapshot,hit.events,1000); ink.observe(maps.r01_factory,hit.snapshot,[],1010);
     assert.ok(!ink.sample(1020).some(r=>r.color==='#ff9c68'));
+});
+
+test('walkers and tanks can cross rail lines and broken flooring in both factory maps', () => {
+    for (const mode of ['walk','drive']) for (const [id,x,y,direction] of [
+        ['r01_lab',26,18,'south'], ['r01_factory',23,14,'south'], ['r01_factory',9,14,'east'],
+    ]) {
+        const moved=move(at(id,x,y,mode),direction);
+        assert.ok(moved.events.some(e=>e.type==='Moved'),`${id} ${x},${y} ${mode} ${direction}`);
+    }
 });
 
 test('the tank can approach the factory cabinet and turn in its aisle before the south wall', () => {
@@ -80,10 +91,11 @@ test('the tank can approach the factory cabinet and turn in its aisle before the
     assert.ok(turn.events.some(e=>e.type==='Moved'));
     assert.deepEqual([position(turn).x,position(turn).y],[cabinet.x+1,cabinet.y-1]);
     assert.ok(move(world,'south').events.some(e=>e.type==='Moved'));
+    assert.ok(move(world,'south').events.some(e=>e.type==='Moved'));
     assert.ok(move(world,'south').events.some(e=>e.type==='Blocked'));
 });
 
-test('each interior walking room and all legal two-cell driving anchors have a route to a chapter spawn', () => {
+test('each interior walking room and all drivable tiles have a route to a chapter spawn', () => {
     function reachable(map,spawn,mode) {
         const queue=[spawn], visited=new Set([spawn.x+','+spawn.y]);
         for (let head=0;head<queue.length;head++) for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
@@ -96,7 +108,7 @@ test('each interior walking room and all legal two-cell driving anchors have a r
         const lab=map.id==='r01_lab', start=lab ? map.spawns.landing : map.spawns.from_lab;
         const walked=reachable(map,start,'walk'), driven=reachable(map,lab ? map.spawns.tank : start,'drive');
         const upper=lab ? reachable(map,map.spawns.awakening,'walk') : new Set();
-        if (lab) assert.ok(!upper.has(start.x+','+start.y),'the fall is the only connection to the hangar');
+        if (lab) assert.ok(!upper.has(start.x+','+start.y),'the lift is the only connection to the hangar');
         for (let y=0;y<map.height;y++) for (let x=0;x<map.width;x++) {
             const key=x+','+y;
             assert.equal(walked.has(key)||upper.has(key),passable(map,{x,y},'walk'));

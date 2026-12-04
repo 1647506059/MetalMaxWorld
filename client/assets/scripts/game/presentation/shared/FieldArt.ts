@@ -1,8 +1,9 @@
 import type { Bounds, MapDefinition, MapObject, Point } from '../../content/definitions/MapDefinition';
+import { chapterNpcProfile, inspectionImageKey } from '../../simulation/ChapterDialogue';
 import type { FieldDressing, FieldTheme } from './FieldArtTypes';
-import { factoryFieldDressing, factoryFieldTheme } from './FactoryFieldArt';
+import { factoryFieldTheme } from './FactoryFieldArt';
 import { outpostFieldDressing, outpostFieldTheme } from './OutpostFieldArt';
-import { townFieldDressing, townFieldTheme } from './TownFieldArt';
+import { townFieldTheme } from './TownFieldArt';
 
 export const worldFieldTheme: FieldTheme = {
     kind: 'world', area: '锈河地区', panel: '#202b22', line: '#53634a', accent: '#c7d59d',
@@ -11,42 +12,42 @@ export const fieldInk = '#101917';
 export const fieldText = '#f2e9cd';
 
 export function fieldTheme(map: MapDefinition, point: Point): FieldTheme {
+    const inside = map.parentTownId && townFieldTheme(map.parentTownId);
+    if (inside) return {...inside,area:'室内'};
     return townFieldTheme(map.id) || factoryFieldTheme(map.id) || outpostFieldTheme(map,point) || worldFieldTheme;
 }
 
 export function fieldDressing(map: MapDefinition): readonly FieldDressing[] {
-    return [...townFieldDressing(map), ...factoryFieldDressing(map), ...outpostFieldDressing(map)];
+    return outpostFieldDressing(map);
 }
 
-/** The sign glyphs share a 5×5 grid of two-pixel squares. */
-const glyphs = {
-    exit: ['00100','00010','11111','00010','00100'],
-    trade: ['01110','10001','11111','10001','11111'],
-    service: ['00100','00100','11111','00100','00100'],
-    warning: ['00100','01110','00100','00000','00100'],
-    talk: ['11111','10001','11111','01000','10000'],
-    site: ['00100','01110','11011','01110','00100'],
-};
+export interface FieldSign {
+    title?: string;
+    imageKey?: string;
+}
 
-export const fieldSignWidth = (text: string): number => 30 + Array.from(text).reduce((width, glyph) =>
-    width + (glyph.charCodeAt(0) < 128 ? 8 : 14), 0);
-export const fieldSignHeight = 20;
+export function fieldSign(map: MapDefinition, object: MapObject): FieldSign {
+    const npc = chapterNpcProfile(map.id, object.id, map.parentTownId);
+    if (npc) return { title: npc.name, imageKey: npc.portraitKey };
+    if (object.pickup) return { imageKey: inspectionImageKey(map.id, object) };
+    return { title: object.label };
+}
 
-export function paintFieldSign(object: MapObject, theme: FieldTheme, box: Bounds, selected: boolean,
+export function fieldSignLayout(sign: FieldSign) {
+    const imageSize = sign.imageKey ? sign.title ? 28 : 32 : 0;
+    const titleWidth = sign.title ? 16 + Array.from(sign.title).reduce((width, glyph) =>
+        width + (glyph.charCodeAt(0) < 128 ? 8 : 14), 0) : 0;
+    return { width: titleWidth + (imageSize ? imageSize + 4 : 0), height: imageSize ? imageSize + 4 : 20,
+        imageSize, textOffset: imageSize ? (imageSize + 4) / 2 : 0 };
+}
+
+export function paintFieldSign(sign: FieldSign, theme: FieldTheme, box: Bounds, selected: boolean,
     paint: (color: string, x: number, y: number, w: number, h: number) => void): void {
     const {x,y,width:w,height:h} = box;
-    const glyph = object.kind === 'visible-enemy' ? 'warning' : object.kind === 'direction' ? 'exit'
-        : object.id === 'npc.r01.merchant.shazhou' || /\.(tools|equipment|vehicle)$/.test(object.id) ? 'trade'
-        : object.fieldAction === 'rest' || object.fieldAction === 'foot-cache' ? 'service'
-        : object.kind === 'facility' || object.fieldAction === 'camp-talk' ? 'talk' : 'site';
-    const accent = glyph === 'warning' ? '#f2a080' : glyph === 'exit' ? '#b7d8b4' : theme.accent;
     paint(fieldInk,x+2,y+2,w,h);
-    paint(selected ? accent : theme.line,x,y,w,h);
-    paint(theme.panel,x+2,y+2,w-4,h-4);
-    paint(accent,x+2,y+2,2,h-4);
-    glyphs[glyph].forEach((row,dy) => {
-        for (let dx=0; dx<row.length; dx++) if (row[dx] === '1') paint(accent,x+8+dx*2,y+5+dy*2,2,2);
-    });
+    paint(selected ? theme.accent : theme.line,x,y,w,h);
+    const border = selected ? 2 : 1;
+    paint(sign.title ? theme.panel : fieldInk,x+border,y+border,w-2*border,h-2*border);
 }
 
 export function paintFieldFrame(theme: FieldTheme, box: Bounds,

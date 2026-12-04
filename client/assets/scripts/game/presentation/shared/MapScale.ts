@@ -24,8 +24,9 @@ export function heldTravelDistance(heldBefore: number, dt: number, driving: bool
 }
 
 /** Top-left rectangle in viewport pixels, shared by Canvas and Cocos. */
-export function mapUnitRect(x: number, y: number, cameraX: number, cameraY: number, yOffset = 0):
+export function mapUnitRect(x: number, y: number, cameraX: number, cameraY: number, yOffset = 0, pixelsPerTile = MAP_TILE_SIZE):
     { x: number; y: number; w: number; h: number } {
-    return { x: Math.round((x - cameraX) * MAP_TILE_SIZE),
-        y: Math.round((y - cameraY) * MAP_TILE_SIZE + yOffset), w: MAP_UNIT_SIZE, h: MAP_UNIT_SIZE };
+    const displayScale = MAP_TILE_SIZE / pixelsPerTile;
+    return { x: Math.round((x - cameraX) * pixelsPerTile) * displayScale,
+        y: Math.round((y - cameraY) * pixelsPerTile) * displayScale + Math.round(yOffset), w: MAP_UNIT_SIZE, h: MAP_UNIT_SIZE };
 }

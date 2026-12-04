@@ -1,17 +1,23 @@
-"""Build the playable town tiles using original pixels and the world map's color palette."""
+"""Pack the supplied FC tiles for Chapter One while keeping legacy atlas GIDs."""
 
 import argparse
 import json
 import random
+import xml.etree.ElementTree as ET
+from collections import deque
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+
+from town_field_source import source_tiles
+from town_wall_profiles import DEPTH as WALL_DEPTH, wall_piece
 
 
 ROOT = Path(__file__).resolve().parents[2]
 MAPS = ROOT / 'client/assets/maps/r01_fc'
 SOURCE = MAPS / 'wasteland_r01.png'
 OUTPUT = MAPS / 'wasteland_r01_field.png'
+ORIGINAL_RASTER = ROOT / 'art/world_r01_streamed/references/original-tile-contact.png'
 NATIVE = 16
 SCALE = 2
 TILE = NATIVE * SCALE
@@ -222,46 +228,167 @@ def field_tile(tile, name):
     return pixels
 
 
+def tile_position(index, columns):
+    row, column = divmod(index, columns)
+    return 1 + column * STRIDE, 1 + row * STRIDE
+
+
+def paste_tile(atlas, native, x, y):
+    new = native.resize((TILE, TILE), Image.Resampling.NEAREST)
+    # Extrude a pixel in each direction, including the four corners.
+    padded = Image.new('RGBA', (STRIDE, STRIDE))
+    padded.paste(new, (1, 1))
+    padded.paste(new.crop((0, 0, TILE, 1)), (1, 0))
+    padded.paste(new.crop((0, TILE - 1, TILE, TILE)), (1, TILE + 1))
+    padded.paste(padded.crop((1, 0, 2, STRIDE)), (0, 0))
+    padded.paste(padded.crop((TILE, 0, TILE + 1, STRIDE)), (TILE + 1, 0))
+    atlas.paste(padded, (x - 1, y - 1))
+
+
+def native_tile(raster, original_id):
+    row, column = divmod(original_id, 40)
+    x, y = column * 40, row * 50
+    if x + TILE > raster.width or y + TILE > raster.height:
+        raise ValueError(f'Original tile {original_id} falls outside its supplied raster')
+    enlarged = raster.crop((x, y, x+TILE, y+TILE))
+    native = enlarged.resize((NATIVE, NATIVE), Image.Resampling.NEAREST)
+    if native.resize(enlarged.size, Image.Resampling.NEAREST).tobytes() != enlarged.tobytes():
+        raise ValueError(f'Original tile {original_id} is not at integer 2× scale')
+    return native
+
+
+def wall_profile(image, column, first_row):
+    return tuple(image.getpixel((column, y)) for y in range(first_row, first_row+WALL_DEPTH))
+
+
+def original_tile(raster, source):
+    native = native_tile(raster, source.original_id)
+    if source.wall:
+        wall = source.wall
+        primary = wall_profile(native, wall.column, wall.first_row)
+        secondary = None
+        if wall.secondary:
+            tile_id, column, first_row = wall.secondary
+            secondary = wall_profile(native_tile(raster, tile_id), column, first_row)
+        return wall_piece(wall.role, primary, secondary)
+    if source.door_side:
+        # Widen the original opening by continuing its center toward the
+        # shared seam. Keep the outer jamb and repeat each row's original ink.
+        center_x = NATIVE // 2
+        interior = native.crop((center_x, 0, center_x+1, NATIVE)).resize((center_x, NATIVE), Image.Resampling.NEAREST)
+        native.paste(interior, (center_x if source.door_side == 'west' else 0, 0))
+    if source.clear:
+        # Key out only background-connected pixels of the selected original colors.
+        pixels = native.load()
+        pending = deque((x, y) for y in range(NATIVE) for x in range(NATIVE)
+                        if x in (0, NATIVE-1) or y in (0, NATIVE-1))
+        while pending:
+            x, y = pending.popleft()
+            if 0 <= x < NATIVE and 0 <= y < NATIVE and pixels[x, y] in source.clear:
+                pixels[x, y] = TRANSPARENT
+                pending.extend(((x-1, y), (x+1, y), (x, y-1), (x, y+1)))
+    return native
+
+
+def properties(**values):
+    types = {bool: 'bool', int: 'int', str: 'string'}
+    return [{'name': name, 'type': types[type(value)], 'value': value}
+            for name, value in values.items()]
+
+
+def profile_rect(column, first_row):
+    return f'{column},{first_row},{column+1},{first_row+WALL_DEPTH}'
+
+
 def build_atlas():
     source = Image.open(SOURCE).convert('RGBA')
     tileset = json.loads(SOURCE.with_suffix('.tsj').read_text(encoding='utf-8'))
-    atlas = source.copy()
+    native_tiles = source_tiles()
+    columns = tileset['columns']
+    rows = (max(native_tiles) + columns - 1) // columns
+    atlas = Image.new('RGBA', (columns * STRIDE, rows * STRIDE))
+    atlas.paste(source, (0, 0))
     buildings = building_cells(tileset['tiles'])
-    # Playable-map decor occupies two vacant atlas cells. Tiled's original 411-cell set stays intact.
     extras = {411: pine_detail(tall=False), 412: pine_detail(tall=True)}
     tiles = {tile['id']: tile['type'] for tile in tileset['tiles']}
     for tile_id in [*tiles, *extras]:
-        row, col = divmod(tile_id, tileset['columns'])
-        x, y = 1 + col * STRIDE, 1 + row * STRIDE
+        x, y = tile_position(tile_id, columns)
         native = buildings.get(tile_id, extras.get(tile_id))
         if native is None:
             original = source.crop((x, y, x + TILE, y + TILE)).resize((NATIVE, NATIVE), Image.Resampling.NEAREST)
             native = field_tile(original, tiles[tile_id])
-        new = native.resize((TILE, TILE), Image.Resampling.NEAREST)
-        # Extrude a pixel all around each 32 px cell without moving its atlas ID.
-        padded = Image.new('RGBA', (STRIDE, STRIDE))
-        padded.paste(new, (1, 1))
-        padded.paste(new.crop((0, 0, TILE, 1)), (1, 0))
-        padded.paste(new.crop((0, TILE - 1, TILE, TILE)), (1, TILE + 1))
-        padded.paste(padded.crop((1, 0, 2, STRIDE)), (0, 0))
-        padded.paste(padded.crop((TILE, 0, TILE + 1, STRIDE)), (TILE + 1, 0))
-        atlas.paste(padded, (x - 1, y - 1))
-    return atlas
+        paste_tile(atlas, native, x, y)
+    tileset['tiles'].extend({'id': tile_id, 'type': name, 'properties': properties(walk=True, drive=True, collision=False)}
+                            for tile_id, name in ((411, 'legacy_pine_brush'), (412, 'legacy_pine_fence_tree')))
+
+    original = Image.open(ORIGINAL_RASTER).convert('RGBA')
+    for gid, recipe in sorted(native_tiles.items()):
+        paste_tile(atlas, original_tile(original, recipe), *tile_position(gid-1, columns))
+        props = properties(walk=recipe.walk, drive=recipe.drive, collision=recipe.collision, originalTileId=recipe.original_id)
+        if recipe.door_side:
+            props.extend(properties(keptDoorJamb=recipe.door_side))
+        if recipe.wall:
+            wall = recipe.wall
+            props.extend(properties(wallJoin=wall.role, originalProfileLTRB=profile_rect(wall.column, wall.first_row)))
+            if wall.secondary:
+                tile_id, column, first_row = wall.secondary
+                props.extend(properties(secondaryOriginalTileId=tile_id, secondaryProfileLTRB=profile_rect(column, first_row)))
+        tileset['tiles'].append({'id': gid-1, 'type': recipe.name, 'properties': props})
+    tileset.update(name=OUTPUT.stem, tilecount=max(native_tiles), image=OUTPUT.name,
+                   imagewidth=atlas.width, imageheight=atlas.height)
+    return atlas, tileset
+
+
+def compatibility_tileset(tileset):
+    root = ET.Element('tileset', {'version': str(tileset['version']), 'tiledversion': tileset['tiledversion']})
+    for key in ('name', 'tilewidth', 'tileheight', 'spacing', 'margin', 'columns', 'tilecount'):
+        root.set(key, str(tileset[key]))
+    ET.SubElement(root, 'image', {'source': tileset['image'], 'width': str(tileset['imagewidth']),
+                                  'height': str(tileset['imageheight'])})
+    for definition in tileset['tiles']:
+        tile = ET.SubElement(root, 'tile', {'id': str(definition['id']), 'type': definition['type']})
+        props = ET.SubElement(tile, 'properties')
+        for prop in definition['properties']:
+            value = str(prop['value']).lower() if prop['type'] == 'bool' else str(prop['value'])
+            ET.SubElement(props, 'property', {'name': prop['name'], 'type': prop['type'], 'value': value})
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='UTF-8', xml_declaration=True).decode('utf-8') + '\n'
+
+
+def image_metadata(size):
+    width, height = size
+    metadata = json.loads(OUTPUT.with_suffix('.png.meta').read_text(encoding='utf-8'))
+    frame = next(meta['userData'] for meta in metadata['subMetas'].values() if meta['importer'] == 'sprite-frame')
+    frame.update(width=width, height=height, rawWidth=width, rawHeight=height)
+    x, y = width//2, height//2
+    frame['vertices'].update(rawPosition=[-x,-y,0,x,-y,0,-x,y,0,x,y,0],
+                             uv=[0,height,width,height,0,0,width,0], minPos=[-x,-y,0], maxPos=[x,y,0])
+    return json.dumps(metadata, indent=2) + '\n'
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify the checked-in atlas against the source recipes.')
     args = parser.parse_args()
-    atlas = build_atlas()
+    atlas, tileset = build_atlas()
+    descriptors = {
+        OUTPUT.with_suffix('.tsj'): json.dumps(tileset, indent=2) + '\n',
+        OUTPUT.with_suffix('.tsx'): compatibility_tileset(tileset),
+        OUTPUT.with_suffix('.png.meta'): image_metadata(atlas.size),
+    }
     if args.check:
         published = Image.open(OUTPUT).convert('RGBA')
         if published.size != atlas.size or published.tobytes() != atlas.tobytes():
-            parser.error(f'{OUTPUT.name} differs from the source recipes')
-        print(f'Verified {OUTPUT.name} ({atlas.width} x {atlas.height})')
+            parser.error(f'{OUTPUT.name} differs from the source tiles')
+        for path, document in descriptors.items():
+            if path.read_text(encoding='utf-8') != document:
+                parser.error(f'{path.name} differs from the source tiles')
+        print(f'Verified {tileset["tilecount"]} GIDs in {OUTPUT.name} ({atlas.width} x {atlas.height})')
     else:
         atlas.save(OUTPUT, optimize=True)
-        print(f'Generated {OUTPUT.name} ({atlas.width} x {atlas.height})')
+        for path, document in descriptors.items():
+            path.write_text(document, encoding='utf-8', newline='\n')
+        print(f'Generated {tileset["tilecount"]} GIDs in {OUTPUT.name} ({atlas.width} x {atlas.height})')
 
 
 if __name__ == '__main__':

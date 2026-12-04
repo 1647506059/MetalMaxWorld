@@ -9,11 +9,20 @@ import type { BattleCue } from './BattlePlayback';
 export interface BattleRect { x: number; y: number; w: number; h: number }
 export interface BattleContact { x: number; y: number; w: number; nativeWidth: number; nativeHeight: number }
 export interface BattleMuzzle { x: number; y: number }
+interface BattleTankPart extends BattleRect { frame: BattleRect; muzzle?: BattleMuzzle }
+interface BattleTankAssembly {
+    viewport: BattleRect;
+    chassis: BattleTankPart;
+    drawOrder: readonly ('special' | 'main' | 'secondary')[];
+    parts: Readonly<Record<string, BattleTankPart>>;
+    impact: BattleMuzzle;
+}
 export interface BattleTankArt {
     battleContact?: BattleContact;
     battleMuzzle?: BattleMuzzle;
     sourcePoses?: Record<string, {translation?: readonly [number, number]}>;
     battleSecondary?: {frames: Record<string, BattleRect>; muzzle: BattleMuzzle};
+    battleAssembly?: BattleTankAssembly;
 }
 interface Animation {
     frames: Record<string, { frame: BattleRect }>;
@@ -101,59 +110,89 @@ export function composeBattleScene(assets: BattleSceneAssets, snapshot: Readonly
         frame.sprites.push({ texture: 'monsters-atlas', frame: { x: r.x, y: r.y, w: r.width, h: r.height }, x: x - w / 2 + v.dx, y: y - h, w, h, alpha: v.alpha });
     });
     const main = cue?.kind === 'attack' && cue.actorId === HERO && (cue.weapon === 'main' || cue.weapon === 'special');
+    const assembly = driving ? assets.tank.meta?.battleAssembly : undefined;
+    const viewport = assembly?.viewport;
     const partyPose = driving ? pose(assets.tank, main && elapsed < 440 ? 'battle.left.fire' : 'battle.left.idle', main ? elapsed : time)
         : pose(assets.hero, cue?.actorId === HERO && cue.kind === 'attack' ? 'escape.left.walk' : 'escape.left.idle', time);
     const entry = Math.max(0, Math.min(1, 1 - playback.intro / BATTLE_ENTRY_MS));
     const entering = playback.intro > 0 && driving;
-    const pw = driving ? 192 : 80, ph = driving ? 128 : 80;
+    const pw = viewport?.w ?? (driving ? 192 : 80), ph = viewport?.h ?? (driving ? 128 : 80);
     const recoil = vehicleImpact && !playback.reducedMotion ? ([1, .65, -.28, .22, -.12][Math.floor(impactAge / 52)] || 0) : 0;
     const thrust = vehicleImpact === 'hull' ? 16 : vehicleImpact === 'armor' ? 10 : 4;
-    const px = 805 + Math.round(recoil * thrust) + (entering && !playback.reducedMotion ? Math.round(251 * (1 - entry) ** 2) : 0);
-    const py = 265 - Math.round(recoil * (vehicleImpact === 'hull' ? 3 : 1))
+    const anchorX = viewport ? viewport.x + pw / 2 : 805;
+    const anchorY = viewport ? viewport.y + ph : 265;
+    const px = anchorX + Math.round(recoil * thrust) + (entering && !playback.reducedMotion ? Math.round(251 * (1 - entry) ** 2) : 0);
+    const py = anchorY - Math.round(recoil * (vehicleImpact === 'hull' ? 3 : 1))
         + (entering && !playback.reducedMotion ? Math.round(Math.sin(entry * Math.PI * 8) * 2 * (1 - entry)) : 0);
     const contact = assets.tank.meta?.battleContact;
     const sx = pw / (contact?.nativeWidth ?? 96), sy = ph / (contact?.nativeHeight ?? 64);
-    // Tank sprites have a transparent muzzle margin. Aim at the plate above
-    // the leading tread, using the same hull anchor as the contact shadow.
-    const plate = { x: px - pw / 2 + ((contact?.x ?? 31) + 7) * sx, y: py - ph + 42 * sy };
-    centers[HERO] = { x: px, y: py - ph * .55, w: pw, h: ph };
     const pv = visual(HERO, playback.hp);
     if (entering && playback.reducedMotion) pv.alpha *= entry;
-    if (driving) {
-        // Contact belongs under the hull's treads, not under the transparent
-        // cannon margin. Keep it thin and move it with the actual vehicle.
-        const x = px - pw / 2 + pv.dx + (contact?.x ?? 31) * sx;
-        const y = py - ph + (contact?.y ?? 60) * sy;
-        const width = (contact?.w ?? 59) * sx;
-        shape(frame.under, x + 4, y, width - 8, 4, '#18211b', pv.alpha * .22);
-        shape(frame.under, x + 10, y + 4, width - 20, 2, '#18211b', pv.alpha * .12);
-    } else shape(frame.under, px - 16 + pv.dx, py - 4, 32, 4, '#15231e', pv.alpha * .25);
     const spriteX = px - pw / 2 + pv.dx, spriteY = py - ph;
-    frame.sprites.push({ texture: driving ? 'tank-battle-atlas' : 'hero-atlas', frame: partyPose.frame, x: spriteX, y: spriteY, w: pw, h: ph, alpha: pv.alpha });
-    const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
-    const secondary = assets.tank.meta?.battleSecondary;
-    const roofFrame = driving && tank.secondaryGun === recovered20mm && partyPose.key ? secondary?.frames[partyPose.key] : undefined;
-    const roofShot = !!roofFrame && cue?.kind === 'attack' && cue.actorId === HERO && cue.weapon === 'secondary';
-    const kick = roofShot && !playback.reducedMotion && roofBurst.some(shot => elapsed >= shot.fire && elapsed < shot.fire+24) ? sx : 0;
     const poses = assets.tank.meta?.sourcePoses;
     const idleKey = assets.tank.animations?.['battle.left.idle']?.frames[0];
     const resting = idleKey ? poses?.[idleKey]?.translation : undefined;
     const placed = partyPose.key ? poses?.[partyPose.key]?.translation : undefined;
-    const originX = spriteX + (resting && placed ? (placed[0]-resting[0])*sx : 0);
-    const originY = spriteY + (resting && placed ? (placed[1]-resting[1])*sy : 0);
-    if (roofFrame) frame.sprites.push({ texture:'tank-battle-atlas', frame:roofFrame, x:spriteX+kick, y:spriteY, w:pw, h:ph, alpha:pv.alpha });
+    const shifted = resting && placed && (!assembly || !playback.reducedMotion);
+    const originX = spriteX + (shifted ? (placed[0]-resting[0])*sx : 0);
+    const originY = spriteY + (shifted ? (placed[1]-resting[1])*sy : 0);
+    // Tank sprites have transparent margins. Aim at the plate just above
+    // the leading tread, keeping impact and contact tied to the actual hull.
+    const plate = assembly
+        ? { x: originX + assembly.impact.x * sx, y: originY + assembly.impact.y * sy }
+        : { x: px - pw / 2 + ((contact?.x ?? 31) + 7) * sx, y: py - ph + 42 * sy };
+    centers[HERO] = assembly && contact
+        ? { x: originX + (contact.x + contact.w / 2) * sx, y: plate.y, w: assembly.chassis.w * sx, h: assembly.chassis.h * sy }
+        : { x: px, y: py - ph * .55, w: pw, h: ph };
+    if (driving) {
+        const x = (assembly ? originX : spriteX) + (contact?.x ?? 31) * sx;
+        const y = (assembly ? originY : spriteY) + (contact?.y ?? 60) * sy;
+        const width = (contact?.w ?? 59) * sx;
+        shape(frame.under, x + 4, y, width - 8, 4, '#18211b', pv.alpha * .22);
+        shape(frame.under, x + 10, y + 4, width - 20, 2, '#18211b', pv.alpha * .12);
+    } else shape(frame.under, px - 16 + pv.dx, py - 4, 32, 4, '#15231e', pv.alpha * .25);
+
+    const tank = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components.vehicle!;
+    const equipped: Readonly<Record<string, BattleTankPart | undefined>> = {
+        main: assembly?.parts[tank.mainGun],
+        secondary: assembly?.parts[tank.secondaryGun ?? ''],
+        special: assembly?.parts[tank.special ?? ''],
+    };
+    const secondary = assets.tank.meta?.battleSecondary;
+    const roofFrame = driving && tank.secondaryGun === recovered20mm && partyPose.key ? secondary?.frames[partyPose.key] : undefined;
+    const roofMuzzle = equipped.secondary?.muzzle ?? (roofFrame ? secondary?.muzzle : undefined);
+    const roofShot = !!roofMuzzle && cue?.kind === 'attack' && cue.actorId === HERO && cue.weapon === 'secondary';
+    const kick = roofShot && !playback.reducedMotion && roofBurst.some(shot => elapsed >= shot.fire && elapsed < shot.fire+24) ? sx : 0;
+    if (assembly) {
+        const drawPart = (part: BattleTankPart, offset = 0): void => {
+            frame.sprites.push({
+                texture: 'tank-battle-atlas', frame: part.frame,
+                x: Math.round(originX + part.x * sx + offset), y: Math.round(originY + part.y * sy),
+                w: Math.round(part.w * sx), h: Math.round(part.h * sy), alpha: pv.alpha,
+            });
+        };
+        drawPart(assembly.chassis);
+        for (const slot of assembly.drawOrder) {
+            const part = equipped[slot];
+            if (part) drawPart(part, slot === 'secondary' ? kick : 0);
+        }
+    } else {
+        frame.sprites.push({ texture: driving ? 'tank-battle-atlas' : 'hero-atlas', frame: partyPose.frame, x: spriteX, y: spriteY, w: pw, h: ph, alpha: pv.alpha });
+        if (roofFrame) frame.sprites.push({ texture:'tank-battle-atlas', frame:roofFrame, x:spriteX+kick, y:spriteY, w:pw, h:ph, alpha:pv.alpha });
+    }
     if (cue) {
         const a = centers[cue.actorId], b = centers[cue.targetId];
         if (cue.kind === 'attack' && a && b) {
             const blast = vehicleTarget ? cue.miss ? { x: plate.x + 70, y: plate.y - 92 } : plate
                 : main && cue.miss ? { x: Math.max(144, b.x - 72), y: Math.min(340, b.y + 40) } : b;
-            if (roofShot && secondary) {
-                const muzzle = {x:originX+kick+secondary.muzzle.x*sx,y:originY+secondary.muzzle.y*sy};
+            if (roofShot) {
+                const muzzle = {x:originX+kick+roofMuzzle.x*sx,y:originY+roofMuzzle.y*sy};
                 const target = cue.miss ? {x:Math.max(100,b.x-48),y:Math.max(60,b.y-54)} : b;
                 drawRoofBurst(frame.over,muzzle,target,elapsed,impact,cue.miss,playback.reducedMotion);
             } else if (elapsed > 120 && elapsed < impact && cue.effect !== 'melee') {
                 const t = (elapsed - 120) / (impact - 120);
-                const muzzle = cue.actorId === HERO && driving ? assets.tank.meta?.battleMuzzle : undefined;
+                const muzzle = cue.actorId === HERO && driving
+                    ? equipped[cue.weapon]?.muzzle ?? assets.tank.meta?.battleMuzzle : undefined;
                 const start = muzzle ? { x: originX + muzzle.x * sx, y: originY + muzzle.y * sy }
                     : { x: a.x + (cue.actorId === HERO ? -a.w * .43 : a.w * .35), y: a.y - 4 };
                 const x = start.x + (blast.x - start.x) * t;

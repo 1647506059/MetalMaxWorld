@@ -437,6 +437,242 @@ def town_source():
     return m.finish()
 
 
+# The occupied rooms are cutaways. Single-cell modules come from
+# town_field_source.py and keep collision on furniture and masonry, never over
+# a room entrance. The footprints align with the existing service coordinates.
+RUST_ROOM_MODULES = {
+    '#': 794, 'P': 569,
+    'v': 763, 'V': 764, 'k': 785,
+    'b': 766, 'B': 795, 'o': 767, 'q': 768, 'f': 769, 'd': 770, 'u': 771,
+    'g': 772, 't': 773, 's': 774, 'n': 776, 'h': 777, 'e': 778,
+    'z': 779, 'm': 780, 'a': 781, 'p': 782, 'c': 783, 'w': 784,
+}
+
+# The source atlas stores every edge of each room material in the same order.
+# These cells replace mismatched facade or floor tiles at indoor wall joins.
+ROOM_WALL_FAMILIES = {'timber': 828, 'adobe': 840, 'metal': 852}
+ROOM_WALL_ROLES = {'A': 0, '-': 1, 'Z': 2, '|': 3, '!': 4, 'l': 5, '^': 6, 'r': 7}
+
+
+def rust_rooms():
+    """Produce separate FC-sourced shop, guild, garage and residential rooms."""
+    room_layers = ('Ground', 'Roads', 'Structures', 'Decor', 'Occlusion')
+
+    def room(key, title, floor, rows, door, exit_x, guest=None, resident=None, vehicle=False, material='metal'):
+        width = len(rows[0])
+        exit_y, opening_width = len(rows) - 1, 2 if vehicle else 1
+
+        def wall_tile(symbol, x, y):
+            if key == 'father' and x == 4:
+                if y == 0:
+                    return 868
+                if symbol == '=':
+                    return {2: 871, 4: 872}.get(y, 870)
+                if y == exit_y:
+                    return 873
+            role = ROOM_WALL_ROLES.get(symbol)
+            if role is not None:
+                family = ('timber' if x < 5 else 'metal') if key == 'father' else material
+                if symbol == '^' and x == exit_x - 1:
+                    role = 8
+                if symbol == '^' and x == exit_x + opening_width:
+                    role = 9
+                return ROOM_WALL_FAMILIES[family] + role
+            return None
+
+        if vehicle:
+            rows = (*rows, ' ' * exit_x + 'vv' + ' ' * (width - exit_x - 2))
+        assert len({len(row) for row in rows}) == 1, (key, rows)
+        data = {layer: [0] * (width * len(rows)) for layer in room_layers}
+        for y, row in enumerate(rows):
+            for x, cell in enumerate(row):
+                if cell == ' ':
+                    continue
+                i = y * width + x
+                wall = wall_tile(cell, x, y)
+                if wall is not None:
+                    data['Structures'][i] = wall
+                else:
+                    data['Ground'][i] = 761 if key == 'father' and x >= 5 else floor
+                    if cell != '.':
+                        data['Structures'][i] = RUST_ROOM_MODULES[cell]
+        objects = []
+        if guest and resident:
+            objects.append({'id': 'facility.r01.' + key, 'kind': 'facility', 'label': title,
+                            'x': guest[0], 'y': guest[1], 'width': 1, 'height': 1,
+                            'resident': {'x': resident[0], 'y': resident[1]}})
+        descriptor = {'key': key, 'title': title, 'width': width, 'height': len(rows),
+                      'door': {'x': door[0], 'y': door[1]}, 'exit': {'x': exit_x, 'y': exit_y},
+                      'spawn': {'x': exit_x, 'y': exit_y - 1}, 'objects': objects,
+                      'layers': [{'name': name, 'data': data[name]} for name in room_layers]}
+        if vehicle:
+            descriptor['vehicle'] = True
+        if key == 'tools':
+            descriptor['vehicleEntry'] = True
+        return descriptor
+
+    return [
+        room('equipment', '人物装备店', 761, (
+            'A------Z',
+            '|ggg..d!',
+            '|kk....!',
+            '|.mmm..!',
+            '|......!',
+            '|f.....!',
+            'l^^.^^^r',
+        ), (7, 12), 3, (3, 4), (3, 2)),
+        room('tools', '商品工具店', 759, (
+            'A-----Z',
+            '|uu.cp!',
+            '|...#.!',
+            '|u....!',
+            '|.tmm.!',
+            '|PPPPP!',
+            '|.....!',
+            'l^^^.^r',
+        ), (17, 10), 4, (4, 5), (4, 3), material='adobe'),
+        room('guild', '赏金猎人公会', 760, (
+            'A--------Z',
+            '|..u.p...!',
+            '|......n.!',
+            '|.f....p.!',
+            '|.q......!',
+            '|.o..mmm.!',
+            '|..k...k.!',
+            '|........!',
+            'l^^^^.^^^r',
+        ), (29, 12), 5, (5, 6), (5, 4)),
+        room('father', '父亲修理铺', 759, (
+            'A--------Z',
+            '|bwa=t..c!',
+            '|B..=mm..!',
+            '|....vv..!',
+            '|of.=vv..!',
+            '|...=vvvt!',
+            '|...=vvv.!',
+            'l^^^^vv^^r',
+        ), (8, 21), 5, (5, 5), (7, 4), vehicle=True),
+        room('vehicle', '战车店', 761, (
+            'A--------Z',
+            '|pm.z..zc!',
+            '|...VV.s.!',
+            '|...VV...!',
+            '|u..vv.t.!',
+            '|...VV...!',
+            '|..vvvv..!',
+            'l^^^vv^^^r',
+        ), (29, 22), 4, (4, 4), (6, 3), vehicle=True),
+        room('home-1', '南街住家', 759, (
+            'A----Z',
+            '|bwa.!',
+            '|B...!',
+            '|o.f.!',
+            'l^^^.r',
+        ), (6, 26), 4, material='timber'),
+        room('home-2', '东岸住家', 762, (
+            'A----Z',
+            '|u.wb!',
+            '|..oB!',
+            '|....!',
+            'l^.^^r',
+        ), (32, 6), 2, material='adobe'),
+    ]
+
+
+def rebuild_rust_rooms(source, rooms):
+    """Build the exterior doorways on the same town street and river map."""
+    layers = {layer['name']: layer for layer in source['layers']}
+    width, height = source['width'], source['height']
+    cells = {l: layers[l]['data'] for l in ('Ground', 'Roads', 'Structures', 'Decor', 'Occlusion')}
+
+    def index(x, y):
+        assert 0 <= x < width and 0 <= y < height, (x, y)
+        return y * width + x
+
+    def clear_cell(x, y, floor):
+        i = index(x, y)
+        for name, data in cells.items():
+            data[i] = floor if name == 'Ground' else 0
+
+    def apron(x, y, w, h, material):
+        for ty in range(y, y + h):
+            for tx in range(x, x + w):
+                clear_cell(tx, ty, material)
+
+    def foot_yard(x, y, w, h):
+        for ty in range(y, y + h):
+            for tx in range(x, x + w):
+                i = index(tx, ty)
+                if 692 <= cells['Ground'][i] <= 695:
+                    cells['Ground'][i] = 796
+
+    def facade(left, bottom, size, first, door_x=None):
+        for dy in range(3):
+            for dx in range(size):
+                i = index(left + dx, bottom - 2 + dy)
+                slot = 0 if dx == 0 else 2 if dx == size - 1 else 1
+                cells['Structures'][i] = first + dy * 3 + slot
+        if door_x is not None:
+            cells['Structures'][index(door_x, bottom)] = first + 9
+            if first == 817:
+                cells['Structures'][index(door_x + 1, bottom)] = first + 10
+
+    for i, gid in enumerate(cells['Structures']):
+        if 414 <= gid <= 543:
+            cells['Structures'][i] = 0
+
+    # Reset the facility lots to their exterior grass or stone surfaces. No
+    # interior walls, stock rooms or furniture are visible from the street.
+    for x, y, w, h in ((4, 5, 9, 8), (13, 4, 7, 7), (24, 4, 10, 9),
+                       (3, 14, 10, 8), (25, 15, 10, 8), (2, 23, 8, 5),
+                       (28, 25, 7, 3), (28, 4, 9, 5)):
+        apron(x, y, w, h, 692)
+    for x in range(22, 25):
+        cells['Structures'][index(x, 1)] = 567
+    apron(7, 13, 2, 1, 688)
+    apron(16, 11, 2, 2, 688)
+    apron(26, 13, 5, 2, 688)
+    apron(5, 22, 10, 2, 688)
+    apron(23, 23, 13, 2, 688)
+    apron(5, 27, 3, 1, 716)
+    apron(31, 7, 3, 2, 716)
+    apron(20, 3, 1, 2, 692)
+    apron(12, 5, 1, 3, 692)
+
+    doors = {room['key']: room['door'] for room in rooms}
+    facade(4, doors['equipment']['y'], 8, 797, doors['equipment']['x'])
+    facade(13, doors['tools']['y'], 7, 807, doors['tools']['x'])
+    facade(24, doors['guild']['y'], 10, 807, doors['guild']['x'])
+    facade(3, doors['father']['y'], 4, 797)
+    facade(7, doors['father']['y'], 6, 817, doors['father']['x'])
+    facade(25, doors['vehicle']['y'], 10, 817, doors['vehicle']['x'])
+    facade(2, doors['home-1']['y'], 6, 797, doors['home-1']['x'])
+    facade(29, doors['home-2']['y'], 7, 807, doors['home-2']['x'])
+    facade(3, 4, 3, 797)
+    facade(10, 4, 3, 807)
+    facade(21, 4, 3, 797)
+
+    cells['Decor'][index(6, 12)] = RUST_ROOM_MODULES['e']
+    cells['Decor'][index(16, 10)] = RUST_ROOM_MODULES['h']
+    cells['Decor'][index(31, 12)] = RUST_ROOM_MODULES['n']
+
+    for yard in ((5, 2, 5, 4), (13, 2, 8, 2), (24, 2, 15, 3),
+                 (36, 4, 3, 10), (34, 7, 5, 10), (2, 5, 2, 9), (1, 17, 2, 6)):
+        foot_yard(*yard)
+    for dy in range(2):
+        for dx in range(2):
+            cells['Decor'][index(14 + dx, 23 + dy)] = 748
+
+    keys = ('father', 'equipment', 'tools', 'vehicle', 'guild')
+    for obj in layers['ReviewLabels']['objects']:
+        suffix = int(obj['name'].rsplit('.', 1)[-1]) - 1
+        if 0 <= suffix < len(keys):
+            door = doors[keys[suffix]]
+            obj['x'], obj['y'] = door['x'] * T, door['y'] * T
+    layers['Objects']['objects'] = []
+    return source
+
+
 def xml_props(parent,items):
     e=ET.SubElement(parent,'properties')
     for p in items:
@@ -452,7 +688,9 @@ def write_xml(path,root):
 def to_tmx(source,path):
     a={k:str(source[k]).lower() if isinstance(source[k],bool) else str(source[k]) for k in ['version','tiledversion','orientation','renderorder','width','height','tilewidth','tileheight','nextlayerid','nextobjectid']}
     a['infinite']='0';root=ET.Element('map',a);xml_props(root,source['properties'])
-    ET.SubElement(root,'tileset',firstgid='1',source='wasteland_r01.tsx')
+    for tileset in source['tilesets']:
+        ET.SubElement(root,'tileset',firstgid=str(tileset['firstgid']),
+                      source=Path(tileset['source']).with_suffix('.tsx').as_posix())
     for layer in source['layers']:
         if layer['type']=='tilelayer':
             e=ET.SubElement(root,'layer',id=str(layer['id']),name=layer['name'],width=str(source['width']),height=str(source['height']))
@@ -505,7 +743,8 @@ def init_sources():
 def export_map(source,ts):
     p=unprops(source);w,h=source['width'],source['height']
     assert source['orientation']=='orthogonal' and not source['infinite'] and source['tilewidth']==source['tileheight']==T
-    assert source['tilesets']==[{'firstgid':1,'source':'wasteland_r01.tsj'}]
+    assert len(source['tilesets'])==1 and source['tilesets'][0]['firstgid']==1
+    assert Path(source['tilesets'][0]['source']).stem==Path(ts['image']).stem
     defs={tile['id']+1:unprops(tile) for tile in ts['tiles']}
     walk=[0]*(w*h);drive=[0]*(w*h);visual=[]
     for layer in source['layers']:
@@ -533,9 +772,10 @@ def export_map(source,ts):
     logic={'id':p['mapId'],'sceneKey':p['sceneKey'],'title':p['title'],'width':w,'height':h,'tileSize':T,'contentVersion':p['contentVersion'],
         'walk':walk,'drive':drive,'spawns':{o['id']:{k:o[k] for k in ['x','y','facing']} for o in objects['Spawns']},
         'portals':[{k:v for k,v in o.items() if k not in ['width','height']} for o in objects['Portals']],
-        'objects':[{k:v for k,v in o.items() if k in ['id','x','y','width','height','kind','label','flag','text','backgroundKey']} for o in objects['Objects']],
+        'objects':[{k:v for k,v in o.items() if k in ['id','x','y','width','height','kind','label','flag','text',
+                                                     'backgroundKey','residentX','residentY']} for o in objects['Objects']],
         'encounterZones':[{k:v for k,v in o.items() if k in ['id','x','y','width','height','tableId','backgroundKey','enabled']} for o in objects['EncounterZones']]}
-    view={'width':w,'height':h,'tileSize':T,'layers':visual,'atlas':(ASSETS.relative_to(ROOT/'client')/'wasteland_r01.png').as_posix(),
+    view={'width':w,'height':h,'tileSize':T,'layers':visual,'atlas':(ASSETS.relative_to(ROOT/'client')/ts['image']).as_posix(),
         'columns':ts['columns'],'margin':ts['margin'],'spacing':ts['spacing'],'placeholder':True}
     events={'safeZones':objects['SafeZones'],'eventObjects':objects['Objects'],'encounterRules':objects['EncounterZones'],
         'actorFootprint':{'walk':[1,1],'drive':[2,2]},'coordinates':'top-left tile origin, x east, y south',
@@ -688,4 +928,10 @@ def export_all():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.error('This finite-world entry point is retired; use build_fc_tiles.py --export for the current town.')
+    parser.add_argument('--rust-rooms', action='store_true', help='apply the Rust River room plan to its TMJ')
+    if not parser.parse_args().rust_rooms:
+        parser.error('Use --rust-rooms or export the current town with build_fc_tiles.py --export.')
+    target = ASSETS/'Town_RustRiver.tmj'
+    rooms = rust_rooms()
+    dump(target, rebuild_rust_rooms(json.loads(target.read_text(encoding='utf-8')), rooms))
+    dump(ASSETS/'r01_town.rooms.json', rooms)

@@ -24,6 +24,8 @@ export interface MapObject extends Bounds {
     kind: 'story' | 'facility' | 'visible-enemy' | 'direction' | 'landmark';
     label: string;
     flag?: string;
+    /** Collect once, then remove the interaction and the object's Decor tile. */
+    pickup?: boolean;
     text?: string;
     backgroundKey?: string;
     encounterTableId?: string;
@@ -33,6 +35,10 @@ export interface MapObject extends Bounds {
     grantItems?: string[];
     repeatText?: string;
     teleportSpawnId?: string;
+    /** Anchor the caption below this tile, independent of the interaction bounds. */
+    labelAnchor?: Point;
+    /** Place the resident on their side of the counter while retaining a customer interaction point. */
+    resident?: Point;
 }
 export interface EncounterZone extends Bounds {
     id: string;
@@ -45,10 +51,14 @@ export interface MapDefinition {
     id: string;
     sceneKey: string;
     title: string;
+    parentTownId?: string;
     width: number;
     height: number;
     tileSize: number;
     contentVersion: string;
+    previousContentVersions?: string[];
+    /** Saved collision and entrances for each released layout of a remapped map. */
+    previousLayouts?: Record<string, Pick<MapDefinition, 'walk' | 'drive' | 'portals'>>;
     originX?: number;
     originY?: number;
     vehicleFootprint?: number;

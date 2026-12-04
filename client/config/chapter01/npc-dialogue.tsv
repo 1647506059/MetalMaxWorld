@@ -1,0 +1,100 @@
+﻿id	npcId	kind	text
+npc.r01.town.father.clue	npc.r01.town.father		我找你那几天，看见回收工绕开镇北的废料场。真要去追铆牙，先把归途的装甲和主炮弹补足。
+npc.r01.town.father.aftermath	npc.r01.town.father	aftermath	回收工又从北边进货了。你把车开进院子，我听听发动机漏不漏气。
+npc.r01.town.guild.clue	npc.r01.town.guild		通缉照上是台有大夹爪的履带拆解机。废料场里也有普通怪物。确认铆牙停机后回来找我，赏钱就记在这一单。
+npc.r01.town.guild.aftermath	npc.r01.town.guild	aftermath	通缉单已摘下来了。我给回收工留了一份结案的抄件。
+npc.r01.town.equipment.greeting	npc.r01.town.equipment	greeting	护具试了再买。荒地上哪块铁皮会飞起来，谁也说不准。
+npc.r01.town.equipment.clue	npc.r01.town.equipment		上次一位回收工从废料围栏的缺口逃回来，护背给刮成了两片。要去找铆牙，最好驾车穿过缺口。
+npc.r01.town.tools.greeting	npc.r01.town.tools	greeting	应急包治伤，维修包补装甲。你从路上捡来的废件也可以放秤上。
+npc.r01.town.tools.clue	npc.r01.town.tools		回收工说，通往废料堆的轮印在围栏缺口分开了。找那串最宽的履带印，顺着它往东北。车上留一包补装甲的耗材。
+npc.r01.town.vehicle.greeting	npc.r01.town.vehicle	greeting	把车开进镇，我给你看装甲厚度和弹仓。炮弹和装甲片各有价。
+npc.r01.town.vehicle.clue	npc.r01.town.vehicle		铆牙会先把夹爪张开，下一回合才下重手。看见它张爪就准备防御。留几发主炮弹给它。
+npc.r01.pine.equipment.greeting	npc.r01.pine.equipment	greeting	林边常挂破袖口。试试这件护衣，抬一抬胳膊。
+npc.r01.pine.equipment.clue	npc.r01.pine.equipment		有个收铁的来换护衣，说是从锈河镇北那道废料围栏钻出来的。你在松原的林场找不到铆牙。
+npc.r01.pine.tools.greeting	npc.r01.pine.tools	greeting	有松脂粘住了箱扣。你要补给，我拿干净的这箱。
+npc.r01.pine.tools.clue	npc.r01.pine.tools		送货人把锈河镇北面的料场从货单上划掉了，就因为铆牙。到了镇上可以去公会问清岔路。
+npc.r01.pine.vehicle.greeting	npc.r01.pine.vehicle	greeting	木刺卷进履带得挑干净。弹仓也打开，我一道看。
+npc.r01.pine.vehicle.clue	npc.r01.pine.vehicle		我给北岸的拖车换过挡泥板，上头有被夹弯的折痕。追铆牙前算算装甲还剩多少，试炮留到车况查完。
+npc.r01.pine.inn.greeting	npc.r01.pine.inn	greeting	松籽汤在炉上。把外套晾起来，床已经铺好了。
+npc.r01.pine.inn.clue	npc.r01.pine.inn		跑短途的客人说，锈河公会那张通缉挂的是铆牙。它原先替人拆废车，现在连回收工的车也抓。
+npc.r01.dune.equipment.greeting	npc.r01.dune.equipment	greeting	先把领口扣严。这里一阵风就能把沙灌进背心。
+npc.r01.dune.equipment.clue	npc.r01.dune.equipment		我见过一张铆牙的通缉抄件。有人把拆解机画成了沙虫，你到了锈河找公会看原单，别追错了影子。
+npc.r01.dune.tools.greeting	npc.r01.dune.tools	greeting	开盖前先把沙拍掉。应急包和装甲补充包在不同的箱子里。
+npc.r01.dune.tools.clue	npc.r01.dune.tools		砂舟进过一批补装甲的货，说去锈河镇北料场的人总要多带些。你也可以直接在锈河补给。
+npc.r01.dune.vehicle.greeting	npc.r01.dune.vehicle	greeting	先清进气口里的细沙。要补装甲还是要装填主炮？
+npc.r01.dune.vehicle.clue	npc.r01.dune.vehicle		北边的同行说，铆牙打起来会抬臂、张开大夹爪。夹爪张到头，就该防它下一击。
+npc.r01.dune.inn.greeting	npc.r01.dune.inn	greeting	床铺上的沙刚抖掉。先喝口水，壶搁在门边。
+npc.r01.dune.inn.clue	npc.r01.dune.inn		有客人拿了铆牙的抄件就往回赶。领钱得回锈河镇的猎人公会，这里只管留一张床。
+npc.r01.world.recycler.clue	npc.r01.world.recycler		去镇北废料场找围栏南边的缺口。上回我就是从那儿倒车出来的。里头一响起铁爪拖地的声儿，我就知道它又来了。
+npc.r01.world.recycler.aftermath	npc.r01.world.recycler	aftermath	今天我头一回敢靠近围栏里面。你爹该听听，回收工们都说这条路能走了。
+npc.r01.world.shazhou.greeting	npc.r01.world.shazhou	greeting	货箱盖上有标价。常用的补给在手边，东边来的货另放一箱。
+npc.r01.world.shazhou.clue	npc.r01.world.shazhou		回收工改在锈河镇南边交货，说铆牙守着镇北的废料场。要回去打听，直接找镇上的猎人公会。
+npc.r01.world.shazhou.aftermath	npc.r01.world.shazhou	aftermath	这趟货单又能写上北边废料场了。下回装车，大概能少绕一段。
+npc.r01.world.laoshuan.greeting	npc.r01.world.laoshuan	greeting	车停在帐篷外。里头几只箱子靠得紧，留给人走。
+npc.r01.world.laoshuan.clue	npc.r01.world.laoshuan		那种拆解机的重手在夹爪上。铆牙一张爪，下回合就压下来。出发前摸摸装甲片，底下的螺栓得结实。
+npc.r01.world.ahe.greeting	npc.r01.world.ahe	greeting	我刚把货单和车位记好。你也记住车停在哪，东林的小路得步行。
+npc.r01.world.ahe.clue	npc.r01.world.ahe		我给送货人描过路线。出锈河镇先向西，向北的岔口进回收场支路。看到围栏缺口，就照料场里的旧路向东北走。
+npc.r01.world.pine_station.greeting	npc.r01.world.pine_station	greeting	松枝添进炉里了。杯子捂一捂手，床铺给你留着。
+npc.r01.world.pine_station.clue	npc.r01.world.pine_station		锈河的车队最近只在镇南交货。北边的回收场有台铆牙，公会正找能开车进去的人。
+npc.r01.world.north_station.greeting	npc.r01.world.north_station	greeting	把斗篷搭在那根横梁上。风从北窗进，我刚塞了条布。
+npc.r01.world.north_station.clue	npc.r01.world.north_station		我替锈河的回收工传过话。过旧桥后找往北的回收场支路。公会在镇里，去之前看看那张通缉。
+npc.r01.world.dry_station.greeting	npc.r01.world.dry_station	greeting	从缸里舀水，别碰旁边存油的桶。今晚还有空床。
+npc.r01.world.dry_station.clue	npc.r01.world.dry_station		往西送水的客人说，铆牙在锈河镇北。这里的旧机壳是捆在车上拉走的，见着了不用追。
+npc.r01.world.east_station.greeting	npc.r01.world.east_station	greeting	进树林时把车留在宽地。从树缝回来，我给你备了热水。
+npc.r01.world.east_station.clue	npc.r01.world.east_station		去锈河料场的那伙人把车停得太远，回来时跑得够呛。听说铆牙还在镇北，真找它就把车开到围栏缺口。
+npc.r01.world.southwest_station.greeting	npc.r01.world.southwest_station	greeting	屋里的地板有几块松的。沿墙走，靠窗那张床能用。
+npc.r01.world.southwest_station.clue	npc.r01.world.southwest_station		锈河有人悬赏铆牙。消息从北边来，领赏也得进锈河镇，别在南边的村子挨家挨户问。
+npc.r01.world.sand_station.greeting	npc.r01.world.sand_station	greeting	把挂帘压住，沙一进来就扫不净了。你先坐下歇歇。
+npc.r01.world.sand_station.clue	npc.r01.world.sand_station		有人从锈河回来借过拖绳。他在北面废料场撞上了铆牙，装甲打没了才想起还有补充包。
+npc.r01.world.dune_station.greeting	npc.r01.world.dune_station	greeting	水壶放在阴处，趁没晒热喝一口。累了就在里边躺会儿。
+npc.r01.world.dune_station.clue	npc.r01.world.dune_station		商队带的通缉抄件印着锈河公会的章。说的是镇北废料场的铆牙，不在这片沙里。
+npc.r01.world.lake_resident.greeting	npc.r01.world.lake_resident	greeting	把靴底的泥在门槛上蹭掉。炉边有位置，坐下暖暖手。
+npc.r01.world.lake_resident.clue	npc.r01.world.lake_resident		从锈河来的收铁人老提到一道废料围栏。铆牙在镇北那一处，湖边听见的响动是缆绳敲桩子。
+npc.r01.world.west_resident.greeting	npc.r01.world.west_resident	greeting	桥上风大，进来缓一缓。刚烧好一壶水。
+npc.r01.world.west_resident.clue	npc.r01.world.west_resident		去锈河问铆牙，过旧桥后别急着南下。北岔口通围栏废料场，进镇也能在公会打听。
+npc.r01.world.south_resident.greeting	npc.r01.world.south_resident	greeting	给你留了床。要看镇上的烟，站到河边那块石头上。
+npc.r01.world.south_resident.clue	npc.r01.world.south_resident		北边来的回收工借过一间空屋，说是躲铆牙。赏钱挂在锈河镇东北的猎人公会，那边清楚详情。
+npc.r01.world.ferryman.greeting	npc.r01.world.ferryman	greeting	绳子给我。你在岸边棚里歇一阵，我把船拴牢。
+npc.r01.world.ferryman.clue	npc.r01.world.ferryman		有一船本该从北岸废料场装的旧铁迟迟没来。货主说铆牙在锈河镇北，等公会结案才继续送。
+npc.r01.world.oasis_resident.greeting	npc.r01.world.oasis_resident	greeting	借你一块阴凉地，水也放在这儿。睡醒再赶路吧。
+npc.r01.world.oasis_resident.clue	npc.r01.world.oasis_resident		那份通缉是西边锈河发的。追铆牙得先回锈河，镇北看见围栏了才算找对地方。
+townsperson.first	npc.r01.world.recycler		回收工：你可算出来了！你爹找了好几天。沿旧路向东过桥，到锈河镇西南的修理铺报个平安。
+townsperson.after-home	npc.r01.world.recycler		回收工：听说你到家了。你爹这下能睡个整觉。你要往废料场去，我能指一条路。
+townsperson.revisit	npc.r01.world.recycler		回收工：你爹回铺子等消息去了。过桥往东，进锈河镇走西南边，瞧见修理铺就进去。
+father.before-news	npc.r01.town.father		修理铺门上贴着寻人启事。先去回收厂外向回收工打听消息。
+father.drive	npc.r01.town.father		院门里传来收拾零件的声音。把车停在门前，按 V 下车，再进屋找父亲。
+father.rest	npc.r01.town.father		"父亲：先躺一会儿。扳手我放在老地方，醒了再看车。
+你休息到天亮，HP 已恢复。"
+father.home	npc.r01.town.father		父亲放下扳手，握住你带着腕带的手：“回来就好。”你说起地下的事故，他替你包好伤口。
+father.home-vehicle	npc.r01.town.father		父亲检查了归途：装甲 {sp}/{maxSp}，主炮剩 {ammo} 发。需要补给可以去战车店。
+father.homeless-vehicle	npc.r01.town.father		战车停在镇外，父亲留了院中的车位。
+father.home-end	npc.r01.town.father		"
+父亲：街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。
+第一章完成。"
+guild.before-home	npc.r01.town.guild		公会办事员：你父亲在柜台留过寻人启事。先去镇西南的修理铺见他，我替你把纸条收起来。
+guild.claimed	npc.r01.town.guild		公会办事员：铆牙的赏金已经结清。今早有辆运料车去了北边，车主说终于敢走原路了。
+guild.pending	npc.r01.town.guild		公会办事员：北线的回收队已经确认铆牙停机。通缉单盖个章，支付赏金 {payout}G。
+guild.wanted	npc.r01.town.guild		公会办事员：通缉「铆牙」，赏金 {payout}G。{route}处理完回来领赏。
+scrapyard.before-home			围栏南边有一道缺口，旧履带印向东北延伸。
+scrapyard.wanted			最宽的一串履带印穿过围栏缺口，顺着场内旧路往东北。废车堆里传来铁爪拖地的声音。
+scrapyard.pending			夹爪的拖痕断在废车堆旁。{collection}。
+scrapyard.claimed			围栏旁多了几道运料车的轮印。回收工已经回来干活了。
+bounty.label.wanted			打听铆牙
+bounty.label.pending			问铆牙赏金去哪领
+bounty.label.claimed			问回收场近况
+bounty.pending			既然铆牙已经停机，{collection}。公告写的是 {payout}G。
+bounty.aftermath			锈河公会已经结案。北边回收场又有运料的车去了。
+bounty.journal.claimed			铆牙　已领赏 {payout}G
+bounty.journal.pending			铆牙　已击败，{collection}
+bounty.journal.wanted			"通缉　铆牙 · {payout}G
+{route}"
+bounty.journal.unseen			可在锈河镇东北的猎人公会打听通缉
+bounty.objective.claimed			第一章已完成 · 自由探索锈河地区
+bounty.objective.wanted			第一章已完成 · 沿镇北回收场支路寻找铆牙
+bounty.objective.unseen			第一章已完成 · 到猎人公会打听铆牙
+camp.drive			砂舟招手示意你把车留在帐篷外，再步行进营地。
+camp.shazhou.before-home	npc.r01.world.shazhou		砂舟：赶着回锈河？常用补给在手边，东边的货我先替你留着。
+shazhou.eastern-goods.before-home	npc.r01.world.shazhou		好东西我替你留着。先回锈河镇报个平安，再来谈东边的货。普通补给现在就能买。
+shazhou.eastern-goods.after-home	npc.r01.world.shazhou		短管步枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。
+laoshuan.vehicle	npc.r01.world.laoshuan		新零件先收好，别见到插口就硬装。车况、承载和适配都得看清。你回收的机关炮有自己的用处，别急着换。
+ahe.route	npc.r01.world.ahe		往东走之前，把补给备齐。小树林得下车，密林就别硬钻了，进来时记住车停在哪。

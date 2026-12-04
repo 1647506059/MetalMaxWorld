@@ -30,6 +30,19 @@ function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=
 }
 const read = name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/resources/gameplay/v1',name+'.json'),'utf8'));
 const assets={hero:read('hero-animations'),tank:read('tank-animations'),monsters:read('monsters-animations'),battle:read('battle-data')};
+const battleTankLayers = scene => scene.sprites.filter(sprite => sprite.texture === 'tank-battle-atlas');
+const closeTo = (actual, expected, description) => assert.ok(Math.abs(actual-expected)<=1, `${description}: ${actual}, expected ${expected}`);
+
+function hdTankArt() {
+    const art = assets.tank.meta.battleAssembly;
+    assert.ok(art,'the active tank must use the Guitu HD assembly');
+    return art;
+}
+
+function hullHomeX() {
+    const { viewport, chassis } = hdTankArt();
+    return viewport.x + chassis.x * viewport.w/320;
+}
 
 test('opening target selection leaves the initial log empty without dots or monster shadows',()=>{
     const f=fixture(),p=new BattlePlayback();p.observe(f.before,f.start.events);p.skip();
@@ -170,13 +183,13 @@ test('tank enters from beyond the right edge, settles before commands and shares
     const start=tank();assert.ok(start.x>=960);assert.equal(p.busy,true);
     assert.equal(BATTLE_ENTRY_MS,1800);assert.equal(BATTLE_INTRO_MS,2300);
     assert.ok(composeBattleScene(assets,f.before,p,1000,f.target).over.every(shape=>shape.alpha<=1));
-    p.advance(BATTLE_INTRO_MS/2);const middle=tank();assert.ok(middle.x<start.x&&middle.x>709);
+    p.advance(BATTLE_INTRO_MS/2);const middle=tank();assert.ok(middle.x<start.x&&middle.x>hullHomeX());
     assert.equal(composeBattleScene(assets,f.before,p,1000,f.target).over.length,0,'the slower visible entry must not be hidden behind the old fade');
-    p.advance(BATTLE_INTRO_MS/2);assert.equal(p.busy,false);assert.equal(tank().x,709);
+    p.advance(BATTLE_INTRO_MS/2);assert.equal(p.busy,false);closeTo(tank().x,hullHomeX(),'settled hull');
     const noFlash=new BattlePlayback();noFlash.reducedMotion=true;noFlash.observe(f.before,f.start.events);
     noFlash.advance(BATTLE_INTRO_MS/2);
     const reduced=composeBattleScene(assets,f.before,noFlash,1000,f.target).sprites.find(s=>s.texture==='tank-battle-atlas');
-    assert.equal(reduced.x,709);assert.equal(reduced.alpha,1-(BATTLE_INTRO_MS/2)/BATTLE_ENTRY_MS);
+    closeTo(reduced.x,hullHomeX(),'reduced-motion hull');assert.equal(reduced.alpha,1-(BATTLE_INTRO_MS/2)/BATTLE_ENTRY_MS);
     assert.equal(JSON.stringify(f.world.snapshot()),committed);
 });
 
@@ -258,7 +271,7 @@ test('deflected hits produce a glancing spark and light recoil without HP/SP los
     const scene=composeBattleScene(assets,turn.snapshot,p,1000,f.target);
     assert.deepEqual(scene.texts.map(text=>text.text),['装甲挡住']);assert.match(battleLog(turn.snapshot,p,f.target),/未能击穿装甲/);
     const tank=scene.sprites.find(s=>s.texture==='tank-battle-atlas');
-    assert.equal(tank.alpha,1);assert.equal(tank.x,805-96+4);
+    assert.equal(tank.alpha,1);closeTo(tank.x,hullHomeX()+4,'deflected hull recoil');
     assert.ok(scene.over.some(shape=>shape.color==='#cbe4e8'&&shape.x>760));
     assert.equal(p.hp,80);assert.equal(p.sp,20);assert.ok(p.takeSounds().includes('guard'));
 });
@@ -281,13 +294,14 @@ test('vehicle cues distinguish armor damage, hull damage and misses at every pla
             const scene=()=>composeBattleScene(assets,turn.snapshot,p,1000,f.target);
             const tank=()=>scene().sprites.find(s=>s.texture==='tank-battle-atlas');
             p.advance(300/speed-.5/speed);
-            assert.deepEqual(scene().texts,[]);assert.equal(p.sp,options.sp??20);assert.equal(tank().x,709);
+            assert.deepEqual(scene().texts,[]);assert.equal(p.sp,options.sp??20);closeTo(tank().x,hullHomeX(),'hull before contact');
             p.advance(.5/speed);
             assert.equal(p.sp,hit.data.sp);assert.equal(p.hp,hit.data.hp);
             assert.match(scene().texts[0].text,status);assert.equal(scene().texts[1]?.text||'',fault);
-            if (!kind) { assert.equal(tank().x,709);assert.deepEqual(scene().over,[]);assert.deepEqual(p.takeSounds(),['enemy']); }
+            if (!kind) { closeTo(tank().x,hullHomeX(),'hull when the shot misses');assert.deepEqual(scene().over,[]);assert.deepEqual(p.takeSounds(),['enemy']); }
             else {
-                assert.equal(tank().x,reducedMotion ? 709 : kind==='hull' ? 725 : 719);
+                const recoil = reducedMotion ? 0 : kind==='hull' ? 16 : 10;
+                closeTo(tank().x,hullHomeX()+recoil,'hull recoil after contact');
                 assert.ok(scene().over.some(shape=>shape.color===(kind==='hull'?'#ff9a64':'#ffe499')));
                 assert.ok(p.takeSounds().includes('impact'));
             }
@@ -364,20 +378,24 @@ test('consecutive cannon shots each restart their own explosion through the fina
 
 test('compact battlefield keeps native tank scale and enemy formations out of the party column',()=>{
     const f=fixture(),p=new BattlePlayback();p.observe(f.before,f.start.events);p.skip();
+    const { viewport, chassis } = hdTankArt(), contact = assets.tank.meta.battleContact;
+    assert.deepEqual(viewport,{x:700,y:159,w:192,h:108});
+    const sx = viewport.w/contact.nativeWidth, sy = viewport.h/contact.nativeHeight;
     const original=f.before.ecs.entities.filter(e=>e.components.battleUnit?.side==='enemy');
     for(const count of [1,2,3]) {
         const state=clone(f.before);
         state.ecs.entities=state.ecs.entities.filter(e=>e.components.battleUnit?.side!=='enemy');
         for(let i=0;i<count;i++) {const enemy=clone(original[0]);enemy.components.battleUnit.unitId='layout.'+i;state.ecs.entities.push(enemy);}
         const scene=composeBattleScene(assets,state,p,1000,'layout.0');
-        const tank=scene.sprites.find(s=>s.texture==='tank-battle-atlas');assert.deepEqual([tank.w,tank.h],[192,128]);
-        const contact=assets.tank.meta.battleContact;
+        const tank=battleTankLayers(scene)[0];
+        closeTo(tank.w,chassis.w*sx,'hull display width');
+        closeTo(tank.h,chassis.h*sy,'hull display height');
         const shadows=scene.under.filter(s=>s.x>tank.x&&s.x<tank.x+tank.w);
         assert.equal(shadows.length,2);
         for(const shadow of shadows){
             assert.ok(shadow.h<=4&&shadow.alpha<=.22,'contact shadow must stay thin and subtle');
-            assert.ok(shadow.x>=tank.x+(contact?.x??31)*2,'shadow must not extend under the barrel');
-            assert.ok(shadow.y>=tank.y+(contact?.y??60)*2&&shadow.y+shadow.h<=tank.y+tank.h+2,'shadow must touch the tread baseline');
+            assert.ok(shadow.x>=viewport.x+contact.x*sx-1,'shadow must not extend under the barrel');
+            assert.ok(shadow.y>=viewport.y+contact.y*sy-1&&shadow.y+shadow.h<=tank.y+tank.h+7,'shadow must touch the tread baseline');
         }
         const monsters=scene.sprites.filter(s=>s.texture==='monsters-atlas');assert.equal(monsters.length,count);
         for(const enemy of monsters){assert.ok(enemy.w<=160);assert.ok(enemy.x+enemy.w<560);assert.ok(enemy.y>=0&&enemy.y+enemy.h<=350);assert.ok(enemy.x+enemy.w+100<tank.x);}
@@ -396,16 +414,16 @@ function withRecoveredRoofGun(f) {
     return f.world.snapshot();
 }
 
-const battleTankLayers = scene => scene.sprites.filter(sprite => sprite.texture === 'tank-battle-atlas');
-
-test('the recovered roof gun adds exactly one original atlas layer for the active tank pose',()=>{
+test('the archived FC battle palette still composes its original chassis and recovered roof gun',()=>{
+    const originalPath = path.join(__dirname,'../../art/region01_design/animations/tank_fc_original/tank-fc-layered.animations.json');
+    const legacyAssets = {...assets,tank:JSON.parse(fs.readFileSync(originalPath,'utf8'))};
     const f=fixture(), mounted=withRecoveredRoofGun(f), p=new BattlePlayback();
-    const secondary=assets.tank.meta.battleSecondary;
-    assert.ok(secondary,'the published tank data must contain the original gun layer');
+    const secondary=legacyAssets.tank.meta.battleSecondary;
+    assert.ok(secondary,'the archived tank data must contain the original gun layer');
     assert.deepEqual(secondary.muzzle,{x:38,y:24});
     p.observe(mounted,f.start.events);p.skip();
-    const scene=state=>composeBattleScene(assets,state,p,1000,f.target);
-    const idleKey=assets.tank.animations['battle.left.idle'].frames[0];
+    const scene=state=>composeBattleScene(legacyAssets,state,p,1000,f.target);
+    const idleKey=legacyAssets.tank.animations['battle.left.idle'].frames[0];
     const idle=scene(f.before), armed=scene(mounted);
     assert.equal(battleTankLayers(idle).length,1);
     assert.equal(battleTankLayers(armed).length,2);
@@ -420,12 +438,12 @@ test('the recovered roof gun adds exactly one original atlas layer for the activ
     const shot=turn.events.find(e=>e.data.weapon==='main');
     assert.ok(shot);
     p.observe(turn.snapshot,[shot]);p.advance(0);
-    const fire=assets.tank.animations['battle.left.fire'];
+    const fire=legacyAssets.tank.animations['battle.left.fire'];
     const sourceRects=[];
     for(const [index,key] of fire.frames.entries()){
         const [hull,gun,...duplicates]=battleTankLayers(scene(turn.snapshot));
         assert.equal(duplicates.length,0);
-        assert.deepEqual(hull.frame,assets.tank.frames[key].frame);
+        assert.deepEqual(hull.frame,legacyAssets.tank.frames[key].frame);
         assert.deepEqual(gun.frame,secondary.frames[key]);
         assert.deepEqual([gun.x,gun.y,gun.w,gun.h,gun.alpha],[hull.x,hull.y,hull.w,hull.h,hull.alpha]);
         assert.notDeepEqual(gun.frame,hull.frame);
@@ -435,12 +453,84 @@ test('the recovered roof gun adds exactly one original atlas layer for the activ
     assert.ok(new Set(sourceRects).size>1,'the main-cannon recoil poses need separate source layers');
 });
 
-test('the recovered gun fires from the atlas muzzle and reduced motion keeps a readable strike',()=>{
+test('Guitu HD uses the authored chassis, swaps its two main guns, and mounts the recovered gun independently',()=>{
+    const f = fixture(), mounted = withRecoveredRoofGun(f), p = new BattlePlayback();
+    const {viewport,chassis,parts} = hdTankArt();
+    const atlas = fs.readFileSync(path.join(__dirname,'../assets/resources/gameplay/v1/tank-battle-atlas.png'));
+    const approvedAtlas = path.join(__dirname,'../../art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png');
+    assert.deepEqual(atlas,fs.readFileSync(approvedAtlas));
+    const atlasWidth = atlas.readUInt32BE(16), atlasHeight = atlas.readUInt32BE(20);
+    for (const {frame} of [chassis,...Object.values(parts)]) {
+        assert.ok(frame.x>=0 && frame.y>=0 && frame.x+frame.w<=atlasWidth && frame.y+frame.h<=atlasHeight);
+    }
+    const starter = parts['item.first_main_gun'];
+    const long = parts['item.r01.long_cannon'];
+    const secondary = parts['item.r01.20mm'];
+    assert.deepEqual([starter.muzzle,long.muzzle,secondary.muzzle],[{x:95,y:89},{x:49,y:89},{x:181,y:67}]);
+    assert.notDeepEqual(starter.frame,long.frame);
+    p.observe(mounted,f.start.events); p.skip();
+    const layers = state => battleTankLayers(composeBattleScene(assets,state,p,1000,f.target));
+    const plainLayers = layers(f.before), armedLayers = layers(mounted);
+    const scaled = (part,key,dimension) => Math.round(part[key]*viewport[dimension]/(dimension==='w' ? 320 : 180));
+    const expected = part => ({ texture:'tank-battle-atlas', frame:part.frame,
+        x:viewport.x+scaled(part,'x','w'), y:viewport.y+scaled(part,'y','h'),
+        w:scaled(part,'w','w'), h:scaled(part,'h','h'), alpha:1 });
+    assert.deepEqual(plainLayers,[expected(chassis),expected(starter)]);
+    assert.deepEqual(armedLayers,[...plainLayers,expected(secondary)]);
+
+    const upgraded = clone(mounted);
+    upgraded.ecs.entities.find(e=>e.components.vehicle).components.vehicle.mainGun='item.r01.long_cannon';
+    assert.deepEqual(layers(upgraded),[plainLayers[0],expected(long),armedLayers[2]]);
+
+    const turn = f.command({type:'Attack',weapon:'main',targetId:f.target});
+    const shot = turn.events.find(e=>e.data.weapon==='main');
+    assert.ok(shot);
+    p.observe(turn.snapshot,[shot]); p.advance(0);
+    const shifts = new Set();
+    const durations = assets.tank.animations['battle.left.fire'].durationsMs;
+    for (const [index,duration] of durations.entries()) {
+        const fired = layers(turn.snapshot);
+        assert.deepEqual(fired.map(layer=>layer.frame),armedLayers.map(layer=>layer.frame));
+        const dx = fired[0].x-armedLayers[0].x, dy = fired[0].y-armedLayers[0].y;
+        shifts.add(`${dx},${dy}`);
+        for (const [i,layer] of fired.entries()) {
+            closeTo(layer.x-armedLayers[i].x,dx,'mounted gun follows hull recoil horizontally');
+            closeTo(layer.y-armedLayers[i].y,dy,'mounted gun follows hull recoil vertically');
+        }
+        if (index < durations.length-1) p.advance(duration);
+    }
+    assert.ok(shifts.size>1,'the chassis and modules must move together through recoil');
+});
+
+test('each Guitu HD main gun fires from its own muzzle',()=>{
+    const {viewport,parts} = hdTankArt(), sx = viewport.w/320, sy = viewport.h/180;
+    for (const itemId of ['item.first_main_gun','item.r01.long_cannon']) {
+        const f = fixture(), entity = f.world.ecs.query('vehicle')[0];
+        const vehicle = f.world.ecs.get(entity,'vehicle');
+        f.world.ecs.set(entity,'vehicle',{...vehicle,mainGun:itemId}); f.world.ecs.flush();
+        const armed = f.world.snapshot();
+        const turn = f.command({type:'Attack',weapon:'main',targetId:f.target});
+        const shot = turn.events.find(e=>e.data.weapon==='main');
+        assert.ok(shot,itemId);
+        const p = new BattlePlayback(); p.observe(armed,f.start.events); p.skip();
+        p.observe(turn.snapshot,[shot]); p.advance(121);
+        const scene = composeBattleScene(assets,turn.snapshot,p,1000,f.target);
+        const gun = battleTankLayers(scene)[1], art = parts[itemId];
+        assert.deepEqual(gun.frame,art.frame);
+        const flash = scene.over.find(mark=>mark.color==='#fff1b5');
+        assert.ok(flash,itemId);
+        closeTo(flash.x+flash.w/2,gun.x+(art.muzzle.x-art.x)*sx,itemId+' muzzle X');
+        closeTo(flash.y+flash.h/2,gun.y+(art.muzzle.y-art.y)*sy,itemId+' muzzle Y');
+    }
+});
+
+test('the recovered HD gun fires from its mounted muzzle and reduced motion keeps a readable strike',()=>{
     const f=fixture(), mounted=withRecoveredRoofGun(f);
     const turn=f.command({type:'Attack',weapon:'secondary',targetId:f.target});
     const shot=turn.events.find(e=>e.data.weapon==='secondary');
     assert.ok(shot);assert.equal(shot.data.miss,false);
-    const muzzle=assets.tank.meta.battleSecondary.muzzle;
+    const {viewport,parts}=hdTankArt(), gun=parts['item.r01.20mm'];
+    const sx=viewport.w/320, sy=viewport.h/180;
     const playback=reducedMotion=>{
         const p=new BattlePlayback();p.reducedMotion=reducedMotion;
         p.observe(mounted,f.start.events);p.skip();p.observe(turn.snapshot,[shot]);p.advance(0);
@@ -453,10 +543,12 @@ test('the recovered gun fires from the atlas muzzle and reduced motion keeps a r
     let warmTracer=false, gentleTracer=false;
     for(let elapsed=5;elapsed<=245;elapsed+=5){
         normal.advance(5);gentle.advance(5);
-        const actual=scene(normal), reduced=scene(gentle), [hull]=battleTankLayers(actual);
-        assert.equal(battleTankLayers(actual).length,2);
-        assert.equal(battleTankLayers(reduced).length,2);
-        const x=hull.x+muzzle.x*2, y=hull.y+muzzle.y*2;
+        const actual=scene(normal), reduced=scene(gentle), actualLayers=battleTankLayers(actual);
+        assert.equal(actualLayers.length,3);
+        assert.equal(battleTankLayers(reduced).length,3);
+        const roof=actualLayers[2];
+        assert.deepEqual(roof.frame,gun.frame);
+        const x=roof.x+(gun.muzzle.x-gun.x)*sx, y=roof.y+(gun.muzzle.y-gun.y)*sy;
         for(const core of actual.over.filter(mark=>mark.color==='#fff2bf')){
             assert.ok(Math.abs(core.x+core.w/2-x)<=6 && Math.abs(core.y+core.h/2-y)<=6,'flash must sit over the recovered barrel');
             glowTimes.push(elapsed);

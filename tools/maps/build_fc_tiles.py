@@ -254,10 +254,10 @@ def contact_sheets():
 
 
 def create(authoring_refresh=False):
-    raise RuntimeError('Retired initializer: edit the existing Town_RustRiver.tmj and wasteland_r01.tsj; use --export.')
+    raise RuntimeError('Retired initializer: edit the existing Town_RustRiver.tmj; use --export.')
 
 
-def validate_town(logic,ts):
+def validate_town(logic,ts,rooms):
     assert logic['id']=='r01_town' and logic['sceneKey']=='Town_RustRiver'
     ids=set()
     for obj in logic['objects']+logic['portals']+logic['encounterZones']:
@@ -277,10 +277,30 @@ def validate_town(logic,ts):
     for portal in world['portals']:
         if portal['targetMapId']=='r01_town':
             assert portal['targetSpawnId'] in logic['spawns'] and portal['returnSpawnId'] in world['spawns']
-    facilities=[obj for obj in logic['objects'] if obj['kind']=='facility']
-    assert len(facilities)==5
-    for obj in facilities:
-        assert base.route(logic,logic['spawns']['south_gate'],obj,'walk'),'Unreachable facility: '+obj['id']
+    assert not logic['objects'], 'Town services belong to their separate indoor maps'
+    assert len(rooms) == 7 and len({room['key'] for room in rooms}) == len(rooms)
+    definitions = {tile['id'] + 1: base.unprops(tile) for tile in ts['tiles']}
+    for room in rooms:
+        door, entrance, exit = room['door'], room['spawn'], room['exit']
+        modes = [('walk', 1), ('drive', 2)] if room.get('vehicle') else [('walk', 1)]
+        if room.get('vehicleEntry'):
+            modes.append(('drive', 1))
+        indoors = {key: room[key] for key in ('width', 'height')}
+        size = indoors['width'] * indoors['height']
+        for mode, _ in modes:
+            indoors[mode] = [0] * size
+        for layer in room['layers']:
+            assert len(layer['data']) == size, room['key']
+            for i, gid in enumerate(layer['data']):
+                if gid and definitions[gid]['collision']:
+                    for mode, _ in modes:
+                        indoors[mode][i] = int(definitions[gid][mode])
+        for mode, footprint in modes:
+            assert base.route(logic, logic['spawns']['south_gate'], door, mode, footprint), room['key'] + ' outdoor ' + mode
+            assert base.route(indoors, entrance, exit, mode, footprint), room['key'] + ' indoor ' + mode
+        for service in room['objects']:
+            assert base.route(indoors, entrance, service, 'walk'), service['id']
+            assert base.route(indoors, entrance, service['resident'], 'walk'), service['id'] + ' resident'
     atlas=Image.open(DEST/ts['image']).convert('RGBA')
     for i in range(ts['tilecount']):
         x=i%ts['columns']*34+1;y=i//ts['columns']*34+1
@@ -292,7 +312,7 @@ def validate_town(logic,ts):
         'Current town TMJ and TSJ: layers, GIDs, stable IDs and bounds valid',
         'Town spawns and exit accessible with a 2x2 vehicle',
         'Town portals reference current streamed-world spawns; world entry references town spawns',
-        'All five town facilities reachable on foot from the south gate',
+        'Seven indoor plans have reachable entrances, return routes and service anchors',
         f'{ts["tilecount"]} tile sprites: all four 1px extruded borders validated'],
         'runtimePreview':'not performed in Cocos/PinK'}
 
@@ -301,10 +321,11 @@ def export_existing():
     base.ASSETS=DEST;base.PREVIEW=ART;base.VERSION=VERSION
     ART.mkdir(parents=True,exist_ok=True)
     source=json.loads((DEST/'Town_RustRiver.tmj').read_text(encoding='utf-8'))
-    ts=json.loads((DEST/'wasteland_r01.tsj').read_text(encoding='utf-8'))
+    tileset_source=source['tilesets'][0]['source']
+    ts=json.loads((DEST/tileset_source).read_text(encoding='utf-8'))
+    rooms=json.loads((DEST/'r01_town.rooms.json').read_text(encoding='utf-8'))
     logic,view,events,labels=base.export_map(source,ts)
-    report=validate_town(logic,ts)
-    base.write_tsx(ts)
+    report=validate_town(logic,ts,rooms)
     for suffix,data in [('logic',logic),('view',view),('events',events)]:
         base.dump(DEST/f'r01_town.{suffix}.json',data)
     base.to_tmx(source,DEST/'Town_RustRiver.tmx')
@@ -319,7 +340,7 @@ def export_existing():
     debug=im.copy();debug.alpha_composite(overlay)
     debug.convert('RGB').save(ART/'Town_RustRiver.collision.png')
     hashes={name:hashlib.sha256((DEST/name).read_bytes()).hexdigest()
-            for name in ['Town_RustRiver.tmj','wasteland_r01.tsj',ts['image']]}
+            for name in ['Town_RustRiver.tmj','r01_town.rooms.json',tileset_source,ts['image']]}
     base.dump(DEST/'source-manifest.json',{'contentVersion':logic['contentVersion'],
         'authoritative':'Town TMJ + TSJ + atlas PNG; TMX/TSX are generated compatibility outputs','sha256':hashes})
     base.dump(ART/'validation.json',report)

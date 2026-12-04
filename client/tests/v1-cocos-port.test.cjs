@@ -48,16 +48,27 @@ test('first playable scene binding errors propagate and leases can still be rele
     await assert.rejects(handle.activate(),/bind failure/);handle.dispose();assert.equal(f.state.refs,0);
 });
 test('first playable resource loader uses nearest filtering and releases all acquired leases on failure or disposal',async()=>{
-    for(const fail of ['', 'hero-animations','tank-battle-atlas/texture']){
-        const state={assets:[],filters:0};class JsonAsset{}class Texture2D{}Texture2D.Filter={NEAREST:0};
+    const imageKeys=['speaker-father','object-family-toolbag'];
+    const maps={town:{objects:[{imageKey:imageKeys[0]},{title:'父亲修理铺'}]},lab:{objects:[{imageKey:imageKeys[1]},{imageKey:imageKeys[0]}]}};
+    for(const fail of ['', 'hero-animations','tank-battle-atlas/texture','object-family-toolbag/texture']){
+        const state={assets:[],filters:0,signPaths:[]};class JsonAsset{}class Texture2D{}Texture2D.Filter={NEAREST:0};
         const cc={JsonAsset,Texture2D,resources:{load(key,type,cb){
             if(fail&&key.endsWith(fail)){cb(Error('load failure'));return;}
-            const asset={refs:0,json:{id:key},addRef(){this.refs++;},decRef(){this.refs--;},setFilters(a,b){assert.equal(a,0);assert.equal(b,0);state.filters++;}};
+            if(key.startsWith('gameplay/interaction/'))state.signPaths.push(key);
+            const json=key.endsWith('/region01')?{maps}:{id:key};
+            const asset={refs:0,json,addRef(){this.refs++;},decRef(){this.refs--;},setFilters(a,b){assert.equal(a,0);assert.equal(b,0);state.filters++;}};
             state.assets.push(asset);cb(null,asset);
         }}};
-        const {loadV1Resources}=load('infrastructure/cocos/V1Resources.ts',{'cc':cc});
+        const {loadV1Resources}=load('infrastructure/cocos/V1Resources.ts',{'cc':cc,
+            '../../presentation/shared/FieldArt':{fieldSign:(_map,object)=>object}});
         if(fail)await assert.rejects(loadV1Resources(),/load failure/);
-        else{const resources=await loadV1Resources();assert.equal(state.filters,15);assert.equal(state.assets.length,20);resources.dispose();resources.dispose();}
+        else{
+            const resources=await loadV1Resources();
+            assert.deepEqual(state.signPaths,imageKeys.map(key=>'gameplay/interaction/'+key+'/texture'));
+            assert.equal(state.filters,17);assert.equal(state.assets.length,22);
+            assert.ok(imageKeys.every(key=>resources.textures[key]?.refs===1));
+            resources.dispose();resources.dispose();
+        }
         assert.ok(state.assets.every(a=>a.refs===0));
     }
 });

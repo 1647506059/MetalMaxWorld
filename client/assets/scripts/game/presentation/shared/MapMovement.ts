@@ -75,8 +75,12 @@ export class MapMovement {
 
 /** Pixel-aligned camera coordinates keep source pixels sharp during scrolling. */
 export function mapCamera(point: Readonly<{x:number;y:number}>, view: {originX:number;originY:number;width:number;height:number},
-    cols: number, rows: number): {x:number;y:number} {
-    const x = Math.max(view.originX, Math.min(view.originX + view.width - cols, point.x - cols / 2));
-    const y = Math.max(view.originY, Math.min(view.originY + view.height - rows, point.y - rows / 2));
-    return {x:Math.round(x*MAP_TILE_SIZE)/MAP_TILE_SIZE,y:Math.round(y*MAP_TILE_SIZE)/MAP_TILE_SIZE};
+    cols: number, rows: number, pixelsPerTile = MAP_TILE_SIZE): {x:number;y:number} {
+    const align = (position: number, origin: number, cells: number, visible: number): number => {
+        if (visible > cells) return Math.round((origin + (cells - visible) / 2) * pixelsPerTile) / pixelsPerTile;
+        const anchor = Math.round(position * pixelsPerTile) - Math.round(visible * pixelsPerTile / 2);
+        const last = Math.floor((origin + cells - visible) * pixelsPerTile);
+        return Math.max(origin * pixelsPerTile, Math.min(last, anchor)) / pixelsPerTile;
+    };
+    return { x: align(point.x, view.originX, view.width, cols), y: align(point.y, view.originY, view.height, rows) };
 }

@@ -1,0 +1,21 @@
+sourceId	itemId	quantity	instanceId	weight
+start.surface	item.family_toolbag	1	item.toolbag.001	
+start.encounters	item.heal	3	start.heal.{index}	
+start.encounters	item.repair	2	start.repair.{index}	
+event.r01.h07	item.r01.20mm	1	r01.h07.20mm	
+chapter.r01.toolbag	item.family_toolbag	1		
+chapter.r01.toolbag	item.parts_list	1		
+chapter.r01.toolbag	item.heal	2		
+chapter.r01.factory_switch	item.repair	1		
+chapter.r01.factory_switch	item.heal	1		
+chapter.r01.notebook	item.personal_notebook	1		
+chapter.r01.cabinet	item.repair	1		
+chapter.r01.cabinet	item.scrap	1		
+chapter.r01.evidence	item.experiment_tag	1		
+chapter.r01.evidence	item.transport_mark	1		
+field.salvage	item.scrap	2		
+field.foot-cache	item.scrap	1		
+field.foot-cache	item.heal	1		
+battle.normal	item.heal	1		40
+battle.normal	item.scrap	1		30
+battle.normal		0		30

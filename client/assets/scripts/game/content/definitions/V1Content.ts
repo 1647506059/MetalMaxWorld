@@ -3,6 +3,7 @@ export interface MapView {
     width: number; height: number; originX: number; originY: number;
     atlas: 'world' | 'town' | 'interior'; firstGid: number;
     layers: Array<{ name: string; data: number[] }>;
+    pickupDecorFlags?: Record<number, string>;
 }
 /** Loaded by the host; simulation receives only maps, never textures or views. */
 export interface V1Content {

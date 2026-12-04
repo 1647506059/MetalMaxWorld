@@ -423,9 +423,10 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         await travel(p=>p.x===parked.x&&p.y===parked.y);
         await equipmentMenu();
         const ammunition=tank().vehicle.ammo,boxes=copies('item.shells'),balance=bag().money;
-        ensure(ammunition<12,'The live battles must expend shells before reloading');
+        const capacity=Number(labelText(panel(),'PanelBody').match(/弹 \d+\/(\d+)/)?.[1]);
+        ensure(ammunition<capacity,'The equipped cannon must have room for more shells');
         selectOption('备用炮弹箱 ×');
-        ensure(tank().vehicle.ammo===Math.min(12,ammunition+4) && copies('item.shells')===boxes-1 && bag().money===balance,
+        ensure(tank().vehicle.ammo===Math.min(capacity,ammunition+4) && copies('item.shells')===boxes-1 && bag().money===balance,
             'Using a purchased shell box must consume one box and refill up to four shells');
         ledger.ammunition={before:ammunition,after:tank().vehicle.ammo};
         ledger.closingGold=bag().money; ledger.equippedIds=bag().equippedIds;
@@ -440,6 +441,13 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     ensure(evidence.passages.some(p=>p.from==='r01_factory' && p.to==='r01_world') &&
         evidence.passages.some(p=>p.from==='r01_world' && p.to==='r01_town') &&
         evidence.passages.some(p=>p.from==='r01_town' && p.to==='r01_world'),'Missing factory or town arrival checks');
+    for (const key of ['father','vehicle','guild','equipment','tools']) {
+        const id = 'r01_town_room_' + key, mode = key === 'vehicle' ? 'drive' : 'walk';
+        ensure(evidence.passages.some(p=>p.from==='r01_town' && p.to===id && p.mode===mode) &&
+            evidence.passages.some(p=>p.from===id && p.to==='r01_town' && p.mode===mode),
+            'Missing walk-in/return through the ' + key + ' doorway');
+    }
+    evidence.menuChecks.push('town-room-round-trips');
     closeField();
     ensure(evidence.battleActions.some(a => a.weapon === '20mm机关炮'), 'Road battles did not exercise the recovered gun');
     ensure(cc.director.getScene().name === 'Town_RustRiver', 'Town should use its own native scene');

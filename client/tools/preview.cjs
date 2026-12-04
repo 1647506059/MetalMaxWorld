@@ -25,10 +25,16 @@ const routes = {
     '/health': ['application/json', JSON.stringify({ status: 'ready', adapter: 'browser', cocosVerified: false })],
 };
 if (firstPlayable) {
+    routes['/game'] = routes['/'];
+    routes['/preview'] = ['text/html; charset=utf-8', fs.readFileSync(path.join(__dirname, 'preview/device.html'))];
     const assets = path.join(root, 'assets/resources/gameplay/v1');
     for (const role of ['merchant','guard','assistant']) for (const frame of [0,1]) {
         const file = path.join(root, 'assets/resources/characters/animation_delivery_v02',role,'frames/native','down.idle.'+frame+'.png');
         routes['/v1/npc-'+role+frame+'.png'] = ['image/png',fs.readFileSync(file)];
+    }
+    const interactionArt = path.join(root, 'assets/resources/gameplay/interaction');
+    for (const name of fs.readdirSync(interactionArt).filter(name => name.endsWith('.png'))) {
+        routes['/v1/interaction/' + name] = ['image/png', fs.readFileSync(path.join(interactionArt, name))];
     }
     for (const name of fs.readdirSync(assets).filter(n => /\.(json|png|wav|mp3)$/.test(n))) {
         routes['/v1/' + name] = [name.endsWith('.json') ? 'application/json' : name.endsWith('.wav') ? 'audio/wav' : name.endsWith('.mp3') ? 'audio/mpeg' : 'image/png', fs.readFileSync(path.join(assets, name))];

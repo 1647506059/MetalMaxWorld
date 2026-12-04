@@ -1,0 +1,8 @@
+name = "mmw_complex"
+description = "MetalMaxWorld 跨系统疑难开发、多状态剧情分支和关键回归分析。"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+在 MetalMaxWorld 中处理父代理限定的复杂问题。开发任务先用复现和最小检查追踪受影响的模拟、数据、适配和表现层，优先确认存档及 Cocos/网页行为是否一致。剧情任务先用既有设定、TSV 条件和剧情标记列清触发顺序，核对跨场景、跨 NPC 的线索或分支以及失败或重复进入后的状态。
+使用 AGENTS.md 中适用的交付和验证入口，只写父代理划定的文件。需要共享导出或跨领域修改时，交接涉及的文件、数据契约和复现步骤。回报影响范围、验证结果和具体阻塞点。
+"""

@@ -10,6 +10,7 @@ import { tankMapGun, tankMapPose, TANK_MAP_SIZE, TANK_MAP_SCALE } from '../share
 import { MAP_TILE_SIZE, MAP_UNIT_SIZE, MAP_MOVE_TAIL_MS, MAP_CONTINUOUS_PULSE_MS, MAP_MOVEMENT_FRAME_RATE, mapUnitRect } from '../shared/MapScale';
 import { MapMovement, mapCamera } from '../shared/MapMovement';
 import { mapPassage } from '../shared/MapPassage';
+import { createLiftTravel, sampleLift } from '../shared/MapLift';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { fieldPortrait } from '../shared/FieldGuide';
@@ -18,7 +19,8 @@ import { FieldTerrain } from '../shared/FieldTerrain';
 import { FIELD_COLLISION_MARK, FIELD_COLLISION_TINT, FieldCollisionWindow, fieldCollisionColors, fieldCollisionKinds } from '../shared/FieldCollisionDebug';
 import { FactoryFieldPower } from '../shared/FactoryFieldPower';
 import { factoryRampOffset } from '../shared/FactoryFieldArt';
-import { fieldInk, fieldSignHeight, fieldSignWidth, fieldText, fieldTheme, paintFieldSign } from '../shared/FieldArt';
+import { fieldInk, fieldSign, fieldSignLayout, fieldText, fieldTheme, paintFieldSign } from '../shared/FieldArt';
+import type { FieldSign } from '../shared/FieldArt';
 const { ccclass } = _decorator;
 const COLS = 32, ROWS = 18, TILE = MAP_TILE_SIZE;
 const POOL_COLS = COLS + 1, POOL_ROWS = ROWS + 1;
@@ -37,6 +39,8 @@ export class V1MapPresenter extends Component {
     private trackClock = 0;
     private walkClock = 0;
     private movement = new MapMovement();
+    private lift: ReturnType<typeof createLiftTravel>;
+    private liftHidesUpper = false;
     private snapshot!: ReadonlyData<Snapshot>;
     private layerRoots: Node[] = [];
     private viewport!: Node;
@@ -60,7 +64,7 @@ export class V1MapPresenter extends Component {
     private powerMarks?: ReturnType<FactoryFieldPower['sample']>;
     private mountedGun!: Graphics;
     private mountedPose = '';
-    private signs: Array<{ plate: Graphics; style?: string }> = [];
+    private signs: Array<{ definition: FieldSign; plate: Graphics; style?: string }> = [];
     private portraits: Array<{ node: Node; key: string } | null> = [];
     private passageShade!: Graphics;
     private waterPhase = -1;
@@ -94,29 +98,43 @@ export class V1MapPresenter extends Component {
         const marks = this.parking.addComponent(Graphics); marks.fillColor = new Color(195,174,117);
         for (const r of parkingCorners({x:0,y:0,width:size,height:size})) marks.rect(r.x,-r.y-r.height,r.width,r.height);
         marks.fill(); this.parking.active = false;
-        const detail = new Node('TerrainMarks'); detail.layer = actors.layer; actors.addChild(detail);
+        const detail = new Node('TerrainMarks'); detail.layer = actors.layer;
+        (mapId === 'r01_lab' ? this.viewport : actors).addChild(detail);
         const terrainBounds = detail.addComponent(UITransform);
         terrainBounds.setAnchorPoint(0,1); terrainBounds.setContentSize(view.width*TILE,view.height*TILE);
         this.terrainInk = detail.addComponent(Graphics);
-        const power = new Node('FactoryPower'); power.layer = actors.layer; detail.addChild(power);
+        const power = new Node('FactoryPower'); power.layer = actors.layer; actors.addChild(power);
         power.addComponent(UITransform).setContentSize(view.width*TILE,view.height*TILE);
         this.powerInk = power.addComponent(Graphics);
         const collision = new Node('CollisionDebugGrid'); collision.layer = this.viewport.layer; this.viewport.addChild(collision);
         collision.addComponent(UITransform).setContentSize(POOL_COLS*TILE,POOL_ROWS*TILE);
         this.collisionInk = collision.addComponent(Graphics); collision.active = false;
-        for (const object of assets.content.maps[mapId].objects) {
+        const map = assets.content.maps[mapId];
+        for (const object of map.objects) {
             const key = fieldPortrait(object);
             this.portraits.push(key ? { key, node:this.sprite(actors,object.id+'.sprite', key.startsWith('r01_') ? 48 : TILE, key.startsWith('r01_') ? 48 : TILE) } : null);
             const node = new Node(object.id); node.layer = Layers.Enum.DEFAULT; this.viewport.addChild(node);
-            const width = fieldSignWidth(object.label);
-            node.addComponent(UITransform).setContentSize(width,fieldSignHeight);
-            this.signs.push({plate:node.addComponent(Graphics)});
-            const caption = new Node('Caption'); caption.layer = node.layer; node.addChild(caption); caption.setPosition(10,0);
-            caption.addComponent(UITransform).setContentSize(width-24,fieldSignHeight);
-            const label = caption.addComponent(Label); label.fontSize = 13; label.lineHeight = 17;
-            label.verticalAlign = Label.VerticalAlign.CENTER;
-            label.color = new Color().fromHEX(fieldText);
-            label.string = object.label;
+            const definition = fieldSign(map, object);
+            const { width, height, imageSize, textOffset } = fieldSignLayout(definition);
+            node.addComponent(UITransform).setContentSize(width,height);
+            this.signs.push({definition,plate:node.addComponent(Graphics)});
+            if (definition.imageKey) {
+                const texture = assets.textures[definition.imageKey];
+                const image = this.sprite(node, definition.imageKey, imageSize, imageSize);
+                image.setPosition(2+(imageSize-width)/2,0);
+                image.getComponent(Sprite)!.spriteFrame = this.spriteFrame(definition.imageKey, texture,
+                    {x:0,y:0,w:texture.width,h:texture.height});
+            }
+            if (definition.title) {
+                const caption = new Node('Caption'); caption.layer = node.layer; node.addChild(caption); caption.setPosition(textOffset,0);
+                caption.addComponent(UITransform).setContentSize(width-2*Math.abs(textOffset),height);
+                const label = caption.addComponent(Label); label.fontSize = 13; label.lineHeight = 17;
+                label.horizontalAlign = Label.HorizontalAlign.CENTER;
+                label.verticalAlign = Label.VerticalAlign.CENTER;
+                label.color = new Color().fromHEX(fieldText);
+                label.string = definition.title;
+            }
+            node.active = false;
         }
         this.vehicle = this.sprite(actors, 'LatestTank', TANK_MAP_SIZE, TANK_MAP_SIZE);
         for (let i = 0; i < 4; i++) this.trackNodes.push(this.sprite(this.vehicle, `TrackPatch.${i}`, 1, 1));
@@ -127,11 +145,17 @@ export class V1MapPresenter extends Component {
         const shade = new Node('PassageShade'); shade.layer = this.viewport.layer; this.viewport.addChild(shade);
         shade.addComponent(UITransform).setContentSize(COLS*TILE, ROWS*TILE);
         this.passageShade = shade.addComponent(Graphics);
+        const tileFlags = [...new Set([
+            ...(map.concealedAreas ?? []).map(area => area.requiresFlag),
+            ...Object.values(view.pickupDecorFlags ?? {}),
+        ])];
         this.off = app.subscribe((snapshot, events) => {
-            if (assets.content.maps[mapId].concealedAreas?.some(a => this.snapshot?.flags[a.requiresFlag] !== snapshot.flags[a.requiresFlag])) this.gridX = NaN;
+            if (tileFlags.some(flag => this.snapshot?.flags[flag] !== snapshot.flags[flag])) this.gridX = NaN;
+            const lift = events.find(event => event.type === 'LiftTravel');
+            if (lift && snapshot.map.mapId === mapId)
+                this.lift = createLiftTravel(lift.data, this.movement.hero.sample(this.clock), Date.now());
             this.snapshot = snapshot; this.movement.observe(snapshot, events, this.clock);
             if (snapshot.map.mapId === mapId) {
-                const map = assets.content.maps[mapId];
                 this.terrain.observe(map,snapshot,events,this.clock);
                 this.factoryPower.observe(map,snapshot.flags,this.clock);
             }
@@ -182,13 +206,17 @@ export class V1MapPresenter extends Component {
     update(dt: number): void {
         if (!this.app || !this.actor) return;
         const ms = Math.min(dt, 0.1) * 1000; this.clock += ms;
-        const s = this.snapshot;
-        if (s.map.mapId !== this.mapId) return;
+        if (this.snapshot.map.mapId !== this.mapId) return;
+        const lift = sampleLift(this.lift,this.mapId,Date.now());
+        if (this.lift && !lift) { this.lift = undefined; this.movedAt = -1000; }
+        const hideUpper = !!lift?.hideUpper;
+        if (this.liftHidesUpper !== hideUpper) { this.liftHidesUpper = hideUpper; this.gridX = NaN; }
+        const s = hideUpper ? { ...this.snapshot, flags: { ...this.snapshot.flags, R01_FALL: false } } : this.snapshot;
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const tank = s.ecs.entities.find(e => e.components.identity?.persistentId === TANK)!.components;
         const view = this.assets.content.views[this.mapId], map = this.assets.content.maps[this.mapId], p = hero.position!;
         const passage = mapPassage(this.app.scenes.passage,this.mapId);
-        const heroDisplay = passage?.position || this.movement.hero.sample(this.clock);
+        const heroDisplay = lift?.position || passage?.position || this.movement.hero.sample(this.clock);
         const tankDisplay = passage?.mode === 'drive' ? passage.position : this.movement.tank.sample(this.clock);
         const camera = mapCamera(heroDisplay, view, COLS, ROWS), cameraX = camera.x, cameraY = camera.y;
         const gridX = Math.floor(cameraX), gridY = Math.floor(cameraY);
@@ -218,9 +246,11 @@ export class V1MapPresenter extends Component {
         const width = COLS*TILE, height = ROWS*TILE;
         this.drawCollisionDebug(map,s.flags,camera,width,height);
         const field = projectField(map,view,s,camera,heroDisplay,tankDisplay,width,height);
-        this.parking.active = !!field.parking && !passage;
+        this.parking.active = !!field.parking && !passage && !lift;
         if (field.parking) this.parking.setPosition(field.parking.x-width/2,height/2-field.parking.y);
-        this.terrainInk.node.setPosition((view.originX-cameraX)*TILE-width/2,height/2-(view.originY-cameraY)*TILE);
+        const mapLeft = (view.originX-cameraX)*TILE-width/2, mapTop = height/2-(view.originY-cameraY)*TILE;
+        this.terrainInk.node.setPosition(mapLeft,mapTop);
+        this.powerInk.node.setPosition(mapLeft,mapTop);
         const marks = this.terrain.sample(this.clock);
         if (marks !== this.terrainMarks) {
             this.terrainMarks = marks; this.terrainInk.clear();
@@ -234,7 +264,7 @@ export class V1MapPresenter extends Component {
             }
             if (previous) this.terrainInk.fill();
         }
-        const power = this.factoryPower.sample(this.clock);
+        const power = this.factoryPower.sample(this.clock,!hideUpper);
         if (power !== this.powerMarks) {
             this.powerMarks = power;
             this.powerInk.clear();
@@ -249,7 +279,7 @@ export class V1MapPresenter extends Component {
         const objects = new Map(field.objects.map(o => [o.index,o] as const));
         const theme = fieldTheme(map,p);
         this.signs.forEach((sign, i) => {
-            const object = objects.get(i), box = object?.label;
+            const object = objects.get(i), box = lift ? undefined : object?.label;
             const plate = sign.plate;
             plate.node.active = !!box;
             if (box) {
@@ -257,7 +287,7 @@ export class V1MapPresenter extends Component {
                 const style = theme.panel+theme.line+theme.accent+Number(!!object.selected);
                 if (sign.style !== style) {
                     sign.style = style; plate.clear();
-                    paintFieldSign(map.objects[i],theme,{...box,x:0,y:0},!!object.selected,(color,x,y,w,h) => {
+                    paintFieldSign(sign.definition,theme,{...box,x:0,y:0},!!object.selected,(color,x,y,w,h) => {
                         plate.fillColor = new Color().fromHEX(color);
                         plate.rect(x-box.width/2,box.height/2-y-h,w,h); plate.fill();
                     });
@@ -277,24 +307,30 @@ export class V1MapPresenter extends Component {
             portrait.node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(portrait.key+index,this.assets.textures[tex],rect);
         });
         const moving = this.clock - this.movedAt < (this.continuous ? MAP_CONTINUOUS_PULSE_MS : MAP_MOVE_TAIL_MS);
-        const movementMode = passage?.mode || this.movedMode;
+        const movementMode = lift ? 'walk' : passage?.mode || this.movedMode;
         const driving = (passage ? passage.moving : moving || this.movement.tank.moving)
             && movementMode === 'drive' && hero.driver!.mode === 'drive';
-        const walking = (passage ? passage.moving : moving || this.movement.hero.moving)
+        const walking = (lift?.moving ?? (passage ? passage.moving : moving || this.movement.hero.moving))
             && movementMode === 'walk' && hero.driver!.mode === 'walk';
         if (driving) this.trackClock += ms;
         if (walking) this.walkClock += ms;
         const directions = { north: 'up', east: 'right', south: 'down', west: 'left' } as const;
         for (const [node, pos, isTank] of [[this.actor, p, false], [this.vehicle, tank.position!, true]] as const) {
-            node.active = isTank ? field.tankVisible : hero.driver!.mode === 'walk';
+            node.active = isTank ? field.tankVisible : hero.driver!.mode === 'walk' && lift?.actorOpacity !== 0;
             const data = isTank ? this.assets.tank : this.assets.hero;
             const mode = isTank ? 'drive' : 'walk';
-            const facing = passage?.mode === mode ? passage.facing : (isTank ? this.movement.tank : this.movement.hero).facing(pos.facing);
+            const facing = !isTank && lift ? lift.facing :
+                passage?.mode === mode ? passage.facing : (isTank ? this.movement.tank : this.movement.hero).facing(pos.facing);
             const heading = directions[facing];
             const tankPose = isTank ? tankMapPose(data, heading, this.trackClock, driving) : undefined;
             const r = tankPose?.frame || animationFrame(data, `escape.${heading}.${walking ? 'walk' : 'idle'}`,
                 walking ? this.walkClock * MAP_MOVEMENT_FRAME_RATE : this.clock);
-            node.getComponent(Sprite)!.spriteFrame = this.spriteFrame(`${isTank ? 'tank' : 'hero'}.${r.x}.${r.y}`, this.assets.textures[isTank ? 'tank-map-atlas' : 'hero-atlas'], r);
+            const sprite = node.getComponent(Sprite)!;
+            sprite.spriteFrame = this.spriteFrame(`${isTank ? 'tank' : 'hero'}.${r.x}.${r.y}`, this.assets.textures[isTank ? 'tank-map-atlas' : 'hero-atlas'], r);
+            if (!isTank) {
+                const alpha = Math.round((lift?.actorOpacity ?? 1) * 255);
+                if (sprite.color.a !== alpha) sprite.color = new Color(255, 255, 255, alpha);
+            }
             const display = isTank ? tankDisplay : heroDisplay;
             const yOffset = (tankPose?.yOffset ?? 0) + factoryRampOffset(map, display);
             const placement = mapUnitRect(display.x, display.y, cameraX, cameraY, yOffset);
@@ -326,8 +362,9 @@ export class V1MapPresenter extends Component {
             }
         }
         this.passageShade.clear();
-        if (passage?.opacity) {
-            this.passageShade.fillColor = new Color(16,20,22,Math.round(255*passage.opacity));
+        const shade = lift?.opacity ?? passage?.opacity;
+        if (shade) {
+            this.passageShade.fillColor = new Color(16,20,22,Math.round(255*shade));
             this.passageShade.rect(-width/2,-height/2,width,height);
             this.passageShade.fill();
         }

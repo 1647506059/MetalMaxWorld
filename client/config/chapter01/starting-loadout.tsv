@@ -1,0 +1,2 @@
+vehicleName	labHp	surfaceHp	maxHp	level	drivingTalent	footTalent	chassis	engine	control	mainGun	secondaryGun	special	sp	ammo
+归途	58	80	80	1	2	1	part.first_chassis	part.first_engine	part.first_control	item.first_main_gun			20	12

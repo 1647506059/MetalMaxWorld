@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { chapterActions, equipmentSummary } = require('../.logic-build/simulation/ChapterServices');
 const { recovered20mm, recovered20mmInstance, personalAttack, personalDefense, vehicleLoad,
-    driverDefense, vehicleAttack, applyChassisDamage, tankDriveReady, mainGunReady } = require('../.logic-build/simulation/systems/VehicleSystem');
+    driverDefense, vehicleAttack, vehicleAmmoCapacity, applyChassisDamage, tankDriveReady, mainGunReady } = require('../.logic-build/simulation/systems/VehicleSystem');
 const shops = { car: 'facility.r01.vehicle', person: 'facility.r01.equipment', tools: 'facility.r01.tools',
     father: 'facility.r01.father', camp: 'npc.r01.merchant.shazhou' };
 function fixture(change = () => {}) {
@@ -93,13 +93,14 @@ test('people and vehicle parts change their actual combat stats, and overload re
 });
 test('town services price only the actual refill; consumables and sale proceeds use the persistent wallet', () => {
     const { w, maps } = fixture((_, hero, tank, bag) => {
-        hero.actor.hp = 10; tank.vehicle.sp = 95; tank.vehicle.ammo = 11;
+        hero.actor.hp = 10; tank.vehicle.sp = 95; tank.vehicle.ammo = 31;
         bag.items.push({ templateId: 'item.scrap', instanceId: 'scrap.1' });
     });
     assert.ok(buy(w, shops.car, 'armor').ok); assert.ok(buy(w, shops.car, 'ammo').ok);
     const [, { vehicle }, { inventory }] = parts(w);
-    assert.equal(vehicle.sp, 100); assert.equal(vehicle.ammo, 12); assert.equal(inventory.money, 991);
+    assert.equal(vehicle.sp, 100); assert.equal(vehicle.ammo, 32); assert.equal(inventory.money, 991);
     unchanged(w, { type: 'Shop', objectId: shops.car, offerId: 'armor' });
+    unchanged(w, { type: 'Shop', objectId: shops.car, offerId: 'ammo' });
     assert.ok(buy(w, shops.tools, 'sell:item.scrap').ok); assert.equal(parts(w)[2].inventory.money, 1006);
     assert.ok(buy(w, shops.tools, 'buy:item.heal').ok);
     assert.ok(send(w, { type: 'UseSupply', itemId: 'heal' }).ok); assert.equal(parts(w)[0].actor.hp, 50);
@@ -108,6 +109,28 @@ test('town services price only the actual refill; consumables and sale proceeds 
         assert.ok(action.command.objectId === shops.tools && action.detail && action.label);
     send(w, { type: 'Move', direction: 'east' }); send(w, { type: 'Move', direction: 'east' });
     unchanged(w, { type: 'Shop', objectId: shops.tools, offerId: 'buy:item.heal' });
+});
+test('the starter 45炮 has a 32-round magazine and a smaller magazine rejects a swap atomically', () => {
+    const { w, maps } = fixture((_, hero, tank, bag) => {
+        bag.items.push({ templateId: 'item.shells', instanceId: 'shells.1' });
+    });
+    const starter = parts(w)[1].vehicle;
+    assert.equal(starter.mainGun, 'item.first_main_gun');
+    assert.equal(starter.ammo, 12);
+    assert.equal(vehicleAmmoCapacity(starter), 32);
+    assert.match(equipmentSummary(w.snapshot()), /弹 12\/32[\s\S]*45炮/);
+    assert.ok(send(w, { type: 'UseSupply', itemId: 'shells' }).ok);
+    assert.equal(parts(w)[1].vehicle.ammo, 16);
+
+    const longCannon = 'item.r01.long_cannon';
+    assert.ok(buy(w, shops.car, 'buy:' + longCannon).ok);
+    const item = parts(w)[2].inventory.items.find(entry => entry.templateId === longCannon);
+    const before = w.snapshot();
+    const result = send(w, { type: 'Equipment', action: 'equip', instanceId: item.instanceId });
+    assert.equal(result.ok, false);
+    assert.match(result.error, /弹仓容量/);
+    assert.deepEqual(w.snapshot(), before);
+    assert.deepEqual(GameWorld.restore(maps, before).snapshot(), before);
 });
 test('one camp supply and one rare item consume real money and persist stock after equipping, selling and reload', () => {
     const { w, maps } = fixture((s, hero) => { s.flags.R01_HOME = true; hero.driver.mode = 'walk'; });

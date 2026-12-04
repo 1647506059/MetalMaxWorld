@@ -20,6 +20,7 @@ const legacyActions = new Map([
 const fieldKinds = ['waystation', 'lumberyard', 'merchantCamp'];
 const targets = manifest.objectIndex.filter(site => fieldKinds.includes(site.kind) || legacyActions.has(site.id)
     || (site.kind === 'landmark' && site.id.startsWith('landmark.r01.expansion.')));
+const townGates = manifest.objectIndex.filter(site => site.kind === 'town' || site.id === 'landmark.r01.town');
 const firstNewGid = 2049 + tileset.tilecount;
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const bounds = ({ x, y, width, height }) => [x, y, width, height];
@@ -39,7 +40,7 @@ test('the outpost art covers the authored field targets and confines added tiles
     const layers = Object.fromEntries(world.layers.map(layer => [layer.name, layer.data]));
     const patches = new Map();
     const factory = manifest.objectIndex.find(site => site.id === factoryId);
-    const artTargets = [...targets, factory];
+    const artTargets = [...targets, factory, ...townGates];
 
     assert.equal(tileset.tilecount, 181);
     assert.ok(tileCount >= tileset.tilecount);
@@ -115,6 +116,29 @@ test('the outpost art covers the authored field targets and confines added tiles
     }
 });
 
+test('the three original-resource town silhouettes differ and their gates keep every vehicle lane', () => {
+    const { sites, originalTiles } = require('../tools/chapter-outpost-tiles.json');
+    const { maps, views } = build();
+    const world = maps.r01_world, view = views.r01_world;
+    const signatures = townGates.map(site => {
+        const rows = sites[site.id];
+        assert.equal(rows.length, 12, site.label);
+        const building = rows.filter(([dx, dy, gid]) => gid && !world.walk[cellIndex(view, site.x + dx, site.y + dy)]);
+        assert.equal(building.length, 4, site.label);
+        assert.ok(building.every(([, , gid]) => Number.isInteger(originalTiles[gid])), site.label);
+        return building.map(([, , gid]) => originalTiles[gid]).join(',');
+    });
+    assert.equal(new Set(signatures).size, 3);
+    for (const portal of world.portals.filter(portal => ['r01_town','r01_pine','r01_dune','r01_factory'].includes(portal.targetMapId))) {
+        const {x,y,width} = portal.trigger;
+        for (let lane = x; lane < x + width; lane++) {
+            for (const dx of [0,1]) for (const dy of [0,1]) {
+                assert.equal(world.drive[cellIndex(view, lane + dx, y + dy)], 1, portal.id + ' lane ' + lane);
+            }
+        }
+    }
+});
+
 test('the old hamlet, market tent and scrapyard use the original world icons, and the camp lane stays clear', () => {
     const { views } = build();
     const world = views.r01_world;
@@ -140,7 +164,7 @@ test('field sites retain the verified collision grid, existing interactions and 
     const { maps } = build();
     const world = maps.r01_world;
     const objects = new Map(world.objects.map(site => [site.id, site]));
-    assert.equal(world.vehicleFootprint, 2);
+    assert.equal(world.vehicleFootprint, 1);
     assert.deepEqual(worldBounds(world), bounds(manifest.authoredBounds));
 
     for (const entry of manifest.chunks) {

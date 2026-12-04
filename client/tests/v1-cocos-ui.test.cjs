@@ -54,7 +54,7 @@ function engine() {
         KeyCode:{ARROW_UP:1,KEY_W:2,ARROW_RIGHT:3,KEY_D:4,ARROW_DOWN:5,KEY_S:6,ARROW_LEFT:7,KEY_A:8,
             KEY_E:9,KEY_V:10,KEY_R:11,KEY_I:12,KEY_M:13,KEY_J:14,KEY_X:15,ENTER:16,ESCAPE:17,SPACE:18,F3:19,
             DIGIT_1:31,DIGIT_2:32,DIGIT_3:33,DIGIT_4:34,DIGIT_5:35,DIGIT_6:36},
-        sys:{localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)}},
+        sys:{localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}},
     };
     return {cc,store};
 }
@@ -76,6 +76,7 @@ async function bootstrapFixture() {
     class BattleView { bind(){state.binds++;} }
     const {GameBootstrap}=load('GameBootstrap.ts',{
         cc,'../../../load':{default:class{}},'../../application/GameApplication':{GameApplication},
+        '../../application/FirstChapterSave':require('../.logic-build/application/FirstChapterSave'),
         '../../infrastructure/cocos/AppContext':{AppContext:context},'../../infrastructure/cocos/CocosV1ScenePort':{CocosV1ScenePort:Port},
         '../../infrastructure/cocos/V1Resources':{async loadV1Resources(){if(state.loadFailures-->0)throw Error('resource unavailable');return assets;}},
         './BattlePresenter':{BattlePresenter:BattleView},'../../simulation/contracts/Contracts':contracts,
@@ -89,6 +90,7 @@ async function bootstrapFixture() {
         '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
         '../../simulation/systems/ChapterSystem':require('../.logic-build/simulation/systems/ChapterSystem'),
         '../shared/EncounterStatus':loadPresentation('presentation/shared/EncounterStatus.ts'),
+        '../shared/MapLift':loadPresentation('presentation/shared/MapLift.ts'),
         '../shared/MapScale':loadPresentation('presentation/shared/MapScale.ts'),
     });
     const boot=new GameBootstrap();boot.node=new cc.Node('Canvas');boot.node.addComponent(cc.Camera);
@@ -135,7 +137,12 @@ test('Cocos retries initial resource failure and touch holds stop on cancel/load
     assert.equal(pos().x,stopped);f.boot.onDestroy();
 });
 test('Cocos saves and restores via application validation; malformed saves and failed scene loads retain current progress',async()=>{
-    const f=await bootstrapFixture();await f.start();
+    const f=await bootstrapFixture();
+    f.store.set('mmw.cocos.v1', '{"schemaVersion":1}');
+    f.store.set('mmw.cocos.v1.backup', '{"schemaVersion":1}');
+    await f.start();
+    assert.equal(f.store.has('mmw.cocos.v1'),false);
+    assert.equal(f.store.has('mmw.cocos.v1.backup'),false);
     f.boot.save();f.context.application.send({type:'Move',direction:'east'});f.boot.save();
     assert.equal(JSON.parse(f.store.get('mmw.cocos.v1.backup')).ecs.entities[0].components.position.x,1);
     const previous=f.context.application;previous.send({type:'Move',direction:'east'});
@@ -277,6 +284,7 @@ test('Cocos battle controls follow legal actions, show rewards, finish once and 
     const app=new GameApplication(maps,port,123);await app.start();
     const {BattlePresenter}=load('BattlePresenter.ts',{
         '../../simulation/systems/VehicleSystem':require('../.logic-build/simulation/systems/VehicleSystem'),
+        '../../content/definitions/ChapterItems':require('../.logic-build/content/definitions/ChapterItems'),
         cc,'../../infrastructure/cocos/V1Resources':{animationFrame:()=>({x:0,y:0,w:32,h:32})},
         '../../simulation/contracts/Contracts':contracts,'../../content/definitions/BattleDefinition':definitions,
         '../shared/BattlePlayback':require('./helpers/presentation-loader.cjs').loadPresentation('presentation/shared/BattlePlayback.ts'),

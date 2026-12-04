@@ -1,52 +1,58 @@
-# FC 风格锈河镇瓦片资源
+# 第一章城镇瓦片与源地图
 
-本目录保留第一版锈河镇使用的 411 格原创工程瓦片和独立城镇源图。像素表现参考初代《重装机兵》：16 × 16 原生像素、有限色板、明亮蓝色水面、绿色草地、赭黄荒地、黑色轮廓与红蓝屋顶。当前大地图使用 `world_r01_streamed/overworld_fc`，有限尺寸的旧首区大地图及方向草稿已清理。
+锈河镇、松原镇和鸣沙镇使用仓库内已有的 FC 初代《重装机兵》像素素材拼装。三镇地图各有独立布局。锈河镇由修车场、公会广场和东侧河渠串联，松原镇由林缘、木料场和旅人之家组成，鸣沙镇围绕绿洲、蓄水点、遮阳棚和深色车道铺设。
 
 ## 可用资源
 
 | 内容 | 位置与规格 |
 | --- | --- |
-| 16 px 原生单块 | `tiles16/`，411 张透明或不透明 PNG |
-| 32 px 工程单块 | `tiles32/`，411 张 PNG，精确整数倍像素显示 |
-| Cocos 与 Tiled 图集 | 仓库 `client/assets/maps/r01_fc/wasteland_r01.png`，544 × 884 px，411 格，16 列 |
-| 瓦片定义 | 同目录 `wasteland_r01.tsj` 与 `.tsx`，32 px，margin 1，spacing 2，四边各外扩 1 px |
-| 独立城镇 | 同目录 `Town_RustRiver.tmj/.tmx` 与 `r01_town.logic/view/events.json` |
-| 美术索引 | [地形目录](terrain-catalog.png)、[建筑道具目录](objects-catalog.png) |
-| 应用预览 | [城镇](Town_RustRiver.review.png)、[碰撞检查](Town_RustRiver.collision.png) |
+| FC 初代像素来源与拼装配方 | [原版图块索引](../world_r01_streamed/references/original-tile-contact.png)、[来源说明](../world_r01_streamed/references/README.md)、[城镇选块配置](../../tools/maps/town_field_source.py) |
+| 现行 Cocos 与 Tiled 图集 | `client/assets/maps/r01_fc/wasteland_r01_field.png`，544 × 1870 px，873 格，16 列 |
+| 瓦片定义 | 同目录 `wasteland_r01_field.tsj` 与 `.tsx`，32 px，margin 1，spacing 2，四边各外扩 1 px |
+| 锈河镇地图 | 同目录 `Town_RustRiver.tmj/.tmx`、`r01_town.logic/view/events.json` 与 `r01_town.rooms.json` |
+| 松原镇与鸣沙镇布局 | [首章野外与贸易镇配置](../../client/tools/first-chapter-field.cjs) |
+| 锈河镇预览 | [布局](Town_RustRiver.review.png)、[碰撞](Town_RustRiver.collision.png) |
 
-411 格包含建筑分块、连续拼接部件与地形变体，不等同于 411 种独立建筑或道具。图块覆盖荒地、草地、土路、混凝土、水面、岸线、草地过渡、山岩、桥梁、围栏、油桶、箱子、路牌、废车、废料堆、烟囱、商店、修理铺、工厂和城镇地标。
+## 现行图集与旧资源
 
-![FC 工程地形目录](terrain-catalog.png)
+三镇街面和室内使用图集的 GID 414–873。立面与房间分别布置，并用同一套 TSJ 属性导出步行和车辆通行。`tiles16/`、`tiles32/`、[历史地形目录](terrain-catalog.png)、[历史建筑目录](objects-catalog.png)和 `wasteland_r01.png` 保留旧版 411 格工程瓦片，用于编号兼容和既有像素校验。
 
-![FC 工程建筑与道具](objects-catalog.png)
+街面的房门通往独立室内场景。室内使用各自的通道、柜台、床位和隔墙，NPC 站位与顾客交互点分别标记。车库用双格门接到同一地坪上的车道，设备在两侧。 [房屋实拍与验收](../../docs/previews/chapter01-houses/README.md)
 
-## 当前用途
+## 挡车桩与栅栏
 
-`tiles16/`、`tiles32/` 和 `wasteland_r01.png` 是同一套工程资源的原生、工程与图集表示。保留全部 411 格以维持现有瓦片编号、可编辑城镇和像素校验，不重新绘制或重排图块。第一版由 `client/assets/resources/gameplay/v1/` 加载导出的镇地图和图集。
+城镇普通草地、小路和地板都是步行与战车共用的地面。锈河镇、松原镇和鸣沙镇的工具店可以开车进门，店内挡车桩拦住通往内侧的车道，人物下车后可以步行通过。住宅、旅店等独立室内的通行限制由门口规则决定。
+
+| 工程 GID | 本地 ID | 仓库原版数据索引 | 步行 | 战车 |
+| --- | --- | --- | --- | --- |
+| 567，横向栅栏 | 566 | 799 | 阻挡 | 阻挡 |
+| 568，纵向栅栏 | 567 | 46 | 阻挡 | 阻挡 |
+| 569，三桩挡车格 | 568 | 148 | 可过 | 阻挡 |
+
+FC 原版说明书将挡车桩列为需要下车通行的障碍。索鲁的 FC 实机记录展示了建筑入口的挡车桩，以及可以从侧面开车进入的修理屋。第一章三间工具店的挡车位置依照本项目平面图布置。[任天堂版说明书](https://www.nintendo.co.jp/data/software/manual/man_tbtj.pdf#page=16) · [索鲁实机截图与记录](https://studiopoppo.jp/poppoblog/game-play/18034/) · [仓库原版图块索引](../world_r01_streamed/references/original-tile-contact.png)
 
 ## 接入与编辑
 
 使用 `client/assets/maps/r01_fc/` 中的完整 TMX、TSX 和 PNG 依赖。Cocos 贴图采用 nearest 过滤，关闭 mipmap、自动裁边与自动图集打包。自定义 Sprite 切图公式为 `x = 1 + column * 34`、`y = 1 + row * 34`，每格取 32 × 32。
 
-地图的权威源为 TMJ 和 TSJ，使用 Tiled 编辑后，在仓库根目录执行：
+锈河镇街面可在 Tiled 编辑，独立室内在 `r01_town.rooms.json` 中维护。松原镇和鸣沙镇的立面、室内、道具和路网由各镇配置拼装。修改原版选块后先重建图集，再从仓库根目录执行验证和导出。
 
 ```powershell
-python tools/maps/build_fc_tiles.py --export
-python tools/maps/verify_fc_tiles.py
-python tools/maps/verify_region01.py
+python -B tools/maps/build_town_field_art.py
+python -B tools/maps/build_fc_tiles.py --export
+python -B tools/maps/build_town_field_art.py --check
+python -B tools/maps/verify_fc_tiles.py
+python -B tools/maps/verify_region01.py
+npm --prefix client run export:v1
 ```
 
-像素配方位于 `tools/maps/build_fc_tiles.py`，供共享制作工具复用。旧 `--init` 和 `build_region01.py` 的有限大地图命令行入口已停用；地图编辑后使用 `--export`，仅从现有 Town TMJ、TSJ 和图集重新导出镇逻辑、表现、事件、兼容 TMX/TSX、镇预览与源哈希。`verify_region01.py` 默认只验证当前锈河镇。
-
-镇地图保持 `r01_town` 身份和 `r01.fc.1` 内容版本，设施、出生点和出镇入口直接以当前 TMJ 为准；出口与最新分块大地图的 `from_town` 返回点相接。Cocos 编辑器中的实际运行仍需单独验收。
+`build_fc_tiles.py --export` 更新锈河镇街面逻辑、表现、事件、TMX、预览与源哈希。`export:v1` 从街面、各间房屋及其入口生成完整的运行图集和地图数据，输出到 `client/assets/resources/gameplay/v1/`。
 
 ## 验证记录
 
-- 411 张原生 PNG 均为 16 × 16；工程 PNG 均为 32 × 32，每个原生像素对应一致的 2 × 2 像素块。
-- 工程资源仅使用 16 色及透明色，alpha 只有 0 和 255。
-- 图集中的每个像素与对应独立 PNG 一致；外扩边检查通过。
-- 荒地、草地、水面和废料地表的同类变体使用一致的边缘底色。
-- 当前 Town TMJ/TSJ 重算结果与导出的逻辑、表现及事件一致；五个设施可达，2 × 2 格车辆可经过出生点与出口，与最新大地图往返入口匹配。
-- 本机 Tiled 原生读取 TMJ、TMX 并渲染，结果与工程预览逐像素一致。
+- 现行图集通过 873 格图块与外扩边检查。旧版 411 格单块保留 16 色和精确 2 倍像素发布校验。
+- 新增墙体取自仓库保留的 FC 墙面像素。图集从同一截面拼出四角、墙边、门柱和隔断。父亲修理铺的木墙和钢墙在交界处使用配套接件。 [墙体拼装代码](../../tools/maps/town_wall_profiles.py)
+- 锈河镇 TMJ/TSJ 重算结果与导出的逻辑、表现和事件一致。Tiled 对 TMJ、TMX 的原生渲染与工程预览逐像素一致。
+- 三镇的步行格和 2 × 2 战车落脚点均连到各自南门。出入口每条车道、步行店铺、停车点、公会赏金流程及鸣沙池岸拼接通过 [城镇通行测试](../../client/tests/v1-town-navigation.test.cjs)和[野外与城镇流程测试](../../client/tests/v1-field-sites.test.cjs)。
 
 详细结果见 [像素与导出检查](export-validation.json)、[地图检查](validation.json)与 [Tiled 读取检查](tiled-check/results.json)。

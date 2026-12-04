@@ -14,7 +14,7 @@ export type ChapterCommand =
     | { type: 'Equipment'; action: 'unequip'; slot: EquipmentSlot }
     | { type: 'Equipment'; action: 'name'; name: string }
     | { type: 'Shop'; objectId: string; offerId: string }
-    | { type: 'UseSupply'; itemId: 'heal' | 'repair' | 'shells' };
+    | { type: 'UseSupply'; itemId: string };
 export interface Components {
     identity: { persistentId: string; kind: 'actor' | 'vehicle' | 'inventory' | 'enemy'; templateId: string };
     position: Position;
@@ -39,8 +39,10 @@ export interface TransitionRequest {
     targetSpawnId: string;
     returnPoint: Position;
 }
+export const SAVE_SCHEMA_VERSION = 2;
+
 export interface Snapshot {
-    schemaVersion: 1;
+    schemaVersion: typeof SAVE_SCHEMA_VERSION;
     contentVersion: string;
     tick: number;
     commandSequence: number;
@@ -49,7 +51,7 @@ export interface Snapshot {
     ecs: { nextEntity: number; entities: EntityData<Components>[] };
     map: MapSession;
     flags: Record<string, boolean>;
-    returnPoints: Record<string, Position>;
+    returnPoints: Record<string, Position & {travelMode?: TravelMode}>;
     random: { encounter: number; battle: number; loot: number };
     pending: TransitionRequest | null;
     committedBattleIds: string[];
@@ -71,11 +73,45 @@ export type PlayerCommand =
 export type Command = PlayerCommand
     | { type: 'CommitTransition'; transitionId: number }
     | { type: 'AbortTransition'; transitionId: number };
+export type InteractionLine =
+    | { kind: 'speech'; speakerId: string; speakerName: string; portraitKey: string; text: string }
+    | { kind: 'inspect'; imageKey: string; objectName: string; text: string }
+    | { kind: 'narration'; text: string };
+export interface InteractionPresentation {
+    mapId: string;
+    objectId: string;
+    lines: readonly InteractionLine[];
+}
+export interface InteractionTopic {
+    label: string;
+    text: string;
+    presentation: InteractionPresentation;
+}
+export interface LiftTravelData extends Record<string, string | number | boolean> {
+    id: string;
+    mapId: string;
+    direction: 'up' | 'down';
+    revealsUpper: boolean;
+    approachX: number;
+    approachY: number;
+    fromX: number;
+    fromY: number;
+    fromFacing: Facing;
+    entryX: number;
+    entryY: number;
+    exitX: number;
+    exitY: number;
+    toX: number;
+    toY: number;
+    toFacing: Facing;
+    text: string;
+}
 export interface DomainEvent {
     sequence: number;
     tick: number;
-    type: 'Moved' | 'PositionAdvanced' | 'Blocked' | 'TravelModeChanged' | 'Story' | 'Interaction' | 'TransitionRequested' | 'TransitionCommitted' | 'TransitionAborted' | 'BattleStarted' | 'BattleActionResolved' | 'BattleTurn' | 'BattleSettled' | 'BattleFinished' | 'Rested';
+    type: 'Moved' | 'PositionAdvanced' | 'Blocked' | 'TravelModeChanged' | 'Story' | 'Interaction' | 'LiftTravel' | 'TransitionRequested' | 'TransitionCommitted' | 'TransitionAborted' | 'BattleStarted' | 'BattleActionResolved' | 'BattleTurn' | 'BattleSettled' | 'BattleFinished' | 'Rested';
     data: Record<string, string | number | boolean>;
+    presentation?: InteractionPresentation;
 }
 export interface CommandResult {
     ok: boolean;

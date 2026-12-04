@@ -6,6 +6,9 @@ const root = path.resolve(__dirname, '..'), project = path.dirname(root);
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const interiorFiles = ['Laboratory.tmj', 'AssemblyFloor.tmj'];
 const outpostTiles = require('./chapter-outpost-tiles.json');
+const { addTownRooms } = require('./town-rooms.cjs');
+const { publishChapterTables } = require('./export-chapter-tables.cjs');
+const previousTowns = [require('./pre-rebuild-town-layouts.json'), require('./pre-house-rebuild-town-layouts.json')];
 const outpostAtlas = 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png';
 
 function assembleOutposts(manifest, layers) {
@@ -34,8 +37,9 @@ function readInterior(file, contentVersion) {
     const { mapId, title } = properties(source);
     const tile = source.tilewidth;
     const map = { id: mapId, sceneKey: 'Town_RustRiver', title, width: source.width, height: source.height,
-        tileSize: tile, vehicleFootprint: 2, contentVersion, spawns: {}, portals: [], gates: [], concealedAreas: [], objects: [], encounterZones: [],
+        tileSize: tile, vehicleFootprint: 1, contentVersion, spawns: {}, portals: [], gates: [], concealedAreas: [], objects: [], encounterZones: [],
         walk: layers.find(l => l.name === 'Walk').data, drive: layers.find(l => l.name === 'Drive').data };
+    const decor = layers.find(l => l.name === 'Decor').data, pickupDecorFlags = {};
     for (const o of source.layers.find(l => l.name === 'Events').objects) {
         const fields = properties(o);
         const point = { x: o.x / tile, y: o.y / tile };
@@ -45,11 +49,18 @@ function readInterior(file, contentVersion) {
         else if (o.type === 'gate') map.gates.push({ ...bounds, ...fields });
         else if (o.type === 'concealed') map.concealedAreas.push({ ...bounds, ...fields });
         else {
-            if (fields.grantItems) fields.grantItems = fields.grantItems.split(',');
-            map.objects.push({ id: o.name, kind: o.type, ...bounds, ...fields });
+            const { labelAnchorX, labelAnchorY, ...details } = fields;
+            if (details.grantItems) details.grantItems = details.grantItems.split(',');
+            if (labelAnchorX !== undefined || labelAnchorY !== undefined) details.labelAnchor = { x: labelAnchorX, y: labelAnchorY };
+            if (details.pickup) {
+                const index = point.y * map.width + point.x;
+                if (!details.flag || !decor[index] || pickupDecorFlags[index]) throw new Error(`Pickup ${mapId}/${o.name} needs a flag and its own Decor tile`);
+                pickupDecorFlags[index] = details.flag;
+            }
+            map.objects.push({ id: o.name, kind: o.type, ...bounds, ...details });
         }
     }
-    const view = { width: map.width, height: map.height, originX: 0, originY: 0, atlas: 'interior', firstGid: 1,
+    const view = { width: map.width, height: map.height, originX: 0, originY: 0, atlas: 'interior', firstGid: 1, pickupDecorFlags,
         layers: layers.filter(l => l.visible).map(l => ({ name: l.name, data: l.data })) };
     return { map, view };
 }
@@ -78,7 +89,8 @@ function build() {
     }));
     const world = { id: 'r01_world', sceneKey: 'World_R01', title: '锈河地区', width: bounds.width,
         height: bounds.height, tileSize: 32, originX: bounds.x, originY: bounds.y,
-        vehicleFootprint: 2, contentVersion: manifest.version + '.playable.1', walk, drive,
+        vehicleFootprint: 1, contentVersion: manifest.version + '.playable.3',
+        previousContentVersions: previousTowns.map(data => data.contentVersion), walk, drive,
         spawns: manifest.spawns, portals: manifest.portals, objects,
         // Retire the first-home road exemption. Future special areas must opt in explicitly.
         safeZones: (manifest.safeZones || []).filter(z => z.excludeRandomEncounters === true && z.reason !== 'first-home-route'),
@@ -91,8 +103,8 @@ function build() {
     };
     const townDir = path.join(root, 'assets/maps/r01_fc');
     const town = read(path.join(townDir, 'r01_town.logic.json'));
-    town.vehicleFootprint = 2;
-    town.objects.find(o => o.id === 'facility.r01.father').text = '父亲：平安回来就好。坐下让我看看你的伤。';
+    town.vehicleFootprint = 1;
+    const rustRooms = read(path.join(townDir, 'r01_town.rooms.json'));
     const townView = read(path.join(townDir, 'r01_town.view.json'));
     const tileset = read(path.join(dir, 'overworld_fc.tsj'));
     const interiors = interiorFiles.map(file => readInterior(file, world.contentVersion));
@@ -103,13 +115,40 @@ function build() {
     town.spawns.south_gate = town.spawns.gate_safe = { x:20, y:26, facing:'north' };
     world.portals.push({ id: 'portal.r01.revisit_factory', x: 30, y: 32, trigger:{ x:30, y:32, width:3, height:1 }, targetMapId: 'r01_factory',
         targetSpawnId: 'from_surface', returnSpawnId: 'from_factory', requiresFlag: 'R01_SURFACE' });
-    const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, town, townView);
+    const facilityTemplates = rustRooms.flatMap(room => room.objects);
+    const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, {...town,objects:facilityTemplates}, townView);
+    const townRooms = addTownRooms({r01_town:town,...field.maps},{r01_town:rustRooms,...field.rooms},
+        read(path.join(townDir, 'wasteland_r01_field.tsj')));
     assembleOutposts(manifest, layers);
-    const maps = { r01_world: world, r01_town: town, ...field.maps,
+    const maps = { r01_world: world, r01_town: town, ...field.maps,...townRooms.maps,
         ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) };
-    for (const map of Object.values(maps)) for (const portal of map.portals) portal.animate = true;
-    return { version: 'r01.chapter.1', maps,
-        views: { ...field.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
+    for (const map of Object.values(maps)) {
+        map.contentVersion = world.contentVersion;
+        for (const portal of map.portals) portal.animate = true;
+        for (const object of map.objects) {
+            const resident = object.resident;
+            if (resident && (!Number.isInteger(resident.x) || !Number.isInteger(resident.y) ||
+                resident.x < 0 || resident.y < 0 || resident.x >= map.width || resident.y >= map.height)) {
+                throw Error(`Invalid resident position for ${map.id} / ${object.id}`);
+            }
+            const anchor = object.labelAnchor, left = map.originX ?? 0, top = map.originY ?? 0;
+            if (anchor !== undefined && (!Number.isFinite(anchor?.x) || !Number.isFinite(anchor?.y) ||
+                anchor.x < left || anchor.y < top || anchor.x >= left + map.width || anchor.y >= top + map.height)) {
+                throw Error(`Invalid caption anchor for ${map.id} / ${object.id}`);
+            }
+        }
+        for (const {contentVersion, layouts} of previousTowns) {
+            const previous = layouts[map.id];
+            if (!previous) continue;
+            if (map.width !== previous.width || map.height !== previous.height) throw Error(`Previous town bounds do not match ${map.id}`);
+            map.previousLayouts ||= {};
+            map.previousLayouts[contentVersion] = {
+                walk: Array.from(previous.walk, Number), drive: Array.from(previous.drive, Number), portals: previous.portals,
+            };
+        }
+    }
+    return { version: 'r01.chapter.3', maps,
+        views: { ...field.views, ...townRooms.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
             r01_world: { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers },
             r01_town: { width: town.width, height: town.height, originX: 0, originY: 0,
                 atlas: 'town', firstGid: 1, layers: townView.layers } },
@@ -124,12 +163,27 @@ function publishFile(file, source) {
     try { fs.writeFileSync(temp,bytes); fs.renameSync(temp,file); }
     finally { fs.rmSync(temp,{force:true}); }
 }
+function resizeAtlasMeta(output, bytes) {
+    const file = output + '.meta', meta = read(file);
+    const frame = Object.values(meta.subMetas).find(sub => sub.importer === 'sprite-frame').userData;
+    if (bytes.toString('ascii', 12, 16) !== 'IHDR' || frame.trimType !== 'none') throw Error(`Expected an untrimmed atlas: ${output}`);
+    const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20);
+    if (width === frame.width && height === frame.height && width === frame.rawWidth && height === frame.rawHeight) return;
+    const x = width / 2, y = height / 2;
+    Object.assign(frame, {width, height, rawWidth: width, rawHeight: height});
+    Object.assign(frame.vertices, {
+        rawPosition: [-x, -y, 0, x, -y, 0, -x, y, 0, x, y, 0],
+        uv: [0, height, width, height, 0, 0, width, 0], minPos: [-x, -y, 0], maxPos: [x, y, 0],
+    });
+    publishFile(file, JSON.stringify(meta, null, 2) + '\n');
+}
 function publish() {
     const output = path.join(root, 'assets/resources/gameplay/v1'); fs.mkdirSync(output, { recursive: true });
     const worldAtlas = path.join(root, 'assets/maps/world_r01_streamed/overworld_fc.png');
     if (crypto.createHash('sha256').update(fs.readFileSync(worldAtlas)).digest('hex') !== outpostTiles.baseSha256)
         throw new Error('World atlas changed. Run python tools/world/build_chapter_outposts.py from the project root.');
     const content = build();
+    publishChapterTables(content.maps, publishFile);
     publishFile(path.join(output, 'region01.json'), JSON.stringify(content));
     const files = {
         'world-atlas.png': outpostAtlas,
@@ -137,9 +191,9 @@ function publish() {
         'interior-atlas.png': 'client/assets/maps/r01_interiors/interior_field.png',
         'hero-atlas.png': 'art/characters/hero_r01/animation_v02/hero-r01-atlas.png',
         'hero-animations.json': 'art/characters/hero_r01/animation_v02/hero-r01.animations.json',
-        'tank-map-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-original-map-atlas.png',
-        'tank-battle-atlas.png': 'art/region01_design/animations/tank_fc_original/tank-fc-layered-battle-atlas.png',
-        'tank-animations.json': 'art/region01_design/animations/tank_fc_original/tank-fc-layered.animations.json',
+        'tank-map-atlas.png': 'art/region01_design/animations/tank_guitu_hd_v03/runtime-map-atlas.png',
+        'tank-battle-atlas.png': 'art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png',
+        'tank-animations.json': 'art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json',
         'monsters-atlas.png': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png',
         'monsters-animations.json': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json',
         'battle-backgrounds.png': 'art/battle_r01_v01/battle-backgrounds.png',
@@ -151,7 +205,12 @@ function publish() {
     };
     for (const name of ['shot', 'enemy', 'impact', 'guard', 'heal', 'escape', 'victory', 'defeat'])
         files[`battle-${name}.wav`] = `art/battle_r01_v01/battle-${name}.wav`;
-    for (const [dest, src] of Object.entries(files)) publishFile(path.join(output, dest), fs.readFileSync(path.join(project, src)));
+    for (const [dest, src] of Object.entries(files)) {
+        const file = path.join(output, dest), bytes = fs.readFileSync(path.join(project, src));
+        if (['world-atlas.png', 'town-atlas.png', 'interior-atlas.png', 'tank-map-atlas.png', 'tank-battle-atlas.png'].includes(dest))
+            resizeAtlasMeta(file, bytes);
+        publishFile(file, bytes);
+    }
     publishFile(path.join(output, 'source-manifest.json'), JSON.stringify({ version: content.version,
         world: content.maps.r01_world.contentVersion, chunks: 90, atlases: { world: 'World_R01.chapter-outposts-atlas', town: 'wasteland_r01_field', interior: 'interior_field' },
         interiors: interiorFiles.map(file => {
@@ -162,5 +221,8 @@ function publish() {
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));
     console.log(`Chapter one: ${Object.keys(content.maps).length} maps, 90 overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);
 }
-if (require.main === module) publish();
+if (require.main === module) {
+    if (process.argv.includes('--chapter-only')) publishChapterTables(build().maps, publishFile, process.argv.includes('--check'));
+    else publish();
+}
 module.exports = { build, publish };

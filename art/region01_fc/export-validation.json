@@ -6,7 +6,7 @@
     "All tile PNGs use only the 16-color art palette plus transparent alpha",
     "Alpha values are binary 0/255, without soft edges",
     "Every packed atlas pixel matches its individual runtime tile",
-    "Town logic, view and events equal exports computed from current TMJ and TSJ",
+    "Town logic, view and events equal exports computed from current TMJ and active town TSJ",
     "Town view manifest references the FC atlas directory"
   ]
 }

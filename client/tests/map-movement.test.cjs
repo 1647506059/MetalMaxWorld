@@ -2,6 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {loadPresentation}=require('./helpers/presentation-loader.cjs');
 const {MapMotion,mapCamera}=loadPresentation('presentation/shared/MapMovement.ts');
+const {FC_MAP_CELL_PIXELS,mapUnitRect}=loadPresentation('presentation/shared/MapScale.ts');
 const point=(x,y=0,mapId='world')=>({x,y,mapId});
 
 test('committed grid steps render continuously at 280ms per tile without stop/start easing',()=>{
@@ -39,4 +40,20 @@ test('camera scrolls with intermediate positions, stays in map bounds and aligns
     assert.deepEqual(mapCamera(point(100,100),view,32,18),{x:68,y:82});
     const result=mapCamera(point(16.1234,9.4567),view,32,18);
     assert.ok(Number.isInteger(result.x*32)&&Number.isInteger(result.y*32));
+});
+
+test('horizontal camera travel keeps the tank fixed onscreen across source-pixel boundaries',()=>{
+    const view={originX:-10,originY:-5,width:100,height:80};
+    for (const [width,pixels] of [[960,FC_MAP_CELL_PIXELS],[483,FC_MAP_CELL_PIXELS],[960,32]]) {
+        const anchors=new Set();
+        const cameraPositions=[];
+        for (let i=0;i<120;i++) {
+            const tank=point(40+i*0.073,12);
+            const camera=mapCamera(tank,view,width/32,18,pixels);
+            anchors.add(mapUnitRect(tank.x,tank.y,camera.x,camera.y,0,pixels).x);
+            cameraPositions.push(camera.x);
+        }
+        assert.equal(anchors.size,1);
+        assert.ok(cameraPositions.at(-1)>cameraPositions[0]);
+    }
 });

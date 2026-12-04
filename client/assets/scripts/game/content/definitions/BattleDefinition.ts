@@ -1,11 +1,11 @@
+import { chapterNpcsData } from '../registries/chapter-npcs.generated';
+
 /** First playable tuning, separate from presentation and original-game statistics. */
-export const firstTankDefense = 14;
-export const firstWeaponPower = { main: 60, secondary: 16, special: 40, personal: 16 };
 export const earlySmallEnemies = ['ant', 'bug', 'snail', 'cannon'];
 export const H07_EVENT = 'event.r01.h07';
-export const RIVETJAW_OBJECT = 'visible.r01.scrap_guard';
-export const RIVETJAW_BOUNTY = 'bounty.r01.rivetjaw';
-export const RIVETJAW_PAYOUT = 300;
+export const RIVETJAW_OBJECT = chapterNpcsData.bounty.objectId;
+export const RIVETJAW_BOUNTY = chapterNpcsData.bounty.id;
+export const RIVETJAW_PAYOUT = chapterNpcsData.bounty.payout;
 export interface EnemyDefinition {
     id: string; name: string; hp: number; attack: number; defense: number; speed: number;
     gold: number; experience: number; spriteId: string;

@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "art": "Guitu HD v03",
+    "mapAnimationMode": "source-frames",
+    "mapGroundedFrames": true,
+    "battleContact": {
+      "x": 139,
+      "y": 167,
+      "w": 105,
+      "nativeWidth": 320,
+      "nativeHeight": 180
+    },
+    "battleAssembly": {
+      "viewport": {
+        "x": 700,
+        "y": 159,
+        "w": 192,
+        "h": 108
+      },
+      "chassis": {
+        "x": 122,
+        "y": 27,
+        "w": 134,
+        "h": 140,
+        "frame": {
+          "x": 2,
+          "y": 2,
+          "w": 134,
+          "h": 140
+        }
+      },
+      "drawOrder": [
+        "special",
+        "main",
+        "secondary"
+      ],
+      "parts": {
+        "item.first_main_gun": {
+          "x": 93,
+          "y": 80,
+          "w": 75,
+          "h": 19,
+          "frame": {
+            "x": 138,
+            "y": 2,
+            "w": 75,
+            "h": 19
+          },
+          "muzzle": {
+            "x": 95,
+            "y": 89
+          }
+        },
+        "item.r01.long_cannon": {
+          "x": 46,
+          "y": 79,
+          "w": 123,
+          "h": 20,
+          "frame": {
+            "x": 215,
+            "y": 2,
+            "w": 123,
+            "h": 20
+          },
+          "muzzle": {
+            "x": 49,
+            "y": 89
+          }
+        },
+        "item.r01.20mm": {
+          "x": 179,
+          "y": 60,
+          "w": 46,
+          "h": 18,
+          "frame": {
+            "x": 340,
+            "y": 2,
+            "w": 52,
+            "h": 20
+          },
+          "muzzle": {
+            "x": 181,
+            "y": 67
+          }
+        }
+      },
+      "impact": {
+        "x": 135,
+        "y": 139
+      }
+    },
+    "sourcePoses": {
+      "battle.left.fire.0": {
+        "translation": [
+          0,
+          0
+        ]
+      },
+      "battle.left.fire.1": {
+        "translation": [
+          6,
+          0
+        ]
+      },
+      "battle.left.fire.2": {
+        "translation": [
+          3,
+          0
+        ]
+      },
+      "battle.left.fire.3": {
+        "translation": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "frames": {
+    "down.drive.0": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "down.drive.1": {
+      "frame": {
+        "x": 70,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "left.drive.0": {
+      "frame": {
+        "x": 138,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "left.drive.1": {
+      "frame": {
+        "x": 206,
+        "y": 2,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "right.drive.0": {
+      "frame": {
+        "x": 2,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "right.drive.1": {
+      "frame": {
+        "x": 70,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "up.drive.0": {
+      "frame": {
+        "x": 138,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "up.drive.1": {
+      "frame": {
+        "x": 206,
+        "y": 70,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "battle.left.fire.0": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 134,
+        "h": 140
+      }
+    },
+    "battle.left.fire.1": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 134,
+        "h": 140
+      }
+    },
+    "battle.left.fire.2": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 134,
+        "h": 140
+      }
+    },
+    "battle.left.fire.3": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 134,
+        "h": 140
+      }
+    }
+  },
+  "animations": {
+    "down.drive": {
+      "frames": [
+        "down.drive.0",
+        "down.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "down.idle": {
+      "frames": [
+        "down.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "left.drive": {
+      "frames": [
+        "left.drive.0",
+        "left.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "left.idle": {
+      "frames": [
+        "left.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "right.drive": {
+      "frames": [
+        "right.drive.0",
+        "right.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "right.idle": {
+      "frames": [
+        "right.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "up.drive": {
+      "frames": [
+        "up.drive.0",
+        "up.drive.1"
+      ],
+      "durationsMs": [
+        100,
+        100
+      ],
+      "loop": true
+    },
+    "up.idle": {
+      "frames": [
+        "up.drive.0"
+      ],
+      "durationsMs": [
+        200
+      ],
+      "loop": true
+    },
+    "battle.left.idle": {
+      "frames": [
+        "battle.left.fire.0"
+      ],
+      "durationsMs": [
+        440
+      ],
+      "loop": true
+    },
+    "battle.left.fire": {
+      "frames": [
+        "battle.left.fire.0",
+        "battle.left.fire.1",
+        "battle.left.fire.2",
+        "battle.left.fire.3"
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        140
+      ],
+      "loop": false
+    }
+  }
+}

@@ -1,0 +1,4 @@
+﻿npcId	id	label	lineId	alternateLineId	requiresFlag
+npc.r01.world.shazhou	eastern_goods	打听东部装备	shazhou.eastern-goods.before-home	shazhou.eastern-goods.after-home	R01_HOME
+npc.r01.world.laoshuan	vehicle	问问战车整备	laoshuan.vehicle		
+npc.r01.world.ahe	route	打听道路与营地	ahe.route		

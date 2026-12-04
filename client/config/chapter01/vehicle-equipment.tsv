@@ -1,0 +1,11 @@
+id	name	slot	kg	attack	defense	capacity	ammo	ammoCapacity	baseArmorSp	spWeightKg	upgradeWeightKg	upgradeArmorSp	upgradeDefense	sell
+part.first_chassis	轻型底盘	chassis	1850		14				100	10	50	15	2
+part.first_engine	旧式发动机	engine	200			3650								50
+part.r01.cargo_engine	增载发动机	engine	260			4200								90
+part.first_control	基础C装置	control	50		0									30
+part.r02.aux_control	巡航C装置Ⅰ	control	65		3									700
+item.first_main_gun	45炮	mainGun	350	60			main	32						50
+item.r01.long_cannon	长管主炮	mainGun	520	74			main	12						110
+item.r01.20mm	20mm机关炮	secondaryGun	100	34			none
+item.machine_gun	副炮	secondaryGun	0	16			none
+item.missile	S-E	special	0	40			special

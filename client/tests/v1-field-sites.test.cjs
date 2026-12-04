@@ -103,8 +103,14 @@ test('both outlying trading towns admit a tank, expose their services, and retur
         assert.equal(w.snapshot().map.mapId,mapId);assert.equal(vehiclePos(w).mapId,mapId);
         const town=maps[mapId];const parked=vehiclePos(w);
         commands(w,{type:'ChangeTravelMode',mode:'walk'});
-        for(const o of town.objects){
-            travel(w,reach(o));assert.ok(commands(w,{type:'Interact',objectId:o.id}).events.length,o.label);
+        for(const door of town.portals.filter(p => maps[p.targetMapId].parentTownId === town.id)){
+            travel(w,p=>portalAt(town,p)===door);commit(w);
+            const room = maps[door.targetMapId];
+            for (const o of room.objects) {
+                travel(w,reach(o));assert.ok(commands(w,{type:'Interact',objectId:o.id}).events.length,o.label);
+            }
+            travel(w,p=>!!portalAt(room,p));commit(w);
+            assert.equal(w.snapshot().map.mapId,town.id);
         }
         const exit=town.portals[0];
         travel(w,p=>p.x===exit.x&&p.y===exit.y);commit(w);
@@ -211,15 +217,16 @@ test('all 38 field sites have a reachable pedestrian interaction edge without cr
 
 test('each surface speaker has an individual playable bounty clue after the player returns home', () => {
     const snapshot = fieldCheckpoint(anchor, 'walk').snapshot();
-    const speakers = [field, maps.r01_town, maps.r01_pine, maps.r01_dune].flatMap(map =>
+    const speakers = [field, ...Object.values(maps).filter(map => map.parentTownId)].flatMap(map =>
         map.objects.filter(o => map !== field || ['rest', 'camp-talk'].includes(o.fieldAction) || o.id === 'story.r01.townsperson')
             .map(o => ({ mapId: map.id, id: o.id })));
     const clues = new Set();
     for (const { mapId, id } of speakers) {
         const home = { ...snapshot, map: { ...snapshot.map, mapId } };
         const before = { ...home, flags: { ...home.flags, R01_HOME: false } };
-        assert.ok(!conversationTopics(id, before).some(topic => topic.label === '打听铆牙'), id);
-        const [clue] = conversationTopics(id, home);
+        const parentTown = maps[mapId].parentTownId;
+        assert.ok(!conversationTopics(id, before, parentTown).some(topic => topic.label === '打听铆牙'), id);
+        const [clue] = conversationTopics(id, home, parentTown);
         assert.equal(clue?.label, '打听铆牙', id);
         assert.match(clue.text, /.+：.+/);
         clues.add(clue.text.split('：')[1]);
@@ -231,7 +238,8 @@ test('each surface speaker has an individual playable bounty clue after the play
 
 test('the guild notice follows the drivable scrap route and the clue advances from searching to reward to aftermath', () => {
     const town = maps.r01_town;
-    const guild = town.objects.find(o => o.id === 'facility.r01.guild');
+    const office = maps.r01_town_room_guild;
+    const guild = office.objects.find(o => o.id === 'facility.r01.guild');
     const scrapyard = field.objects.find(o => o.id === 'landmark.r01.scrapyard');
     const jaw = field.objects.find(o => o.id === RIVETJAW_OBJECT);
     const exit = town.portals[0];
@@ -245,11 +253,19 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     let w = GameWorld.restore(maps, start);
     travel(w, p => portalAt(field, p) === entrance);
     commit(w);
+    const parked = vehiclePos(w);
+    commands(w,{type:'ChangeTravelMode',mode:'walk'});
+    travel(w,p=>portalAt(town,p)?.targetMapId===office.id);
+    commit(w);
     travel(w, reach(guild));
     assert.match(interact(w, guild), /通缉「铆牙」.*300G.*向西.*向北.*向东.*东北/);
     assert.equal(w.snapshot().flags.R01_BOUNTY_NOTICE, true);
     assert.match(chapterObjective(w.snapshot()), /回收场支路寻找铆牙/);
     assert.match(journeyRecord(w.snapshot()), /围栏缺口/);
+    travel(w,p=>!!portalAt(office,p));
+    commit(w);
+    travel(w,p=>p.x===parked.x && p.y===parked.y);
+    commands(w,{type:'ChangeTravelMode',mode:'drive'});
     travel(w, p => portalAt(town, p) === exit);
     commit(w);
     assert.deepEqual(pos(w), { ...field.spawns.from_town, mapId: field.id });
@@ -272,11 +288,14 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     assert.match(journeyRecord(legacy), /已击败.*猎人公会领赏/);
     travel(w, p => portalAt(field, p) === entrance);
     commit(w);
+    commands(w,{type:'ChangeTravelMode',mode:'walk'});
+    travel(w,p=>portalAt(town,p)?.targetMapId===office.id);
+    commit(w);
     travel(w, reach(guild));
     const before = state(w, 'inventory').money;
     assert.match(interact(w, guild), /支付赏金 300G/);
     assert.match(interact(w, guild), /已经结清/);
     assert.equal(state(w, 'inventory').money, before + RIVETJAW_PAYOUT);
     assert.equal(w.snapshot().rewards[RIVETJAW_BOUNTY], 'claimed');
-    assert.equal(conversationTopics(guild.id, w.snapshot())[0].label, '问回收场近况');
+    assert.equal(conversationTopics(guild.id, w.snapshot(), town.id)[0].label, '问回收场近况');
 });

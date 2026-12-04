@@ -1,0 +1,13 @@
+mapId	objectId	imageKey
+r01_lab	chapter.r01.record	object-sample-terminal
+r01_lab	chapter.r01.toolbag	object-family-toolbag
+r01_lab	chapter.r01.hazard	object-device
+r01_lab	chapter.r01.collapse	object-device
+r01_lab	chapter.r01.power	object-device
+r01_lab	chapter.r01.tank_terminal	object-vehicle-terminal
+r01_lab	chapter.r01.transfer_sign	object-survey
+r01_factory	chapter.r01.back_sign	object-survey
+r01_factory	chapter.r01.factory_switch	object-device
+r01_factory	chapter.r01.notebook	object-document
+r01_factory	chapter.r01.cabinet	object-supplies
+r01_factory	chapter.r01.surface_sign	object-survey

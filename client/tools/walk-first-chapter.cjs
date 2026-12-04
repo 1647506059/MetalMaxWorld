@@ -7,6 +7,7 @@ module.exports = async function walkFirstChapter(host) {
     const at = (a, b) => a.x === b.x && a.y === b.y;
     const within = (p, object, margin) => p.x >= object.x - margin && p.x < object.x + object.width + margin &&
         p.y >= object.y - margin && p.y < object.y + object.height + margin;
+    const portalContains = (portal, point) => at(portal, point) || (portal.trigger && within(point, portal.trigger, 0));
 
     async function travel(goal, options = {}) {
         const before = map(), path = findRoute(before, hero().position, goal, hero().driver.mode);
@@ -25,8 +26,21 @@ module.exports = async function walkFirstChapter(host) {
         return object;
     };
     async function investigate(id) {
+        if (!map().objects.some(object => object.id === id) && id.startsWith('facility.')) {
+            const townId = map().parentTownId || map().id;
+            const room = Object.values(maps).find(candidate => candidate.parentTownId === townId &&
+                candidate.objects.some(object => object.id === id));
+            assert(room, 'Missing indoor facility: ' + id);
+            await leaveRoom();
+            const door = map().portals.find(portal => portal.targetMapId === room.id);
+            assert(door, 'Missing town entrance to ' + room.id);
+            const mode = door.requiresMode || (id === 'facility.r01.vehicle' ? 'drive' : 'walk');
+            if (mode === 'drive') await board();
+            else await dismount();
+            await through(room.id);
+        }
         const object = objectById(id);
-        await travel(p => within(p, object, 1));
+        await travel(p => within(p, object, 1) && !map().portals.some(portal => portalContains(portal, p)));
         await send({ type: 'Interact', objectId: id });
     }
     async function stepOn(id, flag) {
@@ -37,25 +51,28 @@ module.exports = async function walkFirstChapter(host) {
     async function through(target) {
         const portal = map().portals.find(p => p.targetMapId === target);
         assert(portal, 'Missing portal to ' + target);
-        await travel(p => at(p, portal));
+        await travel(p => portalContains(portal, p));
         await stable();
         assert(map().id === target, 'Portal did not enter ' + target);
     }
+    async function leaveRoom() {
+        if (map().parentTownId) await through(map().parentTownId);
+    }
     async function board() {
+        if (hero().driver.mode === 'drive') return;
         const parked = tank().position;
         assert(parked.mapId === map().id, 'Parked tank is on another map');
         await travel(p => at(p, parked));
         await send({ type: 'ChangeTravelMode', mode: 'drive' });
     }
-    const dismount = () => send({ type: 'ChangeTravelMode', mode: 'walk' });
+    const dismount = () => hero().driver.mode === 'drive' && send({ type: 'ChangeTravelMode', mode: 'walk' });
 
     assert(map().id === 'r01_lab' && hero().driver.mode === 'walk' && !snapshot().flags.R01_FIRST_TANK, 'Expected an on-foot laboratory opening');
     await checkpoint('laboratory-awakening');
     await investigate('chapter.r01.record');
     await investigate('chapter.r01.toolbag'); has('R01_TOOLBAG');
     await stepOn('chapter.r01.accident', 'R01_ALARM');
-    await investigate('chapter.r01.bulkhead'); has('R01_BULKHEAD');
-    // Take the south side of the damaged corridor to avoid the collapsed floor.
+    await investigate('chapter.r01.hazard'); has('R01_BULKHEAD');
     await travel(p => p.x === 25 && p.y === 7);
     await stepOn('chapter.r01.collapse', 'R01_FALL');
     await investigate('chapter.r01.power');
@@ -85,7 +102,7 @@ module.exports = async function walkFirstChapter(host) {
     const armorBefore = tank().vehicle.sp, goldBefore = bag().money;
     await send({ type: 'Shop', objectId: 'facility.r01.vehicle', offerId: 'armor' });
     assert(tank().vehicle.sp > armorBefore && goldBefore - bag().money === tank().vehicle.sp - armorBefore, 'Paid armor supply mismatch');
-    await board(); await through('r01_world');
+    await leaveRoom(); await board(); await through('r01_world');
     if (survey) {
         const parked = tank().position; await dismount();
         // Leave enough room between the two symbols on the full-region survey.
@@ -108,4 +125,5 @@ module.exports = async function walkFirstChapter(host) {
     await investigate('facility.r01.guild'); assert(bag().money === after, 'Guild paid twice');
     await checkpoint('bounty-claimed');
     if (host.provision) await host.provision({investigate, travel});
+    await leaveRoom(); await dismount();
 };

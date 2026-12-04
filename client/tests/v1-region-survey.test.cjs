@@ -31,6 +31,25 @@ test('the survey takes its road, river, woodland and ridge colors from the autho
     });
     assert.ok(bitmap.includes(player.color) && bitmap.includes(vehicle.color),'the player and boarded vehicle are legible at their shared point');
 });
+test('opening the laboratory isolation gate reveals the lift on the survey before the upstairs maintenance hall',()=>{
+    const snap=new GameWorld(maps).snapshot(), lab=maps.r01_lab, view=views[lab.id];
+    const lift=lab.spawns.lift_lower_cabin, upstairs=lab.spawns.lift_upper_cabin;
+    const cable=lab.objects.find(object=>object.id==='chapter.r01.hazard');
+    const terrainAt=(survey,point)=>survey.terrain.some(group=>group.rects.some(r=>inside(r,point.x,point.y)));
+    const hasLift=survey=>survey.markers.some(mark=>mark.id==='chapter.r01.collapse');
+    const closed=buildRegionSurvey(lab,snap,view);
+    assert.equal(terrainAt(closed,cable),true);
+    assert.equal(terrainAt(closed,lift),false);
+    assert.equal(hasLift(closed),false);
+
+    const flags={...snap.flags,R01_TOOLBAG:true,R01_ALARM:true,R01_BULKHEAD:true};
+    const gateOpen=buildRegionSurvey(lab,{...snap,flags},view);
+    assert.equal(terrainAt(gateOpen,lift),true);
+    assert.equal(hasLift(gateOpen),true);
+    assert.equal(terrainAt(gateOpen,upstairs),false);
+    const arrived=buildRegionSurvey(lab,{...snap,flags:{...flags,R01_FALL:true}},view);
+    assert.equal(terrainAt(arrived,upstairs),true);
+});
 test('unrevealed rooms, vehicle and destinations remain concealed, and local town exits show their actual trigger point',()=>{
     const snap=new GameWorld(maps).snapshot(), lab=maps.r01_lab;
     const closed=buildRegionSurvey(lab,snap,views[lab.id]);
@@ -42,10 +61,10 @@ test('unrevealed rooms, vehicle and destinations remain concealed, and local tow
     assert.ok(opened.markers.some(m=>m.name==='备用供电'));
     const factory=maps.r01_factory;
     const deck=buildRegionSurvey(factory,{...snap,flags:{...snap.flags,R01_FACTORY_OPEN:true}},views[factory.id]);
-    for (const [map,s,x,y] of [[lab,opened,35,18],[factory,deck,16,8]]) {
+    for (const [map,s,x,y] of [[lab,opened,23,12],[factory,deck,16,8]]) {
         assert.equal(map.drive[y*map.width+x],1);
         const color=s.terrain.find(g=>g.rects.some(r=>inside(r,x,y)))?.color;
-        assert.equal(color,s.key.find(k=>k.name==='步行区').color,'a single tile at a wall cannot support a 2×2 tank');
+        assert.equal(color,s.key.find(k=>k.name==='车行区').color,'a shared floor tile remains drivable beside a wall');
     }
     for(const id of ['r01_town','r01_pine','r01_dune']) {
         const map=maps[id], s=buildRegionSurvey(map,snap,views[id]);

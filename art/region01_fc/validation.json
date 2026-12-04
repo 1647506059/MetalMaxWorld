@@ -5,8 +5,8 @@
     "Current town TMJ and TSJ: layers, GIDs, stable IDs and bounds valid",
     "Town spawns and exit accessible with a 2x2 vehicle",
     "Town portals reference current streamed-world spawns; world entry references town spawns",
-    "All five town facilities reachable on foot from the south gate",
-    "411 tile sprites: all four 1px extruded borders validated"
+    "Seven indoor plans have reachable entrances, return routes and service anchors",
+    "873 tile sprites: all four 1px extruded borders validated"
   ],
   "runtimePreview": "not performed in Cocos/PinK"
 }

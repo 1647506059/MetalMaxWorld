@@ -1,5 +1,6 @@
 import type { Bounds, MapDefinition, Point } from '../../content/definitions/MapDefinition';
 import { MAP_TILE_SIZE as TILE } from './MapScale';
+import { factoryLandingRise } from './FactoryFieldArt';
 
 type Flags = Readonly<Record<string, boolean>>;
 export interface FactoryPowerMark extends Bounds { color: string; opacity: number }
@@ -44,20 +45,62 @@ function breaker(marks: FactoryPowerMark[], point: Point, closed: boolean): void
     pen(closed ? 10 : 14,16,4,2,'#f6d18a');
 }
 
-function laboratoryPower(map: MapDefinition, flags: Flags, stage: number, scan: boolean, alarm: boolean): FactoryPowerMark[] {
-    const marks: FactoryPowerMark[] = [];
-    if (flags.R01_ALARM) {
-        const lever = map.objects.find(object => object.id === 'chapter.r01.bulkhead');
-        if (lever) for (const offset of [-1,3]) {
-            const pen = penAt(marks,{x:lever.x+offset,y:lever.y-1});
-            pen(-2,-14,14,12,ink);
-            pen(0,-12,10,8,alarm ? '#f28062' : '#763e36');
-            if (alarm) {
-                pen(2,-12,6,2,'#ffbc85');
-                pen(-6,-2,22,14,'#df6e4f',.16);
-            }
-        }
+function repairCable(marks: FactoryPowerMark[], point: Point, repaired: boolean, sparkPhase: number): void {
+    const pen = penAt(marks, point);
+    pen(3, 2, 10, 7, '#303739');
+    pen(5, 3, 6, 2, '#8d9290');
+    pen(6, 8, 5, 8, '#272a28');
+    pen(8, 13, 8, 5, '#272a28');
+    pen(13, 16, 5, 5, '#272a28');
+    pen(8, 9, 2, 7, '#b89666');
+    pen(10, 15, 5, 2, '#d7ab6d');
+    pen(15, 17, 3, 2, '#efe2ab');
+    pen(21, 23, 5, 6, '#272a28');
+    pen(23, 27, 8, 4, '#272a28');
+    pen(22, 24, 3, 2, '#d7ab6d');
+    pen(25, 28, 5, 2, '#b89666');
+    if (repaired) {
+        pen(16, 17, 10, 10, '#293638');
+        pen(18, 19, 6, 6, '#588577');
+        pen(19, 20, 4, 2, '#abd799');
+    } else if (sparkPhase === 0 || sparkPhase === 3) {
+        const shift = sparkPhase === 0 ? 0 : 2;
+        pen(10, 13, 20, 18, '#89dbff', .20);
+        pen(17, 16+shift, 5, 2, '#a6eaff');
+        pen(20, 18+shift, 2, 4, '#f4feff');
+        pen(20, 21+shift, 6, 2, '#aedbfa');
+        pen(25, 13+shift, 2, 2, '#d0f4ff');
+        pen(12, 25-shift, 3, 2, '#d0f4ff');
     }
+}
+
+function isolationGate(marks: FactoryPowerMark[], gate: Bounds, stage: number): void {
+    const pen = penAt(marks, gate);
+    const length = gate.height * TILE;
+    const edge = Math.round((gate.width * TILE - 16) / 2);
+    const open = stage === stages;
+    const remaining = Math.ceil((length - 8) * (stages - stage) / stages);
+    pen(edge-2, 0, 20, 5, '#293437');
+    pen(edge-1, 1, 18, 2, '#93988a');
+    pen(edge-2, length-4, 20, 4, '#293437');
+    pen(edge, length-4, 16, 2, '#717d73');
+    if (remaining > 0) {
+        pen(edge, 4, 16, remaining, '#485052');
+        pen(edge+2, 4, 4, remaining, '#829087');
+        for (let dy = 5; dy < remaining; dy += 8) {
+            pen(edge+2, 4+dy, 12, 1, '#2c3738');
+        }
+        pen(edge, 4+remaining-2, 16, 2, '#dfac61');
+    }
+    pen(edge+6, 1, 4, 3, open ? green : stage ? amber : red);
+}
+
+function laboratoryPower(map: MapDefinition, flags: Flags, stage: number, scan: boolean, doorStage: number, sparks: number): FactoryPowerMark[] {
+    const marks: FactoryPowerMark[] = [];
+    const gate = map.gates?.find(entry => entry.requiresFlag === 'R01_BULKHEAD');
+    if (gate) isolationGate(marks, gate, doorStage);
+    const cable = map.objects.find(object => object.id === 'chapter.r01.hazard');
+    if (cable) repairCable(marks, cable, !!flags.R01_BULKHEAD, sparks);
     if (!flags.R01_FALL) return marks;
     const room = map.concealedAreas?.find(area => area.requiresFlag === 'R01_FALL');
     if (room && stage < stages) {
@@ -88,13 +131,11 @@ function laboratoryPower(map: MapDefinition, flags: Flags, stage: number, scan: 
     }
     if (flags.R01_FIRST_TANK) {
         const transfer = map.portals.find(portal => portal.id === 'portal.r01.lab_transfer');
-        if (transfer) for (let i = 3; i >= 0; i--) {
-            const pen = penAt(marks,{x:transfer.x-i,y:transfer.y});
-            pen(4,2,24,26,blue,.12);
-            for (let step = 0; step < 6; step++) {
-                pen(8+step*2,4+step*2,4,4,blue);
-                pen(8+step*2,22-step*2,4,4,blue);
-            }
+        if (transfer) {
+            const pen = penAt(marks,transfer);
+            pen(4,2,24,26,blue,.15);
+            pen(2,2,4,4,blue);
+            pen(2,24,4,4,blue);
         }
     }
     return marks;
@@ -107,22 +148,21 @@ function assemblyPower(map: MapDefinition, open: boolean, stage: number): Factor
     const exit = map.portals.find(portal => portal.id === 'portal.r01.surface');
     if (!exit) return marks;
     const pen = penAt(marks,exit);
-    // The upper landing is visible once the shutter retracts into its housing.
-    const slatHeight = 10;
-    const top = -44;
+    // Stay inside the true two-cell opening, flush with the raised landing.
+    const slatHeight = 2*TILE/stages;
+    const top = -factoryLandingRise, edge = 2*TILE-12;
     const shutter = (stages-stage)*slatHeight;
     if (shutter > 0) {
-        pen(6,top,20,shutter,'#555346');
+        pen(edge,top,12,shutter,'#585858');
         for (let y = 0; y < shutter; y += slatHeight) {
-            pen(8,top+y,16,2,'#96907a');
-            pen(8,top+y+8,18,2,'#36362d');
+            pen(edge+2,top+y,10,2,'#a1a1a1');
+            pen(edge+2,top+y+slatHeight-2,10,2,'#000000');
         }
-        pen(6,top+shutter-4,20,4,'#77705a');
-        pen(6,top,2,shutter,ink);
+        pen(edge,top,2,shutter,'#000000');
     }
-    pen(4,top-8,22,8,ink);
-    pen(6,top-8,20,2,'#8f8267');
-    pen(10,top-4,4,2,stage === stages ? green : open ? amber : red);
+    pen(edge,top-6,12,6,'#000000');
+    pen(edge+2,top-6,8,2,'#a1a1a1');
+    pen(edge+4,top-2,4,2,stage === stages ? green : open ? amber : red);
     return marks;
 }
 
@@ -132,34 +172,38 @@ export class FactoryFieldPower {
     private flags: Flags = {};
     private powerOnAt = -Infinity;
     private gateOpenAt = -Infinity;
+    private isolationOpenedAt = -Infinity;
     private stamp = '';
     private marks: readonly FactoryPowerMark[] = empty;
 
     observe(map: MapDefinition, flags: Flags, now: number): void {
         if (map !== this.map) {
             this.map = map;
-            this.powerOnAt = this.gateOpenAt = -Infinity;
+            this.powerOnAt = this.gateOpenAt = this.isolationOpenedAt = -Infinity;
             this.stamp = '';
         } else {
             if (!this.flags.R01_POWER && flags.R01_POWER) this.powerOnAt = now;
             if (!this.flags.R01_FACTORY_OPEN && flags.R01_FACTORY_OPEN) this.gateOpenAt = now;
+            if (!this.flags.R01_BULKHEAD && flags.R01_BULKHEAD) this.isolationOpenedAt = now;
         }
         this.flags = flags;
     }
 
-    sample(now: number): readonly FactoryPowerMark[] {
-        const {map,flags} = this;
+    sample(now: number, showUpper = true): readonly FactoryPowerMark[] {
+        const {map} = this;
         if (map?.id === 'r01_lab') {
+            const flags = showUpper ? this.flags : { ...this.flags, R01_FALL: false };
             const stage = flags.R01_POWER ? Math.min(stages,Math.max(0,Math.floor((now-this.powerOnAt)/100))) : 0;
             const scan = stage >= 5 && !flags.R01_FIRST_TANK && Math.floor(now/550)%2 === 0;
-            const alarm = !!flags.R01_ALARM && !flags.R01_BULKHEAD && Math.floor(now/620)%2 === 0;
-            const next = `lab:${stage}:${scan}:${alarm}:${!!flags.R01_ALARM}:${!!flags.R01_FALL}:${!!flags.R01_FIRST_TANK}:${!!flags.R01_POWER}`;
+            const doorStage = flags.R01_BULKHEAD ? Math.min(stages, Math.max(0, Math.floor((now-this.isolationOpenedAt)/45))) : 0;
+            const sparks = flags.R01_BULKHEAD ? -1 : Math.floor(now/140)%6;
+            const next = `lab:${stage}:${scan}:${doorStage}:${sparks}:${!!flags.R01_BULKHEAD}:${!!flags.R01_FALL}:${!!flags.R01_FIRST_TANK}:${!!flags.R01_POWER}`;
             if (next !== this.stamp) {
                 this.stamp = next;
-                this.marks = laboratoryPower(map,flags,stage,scan,alarm);
+                this.marks = laboratoryPower(map,flags,stage,scan,doorStage,sparks);
             }
         } else if (map?.id === 'r01_factory') {
-            const open = !!flags.R01_FACTORY_OPEN;
+            const open = !!this.flags.R01_FACTORY_OPEN;
             const stage = open ? Math.min(stages,Math.max(0,Math.floor((now-this.gateOpenAt)/100))) : 0;
             const next = `factory:${stage}:${open}`;
             if (next !== this.stamp) {

@@ -1,29 +1,33 @@
 import type { MapDefinition, MapObject, TravelMode } from '../../content/definitions/MapDefinition';
+import { contains, movementBarrier, portalAt } from '../../content/definitions/MapDefinition';
 import { H07_EVENT } from '../../content/definitions/BattleDefinition';
-import type { Components, Position, Snapshot } from '../contracts/Contracts';
+import { chapterProgress } from '../../content/definitions/ChapterProgress';
+import type { Components, InteractionLine, LiftTravelData, Position, Snapshot } from '../contracts/Contracts';
 import { HERO } from '../contracts/Contracts';
-import { RIVETJAW_COLLECTION, rivetjawStatus } from '../ChapterDialogue';
+import { RIVETJAW_COLLECTION, chapterInteractionLines, chapterLine, chapterSpeech, inspectObject, rivetjawStatus } from '../ChapterDialogue';
 import type { ReadonlyData, World } from '../ecs/World';
 import { startBattle } from './BattleSystem';
 import type { Emit, GameState } from './BattleSystem';
 
 export const FIRST_BOSS = H07_EVENT;
+export const LAB_CABLE = 'chapter.r01.hazard';
+const LAB_LIFT = 'chapter.r01.collapse';
+const LAB_LIFT_RETURN = 'chapter.r01.lift_return';
 
 export function chapterObjective(snapshot: ReadonlyData<Snapshot>): string {
     const f = snapshot.flags;
     const driving = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)?.components.driver?.mode === 'drive';
     const bounty = rivetjawStatus(snapshot);
     if (bounty !== 'before-home') {
-        if (bounty === 'claimed') return '第一章已完成 · 自由探索锈河地区';
+        if (bounty === 'claimed') return chapterLine('bounty.objective.claimed');
         if (bounty === 'pending') return RIVETJAW_COLLECTION;
-        if (f.R01_BOUNTY_NOTICE) return '第一章已完成 · 沿镇北回收场支路寻找铆牙';
-        return '第一章已完成 · 到猎人公会打听铆牙';
+        return chapterLine(f.R01_BOUNTY_NOTICE ? 'bounty.objective.wanted' : 'bounty.objective.unseen');
     }
     if (f.R01_WAKE && !f.R01_SURFACE) {
         if (!f.R01_TOOLBAG) return '调查东面的工具包（E），取回补给';
-        if (!f.R01_ALARM) return '向东穿过维修门，走近隔离观察窗';
-        if (!f.R01_BULKHEAD) return '到观察廊东侧，放下维修隔离门（E）';
-        if (!f.R01_FALL) return '沿维护道向东，逃往旧升降台';
+        if (!f.R01_ALARM) return '向东走近隔离观察窗';
+        if (!f.R01_BULKHEAD) return '用工具包维修破裂电缆（E），恢复隔离门供电';
+        if (!f.R01_FALL) return '穿过隔离门，走进升降台前往上层维护库';
         if (!f.R01_POWER) return '调查库房北墙的备用供电开关（E）';
         if (!f.R01_FIRST_TANK) return '调查战车东南侧的车辆状态终端（E）';
         if (!f.R01_H07_BATTLE) {
@@ -34,33 +38,87 @@ export function chapterObjective(snapshot: ReadonlyData<Snapshot>): string {
         return '回到战车上，沿装配层东侧的地表坡道驶出';
     }
     if (!f.R01_FATHER_NEWS) return '沿工厂外的旧路向南，寻找回收工';
-    if (snapshot.map.mapId === 'r01_town') return '去镇西南的父亲修理铺，下车后交谈（E）';
+    if (snapshot.map.mapId === 'r01_town') return '从镇西南的门进入父亲修理铺';
+    if (snapshot.map.mapId === 'r01_town_room_father') return '在修理铺下车，与父亲交谈（E）';
     return '沿路向东，到锈河镇的父亲修理铺报平安';
 }
 
-function giveItems(ecs: World<Components>, source: string, items: string[]): void {
+function giveItems(ecs: World<Components>, source: string, items: readonly string[]): void {
     const entity = ecs.query('inventory')[0], inventory = ecs.get(entity, 'inventory');
     items.forEach((templateId, i) => inventory.items.push({ instanceId: source + '.' + i, templateId }));
     ecs.set(entity, 'inventory', inventory);
     ecs.flush();
 }
 
+export function recordCollectedPickup(state: Pick<GameState, 'flags' | 'mapChanges'>, mapId: string, object: MapObject): void {
+    if (!object.pickup || !object.flag || !state.flags[object.flag]) return;
+    const changes = state.mapChanges[mapId] ?? (state.mapChanges[mapId] = { resolvedIds: [] });
+    if (!changes.resolvedIds.includes(object.id)) changes.resolvedIds.push(object.id);
+}
+
 /** Both walking over an event and pressing interact resolve the same one-shot operation. */
 export function interactChapter(ecs: World<Components>, state: GameState, map: MapDefinition,
-    object: MapObject, mode: TravelMode, moveTo: (point: Position) => void, emit: Emit): boolean {
+    object: MapObject, mode: TravelMode, moveTo: (point: Position) => void, emit: Emit, approach?: Position): boolean {
     if (object.id === 'story.r01.townsperson') {
+        const speaker = 'npc.r01.world.recycler';
         if (!state.flags.R01_FATHER_NEWS) {
             state.flags.R01_FATHER_NEWS = true;
-            emit('Story', { id: object.id, text: map.encounterRules
-                ? '回收工：你可算出来了！你爹找了好几天。沿旧路向东过桥，到锈河镇西南的修理铺报个平安。'
-                : object.text || object.label });
-        } else emit('Interaction', { id: object.id, text: state.flags.R01_HOME
-            ? '回收工：听说你到家了。你爹这下能睡个整觉。你要往废料场去，我能指一条路。'
-            : '回收工：你爹回铺子等消息去了。过桥往东，进锈河镇走西南边，瞧见修理铺就进去。' });
+            const text = map.encounterRules ? chapterLine('townsperson.first') : object.text || object.label;
+            const lines = map.encounterRules ? chapterInteractionLines('townsperson.first') : [chapterSpeech(speaker, text)];
+            emit('Story', { id: object.id, text }, { mapId: map.id, objectId: object.id, lines });
+        } else {
+            const text = chapterLine(state.flags.R01_HOME ? 'townsperson.after-home' : 'townsperson.revisit');
+            emit('Interaction', { id: object.id, text }, { mapId: map.id, objectId: object.id, lines: [chapterSpeech(speaker, text)] });
+        }
         return true;
     }
     if (object.id !== FIRST_BOSS && !object.id.startsWith('chapter.r01.')) return false;
-    const say = (text: string): void => emit('Interaction', { id: object.id, text });
+    const say = (text: string): void => emit('Interaction', { id: object.id, text }, inspectObject(map.id, object, text));
+    if (object.id === LAB_CABLE) {
+        if (state.flags.R01_BULKHEAD) say(object.repeatText || '电缆已经接好，隔离门保持开启。');
+        else if (mode !== 'walk') say('先下车，再靠近破裂电缆。');
+        else if (!state.flags.R01_TOOLBAG) say('维修电缆需要工具包，先回准备室取工具。');
+        else if (!state.flags.R01_ALARM) say('先去隔离观察窗确认故障。');
+        else {
+            state.flags.R01_BULKHEAD = true;
+            say(object.text || '你切断短路支线，用工具包接好控制线。隔离门恢复供电并打开。');
+        }
+        return true;
+    }
+    if (object.id === LAB_LIFT || object.id === LAB_LIFT_RETURN) {
+        const down = object.id === LAB_LIFT_RETURN;
+        const upperOpen = state.flags.R01_FALL;
+        if (!state.flags.R01_BULKHEAD) say('先维修破裂电缆，让升降台和隔离门恢复供电。');
+        else if (down && !upperOpen) say('先搭乘下层升降台，打开上层通道。');
+        else if (mode !== 'walk') say('按 V 停车下车，再步行搭乘升降台。');
+        else {
+            const from = ecs.get(ecs.query('actor')[0], 'position');
+            const target = object.teleportSpawnId && map.spawns[object.teleportSpawnId];
+            const lowerExit = map.spawns.lift_lower_exit;
+            const atLowerEntrance = !down && upperOpen && lowerExit && from.x === lowerExit.x && from.y === lowerExit.y;
+            if (!contains(object, from) && !atLowerEntrance) say(down ? '站到升降台门口，再按 E 返回下层。' : '走进升降台再搭乘。');
+            else if (!target || contains(object, target) || portalAt(map, target) || movementBarrier(map, target, 'walk', state.flags))
+                say('升降台暂时无法到站。');
+            else {
+                const entry = map.spawns[down ? 'lift_upper_cabin' : 'lift_lower_cabin'] || from;
+                const exit = map.spawns[down ? 'lift_lower_cabin' : 'lift_upper_cabin'] || target;
+                const start = approach || from;
+                const data: LiftTravelData = {
+                    id: object.id, mapId: map.id, direction: down ? 'down' : 'up', revealsUpper: !down && !upperOpen,
+                    approachX: start.x, approachY: start.y,
+                    fromX: from.x, fromY: from.y, fromFacing: from.facing, entryX: entry.x, entryY: entry.y,
+                    exitX: exit.x, exitY: exit.y, toX: target.x, toY: target.y, toFacing: target.facing,
+                    text: !down && upperOpen ? object.repeatText || '升降台到达上层维护库。'
+                        : object.text || (down ? '升降台到达下层。' : '升降台到达上层维护库。'),
+                };
+                if (!down) state.flags.R01_FALL = true;
+                if (state.map.travelRemainder !== undefined) state.map.travelRemainder = 0;
+                moveTo({ ...target, mapId: map.id });
+                emit('LiftTravel', data);
+            }
+        }
+        return true;
+    }
     if ((object.requiresFlag && !state.flags[object.requiresFlag]) || (object.requiresMode && object.requiresMode !== mode)) {
         say(object.requiresMode && object.requiresMode !== mode
             ? object.requiresMode === 'drive' ? '这里需要驾驶战车。' : '车体进不去，先下车步行调查。'
@@ -85,39 +143,40 @@ export function interactChapter(ecs: World<Components>, state: GameState, map: M
         return true;
     }
     if (object.flag) state.flags[object.flag] = true;
-    if (object.grantItems) giveItems(ecs, object.id, object.grantItems);
-    if (object.id === 'chapter.r01.collapse') {
-        const hero = ecs.query('actor')[0], actor = ecs.get(hero, 'actor');
-        actor.hp = Math.max(1, actor.hp - 6);
-        ecs.set(hero, 'actor', actor);
+    const items = chapterProgress.grants[object.id] || object.grantItems;
+    if (items) {
+        giveItems(ecs, object.id, items);
+        recordCollectedPickup(state, map.id, object);
     }
     if (object.teleportSpawnId) moveTo({ ...map.spawns[object.teleportSpawnId], mapId: map.id });
-    emit(object.flag || object.teleportSpawnId ? 'Story' : 'Interaction', { id: object.id, text: (object.text || object.label) + repairNote });
+    const text = (object.text || object.label) + repairNote;
+    emit(object.flag || object.teleportSpawnId ? 'Story' : 'Interaction', { id: object.id, text }, inspectObject(map.id, object, text));
     return true;
 }
 
 export function recoverFirstBattleEvidence(ecs: World<Components>, state: GameState): void {
     if (!state.flags.R01_H07_BATTLE || state.flags.R01_EVIDENCE) return;
-    giveItems(ecs, 'chapter.r01.evidence', ['item.experiment_tag', 'item.transport_mark']);
+    giveItems(ecs, 'chapter.r01.evidence', chapterProgress.grants['chapter.r01.evidence']);
     state.flags.R01_EVIDENCE = true;
 }
 
 export function visitFather(ecs: World<Components>, state: GameState, mode: TravelMode, emit: Emit): void {
     const id = 'facility.r01.father';
+    const reply = (type: 'Interaction' | 'Rested', text: string, lines: readonly InteractionLine[] = [{ kind: 'narration', text }]) =>
+        emit(type, { id, text }, { mapId: state.map.mapId, objectId: id, lines });
     if (!state.flags.R01_FATHER_NEWS) {
-        emit('Interaction', { id, text: '修理铺门上贴着寻人启事。先去回收厂外向回收工打听消息。' });
+        reply('Interaction', chapterLine('father.before-news'));
         return;
     }
     if (state.flags.R01_WAKE && mode === 'drive') {
-        emit('Interaction', { id, text: '院门里传来收拾零件的声音。把车停在门前，按 V 下车，再进屋找父亲。' });
+        reply('Interaction', chapterLine('father.drive'));
         return;
     }
     const hero = ecs.query('actor')[0], actor = ecs.get(hero, 'actor');
     actor.hp = actor.maxHp;
     ecs.set(hero, 'actor', actor);
     if (state.flags.R01_HOME) {
-        emit('Rested', { id, text: '父亲：先躺一会儿。扳手我放在老地方，醒了再看车。\n' +
-            '你休息到天亮，HP 已恢复。' });
+        reply('Rested', chapterLine('father.rest'), chapterInteractionLines('father.rest'));
         return;
     }
     const tank = ecs.query('vehicle')[0], vehicle = ecs.get(tank, 'vehicle');
@@ -125,7 +184,9 @@ export function visitFather(ecs: World<Components>, state: GameState, mode: Trav
     const inTown = parked.mapId === state.map.mapId;
     state.flags.R01_HOME = true;
     state.map.encounterDistance = 0;
-    emit('Rested', { id, text: '父亲放下扳手，握住你带着腕带的手：“回来就好。”你说起地下的事故，他替你包好伤口。'
-        + (inTown ? '父亲检查了归途：装甲 ' + vehicle.sp + '/' + vehicle.maxSp + '，主炮剩 ' + vehicle.ammo + ' 发。需要补给可以去战车店。'
-            : '战车停在镇外，父亲留了院中的车位。') + '\n父亲：街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。\n第一章完成。' });
+    const vehicleLine = inTown ? chapterLine('father.home-vehicle', { sp: vehicle.sp, maxSp: vehicle.maxSp, ammo: vehicle.ammo })
+        : chapterLine('father.homeless-vehicle');
+    const text = chapterLine('father.home') + vehicleLine + chapterLine('father.home-end');
+    reply('Rested', text, [...chapterInteractionLines('father.home'), { kind: 'narration', text: vehicleLine },
+        ...chapterInteractionLines('father.home-end')]);
 }

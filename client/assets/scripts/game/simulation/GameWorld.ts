@@ -1,18 +1,20 @@
 import { contains, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
+import { chapterProgress } from '../content/definitions/ChapterProgress';
 import { copy, freeze, World } from './ecs/World';
 import type { ReadonlyData } from './ecs/World';
 import { Random } from './random/Random';
-import { DIRECTIONS, HERO, INVENTORY, TANK } from './contracts/Contracts';
+import { DIRECTIONS, HERO, INVENTORY, SAVE_SCHEMA_VERSION, TANK } from './contracts/Contracts';
 import type { Command, CommandResult, Components, DomainEvent, Position, Snapshot } from './contracts/Contracts';
 import { MAX_TRAVEL_STEP, travelStep } from './Movement';
 import { encounterStep } from './systems/EncounterSystem';
 import { claimRivetjawBounty, finishBattle, resolveTurn, startBattle, validateAction } from './systems/BattleSystem';
-import { FIRST_BOSS, interactChapter, recoverFirstBattleEvidence, visitFather } from './systems/ChapterSystem';
+import type { Emit } from './systems/BattleSystem';
+import { FIRST_BOSS, LAB_CABLE, interactChapter, recordCollectedPickup, recoverFirstBattleEvidence, visitFather } from './systems/ChapterSystem';
 import { interactFieldSite } from './systems/FieldSites';
 import { prepareChapterAction, validateEquipmentSave } from './ChapterServices';
 import type { ServiceResult } from './ChapterServices';
-import { chapterGreeting, scrapyardReport, SCRAPYARD_LANDMARK } from './ChapterDialogue';
+import { chapterGreeting, inspectObject, scrapyardReport, SCRAPYARD_LANDMARK } from './ChapterDialogue';
 import { tankDriveReady, travelDestination } from './systems/VehicleSystem';
 
 /** Persistent authority. Only dispatch and its ordered systems can change gameplay state. */
@@ -28,31 +30,32 @@ export class GameWorld {
         const lab = maps.r01_lab, map = lab || maps.r01_world;
         const position: Position = { ...(lab ? lab.spawns.awakening : map.spawns.from_factory), mapId: map.id };
         const tankPosition = lab ? { ...lab.spawns.tank, mapId: lab.id } : position;
+        const { startingLoadout, startingItems } = chapterProgress;
         this.ecs = new World<Components>();
         this.ecs.create({
             identity: { persistentId: HERO, kind: 'actor', templateId: 'actor.repairers_son' }, position,
-            actor: { hp: lab ? 58 : 80, maxHp: 80, level: 1, drivingTalent: 2, footTalent: 1 },
+            actor: { ...startingLoadout.actor, hp: lab ? startingLoadout.labHp : startingLoadout.actor.hp },
             driver: { actorId: HERO, vehicleId: TANK, mode: lab ? 'walk' : 'drive' },
         });
         this.ecs.create({
             identity: { persistentId: TANK, kind: 'vehicle', templateId: 'vehicle.reclaimed_tank' }, position: tankPosition,
-            vehicle: { sp: 20, maxSp: 100, mainGun: 'item.first_main_gun', secondaryGun: null, special: null, chassis: 'part.first_chassis', engine: 'part.first_engine', control: 'part.first_control', ammo: 12 },
+            vehicle: { ...startingLoadout.vehicle },
         });
-        this.ecs.create({ identity: { persistentId: INVENTORY, kind: 'inventory', templateId: 'inventory.party' }, inventory: { items: lab ? [] : [{ instanceId: 'item.toolbag.001', templateId: 'item.family_toolbag' }], money: 0 } });
+        this.ecs.create({
+            identity: { persistentId: INVENTORY, kind: 'inventory', templateId: 'inventory.party' },
+            inventory: { items: [
+                ...(lab ? [] : startingItems['start.surface']),
+                ...(map.encounterRules ? startingItems['start.encounters'] : []),
+            ], money: 0 },
+        });
         this.ecs.flush();
         this.state = {
-            schemaVersion: 1, contentVersion: map.contentVersion, tick: 0, commandSequence: 0, eventSequence: 0, transitionSequence: 0,
+            schemaVersion: SAVE_SCHEMA_VERSION, contentVersion: map.contentVersion, tick: 0, commandSequence: 0, eventSequence: 0, transitionSequence: 0,
             map: { mapId: map.id, movedDistance: 0, encounterDistance: 0, safeDistance: 0 },
             flags: lab ? { R01_WAKE: true } : {}, returnPoints: {}, pending: null,
             random: { encounter: new Random(seed).save(), battle: new Random((seed ^ 0xabc123) >>> 0).save(), loot: new Random((seed ^ 0xdef456) >>> 0).save() },
             committedBattleIds: [], rewards: {}, mapChanges: {}, battle: null, battleSequence: 0,
         };
-        if (map.encounterRules) {
-            const e = this.entity(INVENTORY), inventory = this.ecs.get(e, 'inventory');
-            for (let i = 0; i < 3; i++) inventory.items.push({ instanceId: `start.heal.${i}`, templateId: 'item.heal' });
-            for (let i = 0; i < 2; i++) inventory.items.push({ instanceId: `start.repair.${i}`, templateId: 'item.repair' });
-            this.ecs.set(e, 'inventory', inventory); this.ecs.flush();
-        }
     }
     snapshot(): ReadonlyData<Snapshot> { return freeze({ ...copy(this.state), ecs: this.ecs.snapshot() }); }
     private entity(id: string): number {
@@ -112,11 +115,17 @@ export class GameWorld {
             const object = map.objects.find(o => o.id === command.objectId);
             const p = this.position();
             if (!object || p.x < object.x - 1 || p.x >= object.x + object.width + 1 || p.y < object.y - 1 || p.y >= object.y + object.height + 1) return reject('Object is out of reach');
+            if (object.pickup && this.state.mapChanges[map.id]?.resolvedIds.includes(object.id)) return reject('已经拾取。');
+            if (object.id === LAB_CABLE) {
+                const horizontal = Math.max(0, object.x - p.x, p.x - (object.x + object.width - 1));
+                const vertical = Math.max(0, object.y - p.y, p.y - (object.y + object.height - 1));
+                if (horizontal + vertical > 1) return reject('请走到电缆旁再维修。');
+            }
         }
         this.state.commandSequence = sequence;
         this.state.tick++;
-        const emit = (type: DomainEvent['type'], data: DomainEvent['data']): void => {
-            events.push({ sequence: ++this.state.eventSequence, tick: this.state.tick, type, data });
+        const emit: Emit = (type, data, presentation) => {
+            events.push({ sequence: ++this.state.eventSequence, tick: this.state.tick, type, data, ...(presentation ? { presentation } : {}) });
         };
         if (service) {
             const { actor, vehicle, inventory, tank } = service.party;
@@ -154,13 +163,14 @@ export class GameWorld {
             }
             if (travelled > 0) {
                 // Fixed priority: story, portal, visible encounter (phase 3), random encounter (phase 3).
-                const story = entered && map.objects.find(o => o.kind === 'story' && contains(o, to)
+                const story = entered && map.objects.find(o => o.kind === 'story' && o.id !== LAB_CABLE && contains(o, to)
                     && (o.flag ? !this.state.flags[o.flag] : !!o.teleportSpawnId));
                 const h07 = entered && map.objects.find(o => o.id === FIRST_BOSS && !this.state.flags.R01_H07_BATTLE && contains(o, to));
                 if (story) {
-                    if (!interactChapter(this.ecs, this.state, map, story, this.mode(), p => this.setPosition(p), emit)) {
+                    if (!interactChapter(this.ecs, this.state, map, story, this.mode(), p => this.setPosition(p), emit, from)) {
                         this.state.flags[story.flag!] = true;
-                        emit('Story', { id: story.id, text: story.text || story.label });
+                        const text = story.text || story.label;
+                        emit('Story', { id: story.id, text }, inspectObject(map.id, story, text));
                     }
                 } else if (h07) {
                     interactChapter(this.ecs, this.state, map, h07, this.mode(), p => this.setPosition(p), emit);
@@ -191,7 +201,7 @@ export class GameWorld {
             const object = map.objects.find(o => o.id === command.objectId)!;
             const resolved = this.state.mapChanges[map.id]?.resolvedIds || [];
             if (interactChapter(this.ecs, this.state, map, object, this.mode(), p => this.setPosition(p), emit)
-                || interactFieldSite(this.ecs, this.state, object, emit)) {
+                || interactFieldSite(this.ecs, this.state, object, emit, map.parentTownId)) {
                 // The authored interaction has applied its own event and state changes.
             } else if (map.encounterRules && object.kind === 'visible-enemy' && object.encounterTableId &&
                 (!object.unlockFlag || this.state.flags[object.unlockFlag]) && !resolved.includes(object.id)) {
@@ -202,10 +212,15 @@ export class GameWorld {
             } else if (object.id === 'facility.r01.guild' && this.maps.r01_world.encounterRules) {
                 claimRivetjawBounty(this.ecs, this.state, emit);
             } else if (object.id === SCRAPYARD_LANDMARK && map.encounterRules) {
-                emit('Interaction', { id: object.id, text: scrapyardReport(this.state) });
+                const text = scrapyardReport(this.state);
+                emit('Interaction', { id: object.id, text }, inspectObject(map.id, object, text));
             } else {
-                const greeting = this.maps.r01_world.encounterRules ? chapterGreeting(this.state, object.id) : undefined;
-                emit('Interaction', { id: object.id, text: resolved.includes(object.id) ? '这个特殊敌人已被击败。' : greeting || object.text || object.label });
+                const greeting = this.maps.r01_world.encounterRules && !resolved.includes(object.id)
+                    ? chapterGreeting(this.state, object.id, map.parentTownId) : undefined;
+                const text = resolved.includes(object.id) ? '这个特殊敌人已被击败。'
+                    : greeting ? `${greeting.speakerName}：${greeting.text}` : object.text || object.label;
+                const presentation = greeting ? { mapId: map.id, objectId: object.id, lines: [greeting] } : inspectObject(map.id, object, text);
+                emit('Interaction', { id: object.id, text }, presentation);
             }
         } else if (command.type === 'BattleAction') {
             resolveTurn(this.ecs, this.state, command.action, emit);
@@ -244,7 +259,8 @@ export class GameWorld {
                 : '返回探索。' });
         } else if (command.type === 'CommitTransition') {
             const pending = this.state.pending!;
-            this.state.returnPoints[pending.sourceMapId] = pending.returnPoint;
+            this.state.returnPoints[pending.sourceMapId] = this.mode() === 'walk'
+                ? {...pending.returnPoint,travelMode:'walk'} : pending.returnPoint;
             const target = this.maps[pending.targetMapId];
             const point = { ...target.spawns[pending.targetSpawnId], mapId: target.id };
             this.setPosition(point);
@@ -269,7 +285,10 @@ export class GameWorld {
 
     static restore(maps: MapRegistry, input: unknown): GameWorld {
         const data = copy(input) as Snapshot;
-        if (!data || data.schemaVersion !== 1 || data.contentVersion !== maps.r01_world.contentVersion) throw new Error('Unsupported save schema/content version');
+        const {contentVersion: currentVersion, previousContentVersions} = maps.r01_world;
+        const savedVersion = data?.contentVersion;
+        const migrating = previousContentVersions?.includes(savedVersion) === true;
+        if (!data || data.schemaVersion !== SAVE_SCHEMA_VERSION || (data.contentVersion !== currentVersion && !migrating)) throw new Error('Unsupported save schema/content version');
         if (data.pending !== null) throw new Error('Only stable exploration saves may be restored');
         if (data.battle !== null && data.battle !== undefined) throw new Error('Only stable exploration saves may be restored; battle is active');
         if (data.battleSequence === undefined) data.battleSequence = 0;
@@ -291,6 +310,7 @@ export class GameWorld {
         }
         if (!data.committedBattleIds.every(id => typeof id === 'string' && id.length > 0) || new Set(data.committedBattleIds).size !== data.committedBattleIds.length) throw new Error('Invalid battle settlement IDs');
         for (const [mapId, changes] of Object.entries(data.mapChanges)) if (!maps[mapId] || !Array.isArray(changes.resolvedIds) || !changes.resolvedIds.every(id => typeof id === 'string')) throw new Error('Invalid map changes');
+        for (const map of Object.values(maps)) for (const object of map.objects) recordCollectedPickup(data, map.id, object);
         const world = new GameWorld(maps);
         world.ecs = World.restore<Components>(data.ecs);
         const ids = world.ecs.query('identity').map(e => world.ecs.get(e, 'identity').persistentId);
@@ -305,23 +325,50 @@ export class GameWorld {
         if (![actor.hp, actor.maxHp, actor.level, actor.drivingTalent, actor.footTalent, vehicle.sp, vehicle.maxSp, vehicle.ammo].every(value => Number.isSafeInteger(value) && value >= 0) || actor.hp < 1 || actor.maxHp < 1 || actor.level < 1 || vehicle.maxSp < 1 || actor.hp > actor.maxHp || vehicle.sp > vehicle.maxSp) throw new Error('Invalid actor/vehicle state');
         if (![vehicle.mainGun, vehicle.chassis, vehicle.engine, vehicle.control].every(id => typeof id === 'string' && id.length > 0) || ![vehicle.secondaryGun, vehicle.special].every(id => id === null || (typeof id === 'string' && id.length > 0))) throw new Error('Invalid vehicle loadout');
         if (vehicle.specialAmmo !== undefined && (!Number.isSafeInteger(vehicle.specialAmmo) || vehicle.specialAmmo < 0)) throw new Error('Invalid S-E ammunition');
-        const validatePosition = (p: Position, mode: TravelMode): void => {
-            if (!p || !maps[p.mapId] || !passable(maps[p.mapId], p, mode) || !Object.prototype.hasOwnProperty.call(DIRECTIONS, p.facing)) throw new Error('Invalid saved map position');
+        const restorePosition = (p: Position, mode: TravelMode, returnPoint = false): Position => {
+            const map = p && maps[p.mapId];
+            if (!map || !Object.prototype.hasOwnProperty.call(DIRECTIONS, p.facing)) throw new Error('Invalid saved map position');
             for (const offset of [p.offsetX,p.offsetY]) {
                 if (offset !== undefined && (!Number.isFinite(offset) || offset < -0.5 || offset >= 0.5)) throw new Error('Invalid saved map offset');
             }
+            const savedLayout = migrating ? map.previousLayouts?.[savedVersion] : undefined;
+            const previous = savedLayout ? {...map, ...savedLayout} : map;
+            if (!passable(previous, p, mode)) throw new Error('Invalid saved map position');
+            if (returnPoint && portalAt(previous, p)) throw new Error('Return point overlaps portal');
+            if (passable(map, p, mode) && (!(returnPoint || migrating) || !portalAt(map, p))) return p;
+
+            const left = map.originX || 0, top = map.originY || 0;
+            let nearest: Position | undefined, best = Infinity;
+            for (let y = top; y < top + map.height; y++) for (let x = left; x < left + map.width; x++) {
+                const distance = Math.abs(p.x-x) + Math.abs(p.y-y);
+                if (distance >= best) continue;
+                const candidate = {x,y,mapId:p.mapId,facing:p.facing};
+                if (portalAt(map, candidate) || movementBarrier(map, candidate, mode, data.flags)) continue;
+                nearest = candidate; best = distance;
+            }
+            if (!nearest) throw new Error('No safe position in the rebuilt town');
+            return nearest;
         };
         const p = world.ecs.get(hero, 'position');
-        const parked = world.ecs.get(world.entity(TANK), 'position');
-        validatePosition(p, driver.mode);
-        validatePosition(parked, 'drive');
+        const tank = world.entity(TANK), parked = world.ecs.get(tank, 'position');
         if (p.mapId !== data.map.mapId || (driver.mode === 'drive' && JSON.stringify(p) !== JSON.stringify(parked))) throw new Error('Inconsistent map/driver positions');
-        Object.entries(data.returnPoints).forEach(([mapId, point]) => { if (mapId !== point.mapId) throw new Error('Return point map mismatch'); validatePosition(point, 'drive'); if (portalAt(maps[mapId],point)) throw new Error('Return point overlaps portal'); });
+        const position = restorePosition(p, driver.mode);
+        const tankPosition = driver.mode === 'drive' ? position : restorePosition(parked, 'drive');
+        if (position !== p) world.ecs.set(hero, 'position', position);
+        if (tankPosition !== parked) world.ecs.set(tank, 'position', tankPosition);
+        for (const [mapId, point] of Object.entries(data.returnPoints)) {
+            if (mapId !== point.mapId) throw new Error('Return point map mismatch');
+            const mode = point.travelMode ?? 'drive';
+            if (mode !== 'walk' && mode !== 'drive') throw new Error('Invalid return point travel mode');
+            const restored = restorePosition(point, mode, true);
+            data.returnPoints[mapId] = point.travelMode ? {...restored,travelMode:mode} : restored;
+        }
+        world.ecs.flush();
         const inventory = world.ecs.get(world.entity(INVENTORY), 'inventory');
         if (!Number.isSafeInteger(inventory.money) || inventory.money < 0 || !Array.isArray(inventory.items) || !inventory.items.every(item => typeof item.instanceId === 'string' && item.instanceId.length > 0 && typeof item.templateId === 'string' && item.templateId.length > 0) || new Set(inventory.items.map(item => item.instanceId)).size !== inventory.items.length) throw new Error('Invalid inventory');
         validateEquipmentSave(actor, vehicle, inventory, data.flags);
         const { ecs: _ecs, ...state } = data;
-        world.state = state;
+        world.state = {...state, contentVersion: currentVersion};
         return world;
     }
 }

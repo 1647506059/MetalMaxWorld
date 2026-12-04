@@ -2,7 +2,8 @@ import { HERO, TANK, INVENTORY } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import type { BattleAction, BattleWeapon } from '../../simulation/contracts/BattleContracts';
-import { mainGunReady, recovered20mm } from '../../simulation/systems/VehicleSystem';
+import { chapterItems, chapterSupplies, supplyEffectText } from '../../content/definitions/ChapterItems';
+import { mainGunReady, planSupply, vehicleAmmoCapacity } from '../../simulation/systems/VehicleSystem';
 
 export interface BattleMenuEntry { id: string; label: string; enabled: boolean; }
 function enemyGroups(snapshot: ReadonlyData<Snapshot>): Array<{ definitionId: string; name: string; unitIds: string[] }> {
@@ -39,16 +40,20 @@ export class BattleMenu {
         const back = entry('back', '返回');
         switch (this.page) {
             case 'weapons': return { heading: '攻击 · 选择武器', context: driving
-                ? `主炮${mainGunReady(tank) ? ' ' + tank.ammo + '发' : '已损坏'}　副炮${tank.secondaryGun ? '已装备' : '未装备'}　S-E${tank.special ? ` ${tank.specialAmmo || 0}发` : '未装备'}`
+                ? `${chapterItems[tank.mainGun || '']?.name || '主炮'}${mainGunReady(tank) ? ` ${tank.ammo}/${vehicleAmmoCapacity(tank)}发` : '已损坏'}　副炮${tank.secondaryGun ? '已装备' : '未装备'}　S-E${tank.special ? ` ${tank.specialAmmo || 0}发` : '未装备'}`
                 : '选择个人武器，再指定攻击目标。', entries: driving ? [
-                    entry('main', '主炮', !!tank.mainGun && mainGunReady(tank) && tank.ammo > 0), entry('secondary', tank.secondaryGun === recovered20mm ? '20mm机关炮' : '副炮', !!tank.secondaryGun),
+                    entry('main', '主炮', !!tank.mainGun && mainGunReady(tank) && tank.ammo > 0), entry('secondary', chapterItems[tank.secondaryGun || '']?.name || '副炮', !!tank.secondaryGun),
                     entry('special', 'S-E', !!tank.special && (tank.specialAmmo || 0) > 0), back] : [entry('personal', '个人武器'), back] };
             case 'boarding': return { heading: '乘降 · 选择行动',
                 context: driving ? '下车占用一回合，之后由人物承受攻击。' : canBoard ? '上车占用一回合，之后由战车装甲抵挡攻击。' : '战车不在身边，无法上车。',
                 entries: [driving ? entry('disembark', '下车') : entry('board', '上车', canBoard), back] };
-            case 'items': return { heading: '道具 · 选择物品', context: '应急包恢复主角HP，维修包修复战车SP。', entries: [
-                entry('heal', '应急包', hero.actor!.hp < hero.actor!.maxHp && items.some(i => i.templateId === 'item.heal')),
-                entry('repair', '维修包', hero.driver!.mode === 'drive' && tank.sp < tank.maxSp && items.some(i => i.templateId === 'item.repair')), back] };
+            case 'items': {
+                const supplies = chapterSupplies('battle');
+                return { heading: '道具 · 选择物品',
+                    context: supplies.map(supply => supply.name + supplyEffectText(supply)).join('，'),
+                    entries: [...supplies.map(supply => entry(supply.useId, supply.name, items.some(i => i.templateId === supply.id) &&
+                        !planSupply(supply, 'battle', hero.actor!, tank, { driving, atVehicle: driving }).error)), back] };
+            }
             case 'targets': return { heading: `${({ main: '主炮', secondary: '副炮', special: 'S-E', personal: '个人武器' })[this.weapon]} · 选择目标`,
                 context: groups.map(g => `${g.name}×${g.unitIds.length}`).join('　　'), entries: [
                     ...groups.map(g => entry(`enemy:${g.unitIds[0]}`, `${g.name}×${g.unitIds.length}`)), back] };
@@ -64,6 +69,7 @@ export class BattleMenu {
         const entryId = group ? `enemy:${group.unitIds[0]}` : id;
         if (!this.view(snapshot, ready).entries.some(e => e.id === entryId && e.enabled)) return null;
         if (id === 'back') { this.page = this.page === 'targets' ? 'weapons' : 'commands'; return null; }
+        if (this.page === 'items') { this.page = 'commands'; return { type: 'Item', itemId: id }; }
         if (id === 'attack') this.page = 'weapons';
         else if (id === 'items') this.page = 'items';
         else if (id === 'boarding') this.page = 'boarding';
@@ -74,7 +80,7 @@ export class BattleMenu {
             if (id.startsWith('enemy:')) { this.target = id.slice(6); action = { type: 'Attack', targetId: this.target, weapon: this.weapon }; }
             else if (id === 'board' || id === 'disembark') action = { type: 'ChangeTravelMode', mode: id === 'board' ? 'drive' : 'walk' };
             else if (id === 'confirm') action = { type: this.confirmation };
-            else action = { type: 'Item', itemId: id as 'heal' | 'repair' };
+            else return null;
             this.page = 'commands'; return action;
         }
         return null;
