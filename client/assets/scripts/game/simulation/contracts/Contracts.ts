@@ -23,12 +23,14 @@ export interface PartyMember {
     mounts?: Partial<Record<PersonalEquipmentSlot,string>>;
 }
 export type VehiclePartSlot = 'chassis' | 'engine' | 'control' | 'mainGun' | 'secondaryGun' | 'special';
+export type VehicleWeaponSlot = Extract<VehiclePartSlot, 'mainGun' | 'secondaryGun' | 'special'>;
 export type VehiclePartCondition = 'damaged' | 'broken';
 export type ChapterCommand =
     | { type: 'Equipment'; action: 'install20mm' | 'remove20mm' }
     | { type: 'Equipment'; action: 'equip'; instanceId: string }
     | { type: 'Equipment'; action: 'unequip'; slot: EquipmentSlot }
-    | { type: 'Equipment'; action: 'name'; name: string }
+    | { type: 'Equipment'; action: 'name'; name: string; vehicleId?: string }
+    | { type: 'Equipment'; action: 'unloadArmor' }
     | { type: 'Shop'; objectId: string; offerId: string; equipNow?: boolean }
     | { type: 'UseSupply'; itemId: string };
 export interface Components {
@@ -47,8 +49,9 @@ export interface Components {
     battleEnemy: true;
     vehicle: { sp: number; maxSp: number; mainGun: string; secondaryGun: string | null; special: string | null; chassis: string; engine: string; control: string; ammo: number; specialAmmo?: number; loadedShells?: Record<string, number>; name?: string; wear?: number; armorUpgrade?: number;
         partDamage?: Partial<Record<VehiclePartSlot, VehiclePartCondition>>; engineUpgrade?: number; shellCapacityUpgrade?: number; corrosion?: number;
-        mountSlots?: ReadonlyArray<'secondaryGun' | 'special'>; rental?: true; storedMounts?: Partial<Record<Exclude<VehiclePartSlot, 'chassis'>, string>> };
-    inventory: { items: Array<{ instanceId: string; templateId: string; ownerId?: string }>; money: number; equippedIds?: Partial<Record<EquipmentSlot, string>>; campPurchases?: Record<string, number> };
+        mountSlots?: ReadonlyArray<VehicleWeaponSlot>; mountUpgrades?: ReadonlyArray<VehicleWeaponSlot>;
+        rental?: true; storedMounts?: Partial<Record<Exclude<VehiclePartSlot, 'chassis'>, string>> };
+    inventory: { items: Array<{ instanceId: string; templateId: string; ownerId?: string; engineUpgrade?: number }>; money: number; equippedIds?: Partial<Record<EquipmentSlot, string>>; campPurchases?: Record<string, number> };
     driver: { actorId: string; vehicleId: string; mode: TravelMode; towedVehicleId?: string };
 }
 export interface MapSession {
@@ -86,7 +89,9 @@ export interface Snapshot {
     ecs: { nextEntity: number; entities: EntityData<Components>[] };
     map: MapSession;
     flags: Record<string, boolean>;
+    heroName?: string;
     returnPoints: Record<string, Position & {travelMode?: TravelMode}>;
+    selectedTransfer?: { sourceMapId: string; targetMapId: string };
     random: { encounter: number; battle: number; loot: number };
     pending: TransitionRequest | null;
     committedBattleIds: string[];

@@ -13,15 +13,15 @@ import { BATTLE_RESCUE_PORTAL, battleRecoveryDestination, battleRescueMap, compl
 import { applyBattleLoadout, prepareBattleLoadout, resolveTurn, validateAction } from './systems/BattleSystem';
 import type { Emit } from './systems/BattleSystem';
 import { recordCollectedPickup, settleSouthRoadBattle } from './systems/ChapterSystem';
-import { afterTravel, interact, prepareInteraction, resolveTransition } from './systems/ExplorationSystem';
+import { afterTravel, interact, prepareInteraction, resolveTransition, transferRouteId } from './systems/ExplorationSystem';
 import { applyService, prepareService } from './systems/PartyServiceSystem';
 import { applyTravel, isTravelCommand, prepareTravel, travelMode, travelPosition } from './systems/TravelSystem';
 import type { TravelPlan } from './systems/TravelSystem';
-import { validateEquipmentSave } from './ChapterServices';
+import { validGold, validateEquipmentSave } from './ChapterServices';
 import { applyExpedition, GARAGE_RENTAL, GARAGE_SECOND, prepareExpedition } from './systems/ExpeditionSystem';
 import { applyFieldBounty, prepareFieldBounty, settleFieldBounty } from './systems/FieldBountySystem';
 import { applyTownLife, notifyGoldGoal, prepareTownLife, recordAdventureBattle, reliefTarget, validateTownLifeSave } from './systems/TownLifeSystem';
-import { recovered20mm } from './systems/VehicleSystem';
+import { recovered20mm, vehicleLoad } from './systems/VehicleSystem';
 import { applyParty, companionIds, finishPartyBattle, followParty, prepareParty, validateParty } from './systems/PartySystem';
 import { isVehicleCargo } from './InventoryOwnership';
 import { updateFieldEntity, validateFieldEntities } from './FieldEntityState';
@@ -244,6 +244,7 @@ export class GameWorld {
             events.push({ sequence: ++this.state.eventSequence, tick: this.state.tick, type, data, ...(presentation ? { presentation } : {}) });
         };
         const passage = this.state.pending && map.portals.find(item => item.id === this.state.pending?.portalId);
+        const walkingTransfer = this.state.pending?.portalId === transferRouteId;
         const field = { ecs: this.ecs, state: this.state, map, objects: this.mapEntities, emit };
         if (battleLoadout) {
             applyBattleLoadout(this.ecs, this.state, battleLoadout, emit);
@@ -290,8 +291,10 @@ export class GameWorld {
         this.ecs.flush();
         notifyGoldGoal(this.ecs, this.state, emit);
         this.focusField(travelPosition(this.ecs, HERO), preparedWindow);
-        if (!this.state.battle && !this.state.pending)
-            followParty(this.ecs,this.maps[this.state.map.mapId],this.state.flags,this.worldWindow?.grid,command.type==='CommitTransition' && passage?.requiresMode==='walk');
+        const lodgingInteraction = interaction?.fieldAction === 'rest' || interaction?.id === 'facility.r01.father';
+        if (!this.state.battle && !this.state.pending && !lodgingInteraction && townLife?.action !== 'stay')
+            followParty(this.ecs,this.maps[this.state.map.mapId],this.state.flags,this.worldWindow?.grid,
+                command.type==='CommitTransition' && (walkingTransfer || passage?.requiresMode==='walk'));
         return { ok: true, events: freeze(events), snapshot: this.snapshot() };
     }
 
@@ -323,6 +326,10 @@ export class GameWorld {
         for (const state of Object.values(data.random || {})) if (!Number.isInteger(state) || state < 1 || state > 0xffffffff) throw new Error('Invalid random state');
         if (!data.random?.encounter || !data.random.battle || !data.random.loot) throw new Error('Missing random streams');
         if (!data.flags || !data.returnPoints || !data.mapChanges || !data.rewards || !Array.isArray(data.committedBattleIds)) throw new Error('Missing save state');
+        if (data.heroName !== undefined && (typeof data.heroName !== 'string' || !data.heroName.trim()
+            || Array.from(data.heroName).length > 8 || /[\u0000-\u001f\u007f]/.test(data.heroName))) throw new Error('Invalid player name');
+        // Selecting a destination is a local interaction. A restored game can investigate the pad again.
+        delete data.selectedTransfer;
         if (!Object.values(data.flags).every(value => typeof value === 'boolean') || !Object.values(data.rewards).every(value => ['pending', 'claimed'].includes(value))) throw new Error('Invalid progress state');
         // Surface saves from the first playable already own the initial tank. Open the
         // return ramp so they can revisit the factory and earn the missing H-07 drop.
@@ -352,7 +359,7 @@ export class GameWorld {
         const tank = requireEntity(world.ecs, driver.vehicleId, 'vehicle', 'position');
         const vehicle = world.ecs.get(tank, 'vehicle');
         if (driver.actorId !== HERO || !['walk', 'drive'].includes(driver.mode)) throw new Error('Invalid driver link');
-        if (![actor.hp, actor.maxHp, actor.level, actor.drivingTalent, actor.footTalent, vehicle.sp, vehicle.maxSp, vehicle.ammo].every(value => Number.isSafeInteger(value) && value >= 0) || actor.hp < 1 || actor.maxHp < 1 || actor.level < 1 || vehicle.maxSp < 1 || actor.hp > actor.maxHp || vehicle.sp > vehicle.maxSp) throw new Error('Invalid actor/vehicle state');
+        if (![actor.hp, actor.maxHp, actor.level, actor.drivingTalent, actor.footTalent, vehicle.sp, vehicle.maxSp, vehicle.ammo].every(value => Number.isSafeInteger(value) && value >= 0) || actor.hp < 1 || actor.maxHp < 1 || actor.level < 1 || actor.hp > actor.maxHp) throw new Error('Invalid actor/vehicle state');
         if (![vehicle.mainGun, vehicle.chassis, vehicle.engine, vehicle.control].every(id => typeof id === 'string' && id.length > 0) || ![vehicle.secondaryGun, vehicle.special].every(id => id === null || (typeof id === 'string' && id.length > 0))) throw new Error('Invalid vehicle loadout');
         if (vehicle.specialAmmo !== undefined && (!Number.isSafeInteger(vehicle.specialAmmo) || vehicle.specialAmmo < 0)) throw new Error('Invalid S-E ammunition');
         const restorePosition = (p: Position, mode: TravelMode, returnPoint = false): Position => {
@@ -400,7 +407,7 @@ export class GameWorld {
         }
         world.ecs.flush();
         const inventory = world.ecs.get(requireEntity(world.ecs, INVENTORY, 'inventory'), 'inventory');
-        if (!Number.isSafeInteger(inventory.money) || inventory.money < 0 || !Array.isArray(inventory.items) || !inventory.items.every(item => typeof item.instanceId === 'string' && item.instanceId.length > 0 && typeof item.templateId === 'string' && item.templateId.length > 0) || new Set(inventory.items.map(item => item.instanceId)).size !== inventory.items.length) throw new Error('Invalid inventory');
+        if (!validGold(inventory.money) || !Array.isArray(inventory.items) || !inventory.items.every(item => typeof item.instanceId === 'string' && item.instanceId.length > 0 && typeof item.templateId === 'string' && item.templateId.length > 0) || new Set(inventory.items.map(item => item.instanceId)).size !== inventory.items.length) throw new Error('Invalid inventory');
         for (const item of inventory.items) {
             if (item.ownerId === undefined) continue;
             const kind = isVehicleCargo(item.templateId) ? 'vehicle' : 'actor';
@@ -435,6 +442,18 @@ export class GameWorld {
                 const safe = restorePosition(parked, 'drive');
                 if (safe !== parked) world.ecs.set(entity, 'position', safe);
             }
+            // Older saves implied an open main-gun mount. An explicitly opened S-E
+            // mount also survives, including its newly modeled chassis weight.
+            if (!car.mountSlots?.includes('mainGun')) {
+                const originalStock = chapterProgress.garageStock.find(row=>row.id===identity.persistentId);
+                if (car.mountSlots?.includes('special') && !originalStock?.vehicle.mountSlots?.includes('special') && !car.mountUpgrades)
+                    car.mountUpgrades = ['special'];
+                car.mountSlots = ['mainGun', ...(car.mountSlots ?? ['secondaryGun', ...(car.special ? ['special' as const] : [])])];
+            }
+            const { armorLimit } = vehicleLoad(car);
+            if (car.sp > car.maxSp && car.maxSp !== armorLimit) throw new Error('Invalid vehicle armor');
+            car.maxSp = armorLimit;
+            world.ecs.set(entity,'vehicle',car);
         }
         world.ecs.flush();
         const { ecs: _ecs, ...state } = data;

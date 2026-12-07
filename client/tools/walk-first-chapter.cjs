@@ -84,7 +84,7 @@ module.exports = async function walkFirstChapter(host) {
     await investigate('chapter.r01.power');
     await investigate('chapter.r01.tank_terminal'); has('R01_FIRST_TANK');
     await board();
-    assert(tank().vehicle.sp * 5 === tank().vehicle.maxSp && !tank().vehicle.secondaryGun, 'Starter vehicle loadout is wrong');
+    assert(tank().vehicle.sp === 20 && tank().vehicle.maxSp === 120 && !tank().vehicle.secondaryGun, 'Starter vehicle loadout is wrong');
     await checkpoint('first-vehicle');
     await through('r01_factory');
     await stepOn('event.r01.h07', 'R01_H07_BATTLE'); has('R01_20MM_REWARD');
@@ -107,7 +107,8 @@ module.exports = async function walkFirstChapter(host) {
     await investigate('facility.r01.vehicle');
     const armorBefore = tank().vehicle.sp, goldBefore = bag().money;
     await send({ type: 'Shop', objectId: 'facility.r01.vehicle', offerId: 'armor' });
-    assert(tank().vehicle.sp > armorBefore && goldBefore - bag().money === tank().vehicle.sp - armorBefore, 'Paid armor supply mismatch');
+    assert(tank().vehicle.sp > armorBefore && Math.round((goldBefore - bag().money) * 10) === tank().vehicle.sp - armorBefore,
+        'Paid armor supply mismatch');
     await leaveRoom(); await board(); await through('r01_world');
     if (survey) {
         const parked = tank().position; await dismount();

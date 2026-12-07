@@ -12,6 +12,11 @@ export interface ActorAttributes {
 }
 
 const speedGrowth = (level: number): number => Math.floor((level - 1) / 6);
+const experienceScale = 25;
+
+export function experienceToNextLevel(actor: Actor): number {
+    return Math.max(0, experienceScale * actor.level * (actor.level + 1) - (actor.experience ?? 0));
+}
 
 /** Derived from saved experience level and profession talents so older characters grow identically. */
 export function actorAttributes(actor: Actor, role?: PartyRole): ActorAttributes {
@@ -35,7 +40,7 @@ export function advanceExperience(actor: Components['actor'], experience: number
     const previous = actor.level;
     actor.experience = (actor.experience || 0) + experience;
     // Total experience to reach level n is 25 * (n - 1) * n.
-    actor.level = Math.max(previous, Math.floor((1 + Math.sqrt(1 + 4 * actor.experience / 25)) / 2));
+    actor.level = Math.max(previous, Math.floor((1 + Math.sqrt(1 + 4 * actor.experience / experienceScale)) / 2));
     const growth = 6 * (actor.level - previous);
     actor.maxHp += growth;
     actor.hp += growth;

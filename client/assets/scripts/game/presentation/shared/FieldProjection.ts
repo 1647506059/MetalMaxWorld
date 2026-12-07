@@ -1,7 +1,7 @@
 import { activeVehicle } from '../../simulation/ecs/EntityQueries';
 import type { Bounds, MapDefinition, MapObject, Point } from '../../content/definitions/MapDefinition';
 import type { MapView } from '../../content/definitions/V1Content';
-import { HERO } from '../../simulation/contracts/Contracts';
+import { DIRECTIONS, HERO } from '../../simulation/contracts/Contracts';
 import type { Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
 import { nearVehicle } from '../../simulation/systems/VehicleSystem';
@@ -24,6 +24,8 @@ export function fieldTile(view: MapView, layer: MapView['layers'][number], map: 
     const index = gy * view.width + gx;
     const pickupFlag = layer.name === 'Decor' && view.pickupDecorFlags?.[index];
     if (pickupFlag && (flags[pickupFlag] || coveredPickups?.has(index))) return 0;
+    const decorFlag = layer.name === 'Decor' && view.decorUnlockFlags?.[index];
+    if (decorFlag && !flags[decorFlag]) return 0;
     return view.atlas === 'world' && worldTiles ? worldTiles.tileAt(layer.name, x, y) : layer.data[index] ?? 0;
 }
 
@@ -88,20 +90,37 @@ function distance(point: Point, object: FieldObject): number {
         + Math.max(object.y-point.y, point.y-object.y-object.height+1, 0);
 }
 
+export function fieldVehicles(map: MapDefinition, s: ReadonlyData<Snapshot>, activeDisplay: Point = activeVehicle(s).position!) {
+    const lead = activeVehicle(s);
+    const activeId = lead.identity?.persistentId;
+    const towId = s.ecs.entities.find(entry=>entry.components.identity?.persistentId === HERO)?.components.driver?.towedVehicleId;
+    return s.ecs.entities.flatMap(({components}) => {
+        const { identity, vehicle, position } = components;
+        if (!identity || !vehicle || !position || position.mapId !== map.id
+            || fieldConcealed(map, s.flags, position.x, position.y)) return [];
+        const active = identity.persistentId === activeId;
+        const towed = identity.persistentId === towId && lead.position?.mapId === map.id
+            && position.x === lead.position.x && position.y === lead.position.y;
+        const heading = DIRECTIONS[lead.position?.facing ?? position.facing];
+        const trail = (map.vehicleFootprint || 1) * .8;
+        const display = active ? activeDisplay : towed
+            ? {x:activeDisplay.x-heading.x*trail,y:activeDisplay.y-heading.y*trail}
+            : {x:position.x+(position.offsetX ?? 0),y:position.y+(position.offsetY ?? 0)};
+        return [{ id: identity.persistentId, active, vehicle, position, display }];
+    });
+}
+
 function actorFootprints(map: MapDefinition, s: ReadonlyData<Snapshot>, heroDisplay: Point, tankDisplay: Point): Bounds[] {
-    const linkedTank = activeVehicle(s);
-    return s.ecs.entities.flatMap(({components: actor}) => {
+    const size = map.vehicleFootprint || 1;
+    const vehicles = fieldVehicles(map,s,tankDisplay).map(entry => ({...entry.display, width:size, height:size}));
+    const people = s.ecs.entities.flatMap(({components: actor}) => {
         if (!actor.position || actor.position.mapId !== map.id || fieldConcealed(map, s.flags, actor.position.x, actor.position.y)) return [];
         const id = actor.identity?.persistentId;
-        if (actor.vehicle) {
-            const position = id === linkedTank.identity?.persistentId ? tankDisplay : actor.position;
-            const size = map.vehicleFootprint || 1;
-            return [{...position, width:size, height:size}];
-        }
         if (actor.driver?.mode !== 'walk' || actor.partyMember?.recovery === 'carried') return [];
         const position = id === HERO ? heroDisplay : actor.position;
         return [{...position, width:1, height:1}];
     });
+    return [...vehicles,...people];
 }
 
 export function pickupDecorUnderActors(map: MapDefinition, view: MapView, s: ReadonlyData<Snapshot>,
@@ -126,7 +145,8 @@ export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<
     const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
     const tank = activeVehicle(s).position!;
     const resolved = s.mapChanges[map.id]?.resolvedIds || [];
-    const tankVisible = tank.mapId === map.id && !fieldConcealed(map,s.flags,tank.x,tank.y);
+    const vehicles = fieldVehicles(map,s,tankDisplay);
+    const tankVisible = vehicles.some(vehicle => vehicle.active);
     const walking = hero.driver!.mode === 'walk';
     const rect = (point: Point): Bounds => ({
         x: Math.round((point.x-camera.x)*TILE), y: Math.round((point.y-camera.y)*TILE), width: TILE, height: TILE,
@@ -139,7 +159,7 @@ export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<
     const worldLabels = signPlacement === 'world' ? worldSignLayout(map, fieldObjects) : undefined;
     const viewport = { x: 0, y: 0, width, height };
     fieldObjects.forEach((o,index) => {
-        if ((o.unlockFlag && !s.flags[o.unlockFlag]) || resolved.includes(o.id) || fieldConcealed(map,s.flags,o.x,o.y)) return;
+        if (o.buried || (o.unlockFlag && !s.flags[o.unlockFlag]) || resolved.includes(o.id) || fieldConcealed(map,s.flags,o.x,o.y)) return;
         const r = rect(o.resident ?? o), portrait = fieldPortrait(o);
         const center = {x: r.x + TILE/2, y: r.y + TILE/2};
         const radius = portrait?.startsWith('r01_') ? 24 : TILE/2;
@@ -197,7 +217,7 @@ export function projectField(map: MapDefinition, view: MapView, s: ReadonlyData<
     const canBoard = walking && tankVisible && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)
         && map.vehicleFootprint !== undefined && nearVehicle(hero.position!, tank, map.vehicleFootprint);
     const parking = canBoard ? {...rect(tankDisplay), width:size*TILE, height:size*TILE} : undefined;
-    return {objects, tankVisible, parking};
+    return {objects, vehicles, tankVisible, parking};
 }
 
 /** Two-pixel, inward-facing corner marks keep the terrain visible between the tracks. */

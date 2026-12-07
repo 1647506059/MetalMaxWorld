@@ -8,13 +8,15 @@ import type { ShopGroup } from '../../simulation/ChapterServices';
 import { HERO, INVENTORY } from '../../simulation/contracts/Contracts';
 import type { InteractionPresentation, PlayerCommand, Snapshot } from '../../simulation/contracts/Contracts';
 import type { ReadonlyData } from '../../simulation/ecs/World';
-import { nextReliefContribution, reliefTarget, storableItem, townLifeAvailable, townLifePrices, townStorageCapacity } from '../../simulation/systems/TownLifeSystem';
+import { furnitureOwned, furnitureProducts, nextReliefContribution, reliefTarget, storableItem, townLifeAvailable, townLifePrices, townStorageCapacity } from '../../simulation/systems/TownLifeSystem';
+import { lodgingPrice } from '../../simulation/systems/FieldSites';
 import { conversationTopics } from './FieldGuide';
 import { fieldBounties, fieldBountySeen } from '../../simulation/systems/FieldBountySystem';
 import { isAidPoint } from '../../simulation/systems/PartySystem';
 
 export type CounterPage = 'root' | 'news' | ShopGroup | { group: ShopGroup; offerId: string }
-    | 'storage' | 'deposit' | 'withdraw' | 'bar-tab' | 'furniture' | 'relief' | 'retire' | 'field-bounties' | 'vending';
+    | 'storage' | 'deposit' | 'withdraw' | 'lodging' | 'bar-tab' | 'furniture' | { productId: string }
+    | 'relief' | 'retire' | 'field-bounties' | 'vending';
 type CounterAction = { page: CounterPage } | { command: PlayerCommand } | { dialogue: InteractionPresentation };
 interface CounterMenuModel { title: string; body: string; options: CounterOption[]; }
 interface CounterOption {
@@ -31,6 +33,7 @@ const groupOrder: ShopGroup[] = ['buy', 'sell', 'supply', 'repair'];
 
 export function counterBack(page: CounterPage): CounterPage | undefined {
     if (page === 'deposit' || page === 'withdraw') return 'storage';
+    if (typeof page === 'object' && 'productId' in page) return 'furniture';
     return typeof page === 'object' ? page.group : page === 'root' ? undefined : 'root';
 }
 
@@ -42,14 +45,15 @@ export function counterMenu(s: ReadonlyData<Snapshot>, map: MapDefinition,
     const topics = conversationTopics(id, s, map.parentTownId);
     const storage = townLifeAvailable(map, id, 'deposit', s.flags);
     const servings = townLifeAvailable(map, id, 'drink', s.flags);
-    const furniture = townLifeAvailable(map, id, 'buyFurniture', s.flags);
+    const furniture = furnitureProducts(map, id, s.flags);
+    const bedPrice = lodgingPrice(map.id, id);
     const donations = townLifeAvailable(map, id, 'donate', s.flags);
     const retire = townLifeAvailable(map, id, 'retire', s.flags);
     const vending = townLifeAvailable(map, id, 'vending', s.flags);
     const town = s.townLife;
     const recruit=!!s.flags.R01_HOME && (object.recruitment==='mechanic' && !s.flags.PARTY_MECHANIC || object.recruitment==='fighter' && !s.flags.PARTY_FIGHTER);
     const revive=isAidPoint(object) && s.ecs.entities.some(entry=>entry.components.partyMember?.recovery==='carried');
-    if (!groups.length && !office && !topics.length && !storage && !servings && !furniture && !donations && !retire && !vending && !recruit && !revive) return;
+    if (!groups.length && !office && !topics.length && !storage && !servings && !furniture.length && bedPrice === undefined && !donations && !retire && !vending && !recruit && !revive) return;
     const inventory = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
     const gold = inventory.money;
     const currentTank = s.ecs.entities.find(entry=>entry.components.identity?.persistentId===HERO)?.components.driver?.vehicleId;
@@ -80,12 +84,20 @@ export function counterMenu(s: ReadonlyData<Snapshot>, map: MapDefinition,
         if (storage) addTownPage('寄存柜', 'storage');
         if (vending) addTownPage('自助补给台', 'vending');
         if (servings) addTownPage('点饮品', 'bar-tab');
-        if (furniture) addTownPage('家居布置', 'furniture');
+        if (bedPrice !== undefined) addTownPage('住宿', 'lodging');
+        if (furniture.length) addTownPage('家具柜台', 'furniture');
         if (donations) addTownPage('捐助驿站', 'relief');
         if (retire) addTownPage('结束猎人生涯', 'retire');
         const body = groups.length ? '您想看看什么？\n'+balance
-            : office || furniture || retire ? '您要办哪项业务？' : topics.length ? '您想打听什么？' : '';
+            : office || furniture.length || retire ? '您要办哪项业务？' : topics.length ? '您想打听什么？' : '';
         return { title, body, options };
+    }
+    if (page === 'lodging') {
+        if (bedPrice === undefined) return;
+        return { title: '住宿', body: `全队住宿收取 ${bedPrice} G。\n${balance}`, options: [
+            { label: '确认住宿', enabled: gold >= bedPrice, action: { command: { type: 'TownLife', action: 'stay', objectId: id } } },
+            { label: '取消', action: { page: 'root' } },
+        ] };
     }
     if (page === 'vending') {
         if (!vending) return;
@@ -142,25 +154,45 @@ export function counterMenu(s: ReadonlyData<Snapshot>, map: MapDefinition,
         return { title: deposit ? '寄存物品' : '取回物品', body: full ? (deposit ? '寄存柜已满。' : '随身背包已满。')
             : options.length ? '选中物品，每次办理一件。' : '当前没有可办理的物品。', options };
     }
-    if (page === 'bar-tab' || page === 'furniture' || page === 'relief' || page === 'retire') {
+    if (page === 'furniture') {
+        if (!furniture.length) return;
+        const lampFitted = furniture.length === 1 && !furniture[0].flag && furnitureOwned(s, furniture[0]);
+        return {
+            title: '家具柜台', body: (lampFitted ? '父亲已经把工位灯装在维修台旁。' : '购入的陈设会送到锈河镇的家里。') + '\n' + balance,
+            options: furniture.map(product => {
+                const owned = furnitureOwned(s, product);
+                return { label: product.label, detail: owned ? '已布置' : product.price + ' G',
+                    enabled: !owned && gold >= product.price, action: { page: { productId: product.id } } };
+            }),
+        };
+    }
+    if (typeof page === 'object' && 'productId' in page) {
+        const product = furniture.find(entry => entry.id === page.productId);
+        if (!product) return;
+        return { title: product.label, body: product.price + ' G\n' + balance, options: [
+            { label: '确认购买', enabled: !furnitureOwned(s, product) && gold >= product.price,
+                action: { command: { type: 'TownLife', action: 'buyFurniture', objectId: id, productId: product.id } } },
+            { label: '取消', action: { page: 'furniture' } },
+        ] };
+    }
+    if (page === 'bar-tab' || page === 'relief' || page === 'retire') {
         if (page === 'retire') {
             if (!retire) return;
             options.push({ label: '确认隐退', action: { command: { type: 'TownLife', action: 'retire', objectId: id } } });
             return { title: '隐退', body: '和父亲谈起留在锈河的打算。结局播放后可在这里继续探索，保存进度请使用顶部的保存按钮。', options };
         }
-        const action = page === 'bar-tab' ? 'drink' : page === 'furniture' ? 'buyFurniture' : 'donate';
+        const action = page === 'bar-tab' ? 'drink' : 'donate';
         if (!townLifeAvailable(map, id, action, s.flags)) return;
         const contribution = nextReliefContribution(town?.donated);
-        const settled = action === 'buyFurniture' ? town?.workshopLamp === true : action === 'donate' && (s.flags.RELIEF_MEMORIAL || contribution === 0);
+        const settled = action === 'donate' && (s.flags.RELIEF_MEMORIAL || contribution === 0);
         const price = action === 'donate' && !settled ? contribution : townLifePrices[action];
-        const label = action === 'drink' ? '来杯热姜茶' : action === 'buyFurniture' ? '添置工位灯' : '为驿站添一份物资';
+        const label = action === 'drink' ? '来杯热姜茶' : '为驿站添一份物资';
         options.push({ label, detail: price + ' G', enabled: !settled && gold >= price,
             action: { command: { type: 'TownLife', action, objectId: id } } });
         const body = action === 'drink' ? `炉上一直有热茶。到访消费 ${town?.drinks ?? 0} 次。`
-            : action === 'buyFurniture' ? settled ? '父亲已经把工位灯装在维修台旁。' : '备一盏工位灯给父亲，晚上修车时就能照清零件。'
-                : settled ? '驿站补给募集完成。公会把补给记录刻在室内的风路捐助纪念牌上。'
-                    : `为驿站筹措饮水和绷带。已捐 ${town?.donated ?? 0}/${reliefTarget} G。`;
-        return { title: page === 'bar-tab' ? '东岸酒吧 · 点饮品' : page === 'furniture' ? '修理铺 · 家居布置' : '公会 · 驿站捐助',
+            : settled ? '驿站补给募集完成。公会把补给记录刻在室内的风路捐助纪念牌上。'
+                : `为驿站筹措饮水和绷带。已捐 ${town?.donated ?? 0}/${reliefTarget} G。`;
+        return { title: page === 'bar-tab' ? '东岸酒吧 · 点饮品' : '公会 · 驿站捐助',
             body: body + '\n' + balance, options };
     }
     const group = typeof page === 'object' ? page.group : page;

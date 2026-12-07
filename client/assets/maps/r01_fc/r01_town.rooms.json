@@ -1215,6 +1215,10 @@
     "title": "父亲修理铺",
     "width": 10,
     "height": 9,
+    "conditionalDecor": [
+      { "x": 4, "y": 1, "gid": 777, "requiresFlag": "HOME_FURNITURE_PRINT" },
+      { "x": 2, "y": 3, "gid": 785, "requiresFlag": "HOME_FURNITURE_RUG" }
+    ],
     "door": {
       "x": 8,
       "y": 21

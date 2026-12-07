@@ -28,9 +28,9 @@ interface Crew {
 }
 interface Combatant { entity: Entity; unitId: string; name: string; tank?: Entity; }
 
-function combatant(ecs: World<Components>, entity: Entity, tank?: Entity): Combatant {
+function combatant(ecs: World<Components>, entity: Entity, tank?: Entity, heroName?: string): Combatant {
     const unitId = ecs.get(entity, 'identity').persistentId;
-    const name = ecs.has(entity, 'partyMember') ? ecs.get(entity, 'partyMember')!.name : '主角';
+    const name = ecs.has(entity, 'partyMember') ? ecs.get(entity, 'partyMember')!.name : heroName ?? '主角';
     const vehicleId = ecs.get(entity, 'driver').vehicleId;
     const vehicle = tank ?? (vehicleId ? ecs.query('identity', 'vehicle').find(id => ecs.get(id, 'identity').persistentId === vehicleId) : undefined);
     return { entity, unitId, name, tank: vehicle };
@@ -48,7 +48,7 @@ function battleCrew(ecs: World<Components>, battle: BattleState): Crew {
         .find(entity => ecs.get(entity, 'battleUnit').battleId === battle.id);
     if (hero === undefined) throw new Error(`Missing crew for ${battle.id}`);
     const { vehicleEntity, inventoryEntity, enemiesByUnitId } = ecs.get(hero, 'battleCrew');
-    const members = [combatant(ecs, hero, vehicleEntity), ...ecs.query('battleUnit', 'partyMember', 'actor', 'driver', 'identity')
+    const members = [combatant(ecs, hero, vehicleEntity, battle.heroName), ...ecs.query('battleUnit', 'partyMember', 'actor', 'driver', 'identity')
         .filter(id => id !== hero && ecs.get(id, 'battleUnit').battleId === battle.id).map(id => combatant(ecs, id))];
     return { hero, inventory: inventoryEntity, enemiesByUnitId, members };
 }
@@ -93,9 +93,10 @@ export function startBattle(ecs: World<Components>, state: GameState, tableId: s
     const companions = sourceObjectId === H07_EVENT ? [] : ecs.query('partyMember', 'actor', 'driver', 'position', 'identity')
         .filter(entity => entity !== heroEntity && !ecs.get(entity, 'partyMember')!.recovery && ecs.get(entity, 'actor').hp > 0
             && ecs.get(entity, 'position').mapId === state.map.mapId).slice(0, 2);
-    const party = [combatant(ecs, heroEntity, tankEntity), ...companions.map(entity => combatant(ecs, entity))];
+    const party = [combatant(ecs, heroEntity, tankEntity, state.heroName), ...companions.map(entity => combatant(ecs, entity))];
     state.battle = { id, mapId: state.map.mapId, source, sourceObjectId, backgroundKey,
         ...(fieldEntityId ? { fieldEntityId } : {}),
+        ...(state.heroName ? { heroName:state.heroName } : {}),
         ...(party.length > 1 ? { partyIds: party.map(member => member.unitId), activeMemberId: party.find(member => living(ecs, member))?.unitId } : {}),
         round: 0, phase: 'command', outcome: null, gold: 0, experience: 0, loot: [], log: [] };
     for (const member of party) syncMember(ecs, member, id);
@@ -272,7 +273,7 @@ function settle(ecs: World<Components>, state: GameState, crew: Crew, outcome: '
             const actor = ecs.get(member.entity, 'actor');
             const growth = advanceExperience(actor,battle.experience);
             ecs.set(member.entity, 'actor', actor);
-            if (growth) levels.push(`${member.entity === hero ? '' : member.name}升至${actor.level}级。`);
+            if (growth) levels.push(`${member.name}升至${actor.level}级。`);
         }
         const drops: string[] = [];
         if (battle.sourceObjectId === H07_EVENT) {

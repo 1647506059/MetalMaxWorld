@@ -8,6 +8,8 @@ const interiorFiles = ['Laboratory.tmj', 'AssemblyFloor.tmj'];
 const outpostTiles = require('./chapter-outpost-tiles.json');
 const { addTownRooms } = require('./town-rooms.cjs');
 const { addRecruitmentMaps, recruitmentSources } = require('./recruitment-maps.cjs');
+const { chapterTableReader } = require('./read-chapter-table.cjs');
+const systemSites = 'config/chapter01/system-sites.tsv';
 const { publishChapterTables } = require('./export-chapter-tables.cjs');
 const previousTowns = [require('./pre-rebuild-town-layouts.json'), require('./pre-house-rebuild-town-layouts.json')];
 const outpostAtlas = 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png';
@@ -122,12 +124,37 @@ function build() {
         targetSpawnId: 'from_surface', returnSpawnId: 'from_factory', requiresFlag: 'R01_SURFACE' });
     const facilityTemplates = rustRooms.flatMap(room => room.objects);
     const field = require('./first-chapter-field.cjs').addFieldSites(world, manifest, {...town,objects:facilityTemplates}, townView);
-    const townRooms = addTownRooms({r01_town:town,...field.maps},{r01_town:rustRooms,...field.rooms},
-        read(path.join(townDir, 'wasteland_r01_field.tsj')));
+    const townAtlas = read(path.join(townDir, 'wasteland_r01_field.tsj'));
+    const townRooms = addTownRooms({r01_town:town,...field.maps},{r01_town:rustRooms,...field.rooms},townAtlas);
     const recruitment = addRecruitmentMaps(world, townRooms.maps, root);
     assembleOutposts(manifest, layers);
     const maps = { r01_world: world, r01_town: town, ...field.maps,...townRooms.maps, ...recruitment.maps,
         ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) };
+    const readSiteTable = chapterTableReader(path.join(root, path.dirname(systemSites)));
+    for (const site of readSiteTable(path.basename(systemSites), ['mapId','id','kind','x','y','label','text','unlockFlag','decorGid'])) {
+        const {mapId,id,kind,label,text,unlockFlag} = site;
+        const map = maps[mapId], x = Number(site.x), y = Number(site.y);
+        if (!map || !id || !label || !text || !site.x || !site.y || !Number.isInteger(x) || !Number.isInteger(y)
+            || x < 0 || y < 0 || x >= map.width || y >= map.height || !map.walk[y*map.width+x]
+            || map.objects.some(object => object.id === id || object.x === x && object.y === y))
+            throw Error(`Invalid system site ${mapId}/${id}`);
+        const properties = {
+            transfer: { transferPad:true, requiresMode:'walk' }, memory: { memoryCenter:true, requiresMode:'walk' },
+            buried: { buried:true, fieldAction:'salvage', requiresMode:'walk' }, discovery: { requiresMode:'walk' },
+        }[kind];
+        if (!properties || kind === 'discovery' && !map.drive[y*map.width+x]) throw Error(`Invalid system site kind ${mapId}/${kind}`);
+        if (kind === 'transfer') {
+            const view = mapId === 'r01_town' ? townView : field.views[mapId];
+            const decor = view?.layers.find(layer => layer.name === 'Decor');
+            const gid = Number(site.decorGid), index = y * map.width + x;
+            if (!decor || decor.data[index] || map.spawns.transfer || !townAtlas.tiles.some(tile=>tile.id+1 === gid && tile.type === 'parking_bay'))
+                throw Error(`Invalid transfer platform ${mapId}/${id}`);
+            decor.data[index] = gid;
+            map.spawns.transfer = {x,y,facing:'south'};
+        }
+        map.objects.push({id,kind:kind === 'discovery' || kind === 'buried' ? 'landmark' : 'facility',
+            x,y,width:1,height:1,label,text,unlockFlag,...properties});
+    }
     for (const map of Object.values(maps)) {
         map.contentVersion = world.contentVersion;
         for (const portal of map.portals) portal.animate = true;
@@ -345,6 +372,7 @@ function publish() {
         }),
         recruitment: recruitmentSources.map(file => ({ source: `client/${file}`,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex') })),
+        systemSites: { source: `client/${systemSites}`, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, systemSites))).digest('hex') },
         assets: Object.entries(files).map(([file, source]) => ({ file, source,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));
     console.log(`Chapter one: ${Object.keys(content.maps).length} maps, ${Object.keys(worldChunks.chunks).length} overworld chunks, ${content.maps.r01_world.width}x${content.maps.r01_world.height} overworld.`);

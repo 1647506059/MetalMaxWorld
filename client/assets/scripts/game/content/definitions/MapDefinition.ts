@@ -19,6 +19,9 @@ export interface Portal extends Point {
     blockedText?: string;
 }
 export interface MapObject extends Bounds {
+    buried?: true;
+    transferPad?: true;
+    memoryCenter?: true;
     recruitment?: 'mechanic' | 'fighter';
     recoveryPoint?: true;
     fieldAction?: 'rest' | 'salvage' | 'foot-cache' | 'camp-talk' | 'sign' | 'breach' | 'disable-cannon';

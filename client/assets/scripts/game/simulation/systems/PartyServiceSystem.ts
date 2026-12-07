@@ -21,12 +21,17 @@ interface PreparedService {
 export function prepareService(ecs: World<Components>, state: GameState, map: MapDefinition, objects: MapEntities,
     command: ChapterCommand | BattleEquipmentAction, sequence: number, serviceTown?: MapDefinition): PreparedService | { error: string } {
     const hero = requireEntity(ecs, HERO, 'actor', 'driver', 'position');
-    const vehicle = linkedVehicleEntity(ecs, hero);
+    const driver = ecs.get(hero, 'driver');
+    const explicitName = command.type === 'Equipment' && command.action === 'name' && command.vehicleId !== undefined;
+    const vehicle = explicitName
+        ? ecs.query('identity', 'vehicle', 'position').find(entity => ecs.get(entity, 'identity').persistentId === command.vehicleId)
+        : linkedVehicleEntity(ecs, hero);
+    if (vehicle === undefined) return { error: '没有找到这辆战车。' };
     const inventory = requireEntity(ecs, INVENTORY, 'inventory');
     const shop = command.type === 'Shop' ? objects.object(map.id, command.objectId) ?? null : null;
     const party = {
         actor: ecs.get(hero, 'actor'), vehicle: ecs.get(vehicle, 'vehicle'), inventory: ecs.get(inventory, 'inventory'),
-        hero: ecs.get(hero, 'position'), tank: ecs.get(vehicle, 'position'), driver: ecs.get(hero, 'driver'),
+        hero: ecs.get(hero, 'position'), tank: ecs.get(vehicle, 'position'), driver,
         flags: state.flags, sequence,
     };
     const plan = command.type === 'Equip' ? prepareBattleEquipment(party, command) : prepareChapterAction(party, map, command, shop, serviceTown);

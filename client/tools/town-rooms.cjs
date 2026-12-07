@@ -39,6 +39,21 @@ function addTownRooms(towns, plans, tileset) {
                     drive[i] = Number(Boolean(driveEntry && tile.drive));
                 }
             }
+            const decorUnlockFlags = {};
+            if (room.conditionalDecor?.length) {
+                const layerIndex = layers.findIndex(layer => layer.name === 'Decor');
+                const decor = { name: 'Decor', data: [...layers[layerIndex].data] };
+                layers[layerIndex] = decor;
+                for (const {x,y,gid,requiresFlag} of room.conditionalDecor) {
+                    const index = y * width + x, tile = tiles[gid];
+                    if (![x,y].every(Number.isSafeInteger) || x < 0 || y < 0 || x >= width || y >= height ||
+                        !tile || decor.data[index] || !/^HOME_FURNITURE_[A-Z0-9_]+$/.test(requiresFlag) ||
+                        tile.collision && (Number(tile.walk) !== walk[index] || (driveEntry && Number(tile.drive) !== drive[index])))
+                        throw Error(`Invalid conditional Decor tile in ${id} at ${x},${y}`);
+                    decor.data[index] = gid;
+                    decorUnlockFlags[index] = requiresFlag;
+                }
+            }
             const outside = {x:door.x,y:door.y+1,facing:'south'};
             const inside = {...spawn,facing:'north'};
             const townSpawn = `from_${key}`;
@@ -70,7 +85,8 @@ function addTownRooms(towns, plans, tileset) {
             town.objects.push({id:`door.${id}`,...door,width:lanes,height:1,kind:'direction',label:title,
                 text:`从门口进入${title}。`});
             maps[id] = map;
-            views[id] = {width,height,originX:0,originY:0,atlas:'town',firstGid:1,layers};
+            views[id] = {width,height,originX:0,originY:0,atlas:'town',firstGid:1,layers,
+                ...(room.conditionalDecor?.length ? {decorUnlockFlags} : {})};
         }
     }
     return {maps,views};

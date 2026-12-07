@@ -3,33 +3,35 @@ import type { LoadedCollision, MapDefinition, MapObject, MapRegistry } from '../
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
 import { inventoryOwner } from '../InventoryOwnership';
 import { HERO, INVENTORY, isPersonalSlot, TANK } from '../contracts/Contracts';
-import type { Components, EquipmentSlot, Position, Snapshot } from '../contracts/Contracts';
+import type { Components, EquipmentSlot, Position, Snapshot, VehicleWeaponSlot } from '../contracts/Contracts';
 import { requireEntity } from '../ecs/EntityQueries';
 import type { Entity, ReadonlyData, World } from '../ecs/World';
 import type { Emit, GameState } from './BattleSystem';
 import { applyTravel, prepareTravel } from './TravelSystem';
 import { vehicleControlledByMember } from './PartySystem';
 import type { TravelPlan } from './TravelSystem';
-import { nearVehicle, partConditionText, tankDriveReady, vehicleLoad, vehicleName } from './VehicleSystem';
+import { chassisEquipment, nearVehicle, tankDriveReady, vehicleLoad, vehicleName, vehiclePartLabels } from './VehicleSystem';
 
 type WorkshopAction = keyof typeof chapterProgress.workshopServices;
-type WorkshopCommand = { type: 'Expedition'; action: WorkshopAction; objectId: string };
+type WorkshopCommand = { type: 'Expedition'; action: WorkshopAction; objectId: string; slot?: VehicleWeaponSlot };
 export type ExpeditionCommand = WorkshopCommand
     | { type:'Expedition'; action:'purchaseStock'; objectId:string; vehicleId:string }
+    | { type:'Expedition'; action:'acquire'; objectId:string; vehicleId:string }
     | { type: 'Expedition'; action: 'board'; vehicleId: string }
     | { type: 'Expedition'; action: 'tow'; vehicleId: string }
     | { type: 'Expedition'; action: 'releaseTow' }
     | { type: 'Expedition'; action: 'scan' }
-    | { type: 'Expedition'; action: 'route'; destination: string; transport: 'road' | 'radio' };
+    | { type: 'Expedition'; action: 'route'; destination: string; transport: 'radio' }
+    | { type: 'Expedition'; action: 'armTransfer'; objectId: string; destination: string };
 const { garageStock, garageVehicles, workshopServices } = chapterProgress;
 const mechanicCounter = 'facility.r01.vehicle';
 export const GARAGE_SECOND = 'vehicle.workshop.ranger';
 export const GARAGE_RENTAL = 'vehicle.workshop.loaner';
 const detectorItem = 'item.r01.salvage_probe';
+export const routeBeacon = 'item.r01.route_beacon';
 const townIds = ['r01_town', 'r01_pine', 'r01_dune'] as const;
 const vehicleKeys = ['mainGun', 'secondaryGun', 'special', 'engine', 'control'] as const;
-const upgrades = { engine: '强化发动机', shellRack: '扩充特种弹仓', mount: '开设特殊武器座' } as const;
-type VehicleSlot = typeof vehicleKeys[number];
+const upgrades = { engine: '强化发动机', shellRack: '扩充特种弹仓' } as const;
 type Vehicle = Components['vehicle'];
 type EquipmentIds = Partial<Record<EquipmentSlot, string>>;
 interface FleetOption { label: string; detail: string; command: ExpeditionCommand; enabled: boolean; }
@@ -37,9 +39,8 @@ const workActions: ReadonlyArray<[WorkshopAction, string, string]> = [
     ['purchase', '收购' + garageVehicles.purchase.name, '自有战车 · 副炮座已启用'],
     ['rent', '借用' + garageVehicles.rent.name, '借车期间战斗收入减少'],
     ['return', '归还' + garageVehicles.rent.name, '归还附近工坊或停入城镇的备车'],
-    ['engine', upgrades.engine, '本车承载上限 +1000kg'],
-    ['shellRack', upgrades.shellRack, '本车特种弹仓 +2'],
-    ['mount', upgrades.mount, '增加 S-E 安装位'],
+    ['engine', upgrades.engine, '本车承载上限 +' + workshopServices.engine.amount + 'kg'],
+    ['shellRack', upgrades.shellRack, '本车特种弹仓 +' + workshopServices.shellRack.amount + '，车重 +' + workshopServices.shellRack.weightKg + 'kg'],
 ];
 
 function workshopTown(map: MapDefinition, maps: MapRegistry): MapDefinition | undefined {
@@ -47,6 +48,38 @@ function workshopTown(map: MapDefinition, maps: MapRegistry): MapDefinition | un
 }
 function vehicleEntries(snapshot: ReadonlyData<Snapshot>) {
     return snapshot.ecs.entities.filter(entry => entry.components.vehicle && entry.components.identity?.kind === 'vehicle');
+}
+function openableMounts(vehicle: Vehicle): readonly VehicleWeaponSlot[] {
+    return (chassisEquipment(vehicle).openableMounts ?? []).filter(slot=>!(vehicle.mountSlots ?? []).includes(slot) && !vehicle[slot]);
+}
+
+function updateWorkshopVehicle(vehicle: Vehicle, action: 'engine' | 'shellRack' | 'mount', slot?: VehicleWeaponSlot): { label: string } | { error: string } {
+    const previous = vehicleLoad(vehicle);
+    let label: string;
+    if (action === 'engine') {
+        if ((vehicle.engineUpgrade ?? 0) >= 2) return {error:'发动机改造已达上限。'};
+        vehicle.engineUpgrade = (vehicle.engineUpgrade ?? 0) + 1;
+        label = upgrades.engine;
+    } else if (action === 'shellRack') {
+        if ((vehicle.shellCapacityUpgrade ?? 0) >= 2) return {error:'特种弹仓改造已达上限。'};
+        vehicle.shellCapacityUpgrade = (vehicle.shellCapacityUpgrade ?? 0) + 1;
+        label = upgrades.shellRack;
+    } else {
+        const openings = openableMounts(vehicle);
+        const target = slot ?? (openings.includes('special') ? 'special' : openings[0]);
+        if (!target || !openings.includes(target)) return {error:'该车型没有可开的对应武器孔。'};
+        vehicle.mountSlots = [...(vehicle.mountSlots ?? ['mainGun', 'secondaryGun']), target];
+        vehicle.mountUpgrades = [...(vehicle.mountUpgrades ?? []), target];
+        label = '开设' + vehiclePartLabels[target] + '座';
+    }
+    const load = vehicleLoad(vehicle);
+    if (load.remainingKg < 0 && load.remainingKg <= previous.remainingKg) return {error:'改造后超载，请先卸下装甲或提高承载。'};
+    vehicle.maxSp = load.armorLimit;
+    return {label};
+}
+
+function stockAt(row: typeof garageStock[number], map: MapDefinition, objectId: string): boolean {
+    return row.source === 'purchase' ? objectId === mechanicCounter : row.mapId === map.id && row.objectId === objectId;
 }
 const allowedTown = (mapId: string) => townIds.some(id => id === mapId);
 function evacuationRoute(map: MapDefinition, flags: Readonly<Record<string, boolean>>, maps: MapRegistry) {
@@ -58,50 +91,58 @@ function evacuationRoute(map: MapDefinition, flags: Readonly<Record<string, bool
     if (!point || movementBarrier(target, point, 'drive', flags) || portalAt(target, point)) return;
     return { target, spawn: exit.targetSpawnId };
 }
-function canRoute(snapshot: Pick<ReadonlyData<Snapshot>, 'flags' | 'returnPoints' | 'map'>, map: MapDefinition,
-    target: MapDefinition | undefined, mode: 'walk' | 'drive', transport: 'road' | 'radio'): boolean {
-    if (!snapshot.flags.R01_HOME || !target || !allowedTown(target.id) || !snapshot.returnPoints[target.id]) return false;
-    if (target.id === map.id || target.id === map.parentTownId) return false;
-    if (transport === 'radio') return mode === 'drive' && !map.parentTownId && !map.evacuation && map.id !== 'r01_factory';
-    return transport === 'road' && mode === 'walk' && !map.parentTownId && allowedTown(map.id);
+function visitedTown(snapshot: Pick<ReadonlyData<Snapshot>, 'flags' | 'returnPoints'>, map: MapDefinition,
+    target: MapDefinition | undefined): target is MapDefinition {
+    return !!target && allowedTown(target.id) && target.id !== (map.parentTownId ?? map.id)
+        && !!(snapshot.flags['visited.'+target.id] || snapshot.returnPoints[target.id]);
 }
 
-export function fleetOptions(snapshot: ReadonlyData<Snapshot>, map: MapDefinition, maps: MapRegistry, object?: Pick<MapObject, 'id'>): FleetOption[] {
+export function fleetOptions(snapshot: ReadonlyData<Snapshot>, map: MapDefinition, maps: MapRegistry, object?: Pick<MapObject, 'id' | 'transferPad'>): FleetOption[] {
     if (!snapshot.flags.R01_HOME) return [];
     const hero = snapshot.ecs.entities.find(entry => entry.components.identity?.persistentId === HERO)!.components;
     const current = vehicleEntries(snapshot).find(entry => entry.components.identity?.persistentId === hero.driver!.vehicleId);
     const membership = vehicleEntries(snapshot).map(entry => entry.components.identity!.persistentId);
     const bag = snapshot.ecs.entities.find(entry => entry.components.identity?.persistentId === INVENTORY)!.components.inventory!;
     const cash = bag.money;
+    if (object?.transferPad && hero.driver!.mode === 'walk') return townIds.flatMap(id => {
+        const target = maps[id];
+        if (!visitedTown(snapshot,map,target) || !target.spawns.transfer) return [];
+        return [{label:target.title,detail:'踏上装置后转送',enabled:true,
+            command:{type:'Expedition',action:'armTransfer',objectId:object.id,destination:id}}];
+    });
+    const acquisitions = !object || hero.driver!.mode !== 'walk' ? [] : garageStock.flatMap((row): FleetOption[] => {
+        if (!stockAt(row,map,object.id) || !snapshot.flags[row.unlockFlag] || membership.includes(row.id)) return [];
+        const label = row.source === 'discover' ? '调查并登记' : row.source === 'handover' ? '接收' : '收购';
+        return [{ label:label+row.name, detail:row.detail+(row.price ? ' · '+row.price+'G' : ''), enabled:cash>=row.price,
+            command:{type:'Expedition',action:row.source === 'purchase' ? 'purchaseStock' : 'acquire',objectId:object.id,vehicleId:row.id} }];
+    });
     if (object?.id === mechanicCounter) {
         const town = workshopTown(map, maps);
+        const vehicle = current?.components.vehicle;
+        const parkedMap = current?.components.position?.mapId;
+        const ready = !!vehicle && !vehicle.rental && !!parkedMap && (parkedMap === town?.id || parkedMap === map.id);
         const workshop: FleetOption[] = workActions.flatMap(([action, label, detail]) => {
             if (action === 'purchase' && membership.includes(GARAGE_SECOND) || action === 'rent' && membership.includes(GARAGE_RENTAL)
-                || action === 'return' && !membership.includes(GARAGE_RENTAL) || action === 'mount' && !current?.components.vehicle?.mountSlots) return [];
-            const vehicle = current?.components.vehicle;
-            const ready = current?.components.position?.mapId === town?.id || current?.components.position?.mapId === map.id;
-            const available = action === 'engine' ? (vehicle?.engineUpgrade || 0) < 2 : action === 'shellRack'
-                ? (vehicle?.shellCapacityUpgrade || 0) < 2 : action === 'mount' ? !vehicle?.mountSlots?.includes('special') : true;
-            const upgrade = action in upgrades;
+                || action === 'return' && !membership.includes(GARAGE_RENTAL)) return [];
+            const available = action !== 'engine' && action !== 'shellRack'
+                || ready && 'label' in updateWorkshopVehicle({...vehicle!},action);
             const price = workshopServices[action].price;
             return [{ label, detail: detail + (price ? ' · ' + price + 'G' : ' · 免费'),
                 command: { type: 'Expedition', action, objectId: object.id },
-                enabled: cash >= price && available && (!upgrade || ready && !vehicle?.rental) }];
+                enabled: cash >= price && available }];
         });
-        workshop.push(...garageStock.filter(row=>snapshot.flags[row.unlockFlag] && !membership.includes(row.id)).map((row):FleetOption=>({
-            label:'收购'+row.name,detail:row.detail+' · '+row.price+'G',enabled:cash>=row.price,
-            command:{type:'Expedition',action:'purchaseStock',objectId:object.id,vehicleId:row.id},
-        })));
-        return workshop;
+        if (vehicle && !vehicle.rental) {
+            for (const slot of openableMounts(vehicle)) {
+                const label = '开设' + vehiclePartLabels[slot] + '座';
+                workshop.push({ label, detail:'车重 +' + workshopServices.mount.weightKg + 'kg · ' + workshopServices.mount.price + 'G',
+                    enabled:ready && cash >= workshopServices.mount.price && 'label' in updateWorkshopVehicle({...vehicle},'mount',slot),
+                    command:{type:'Expedition',action:'mount',slot,objectId:object.id} });
+            }
+        }
+        return [...workshop, ...acquisitions];
     }
-    if (object) return [];
+    if (object) return acquisitions;
     const options: FleetOption[] = [];
-    if ((map.id === 'r01_world' || map.evacuation) && bag.items.some(item => item.templateId === detectorItem))
-        options.push({ label:'探测附近物资', detail:'扫描未调查的物资点', enabled:true, command:{type:'Expedition',action:'scan'} });
-    const evacuation = hero.driver!.mode === 'drive' ? evacuationRoute(map, snapshot.flags, maps) : undefined;
-    if (evacuation) options.push({ label:'车载领航 · 撤回荒原', detail:'撤回' + evacuation.target.title + '的入口安全点',
-        enabled: !!current?.components.vehicle && tankDriveReady(current.components.vehicle),
-        command:{type:'Expedition',action:'route',destination:evacuation.target.id,transport:'radio'} });
     const towing = hero.driver!.towedVehicleId;
     const memberCars=new Set(snapshot.ecs.entities.flatMap(({components:entry}) =>
         entry.partyMember && entry.driver?.mode==='drive' ? [entry.driver.vehicleId] : []));
@@ -119,15 +160,26 @@ export function fleetOptions(snapshot: ReadonlyData<Snapshot>, map: MapDefinitio
                 command: { type: 'Expedition', action: 'tow', vehicleId: id } });
         }
     }
-    for (const target of townIds.map(id => maps[id])) {
-        const mode = hero.driver!.mode;
-        const transport = mode === 'drive' ? 'radio' : 'road';
-        if (canRoute(snapshot, map, target, mode, transport)) {
-            const label = transport === 'radio' ? '车载领航' : '搭乘中转车';
-            options.push({ label: label + ' · ' + target.title, detail: transport === 'radio' ? '驾驶当前战车前往到过的城镇' : '步行中转 · 停车位置保留',
-                enabled: transport === 'road' || !!current?.components.vehicle && tankDriveReady(current.components.vehicle),
-                command: { type: 'Expedition', action: 'route', transport, destination: target.id } });
-        }
+    return [...options,...expeditionToolOptions(snapshot,map,maps)];
+}
+
+export function expeditionToolOptions(snapshot: ReadonlyData<Snapshot>, map: MapDefinition, maps: MapRegistry): FleetOption[] {
+    if (!snapshot.flags.R01_HOME) return [];
+    const {driver} = snapshot.ecs.entities.find(entry => entry.components.identity?.persistentId === HERO)!.components;
+    const {items} = snapshot.ecs.entities.find(entry => entry.components.identity?.persistentId === INVENTORY)!.components.inventory!;
+    const hasTool = (id: string, owner: string) => items.some(item => item.templateId === id && inventoryOwner(item) === owner);
+    const options: FleetOption[] = [];
+    if (hasTool(detectorItem,HERO)) options.push({label:'物资探针',detail:'探测附近的埋藏物',enabled:true,command:{type:'Expedition',action:'scan'}});
+    if (driver?.mode !== 'drive' || !hasTool(routeBeacon,driver.vehicleId)) return options;
+    const current = vehicleEntries(snapshot).find(entry => entry.components.identity?.persistentId === driver.vehicleId)?.components.vehicle;
+    const enabled = !!current && tankDriveReady(current);
+    const retreat = evacuationRoute(map,snapshot.flags,maps);
+    const travel = (destination: string, label: string, detail: string): FleetOption => ({label,detail,enabled,
+        command:{type:'Expedition',action:'route',destination,transport:'radio'}});
+    if (retreat) options.push(travel(retreat.target.id,'车载领航器 · 撤回荒原',retreat.target.title));
+    else if (map.id === 'r01_world' || allowedTown(map.id)) for (const id of townIds) {
+        const target = maps[id];
+        if (visitedTown(snapshot,map,target)) options.push(travel(id,'车载领航器 · '+target.title,'当前战车随行'));
     }
     return options;
 }
@@ -135,6 +187,7 @@ export function fleetOptions(snapshot: ReadonlyData<Snapshot>, map: MapDefinitio
 type Plan =
     | { action: 'board'; travel: TravelPlan; next: Entity; previous: Entity; inventory: Entity; mounts: EquipmentIds; stored: Vehicle['storedMounts'] }
     | { action: 'route'; target: MapDefinition; spawn: string; from: Position }
+    | { action: 'armTransfer'; sourceMapId: string; target: MapDefinition }
     | { action: 'scan'; label: string }
     | { action: 'hitch'; hero: Entity; driver: Components['driver']; detached?: { entity: Entity; position: Position }; label: string }
     | { action: 'add'; id: string; position: Position; vehicle: Vehicle; inventory: Entity; price: number }
@@ -164,6 +217,15 @@ function berth(ecs: World<Components>, town: MapDefinition, flags: Record<string
         }
     }
 }
+function prepareRegistration(ecs: World<Components>, state: GameState, inventory: Entity, map: MapDefinition,
+    id: string, vehicle: Vehicle, price: number, point = map.spawns.garage, collision?: LoadedCollision): Plan | { error: string } {
+    if (fleetVehicle(ecs,id) !== undefined) return unavailable('车队已登记过这辆车。');
+    if (ecs.get(inventory,'inventory').money < price) return unavailable('持有金钱不足。');
+    const position = berth(ecs,map,state.flags,point,undefined,collision);
+    if (!position) return unavailable('附近没有空余车位。');
+    return {action:'add',id,position,vehicle:{...vehicle,maxSp:vehicleLoad(vehicle).armorLimit},inventory,price};
+}
+
 export function prepareExpedition(ecs: World<Components>, state: GameState, map: MapDefinition, maps: MapRegistry,
     command: ExpeditionCommand, counter?: MapObject, collision?: LoadedCollision, field?: readonly ReadonlyData<MapObject>[]): Plan | { error: string } {
     if (!state.flags.R01_HOME) return unavailable('先去锈河镇向父亲报平安。');
@@ -173,23 +235,34 @@ export function prepareExpedition(ecs: World<Components>, state: GameState, map:
     const inventory = requireEntity(ecs, INVENTORY, 'inventory');
     const bag = ecs.get(inventory, 'inventory');
     if (command.action === 'scan') {
-        if ((map.id !== 'r01_world' && !map.evacuation) || !bag.items.some(item => item.templateId === detectorItem)) return unavailable('需要在野外使用物资探针。');
-        const target = (field ?? map.objects).filter(object => (object.fieldAction === 'foot-cache' || object.fieldAction === 'salvage')
+        if (!bag.items.some(item => item.templateId === detectorItem && inventoryOwner(item) === HERO)) return unavailable('主角没有携带物资探针。');
+        const target = (field ?? map.objects).filter(object => object.buried
             && !state.flags[object.id] && (!object.unlockFlag || state.flags[object.unlockFlag]))
             .map(object => ({dx:object.x-from.x,dy:object.y-from.y}))
             .map(offset => ({...offset,range:Math.abs(offset.dx)+Math.abs(offset.dy)}))
             .filter(offset=>offset.range<=18).sort((a,b)=>a.range-b.range)[0];
         const direction = target && ((target.dy<0?'北':target.dy>0?'南':'') + (target.dx<0?'西':target.dx>0?'东':''));
         return { action:'scan', label: target ? target.range ? '探针在' + direction + '侧约 ' + target.range + ' 格处发现信号。' : '探针在脚下发现信号。'
-            : '附近未发现未调查的物资。' };
+            : '附近没有埋藏物的信号。' };
+    }
+    if (command.action === 'armTransfer') {
+        const target = maps[command.destination];
+        if (!counter?.transferPad || driver.mode !== 'walk' || !interactionInReach(counter,from)
+            || counter.unlockFlag && !state.flags[counter.unlockFlag]) return unavailable('请步行到转送装置前调查。');
+        if (!visitedTown(state,map,target) || !target.spawns.transfer) return unavailable('只能转送到已到访的其他城镇。');
+        return {action:'armTransfer',sourceMapId:map.id,target};
     }
     if (command.action === 'route') {
         const target = maps[command.destination];
-        const evacuation = driver.mode === 'drive' && command.transport === 'radio' ? evacuationRoute(map, state.flags, maps) : undefined;
+        if (driver.mode !== 'drive' || command.transport !== 'radio'
+            || !bag.items.some(item => item.templateId === routeBeacon && inventoryOwner(item) === driver.vehicleId))
+            return unavailable('请在装备领航器的战车内使用。');
+        const evacuation = evacuationRoute(map, state.flags, maps);
         const retreat = evacuation?.target.id === command.destination ? evacuation : undefined;
-        if (!retreat && !canRoute(state, map, target, driver.mode, command.transport)) return unavailable('仅可前往已到访且可中转的其他城镇，或撤回当前地区的入口。');
-        if (driver.mode === 'drive' && !tankDriveReady(ecs.get(current, 'vehicle'))) return unavailable('战车无法自走。');
-        const spawn = retreat?.spawn ?? (driver.mode === 'drive' ? 'garage' : 'gate_safe');
+        if (!retreat && (!(map.id === 'r01_world' || allowedTown(map.id)) || !visitedTown(state,map,target)))
+            return unavailable('领航器可从迷宫撤回野外，或驶向已到访的城镇。');
+        if (!tankDriveReady(ecs.get(current, 'vehicle'))) return unavailable('战车无法自走。');
+        const spawn = retreat?.spawn ?? 'garage';
         if (!target.spawns[spawn] || !passable(target, target.spawns[spawn], driver.mode)) return unavailable('目的地暂无法通行。');
         if (driver.mode === 'drive' && ecs.query('vehicle', 'position').some(e => {
             if (e === current) return false;
@@ -228,31 +301,30 @@ export function prepareExpedition(ecs: World<Components>, state: GameState, map:
             mounts: { ...personalMounts(bag.equippedIds), ...ecs.get(next, 'vehicle').storedMounts },
             stored: bankedIds(bag.equippedIds) };
     }
-    if (command.objectId !== mechanicCounter || counter?.id !== command.objectId || driver.mode !== 'walk'
-        || !interactionInReach(counter, from)) return unavailable('请下车后在战车工坊柜台办理。');
-    const town = workshopTown(map, maps);
-    if (!town) return unavailable('本地没有可用车库。');
-    if (command.action==='purchaseStock') {
-        const stock = garageStock.find(row=>row.id===command.vehicleId && state.flags[row.unlockFlag]);
-        if (!stock || fleetVehicle(ecs,command.vehicleId)!==undefined) return unavailable('这一车型还未到货，或已登记在车队。');
-        if (bag.money<stock.price) return unavailable('持有金钱不足。');
-        const position=berth(ecs,town,state.flags);
-        if (!position) return unavailable('停车区已满。');
-        return {action:'add',id:stock.id,position,vehicle:stock.vehicle,inventory,price:stock.price};
+    const reachable = counter?.id === command.objectId && driver.mode === 'walk' && interactionInReach(counter, from);
+    const town = workshopTown(map,maps);
+    if (command.action === 'purchaseStock' || command.action === 'acquire') {
+        const stock = garageStock.find(row=>row.id===command.vehicleId && stockAt(row,map,command.objectId)
+            && (command.action==='purchaseStock') === (row.source==='purchase') && state.flags[row.unlockFlag]);
+        if (!reachable || !stock) return unavailable('请下车靠近交车地点，并确认已满足登记条件。');
+        if (stock.source === 'discover' && counter) {
+            const point: Position = { x:counter.x, y:counter.y, facing:from.facing, mapId:map.id };
+            return prepareRegistration(ecs,state,inventory,map,stock.id,stock.vehicle,stock.price,point,collision);
+        }
+        if (!town) return unavailable('本地没有可用车库。');
+        return prepareRegistration(ecs,state,inventory,town,stock.id,stock.vehicle,stock.price);
     }
+    if (!reachable || command.objectId !== mechanicCounter) return unavailable('请下车后在战车工坊柜台办理。');
+    if (!town) return unavailable('本地没有可用车库。');
     if (!Object.prototype.hasOwnProperty.call(workshopServices, command.action)) return unavailable('未知工坊业务。');
     const price = workshopServices[command.action].price;
     if (bag.money < price) return unavailable('持有金钱不足。');
     if (command.action === 'purchase' || command.action === 'rent') {
         const id = command.action === 'rent' ? GARAGE_RENTAL : GARAGE_SECOND;
-        if (fleetVehicle(ecs, id) !== undefined) return unavailable('车队已登记过这辆车。');
-        const position = berth(ecs, town, state.flags);
-        if (!position) return unavailable('停车区已满。');
         const vehicle: Vehicle = { ...chapterProgress.startingLoadout.vehicle, ...garageVehicles[command.action],
-            special: null, partDamage: {}, mountSlots: ['secondaryGun'],
+            special: null, partDamage: {}, mountSlots: ['mainGun','secondaryGun'],
             ...(command.action === 'rent' ? { rental: true } : {}) };
-        vehicle.maxSp = vehicleLoad(vehicle).armorLimit;
-        return { action: 'add', id, position, vehicle, inventory, price };
+        return prepareRegistration(ecs,state,inventory,town,id,vehicle,price);
     }
     if (command.action === 'return') {
         const loan = fleetVehicle(ecs, GARAGE_RENTAL);
@@ -265,20 +337,9 @@ export function prepareExpedition(ecs: World<Components>, state: GameState, map:
     const currentPosition = ecs.get(current, 'position');
     if (vehicle.rental) return unavailable('出租车辆的配置固定。');
     if (currentPosition.mapId !== town.id && currentPosition.mapId !== map.id) return unavailable('请先把正在使用的战车带回本镇。');
-    if (command.action === 'engine') {
-        if ((vehicle.engineUpgrade || 0) >= 2) return unavailable('发动机改造已达上限。');
-        vehicle.engineUpgrade = (vehicle.engineUpgrade || 0) + 1;
-    } else if (command.action === 'shellRack') {
-        if ((vehicle.shellCapacityUpgrade || 0) >= 2) return unavailable('特种弹仓改造已达上限。');
-        vehicle.shellCapacityUpgrade = (vehicle.shellCapacityUpgrade || 0) + 1;
-    } else {
-        if (!vehicle.mountSlots || vehicle.mountSlots.includes('special')) return unavailable('该车已有特殊武器座。');
-        vehicle.mountSlots = [...vehicle.mountSlots, 'special'];
-    }
-    const load = vehicleLoad(vehicle);
-    if (load.armorLimit < vehicle.sp) return unavailable('车辆已超载。');
-    vehicle.maxSp = load.armorLimit;
-    return { action: 'upgrade', entity: current, vehicle, inventory, price, label: upgrades[command.action] };
+    const result = updateWorkshopVehicle(vehicle,command.action,command.slot);
+    if ('error' in result) return result;
+    return { action: 'upgrade', entity: current, vehicle, inventory, price, label: result.label };
 }
 
 export function applyExpedition(ecs: World<Components>, state: GameState, plan: Plan, emit: Emit): void {
@@ -288,6 +349,11 @@ export function applyExpedition(ecs: World<Components>, state: GameState, plan: 
         state.pending = { id: ++state.transitionSequence, portalId: 'expedition.route', sourceMapId: from.mapId,
             targetMapId: target.id, targetSpawnId: spawn, returnPoint: from };
         emit('TransitionRequested', { transitionId: state.pending.id, targetMapId: target.id, portalId: state.pending.portalId });
+        return;
+    }
+    if (action === 'armTransfer') {
+        state.selectedTransfer = {sourceMapId:plan.sourceMapId,targetMapId:plan.target.id};
+        emit('Interaction',{id:'Expedition',text:`已选${plan.target.title}。步行踏上装置即可转送。`});
         return;
     }
     let text: string;
@@ -332,12 +398,13 @@ export function applyExpedition(ecs: World<Components>, state: GameState, plan: 
         if (action === 'add') {
             ecs.create({ identity: { persistentId: plan.id, kind: 'vehicle', templateId: plan.id },
                 position: plan.position, vehicle: plan.vehicle });
-            text = vehicleName(plan.vehicle) + '已停在本镇车库' + (plan.price ? '，支付 ' + plan.price + 'G。' : '。');
+            const location = plan.position.mapId === state.map.mapId ? '附近' : '本镇车库';
+            text = vehicleName(plan.vehicle) + '已停在' + location + (plan.price ? '，支付 ' + plan.price + 'G。' : '。');
         } else {
             ecs.set(plan.entity, 'vehicle', plan.vehicle);
             text = '已完成' + plan.label + '，支付 ' + plan.price + 'G。';
         }
     }
     ecs.flush();
-    emit('Interaction', { id: 'Expedition', text });
+    emit('Interaction', { id: 'Expedition', text, ...(action === 'add' && !plan.vehicle.rental ? {vehicleId:plan.id} : {}) });
 }

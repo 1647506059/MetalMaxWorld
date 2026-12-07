@@ -4,8 +4,10 @@ import { chapterProgressData } from '../registries/chapter-progress.generated';
 
 type ItemInstance = Components['inventory']['items'][number];
 type WorkshopAction = 'purchase' | 'rent' | 'return' | 'engine' | 'shellRack' | 'mount';
+type GarageSource = 'purchase' | 'discover' | 'handover';
 type TownServiceLocation = { mapId: string; objectId: string; requiresFlag?: string };
 type PricedService = TownServiceLocation & { price: number };
+export type FurnitureProduct = PricedService & { id: string; label: string; flag?: string };
 
 export interface ChapterProgressData {
     startingLoadout: { vehicleName: string; labHp: number; actor: Components['actor']; vehicle: Components['vehicle'] };
@@ -16,15 +18,18 @@ export interface ChapterProgressData {
     partyMembers: Record<PartyRole, {
         id: string; flag: string; maxHp: number; drivingTalent: number; footTalent: number; levelBehind: number;
     }>;
-    workshopServices: Record<WorkshopAction, { price: number }>;
-    garageStock: Array<{id:string; name:string; unlockFlag:string; detail:string; price:number; vehicle:Components['vehicle']}>;
+    workshopServices: Record<WorkshopAction, { price: number; weightKg?: number; amount?: number }>;
+    garageStock: Array<{ id: string; name: string; unlockFlag: string; detail: string; price: number;
+        source: GarageSource; mapId?: string; objectId?: string; vehicle: Components['vehicle'] }>;
     garageVehicles: Record<'purchase' | 'rent', {
         name: string; engine: string; secondaryGun: string | null; sp: number; ammo: number;
     }>;
     townServices: {
         storage: TownServiceLocation & { limit: number };
         drink: PricedService;
-        buyFurniture: PricedService;
+        buyFurniture: FurnitureProduct;
+        furniture: FurnitureProduct[];
+        lodging: PricedService[];
         donate: PricedService & { limit: number };
         vending: PricedService & { itemId: string; prizeItemId: string; prizeChancePercent: number; fullBagRefund: number };
         retire: TownServiceLocation;

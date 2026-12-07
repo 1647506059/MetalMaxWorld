@@ -21,7 +21,7 @@ export type PartyCommand =
     | { type: 'Party'; action: 'assign'; memberId: string; vehicleId: string }
     | { type: 'Party'; action: 'carry'; memberId: string }
     | { type: 'Party'; action: 'loadout'; memberId: string; gear: BattleEquipmentAction }
-    | { type: 'Party'; action: 'service'; vehicleId: string; slot: VehiclePartSlot }
+    | { type: 'Party'; action: 'service'; vehicleId: string; slot: VehiclePartSlot; toolId?: string }
     | { type: 'Party'; action: 'formation'; mode: 'walk' | 'drive' }
     | { type: 'Party'; action: 'moveItem'; instanceId: string; ownerId: string }
     | { type: 'Party'; action: 'discardItem'; instanceId: string }
@@ -30,7 +30,7 @@ export type PartyCommand =
 const memberDefaults = chapterProgress.partyMembers;
 export const companionIds: readonly string[] = Object.values(memberDefaults).map(role => role.id);
 export const roleNames: Record<PartyRole, string> = { mechanic:'机械师', fighter:'格斗家' };
-const consumable = 'item.scrap';
+export const fieldRepairKit = 'item.r01.repair_kit';
 
 type MemberUnit = { member: Entity; actor: Components['actor']; info: Components['partyMember']; driver: Components['driver']; position: Position };
 type PartyPlan =
@@ -200,7 +200,8 @@ export function prepareParty(ecs: World<Components>, state: GameState, map: MapD
         }};
     }
     if (command.action === 'service') {
-        if (!members.some(member=>member.info.role==='mechanic' && !member.info.recovery && member.actor.hp>0))
+        if (!members.some(member=>member.info.role==='mechanic' && !member.info.recovery && member.actor.hp>0
+            && member.position.mapId===position.mapId))
             return fail('需要能行动的机械师。');
         const entity = vehicleEntity(ecs, command.vehicleId);
         if (entity === undefined || !vehiclePartSlots.includes(command.slot)
@@ -209,8 +210,10 @@ export function prepareParty(ecs: World<Components>, state: GameState, map: MapD
         if (vehicle.rental) return fail('租用车辆交由工坊维修。');
         if (vehiclePartCondition(vehicle,command.slot) !== 'damaged') return fail('野外维修只能修复破损部件。');
         const inventory = requireEntity(ecs,INVENTORY,'inventory'), bag = ecs.get(inventory,'inventory');
-        const part = bag.items.findIndex(item=>item.templateId===consumable && inventoryHoldersForMembers(heroDriver.actorId,members).has(inventoryOwner(item)));
-        if (part<0) return fail('需要一件可回收废料。');
+        const localHolders = inventoryHoldersForMembers(heroDriver.actorId,members.filter(member=>member.position.mapId===position.mapId));
+        const part = bag.items.findIndex(item=>item.templateId===fieldRepairKit
+            && (!command.toolId || item.instanceId===command.toolId) && localHolders.has(inventoryOwner(item)));
+        if (part<0) return fail('需要一件修理工具。');
         bag.items.splice(part,1);
         if (vehicle.partDamage) delete vehicle.partDamage[command.slot];
         return {action:'service',entity,vehicle,inventory,bag,text:'机械师已修复' + vehiclePartLabels[command.slot] + '。'};
@@ -391,15 +394,26 @@ export function partyControls(snapshot: ReadonlyData<Snapshot>, map: MapDefiniti
             }
         }
     }
-    if (bag?.items.some(item=>item.templateId===consumable) && members.some(entry=>entry.partyMember!.role==='mechanic' && !entry.partyMember!.recovery)) {
-        for (const entry of entities) {
-            if (!entry.vehicle || entry.vehicle.rental || !nearVehicle(hero.position!,entry.position!,size)) continue;
-            for (const slot of vehiclePartSlots) if (vehiclePartCondition(entry.vehicle,slot)==='damaged')
-                result.push({label:'修复'+vehicleName(entry.vehicle)+'的'+vehiclePartLabels[slot],detail:'消耗一件可回收废料',
-                    command:{type:'Party',action:'service',vehicleId:entry.identity!.persistentId,slot}});
-        }
-    }
+    result.push(...fieldRepairOptions(snapshot,map));
     return result;
+}
+
+export function fieldRepairOptions(snapshot: ReadonlyData<Snapshot>, map: MapDefinition, toolId?: string): Array<{
+    label: string; detail: string; command: Extract<PartyCommand,{action:'service'}>
+}> {
+    const entries = snapshot.ecs.entities.map(entry=>entry.components);
+    const hero = entries.find(entry=>entry.identity?.persistentId===HERO)!;
+    const bag = entries.find(entry=>entry.identity?.persistentId===INVENTORY)?.inventory;
+    const holders = new Set(inventoryHolders(snapshot,map).filter(holder=>!holder.vehicle).map(holder=>holder.id));
+    if (!bag?.items.some(item=>item.templateId===fieldRepairKit && (!toolId || item.instanceId===toolId) && holders.has(inventoryOwner(item))) ||
+        !entries.some(entry=>entry.partyMember?.role==='mechanic' && holders.has(entry.identity!.persistentId))) return [];
+    return entries.flatMap(entry=>{
+        if (!entry.vehicle || entry.vehicle.rental || !nearVehicle(hero.position!,entry.position!,map.vehicleFootprint || 1)) return [];
+        return vehiclePartSlots.filter(slot=>vehiclePartCondition(entry.vehicle!,slot)==='damaged').map(slot=>({
+            label:'修复'+vehicleName(entry.vehicle!)+'的'+vehiclePartLabels[slot],detail:'消耗一件修理工具',
+            command:{type:'Party',action:'service',vehicleId:entry.identity!.persistentId,slot,...(toolId ? {toolId} : {})},
+        }));
+    });
 }
 
 export function partySummary(snapshot: ReadonlyData<Snapshot>): string {

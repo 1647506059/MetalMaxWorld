@@ -1,6 +1,7 @@
 import { enemies, RIVETJAW_BOUNTY, WINDLOCK_KEEPER, WINDLOCK_PATROL } from '../../content/definitions/BattleDefinition';
 import { chapterItems } from '../../content/definitions/ChapterItems';
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
+import type { FurnitureProduct } from '../../content/definitions/ChapterProgress';
 import { interactionInReach } from '../../content/definitions/MapDefinition';
 import type { MapDefinition, MapObject } from '../../content/definitions/MapDefinition';
 import { chapterItemsData } from '../../content/registries/chapter-items.generated';
@@ -14,14 +15,15 @@ import { requireEntity } from '../ecs/EntityQueries';
 import { copy } from '../ecs/World';
 import type { Entity, ReadonlyData, World } from '../ecs/World';
 import type { Emit, GameState } from './BattleSystem';
+import { lodgingPrice, restorePartyHp } from './FieldSites';
 import { Random } from '../random/Random';
 
 type Bag = Components['inventory'];
 type StoredItem = Bag['items'][number];
 type Outcome = NonNullable<BattleState['outcome']>;
 type StorageAction = 'deposit' | 'withdraw';
-type Purchase = 'drink' | 'buyFurniture' | 'donate' | 'vending';
-type CounterAction = StorageAction | Purchase | 'retire';
+type Purchase = 'drink' | 'donate' | 'vending';
+type CounterAction = StorageAction | Purchase | 'retire' | 'stay' | 'buyFurniture';
 
 export interface TownLifeState {
     storage?: StoredItem[];
@@ -36,7 +38,8 @@ export interface TownLifeState {
 
 export type TownLifeCommand =
     | { type: 'TownLife'; objectId: string; action: StorageAction; instanceId: string }
-    | { type: 'TownLife'; objectId: string; action: Purchase | 'retire' }
+    | { type: 'TownLife'; objectId: string; action: 'buyFurniture'; productId?: string }
+    | { type: 'TownLife'; objectId: string; action: Purchase | 'retire' | 'stay' }
     | { type: 'TownLife'; objectId: 'system.adventure'; action: 'setGoldGoal'; amount: number };
 
 const townServices = chapterProgress.townServices;
@@ -56,8 +59,21 @@ export function nextReliefContribution(donated = 0): number {
 
 const questItems = new Set<string>(chapterItemsData.personalItems.filter(item => item.category === 'quest').map(item => item.id));
 
+const furnitureCatalog = [townServices.buyFurniture, ...townServices.furniture];
+
+export function furnitureProducts(map: MapDefinition, objectId: string, flags: Readonly<Record<string, boolean>>): FurnitureProduct[] {
+    return furnitureCatalog.filter(product => product.mapId === map.id && product.objectId === objectId
+        && (!product.requiresFlag || flags[product.requiresFlag]));
+}
+
+export function furnitureOwned(state: ReadonlyData<Pick<Snapshot, 'flags' | 'townLife'>>, product: FurnitureProduct): boolean {
+    return product.flag ? !!state.flags[product.flag] : state.townLife?.workshopLamp === true;
+}
+
 export function townLifeAvailable(map: MapDefinition, objectId: string, action: CounterAction,
     flags: Readonly<Record<string, boolean>>): boolean {
+    if (action === 'buyFurniture') return furnitureProducts(map, objectId, flags).length > 0;
+    if (action === 'stay') return lodgingPrice(map.id, objectId) !== undefined;
     const key = action === 'deposit' || action === 'withdraw' ? 'storage' : action;
     if (!Object.prototype.hasOwnProperty.call(townServices, key)) return false;
     const service = townServices[key];
@@ -75,6 +91,7 @@ interface PreparedTownLife {
     inventory?: { entity: Entity; next: Bag };
     next?: TownLifeState;
     lootSeed?: number;
+    furnitureFlag?: string;
     action: TownLifeCommand['action'];
     objectId: string;
     text: string;
@@ -139,8 +156,25 @@ export function prepareTownLife(ecs: World<Components>, state: GameState, map: M
         return done((deposit ? '已寄存' : '已取出') + chapterItems[item.templateId].name + '。');
     }
 
+    if (command.action === 'stay') {
+        const price = lodgingPrice(map.id, object.id);
+        if (price === undefined) return fail('这里没有住宿服务。');
+        if (bag.money < price) return fail('持有金钱不足。');
+        bag.money -= price;
+        return { ...receipt, inventory: { entity: inventoryId, next: bag }, text: `住宿花费 ${price} G，同行队员已恢复体力。` };
+    }
+    if (command.action === 'buyFurniture') {
+        const productId = command.productId ?? townServices.buyFurniture.id;
+        const product = furnitureProducts(map, object.id, state.flags).find(entry => entry.id === productId);
+        if (!product) return fail('这里没有这件陈设。');
+        if (furnitureOwned(state, product)) return fail(product.label + '已经装好。');
+        if (bag.money < product.price) return fail('持有金钱不足。');
+        bag.money -= product.price;
+        if (product.flag) return { ...done('买下' + product.label + '，已经送往锈河镇的家里。'), furnitureFlag: product.flag };
+        next.workshopLamp = true;
+        return done(chapterLine('town-life.lamp.receipt'));
+    }
     const purchase = command.action;
-    if (purchase === 'buyFurniture' && next.workshopLamp) return fail('工位灯已经装好。');
     if (purchase === 'donate' && (state.flags.RELIEF_MEMORIAL || (next.donated ?? 0) >= reliefTarget)) return fail('这批驿站物资已经筹足。');
     const price = purchase === 'donate' ? nextReliefContribution(next.donated) : townLifePrices[purchase];
     if (bag.money < price) return fail('持有金钱不足。');
@@ -170,10 +204,6 @@ export function prepareTownLife(ecs: World<Components>, state: GameState, map: M
         next.drinks = Math.min(Number.MAX_SAFE_INTEGER, (next.drinks ?? 0) + 1);
         return done(chapterLine('town-life.bar.receipt'));
     }
-    if (purchase === 'buyFurniture') {
-        next.workshopLamp = true;
-        return done(chapterLine('town-life.lamp.receipt'));
-    }
     next.donated = (next.donated ?? 0) + price;
     return done(chapterLine(next.donated >= reliefTarget ? 'town-life.relief.ready' : 'town-life.relief.receipt'));
 }
@@ -181,6 +211,8 @@ export function prepareTownLife(ecs: World<Components>, state: GameState, map: M
 export function applyTownLife(ecs: World<Components>, state: GameState, plan: PreparedTownLife, emit: Emit): void {
     if (plan.inventory) ecs.set(plan.inventory.entity, 'inventory', plan.inventory.next);
     if (plan.next) state.townLife = plan.next;
+    if (plan.action === 'stay') restorePartyHp(ecs);
+    if (plan.furnitureFlag) state.flags[plan.furnitureFlag] = true;
     if (plan.action === 'donate' && (state.townLife?.donated ?? 0) >= reliefTarget) state.flags.RELIEF_MEMORIAL = true;
     if (plan.lootSeed !== undefined) state.random.loot = plan.lootSeed;
     emit('Interaction', { id: plan.objectId, townLifeAction: plan.action, text: plan.text });

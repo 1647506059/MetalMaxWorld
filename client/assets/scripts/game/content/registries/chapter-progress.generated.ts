@@ -14,14 +14,18 @@ export const chapterProgressData: ChapterProgressData = {
     },
     "vehicle": {
       "sp": 20,
-      "maxSp": 100,
+      "maxSp": 120,
       "mainGun": "item.first_main_gun",
       "secondaryGun": null,
       "special": null,
       "chassis": "part.first_chassis",
       "engine": "part.first_engine",
       "control": "part.first_control",
-      "ammo": 12
+      "ammo": 12,
+      "mountSlots": [
+        "mainGun",
+        "secondaryGun"
+      ]
     }
   },
   "grants": {
@@ -133,13 +137,17 @@ export const chapterProgressData: ChapterProgressData = {
       "price": 0
     },
     "engine": {
-      "price": 160
+      "price": 160,
+      "amount": 1000
     },
     "shellRack": {
-      "price": 120
+      "price": 120,
+      "weightKg": 50,
+      "amount": 2
     },
     "mount": {
-      "price": 90
+      "price": 90,
+      "weightKg": 50
     }
   },
   "garageStock": [
@@ -149,10 +157,11 @@ export const chapterProgressData: ChapterProgressData = {
       "unlockFlag": "R01_HOME",
       "detail": "轻量侦察车 · 松原工坊回收型",
       "price": 220,
+      "source": "purchase",
       "vehicle": {
         "name": "苇铃",
         "sp": 38,
-        "maxSp": 72,
+        "maxSp": 160,
         "ammo": 14,
         "chassis": "part.r01.reed_chassis",
         "engine": "part.first_engine",
@@ -162,7 +171,7 @@ export const chapterProgressData: ChapterProgressData = {
         "special": null,
         "partDamage": {},
         "mountSlots": [
-          "secondaryGun"
+          "mainGun"
         ]
       }
     },
@@ -172,10 +181,11 @@ export const chapterProgressData: ChapterProgressData = {
       "unlockFlag": "TIDEWORKS_PUMP_CLEAR",
       "detail": "堤防抢险车 · 标配近距离副炮",
       "price": 360,
+      "source": "purchase",
       "vehicle": {
         "name": "堰巡",
         "sp": 75,
-        "maxSp": 123,
+        "maxSp": 132,
         "ammo": 14,
         "chassis": "part.r01.works_chassis",
         "engine": "part.r01.cargo_engine",
@@ -185,6 +195,7 @@ export const chapterProgressData: ChapterProgressData = {
         "special": null,
         "partDamage": {},
         "mountSlots": [
+          "mainGun",
           "secondaryGun"
         ]
       }
@@ -194,7 +205,10 @@ export const chapterProgressData: ChapterProgressData = {
       "name": "过隘",
       "unlockFlag": "PARTY_MECHANIC",
       "detail": "长途护送车 · 预留较多装甲",
-      "price": 420,
+      "price": 0,
+      "source": "handover",
+      "mapId": "r01_pine_room_vehicle",
+      "objectId": "facility.r01.vehicle",
       "vehicle": {
         "name": "过隘",
         "sp": 81,
@@ -208,7 +222,7 @@ export const chapterProgressData: ChapterProgressData = {
         "special": null,
         "partDamage": {},
         "mountSlots": [
-          "secondaryGun"
+          "mainGun"
         ]
       }
     },
@@ -218,10 +232,11 @@ export const chapterProgressData: ChapterProgressData = {
       "unlockFlag": "PARTY_FIGHTER",
       "detail": "鸣沙快速护路车 · 轻车重火力",
       "price": 480,
+      "source": "purchase",
       "vehicle": {
         "name": "沙鳍",
         "sp": 55,
-        "maxSp": 72,
+        "maxSp": 141,
         "ammo": 10,
         "chassis": "part.r01.reed_chassis",
         "engine": "part.first_engine",
@@ -231,6 +246,7 @@ export const chapterProgressData: ChapterProgressData = {
         "special": null,
         "partDamage": {},
         "mountSlots": [
+          "mainGun",
           "secondaryGun"
         ]
       }
@@ -240,11 +256,14 @@ export const chapterProgressData: ChapterProgressData = {
       "name": "轨燕",
       "unlockFlag": "WINDLOCK_PATROL_CLEAR",
       "detail": "线检机车改装 · 预装特殊投射舱",
-      "price": 550,
+      "price": 0,
+      "source": "discover",
+      "mapId": "r03_windlock",
+      "objectId": "salvage.r03.railskate",
       "vehicle": {
         "name": "轨燕",
         "sp": 82,
-        "maxSp": 106,
+        "maxSp": 85,
         "ammo": 15,
         "chassis": "part.r01.freight_chassis",
         "engine": "part.r01.cargo_engine",
@@ -254,7 +273,7 @@ export const chapterProgressData: ChapterProgressData = {
         "special": "item.r01.impulse_bay",
         "partDamage": {},
         "mountSlots": [
-          "secondaryGun",
+          "mainGun",
           "special"
         ]
       }
@@ -265,10 +284,11 @@ export const chapterProgressData: ChapterProgressData = {
       "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
       "detail": "重装工程车 · 高防护与双武器座",
       "price": 700,
+      "source": "purchase",
       "vehicle": {
         "name": "砧原",
-        "sp": 80,
-        "maxSp": 83,
+        "sp": 66,
+        "maxSp": 66,
         "ammo": 12,
         "chassis": "part.r01.freight_chassis",
         "engine": "part.r01.cargo_engine",
@@ -278,6 +298,7 @@ export const chapterProgressData: ChapterProgressData = {
         "special": "item.r01.impulse_bay",
         "partDamage": {},
         "mountSlots": [
+          "mainGun",
           "secondaryGun",
           "special"
         ]
@@ -315,7 +336,9 @@ export const chapterProgressData: ChapterProgressData = {
       "mapId": "r01_town_room_father",
       "objectId": "facility.r01.father",
       "requiresFlag": "R01_HOME",
-      "price": 60
+      "price": 60,
+      "id": "workshop-lamp",
+      "label": "工位灯"
     },
     "donate": {
       "mapId": "r01_town_room_guild",
@@ -336,6 +359,38 @@ export const chapterProgressData: ChapterProgressData = {
       "mapId": "r01_town_room_father",
       "objectId": "facility.r01.father",
       "requiresFlag": "R01_HOME"
-    }
+    },
+    "furniture": [
+      {
+        "mapId": "r01_town_room_tools",
+        "objectId": "facility.r01.tools",
+        "requiresFlag": "R01_HOME",
+        "price": 45,
+        "id": "wall-print",
+        "label": "墙画",
+        "flag": "HOME_FURNITURE_PRINT"
+      },
+      {
+        "mapId": "r01_town_room_tools",
+        "objectId": "facility.r01.tools",
+        "requiresFlag": "R01_HOME",
+        "price": 70,
+        "id": "woven-rug",
+        "label": "编织地毯",
+        "flag": "HOME_FURNITURE_RUG"
+      }
+    ],
+    "lodging": [
+      {
+        "mapId": "r01_pine_room_inn",
+        "objectId": "r01_pine.inn",
+        "price": 8
+      },
+      {
+        "mapId": "r01_dune_room_inn",
+        "objectId": "r01_dune.inn",
+        "price": 12
+      }
+    ]
   }
 };

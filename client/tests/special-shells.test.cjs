@@ -19,7 +19,8 @@ function fixture({ table = 'encounter.r01.forest', formation = 12000, vehicle = 
     const maps = { r01_world: {
         id: 'r01_world', sceneKey: 'World_R01', title: '特种炮弹测试场', width: 8, height: 8, tileSize: 32,
         contentVersion: 'shell-test', walk: Array(64).fill(1), drive: Array(64).fill(1), vehicleFootprint: 2,
-        spawns: { from_factory: { x: 1, y: 1, facing: 'east' } }, portals: [], safeZones: [], encounterZones: [],
+        spawns: { from_factory: { x: 1, y: 1, facing: 'east' }, garage: { x: 5, y: 5, facing: 'east' } },
+        portals: [], safeZones: [], encounterZones: [],
         encounterRules: { minSteps: 2, chance: 0, graceSteps: 6 },
         objects: [
             { id: shop, kind: 'facility', x: 1, y: 1, width: 1, height: 1, label: '补给处' },
@@ -209,6 +210,10 @@ test('a purchased S-E launcher uses only S-E ammunition from the vehicle counter
     const order = { type: 'Shop', objectId: armory, offerId: 'buy:item.r01.impulse_bay', equipNow: true };
     assert.equal(fixture({ home: false, money: 400 }).send(order).ok, false);
     assert.match(f.buy('special-ammo').error, /先安装 S-E/);
+    assert.match(f.send(order).error, /尚未开设/);
+    assert.equal(f.send({type:'ChangeTravelMode',mode:'walk'}).ok,true);
+    assert.equal(f.send({type:'Expedition',action:'mount',objectId:shop,slot:'special'}).ok,true);
+    assert.equal(f.send({type:'ChangeTravelMode',mode:'drive'}).ok,true);
     const installation = f.send(order);
     assert.equal(installation.ok, true, installation.error);
     for (let i = 0; i < 5; ++i) assert.equal(f.buy('special-ammo').ok, true);
@@ -216,7 +221,7 @@ test('a purchased S-E launcher uses only S-E ammunition from the vehicle counter
     const loaded = f.world.snapshot();
     assert.equal(byKind(loaded, 'vehicle').special, 'item.r01.impulse_bay');
     assert.equal(byKind(loaded, 'vehicle').specialAmmo, 5);
-    assert.equal(byKind(loaded, 'inventory').money, 90);
+    assert.equal(byKind(loaded, 'inventory').money, 0);
     assert.deepEqual(GameWorld.restore(f.maps, loaded).snapshot(), loaded);
     assert.equal(f.start().ok, true);
     const shot = f.turn({ type: 'Attack', weapon: 'special', targetId: f.units()[0].unitId });

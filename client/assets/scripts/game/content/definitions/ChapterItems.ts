@@ -1,5 +1,6 @@
-import type { EquipmentSlot, PersonalEquipmentSlot } from '../../simulation/contracts/Contracts';
+import type { EquipmentSlot, PersonalEquipmentSlot, VehicleWeaponSlot } from '../../simulation/contracts/Contracts';
 import { chapterItemsData } from '../registries/chapter-items.generated';
+import { chapterProgress } from './ChapterProgress';
 
 export type ItemKind = 'vehicleEquipment' | 'vehicleSupply' | 'personalEquipment' | 'personalItem';
 export type SupplyEffect = 'restoreHp' | 'restoreSp' | 'restoreMainAmmo' | 'cleansePerson' | 'cleanseVehicle';
@@ -21,12 +22,11 @@ export interface VehicleEquipmentRow extends ItemRow {
     capacity?: number;
     ammo?: VehicleAmmo;
     ammoCapacity?: number;
-    baseArmorSp?: number;
     spWeightKg?: number;
     upgradeWeightKg?: number;
-    upgradeArmorSp?: number;
     upgradeDefense?: number;
     shellCapacity?: number;
+    openableMounts?: readonly VehicleWeaponSlot[];
 }
 export interface PersonalEquipmentRow extends ItemRow {
     slot: PersonalEquipmentSlot;
@@ -43,7 +43,7 @@ export interface SupplyFields {
     battle?: SupplyScope;
 }
 type PersonalItemRow = ItemRow & ({ category: 'consumable' } & SupplyFields | { category: 'material' | 'quest' });
-type VehicleSupplyRow = ItemRow & SupplyFields;
+type VehicleSupplyRow = ItemRow & Partial<SupplyFields>;
 export interface ShopRow {
     shopId: string;
     offerId: string;
@@ -103,7 +103,7 @@ export const defaultPersonalEquipment = Object.freeze({
 
 const supplies: readonly ChapterSupply[] = [
     ...chapterItemsData.personalItems.filter((row): row is ItemRow & {category: 'consumable'} & SupplyFields => row.category === 'consumable'),
-    ...chapterItemsData.vehicleSupplies,
+    ...chapterItemsData.vehicleSupplies.filter((row): row is ItemRow & SupplyFields => !!row.useId),
 ];
 const supplyLookup = new Map(supplies.flatMap(supply => [[supply.id, supply], [supply.useId, supply]] as const));
 export function chapterSupply(itemId: string): ChapterSupply | undefined { return supplyLookup.get(itemId); }
@@ -121,7 +121,7 @@ export const specialShell = (id: string): Readonly<SpecialShellRow> | undefined 
 type SpecialShellLoad = { chassis: string; loadedShells?: Readonly<Record<string, number>>; shellCapacityUpgrade?: number };
 
 export const specialShellCapacity = (vehicle: SpecialShellLoad): number =>
-    (chapterItems[vehicle.chassis]?.shellCapacity ?? 0) + 2 * (vehicle.shellCapacityUpgrade ?? 0);
+    (chapterItems[vehicle.chassis]?.shellCapacity ?? 0) + chapterProgress.workshopServices.shellRack.amount! * (vehicle.shellCapacityUpgrade ?? 0);
 
 export const specialShellCount = (vehicle: SpecialShellLoad): number =>
     Object.values(vehicle.loadedShells ?? {}).reduce((count, amount) => count + amount, 0);

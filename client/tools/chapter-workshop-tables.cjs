@@ -14,12 +14,21 @@ function compileWorkshopServices({ readTable, maps }) {
     if (!hasWorkshop) throw Error(`${filename}: missing workshop counter with a town garage`);
 
     const services = new Map();
-    for (const row of readTable(filename, ['action', 'price'])) {
+    for (const row of readTable(filename, ['action', 'price', 'weightKg', 'amount'])) {
         const where = `${filename}:${readTable.lineNumber(row)}`;
         const { action, price } = row;
         if (!serviceActions.includes(action)) throw Error(`${where}: unknown workshop action ${action}`);
         if (services.has(action)) throw Error(`${where}: duplicate workshop action ${action}`);
-        services.set(action, { price: nonnegativeInteger(price, 'price', where) });
+        const service = { price: nonnegativeInteger(price, 'price', where) };
+        if (action === 'shellRack' || action === 'mount') {
+            service.weightKg = nonnegativeInteger(row.weightKg, 'weightKg', where);
+            if (!service.weightKg) throw Error(`${where}: chassis modification weight must be positive`);
+        } else if (row.weightKg) throw Error(`${where}: weightKg applies to chassis additions`);
+        if (action === 'shellRack' || action === 'engine') {
+            service.amount = nonnegativeInteger(row.amount, 'amount', where);
+            if (!service.amount) throw Error(`${where}: capacity increase must be positive`);
+        } else if (row.amount) throw Error(`${where}: amount applies to capacity increases`);
+        services.set(action, service);
     }
     const missing = serviceActions.filter(action => !services.has(action));
     if (missing.length) throw Error(`${filename}: missing workshop actions ${missing.join(', ')}`);
@@ -31,7 +40,7 @@ function compileGarageVehicles({ readTable, items, startingLoadout }) {
     const parts = new Map(items.vehicleEquipment.map(part => [part.id, part]));
     const { chassis, control, mainGun } = startingLoadout.vehicle;
     const baseWeight = parts.get(chassis).kg + parts.get(control).kg + parts.get(mainGun).kg;
-    const { baseArmorSp, spWeightKg } = parts.get(chassis);
+    const { spWeightKg } = parts.get(chassis);
     const vehicles = new Map();
     for (const row of readTable(source, ['action', 'name', 'engine', 'secondaryGun', 'sp', 'ammo'])) {
         const where = `${source}:${readTable.lineNumber(row)}`;
@@ -46,7 +55,7 @@ function compileGarageVehicles({ readTable, items, startingLoadout }) {
         if (row.secondaryGun && secondary?.slot !== 'secondaryGun')
             throw Error(`${where}: ${row.secondaryGun} is not a secondaryGun`);
         const sp = nonnegativeInteger(row.sp, 'sp', where), ammo = nonnegativeInteger(row.ammo, 'ammo', where);
-        const maxSp = Math.min(baseArmorSp, Math.floor((engine.capacity - baseWeight - (secondary?.kg ?? 0)) / spWeightKg));
+        const maxSp = Math.floor((engine.capacity - baseWeight - (secondary?.kg ?? 0)) / spWeightKg);
         if (maxSp < 1 || sp > maxSp || ammo > parts.get(mainGun).ammoCapacity)
             throw Error(`${where}: garage vehicle exceeds armor, ammunition or engine capacity`);
         vehicles.set(row.action, { name, engine: engine.id, secondaryGun: secondary?.id ?? null, sp, ammo });
@@ -56,14 +65,15 @@ function compileGarageVehicles({ readTable, items, startingLoadout }) {
     return Object.fromEntries(actions.map(action => [action, vehicles.get(action)]));
 }
 
-function compileGarageStock({readTable, items}) {
+function compileGarageStock({readTable, items, maps}) {
     const file = 'garage-stock.tsv';
-    const columns = ['id','name','price','unlockFlag','detail','chassis','engine','control','mainGun','secondaryGun','special','sp','ammo'];
+    const columns = ['id','name','price','unlockFlag','detail','chassis','engine','control','mainGun','secondaryGun','special','sp','ammo',
+        'source','mapId','objectId','mountSlots'];
     const parts = new Map(items.vehicleEquipment.map(part=>[part.id,part]));
     const seen = new Set(['vehicle.workshop.ranger','vehicle.workshop.loaner']);
     return readTable(file,columns).map(row=>{
         const where = file+':'+readTable.lineNumber(row);
-        const {id,name,unlockFlag,detail} = row;
+        const {id,name,unlockFlag,detail,source,mapId,objectId} = row;
         if (!/^vehicle\.workshop\.[a-z][a-z0-9_]*$/.test(id) || seen.has(id)) throw Error(where+': invalid or duplicate vehicle ID '+id);
         seen.add(id);
         if (!name.trim() || Array.from(name).length>8 || !detail.trim()) throw Error(where+': vehicle name and detail required');
@@ -77,12 +87,20 @@ function compileGarageStock({readTable, items}) {
         const chassis=part('chassis'), engine=part('engine'), control=part('control'), mainGun=part('mainGun');
         const secondaryGun=part('secondaryGun',true), special=part('special',true);
         const mass = [chassis,engine,control,mainGun,secondaryGun,special].reduce((kg,p)=>kg+(p?.kg??0),0);
-        const maxSp = Math.min(chassis.baseArmorSp,Math.floor((engine.capacity-mass)/chassis.spWeightKg));
+        const maxSp = Math.floor((engine.capacity-mass)/chassis.spWeightKg);
         const sp=nonnegativeInteger(row.sp,'sp',where), ammo=nonnegativeInteger(row.ammo,'ammo',where);
         if (maxSp<1 || sp>maxSp || ammo>mainGun.ammoCapacity) throw Error(where+': vehicle exceeds armor, ammunition or engine capacity');
-        return {id,name,unlockFlag,detail,price:nonnegativeInteger(row.price,'price',where),
+        const price = nonnegativeInteger(row.price,'price',where);
+        if (source === 'purchase' ? mapId || objectId || !price :
+            !['discover','handover'].includes(source) || price || !maps[mapId]?.objects.some(object=>object.id===objectId))
+            throw Error(where+': invalid acquisition source or location');
+        const mountSlots = row.mountSlots.split('|');
+        if (new Set(mountSlots).size !== mountSlots.length || mountSlots.some(slot=>!['mainGun','secondaryGun','special'].includes(slot)) ||
+            !mountSlots.includes('mainGun') || secondaryGun && !mountSlots.includes('secondaryGun') || special && !mountSlots.includes('special'))
+            throw Error(where+': invalid initial weapon mounts');
+        return {id,name,unlockFlag,detail,price,source,...(mapId ? {mapId,objectId} : {}),
             vehicle:{name,sp,maxSp,ammo,chassis:chassis.id,engine:engine.id,control:control.id,mainGun:mainGun.id,
-                secondaryGun:secondaryGun?.id??null,special:special?.id??null,partDamage:{},mountSlots:special ? ['secondaryGun','special'] : ['secondaryGun']}};
+                secondaryGun:secondaryGun?.id??null,special:special?.id??null,partDamage:{},mountSlots}};
     });
 }
 

@@ -33,14 +33,15 @@ test('Rust River counters quote and accept only goods they stock, and immediate 
         return {world,send,offers};
     };
     const supplies = atCounter('r01_town_room_vehicle','facility.r01.vehicle');
-    assert.deepEqual(supplies.offers(),['buy:item.repair','buy:item.shells','buy:item.r01.armor_rinse']);
+    assert.ok(supplies.offers().includes('buy:item.r01.route_beacon'));
+    assert.deepEqual(supplies.offers().filter(id=>id!=='buy:item.r01.route_beacon'),['buy:item.repair','buy:item.shells','buy:item.r01.armor_rinse']);
     assert.equal(supplies.send('buy:item.r01.long_cannon').ok,false);
     const parts = atCounter('r01_town_room_vehicle','facility.r01.vehicle-equipment');
     assert.deepEqual(parts.offers(),['buy:item.r01.long_cannon','buy:part.r01.cargo_engine','buy:item.r01.impulse_bay']);
     assert.equal(parts.send('buy:item.r01.impulse_bay').ok,false);
     assert.equal(parts.send('buy:item.shells').ok,false);
     const tools = atCounter('r01_town_room_tools','facility.r01.tools');
-    assert.deepEqual(tools.offers(),['buy:item.heal','buy:item.r01.buffer_gel','buy:item.r01.salvage_probe']);
+    assert.deepEqual(tools.offers(),['buy:item.heal','buy:item.r01.buffer_gel','buy:item.r01.salvage_probe','buy:item.r01.repair_kit']);
     assert.equal(tools.send('buy:item.repair').ok,false);
     const armory = atCounter('r01_town_room_equipment','facility.r01.equipment');
     const equipped = armory.send('buy:item.r01.carbine',true);
@@ -138,10 +139,11 @@ test('every building loads its own indoor map, including two-way vehicle bays an
     const rooms = Object.values(maps).filter(map => map.parentTownId);
     assert.equal(rooms.length,20);
     const occupants = rooms.flatMap(room => room.objects);
-    assert.equal(occupants.filter(object => object.id !== 'landmark.r01.relief_memorial' && !object.recruitment).length,16);
+    assert.equal(occupants.filter(object => object.id !== 'landmark.r01.relief_memorial' && !object.recruitment && !object.memoryCenter).length,16);
+    assert.ok(occupants.some(object => object.memoryCenter));
     assert.ok(occupants.some(object => object.id === 'landmark.r01.relief_memorial'));
     assert.deepEqual(occupants.flatMap(object => object.recruitment ?? []).sort(), ['fighter','mechanic']);
-    assert.ok(towns.every(town => town.objects.every(o => o.kind !== 'facility')));
+    assert.ok(towns.every(town => town.objects.filter(o => o.kind === 'facility').every(o => o.transferPad)));
     for (const map of rooms) {
         const town = maps[map.parentTownId];
         const door = town.portals.find(portal => portal.targetMapId === map.id);
@@ -150,7 +152,7 @@ test('every building loads its own indoor map, including two-way vehicle bays an
         const at = (x,y) => y*map.width+x;
         const namesAt = p => views[map.id].layers.map(layer => atlas.tiles[layer.data[at(p.x,p.y)]-1]?.type);
         for (const service of map.objects) {
-            if (service.kind === 'landmark') continue;
+            if (service.kind === 'landmark' || service.memoryCenter) continue;
             const {resident} = service;
             assert.ok(resident && passable(map,resident,'walk'),map.id+' / '+service.id+' resident floor');
             assert.ok(namesAt(resident).some(name => /^(room_floor|garage_floor|room_rug)/.test(name || '')),

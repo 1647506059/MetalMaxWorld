@@ -88,6 +88,8 @@ test('vehicle withdrawal from each south-road site lands on the original main-ma
         const start = Object.values(map.spawns)[0];
         const before = checkpoint(map, start);
         before.returnPoints.r01_pine = { ...maps.r01_pine.spawns.gate_safe, mapId: 'r01_pine' };
+        const device = {instanceId:'beacon',templateId:'item.r01.route_beacon'};
+        byId(before,'inventory.party').inventory.items.push(device);
         const world = GameWorld.restore(maps, before);
         const options = fleetOptions(world.snapshot(), map, maps);
         const evacuation = options.find(option => option.command.destination === worldMap.id);
@@ -102,6 +104,17 @@ test('vehicle withdrawal from each south-road site lands on the original main-ma
         assert.deepEqual(hero(transitioned.snapshot).position, outside);
         assert.deepEqual(tank(transitioned.snapshot).position, outside);
         assert.ok(fleetOptions(transitioned.snapshot, worldMap, maps).some(option => option.command.destination === 'r01_pine'));
+        const crossTown=fleetOptions(transitioned.snapshot,worldMap,maps).find(option=>option.command.destination==='r01_pine');
+        const moveTown=send(world,crossTown.command);
+        assert.ok(moveTown.ok,moveTown.error);
+        assert.ok(send(world,{type:'AbortTransition',transitionId:moveTown.snapshot.pending.id}).ok);
+        assert.deepEqual(hero(world.snapshot()).position,outside);
+        assert.deepEqual(tank(world.snapshot()).position,outside);
+        const retry=send(world,crossTown.command);
+        assert.ok(send(world,{type:'CommitTransition',transitionId:retry.snapshot.pending.id}).ok);
+        assert.equal(hero(world.snapshot()).position.mapId,'r01_pine');
+        assert.deepEqual(tank(world.snapshot()).position,hero(world.snapshot()).position);
+        assert.ok(byId(world.snapshot(),'inventory.party').inventory.items.some(item=>item.instanceId===device.instanceId));
 
         const onFoot = checkpoint(map, start, 'walk');
         assert.equal(send(GameWorld.restore(maps, onFoot), evacuation.command).ok, false);

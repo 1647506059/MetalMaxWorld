@@ -25,11 +25,11 @@ export function facedInteraction(map: MapDefinition, position: Position, nearbyI
         width:direction.x ? 1 : footprint,
         height:direction.y ? 1 : footprint,
     };
-    return candidates.find(object => {
+    return candidates.find(object => object?.buried && contains(object,position)) ?? candidates.find(object => {
         if (!object) return false;
         const resident = residentPosition(object);
         return !!resident && contains(frontEdge,resident);
-    }) ?? candidates.find(object => object && contains(object,front)) ?? candidates.find(object => {
+    }) ?? candidates.find(object => object && !object.buried && contains(object,front)) ?? candidates.find(object => {
         if (!object || !contains(object,position)) return false;
         const resident = object.resident;
         if (!resident) return true;
@@ -86,7 +86,7 @@ const markerColors: Record<SurveyRole,string> = {
 };
 export function fieldMarkers(map: MapDefinition, s: Save): FieldMarker[] {
     const resolved = s.mapChanges[map.id]?.resolvedIds || [];
-    const marks: FieldMarker[] = map.objects.filter(o => !fieldConcealed(map,s.flags,o.x,o.y) && (!o.unlockFlag || s.flags[o.unlockFlag]) && !resolved.includes(o.id))
+    const marks: FieldMarker[] = map.objects.filter(o => !o.buried && !fieldConcealed(map,s.flags,o.x,o.y) && (!o.unlockFlag || s.flags[o.unlockFlag]) && !resolved.includes(o.id))
         .map(o => {
             const role = o.kind === 'visible-enemy' ? 'threat' : 'site';
             return {id:o.id,x:o.x,y:o.y,name:o.label,role,color:markerColors[role]};

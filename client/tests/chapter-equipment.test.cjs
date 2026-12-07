@@ -87,7 +87,7 @@ test('people and vehicle parts change their actual combat stats, and overload re
     assert.equal(vehicleAttack(parts(w)[1].vehicle, 'main'), 74);
     assert.ok(buy(w, shops.car, 'upgrade').ok);
     const vehicle = parts(w)[1].vehicle;
-    assert.equal(vehicle.sp, 100); assert.equal(vehicle.maxSp, 115);
+    assert.equal(vehicle.sp, 100); assert.equal(vehicle.maxSp, 137);
     assert.equal(driverDefense(vehicle), 16); assert.ok(vehicleLoad(vehicle).kg < vehicleLoad(vehicle).capacity);
     assert.deepEqual(GameWorld.restore(maps, w.snapshot()).snapshot(), w.snapshot());
 });
@@ -96,12 +96,15 @@ test('town services price only the actual refill; consumables and sale proceeds 
         hero.actor.hp = 10; tank.vehicle.sp = 95; tank.vehicle.ammo = 31;
         bag.items.push({ templateId: 'item.scrap', instanceId: 'scrap.1' });
     });
-    assert.ok(buy(w, shops.car, 'armor').ok); assert.ok(buy(w, shops.car, 'ammo').ok);
+    assert.ok(buy(w, shops.car, 'armor:full').ok); assert.ok(buy(w, shops.car, 'ammo').ok);
     const [, { vehicle }, { inventory }] = parts(w);
-    assert.equal(vehicle.sp, 100); assert.equal(vehicle.ammo, 32); assert.equal(inventory.money, 991);
+    assert.equal(vehicle.sp, 120); assert.equal(vehicle.ammo, 32); assert.equal(inventory.money, 993.5);
+    assert.equal(vehicleLoad(vehicle).remainingKg, 0);
+    assert.equal(tankDriveReady(vehicle), true);
+    assert.deepEqual(GameWorld.restore(maps,w.snapshot()).snapshot(),w.snapshot());
     unchanged(w, { type: 'Shop', objectId: shops.car, offerId: 'armor' });
     unchanged(w, { type: 'Shop', objectId: shops.car, offerId: 'ammo' });
-    assert.ok(buy(w, shops.tools, 'sell:item.scrap').ok); assert.equal(parts(w)[2].inventory.money, 1006);
+    assert.ok(buy(w, shops.tools, 'sell:item.scrap').ok); assert.equal(parts(w)[2].inventory.money, 1008.5);
     assert.ok(buy(w, shops.tools, 'buy:item.heal').ok);
     assert.ok(send(w, { type: 'UseSupply', itemId: 'heal' }).ok); assert.equal(parts(w)[0].actor.hp, 50);
     unchanged(w, { type: 'UseSupply', itemId: 'heal' });
@@ -109,6 +112,43 @@ test('town services price only the actual refill; consumables and sale proceeds 
         assert.ok(action.command.objectId === shops.tools && action.detail && action.label);
     send(w, { type: 'Move', direction: 'east' }); send(w, { type: 'Move', direction: 'east' });
     unchanged(w, { type: 'Shop', objectId: shops.tools, offerId: 'buy:item.heal' });
+});
+test('refilling one armor tile spends a tenth of a gold and needs a sufficient wallet', () => {
+    for (const funds of [0, 0.1]) {
+        const {w, maps} = fixture((_, __, tank, bag) => {
+            tank.vehicle.sp = vehicleLoad(tank.vehicle).armorLimit - 1;
+            bag.money = funds;
+        });
+        const before = w.snapshot();
+        const result = buy(w, shops.car, 'armor');
+        assert.equal(result.ok, Boolean(funds));
+        if (!funds) assert.deepEqual(w.snapshot(),before);
+        else {
+            assert.equal(parts(w)[2].inventory.money,0);
+            assert.equal(vehicleLoad(parts(w)[1].vehicle).remainingKg,0);
+        }
+        assert.deepEqual(GameWorld.restore(maps,w.snapshot()).snapshot(),w.snapshot());
+    }
+});
+test('an engine modification follows the engine through a swap and a reload', () => {
+    const {w,maps}=fixture((s,hero,tank)=>{
+        s.flags.R01_HOME=true;
+        hero.driver.mode='walk';
+        tank.vehicle.engineUpgrade=1;
+    });
+    const base=parts(w)[1].vehicle;
+    const oldCapacity=vehicleLoad(base).capacity;
+    const spare='part.r01.cargo_engine';
+    assert.ok(buy(w,shops.car,'buy:'+spare).ok);
+    let bag=parts(w)[2].inventory;
+    assert.ok(send(w,{type:'Equipment',action:'equip',instanceId:bag.items.find(item=>item.templateId===spare).instanceId}).ok);
+    const saved=w.snapshot();
+    const restored=GameWorld.restore(maps,saved);
+    bag=parts(restored)[2].inventory;
+    const old=bag.items.find(item=>item.templateId===base.engine);
+    assert.equal(old.engineUpgrade,1);
+    assert.ok(send(restored,{type:'Equipment',action:'equip',instanceId:old.instanceId}).ok);
+    assert.equal(vehicleLoad(parts(restored)[1].vehicle).capacity,oldCapacity);
 });
 test('the starter 45炮 has a 32-round magazine and a smaller magazine rejects a swap atomically', () => {
     const { w, maps } = fixture((_, hero, tank, bag) => {

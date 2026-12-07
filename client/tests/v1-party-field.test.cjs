@@ -113,11 +113,16 @@ test('the mechanic repairs a damaged part once, and carrying a fallen companion 
     injury.position=injury.partyMember.home;
     const tank=byId(state,'vehicle.first');
     damageVehiclePart(tank.vehicle,'control');
-    byId(state,'inventory.party').inventory.items.push({instanceId:'fixture.scrap',templateId:'item.scrap'});
+    damageVehiclePart(tank.vehicle,'engine');
+    damageVehiclePart(tank.vehicle,'engine');
+    byId(state,'inventory.party').inventory.items.push({instanceId:'fixture.scrap',templateId:'item.scrap'},
+        {instanceId:'fixture.tools',templateId:'item.r01.repair_kit'});
     const play=GameWorld.restore(maps,state);
-    assert.ok(send(play,{type:'Party',action:'service',vehicleId:'vehicle.first',slot:'control'}).ok);
+    assert.equal(send(play,{type:'Party',action:'service',vehicleId:'vehicle.first',slot:'engine',toolId:'fixture.tools'}).ok,false);
+    assert.ok(send(play,{type:'Party',action:'service',vehicleId:'vehicle.first',slot:'control',toolId:'fixture.tools'}).ok);
     assert.equal(vehiclePartCondition(byId(play.snapshot(),'vehicle.first').vehicle,'control'),undefined);
-    assert.ok(!byId(play.snapshot(),'inventory.party').inventory.items.some(item=>item.instanceId==='fixture.scrap'));
+    assert.deepEqual(byId(play.snapshot(),'inventory.party').inventory.items.filter(item=>item.instanceId.startsWith('fixture.')),
+        [{instanceId:'fixture.scrap',templateId:'item.scrap'}]);
     assert.equal(send(play,{type:'Party',action:'revive',objectId:'fixture.aid'}).ok,false);
     assert.ok(send(play,{type:'Party',action:'carry',memberId:fighter}).ok);
     assert.ok(send(play,{type:'Party',action:'revive',objectId:'fixture.aid'}).ok);

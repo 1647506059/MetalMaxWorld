@@ -10,7 +10,8 @@ facility.r01.vehicle	buy:item.repair	buy	item.repair			40								rust-river
 facility.r01.tools	buy:item.shells	buy	item.shells			24								other
 facility.r01.tools	sell	sell											personalItem|vehicleSupply	other
 facility.r01.tools	sell	sell											personalItem	rust-river
-facility.r01.vehicle	armor	armor		补装甲		1	20
+facility.r01.vehicle	armor	armor		补装甲		0.1	20
+facility.r01.vehicle	armor:full	armor		补满装甲		0.1
 facility.r01.vehicle	ammo	ammo		装填主炮		4	4
 facility.r01.vehicle	shell:fragment	specialShell	shell.fragment			16	1					R01_HOME
 facility.r01.vehicle	shell:disruptor	specialShell	shell.disruptor			22	1					R01_HOME
@@ -26,10 +27,10 @@ facility.r01.vehicle	buy:item.shells	buy	item.shells			24
 facility.r01.vehicle-equipment	buy:item.r01.impulse_bay	buy	item.r01.impulse_bay			250						R01_HOME
 facility.r01.vehicle	buy:item.r01.impulse_bay	buy	item.r01.impulse_bay			250						R01_HOME		other
 facility.r01.vehicle	buy:item.r01.armor_rinse	buy	item.r01.armor_rinse			22
-facility.r01.vehicle	repair	repair		维修主炮与发动机	维修车损，保留装甲与弹药。	1			2
+facility.r01.vehicle	repair	repair		维修受损战车部件	维修车损，保留装甲与弹药。	1			2
 facility.r01.vehicle	sell	sell											vehicleEquipment	other
 facility.r01.vehicle-equipment	sell	sell											vehicleEquipment
-facility.r01.father	repair	repair		维修主炮与发动机	维修车损，保留装甲与弹药。家中免工费。	0
+facility.r01.father	repair	repair		维修受损战车部件	维修车损，保留装甲与弹药。家中免工费。	0
 facility.r01.father	tow	tow		拖车回修理铺	从停车地点拖回，修复后可以再次出发	0
 npc.r01.merchant.shazhou	camp:item.r01.emergency_pack	buy	item.heal			40				8	item.r01.emergency_pack
 npc.r01.merchant.shazhou	camp:item.r01.repair_pack	buy	item.repair			90				4	item.r01.repair_pack
@@ -43,3 +44,5 @@ facility.r01.equipment	buy:item.r01.work_gloves	buy	item.r01.work_gloves			32
 facility.r01.equipment	buy:item.r01.rubber_boots	buy	item.r01.rubber_boots			40
 facility.r01.equipment	buy:item.r01.impact_pad	buy	item.r01.impact_pad			50
 facility.r01.tools	buy:item.r01.salvage_probe	buy	item.r01.salvage_probe		探测野外未调查的物资。	64						R01_HOME
+facility.r01.tools	buy:item.r01.repair_kit	buy	item.r01.repair_kit		机械师用来修复一处破损部件，使用后消耗。	100						R01_HOME
+facility.r01.vehicle	buy:item.r01.route_beacon	buy	item.r01.route_beacon		从迷宫撤离，或开往已到访城镇。可反复使用。	100						R01_HOME

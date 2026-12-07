@@ -73,7 +73,7 @@ test('first playable resource loader uses nearest filtering and releases all acq
         else{
             const resources=await loadV1Resources();
             assert.deepEqual(state.signPaths,imageKeys.map(key=>'gameplay/interaction/'+key+'/texture'));
-            assert.equal(state.filters,17);assert.equal(state.assets.length,23);
+            assert.equal(state.filters,17);assert.equal(state.assets.length,25);
             assert.equal(resources.worldChunks.manifest, manifest);
             assert.deepEqual(state.chunkPaths, [], 'asset initialization reads only the manifest');
             await assert.rejects(resources.worldChunks.load('toString'),/区块资源无法读取/);

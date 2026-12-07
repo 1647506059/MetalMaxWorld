@@ -20,6 +20,7 @@ export interface V1Resources {
     monsters: MonsterData;
     battle: BattleVisualData;
     sounds: Record<string, AudioClip>;
+    music: Record<'field' | 'battle', AudioClip>;
     textures: Record<string, Texture2D>;
     dispose(): void;
 }
@@ -53,11 +54,13 @@ export async function loadV1Resources(): Promise<V1Resources> {
             textures[name] = texture;
         }
         const sounds: Record<string, AudioClip> = {};
-        for (const [name, resource] of Object.entries(battle.sounds || {})) {
+        const audio = async (resource: string): Promise<AudioClip> => {
             const clip = await new Promise<AudioClip>((resolve, reject) => resources.load(`gameplay/v1/${resource.replace(/\.(wav|mp3|ogg)$/i, '')}`, AudioClip,
                 (error, value) => error ? reject(error) : resolve(value)));
-            clip.addRef(); leases.push(clip); sounds[name] = clip;
-        }
+            clip.addRef(); leases.push(clip); return clip;
+        };
+        for (const [name, resource] of Object.entries(battle.sounds || {})) sounds[name] = await audio(resource);
+        const music = { field: await audio('music-field'), battle: await audio('music-battle') };
         let disposed = false;
         const worldChunks: WorldChunkFiles = {
             manifest: worldChunkManifest,
@@ -79,7 +82,7 @@ export async function loadV1Resources(): Promise<V1Resources> {
                 return { chunk: asset.json as unknown as PlayableWorldChunk, release };
             },
         };
-        return { content, worldChunks, hero, tank, monsters, battle, sounds, textures,
+        return { content, worldChunks, hero, tank, monsters, battle, sounds, music, textures,
             dispose(): void { if (!disposed) { disposed = true; leases.forEach(asset => asset.decRef()); } } };
     } catch (error) { leases.forEach(asset => asset.decRef()); throw error; }
 }

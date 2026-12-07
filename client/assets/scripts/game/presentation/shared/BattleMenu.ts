@@ -14,7 +14,7 @@ export interface BattleMenuEntry { id: string; label: string; enabled: boolean; 
 export function battleMember(snapshot: ReadonlyData<Snapshot>, id = snapshot.battle?.activeMemberId ?? HERO) {
     const person = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === id)!.components;
     const transport = person.driver?.vehicleId ? snapshot.ecs.entities.find(e => e.components.identity?.persistentId === person.driver?.vehicleId)?.components : undefined;
-    return { id, person, transport, name: person.partyMember?.name ?? '主角' };
+    return { id, person, transport, name: person.partyMember?.name ?? snapshot.heroName ?? '主角' };
 }
 export function battleMemberInventory(snapshot: ReadonlyData<Snapshot>, id = snapshot.battle?.activeMemberId ?? HERO) {
     const {person} = battleMember(snapshot,id);

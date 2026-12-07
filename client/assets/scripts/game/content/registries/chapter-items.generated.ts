@@ -9,12 +9,15 @@ export const chapterItemsData: ChapterItemsData = {
       "slot": "chassis",
       "kg": 1850,
       "defense": 14,
-      "baseArmorSp": 100,
       "spWeightKg": 10,
       "upgradeWeightKg": 50,
-      "upgradeArmorSp": 15,
       "upgradeDefense": 2,
-      "shellCapacity": 4
+      "shellCapacity": 4,
+      "openableMounts": [
+        "mainGun",
+        "secondaryGun",
+        "special"
+      ]
     },
     {
       "id": "part.first_engine",
@@ -108,12 +111,14 @@ export const chapterItemsData: ChapterItemsData = {
       "slot": "chassis",
       "kg": 1450,
       "defense": 11,
-      "baseArmorSp": 72,
       "spWeightKg": 10,
       "upgradeWeightKg": 35,
-      "upgradeArmorSp": 10,
       "upgradeDefense": 2,
-      "shellCapacity": 3
+      "shellCapacity": 3,
+      "openableMounts": [
+        "mainGun",
+        "secondaryGun"
+      ]
     },
     {
       "id": "part.r01.works_chassis",
@@ -121,12 +126,15 @@ export const chapterItemsData: ChapterItemsData = {
       "slot": "chassis",
       "kg": 2200,
       "defense": 17,
-      "baseArmorSp": 123,
       "spWeightKg": 10,
       "upgradeWeightKg": 55,
-      "upgradeArmorSp": 12,
       "upgradeDefense": 3,
-      "shellCapacity": 5
+      "shellCapacity": 5,
+      "openableMounts": [
+        "mainGun",
+        "secondaryGun",
+        "special"
+      ]
     },
     {
       "id": "part.r01.freight_chassis",
@@ -134,12 +142,15 @@ export const chapterItemsData: ChapterItemsData = {
       "slot": "chassis",
       "kg": 2500,
       "defense": 21,
-      "baseArmorSp": 140,
-      "spWeightKg": 8,
+      "spWeightKg": 10,
       "upgradeWeightKg": 70,
-      "upgradeArmorSp": 12,
       "upgradeDefense": 3,
-      "shellCapacity": 6
+      "shellCapacity": 6,
+      "openableMounts": [
+        "mainGun",
+        "secondaryGun",
+        "special"
+      ]
     }
   ],
   "vehicleSupplies": [
@@ -171,6 +182,10 @@ export const chapterItemsData: ChapterItemsData = {
       "amount": 1,
       "exploration": "nearVehicle",
       "battle": "driving"
+    },
+    {
+      "id": "item.r01.route_beacon",
+      "name": "车载领航器"
     }
   ],
   "personalEquipment": [
@@ -317,6 +332,12 @@ export const chapterItemsData: ChapterItemsData = {
       "id": "item.r01.route_recorder",
       "name": "路签记录仪",
       "category": "quest"
+    },
+    {
+      "id": "item.r01.repair_kit",
+      "name": "修理工具",
+      "sell": 50,
+      "category": "material"
     }
   ],
   "specialShells": [
@@ -443,8 +464,15 @@ export const chapterItemsData: ChapterItemsData = {
       "offerId": "armor",
       "operation": "armor",
       "label": "补装甲",
-      "price": 1,
+      "price": 0.1,
       "limit": 20
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1
     },
     {
       "shopId": "facility.r01.vehicle",
@@ -573,7 +601,7 @@ export const chapterItemsData: ChapterItemsData = {
       "shopId": "facility.r01.vehicle",
       "offerId": "repair",
       "operation": "repair",
-      "label": "维修主炮与发动机",
+      "label": "维修受损战车部件",
       "detail": "维修车损，保留装甲与弹药。",
       "price": 1,
       "wearPerUnit": 2
@@ -595,7 +623,7 @@ export const chapterItemsData: ChapterItemsData = {
       "shopId": "facility.r01.father",
       "offerId": "repair",
       "operation": "repair",
-      "label": "维修主炮与发动机",
+      "label": "维修受损战车部件",
       "detail": "维修车损，保留装甲与弹药。家中免工费。",
       "price": 0
     },
@@ -703,6 +731,24 @@ export const chapterItemsData: ChapterItemsData = {
       "itemId": "item.r01.salvage_probe",
       "detail": "探测野外未调查的物资。",
       "price": 64,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.r01.repair_kit",
+      "operation": "buy",
+      "itemId": "item.r01.repair_kit",
+      "detail": "机械师用来修复一处破损部件，使用后消耗。",
+      "price": 100,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.r01.route_beacon",
+      "operation": "buy",
+      "itemId": "item.r01.route_beacon",
+      "detail": "从迷宫撤离，或开往已到访城镇。可反复使用。",
+      "price": 100,
       "unlockFlag": "R01_HOME"
     }
   ]

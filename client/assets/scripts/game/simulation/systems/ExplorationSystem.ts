@@ -87,7 +87,17 @@ const checkEncounter: TravelEffect = ({ ecs, state, map, objects, emit }, { to, 
     return true;
 };
 
-const travelEffects: readonly TravelEffect[] = [triggerStory, requestTransition, fieldBombardment, checkEncounter];
+export const transferRouteId = 'expedition.transfer';
+const activateTransfer: TravelEffect = ({ecs,state,map,emit}, {from,to,entered}) => {
+    const selected = state.selectedTransfer;
+    if (!entered || !selected || selected.sourceMapId !== map.id || travelMode(ecs,HERO) !== 'walk'
+        || !map.objects.some(object => object.transferPad && contains(object,to))) return false;
+    state.pending = {id:++state.transitionSequence,portalId:transferRouteId,sourceMapId:map.id,
+        targetMapId:selected.targetMapId,targetSpawnId:'transfer',returnPoint:from};
+    emit('TransitionRequested',{transitionId:state.pending.id,portalId:transferRouteId,targetMapId:selected.targetMapId});
+    return true;
+};
+const travelEffects: readonly TravelEffect[] = [triggerStory, requestTransition, activateTransfer, fieldBombardment, checkEncounter];
 
 /** Deliver a committed movement to the first system that handles its field effect. */
 export function afterTravel(context: FieldContext, advance: TravelAdvance): void {
@@ -100,6 +110,7 @@ export function prepareInteraction(ecs: World<Components>, state: GameState, map
     const position = travelPosition(ecs, HERO);
     const footprint = travelMode(ecs,HERO) === 'drive' ? map.vehicleFootprint || 1 : 1;
     if (!object || !interactionInReach(object,position,footprint)) return '请靠近要交谈的人或调查的位置。';
+    if (object.buried && (!contains(object,position) || travelMode(ecs,HERO) !== 'walk')) return '请步行到埋藏格上调查。';
     if (action !== undefined && (object.id !== HUNTER_OFFICE || !['notice', 'reward', 'report'].includes(action)))
         return '请到赏金猎人中心办理。';
     if (object.pickup && state.mapChanges[map.id]?.resolvedIds.includes(object.id)) return '已经拾取。';
@@ -218,6 +229,8 @@ export function resolveTransition(ecs: World<Components>, state: GameState, maps
     relocateDriver(ecs, HERO, { ...target.spawns[pending.targetSpawnId], mapId: target.id });
     state.map = { ...state.map, mapId: target.id, safeDistance: 2 };
     state.pending = null;
+    delete state.selectedTransfer;
+    if (target.spawns.transfer) state.flags['visited.'+target.id] = true;
     if (pending.portalId === 'portal.r01.surface') state.flags.R01_SURFACE = true;
     emit('TransitionCommitted', { transitionId: pending.id, mapId: target.id });
 }

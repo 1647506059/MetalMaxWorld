@@ -468,11 +468,12 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         const initial=tank().vehicle,funds=bag().money;
         const upgradeCost=100+(initial.armorUpgrade||0)*60;
         selectOffer('强化底盘 '+upgradeCost+'G');
-        ensure(tank().vehicle.armorUpgrade===(initial.armorUpgrade||0)+1 && tank().vehicle.maxSp>initial.maxSp &&
+        ensure(tank().vehicle.armorUpgrade===(initial.armorUpgrade||0)+1 && tank().vehicle.maxSp<initial.maxSp &&
             tank().vehicle.sp===initial.sp && tank().vehicle.ammo===initial.ammo && bag().money===funds-upgradeCost,
-            'Chassis upgrade changed supplies or did not raise the armor limit');
+            'Chassis upgrade changed supplies or added no load');
         ledger.receipts.push({label:'强化底盘',price:upgradeCost,balance:bag().money});
-        const quote=findOption('维修主炮与发动机'), repairPrice=Math.ceil((tank().vehicle.wear||0)/2);
+        const quote=findOption('维修受损战车部件'), repairPrice=Math.ceil(((tank().vehicle.wear||0) +
+            Object.values(tank().vehicle.partDamage || {}).reduce((total,condition)=>total+(condition==='broken' ? 20 : 8),0))/2);
         const quoted=quote.getComponent(cc.Label).string;
         const quoteIndex=Number(quote.name.replace('FieldOption',''));
         for (let index=0; index<quoteIndex; index++) await tap('ArrowDown',40);

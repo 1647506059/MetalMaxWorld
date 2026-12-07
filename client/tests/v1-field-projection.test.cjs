@@ -30,7 +30,7 @@ test('town residents remain visible at their authored tile without portraits or 
     for (const {id} of Object.values(maps).filter(map => map.parentTownId)) {
         const {map,project} = scene(id);
         for (const [index, object] of map.objects.entries()) {
-            if (object.kind !== 'facility' && !object.resident) continue;
+            if (object.kind !== 'facility' && !object.resident || object.memoryCenter) continue;
             assert.ok(object.resident, id + ' / ' + object.id);
             assert.notDeepEqual(object.resident, {x:object.x,y:object.y});
             const {camera,objects} = project(object.x,object.y,16,11,object.id);
@@ -43,6 +43,24 @@ test('town residents remain visible at their authored tile without portraits or 
             assert.equal(npc.label,undefined);
         }
     }
+});
+
+test('fleet projection includes all local cars, offsets a shared tow position, and drops removed or remote cars',()=>{
+    const {state,hero,tank,project}=scene('r01_town',authored);
+    Object.assign(tank,{mapId:'r01_town',x:16,y:23,facing:'east'});
+    const vehicle=state.ecs.entities.find(entry=>entry.components.vehicle).components.vehicle;
+    for (const [id,x,y] of [['tow',16,23],['rental',17,25],['crew',16,25],['extra',18,25]]) {
+        state.ecs.entities.push({entity:state.ecs.nextEntity++,components:{identity:{persistentId:id,kind:'vehicle',templateId:id},
+            position:{x,y,mapId:'r01_town',facing:'east'},vehicle:{...vehicle,...(id==='rental'?{rental:true}:{})}}});
+    }
+    hero.driver.towedVehicleId='tow';
+    let current=project(16,23,16,11).vehicles;
+    assert.equal(current.length,5);
+    assert.ok(current.find(car=>car.id==='tow').display.x<current.find(car=>car.active).display.x);
+    state.ecs.entities.find(entry=>entry.components.identity.persistentId==='crew').components.position.mapId='r01_pine';
+    state.ecs.entities=state.ecs.entities.filter(entry=>entry.components.identity.persistentId!=='rental');
+    current=project(16,23,16,11).vehicles;
+    assert.deepEqual(current.map(car=>car.id),['vehicle.first','tow','extra']);
 });
 
 test('every rebuilt hangar layer is hidden before the fall and revealed with the tank afterward', () => {

@@ -1,7 +1,7 @@
-action	price
+action	price	weightKg	amount
 purchase	280
 rent	0
 return	0
-engine	160
-shellRack	120
-mount	90
+engine	160		1000
+shellRack	120	50	2
+mount	90	50

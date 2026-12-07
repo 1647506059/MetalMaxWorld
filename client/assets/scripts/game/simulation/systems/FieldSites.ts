@@ -8,6 +8,21 @@ import type { Components, InteractionLine, Snapshot } from '../contracts/Contrac
 import type { Emit } from './BattleSystem';
 import { chapterGreeting, chapterLine, chapterSpeech, inspectObject } from '../ChapterDialogue';
 
+export function lodgingPrice(mapId: string, objectId: string): number | undefined {
+    return chapterProgress.townServices.lodging.find(site => site.mapId === mapId && site.objectId === objectId)?.price;
+}
+
+export function restorePartyHp(ecs: World<Components>): void {
+    const hero = requireEntity(ecs, HERO, 'actor', 'position');
+    const mapId = ecs.get(hero, 'position').mapId;
+    const patients = ecs.query('partyMember', 'actor', 'position').filter(entity =>
+        ecs.get(entity, 'position').mapId === mapId && !ecs.get(entity, 'partyMember').recovery);
+    for (const entity of [hero, ...patients]) {
+        const actor = ecs.get(entity, 'actor');
+        if (actor.hp > 0 && actor.hp < actor.maxHp) ecs.set(entity, 'actor', { ...actor, hp: actor.maxHp });
+    }
+}
+
 export function interactFieldSite(ecs: World<Components>, state: Omit<Snapshot, 'ecs'>, object: MapObject,
     emit: Emit, parentTownId?: string): boolean {
     if (!object.fieldAction) return false;
@@ -15,10 +30,9 @@ export function interactFieldSite(ecs: World<Components>, state: Omit<Snapshot, 
     const greeting = chapterGreeting(state, object.id, parentTownId);
     let text = greeting ? `${greeting.speakerName}：${greeting.text}` : object.text || object.label;
     let lines: InteractionLine[] | undefined = greeting ? [greeting] : undefined;
-    if (object.fieldAction === 'rest') {
-        const actor = ecs.get(hero, 'actor');
-        actor.hp = actor.maxHp; ecs.set(hero, 'actor', actor);
-        const recovery = '体力已恢复。';
+    if (object.fieldAction === 'rest' && lodgingPrice(state.map.mapId, object.id) === undefined) {
+        restorePartyHp(ecs);
+        const recovery = '同行队员已恢复体力。';
         text += `　${recovery}`;
         lines?.push({ kind: 'narration', text: recovery });
     } else if (object.fieldAction === 'salvage' || object.fieldAction === 'foot-cache') {

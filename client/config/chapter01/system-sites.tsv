@@ -1,0 +1,7 @@
+mapId	id	kind	x	y	label	text	unlockFlag	decorGid
+r01_town	transfer.r01.rust_river	transfer	23	24	锈河转送装置	终端仍可通电。选好目的地，再踏上装置。	R01_HOME	748
+r01_pine	transfer.r01.pine	transfer	20	19	松原转送装置	选好目的地，再踏上装置。	R01_HOME	748
+r01_dune	transfer.r01.dune	transfer	17	19	鸣沙转送装置	选好目的地，再踏上装置。	R01_HOME	748
+r01_town_room_guild	facility.r01.memory	memory	3	6	记忆中心	公会留有两栏冒险档案，可以在这里记录。	R01_HOME
+r02_tideworks	cache.r02.buried	buried	13	9	埋藏的物资	探针响过的泥地下面埋着一只工具箱。你捡出还能用的零件。	R01_HOME
+r03_windlock	salvage.r03.railskate	discovery	14	10	遗迹里的轨燕	这辆旧战车的钥匙还在，仪表亮着。	WINDLOCK_PATROL_CLEAR

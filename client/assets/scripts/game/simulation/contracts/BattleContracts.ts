@@ -30,6 +30,7 @@ export interface BattleState {
     activeMemberId?: string;
     queuedActions?: Record<string, BattleTurnAction>;
     backgroundKey: string;
+    heroName?: string;
     round: number;
     phase: 'command' | 'result';
     outcome: 'victory' | 'defeat' | 'fled' | null;

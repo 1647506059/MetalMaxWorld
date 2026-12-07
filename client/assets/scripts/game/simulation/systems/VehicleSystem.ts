@@ -4,7 +4,7 @@ import { chapterItems, defaultPersonalEquipment } from '../../content/definition
 import type { ChapterSupply, SupplyContext, VehicleAmmo } from '../../content/definitions/ChapterItems';
 import { chapterProgress } from '../../content/definitions/ChapterProgress';
 import { actorAttributes, actorInitiative } from '../ActorProgression';
-import type { Components, Position, VehiclePartCondition, VehiclePartSlot } from '../contracts/Contracts';
+import type { Components, Position, VehiclePartCondition, VehiclePartSlot, VehicleWeaponSlot } from '../contracts/Contracts';
 import type { BattleWeapon } from '../contracts/BattleContracts';
 
 export { chapterItems } from '../../content/definitions/ChapterItems';
@@ -19,6 +19,7 @@ const fallbackWeapons = { main: 'item.first_main_gun', secondary: 'item.machine_
 
 export const vehicleName = (vehicle: Vehicle): string => vehicle.name || chapterProgress.startingLoadout.vehicleName;
 export const vehiclePartSlots = ['chassis', 'engine', 'control', 'mainGun', 'secondaryGun', 'special'] as const;
+export const vehicleWeaponSlots = ['mainGun', 'secondaryGun', 'special'] as const satisfies readonly VehicleWeaponSlot[];
 export const vehiclePartLabels: Record<VehiclePartSlot, string> = {
     chassis: '底盘', engine: '发动机', control: 'C装置', mainGun: '主炮', secondaryGun: '副炮', special: 'S-E',
 };
@@ -32,8 +33,10 @@ export function vehiclePartCondition(vehicle: Vehicle, slot: VehiclePartSlot): V
 export const vehiclePartReady = (vehicle: Vehicle, slot: VehiclePartSlot): boolean =>
     vehiclePartCondition(vehicle, slot) !== 'broken';
 export const mainGunReady = (vehicle: Vehicle): boolean => vehiclePartReady(vehicle, 'mainGun');
-export const tankDriveReady = (vehicle: Vehicle): boolean => drivingParts.every(slot => vehiclePartReady(vehicle, slot))
-    && (!vehicle.engine || vehicleLoad(vehicle).kg <= vehicleLoad(vehicle).capacity);
+export function tankDriveReady(vehicle: Vehicle): boolean {
+    const load = vehicleLoad(vehicle);
+    return drivingParts.every(slot => vehiclePartReady(vehicle, slot)) && (!vehicle.engine || load.remainingKg >= 0);
+}
 
 export function damageVehiclePart(vehicle: Vehicle, slot: VehiclePartSlot): VehiclePartCondition | undefined {
     if (!vehicle[slot] || vehiclePartCondition(vehicle, slot) === 'broken') return;
@@ -48,6 +51,12 @@ export const partConditionText = (vehicle: Vehicle, slot: VehiclePartSlot): stri
     return condition === 'broken' ? '大破' : condition === 'damaged' ? '破损' : '完好';
 };
 export const chassisEquipment = (vehicle: Vehicle) => chapterItems[vehicle.chassis] || chapterItems['part.first_chassis'];
+export const chassisWeight = (vehicle: Vehicle): number => {
+    const chassis = chassisEquipment(vehicle);
+    const { shellRack, mount } = chapterProgress.workshopServices;
+    return chassis.kg! + (vehicle.armorUpgrade ?? 0) * chassis.upgradeWeightKg!
+        + (vehicle.shellCapacityUpgrade ?? 0) * shellRack.weightKg! + (vehicle.mountUpgrades?.length ?? 0) * mount.weightKg!;
+};
 export const driverDefense = (vehicle: Vehicle): number =>
     chassisEquipment(vehicle).defense! + (chapterItems[vehicle.control]?.defense ?? 0) + chassisEquipment(vehicle).upgradeDefense! * (vehicle.armorUpgrade || 0);
 export const personalDefense = (actor: Actor): number =>
@@ -70,15 +79,16 @@ export const vehicleWeaponAmmo = (vehicle: Vehicle, weapon: VehicleWeapon): Vehi
 export function applyChassisDamage(vehicle: Vehicle, penetratedHp: number): void {
     if (penetratedHp > 0) vehicle.wear = Math.min(40, (vehicle.wear || 0) + penetratedHp);
 }
-export function vehicleLoad(vehicle: Vehicle): { kg: number; capacity: number; armorLimit: number } {
-    const parts = [vehicle.chassis, vehicle.engine, vehicle.control, vehicle.mainGun, vehicle.secondaryGun, vehicle.special];
-    const chassis = chassisEquipment(vehicle), upgrade = vehicle.armorUpgrade || 0;
-    const dry = parts.reduce((sum, id) => sum + (chapterItems[id || '']?.kg ?? 0), 0) + upgrade * chassis.upgradeWeightKg!;
+export function vehicleLoad(vehicle: Vehicle): { kg: number; capacity: number; remainingKg: number; armorLimit: number; armorAddable: number } {
+    const parts = [vehicle.engine, vehicle.control, vehicle.mainGun, vehicle.secondaryGun, vehicle.special];
+    const dry = parts.reduce((sum, id) => sum + (chapterItems[id || '']?.kg ?? 0), chassisWeight(vehicle));
+    const { engine } = chapterProgress.workshopServices;
     const capacity = (chapterItems[vehicle.engine]?.capacity ?? chapterItems['part.first_engine'].capacity!)
-        + (vehicle.engineUpgrade || 0) * 1000;
-    const spWeight = chassis.spWeightKg!;
-    const armorLimit = Math.min(chassis.baseArmorSp! + upgrade * chassis.upgradeArmorSp!, Math.max(0, Math.floor((capacity - dry) / spWeight)));
-    return { kg: dry + vehicle.sp * spWeight, capacity, armorLimit };
+        + (vehicle.engineUpgrade || 0) * engine.amount!;
+    const spWeight = chassisEquipment(vehicle).spWeightKg!;
+    const kg = dry + vehicle.sp * spWeight;
+    const armorLimit = Math.max(0, Math.floor((capacity - dry) / spWeight));
+    return { kg, capacity, remainingKg: capacity - kg, armorLimit, armorAddable: Math.max(0, armorLimit - vehicle.sp) };
 }
 
 export type SupplyPlan = { amount: number; error?: never } | { error: 'scope' | 'vehicle' | 'full' | 'clean'; amount?: never };
@@ -93,7 +103,7 @@ export function planSupply(supply: ChapterSupply, context: SupplyContext, actor:
         return target?.corrosion ? { amount: 1 } : { error: 'clean' };
     }
     const missing = supply.effect === 'restoreHp' ? actor.maxHp - actor.hp
-        : supply.effect === 'restoreSp' ? vehicle!.maxSp - vehicle!.sp : vehicleAmmoCapacity(vehicle!) - vehicle!.ammo;
+        : supply.effect === 'restoreSp' ? vehicleLoad(vehicle!).armorAddable : vehicleAmmoCapacity(vehicle!) - vehicle!.ammo;
     return missing > 0 ? { amount: Math.min(supply.amount, missing) } : { error: 'full' };
 }
 export function applySupply(supply: ChapterSupply, amount: number, actor: Actor, vehicle?: Vehicle): void {

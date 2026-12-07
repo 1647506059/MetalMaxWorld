@@ -25,6 +25,7 @@ function fixture({hp=80,sp=20,ammo=12,secondaryGun=null,special=null,specialAmmo
     const data=clone(world.snapshot()); data.ecs.entities[0].components.actor.hp=hp;data.ecs.entities[1].components.vehicle.sp=sp;
     data.ecs.entities[1].components.vehicle.ammo=ammo;data.random.battle=battleSeed;
     Object.assign(data.ecs.entities[1].components.vehicle,{secondaryGun,special,...(specialAmmo===undefined?{}:{specialAmmo})});
+    if (special) data.ecs.entities[1].components.vehicle.mountSlots.push('special');
     if(encounterSeed!==undefined)data.random.encounter=encounterSeed;
     world=GameWorld.restore(maps,data); return {world,maps};
 }
@@ -213,7 +214,7 @@ test('battle boarding takes a turn, switches armor and weapons, and preserves th
     const hp=component(w,'actor').hp;
     assert.equal(act(w,{type:'ChangeTravelMode',mode:'drive'}).ok,true);
     assert.equal(component(w,'driver').mode,'drive');assert.equal(component(w,'actor').hp,hp);
-    assert.equal(component(w,'battleUnit').maxHp,180);assert.equal(component(w,'battleUnit').speed,10);
+    assert.equal(component(w,'battleUnit').maxHp,80+component(w,'vehicle','vehicle.first').maxSp);assert.equal(component(w,'battleUnit').speed,10);
     assert.ok(component(w,'battleUnit').defense>4);assert.equal(component(w,'battleUnit').name,'归途与主角');
     assert.equal(component(w,'battleUnit').hp,hp+sp);
     const before=w.snapshot();assert.equal(act(w,{type:'ChangeTravelMode',mode:'drive'}).ok,false);assert.deepEqual(w.snapshot(),before);
@@ -245,7 +246,8 @@ test('flee gives no reward and preserves location; defeat recovers without reset
     const {world:dead}=fixture({hp:1,sp:0,table:'encounter.r01.bounty',battleSeed:2000});enter(dead);
     for(let i=0;i<10&&dead.snapshot().battle.phase==='command';i++)act(dead,{type:'Defend'});
     assert.equal(dead.snapshot().battle.outcome,'defeat');send(dead,{type:'FinishBattle',battleId:dead.snapshot().battle.id});
-    assert.equal(component(dead,'actor').hp,80);assert.equal(component(dead,'vehicle','vehicle.first').sp,20);
+    const recovered=component(dead,'vehicle','vehicle.first');
+    assert.equal(component(dead,'actor').hp,80);assert.equal(recovered.sp,Math.floor(recovered.maxSp/5));
     assert.equal(component(dead,'position').x,1);assert.equal(dead.snapshot().committedBattleIds.length,1);
 });
 test('visible enemy has priority, cannot escape and remains resolved across save/load',()=>{

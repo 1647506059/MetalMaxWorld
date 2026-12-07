@@ -1,7 +1,7 @@
 import { activeVehicle } from '../../simulation/ecs/EntityQueries';
-import { actorAttributes } from '../../simulation/ActorProgression';
-import { fleetOptions } from '../../simulation/systems/ExpeditionSystem';
-import { inventoryHolders, partyControls, partySummary } from '../../simulation/systems/PartySystem';
+import { actorAttributes, experienceToNextLevel } from '../../simulation/ActorProgression';
+import { expeditionToolOptions, fleetOptions, routeBeacon } from '../../simulation/systems/ExpeditionSystem';
+import { fieldRepairKit, fieldRepairOptions, inventoryHolders, partyControls, partySummary } from '../../simulation/systems/PartySystem';
 import { inventoryBin, inventoryBinCapacity, inventoryHasSpace, inventoryOwner, isQuestItem, isVehicleCargo } from '../../simulation/InventoryOwnership';
 import { _decorator, Camera, Color, Component, director, EventKeyboard, EventTouch, game, Game, Graphics, input, Input, KeyCode, Label, Layers, Node, sys, UITransform } from 'cc';
 import { PREVIEW } from 'cc/env';
@@ -9,7 +9,8 @@ import UILoad from '../../../load';
 import { GameApplication } from '../../application/GameApplication';
 import type { GameUpdate } from '../../application/GameApplication';
 import { heldTravelDirection } from '../../application/Navigation';
-import { discardObsoleteChapterSaves } from '../../application/FirstChapterSave';
+import { chapterSaveSlots, playerName } from '../../application/FirstChapterSave';
+import type { ChapterSaveSlot as SaveSlot } from '../../application/FirstChapterSave';
 import { AppContext } from '../../infrastructure/cocos/AppContext';
 import { CocosV1ScenePort } from '../../infrastructure/cocos/CocosV1ScenePort';
 import { loadV1Resources } from '../../infrastructure/cocos/V1Resources';
@@ -22,13 +23,15 @@ import type { Facing } from '../../content/definitions/MapDefinition';
 import type { InteractionLine, InteractionPresentation, PlayerCommand, Snapshot } from '../../simulation/contracts/Contracts';
 import { copy } from '../../simulation/ecs/World';
 import type { ReadonlyData } from '../../simulation/ecs/World';
-import { HERO, INVENTORY } from '../../simulation/contracts/Contracts';
+import { HERO, INVENTORY, TANK } from '../../simulation/contracts/Contracts';
 import { chapterObjective, southRoadObjective } from '../../simulation/systems/ChapterSystem';
 import { adventureRecord, maxGoldGoal, retirementEnding } from '../../simulation/systems/TownLifeSystem';
 import { chapterActions, equipmentSummary } from '../../simulation/ChapterServices';
 import { chapterLine } from '../../simulation/ChapterDialogue';
 import { chapterItems, chapterSpecialShells, chapterSupply, specialShellCapacity, specialShellCount } from '../../content/definitions/ChapterItems';
-import { vehicleAmmoCapacity, vehicleName } from '../../simulation/systems/VehicleSystem';
+import { chassisEquipment, chassisWeight, partConditionText, vehicleAmmoCapacity, vehicleLoad, vehicleName,
+    vehiclePartLabels, vehiclePartSlots } from '../../simulation/systems/VehicleSystem';
+import type { Vehicle } from '../../simulation/systems/VehicleSystem';
 import { facedInteraction, journeyRecord } from '../shared/FieldGuide';
 import { counterBack, counterMenu } from '../shared/CounterMenu';
 import type { CounterPage } from '../shared/CounterMenu';
@@ -43,23 +46,45 @@ import { FieldRoute } from './FieldRoute';
 import type { FieldRouteKind } from './FieldRoute';
 
 const { ccclass } = _decorator;
-const SAVE_SLOT = 'mmw.cocos.v1', SECOND_SAVE_SLOT = `${SAVE_SLOT}.slot2`;
-type SaveSlot = typeof SAVE_SLOT | typeof SECOND_SAVE_SLOT;
+const [[SAVE_SLOT],[SECOND_SAVE_SLOT]] = chapterSaveSlots;
 const SETTINGS_KEY = 'mmw.cocos.preferences';
 const MESSAGE_SPEEDS = [{rate:0,name:'即时'}, {rate:18,name:'舒缓'}, {rate:36,name:'快速'}] as const;
-interface PlayerSettings { messageSpeed: 0 | 18 | 36; sound: boolean; encounterMusic: boolean; }
+interface PlayerSettings { messageSpeed: 0 | 18 | 36; sound: boolean; music: boolean; animations: boolean; }
 
 function readSettings(): PlayerSettings {
-    const defaults: PlayerSettings = {messageSpeed:0,sound:true,encounterMusic:true};
+    const defaults: PlayerSettings = {messageSpeed:0,sound:true,music:true,animations:true};
     try {
-        const stored = JSON.parse(sys.localStorage.getItem(SETTINGS_KEY) || 'null') as Partial<PlayerSettings> | null;
+        const stored = JSON.parse(sys.localStorage.getItem(SETTINGS_KEY) || 'null') as (Partial<PlayerSettings> & {encounterMusic?: boolean}) | null;
         if (!stored) return defaults;
         return {messageSpeed: stored.messageSpeed === 18 || stored.messageSpeed === 36 ? stored.messageSpeed : 0,
             sound: typeof stored.sound === 'boolean' ? stored.sound : defaults.sound,
-            encounterMusic: typeof stored.encounterMusic === 'boolean' ? stored.encounterMusic : defaults.encounterMusic};
+            music: typeof stored.music === 'boolean' ? stored.music : typeof stored.encounterMusic === 'boolean' ? stored.encounterMusic : defaults.music,
+            animations: typeof stored.animations === 'boolean' ? stored.animations : defaults.animations};
     } catch { return defaults; }
 }
 const POWER_STORIES = new Set(['chapter.r01.power','chapter.r01.tank_terminal','chapter.r01.factory_switch']);
+const vehicleMeasures = ['状态','重量','攻击','防御'] as const;
+const vehicleDataLabels = { sp:'SP', total:'总重', spare:'余重', limit:'最大载重', ...vehiclePartLabels } as const;
+type VehicleDataKey = keyof typeof vehicleDataLabels;
+const tonnes = (kg: number) => (kg / 1000).toFixed(2)+' t';
+function vehicleReading(vehicle: Vehicle, key: VehicleDataKey, measure = 0): string {
+    const load = vehicleLoad(vehicle);
+    if (key === 'sp') return `${vehicle.sp} / ${load.armorLimit}`;
+    if (key === 'total') return tonnes(load.kg);
+    if (key === 'spare') return tonnes(load.capacity - load.kg);
+    if (key === 'limit') return tonnes(load.capacity);
+    const id = vehicle[key];
+    if (!id) return '未装备';
+    const part = chapterItems[id];
+    if (measure === 0) return `${part?.name || id}　${partConditionText(vehicle,key)}`;
+    if (measure === 1) {
+        const kg = key === 'chassis' ? chassisWeight(vehicle) : part?.kg;
+        return kg === undefined ? '—' : tonnes(kg);
+    }
+    const rating = measure === 2 ? part?.attack : key === 'chassis'
+        ? chassisEquipment(vehicle).defense! + (vehicle.armorUpgrade ?? 0) * (chassisEquipment(vehicle).upgradeDefense ?? 0) : part?.defense;
+    return rating === undefined ? '—' : String(rating);
+}
 const previewTown = () => PREVIEW && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('town');
 interface CounterVisit {
     page?: CounterPage;
@@ -75,6 +100,11 @@ export class GameBootstrap extends Component {
     private notice!: Label;
     private exploration: Node | null = null;
     private controlsExpanded = false;
+    private statusOpen = false;
+    private titleOpen = true;
+    private titleBackdrop!: Graphics;
+    private titleHeading!: Label;
+    private activeSlot?: SaveSlot;
     private travelAction: Label | null = null;
     private interactAction!: Label;
     private travelPlate: Node | null = null;
@@ -187,6 +217,13 @@ export class GameBootstrap extends Component {
         const overlay = new Node('FieldOverlayLayer');
         overlay.layer = Layers.Enum.UI_2D;
         this.node.addChild(overlay);
+        const backdrop = new Node('TitleBackdrop'); backdrop.layer = overlay.layer; overlay.addChild(backdrop);
+        backdrop.addComponent(UITransform);
+        this.titleBackdrop = backdrop.addComponent(Graphics);
+        this.titleHeading = this.label('TitleHeading',0,252,940,60,41,overlay);
+        this.titleHeading.string = '重装机兵世界　·　归途';
+        this.titleHeading.horizontalAlign = 1;
+        this.titleHeading.overflow = Label.Overflow.SHRINK;
         this.panel = new FieldPanel(overlay, () => this.refresh());
         this.panel.setMessageSpeed(this.settings.messageSpeed);
         this.layoutHud(syncCreatorViewport());
@@ -202,8 +239,10 @@ export class GameBootstrap extends Component {
             const assets = await loadV1Resources();
             if (!this.isValid) { assets.dispose(); return; }
             this.assets = assets;
+            if (!previewTown()) { this.message = ''; this.showTitle(); return; }
+            this.titleOpen = false;
             let app = this.createApplication();
-            if (previewTown()) {
+            {
                 const snapshot = copy(app.snapshot) as Snapshot;
                 const garage = assets.content.maps.r01_town_room_vehicle;
                 const counter = garage.objects.find(object => object.id === 'facility.r01.vehicle')!;
@@ -223,16 +262,13 @@ export class GameBootstrap extends Component {
                 app = this.createApplication(snapshot);
             }
             this.attach(app);
-            if (await app.start()) {
-                discardObsoleteChapterSaves(sys.localStorage, SAVE_SLOT);
-                this.message = previewTown() ? '锈河镇柜台预览。按 E 交谈。'
-                    : this.frame!.snapshot.map.mapId === 'r01_lab'
-                    ? '手腕上的编号还在。终端闪着“适配失败，移交回收”。　方向键 / WASD 移动，靠近地标按 E。'
-                    : '沿主路回锈河镇。方向键 / WASD 移动，E 交互，V 乘降。';
-            }
+            if (await app.start()) this.message = '锈河镇柜台预览。按 E 交谈。';
         } catch (error) {
             this.message = `初始化失败：${String(error)}；点击“重试”重新加载。`;
-            if (!AppContext.application) { this.assets?.dispose(); this.assets = null; }
+            if (!AppContext.application) {
+                this.assets?.dispose(); this.assets = null;
+                this.panel.show('加载失败',this.message,[{label:'重试',select:()=>{this.panel.close();void this.retry();}}]);
+            }
         } finally { this.loading = false; if (this.isValid) this.refresh(); }
     }
     private createApplication(restored?: unknown): GameApplication {
@@ -245,6 +281,7 @@ export class GameBootstrap extends Component {
         this.fieldRoute.cancel();
         this.off?.();
         this.panel.close(); this.panel.dismissInteraction(false);
+        this.statusOpen = false;
         this.liftUntil = 0;
         AppContext.application = app; this.ownsApplication = true;
         if (!this.battleView) this.battleView = this.node.addComponent(BattlePresenter);
@@ -261,6 +298,7 @@ export class GameBootstrap extends Component {
                 this.panel.dismissInteraction(false);
             }
             let presentation: ReadonlyData<InteractionPresentation> | undefined;
+            const firstTank = events.some(event=>event.type === 'Story' && event.data.id === 'chapter.r01.tank_terminal');
             events.forEach(event => {
                 if (event.type === 'Blocked') { this.collision = String(event.data.text || ''); return; }
                 if (event.type === 'Moved' || event.type === 'PositionAdvanced' || event.type === 'TravelModeChanged') {
@@ -290,6 +328,10 @@ export class GameBootstrap extends Component {
                 if (presentation.lines.some(line => line.kind === 'speech')) this.clearKeys();
                 this.panel.showInteraction(presentation);
             }
+            if (firstTank && !transitioning) {
+                const name = () => this.nameAcquiredVehicle(TANK,()=>this.panel.close());
+                if (this.panel.interactionActive) this.panel.afterInteraction(name,name); else name();
+            }
             const step = events.length === 1 && events[0].type === 'PositionAdvanced' ? events[0] : undefined;
             if (!step || step.data.entered || step.data.tileCompleted || step.data.turned || previousCollision) this.refresh();
         });
@@ -299,9 +341,12 @@ export class GameBootstrap extends Component {
         const frame = this.frame, s = frame?.snapshot;
         // Exploration labels can contain multiline event logs; stop rendering
         // them during battle rather than relying on an overlay to clip overflow.
-        this.node.children.forEach(node => { const label = node.getComponent(Label); if (label) label.enabled = !s?.battle; });
-        this.hud.active = !s?.battle;
-        const stable = !!frame && !this.liftUntil && !this.loading && !frame.scene.busy && !frame.scene.blocked && !s!.battle;
+        this.node.children.forEach(node => { const label = node.getComponent(Label); if (label) label.enabled = !s?.battle && !this.titleOpen; });
+        this.hud.active = !s?.battle && !this.titleOpen;
+        this.titleBackdrop.node.active = this.titleOpen;
+        this.titleHeading.node.active = this.titleOpen && !this.panel.active;
+        this.titleHeading.string = this.titleOpen && !this.panel.active && this.message ? this.message : '重装机兵世界　·　归途';
+        const stable = !this.titleOpen && this.fieldReady();
         const menuEnabled: Record<string, boolean> = { 保存: stable, 读取: stable, 备份: stable, 状态: stable, 操作: stable,
             重试: !this.loading && !frame?.scene.busy && (!frame || !!frame.scene.lastError || frame.scene.blocked) };
         Object.keys(this.menus).forEach(name => { this.menus[name].color = menuEnabled[name] ? new Color(255, 236, 181) : new Color(115, 125, 130); });
@@ -309,7 +354,8 @@ export class GameBootstrap extends Component {
         const sceneNotice = !frame || !s || !this.assets ? this.message
             : frame.scene.lastError ? '场景加载失败，点击重试。' : this.loading || frame.scene.busy ? '加载场景中…' : '';
         this.notice.string = sceneNotice;
-        this.notice.node.active = !s?.battle && !!sceneNotice;
+        this.notice.node.active = !s?.battle && (!this.titleOpen || !this.panel.active) && !!sceneNotice;
+        this.notice.enabled = this.notice.node.active;
         if (!frame || !s || !this.assets) { this.paintHud(worldFieldTheme); this.statusText = this.message; return; }
         const hero = s.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const vehicle = activeVehicle(s).vehicle!;
@@ -329,7 +375,7 @@ export class GameBootstrap extends Component {
         this.fieldTitle.string = theme.area === title ? title : `${theme.area}　 /　 ${title}`;
         this.interactAction.string = this.panel.dialogueActive ? '继续 E' : this.panel.interactionActive ? '收起 E' : '交互 E';
         const hint = !this.liftUntil && this.interactionTarget() ? '　E 交互' : '';
-        const location = this.liftUntil ? '乘梯' : `${driving ? '驾驶' : '步行'} (${hero.position!.x},${hero.position!.y})`;
+        const location = this.liftUntil ? '乘梯' : `${s.heroName ? s.heroName+'　' : ''}${driving ? '驾驶' : '步行'} (${hero.position!.x},${hero.position!.y})`;
         const liftStatus = this.liftDirection === 'down' ? '升降台下行…' : '升降台上行…';
         this.statusText = `${location}　Lv.${hero.actor!.level}　HP ${hero.actor!.hp}/${hero.actor!.maxHp}${car}　${inventory.money}G\n${this.liftUntil ? liftStatus : this.loading || frame.scene.busy ? '加载场景中…' : frame.scene.lastError ? `场景加载失败：${frame.scene.lastError}；点击“重试”。` : this.waitingForChunk ? '区块加载中…' : this.fieldRoute.status || this.collision || this.message}\n${encounterStatus(map, hero.position!, s.flags, s.map.encounterDistance, s.map.safeDistance)}${hint}`;
     }
@@ -349,6 +395,10 @@ export class GameBootstrap extends Component {
             if (plate) { plate.width = width; plate.height = height; }
         };
         const { width,height,map,compact,margin } = viewport;
+        set(this.titleBackdrop.node,0,0,width,height);
+        this.titleBackdrop.clear(); this.titleBackdrop.fillColor = new Color(19,29,32);
+        this.titleBackdrop.rect(-width/2,-height/2,width,height); this.titleBackdrop.fill();
+        set(this.titleHeading.node,0,height/2-70,width-40,56);
         const edge = width/2-margin, headerY = height/2-margin-20;
         set(this.headerPlate,0,headerY,edge*2,42);
         const slot = compact ? 48 : 66, toolsWidth = slot*Object.keys(this.menus).length;
@@ -401,7 +451,7 @@ export class GameBootstrap extends Component {
     }
     private fieldReady(): boolean {
         const frame = this.frame;
-        return !!frame && !this.liftUntil && !this.loading && !frame.scene.busy && !frame.scene.blocked && !frame.snapshot.battle;
+        return !this.titleOpen && !!frame && !this.liftUntil && !this.loading && !frame.scene.busy && !frame.scene.blocked && !frame.snapshot.battle;
     }
     private canExplore(): boolean { return this.fieldReady() && !this.panel.active && !this.panel.dialogueActive; }
     private direction(key: KeyCode): Facing | undefined {
@@ -428,9 +478,10 @@ export class GameBootstrap extends Component {
         if (this.panel.active) {
             if (k === KeyCode.ESCAPE || (k === KeyCode.KEY_X && this.panel.atCounter)) this.panel.back();
             else if (this.panel.enteringName) return;
-            else if (k === KeyCode.KEY_X || k === KeyCode.KEY_Q || (k === KeyCode.KEY_M && this.panel.surveying)
-                || (k === KeyCode.KEY_T && this.panel.showingStatus)) this.panel.close();
+            else if (!this.titleOpen && (k === KeyCode.KEY_X || k === KeyCode.KEY_Q || (k === KeyCode.KEY_M && this.panel.surveying)
+                || (k === KeyCode.KEY_T && this.statusOpen))) { this.panel.close(); this.statusOpen = false; }
             else if (k === KeyCode.KEY_E || k === KeyCode.ENTER) this.panel.confirm();
+            else if (k === KeyCode.PAGE_UP || k === KeyCode.PAGE_DOWN) this.panel.turn(k === KeyCode.PAGE_UP ? -1 : 1);
             else if (k === KeyCode.ARROW_DOWN || k === KeyCode.KEY_S) this.panel.moveFocus(1);
             else if (k === KeyCode.ARROW_UP || k === KeyCode.KEY_W) this.panel.moveFocus(-1);
             else if (k === KeyCode.ARROW_RIGHT || k === KeyCode.KEY_D) this.panel.horizontal(1);
@@ -524,6 +575,7 @@ export class GameBootstrap extends Component {
         const result = AppContext.application!.send({type:'Interact',objectId:target.id});
         if (!result.ok) { this.message = result.error || '交互失败'; this.refresh(); return; }
         if (!this.fieldReady()) return;
+        if (result.events.some(event => event.type === 'Story' && event.data.id === 'chapter.r01.tank_terminal')) return;
         if (this.panel.interactionActive) {
             const presentation = result.events.find(event => event.presentation)?.presentation;
             const line = presentation?.lines[0];
@@ -537,6 +589,16 @@ export class GameBootstrap extends Component {
             return;
         }
         this.serviceMenu(target.id,back);
+    }
+    private nameAcquiredVehicle(id: string, back: () => void): void {
+        const app = AppContext.application;
+        const vehicle = app?.snapshot.ecs.entities.find(entry => entry.components.identity?.persistentId === id)?.components.vehicle;
+        if (!app || !vehicle) { back(); return; }
+        this.panel.rename(vehicleName(vehicle),name=>{
+            const result = app.send({type:'Equipment',action:'name',vehicleId:id,name});
+            if (!result.ok) return result.error || '命名失败';
+            back(); this.refresh();
+        },back);
     }
     private openMap(back?: () => void): void {
         if (!this.fieldReady() || !this.assets || this.panel.dialogueActive || (this.panel.active && !back)) return;
@@ -559,12 +621,14 @@ export class GameBootstrap extends Component {
         }
         options.push({label:'讨伐记录',detail:'查看战斗次数、击倒数量与金币目标',select:()=>this.adventureMenu(back)});
         options.push({label:'档案管理',detail:'使用两份独立的手动档案',select:()=>this.archiveMenu(back)});
-        options.push({label:'设置',detail:'调整消息速度和音频',select:()=>this.settingsMenu(back)});
+        options.push({label:'模式',detail:'音乐、战斗动画与消息速度',select:()=>this.settingsMenu(()=>this.journal(back))});
         const current=chapterObjective(s), south=southRoadObjective(s);
         this.panel.show('旅行手记',journeyRecord(s)+'\n\n当前目标　'+current+(south && south!==current ? '\n南路　'+south : ''),options,false,'',{ back });
     }
     private applyAudioSettings(): void {
-        this.battleView?.setAudioPreferences?.(this.settings.sound,this.settings.encounterMusic,enabled=>this.updateSettings({sound:enabled}));
+        const onSoundChange = (enabled: boolean) => this.updateSettings({sound:enabled});
+        this.battleView?.setFieldMusicActive?.(!this.titleOpen);
+        this.battleView?.setModePreferences?.(this.settings,onSoundChange);
     }
     private updateSettings(next: Partial<PlayerSettings>): void {
         this.settings = {...this.settings,...next};
@@ -578,11 +642,12 @@ export class GameBootstrap extends Component {
         const current = this.settings;
         const nextSpeed = MESSAGE_SPEEDS[(MESSAGE_SPEEDS.findIndex(option=>option.rate === current.messageSpeed)+1)%MESSAGE_SPEEDS.length];
         const apply = (next: Partial<PlayerSettings>) => { this.updateSettings(next); this.settingsMenu(back); };
-        this.panel.show('设置','消息速度用于探索中的对话与调查。战斗演出速度仍可在战场内单独调整。',[
+        this.panel.show('模式','',[
             {label:'消息速度',detail:MESSAGE_SPEEDS.find(option=>option.rate === current.messageSpeed)!.name,select:()=>apply({messageSpeed:nextSpeed.rate})},
+            {label:'背景音乐',detail:current.music ? '开启' : '关闭',select:()=>apply({music:!current.music})},
+            {label:'战斗动画',detail:current.animations ? '开启' : '关闭',select:()=>apply({animations:!current.animations})},
             {label:'战斗音效',detail:current.sound ? '开启' : '关闭',select:()=>apply({sound:!current.sound})},
-            {label:'战斗入场音乐',detail:current.encounterMusic ? '开启' : '关闭',select:()=>apply({encounterMusic:!current.encounterMusic})},
-        ],false,'',{back:()=>{ this.panel.close(); this.journal(back); }});
+        ],false,'',{back:()=>{ this.panel.close(); if (back) back(); else this.journal(); }});
     }
     private adventureMenu(back?: () => void, notice = ''): void {
         const app = AppContext.application;
@@ -631,8 +696,36 @@ export class GameBootstrap extends Component {
         this.refresh();
     }
     private toggleStatus(): void {
-        if (this.panel.showingStatus) { this.panel.close(); this.updateControlVisibility(); }
+        if (this.statusOpen && this.panel.active) { this.panel.close(); this.statusOpen = false; this.updateControlVisibility(); }
         else this.showStatus();
+    }
+    private statusFleet() {
+        const {snapshot} = this.frame!;
+        return snapshot.ecs.entities.flatMap(({components:{identity,vehicle}}) => {
+            if (!identity || !vehicle || (identity.persistentId === activeVehicle(snapshot).identity?.persistentId
+                && snapshot.flags.R01_WAKE && !snapshot.flags.R01_FIRST_TANK)) return [];
+            return [{vehicle, label:vehicleName(vehicle)+(vehicle.rental ? '（租赁）' : '')}];
+        });
+    }
+    private showVehicleStatus(vehicle: Vehicle, label: string, back: () => void): void {
+        const rows = (Object.keys(vehicleDataLabels) as VehicleDataKey[]).map(key =>
+            `${vehicleDataLabels[key]}　${vehicleReading(vehicle,key)}`);
+        this.panel.show(label,rows.join('\n'),[],false,'',{back});
+    }
+    private showVehicleData(back: () => void, key?: VehicleDataKey, measure = 0): void {
+        if (!key) {
+            this.panel.show('战车数据','选择要查看的项目。',(Object.keys(vehicleDataLabels) as VehicleDataKey[]).map(id => ({
+                label:vehicleDataLabels[id],select:()=>this.showVehicleData(back,id),
+            })),false,'',{back,columns:2});
+            return;
+        }
+        const choose = () => this.showVehicleData(back);
+        const parts = vehiclePartSlots.some(slot => slot === key);
+        const change = (by: number) => this.showVehicleData(back,key,(vehicleMeasures.length+measure+by)%vehicleMeasures.length);
+        this.panel.show(vehicleDataLabels[key]+(parts ? ' · '+vehicleMeasures[measure] : ''),'',this.statusFleet().filter(row => !row.vehicle.rental).map(row => ({
+            label:row.label,detail:vehicleReading(row.vehicle,key,measure),select:()=>this.showVehicleStatus(row.vehicle,row.label,()=>this.showVehicleData(back,key,measure)),
+        })),false,parts ? '← → 切换读数　PgUp / PgDn 翻页' : '',{back:choose,onHorizontal:parts ? change : undefined,
+            alternate:parts ? {label:'切换读数',select:()=>change(1)} : undefined});
     }
     private showStatus(back?: () => void): void {
         if (!this.fieldReady() || this.panel.dialogueActive || (this.panel.active && !back)) return;
@@ -640,16 +733,26 @@ export class GameBootstrap extends Component {
         this.panel.dismissInteraction(false);
         this.clearKeys();
         const snapshot = this.frame!.snapshot;
+        this.statusOpen = true;
         const objective = southRoadObjective(snapshot);
-        const training = back ? snapshot.ecs.entities.flatMap(({components:unit})=>{
+        const training = snapshot.ecs.entities.flatMap(({components:unit})=>{
             if (!unit.actor) return [];
             const stats = actorAttributes(unit.actor,unit.partyMember?.role);
-            return [(unit.partyMember?.name ?? '主角') + `　Lv.${unit.actor.level}　经验 ${unit.actor.experience ?? 0}　力量 ${stats.strength}　体力 ${stats.vitality}　速度 ${stats.speed}　战斗 ${stats.combatLevel}　驾驶 ${stats.drivingLevel}　修理 ${stats.repairLevel}`];
-        }).join('\n') : '';
+            const name = unit.partyMember?.name ?? snapshot.heroName ?? '主角';
+            return [`${name}　Lv.${unit.actor.level}　HP ${unit.actor.hp}/${unit.actor.maxHp}　经验 ${unit.actor.experience ?? 0}　下一级还需 ${experienceToNextLevel(unit.actor)}`
+                + `\n力量 ${stats.strength}　体力 ${stats.vitality}　速度 ${stats.speed}　战斗 ${stats.combatLevel}　驾驶 ${stats.drivingLevel}　修理 ${stats.repairLevel}`];
+        }).join('\n');
         const body = '当前目标　' + chapterObjective(snapshot) + '\n' + this.statusText
-            + (objective ? '\n南路　' + objective : '') + (back ? '\n\n' + training + '\n\n' + equipmentSummary(snapshot) : '');
+            + (objective ? '\n南路　' + objective : '');
+        const close = () => { this.statusOpen = false; if (back) back(); else this.panel.close(); };
+        const home = () => { this.panel.close(); this.showStatus(back); };
+        const fleet = this.statusFleet();
         this.controlsExpanded = false;
-        this.panel.show('队伍状态',body,[],false,'',{ back, compactStatus: !back });
+        const options: FieldOption[] = [{label:'人物与装备',select:()=>this.panel.show('人物与装备',training+'\n\n'+equipmentSummary(snapshot),[],false,'',{back:home})}];
+        if (fleet.length) options.push({label:'战车数据',select:()=>this.showVehicleData(home)},...fleet.map(row=>({
+            label:row.label,detail:vehicleReading(row.vehicle,'sp')+' SP',select:()=>this.showVehicleStatus(row.vehicle,row.label,home),
+        })));
+        this.panel.show('队伍状态',body,options,false,'',{back:close});
         this.updateControlVisibility();
     }
     private explorationMenu(): void {
@@ -688,6 +791,9 @@ export class GameBootstrap extends Component {
             if (!r.ok) this.message = r.error || '操作未完成';
             this.fieldMenu(back,true,suppliesOnly); this.refresh();
         }}));
+        if (suppliesOnly) options.push(...expeditionToolOptions(s,map,this.assets.content.maps).map(({command,...row})=>({...row,
+            select:()=>this.useExpeditionTool(command,()=>this.fieldMenu(back,false,true)),
+        })));
         const tank = activeVehicle(s);
         const bag = s.ecs.entities.find(e => e.components.identity?.persistentId === INVENTORY)!.components.inventory!;
         if (!suppliesOnly && (!s.flags.R01_WAKE || s.flags.R01_FIRST_TANK)) options.push({label:'为战车命名', detail:vehicleName(tank.vehicle!), select:() =>
@@ -698,7 +804,7 @@ export class GameBootstrap extends Component {
             })});
         if (!suppliesOnly && s.flags.R01_HOME) {
             const fleet = fleetOptions(s,map,this.assets.content.maps);
-            if (fleet.length) options.push({label:'车队与旅途', detail:'换车、中转和野外探测', select:()=>this.expeditionMenu(() => this.fieldMenu(back))});
+            if (fleet.length) options.push({label:'车队与旅途', detail:'换车、拖行与探索工具', select:()=>this.expeditionMenu(() => this.fieldMenu(back))});
         }
         if (!suppliesOnly && s.ecs.entities.some(entry=>entry.components.partyMember))
             options.push({label:'小队编成', detail:'安排驾驶、救援和野外维修', select:()=>this.partyMenu(() => this.fieldMenu(back))});
@@ -739,6 +845,20 @@ export class GameBootstrap extends Component {
             const options: FieldOption[] = holders.filter(row=>row.id!==holder.id && row.vehicle===isVehicleCargo(selected.templateId))
                 .map(row=>({label:'转交给'+row.name,enabled:inventoryHasSpace(bag.items,row.id,selected.templateId),select:()=>commit('moveItem',row.id)}));
             if (chapterSupply(selected.templateId)?.exploration) options.unshift({label:'使用',select:()=>commit('useItem')});
+            if (selected.templateId === fieldRepairKit) options.unshift({label:'使用维修工具',select:()=>{
+                const reopen = () => this.inventoryMenu(back,holder.id,itemId);
+                const targets = fieldRepairOptions(snapshot,map,selected.instanceId);
+                this.panel.show(label,targets.length ? '选择破损零件。' : '附近没有机械师可维修的破损零件。',targets.map(({command,...row})=>({...row,select:()=>{
+                    const result = app.send(command);
+                    const receipt = result.events.find(event=>event.data.partyAction)?.data.text;
+                    this.inventoryMenu(back,holder.id,result.ok ? undefined : itemId,result.error || String(receipt || ''));
+                }})),false,'',{back:reopen});
+            }});
+            const toolRows = expeditionToolOptions(snapshot,map,this.assets.content.maps).filter(row=>
+                selected.templateId === 'item.r01.salvage_probe' ? row.command.action === 'scan'
+                    : selected.templateId === routeBeacon && row.command.action === 'route');
+            options.unshift(...toolRows.map(({command,...row})=>({...row,select:()=>this.useExpeditionTool(command,
+                ()=>this.inventoryMenu(back,holder.id,itemId))})));
             if (!isQuestItem(selected.templateId)) options.push({label:'丢弃',select:()=>this.panel.show('丢弃'+label,'丢弃后无法取回。',[
                 {label:'确认丢弃',select:()=>commit('discardItem')},
             ],false,'',{back:()=>this.inventoryMenu(back,holder.id,itemId)})});
@@ -768,13 +888,30 @@ export class GameBootstrap extends Component {
             if (result.ok && result.snapshot.pending) {
                 this.panel.close(); this.clearKeys(); return;
             }
-            const receipt = result.events.find(event => event.type === 'Interaction')?.data.text;
+            const event = result.events.find(event => event.type === 'Interaction');
+            const receipt = event?.data.text;
+            if (result.ok && typeof event?.data.vehicleId === 'string') {
+                this.nameAcquiredVehicle(event.data.vehicleId,()=>this.expeditionMenu(back,counterId,String(receipt || ''))); return;
+            }
+            if (command.action === 'armTransfer' && result.ok) {
+                this.panel.close(); this.panel.showInteraction({mapId:snapshot.map.mapId,objectId:command.objectId,
+                    lines:[{kind:'narration',text:String(receipt)}]});
+                return;
+            }
             this.expeditionMenu(back,counterId,result.ok && typeof receipt === 'string' ? receipt : result.error || '');
             this.refresh();
         }}));
-        this.panel.show(counterId ? '车库工坊' : '车队与旅途',
-            counterId ? '选购和租赁的车辆停在本镇车库。靠近车辆后可在整备里换车。' : '停车后靠近车辆即可换乘。中转只开放到访过的城镇。',
+        const title = counter?.transferPad ? counter.label : counterId === 'facility.r01.vehicle' ? '车库工坊' : counter?.label ?? '车队与旅途';
+        this.panel.show(title,
+            counter?.transferPad ? options.length ? '选择目的地，随后踏上转送装置。' : '还没有到访其他设有转送装置的城镇。'
+                : counter?.text ?? '停车后靠近车辆即可换乘。',
             options,false,notice,{back});
+    }
+    private useExpeditionTool(command: PlayerCommand, back: () => void): void {
+        const result = AppContext.application!.send(command);
+        if (result.ok && result.snapshot.pending) { this.panel.close(); this.clearKeys(); return; }
+        const receipt = result.events.find(event=>event.type === 'Interaction')?.data.text;
+        this.panel.show('道具结果',result.error || String(receipt || ''),[],false,'',{back});
     }
     private serviceMenu(id: string, back?: () => void, visit: CounterVisit = {}): void {
         const app = AppContext.application;
@@ -783,8 +920,14 @@ export class GameBootstrap extends Component {
         const frame = this.frame!, s = frame.snapshot, map = this.assets.content.maps[s.map.mapId];
         const {page = 'root',notice = '',history = [],selection,greeting} = visit;
         const object = frame.fieldObjects.find(o => o.id === id);
+        if (object?.memoryCenter) { this.memoryCenter(back); return; }
+        if (object?.transferPad) { this.expeditionMenu(back ?? (()=>this.panel.close()),id); return; }
         const menu = object && counterMenu(s,map,object,page,map.parentTownId ? this.assets.content.maps[map.parentTownId] : undefined);
-        if (!menu) { back?.(); return; }
+        if (!menu) {
+            if (object && fleetOptions(s,map,this.assets.content.maps,object).length) this.expeditionMenu(back ?? (()=>this.panel.close()),id);
+            else back?.();
+            return;
+        }
         const previous = counterBack(page);
         const returnToParent = (feedback = '') => {
             if (previous) this.serviceMenu(id,back,{page:previous,notice:feedback,history:history.slice(0,-1),
@@ -812,7 +955,8 @@ export class GameBootstrap extends Component {
                     else this.panel.close();
                 } else if (action.command.type === 'Shop' || action.command.type === 'TownLife') {
                     const receipt = result.events.find(event => event.type === 'Interaction')?.data.text;
-                    if (result.ok && action.command.type === 'Shop') returnToParent(typeof receipt === 'string' ? receipt : '');
+                    if (result.ok && (action.command.type === 'Shop' || action.command.action === 'stay' || action.command.action === 'buyFurniture'))
+                        returnToParent(typeof receipt === 'string' ? receipt : '');
                     else this.serviceMenu(id,back,{...visit,notice:result.ok && typeof receipt === 'string' ? receipt
                         : result.error || '操作未完成',selection:this.panel.menuSelection});
                 } else if (this.panel.interactionActive) this.panel.afterInteraction(restore,restore);
@@ -842,20 +986,59 @@ export class GameBootstrap extends Component {
         this.panel.show('隐退结局 · '+ending.title,story+'\n\n'+adventureRecord(snapshot),
             [{label:'继续探索',detail:'回到隐退前的位置和状态',select:resume}],false,'',{back:resume});
     }
+    private showTitle(notice = ''): void {
+        if (!this.assets) return;
+        this.titleOpen = true;
+        this.fieldRoute.cancel(); this.clearKeys(); this.panel.dismissInteraction(false);
+        this.applyAudioSettings();
+        this.panel.show('重装机兵世界　·　归途','',[
+            {label:'冒险档案',detail:'继续、新游戏、复制或删除',select:()=>this.archiveMenu()},
+            {label:'模式',detail:'音乐、战斗动画与消息速度',select:()=>this.settingsMenu(()=>this.showTitle())},
+            ...(AppContext.application ? [{label:'返回当前游戏',select:()=>{
+                this.titleOpen = false; this.panel.close(); this.applyAudioSettings(); this.refresh();
+            }}] : []),
+        ],false,notice,{back:()=>this.showTitle()});
+        this.refresh();
+    }
+    private memoryCenter(back?: () => void, notice = ''): void {
+        const slots = this.activeSlot ? chapterSaveSlots.filter(([slot])=>slot === this.activeSlot) : chapterSaveSlots;
+        const restore = () => this.memoryCenter(back);
+        const record = (slot: SaveSlot) => {
+            const done = this.save(slot);
+            if (done) this.activeSlot = slot;
+            this.memoryCenter(back,this.message);
+        };
+        this.panel.show('记忆中心',this.activeSlot ? '将当前冒险记录到使用中的档案。' : '初次记录请选择档案。',slots.map(([slot,label])=>({
+            label:'记录到'+label,detail:this.slotDetail(slot),select:()=>{
+                if (this.slotExists(slot)) this.panel.show('更新'+label,'当前冒险将保存到这一栏，上一份记录保留为备份。',[
+                    {label:'确认记录',select:()=>record(slot)},
+                ],false,'',{back:restore});
+                else record(slot);
+            },
+        })),false,notice,{back});
+    }
+    private slotExists(slot: SaveSlot): boolean {
+        try { return sys.localStorage.getItem(slot) !== null; } catch { return false; }
+    }
+    private slotDetail(slot: SaveSlot): string {
+        try {
+            const raw = sys.localStorage.getItem(slot);
+            if (raw === null) return '空白档案';
+            const data = JSON.parse(raw) as Partial<Snapshot>;
+            const place = data.map?.mapId && this.assets?.content.maps[data.map.mapId]?.title;
+            return [data.heroName,place].filter(Boolean).join('　') || '已有记录';
+        } catch { return '档案无法读取'; }
+    }
     private archiveMenu(back?: () => void): void {
         this.clearKeys();
         const options: FieldOption[] = [];
-        const existing = new Set<SaveSlot>();
-        const archiveSlots: Array<[SaveSlot, string]> = [[SAVE_SLOT,'档案一'],[SECOND_SAVE_SLOT,'档案二']];
-        for (const [key,label] of archiveSlots) {
-            let hasSave = false;
-            try { hasSave = sys.localStorage.getItem(key) !== null; } catch { /* Save operation displays storage errors. */ }
-            if (hasSave) existing.add(key);
-            options.push({label:'保存至'+label,detail:hasSave ? '原记录保留为此栏备份' : '空白档案',select:()=>{
-                this.save(key);
+        const existing = new Set(chapterSaveSlots.filter(([slot])=>this.slotExists(slot)).map(([slot])=>slot));
+        for (const [key,label] of chapterSaveSlots) {
+            if (!this.titleOpen) options.push({label:'保存至'+label,detail:this.slotDetail(key),select:()=>{
+                if (this.save(key)) this.activeSlot = key;
                 this.archiveMenu(back);
             }});
-            options.push({label:'读取'+label,enabled:hasSave,select:()=>{
+            options.push({label:(this.titleOpen ? '继续' : '读取')+label,detail:this.slotDetail(key),enabled:existing.has(key),select:()=>{
                 this.panel.close();
                 void this.load(false,key);
             }});
@@ -874,24 +1057,24 @@ export class GameBootstrap extends Component {
                 } catch (error) { this.message = `复制失败：${String(error)}`; }
                 this.archiveMenu(back);
             }});
-        }
+        } else options.push({label:'复制到空白档案',detail:existing.size === 2 ? '两栏都有记录' : '没有可以复制的记录',enabled:false,select:()=>{}});
         let secondaryBackup = false;
         try { secondaryBackup = sys.localStorage.getItem(SECOND_SAVE_SLOT+'.backup') !== null; } catch { /* See save. */ }
-        options.push({label:'恢复档案二的备份',enabled:secondaryBackup,select:()=>{
+        if (secondaryBackup) options.push({label:'恢复档案二的备份',select:()=>{
             this.panel.close();
             void this.load(true,SECOND_SAVE_SLOT);
         }});
         options.push({label:'删除档案',detail:'选择档案后确认删除',select:()=>this.archiveEraseMenu(back)});
-        options.push({label:'开始新游戏',detail:'从序章开始，已有档案保留',select:()=>this.confirmNewGame(back)});
-        this.panel.show('档案管理','快捷保存和读取使用档案一。两栏分别保留上一次记录。',options,false,this.message,{back:()=>{
+        options.push({label:'开始新游戏',detail:'从序章开始',select:()=>this.confirmNewGame(back)});
+        if (!this.titleOpen) options.push({label:'返回标题',select:()=>this.showTitle()});
+        this.panel.show('冒险档案','',options,false,this.message,{back:()=>{
             this.panel.close();
-            this.journal(back);
+            if (this.titleOpen) this.showTitle(); else this.journal(back);
         }});
     }
     private archiveEraseMenu(back?: () => void): void {
         const restore = () => this.archiveMenu(back);
-        const choices: Array<[SaveSlot,string]> = [[SAVE_SLOT,'档案一'],[SECOND_SAVE_SLOT,'档案二']];
-        const options = choices.map(([slot,label]): FieldOption => {
+        const options = chapterSaveSlots.map(([slot,label]): FieldOption => {
             let occupied = false;
             try { occupied = [slot,slot+'.backup'].some(key=>sys.localStorage.getItem(key) !== null); }
             catch { this.message = '无法检查档案状态。'; }
@@ -908,6 +1091,7 @@ export class GameBootstrap extends Component {
                             if (backup !== null) sys.localStorage.setItem(backupKey,backup);
                             throw error;
                         }
+                        if (this.activeSlot === slot) this.activeSlot = undefined;
                         this.message = '已删除'+label+'。';
                     } catch (error) { this.message = '删除档案失败：'+String(error); }
                     restore();
@@ -918,58 +1102,73 @@ export class GameBootstrap extends Component {
     }
     private confirmNewGame(back?: () => void): void {
         const restore = () => this.archiveMenu(back);
+        const enterName = () => this.panel.namePlayer(input=>{
+            const name = playerName(input);
+            if (!name) return '请输入 1 至 8 个字。';
+            this.panel.close();
+            void this.launchApplication(()=>{
+                const initial = this.createApplication();
+                const snapshot = {...copy(initial.snapshot),heroName:name};
+                initial.dispose();
+                return this.createApplication(snapshot);
+            },this.assets!.content.maps.r01_lab
+                ? '手腕上的编号还在。方向键 / WASD 移动，靠近物件按 E。'
+                : '沿主路回锈河镇。方向键 / WASD 移动，E 交互，V 乘降。','开档');
+        },restore);
+        if (this.titleOpen) { enterName(); return; }
         this.panel.show('开始新游戏','将从第一章开场重新开始。已保存的两份档案和备份保留，当前未保存的进度会被替换。',[
             {label:'取消',select:restore},
-            {label:'确认开始新游戏',select:()=>{
-                this.panel.close();
-                void this.launchApplication(()=>this.createApplication(),'新游戏已开始。','开档');
-            }},
+            {label:'确认开始新游戏',select:enterName},
         ],false,'',{back:restore});
     }
-    private save(slot: SaveSlot = SAVE_SLOT): void {
+    private save(slot: SaveSlot = this.activeSlot ?? SAVE_SLOT): boolean {
         this.fieldRoute.cancel();
         this.clearKeys();
         const app = AppContext.application;
-        if (!app || this.liftUntil || this.loading || this.panel.dialogueActive) return;
+        if (!app || this.titleOpen || this.liftUntil || this.loading || this.panel.dialogueActive) return false;
         try {
             const value = JSON.stringify(app.save());
             const previous = sys.localStorage.getItem(slot);
             if (previous) sys.localStorage.setItem(slot + '.backup', previous);
             sys.localStorage.setItem(slot, value);
             this.message = '已保存当前进度。再次保存时会保留上一份备份。';
-        } catch (error) { this.message = `保存失败：${String(error)}`; }
+        } catch (error) { this.message = `保存失败：${String(error)}`; this.refresh(); return false; }
         this.refresh();
+        return true;
     }
     private async load(backup: boolean, slot: SaveSlot = SAVE_SLOT): Promise<void> {
         await this.launchApplication(()=>{
             const value = sys.localStorage.getItem(backup ? slot + '.backup' : slot);
             if (!value) { this.message = backup ? '还没有可读取的备份。' : '还没有存档，请先保存。'; return; }
             return this.createApplication(JSON.parse(value));
-        }, backup ? '已恢复上一份备份。' : '已读取存档。', '读取');
+        }, backup ? '已恢复上一份备份。' : '已读取存档。', '读取',slot);
     }
-    private async launchApplication(create:()=>GameApplication|undefined, success: string, action: string): Promise<void> {
-        if (!this.canExplore()) return;
+    private async launchApplication(create:()=>GameApplication|undefined, success: string, action: string, slot?: SaveSlot): Promise<void> {
+        if (this.titleOpen ? !this.assets || this.loading : !this.canExplore()) return;
         this.fieldRoute.cancel();
         this.clearKeys();
-        const previous = AppContext.application!;
+        const previous = AppContext.application;
         let candidate: GameApplication | undefined;
         try {
             // Validate the complete snapshot before replacing any current app or scene.
             candidate = create();
-            if (!candidate) return;
+            if (!candidate) { if (this.titleOpen) this.archiveMenu(); return; }
             this.loading = true; this.refresh();
             if (!await candidate.start()) throw new Error(candidate.currentUpdate.scene.lastError || '存档场景加载失败');
             if (!this.isValid) { candidate.dispose(); return; }
-            this.attach(candidate); previous.dispose();
+            this.titleOpen = false;
+            this.activeSlot = slot;
+            this.attach(candidate); previous?.dispose();
             this.message = success;
         } catch (error) {
             candidate?.dispose();
             this.message = `${action}失败，当前进度已保留：${String(error)}`;
             // Failed launch may replace the view; restore the previous stable application.
-            if (candidate && this.isValid) {
+            if (candidate && previous && this.isValid) {
                 if (AppContext.application === candidate) this.attach(previous);
                 await previous.recoverScene();
             }
+            if (this.titleOpen) this.archiveMenu();
         } finally { this.loading = false; if (this.isValid) this.refresh(); }
     }
     private async retry(): Promise<void> {

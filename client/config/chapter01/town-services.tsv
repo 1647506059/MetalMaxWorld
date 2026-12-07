@@ -1,7 +1,11 @@
-service	mapId	objectId	requiresFlag	price	limit	itemId	prizeItemId	prizeChancePercent	fullBagRefund
+service	mapId	objectId	requiresFlag	price	limit	itemId	prizeItemId	prizeChancePercent	fullBagRefund	productId	label	flag
 storage	r01_town_room_tools	facility.r01.tools			32
 drink	r01_town_room_home-2	facility.r01.bar		6
-buyFurniture	r01_town_room_father	facility.r01.father	R01_HOME	60
+buyFurniture	r01_town_room_father	facility.r01.father	R01_HOME	60						workshop-lamp	工位灯
+furniture	r01_town_room_tools	facility.r01.tools	R01_HOME	45						wall-print	墙画	HOME_FURNITURE_PRINT
+furniture	r01_town_room_tools	facility.r01.tools	R01_HOME	70						woven-rug	编织地毯	HOME_FURNITURE_RUG
+lodging	r01_pine_room_inn	r01_pine.inn		8
+lodging	r01_dune_room_inn	r01_dune.inn		12
 donate	r01_town_room_guild	facility.r01.guild		30	90
 vending	r01_town_room_tools	facility.r01.tools		18		item.heal	item.r01.buffer_gel	20	8
 retire	r01_town_room_father	facility.r01.father	R01_HOME

@@ -11,6 +11,7 @@ import type { ReadonlyData, World } from '../ecs/World';
 import { startBattle } from './BattleSystem';
 import type { Emit, GameState } from './BattleSystem';
 import { linkedVehicleEntity, travelPosition } from './TravelSystem';
+import { restorePartyHp } from './FieldSites';
 
 export const FIRST_BOSS = H07_EVENT;
 export const LAB_CABLE = 'chapter.r01.hazard';
@@ -218,9 +219,8 @@ export function visitFather(ecs: World<Components>, state: GameState, mode: Trav
         reply('Interaction', chapterLine('father.drive'));
         return;
     }
-    const hero = requireEntity(ecs, HERO, 'actor', 'driver'), actor = ecs.get(hero, 'actor');
-    actor.hp = actor.maxHp;
-    ecs.set(hero, 'actor', actor);
+    const hero = requireEntity(ecs, HERO, 'driver');
+    restorePartyHp(ecs);
     if (state.flags.R01_HOME) {
         reply('Rested', chapterLine('father.rest'), chapterInteractionLines('father.rest'));
         return;

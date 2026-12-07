@@ -33,7 +33,7 @@ function compileLoadout(readTable, vehicleEquipment) {
     const chassis = equipment('chassis'), engine = equipment('engine'), control = equipment('control');
     const mainGun = equipment('mainGun'), secondaryGun = equipment('secondaryGun', true), special = equipment('special', true);
     const emptyKg = [chassis, engine, control, mainGun, secondaryGun, special].reduce((total, part) => total + (part?.kg || 0), 0);
-    const maxSp = Math.min(chassis.baseArmorSp, Math.floor((engine.capacity - emptyKg) / chassis.spWeightKg));
+    const maxSp = Math.floor((engine.capacity - emptyKg) / chassis.spWeightKg);
     const sp = integer(row.sp, 'sp', where), ammo = integer(row.ammo, 'ammo', where);
     const maxHp = integer(row.maxHp, 'maxHp', where, 1);
     const labHp = integer(row.labHp, 'labHp', where, 1), hp = integer(row.surfaceHp, 'surfaceHp', where, 1);
@@ -47,7 +47,8 @@ function compileLoadout(readTable, vehicleEquipment) {
             drivingTalent: integer(row.drivingTalent, 'drivingTalent', where),
             footTalent: integer(row.footTalent, 'footTalent', where) },
         vehicle: { sp, maxSp, mainGun: mainGun.id, secondaryGun: secondaryGun?.id ?? null,
-            special: special?.id ?? null, chassis: chassis.id, engine: engine.id, control: control.id, ammo },
+            special: special?.id ?? null, chassis: chassis.id, engine: engine.id, control: control.id, ammo,
+            mountSlots: ['mainGun', 'secondaryGun', ...(special ? ['special'] : [])] },
     };
 }
 
@@ -114,7 +115,7 @@ function compileChapterProgress({ readTable, maps, items }) {
         ...compileRewards(readTable, maps, items),
         partyMembers: compilePartyMembers({ readTable, maps }),
         workshopServices: compileWorkshopServices({ readTable, maps }),
-        garageStock: compileGarageStock({readTable,items}),
+        garageStock: compileGarageStock({readTable,items,maps}),
         garageVehicles: compileGarageVehicles({ readTable, items, startingLoadout }),
         townServices: compileTownServices({ readTable, maps, items }),
     };

@@ -14,7 +14,7 @@ export interface FieldOption { label: string; detail?: string; enabled?: boolean
 export interface FieldMenuSelection { page: number; focus: number; }
 type Greeting = Extract<InteractionLine, {kind:'speech'}>;
 interface FieldNavigation { back?: () => void; columns?: 1 | 2; counter?: boolean; compactStatus?: boolean; selection?: FieldMenuSelection;
-    greeting?: ReadonlyData<Greeting>; }
+    greeting?: ReadonlyData<Greeting>; onHorizontal?: (by: number) => void; alternate?: FieldOption; }
 const ink = (hex: string) => new Color().fromHEX(hex);
 const PAGE_SIZE = 5;
 interface InteractionView {
@@ -30,6 +30,7 @@ interface InteractionView {
 export class FieldPanel {
     private root: Node | null = null;
     private options: FieldOption[] = [];
+    private onHorizontal?: (by: number) => void;
     private page = 0;
     private pageCount = 1;
     private redraw: (() => void) | null = null;
@@ -50,7 +51,7 @@ export class FieldPanel {
     private disposed = false;
     private viewport?: CreatorViewport;
     private standardRedraw: (() => void) | null = null;
-    private mapLayout: (() => void) | null = null;
+    private customLayout: (() => void) | null = null;
     private mapFrame = false;
     private adaptiveFrame = false;
     private counterFrame = false;
@@ -86,7 +87,7 @@ export class FieldPanel {
             this.fitFrame(this.root);
             const graphics = this.root.getComponent(Graphics);
             if (graphics) this.paintFrame(graphics);
-            this.mapLayout?.();
+            this.customLayout?.();
         }
         if (this.interactionView) this.layoutInteraction(this.interactionView);
     }
@@ -242,8 +243,8 @@ export class FieldPanel {
     close(): void {
         if (this.root) { this.root.active = false; this.root.destroy(); this.root = null; }
         this.options = []; this.rows = []; this.counterLabels = []; this.paintCounterFocus = null;
-        this.redraw = null; this.standardRedraw = null; this.mapLayout = null; this.mapFrame = false;
-        this.returnToMenu = null; this.focusChanged = null; this.editing = false; this.columns = 1;
+        this.redraw = null; this.standardRedraw = null; this.customLayout = null; this.mapFrame = false;
+        this.returnToMenu = null; this.focusChanged = null; this.editing = false; this.columns = 1; this.onHorizontal = undefined;
     }
     private node(parent: Node, name: string, x: number, y: number, w: number, h: number): Node {
         const n = new Node(name); n.layer = Layers.Enum.UI_2D; parent.addChild(n); n.setPosition(x,y);
@@ -254,13 +255,15 @@ export class FieldPanel {
         l.string = value; l.fontSize = size; l.lineHeight = size+7; l.horizontalAlign = 0; l.verticalAlign = 1;
         l.overflow = Label.Overflow.CLAMP; l.color = ink(color); return l;
     }
-    private button(name: string, value: string, x: number, y: number, w: number, enabled: boolean, click: () => void): void {
+    private button(name: string, value: string, x: number, y: number, w: number, enabled: boolean, click: () => void): Label {
         const owner = this.root!;
         const l = this.label(owner,name,value,x,y,w,40,18,enabled ? this.theme.accent : '#99a397');
         l.node.on(Node.EventType.TOUCH_END, () => { if (enabled && this.root === owner) click(); });
+        return l;
     }
     private card(): { width: number; height: number } {
         const viewport = this.viewport;
+        if (this.editing) return {width:Math.min(560,viewport?.map.width ?? 560),height:284};
         if (this.mapFrame) {
             if (!viewport) return {width:1120,height:630};
             const {width,height} = viewport.map;
@@ -278,13 +281,14 @@ export class FieldPanel {
     private get reflowing(): boolean {
         return !!this.viewport && (this.viewport.compact || this.viewport.width-this.viewport.margin*2 < 900);
     }
-    private frame(title: string, back?: () => void, adaptive = false, counter = false, compactStatus = false, map = false): Node {
+    private frame(title: string, back?: () => void, adaptive = false, counter = false, compactStatus = false, kind?: 'map' | 'entry'): Node {
         this.close();
         this.returnToMenu = back || null;
         this.adaptiveFrame = adaptive;
         this.counterFrame = counter;
         this.compactStatus = compactStatus;
-        this.mapFrame = map;
+        const map = this.mapFrame = kind === 'map';
+        this.editing = kind === 'entry';
         const n = this.root = this.node(this.parent,'FieldPanel',0,0,1280,720);
         n.addComponent(BlockInputEvents);
         this.fitFrame(n); this.paintFrame(n.addComponent(Graphics));
@@ -299,7 +303,7 @@ export class FieldPanel {
         const viewport = this.viewport;
         const scale = viewport ? Math.min(1,viewport.map.width/card.width,viewport.map.height/card.height) : 1;
         node.setScale?.(scale,scale,1);
-        if (viewport) node.setPosition(0,this.mapFrame ? viewport.map.y : viewport.map.y-viewport.map.height/2+card.height*scale/2);
+        if (viewport) node.setPosition(0,this.mapFrame || this.editing ? viewport.map.y : viewport.map.y-viewport.map.height/2+card.height*scale/2);
         node.getComponent(UITransform)!.setContentSize(card.width,card.height);
     }
     private paintFrame(g: Graphics): void {
@@ -314,6 +318,7 @@ export class FieldPanel {
         if (navigation.counter) { this.showCounter(title,body,options,keepPage,notice,navigation); return; }
         if (!keepPage) { this.page = 0; this.focus = 0; }
         const n = this.frame(title, navigation.back, true, false, navigation.compactStatus);
+        this.onHorizontal = navigation.onHorizontal;
         this.columns = navigation.columns || 1;
         const slots = this.numberedSlots, grid = this.columns === 2;
         const { width,height } = this.card();
@@ -364,6 +369,7 @@ export class FieldPanel {
             this.label(n,'Page',(this.page+1)+' / '+this.pageCount,0,footer-36,90,32,16);
             this.button('NextPage','下一页 →',width/2-126,footer-36,148,this.page+1<this.pageCount,() => this.turn(1));
         }
+        if (navigation.alternate) this.button('AlternateReading',navigation.alternate.label,0,height/2-98,150,true,navigation.alternate.select);
         this.redraw = () => this.show(title,body,options,true,notice,navigation);
         this.standardRedraw = this.redraw;
     }
@@ -452,6 +458,7 @@ export class FieldPanel {
         this.focus = (this.focus+by*this.columns+this.options.length)%this.options.length; this.paintFocus();
     }
     horizontal(by: number): void {
+        if (this.onHorizontal) { this.onHorizontal(by); return; }
         if (this.columns === 1) { this.turn(by); return; }
         const next = this.focus - this.focus % 2 + (by > 0 ? 1 : 0);
         if (this.options[next] && this.options[next].enabled !== false) { this.focus = next; this.paintFocus(); }
@@ -485,32 +492,65 @@ export class FieldPanel {
         const target = Math.max(0,Math.min(this.pageCount-1,this.page+by));
         if (target !== this.page) { this.page = target; this.focus = 0; this.redraw(); }
     }
-    rename(current: string, submit: (name: string) => void | string): void {
+    rename(current: string, submit: (name: string) => void | string, restore?: () => void): void {
         this.editText(current,submit,{maxLength:16,title:'为战车命名',guidance:'点选输入框，输入 1 至 8 个字后确认。',
-            placeholder:'输入车名',confirmLabel:'确认车名',backLabel:'返回整备　Esc',inputName:'VehicleNameInput'});
+            placeholder:'输入车名',confirmLabel:'确认车名',inputName:'VehicleNameInput'},restore);
+    }
+    namePlayer(submit: (name: string) => void | string, restore: () => void): void {
+        this.editText('',submit,{maxLength:16,title:'输入主角名字',guidance:'输入 1 至 8 个字后确认。',
+            placeholder:'输入名字',confirmLabel:'开始游戏',inputName:'PlayerNameInput'},restore);
     }
     goldGoal(current: number | undefined, submit: (value: string) => void | string): void {
         this.editText(current?.toString() ?? '',submit,{maxLength:6,title:'设定金币目标',guidance:'输入 1 至 999999 G 的目标。',
-            placeholder:'输入金额',confirmLabel:'确认目标',backLabel:'返回讨伐记录　Esc',inputName:'GoldGoalInput'});
+            placeholder:'输入金额',confirmLabel:'确认目标',inputName:'GoldGoalInput'});
     }
-    private editText(current: string, submit: (value: string) => void | string, {maxLength,title,guidance,placeholder,confirmLabel,backLabel,inputName}: {
-        maxLength: number; title: string; guidance: string; placeholder: string; confirmLabel: string; backLabel: string; inputName: string;
-    }): void {
-        const back = this.menuBookmark(), n = this.frame(title, back);
-        this.editing = true;
-        const hint = this.label(n,'RenameHint',guidance,0,140,890,60,18);
-        const box = this.node(n,inputName,0,56,580,58).addComponent(EditBox);
-        box.textLabel = this.label(box.node,'Text',current,0,0,560,56,22);
-        box.placeholderLabel = this.label(box.node,'Placeholder',placeholder,0,0,560,56,20);
-        box.maxLength = maxLength; box.string = current;
+    private editText(current: string, submit: (value: string) => void | string, {maxLength,title,guidance,placeholder,confirmLabel,inputName}: {
+        maxLength: number; title: string; guidance: string; placeholder: string; confirmLabel: string; inputName: string;
+    }, restore?: () => void): void {
+        const back = restore ?? this.menuBookmark(), n = this.frame(title,back,false,false,false,'entry');
+        const hint = this.label(n,'RenameHint',guidance,0,46,1,32,18);
+        hint.overflow = Label.Overflow.SHRINK;
+        const plate = this.node(n,'InputBorder',0,0,1,52).addComponent(Graphics);
+        const input = this.node(n,inputName,0,0,1,52);
+        // EditBox creates the native input in preload, so set its mode and labels before activation.
+        input.active = false;
+        const text = this.label(input,'TEXT_LABEL',current,0,0,1,52,22);
+        const prompt = this.label(input,'PLACEHOLDER_LABEL',placeholder,0,0,1,52,20,'#abb6a6');
+        text.node.getComponent(UITransform)!.setAnchorPoint(0,1);
+        prompt.node.getComponent(UITransform)!.setAnchorPoint(0,1);
+        const box = input.addComponent(EditBox);
+        box.textLabel = text;
+        box.placeholderLabel = prompt;
+        box.inputMode = EditBox.InputMode.SINGLE_LINE;
+        box.returnType = EditBox.KeyboardReturnType.DONE;
+        box.maxLength = maxLength;
+        box.string = current;
+        this.customLayout = () => {
+            const width = this.card().width-48;
+            hint.node.getComponent(UITransform)!.setContentSize(width,32);
+            input.getComponent(UITransform)!.setContentSize(width-24,52);
+            plate.clear();
+            plate.fillColor = ink(this.theme.line);
+            plate.rect(-width/2,-26,width,52); plate.fill();
+            plate.fillColor = ink('#14201a');
+            plate.rect(1-width/2,-25,width-2,50); plate.fill();
+        };
+        this.customLayout();
+        input.active = true;
         const confirm = () => {
             if (this.root !== n) return;
             const error = submit(box.string);
             if (error) hint.string = error;
         };
         box.node.on(EditBox.EventType.EDITING_RETURN,confirm);
-        this.button('ConfirmName',confirmLabel,0,-50,140,true,confirm);
-        this.button('FieldBack',backLabel,-324,-206,244,true,back);
+        box.node.on(EditBox.EventType.TEXT_CHANGED,()=>{hint.string = guidance;});
+        const confirmPlate = this.node(n,'ConfirmNamePlate',-66,-76,132,40).addComponent(Graphics);
+        confirmPlate.fillColor = ink(this.theme.line);
+        confirmPlate.rect(-66,-20,132,40); confirmPlate.fill();
+        confirmPlate.fillColor = ink(this.theme.panel);
+        confirmPlate.rect(-65,-19,130,38); confirmPlate.fill();
+        this.button('ConfirmName',confirmLabel,-66,-76,132,true,confirm).horizontalAlign = 1;
+        this.button('FieldBack','取消',66,-76,96,true,back);
     }
     map(map:MapDefinition, s:ReadonlyData<Snapshot>, view:MapView, back?:()=>void):void {
         const survey=buildRegionSurvey(map,s,view);
@@ -520,7 +560,7 @@ export class FieldPanel {
         const nearby=(point: {x:number;y:number})=>point.x>=bounds.x && point.y>=bounds.y &&
             point.x<bounds.x+bounds.width && point.y<bounds.y+bounds.height;
         const sitesForPage=survey.sites.filter(nearby);
-        const n=this.frame(map.title+'　'+(detailed ? surveyHeading(view.atlas) : '附近路线'),back,false,false,false,true);
+        const n=this.frame(map.title+'　'+(detailed ? surveyHeading(view.atlas) : '附近路线'),back,false,false,false,'map');
         this.page=0; this.focus=0; this.pageCount=Math.max(1,Math.ceil(sitesForPage.length/surveyPageSize));
         const graph=this.node(n,'MapSurvey',0,0,1,1).addComponent(Graphics);
         const scope=this.label(n,'MapScope','',0,0,1,1,17,'#e1c78d');
@@ -639,7 +679,7 @@ export class FieldPanel {
             node.getComponent(UITransform)!.setContentSize(w,h);
         };
         const named = (name: string)=>n.children.find(node=>node.name===name);
-        this.mapLayout=()=>{
+        this.customLayout=()=>{
             const {width,height}=this.card(), pad=16, inner=width-2*pad;
             const stacked=width<780 && height>=530;
             const listWidth=stacked ? inner : Math.min(340,Math.round(inner*.32));
@@ -688,6 +728,6 @@ export class FieldPanel {
             place(page.node,listX+listWidth/2-24,pageTop,48,32);
             draw();
         };
-        this.redraw=list; this.focusChanged=list; this.mapLayout(); list();
+        this.redraw=list; this.focusChanged=list; this.customLayout(); list();
     }
 }

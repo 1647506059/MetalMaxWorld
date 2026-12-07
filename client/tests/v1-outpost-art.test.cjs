@@ -81,9 +81,14 @@ test('the outpost art covers the authored field targets and confines added tiles
     for (const id of ['r01_town', 'r01_pine', 'r01_dune']) {
         assert.equal(views[id].atlas, 'town', id);
         assert.ok(views[id].layers.every(layer => layer.data.every(gid => gid < firstNewGid)), id);
+        const pad = maps[id].spawns.transfer;
+        assert.equal(views[id].layers.find(layer=>layer.name==='Decor').data[cellIndex(views[id],pad.x,pad.y)],748);
     }
     const rustRiver = require('../assets/maps/r01_fc/r01_town.view.json');
-    assert.deepEqual(views.r01_town.layers, rustRiver.layers);
+    const exported = structuredClone(views.r01_town.layers);
+    const pad = maps.r01_town.spawns.transfer;
+    exported.find(layer=>layer.name==='Decor').data[cellIndex(views.r01_town,pad.x,pad.y)] = 0;
+    assert.deepEqual(exported, rustRiver.layers);
 
     for (const entry of manifest.chunks) {
         const bytes = readFileSync(path.join(sourceDir, entry.file));

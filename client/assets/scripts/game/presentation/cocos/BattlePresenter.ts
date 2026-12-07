@@ -6,7 +6,7 @@ import { mainGunReady, vehicleAmmoCapacity, vehicleName, vehiclePartReady } from
 import type { BattleAction } from '../../simulation/contracts/BattleContracts';
 import type { Facing } from '../../content/definitions/MapDefinition';
 import { BattlePlayback } from '../shared/BattlePlayback';
-import { battleLog } from '../shared/BattleLog';
+import { battleLog, BattleLogPacing } from '../shared/BattleLog';
 import { battleMember, battleMemberInventory, BattleMenu } from '../shared/BattleMenu';
 import { battleEnemySlot, battleRegion, composeBattleScene } from '../shared/BattleScene';
 import type { BattleShape } from '../shared/BattleScene';
@@ -16,6 +16,13 @@ const { ccclass } = _decorator;
 const color = (hex: string, alpha = 1): Color => new Color(parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16), Math.round(alpha * 255));
 const BACKGROUND = '#0d1110', WINDOW = '#141a17', BORDER = '#586453', ACCENT = '#dce5aa';
 const STAGE_WIDTH = 960, STAGE_HEIGHT = 400;
+interface BattleModePreferences {
+    music: boolean;
+    animations: boolean;
+    messageSpeed: number;
+    sound?: boolean;
+    encounterMusic?: boolean;
+}
 
 export function battleViewportLayout(view: CreatorViewport) {
     const { width, height, compact } = view;
@@ -87,6 +94,7 @@ export class BattlePresenter extends Component {
     private target = '';
     private error = '';
     private playback = new BattlePlayback();
+    private messages = new BattleLogPacing();
     private showingEncounter = false;
     private returningBattle = false;
     private audio: AudioSource | null = null;
@@ -94,12 +102,42 @@ export class BattlePresenter extends Component {
     private soundPreference = true;
     private encounterMusicPreference?: boolean;
     private onSoundChange?: (enabled: boolean) => void;
+    private music: AudioSource | null = null;
+    private musicEnabled = false;
+    private fieldMusicActive = true;
+    private animations = true;
+    private messageSpeed = 0;
 
     setAudioPreferences(sound: boolean, encounterMusic: boolean, onSoundChange?: (enabled: boolean) => void): void {
         this.soundPreference = this.playback.sound = sound;
         this.encounterMusicPreference = this.playback.encounterMusic = encounterMusic;
         this.onSoundChange = onSoundChange;
         this.paintSoundControl();
+    }
+    setModePreferences(settings: BattleModePreferences, onSoundChange?: (enabled: boolean) => void): void {
+        this.setAudioPreferences(settings.sound ?? this.soundPreference,
+            settings.encounterMusic ?? this.encounterMusicPreference ?? settings.music, onSoundChange ?? this.onSoundChange);
+        this.musicEnabled = settings.music;
+        this.animations = settings.animations;
+        this.messageSpeed = settings.messageSpeed;
+        this.playback.setAnimations(this.animations);
+        this.messages.setSpeed(this.messageSpeed);
+        this.syncMusic();
+        if (this.frame?.snapshot.battle) this.project();
+    }
+    setFieldMusicActive(active: boolean): void {
+        this.fieldMusicActive = active;
+        this.syncMusic();
+    }
+    private syncMusic(): void {
+        const source = this.music, frame = this.frame;
+        if (!source) return;
+        const clip = this.musicEnabled && this.fieldMusicActive && frame?.scene.instanceId
+            ? this.assets.music?.[frame.snapshot.battle ? 'battle' : 'field'] ?? null : null;
+        if (source.clip === clip) return;
+        source.stop();
+        source.clip = null;
+        if (clip) { source.clip = clip; source.play(); }
     }
     private paintSoundControl(): void {
         if (this.soundControl) this.soundControl.getComponent(Label)!.string = this.playback.sound ? '[音效 开]' : '[音效 关]';
@@ -168,7 +206,7 @@ export class BattlePresenter extends Component {
             this.playback.speed = this.playback.speed === 4 ? 1 : this.playback.speed * 2;
             speed.getComponent(Label)!.string = `[速度 ${this.playback.speed}×]`;
         }); speed.getComponent(Label)!.string = '[速度 1×]';
-        const skip = button('跳过演出', 490, 332, 150, () => { this.playback.skip(); this.project(); });
+        const skip = button('跳过演出', 490, 332, 150, () => this.skipPresentation());
         const sound = this.soundControl = button('音效', 340, 299, 130, () => {
             this.soundPreference = this.playback.sound = !this.playback.sound;
             this.paintSoundControl();
@@ -189,9 +227,17 @@ export class BattlePresenter extends Component {
         }
         this.finish = button('结束战斗，返回地图', -440, -252, 300, () => this.finishBattle());
         if (assets.sounds && AudioSource) this.audio = this.root.addComponent(AudioSource);
+        if (assets.music && AudioSource && !this.music) {
+            this.music = this.node.addComponent(AudioSource);
+            this.music.playOnAwake = false;
+            this.music.loop = true;
+            this.music.volume = .27;
+        }
         this.off = app.subscribeUpdates(update => {
+            if (update.snapshot.battle?.id !== this.frame?.snapshot.battle?.id) this.messages.observe('');
             this.frame = update;
             this.playback.observe(update.snapshot, update.events);
+            this.syncMusic();
             this.project();
         });
     }
@@ -341,7 +387,7 @@ export class BattlePresenter extends Component {
         const s = this.frame?.snapshot;
         if (!s) return;
         if (!s.battle) return;
-        if (index === 'skip') { this.playback.skip(); this.project(); return; }
+        if (index === 'skip') { this.skipPresentation(); return; }
         if (this.playback.busy) return;
         if (s.battle.phase === 'result') { if (index === 'confirm') this.finishBattle(); return; }
         if (typeof index === 'number' || index === 'confirm' || index === 'back') {
@@ -358,6 +404,10 @@ export class BattlePresenter extends Component {
             const next = line[(current + step * offset + line.length) % line.length];
             if (this.available[next]) { this.menuCursor = next; this.project(); break; }
         }
+    }
+    private skipPresentation(): void {
+        this.playback.skip();
+        this.project(true);
     }
     private finishBattle(): void {
         const frame = this.frame;
@@ -397,8 +447,14 @@ export class BattlePresenter extends Component {
     update(dt: number): void {
         const s = this.frame?.snapshot;
         if (!s?.battle) { this.automatic = false; return; }
-        const ms = Math.min(dt, .1) * 1000; this.clock += ms; this.playback.advance(ms);
-        for (const sound of this.playback.takeSounds()) if (this.assets.sounds?.[sound]) this.audio?.playOneShot(this.assets.sounds[sound], .45);
+        const elapsed = Math.min(dt, .1), ms = elapsed * 1000;
+        this.clock += ms;
+        this.playback.advance(ms);
+        this.messages.advance(elapsed);
+        for (const sound of this.playback.takeSounds()) {
+            if (sound === 'encounter' && this.assets.music?.battle) continue;
+            if (this.assets.sounds?.[sound]) this.audio?.playOneShot(this.assets.sounds[sound], .45);
+        }
         if (this.playback.victoryReady) this.finishBattle();
         if (this.automatic && s.battle.phase === 'command' && !this.playback.busy && this.menu.page === 'commands' && this.clock >= this.nextAutomaticAt) {
             this.nextAutomaticAt = this.clock + 700;
@@ -418,7 +474,7 @@ export class BattlePresenter extends Component {
         }
         this.project();
     }
-    private project(): void {
+    private project(revealMessages = false): void {
         const s = this.frame?.snapshot, battle = s?.battle;
         this.root.active = !!battle;
         if (!s || !battle) {
@@ -470,8 +526,10 @@ export class BattlePresenter extends Component {
             ? this.assets.content.maps[mapId].title : region;
         this.title.string = busy ? `第 ${Math.max(1, battle.round)} 回合 · 演出中` : battle.phase === 'command' ? `第 ${battle.round + 1} 回合 · 选择行动` : ({ victory: '战斗胜利', defeat: '战斗失败', fled: '成功脱离' }[battle.outcome!] || '');
         const rescueFailure = canRescue && this.frame?.scene?.lastError ? '救治场景加载失败，按回车重试。' : '';
-        this.caption.string = returning ? canRescue ? '正在准备修理铺救治场景…' : '正在准备返回地图…' : this.error || rescueFailure || this.loadoutNotice || (busy ? '行动演出中　空格跳过' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择敌人，或按数字键指定目标。' : '方向键选择　E / Enter 确认　数字 1–6 直选　Esc 返回' : battle.outcome === 'victory' ? `奖励已结算，${this.playback.returnSeconds}秒后返回地图，也可按回车立即返回。` : canRescue ? '全队失去行动能力，按回车前往修理铺。' : '战斗已结算，按回车返回地图。');
-        const draw = composeBattleScene(this.assets, s, this.playback, this.clock, this.target);
+        this.messages.observe(battleLog(s, this.playback, this.target));
+        if (revealMessages || battle.phase === 'result' && !busy) this.messages.reveal();
+        this.caption.string = returning ? canRescue ? '正在准备修理铺救治场景…' : '正在准备返回地图…' : this.error || rescueFailure || this.loadoutNotice || (busy ? '行动演出中　空格跳过' : battle.phase === 'command' ? this.menu.page === 'targets' ? '选择敌人，或按数字键指定目标。' : '方向键选择　E / Enter 确认　数字 1–6 直选　Esc 返回' : battle.outcome === 'victory' ? '即将返回地图。按回车立即返回。' : canRescue ? '全队失去行动能力，按回车前往修理铺。' : '按回车返回地图。');
+        const draw = composeBattleScene(this.assets, s, this.playback, this.animations ? this.clock : 0, this.target);
         const background = draw.sprites.find(sprite => sprite.texture === 'battle-backgrounds'); this.background.active = !!background;
         if (background) this.setFrame(this.background, background.texture, background.frame);
         this.shapes(this.under, draw.under); this.shapes(this.over, draw.over);
@@ -504,7 +562,7 @@ export class BattlePresenter extends Component {
             if (pages > 1) entries.push({ id: 'loadout-next', label: `翻页 ${this.loadoutPage + 1}/${pages}`, enabled: ready });
         }
         this.commandHeading.string = battle.phase === 'result' && !busy ? '战斗结算' : menu.heading;
-        this.updateReadout(battle.phase === 'command' && !busy ? menu.context : '', this.error || battleLog(s, this.playback, this.target), battle.phase === 'result');
+        this.updateReadout(battle.phase === 'command' && !busy ? menu.context : '', this.error || this.messages.visible, battle.phase === 'result');
         this.available = entries.map(e => e.enabled);
         this.menuIds = entries.map(e => e.id);
         if (ready && !this.available[this.menuCursor]) this.menuCursor = Math.max(0, this.available.indexOf(true));
@@ -542,16 +600,20 @@ export class BattlePresenter extends Component {
             this.status.string = roster.join('　') + (driving && tank ? `\n主炮 ${tank.ammo}/${vehicleAmmoCapacity(tank)}发${hullAcid}` : acid);
         } else if (tank) {
             const paralyzed = !busy && hero.battleUnit?.paralysisTurns ? ' 麻痹' : '';
-            this.status.string = `主角 HP ${this.playback.hp}/${hero.actor!.maxHp}${acid}${paralyzed}${driving ? `　${vehicleName(tank)} SP ${this.playback.sp}/${tank.maxSp}${hullAcid}` : '　徒步中'}\n主炮 ${tank.ammo}/${vehicleAmmoCapacity(tank)}发　${battleSupplyCounts(items)}`;
+            this.status.string = `${s.heroName ?? '主角'} HP ${this.playback.hp}/${hero.actor!.maxHp}${acid}${paralyzed}${driving ? `　${vehicleName(tank)} SP ${this.playback.sp}/${tank.maxSp}${hullAcid}` : '　徒步中'}\n主炮 ${tank.ammo}/${vehicleAmmoCapacity(tank)}发　${battleSupplyCounts(items)}`;
         }
     }
     private clearView(): void {
         this.off?.(); this.off = null; this.frame = undefined; this.audio?.stop(); this.audio = null;
+        this.syncMusic();
         if (this.root?.isValid) { this.root.active = false; this.root.destroy(); }
         this.frames.forEach(f => f.destroy()); this.frames.clear(); this.sprites = []; this.texts = []; this.targets = []; this.controls = []; this.available = [];
         this.playback = new BattlePlayback();
         this.playback.sound = this.soundPreference;
         this.playback.encounterMusic = this.encounterMusicPreference;
+        this.playback.setAnimations(this.animations);
+        this.messages = new BattleLogPacing();
+        this.messages.setSpeed(this.messageSpeed);
         this.soundControl = undefined;
         this.showingEncounter = false; this.returningBattle = false; this.target = ''; this.error = '';
         this.menu = new BattleMenu(true); this.menuIds = []; this.menuCursor = this.loadoutPage = 0; this.loadoutNotice = '';

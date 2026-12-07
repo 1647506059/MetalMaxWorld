@@ -68,7 +68,8 @@ export class V1MapPresenter extends Component {
     private tiles: Node[][] = [];
     private actor!: Node;
     private vehicle!: Node;
-    private parkedVehicles: Node[] = [];
+    private fleetRoot!: Node;
+    private readonly parkedVehicles = new Map<string, Node>();
     private companions: Node[] = [];
     private parking!: Node;
     private terrain = new FieldTerrain();
@@ -153,11 +154,8 @@ export class V1MapPresenter extends Component {
         this.viewport.addChild(this.objectSigns);
         this.objectPortraits = new Node('FieldObjectPortraits'); this.objectPortraits.layer = actors.layer;
         actors.addChild(this.objectPortraits);
-        this.parkedVehicles = [0,1].map(index => {
-            const node = this.sprite(actors, 'ParkedVehicle' + index, TANK_MAP_SIZE, TANK_MAP_SIZE);
-            node.active = false;
-            return node;
-        });
+        this.fleetRoot = new Node('FieldFleet'); this.fleetRoot.layer = actors.layer;
+        actors.addChild(this.fleetRoot);
         this.companions = [0,1].map(index => {
             const node = this.sprite(actors, 'PartyMember' + index, MAP_UNIT_SIZE, MAP_UNIT_SIZE);
             node.active = false;
@@ -177,6 +175,7 @@ export class V1MapPresenter extends Component {
         const tileFlags = Array.from(new Set([
             ...(map.concealedAreas ?? []).map(area => area.requiresFlag),
             ...Object.values(view.pickupDecorFlags ?? {}),
+            ...Object.values(view.decorUnlockFlags ?? {}),
         ]));
         this.off = app.subscribeUpdates(update => {
             const previous = this.frame;
@@ -579,22 +578,31 @@ export class V1MapPresenter extends Component {
             const rect=mapUnitRect(pos.x,pos.y,cameraX,cameraY,0,pixelsPerTile);
             node.setPosition(rect.x+rect.w/2-width/2,height/2-rect.y-rect.h/2);
         });
-        const parked = s.ecs.entities.map(e => e.components).filter(entity =>
-            entity.vehicle && entity.identity?.persistentId !== hero.driver!.vehicleId && entity.position?.mapId === this.mapId);
-        this.parkedVehicles.forEach((node,i) => {
-            const entry = parked[i];
-            node.active = !!entry && !lift;
-            if (!entry) return;
-            const pos = entry.position!;
+        const parked = field.vehicles.filter(entry => !entry.active);
+        const visibleIds = new Set(parked.map(entry => entry.id));
+        for (const [id,node] of this.parkedVehicles) {
+            if (visibleIds.has(id)) continue;
+            node.destroy(); this.parkedVehicles.delete(id);
+        }
+        this.fleetRoot.active = !lift;
+        for (const entry of parked) {
+            let node = this.parkedVehicles.get(entry.id);
+            if (!node) {
+                node = this.sprite(this.fleetRoot, 'Vehicle.'+entry.id, TANK_MAP_SIZE, TANK_MAP_SIZE);
+                this.parkedVehicles.set(entry.id,node);
+            }
+            const pos = entry.position;
             const pose = tankMapPose(this.assets.tank, directions[pos.facing], 0, false);
-            if (!pose) { node.active = false; return; }
+            node.active = !!pose;
+            if (!pose) continue;
             const r = pose.frame;
             const sprite = node.getComponent(Sprite)!;
             sprite.spriteFrame = this.spriteFrame('tank.' + r.x + '.' + r.y, this.assets.textures['tank-map-atlas'], r);
             sprite.color = entry.vehicle!.rental ? new Color(206,223,234) : new Color(229,207,173);
-            const rect = mapUnitRect(pos.x,pos.y,cameraX,cameraY,pose.yOffset || 0,pixelsPerTile);
+            const rect = mapUnitRect(entry.display.x,entry.display.y,cameraX,cameraY,
+                (pose.yOffset ?? 0) + factoryRampOffset(map,entry.display),pixelsPerTile);
             node.setPosition(rect.x + rect.w/2 - width/2, height/2 - rect.y - rect.h/2);
-        });
+        }
         for (const [node, pos, isTank] of [[this.actor, p, false], [this.vehicle, tank.position!, true]] as const) {
             node.active = isTank ? field.tankVisible : hero.driver!.mode === 'walk' && lift?.actorOpacity !== 0;
             const data = isTank ? this.assets.tank : this.assets.hero;

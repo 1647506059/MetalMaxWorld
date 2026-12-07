@@ -55,7 +55,7 @@ function compileChapterItemTables({ readTable, maps }) {
     }
 
     const vehicleEquipment = rows('vehicle-equipment.tsv', [...core, 'slot', 'kg', 'attack', 'defense', 'capacity', 'ammo', 'ammoCapacity',
-        'baseArmorSp', 'spWeightKg', 'upgradeWeightKg', 'upgradeArmorSp', 'upgradeDefense', 'sell', 'shellCapacity'],
+        'spWeightKg', 'upgradeWeightKg', 'upgradeDefense', 'sell', 'shellCapacity', 'openableMounts'],
     ({ value, choice, int, fail, addItem }) => {
         const item = addItem('vehicleEquipment');
         const slot = choice('slot', vehicleSlots, true);
@@ -63,23 +63,27 @@ function compileChapterItemTables({ readTable, maps }) {
         const ammo = choice('ammo', ['main', 'special', 'none'], weapon);
         const allowedAmmo = { mainGun: 'main', secondaryGun: 'none', special: 'special' }[slot];
         if (ammo !== allowedAmmo) fail('invalid ammunition for ' + slot);
+        const openableMounts = value('openableMounts')?.split('|');
+        if (openableMounts?.some(mount => !['mainGun', 'secondaryGun', 'special'].includes(mount)) ||
+            openableMounts && new Set(openableMounts).size !== openableMounts.length) fail('invalid chassis mounts');
+        const spWeightKg = int('spWeightKg', slot === 'chassis', 1);
+        if (slot === 'chassis' && spWeightKg !== 10) fail('each armor tile weighs 10 kg');
         const fields = {
             attack: int('attack', weapon), defense: int('defense', slot === 'chassis' || slot === 'control'),
             capacity: int('capacity', slot === 'engine', 1), ammoCapacity: int('ammoCapacity', ammo === 'main', 1),
-            baseArmorSp: int('baseArmorSp', slot === 'chassis', 1), spWeightKg: int('spWeightKg', slot === 'chassis', 1),
-            upgradeWeightKg: int('upgradeWeightKg', slot === 'chassis'), upgradeArmorSp: int('upgradeArmorSp', slot === 'chassis'),
+            spWeightKg, upgradeWeightKg: int('upgradeWeightKg', slot === 'chassis'),
             upgradeDefense: int('upgradeDefense', slot === 'chassis'),
-            shellCapacity: int('shellCapacity'),
+            shellCapacity: int('shellCapacity'), openableMounts,
         };
         if (!weapon && value('attack') || slot !== 'engine' && value('capacity') || (!ammo || ammo === 'none') && value('ammoCapacity'))
             fail('inapplicable weapon or engine field');
-        if (slot !== 'chassis' && ['baseArmorSp', 'spWeightKg', 'upgradeWeightKg', 'upgradeArmorSp', 'upgradeDefense', 'shellCapacity'].some(key => value(key)))
+        if (slot !== 'chassis' && ['spWeightKg', 'upgradeWeightKg', 'upgradeDefense', 'shellCapacity', 'openableMounts'].some(key => value(key)))
             fail('chassis fields require the chassis slot');
         return Object.assign(item, { slot, kg: int('kg', true), ammo, ...fields });
     });
-    const vehicleSupplies = rows('vehicle-supplies.tsv', [...core, 'sell', ...use], ({ addItem, supply }) => {
+    const vehicleSupplies = rows('vehicle-supplies.tsv', [...core, 'sell', ...use], ({ addItem, supply, value }) => {
         const item = addItem('vehicleSupply');
-        return Object.assign(item, supply(item.id, ['restoreSp', 'restoreMainAmmo', 'cleanseVehicle']));
+        return use.some(field => value(field)) ? Object.assign(item, supply(item.id, ['restoreSp', 'restoreMainAmmo', 'cleanseVehicle'])) : item;
     });
     const personalEquipment = rows('personal-equipment.tsv', [...core, 'slot', 'attack', 'defense', 'defaultEquipment', 'sell', 'target'],
     ({ choice, int, fail, addItem }) => {
@@ -141,8 +145,9 @@ function compileChapterItemTables({ readTable, maps }) {
         const stock = int('stock', false, 1), stockKey = value('stockKey', stock !== undefined);
         if (stockKey && (!buy || stock === undefined || stockKeys.has(stockKey))) fail('invalid or duplicate stock key ' + stockKey);
         if (stockKey) stockKeys.add(stockKey);
-        const price = int('price', !sell, buy || shell ? 1 : 0);
-        const limit = int('limit', ['armor', 'ammo', 'specialShell', 'specialAmmo', 'upgrade'].includes(operation), 1);
+        const price = operation === 'armor' ? Number(value('price', true)) : int('price', !sell, buy || shell ? 1 : 0);
+        if (operation === 'armor' && price !== 0.1) fail('each armor tile costs 0.1 G');
+        const limit = int('limit', ['ammo', 'specialShell', 'specialAmmo', 'upgrade'].includes(operation), 1);
         const priceStep = int('priceStep', operation === 'upgrade');
         const wearPerUnit = int('wearPerUnit', operation === 'repair' && price > 0, 1);
         const unlockFlag = value('unlockFlag');

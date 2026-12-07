@@ -18,7 +18,7 @@ export const cueImpact = (cue: BattleCue): number => cue.kind === 'attack' ? 300
 export const ENCOUNTER_FLASH_MS = 500;
 export const BATTLE_ENTRY_MS = 1800;
 export const BATTLE_INTRO_MS = ENCOUNTER_FLASH_MS + BATTLE_ENTRY_MS;
-export const VICTORY_HOLD_MS = 2800;
+export const VICTORY_HOLD_MS = 1200;
 
 /** Presentation-only timeline. It never sends commands or mutates the world.
  * Domain outcomes are already committed; skip/tempo only change this projection.
@@ -46,6 +46,7 @@ export class BattlePlayback {
     private applied = false;
     private sounds: string[] = [];
     private latest: ReadonlyData<Snapshot> | null = null;
+    private animations = true;
     get encounterActive(): boolean { return this.intro > BATTLE_ENTRY_MS; }
     get encounterFlashAlpha(): number {
         if (!this.encounterActive) return 0;
@@ -57,7 +58,10 @@ export class BattlePlayback {
     get pending(): number { return this.queue.length + (this.current ? 1 : 0); }
     get victoryReady(): boolean { return !this.busy && this.latest?.battle?.outcome === 'victory'
         && this.latest.battle.phase === 'result' && this.resultElapsed >= VICTORY_HOLD_MS; }
-    get returnSeconds(): number { return Math.max(0, Math.ceil((VICTORY_HOLD_MS - this.resultElapsed) / 1000)); }
+    setAnimations(enabled: boolean): void {
+        this.animations = enabled;
+        if (!enabled && this.busy) this.resolveWithoutAnimations();
+    }
     observe(snapshot: ReadonlyData<Snapshot>, events: ReadonlyData<DomainEvent[]> = []): void {
         this.latest = snapshot;
         if (!snapshot.battle) { this.reset(); return; }
@@ -78,6 +82,7 @@ export class BattlePlayback {
                 mainGunBroken: d.mainGunBroken === true, engineStopped: d.engineStopped === true,
                 value: Number(d.value || 0), defeated: !!d.defeated, success: !!d.success });
         }
+        if (!this.animations && this.busy) this.resolveWithoutAnimations();
         if (!this.busy) this.sync(snapshot);
     }
     advance(ms: number): void {
@@ -122,10 +127,22 @@ export class BattlePlayback {
             if (!remaining) break;
         }
     }
-    skip(): void { const held = this.resultElapsed; this.advance(60000); this.resultElapsed = held; this.sounds = []; }
+    skip(): void { this.resolveTimeline(); this.sounds = []; }
     takeSounds(): string[] {
         const values = this.sounds; this.sounds = [];
         return values.filter(name => name === 'encounter' ? this.encounterMusic ?? this.sound : this.sound);
+    }
+    private resolveWithoutAnimations(): void {
+        this.resolveTimeline();
+        // A simultaneous batch keeps a single audible cue instead of playing every action at once.
+        const feedback = this.latest?.battle?.phase === 'result'
+            ? this.sounds[this.sounds.length - 1] : this.sounds.find(sound => sound !== 'encounter');
+        this.sounds = feedback ? [feedback] : [];
+    }
+    private resolveTimeline(): void {
+        const held = this.resultElapsed;
+        this.advance(60000);
+        this.resultElapsed = held;
     }
     private sync(snapshot: ReadonlyData<Snapshot>): void {
         this.mode = snapshot.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components.driver!.mode;

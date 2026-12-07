@@ -6,7 +6,7 @@ const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { BattlePlayback, BATTLE_INTRO_MS, BATTLE_ENTRY_MS, ENCOUNTER_FLASH_MS, VICTORY_HOLD_MS } = loadPresentation('presentation/shared/BattlePlayback.ts');
 const { composeBattleScene, battleRegion } = loadPresentation('presentation/shared/BattleScene.ts');
-const { battleLog } = loadPresentation('presentation/shared/BattleLog.ts');
+const { battleLog, BattleLogPacing } = loadPresentation('presentation/shared/BattleLog.ts');
 const { BattleMenu } = loadPresentation('presentation/shared/BattleMenu.ts');
 const clone = x => JSON.parse(JSON.stringify(x));
 function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=false, battleSeed=2000,
@@ -19,7 +19,8 @@ function fixture({ hp=80, sp=20, wear=0, table='encounter.r01.forest', slowCrew=
     state.ecs.entities[0].components.driver.mode=mode;
     Object.assign(state.ecs.entities[0].components.actor, worn);
     if (gear) state.ecs.entities[2].components.inventory.items = clone(gear);
-    Object.assign(state.ecs.entities[1].components.vehicle,{sp,wear});state.random.battle=battleSeed;
+    const vehicle = state.ecs.entities[1].components.vehicle;
+    Object.assign(vehicle,{sp:sp === 'full' ? vehicle.maxSp : sp,wear});state.random.battle=battleSeed;
     world=GameWorld.restore(maps,state);
     const start=world.dispatch(1,{type:'Move',direction:'east'});
     if(formation){const defs=require('../.logic-build/content/definitions/BattleDefinition').enemies;
@@ -74,6 +75,57 @@ test('the action log starts empty and only reveals actions at their playback imp
     p.advance(1);const scene=composeBattleScene(assets,turn.snapshot,p,1300,f.target);
     assert.match(scene.texts[0].text,/装甲受损.*−\d+ SP/);assert.ok(battleLog(turn.snapshot,p,f.target).includes(p.current.text));
     assert.equal(p.records.length,1);
+});
+
+test('instant battle commands preserve action text, final HP and settlement without flash or action cues', () => {
+    const f = fixture(), playback = new BattlePlayback();
+    playback.setAnimations(false);
+    playback.observe(f.before, f.start.events);
+    assert.equal(playback.busy, false);
+    assert.equal(playback.encounterActive, false);
+    assert.deepEqual(playback.takeSounds(), []);
+    let result;
+    for (let i = 0; i < 20 && f.world.snapshot().battle.phase !== 'result'; i++) {
+        const targetId = f.world.snapshot().ecs.entities.find(e => e.components.battleUnit?.side === 'enemy' && e.components.battleUnit.hp > 0)
+            .components.battleUnit.unitId;
+        result = f.command({ type: 'Attack', targetId, weapon: 'main' });
+        assert.equal(result.ok, true, result.error);
+        playback.observe(result.snapshot, result.events);
+        assert.equal(playback.busy, false);
+        assert.equal(playback.current, null);
+        const sounds = playback.takeSounds();
+        assert.equal(sounds.length, 1);
+        if (result.snapshot.battle.phase === 'result') assert.equal(sounds[0], 'victory');
+    }
+    assert.equal(result.snapshot.battle.outcome, 'victory');
+    assert.match(battleLog(result.snapshot, playback), /获得 .*G、.*经验/);
+    assert.ok(playback.records.some(Boolean));
+    assert.equal(playback.hp, result.snapshot.ecs.entities[0].components.actor.hp);
+    playback.advance(VICTORY_HOLD_MS - 1);
+    assert.equal(playback.victoryReady, false);
+    playback.advance(1);
+    assert.equal(playback.victoryReady, true);
+});
+
+test('battle messages respect the configured character rate and keep progress as the log rolls', () => {
+    const text = new BattleLogPacing();
+    text.setSpeed(18);
+    text.observe('主炮命中🙂\n敌人反击');
+    assert.equal(text.visible, '');
+    text.advance(.2);
+    assert.equal(text.visible, '主炮命');
+    text.advance(.1);
+    assert.equal(text.visible, '主炮命中🙂');
+    text.advance(.1);
+    assert.equal(text.visible, '主炮命中🙂\n敌人');
+    text.observe('敌人反击\n装甲受损');
+    assert.equal(text.visible, '敌人');
+    text.setSpeed(36);
+    text.advance(.12);
+    assert.equal(text.visible, '敌人反击\n装甲');
+    text.setSpeed(0);
+    assert.equal(text.visible, '敌人反击\n装甲受损');
+    assert.equal(text.pending, false);
 });
 
 test('vehicle commands expose six entries and weapon selection spends no turn until a target is confirmed',()=>{
@@ -135,7 +187,7 @@ test('boarding playback switches the sprite and status at its own cue after earl
 });
 
 test('item availability and defensive confirmations use submenus without consuming unavailable items',()=>{
-    const f=fixture({hp:80,sp:100}),menu=new BattleMenu();menu.observe(f.before);
+    const f=fixture({hp:80,sp:'full'}),menu=new BattleMenu();menu.observe(f.before);
     menu.choose('items',f.before,true);
     assert.equal(menu.choose('heal',f.before,true),null);assert.equal(menu.choose('repair',f.before,true),null);
     menu.choose('back',f.before,true);menu.choose('auxiliary',f.before,true);menu.choose('defend',f.before,true);
@@ -356,8 +408,9 @@ test('actual initiative events delay HP/SP projection until impact, then skip re
     assert.equal(cues[0].data.weapon,'enemy','armed foe acts before the slow test crew');
     assert.ok(cues.some(e=>e.data.weapon==='main'));assert.ok(cues[0].data.spDamage>0);
     const committed=JSON.stringify(f.world.snapshot());p.observe(turn.snapshot,turn.events);
-    assert.equal(p.sp,20,'final domain snapshot must not jump the visible armor bar ahead');
-    p.advance(299);assert.equal(p.sp,20);p.advance(1);assert.equal(p.sp,cues[0].data.sp);
+    const startingSp=f.before.ecs.entities[1].components.vehicle.sp;
+    assert.equal(p.sp,startingSp,'final domain snapshot must not jump the visible armor bar ahead');
+    p.advance(299);assert.equal(p.sp,startingSp);p.advance(1);assert.equal(p.sp,cues[0].data.sp);
     p.skip();assert.equal(p.busy,false);assert.equal(p.hp,turn.snapshot.ecs.entities[0].components.actor.hp);
     assert.equal(p.sp,turn.snapshot.ecs.entities[1].components.vehicle.sp);
     for(const e of turn.snapshot.ecs.entities)if(e.components.battleUnit?.side==='enemy')assert.equal(p.enemyHp[e.components.battleUnit.unitId],e.components.battleUnit.hp);
@@ -395,7 +448,7 @@ test('deflected hits produce a glancing spark and light recoil without HP/SP los
     const tank=scene.sprites.find(s=>s.texture==='tank-battle-atlas');
     assert.equal(tank.alpha,1);closeTo(tank.x,hullHomeX()+4,'deflected hull recoil');
     assert.ok(scene.over.some(shape=>shape.color==='#cbe4e8'&&shape.x>760));
-    assert.equal(p.hp,80);assert.equal(p.sp,20);assert.ok(p.takeSounds().includes('guard'));
+    assert.equal(p.hp,80);assert.equal(p.sp,f.before.ecs.entities[1].components.vehicle.sp);assert.ok(p.takeSounds().includes('guard'));
 });
 
 test('vehicle cues distinguish armor damage, hull damage and misses at every playback speed',()=>{
@@ -416,7 +469,7 @@ test('vehicle cues distinguish armor damage, hull damage and misses at every pla
             const scene=()=>composeBattleScene(assets,turn.snapshot,p,1000,f.target);
             const tank=()=>scene().sprites.find(s=>s.texture==='tank-battle-atlas');
             p.advance(300/speed-.5/speed);
-            assert.deepEqual(scene().texts,[]);assert.equal(p.sp,options.sp??20);closeTo(tank().x,hullHomeX(),'hull before contact');
+            assert.deepEqual(scene().texts,[]);assert.equal(p.sp,f.before.ecs.entities[1].components.vehicle.sp);closeTo(tank().x,hullHomeX(),'hull before contact');
             p.advance(.5/speed);
             assert.equal(p.sp,hit.data.sp);assert.equal(p.hp,hit.data.hp);
             assert.match(scene().texts[0].text,status);assert.equal(scene().texts[1]?.text||'',fault);

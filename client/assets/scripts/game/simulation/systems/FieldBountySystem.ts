@@ -2,6 +2,7 @@ import { chapterNpcsData } from '../../content/registries/chapter-npcs.generated
 import { interactionInReach } from '../../content/definitions/MapDefinition';
 import type { MapDefinition, MapObject } from '../../content/definitions/MapDefinition';
 import { chapterSpeech, HUNTER_OFFICE } from '../ChapterDialogue';
+import { validGold } from '../ChapterServices';
 import { INVENTORY } from '../contracts/Contracts';
 import type { Components, Position } from '../contracts/Contracts';
 import { requireEntity } from '../ecs/EntityQueries';
@@ -58,7 +59,7 @@ export function applyFieldBounty(ecs: World<Components>, state: GameState, bount
         text = bounty.label + '　赏金 ' + bounty.payout + 'G。' + '出没地：' + bounty.areaName + '。' + bounty.hint;
     } else if (status === 'pending') {
         const id = requireEntity(ecs, INVENTORY, 'inventory'), bag = ecs.get(id, 'inventory');
-        if (!Number.isSafeInteger(bag.money + bounty.payout)) {
+        if (!validGold(bag.money + bounty.payout)) {
             text = '你携带的金币太多，请先存放或花去一部分。';
         } else {
             bag.money += bounty.payout;
