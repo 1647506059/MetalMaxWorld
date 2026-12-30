@@ -1,0 +1,53 @@
+{
+  "version": "fc-cannon-catalog.1",
+  "mainCannonAnimationTable": {
+    "address": "0x22318",
+    "weaponIdRange": [
+      "41",
+      "54"
+    ],
+    "values": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      5,
+      39,
+      39,
+      5,
+      5
+    ]
+  },
+  "effects": [
+    {
+      "id": "cannon-hit-01",
+      "label": "主炮普通爆炸",
+      "effectId": 1,
+      "source": "source/cannon-hit-engine-trace.json"
+    },
+    {
+      "id": "cannon-hit-27",
+      "label": "主炮大型爆炸",
+      "effectId": 39,
+      "source": "source/cannon-hit-27-engine-trace.json"
+    }
+  ],
+  "pending": [
+    {
+      "effectId": 5,
+      "status": "not-published",
+      "reason": "Native graphics context still renders incorrect tiles in current test; requires correct vehicle attack context."
+    }
+  ]
+}

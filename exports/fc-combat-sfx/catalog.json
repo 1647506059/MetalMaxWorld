@@ -1,0 +1,2725 @@
+{
+  "game": "FC / Metal Max (JPN)",
+  "sourceSha256": "67a5f87f20cb8362d8c8ecd966bd7da7fbb9e8b6285b38ac870855d5687f11fb",
+  "decoder": "JSNES 2.1.0 · 44100 Hz mono PCM16",
+  "archiveCheck": {
+    "source": "https://www.zophar.net/music/nintendo-nes-nsf/metal-max",
+    "checkedAt": "2026-12-29T07:18:10+00:00",
+    "method": "HTML listing + HTTP HEAD. Length compared with the local files. No remote audio body was fetched.",
+    "listingNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "checks": {
+      "sfx-01": {
+        "checkedUtc": "2026-12-29T07:19:20+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 27598,
+        "localBytes": 27598,
+        "bytesMatch": true,
+        "etag": "\"57978aee-6bce\""
+      },
+      "sfx-02": {
+        "checkedUtc": "2026-12-29T07:19:20+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 37335,
+        "localBytes": 37335,
+        "bytesMatch": true,
+        "etag": "\"57978aee-91d7\""
+      },
+      "sfx-03": {
+        "checkedUtc": "2026-12-29T07:19:20+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 15334,
+        "localBytes": 15334,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3be6\""
+      },
+      "sfx-04": {
+        "checkedUtc": "2026-12-29T07:19:20+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 18307,
+        "localBytes": 18307,
+        "bytesMatch": true,
+        "etag": "\"57978aee-4783\""
+      },
+      "sfx-05": {
+        "checkedUtc": "2026-12-29T07:19:21+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 26467,
+        "localBytes": 26467,
+        "bytesMatch": true,
+        "etag": "\"57978aee-6763\""
+      },
+      "sfx-06": {
+        "checkedUtc": "2026-12-29T07:19:21+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 26860,
+        "localBytes": 26860,
+        "bytesMatch": true,
+        "etag": "\"57978aee-68ec\""
+      },
+      "sfx-07": {
+        "checkedUtc": "2026-12-29T07:19:21+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 21434,
+        "localBytes": 21434,
+        "bytesMatch": true,
+        "etag": "\"57978aee-53ba\""
+      },
+      "sfx-08": {
+        "checkedUtc": "2026-12-29T07:19:21+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 10821,
+        "localBytes": 10821,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2a45\""
+      },
+      "sfx-09": {
+        "checkedUtc": "2026-12-29T07:19:23+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 11733,
+        "localBytes": 11733,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2dd5\""
+      },
+      "sfx-10": {
+        "checkedUtc": "2026-12-29T07:19:23+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 12072,
+        "localBytes": 12072,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2f28\""
+      },
+      "sfx-11": {
+        "checkedUtc": "2026-12-29T07:19:23+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 16275,
+        "localBytes": 16275,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3f93\""
+      },
+      "sfx-12": {
+        "checkedUtc": "2026-12-29T07:19:23+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 17391,
+        "localBytes": 17391,
+        "bytesMatch": true,
+        "etag": "\"57978aee-43ef\""
+      },
+      "sfx-13": {
+        "checkedUtc": "2026-12-29T07:19:24+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 17419,
+        "localBytes": 17419,
+        "bytesMatch": true,
+        "etag": "\"57978aee-440b\""
+      },
+      "sfx-14": {
+        "checkedUtc": "2026-12-29T07:19:24+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 12934,
+        "localBytes": 12934,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3286\""
+      },
+      "sfx-15": {
+        "checkedUtc": "2026-12-29T07:19:24+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 11603,
+        "localBytes": 11603,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2d53\""
+      },
+      "sfx-16": {
+        "checkedUtc": "2026-12-29T07:19:24+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 11527,
+        "localBytes": 11527,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2d07\""
+      },
+      "sfx-17": {
+        "checkedUtc": "2026-12-29T07:19:26+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 14605,
+        "localBytes": 14605,
+        "bytesMatch": true,
+        "etag": "\"57978aee-390d\""
+      },
+      "sfx-18": {
+        "checkedUtc": "2026-12-29T07:19:26+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 31596,
+        "localBytes": 31596,
+        "bytesMatch": true,
+        "etag": "\"57978aee-7b6c\""
+      },
+      "sfx-19": {
+        "checkedUtc": "2026-12-29T07:19:25+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 43560,
+        "localBytes": 43560,
+        "bytesMatch": true,
+        "etag": "\"57978aee-aa28\""
+      },
+      "sfx-20": {
+        "checkedUtc": "2026-12-29T07:19:26+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 24624,
+        "localBytes": 24624,
+        "bytesMatch": true,
+        "etag": "\"57978aee-6030\""
+      },
+      "sfx-21": {
+        "checkedUtc": "2026-12-29T07:19:27+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 13820,
+        "localBytes": 13820,
+        "bytesMatch": true,
+        "etag": "\"57978aee-35fc\""
+      },
+      "sfx-22": {
+        "checkedUtc": "2026-12-29T07:19:27+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 26548,
+        "localBytes": 26548,
+        "bytesMatch": true,
+        "etag": "\"57978aee-67b4\""
+      },
+      "sfx-23": {
+        "checkedUtc": "2026-12-29T07:19:27+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 10090,
+        "localBytes": 10090,
+        "bytesMatch": true,
+        "etag": "\"57978aee-276a\""
+      },
+      "sfx-24": {
+        "checkedUtc": "2026-12-29T07:19:27+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 9882,
+        "localBytes": 9882,
+        "bytesMatch": true,
+        "etag": "\"57978aee-269a\""
+      },
+      "sfx-25": {
+        "checkedUtc": "2026-12-29T07:19:28+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 10534,
+        "localBytes": 10534,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2926\""
+      },
+      "sfx-26": {
+        "checkedUtc": "2026-12-29T07:19:28+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 10458,
+        "localBytes": 10458,
+        "bytesMatch": true,
+        "etag": "\"57978aee-28da\""
+      },
+      "sfx-27": {
+        "checkedUtc": "2026-12-29T07:19:28+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 13925,
+        "localBytes": 13925,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3665\""
+      },
+      "sfx-28": {
+        "checkedUtc": "2026-12-29T07:19:28+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 18825,
+        "localBytes": 18825,
+        "bytesMatch": true,
+        "etag": "\"57978aee-4989\""
+      },
+      "sfx-29": {
+        "checkedUtc": "2026-12-29T07:19:29+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 44471,
+        "localBytes": 44471,
+        "bytesMatch": true,
+        "etag": "\"57978aee-adb7\""
+      },
+      "sfx-30": {
+        "checkedUtc": "2026-12-29T07:19:29+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 10065,
+        "localBytes": 10065,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2751\""
+      },
+      "sfx-31": {
+        "checkedUtc": "2026-12-29T07:19:30+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 17781,
+        "localBytes": 17781,
+        "bytesMatch": true,
+        "etag": "\"57978aee-4575\""
+      },
+      "sfx-32": {
+        "checkedUtc": "2026-12-29T07:19:30+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 14630,
+        "localBytes": 14630,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3926\""
+      },
+      "sfx-33": {
+        "checkedUtc": "2026-12-29T07:19:30+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 12806,
+        "localBytes": 12806,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3206\""
+      },
+      "sfx-34": {
+        "checkedUtc": "2026-12-29T07:19:30+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 13456,
+        "localBytes": 13456,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3490\""
+      },
+      "sfx-35": {
+        "checkedUtc": "2026-12-29T07:19:31+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 15489,
+        "localBytes": 15489,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3c81\""
+      },
+      "sfx-36": {
+        "checkedUtc": "2026-12-29T07:19:31+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 46069,
+        "localBytes": 46069,
+        "bytesMatch": true,
+        "etag": "\"57978aee-b3f5\""
+      },
+      "sfx-37": {
+        "checkedUtc": "2026-12-29T07:19:32+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 10978,
+        "localBytes": 10978,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2ae2\""
+      },
+      "sfx-38": {
+        "checkedUtc": "2026-12-29T07:19:32+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 12256,
+        "localBytes": 12256,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2fe0\""
+      },
+      "sfx-39": {
+        "checkedUtc": "2026-12-29T07:19:33+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 13197,
+        "localBytes": 13197,
+        "bytesMatch": true,
+        "etag": "\"57978aee-338d\""
+      },
+      "sfx-40": {
+        "checkedUtc": "2026-12-29T07:19:33+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 9752,
+        "localBytes": 9752,
+        "bytesMatch": true,
+        "etag": "\"57978aee-2618\""
+      },
+      "sfx-41": {
+        "checkedUtc": "2026-12-29T07:19:33+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 9179,
+        "localBytes": 9179,
+        "bytesMatch": true,
+        "etag": "\"57978aee-23db\""
+      },
+      "sfx-42": {
+        "checkedUtc": "2026-12-29T07:19:33+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 18409,
+        "localBytes": 18409,
+        "bytesMatch": true,
+        "etag": "\"57978aee-47e9\""
+      },
+      "sfx-43": {
+        "checkedUtc": "2026-12-29T07:19:34+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 13247,
+        "localBytes": 13247,
+        "bytesMatch": true,
+        "etag": "\"57978aee-33bf\""
+      },
+      "sfx-44": {
+        "checkedUtc": "2026-12-29T07:19:34+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 9388,
+        "localBytes": 9388,
+        "bytesMatch": true,
+        "etag": "\"57978aee-24ac\""
+      },
+      "sfx-45": {
+        "checkedUtc": "2026-12-29T07:19:34+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 22588,
+        "localBytes": 22588,
+        "bytesMatch": true,
+        "etag": "\"57978aee-583c\""
+      },
+      "sfx-46": {
+        "checkedUtc": "2026-12-29T07:19:34+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 13925,
+        "localBytes": 13925,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3665\""
+      },
+      "sfx-47": {
+        "checkedUtc": "2026-12-29T07:19:35+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 37335,
+        "localBytes": 37335,
+        "bytesMatch": true,
+        "etag": "\"57978aee-91d7\""
+      },
+      "sfx-48": {
+        "checkedUtc": "2026-12-29T07:19:35+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 18048,
+        "localBytes": 18048,
+        "bytesMatch": true,
+        "etag": "\"57978aee-4680\""
+      },
+      "sfx-49": {
+        "checkedUtc": "2026-12-29T07:19:36+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 35220,
+        "localBytes": 35220,
+        "bytesMatch": true,
+        "etag": "\"57978aee-8994\""
+      },
+      "sfx-50": {
+        "checkedUtc": "2026-12-29T07:19:35+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 27349,
+        "localBytes": 27349,
+        "bytesMatch": true,
+        "etag": "\"57978aee-6ad5\""
+      },
+      "sfx-51": {
+        "checkedUtc": "2026-12-29T07:19:36+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 9388,
+        "localBytes": 9388,
+        "bytesMatch": true,
+        "etag": "\"57978aee-24ac\""
+      },
+      "sfx-52": {
+        "checkedUtc": "2026-12-29T07:19:37+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 15704,
+        "localBytes": 15704,
+        "bytesMatch": true,
+        "etag": "\"57978aee-3d58\""
+      },
+      "sfx-53": {
+        "checkedUtc": "2026-12-29T07:19:37+00:00",
+        "status": 200,
+        "media": "audio/mpeg",
+        "remoteBytes": 19765,
+        "localBytes": 19765,
+        "bytesMatch": true,
+        "etag": "\"57978af0-4d35\""
+      }
+    }
+  },
+  "sounds": [
+    {
+      "nsf": 24,
+      "driver": "0x1B",
+      "file": "wav/nsf-24-cannon-fire.wav",
+      "ms": 887.18820861678,
+      "sha256": "91dd1808aa7be6726b3cbd5e3fe12b245d00825aca7884394ffe11793c7e9c94",
+      "label": "主炮开火 · 完整",
+      "compare": true,
+      "archiveNumber": 1,
+      "mp3": "mp3/sfx-01.mp3",
+      "mp3Sha256": "58f3fd9b01afceb6b29e0201342f8766343e5f5f8a06137c5e4572d35ba49b1d",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 25,
+      "driver": "0x1C",
+      "file": "wav/nsf-25-cannon-impact.wav",
+      "ms": 1218.9115646258504,
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d",
+      "label": "主炮命中 · 爆炸",
+      "compare": true,
+      "archiveNumber": 2,
+      "mp3": "mp3/sfx-02.mp3",
+      "mp3Sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 26,
+      "driver": "0x1D",
+      "file": "wav/nsf-26.wav",
+      "ms": 435.87301587301585,
+      "sha256": "6bf964099818971554aff67727b54cf5af7ba65c4bd52c0a9767e1ab4ab34187",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 3,
+      "mp3": "mp3/sfx-03.mp3",
+      "mp3Sha256": "d96a5ea07a9c3bcc3d3989cf3ed470e50d9727541be7fcf1efe55933d5c66a05",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 27,
+      "driver": "0x1E",
+      "file": "wav/nsf-27.wav",
+      "ms": 609.8412698412699,
+      "sha256": "0de20a4421a6ead0cbed021ab34ebc0ee115f54715d2100f27a3e51e3adcf886",
+      "label": "人物命中",
+      "compare": false,
+      "archiveNumber": 4,
+      "mp3": "mp3/sfx-04.mp3",
+      "mp3Sha256": "68469a52d658e88e2128a6d1b9ee7fdd3b978c0b35755e609f0d2518016fb1b4",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 28,
+      "driver": "0x1F",
+      "file": "wav/nsf-28.wav",
+      "ms": 1136.8707482993198,
+      "sha256": "a120729b2fde4f9ea007183d7d04c19c11081259933e8540821d2046bf64395e",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 5,
+      "mp3": "mp3/sfx-05.mp3",
+      "mp3Sha256": "825ae2c3eb86f18e1196c088802eac9994400fac73986144e57d5ccb10290b18",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 29,
+      "driver": "0x20",
+      "file": "wav/nsf-29.wav",
+      "ms": 1102.8344671201814,
+      "sha256": "a352e92a75a991efa1c02b1930786db9da8c37e513e25f7631beab4e1f2224b0",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 6,
+      "mp3": "mp3/sfx-06.mp3",
+      "mp3Sha256": "b8d1e0724af86cb491292c3edb0a89957dfce9eaf66cd9dfab182657678fecfb",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 30,
+      "driver": "0x21",
+      "file": "wav/nsf-30.wav",
+      "ms": 1023.6734693877551,
+      "sha256": "0c9eea830c9d4770ccb4fb8f8d3cff901ffd9341562f17376586ee3401f032da",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 7,
+      "mp3": "mp3/sfx-07.mp3",
+      "mp3Sha256": "7da72dc6d8fcf0cb7ee164d693abb2d32a55246d356d4f8f4fa2a93e22238852",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 31,
+      "driver": "0x22",
+      "file": "wav/nsf-31.wav",
+      "ms": 217.59637188208617,
+      "sha256": "de51515ffaf8ef2fd44e8fd353f7b879e16662d77f082369351bfd3f9df45272",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 8,
+      "mp3": "mp3/sfx-08.mp3",
+      "mp3Sha256": "15038bc2f6e566f0b257e14f84c9ad605367380efc339d0fb8e9579841bc9021",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 32,
+      "driver": "0x23",
+      "file": "wav/nsf-32.wav",
+      "ms": 286.1904761904762,
+      "sha256": "d9ee301aba13e5d05f296e14cbfe93a10fc9dd69be3386ae0bd0556d9c467ecf",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 9,
+      "mp3": "mp3/sfx-09.mp3",
+      "mp3Sha256": "46b8aa3ceca30426808226745a740069a91d6a9d771b4c425b27ec2b60f90cf5",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 33,
+      "driver": "0x24",
+      "file": "wav/nsf-33.wav",
+      "ms": 302.8344671201814,
+      "sha256": "e6d3e3c5f41e5f086f604f3abcb7122711cea1ffd1f4e48fa33077ad34fb154c",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 10,
+      "mp3": "mp3/sfx-10.mp3",
+      "mp3Sha256": "e1b9ae42ac8b709160f1df816fa454af52e1b869d17ee7778846494031d32daa",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 34,
+      "driver": "0x25",
+      "file": "wav/nsf-34.wav",
+      "ms": 423.12925170068024,
+      "sha256": "b0e1f1785e6e4fa307d9957d2e47947f2f55f149e314a874379c31b9ef85434b",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 11,
+      "mp3": "mp3/sfx-11.mp3",
+      "mp3Sha256": "e52cbf20eb5b8999b39dbc199164d1d4745d1fedfdac183d0d425c9d3c319a04",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 35,
+      "driver": "0x26",
+      "file": "wav/nsf-35.wav",
+      "ms": 619.750566893424,
+      "sha256": "167d6acb78d8dd0ce30378597ba40f2e6e6460a800d88498af8d976616784de2",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 12,
+      "mp3": "mp3/sfx-12.mp3",
+      "mp3Sha256": "74df60e51572cba2ad09be38e352192169261fe3cc11ed551b4b80595f941c71",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 36,
+      "driver": "0x27",
+      "file": "wav/nsf-36.wav",
+      "ms": 602.8117913832199,
+      "sha256": "348a40329f0e4f5fff4a6b927417a73faf3904b7ba8322ebf56d9179861fdd66",
+      "label": "人物开火",
+      "compare": false,
+      "archiveNumber": 13,
+      "mp3": "mp3/sfx-13.mp3",
+      "mp3Sha256": "a745b9921248e0859e41fabfa7ffd5e9b888558a810418f3e0f57abd4f0352b8",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 37,
+      "driver": "0x28",
+      "file": "wav/nsf-37.wav",
+      "ms": 364.6712018140589,
+      "sha256": "38964ccd8707509eae809dcabbf58fef5978ecc6c6e36a7155c70f07bc444dab",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 14,
+      "mp3": "mp3/sfx-14.mp3",
+      "mp3Sha256": "0672f9e97f25d0114875b24fff820c26584be7e561b312c3015f5793e951c586",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 38,
+      "driver": "0x29",
+      "file": "wav/nsf-38.wav",
+      "ms": 303.40136054421765,
+      "sha256": "370b5f48c82ab6a3da281b357eb9d899964a8e4cd44296ad013ed9259956661d",
+      "label": "敌方攻击",
+      "compare": false,
+      "archiveNumber": 15,
+      "mp3": "mp3/sfx-15.mp3",
+      "mp3Sha256": "ff83936255ba65ae845a3d19e2c9998a12d0141aec4dcd9e6392817426d09a5a",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 39,
+      "driver": "0x2A",
+      "file": "wav/nsf-39.wav",
+      "ms": 238.34467120181404,
+      "sha256": "1045e801fc3605f8b028b344c65674c11b8dbd7e0085a24ef3f98a5e85eb29d6",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 16,
+      "mp3": "mp3/sfx-16.mp3",
+      "mp3Sha256": "f4af9fdc2931ddfa6289d5803cd5368ca677f61ccb9b232fe571570e670600f5",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 40,
+      "driver": "0x2B",
+      "file": "wav/nsf-40.wav",
+      "ms": 397.64172335600904,
+      "sha256": "414bc8fcd66d67b260ca2afd5bce98eb07a14f6dfb03a4b43053cb7c86a0cf97",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 17,
+      "mp3": "mp3/sfx-17.mp3",
+      "mp3Sha256": "9f3f44807fb5d4613b7abb3770f7434102f60e1922d9eced4217c7406a6bae0d",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 41,
+      "driver": "0x2C",
+      "file": "wav/nsf-41.wav",
+      "ms": 886.4399092970522,
+      "sha256": "a2edc47ddedb4edc5431e83af1f679e33d35e675d88d87e64792203d6324de09",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 18,
+      "mp3": "mp3/sfx-18.mp3",
+      "mp3Sha256": "d39098320d891f5845e0a150b1376d3269be15a4cbee2c8cb41088e74c54d98e",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 42,
+      "driver": "0x2D",
+      "file": "wav/nsf-42.wav",
+      "ms": 1869.2290249433106,
+      "sha256": "558d138c91b65607156fbd6db0011142e280a2139ee94418852a92ff042bdd79",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 19,
+      "mp3": "mp3/sfx-19.mp3",
+      "mp3Sha256": "d1fb4cd807dc97aa9022fa607f9932d8281d2430f497a1969b09df2bce083cc5",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 44,
+      "driver": "0x2F",
+      "file": "wav/nsf-44.wav",
+      "ms": 719.0702947845805,
+      "sha256": "099ed6d6585346a2ddb634046d9fcbe980f2060cdc11ecb4cb07fd72a3188f3f",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 20,
+      "mp3": "mp3/sfx-20.mp3",
+      "mp3Sha256": "199efb16f8603c8142cea48d3012cb07d08ff6e42beabd3f62ef5a5442709944",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 45,
+      "driver": "0x30",
+      "file": "wav/nsf-45.wav",
+      "ms": 417.93650793650795,
+      "sha256": "12f87df5d1a55de756feadc25c4f4eaff1051c6d3ac025727c1ac1e6703bb5ca",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 21,
+      "mp3": "mp3/sfx-21.mp3",
+      "mp3Sha256": "161921b8b5fdbc4b137bc4cdc9e52f3515eb4639892e1259acf491f41045d312",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 46,
+      "driver": "0x31",
+      "file": "wav/nsf-46.wav",
+      "ms": 1053.5147392290248,
+      "sha256": "50b3f7c4288218ebb5ab2b67d104a552d51b5b22a6a8e5f0ac33775b96d19b92",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 22,
+      "mp3": "mp3/sfx-22.mp3",
+      "mp3Sha256": "26ea534498ddae01af0eabdf849b9db401d532e97ed52746b5b7124260e62283",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 47,
+      "driver": "0x32",
+      "file": "wav/nsf-47.wav",
+      "ms": 185.69160997732425,
+      "sha256": "151450d3b006b1f043d50ff64b7d0cddf5e7c53f8d9deab0b5882898dc7da091",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 23,
+      "mp3": "mp3/sfx-23.mp3",
+      "mp3Sha256": "6b44ac01cf45a6552d410fb48a556e65a99e3f740656ac063296d7ccbea48b81",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum",
+      "edit": "Constant DC tail removed. 10 ms fade in tail."
+    },
+    {
+      "nsf": 48,
+      "driver": "0x34",
+      "file": "wav/nsf-48.wav",
+      "ms": 191.70068027210883,
+      "sha256": "ffe2037e9a32bee21e55a79d2d2a4259f928bc809dc259b70e57dc72be4eb26d",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 24,
+      "mp3": "mp3/sfx-24.mp3",
+      "mp3Sha256": "27d7a73cde92a395f132d742828987b2f1d88521fd1596936b5f584d52b618c1",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 49,
+      "driver": "0x35",
+      "file": "wav/nsf-49.wav",
+      "ms": 238.77551020408163,
+      "sha256": "e7f56d042285f76b4dd59b0701da1d9cd7bb1cd08ff15b88e9c4d593a7505ca5",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 25,
+      "mp3": "mp3/sfx-25.mp3",
+      "mp3Sha256": "7727799008c9f670d4baced6d93c982c32bdf063643cdea694c65e0a98e7a173",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 50,
+      "driver": "0x36",
+      "file": "wav/nsf-50.wav",
+      "ms": 206.93877551020407,
+      "sha256": "c6f74a4d49c790c6a994c2dee7b0acd27639f0aa6f60087b82e2d581c53b78cd",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 26,
+      "mp3": "mp3/sfx-26.mp3",
+      "mp3Sha256": "64eee780ba33a763fa588e80929d06400d88aaacc812463f31a134d583c82d43",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 51,
+      "driver": "0x37",
+      "file": "wav/nsf-51.wav",
+      "ms": 452.7437641723356,
+      "sha256": "4ad610b9f2bd99dcdf6e2981893a6a92a04a4224b8998873d6390f578bbbfc8a",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 27,
+      "mp3": "mp3/sfx-27.mp3",
+      "mp3Sha256": "323608b3f0fa93c5205aa8124c13aa2cd33847453e70f00666aaa1de3c764494",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 52,
+      "driver": "0x38",
+      "file": "wav/nsf-52.wav",
+      "ms": 787.3242630385487,
+      "sha256": "889a5fdbd2589bbe8fd7f21b2b41ab0d7596efea86a7535c39456d5634e731b3",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 28,
+      "mp3": "mp3/sfx-28.mp3",
+      "mp3Sha256": "76b30916a67133ef658d86151551781f7e42d4fd9fd5a1f7508d156ed82f4a76",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 53,
+      "driver": "0x39",
+      "file": "wav/nsf-53.wav",
+      "ms": 1902.81179138322,
+      "sha256": "491bfb93a710aae7d6f496119b3bb4c2b1ca1edb7ae173e774c914359020a506",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 29,
+      "mp3": "mp3/sfx-29.mp3",
+      "mp3Sha256": "83e5601d3c13e1c93e44a0c0b01d8c5f8c5773d802116a70b465079d664f92e5",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 54,
+      "driver": "0x41",
+      "file": "wav/nsf-54.wav",
+      "ms": 210.86167800453515,
+      "sha256": "7fa7d3dee76947f5bad0960ecbb280cb73d85d22770d645e34e23d6f258bf2a9",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 30,
+      "mp3": "mp3/sfx-30.mp3",
+      "mp3Sha256": "23ffe6dc58c0daf8d4162fe08db6f68b111fe75078d4a06e26318fe8b3c0dfaa",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 55,
+      "driver": "0x42",
+      "file": "wav/nsf-55.wav",
+      "ms": 768.5260770975057,
+      "sha256": "54443314b80b26919cce3b6d21a40bc80f29e29d7c526f5cccb9f3655dbea868",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 31,
+      "mp3": "mp3/sfx-31.mp3",
+      "mp3Sha256": "7a89abad5b1f0ab4ecc5ee242c3d571ca94b61230f793ca087f80543b6c944a7",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 56,
+      "driver": "0x44",
+      "file": "wav/nsf-56.wav",
+      "ms": 396.8253968253968,
+      "sha256": "8c829bb3b80581784d26aaab5d4dec7a133268b36bb5c836e8b37b0e78cd4a67",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 32,
+      "mp3": "mp3/sfx-32.mp3",
+      "mp3Sha256": "0dc8311e273c2441cff7649d63bc028c7a1a5f88274807a96a08c558c052ec89",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 57,
+      "driver": "0x45",
+      "file": "wav/nsf-57.wav",
+      "ms": 270.11337868480723,
+      "sha256": "42ad9ec902dd6d46f16117f2ea6e8f5b055da586fdfa673a0b9328e2b7259e2a",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 33,
+      "mp3": "mp3/sfx-33.mp3",
+      "mp3Sha256": "a19a25ffce0a42cc567a6f5a5634219ca231b9fc9e3ef4c14e7fcc1387c4bc81",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 58,
+      "driver": "0x46",
+      "file": "wav/nsf-58.wav",
+      "ms": 404.172335600907,
+      "sha256": "1bafd70a0ac3ccaa79b8f3c9b93ddfd67ab5014a7dcddb6ca5c4ef969e2a91ec",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 34,
+      "mp3": "mp3/sfx-34.mp3",
+      "mp3Sha256": "81b947b0fcc1146d9847a29c3d6d1e7d931b54fe601450c19e9e3fa6eaf18ced",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 59,
+      "driver": "0x47",
+      "file": "wav/nsf-59.wav",
+      "ms": 688.8208616780045,
+      "sha256": "24673bc5f063135d94178cf2da7e6737ef19a14c32ac4f8de34395cd7918e0e3",
+      "label": "开门",
+      "compare": false,
+      "archiveNumber": 35,
+      "mp3": "mp3/sfx-35.mp3",
+      "mp3Sha256": "9171b375da5626a9b338c9ffaee5502e7460924c97fb8b42e424f7ee9f6ffe33",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 61,
+      "driver": "0x4B",
+      "file": "wav/nsf-61.wav",
+      "ms": 1753.1065759637188,
+      "sha256": "d62b053988a8825e77126884eea3af923d241c3d65345c3ff5c15e70c0ead32d",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 36,
+      "mp3": "mp3/sfx-36.mp3",
+      "mp3Sha256": "d199d84ecb7f53ac155241f21002decc58f97251240c50886dd46a568499fe76",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 62,
+      "driver": "0x4C",
+      "file": "wav/nsf-62.wav",
+      "ms": 241.2018140589569,
+      "sha256": "22c0c1a091978ad3586edaf6736eaf3a3cd9c44e3cfb5eb1c26ec063579a7095",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 37,
+      "mp3": "mp3/sfx-37.mp3",
+      "mp3Sha256": "eafd65f7e8d9e1c7711a33941fae86e03257ebfc2903cba569234203b8df0eb4",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 63,
+      "driver": "0x4F",
+      "file": "wav/nsf-63.wav",
+      "ms": 285.8049886621315,
+      "sha256": "a27909bfb6cb379783c76a17277df6207fc0d78d332caf85ad6eb737553aed58",
+      "label": "确定",
+      "compare": false,
+      "archiveNumber": 38,
+      "mp3": "mp3/sfx-38.mp3",
+      "mp3Sha256": "ca7cfee66bbcf6f312c3e1a88710705c296ee2ac47a9f8dc5859acee5ffa0547",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 64,
+      "driver": "0x50",
+      "file": "wav/nsf-64.wav",
+      "ms": 238.88888888888889,
+      "sha256": "dea725b84bc6303f857376327cd1ede035e5b9d51b6ff7c4edb0f1f455a3f2dd",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 39,
+      "mp3": "mp3/sfx-39.mp3",
+      "mp3Sha256": "b1f0d6819ff64913a8bee537f07f4fb55259a0d81545c3de65ec41a2c506fb2b",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 66,
+      "driver": "0x55",
+      "file": "wav/nsf-66.wav",
+      "ms": 194.39909297052154,
+      "sha256": "ad66501f6431896ac771ad3dbbe5c75e43fffe53a2ddbc434494b9a817830cef",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 40,
+      "mp3": "mp3/sfx-40.mp3",
+      "mp3Sha256": "984050953dd87bb80aac2a623fd4cef1490d99d95100b8e673678c9458e7f8e0",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 67,
+      "driver": "0x56",
+      "file": "wav/nsf-67.wav",
+      "ms": 166.12244897959184,
+      "sha256": "0890949cedbb97a9a03304f956a2d6fcf768e027b9274cf902ecf42e82563b7f",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 41,
+      "mp3": "mp3/sfx-41.mp3",
+      "mp3Sha256": "e94d897ee6239107257373d40622e6c8390c16b92a84dda75305d57f1d87168e",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 68,
+      "driver": "0x57",
+      "file": "wav/nsf-68.wav",
+      "ms": 836.7800453514739,
+      "sha256": "62ea3535a1257b015d7e8eda35f4ca83ca75f156bc9e36d19ddd6f82266d62a4",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 42,
+      "mp3": "mp3/sfx-42.mp3",
+      "mp3Sha256": "1f63fd69b90597bafec87c724b62416acfe4a689c16d97a97a5ed6b7cc91cc12",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 69,
+      "driver": "0x58",
+      "file": "wav/nsf-69.wav",
+      "ms": 339.18367346938777,
+      "sha256": "b17c24bc79b116c00360a859e3f923e1e56cb8b7cae2c75f4a064b18c567306a",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 43,
+      "mp3": "mp3/sfx-43.mp3",
+      "mp3Sha256": "613d1e896fb1d1b21b4e6950c9118399e4265146f46d59ea892a46f1c473c814",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 70,
+      "driver": "0x59",
+      "file": "wav/nsf-70.wav",
+      "ms": 119.36507936507937,
+      "sha256": "ef57435b4bd9a7e72edaae7e7978110f75432ee81894006c88a791aea33c268a",
+      "label": "对话出字",
+      "compare": false,
+      "archiveNumber": 44,
+      "mp3": "mp3/sfx-44.mp3",
+      "mp3Sha256": "2be849c22f5f7c85137c873c8d77b4f54293de7338a23a59331218df130ad34b",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 71,
+      "driver": "0x5A",
+      "file": "wav/nsf-71.wav",
+      "ms": 1052.81179138322,
+      "sha256": "49635821c72b7709a42d40c3e3471ef409f0a527e04d3b183863d03932141112",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 45,
+      "mp3": "mp3/sfx-45.mp3",
+      "mp3Sha256": "2da9780b10d90cc21755fcd00cf384dd18be560620c440a8acd3e328c394b7ab",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 72,
+      "driver": "0x5B",
+      "file": "wav/nsf-72.wav",
+      "ms": 300.907029478458,
+      "sha256": "492bd305c2d221e9cfef5086cbf4e803263427e516d4d0c74f9cdf5e24d2b36f",
+      "label": "获得物品",
+      "compare": false,
+      "archiveNumber": 46,
+      "mp3": "mp3/sfx-46.mp3",
+      "mp3Sha256": "87dc0c18284c9bb0cb5f64db99b844a57ed52af027ed3b472424866d339babf6",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 73,
+      "driver": "0x5D",
+      "file": "wav/nsf-73.wav",
+      "ms": 1218.9115646258504,
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d",
+      "label": "与主炮爆炸同音",
+      "compare": true,
+      "archiveNumber": 47,
+      "mp3": "mp3/sfx-47.mp3",
+      "mp3Sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 74,
+      "driver": "0x5F",
+      "file": "wav/nsf-74.wav",
+      "ms": 552.7210884353741,
+      "sha256": "e8c91fd7d5736c99b8cb7d8054b645a66a5254b1a88135a7d670a8bcb3d075eb",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 48,
+      "mp3": "mp3/sfx-48.mp3",
+      "mp3Sha256": "00ebff71305f018ba77d3ec3881d87c07a6791cfda464fde8eebd347ff0924d8",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 75,
+      "driver": "0x61",
+      "file": "wav/nsf-75.wav",
+      "ms": 1164.8526077097506,
+      "sha256": "ea226b20d856bbba9904c4e5bbb5d8d45a405c0e86fc36686fd746ac83eaae54",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 49,
+      "mp3": "mp3/sfx-49.mp3",
+      "mp3Sha256": "fb9bb29f32b64617e01f0b6a8cd6aa8b199cf3edbef6683f3bb602260b248476",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 76,
+      "driver": "0x63",
+      "file": "wav/nsf-76.wav",
+      "ms": 1452.7210884353742,
+      "sha256": "488d1318a78e66b05bd403e0da84c63231c10b51b381bc535cb454fab40fb72e",
+      "label": "",
+      "compare": true,
+      "archiveNumber": 50,
+      "mp3": "mp3/sfx-50.mp3",
+      "mp3Sha256": "35c353c92ee893e0d4ec83f419de01a2571d1ed678f918b9e6bad6374f37673d",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 77,
+      "driver": "0x67",
+      "file": "wav/nsf-77.wav",
+      "ms": 119.36507936507937,
+      "sha256": "dcbee187c2e66d89b597dce13cf5498fbdd7883172cfd0e73b2a478390d937c9",
+      "label": "光标移动",
+      "compare": false,
+      "archiveNumber": 51,
+      "mp3": "mp3/sfx-51.mp3",
+      "mp3Sha256": "b6ce91b021d94ab9586875572700824c57859156fed72550b2858a6472212e29",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 78,
+      "driver": "0x6A",
+      "file": "wav/nsf-78.wav",
+      "ms": 380.7936507936508,
+      "sha256": "30c7ba6e50f31870561802e0a2b7cf65560b1cabbacee0bbe7dfb1ce2ee5df64",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 52,
+      "mp3": "mp3/sfx-52.mp3",
+      "mp3Sha256": "ca83b63f7f5bba70e934f577ea500283507914aa9cf7023aaf91afe9adde8a39",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    },
+    {
+      "nsf": 79,
+      "driver": "0x6B",
+      "file": "wav/nsf-79.wav",
+      "ms": 822.6303854875283,
+      "sha256": "abb2f6dd71233c1f04d505b8c166507bc8814aec69726d4d66002d47fb493ecb",
+      "label": "",
+      "compare": false,
+      "archiveNumber": 53,
+      "mp3": "mp3/sfx-53.mp3",
+      "mp3Sha256": "cfc8ae3161386c9c72610d0579195fdae4c43b8434fd73bbeed27d13ba142e19",
+      "archiveAssignment": "estimated-by-order-duration-and-spectrum"
+    }
+  ],
+  "animations": [
+    {
+      "id": "cannon-hit-01",
+      "name": "主炮普通爆炸 · 01",
+      "verified": true,
+      "loop": false,
+      "atlas": "cannon/atlas.png",
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": [
+        {
+          "file": "cannon/frames/cannon-hit-01-00.png",
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 49.91779047619049,
+          "hardwareFrames": 3
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-01.png",
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 66.55705396825398,
+          "hardwareFrames": 4
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-02.png",
+          "rect": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 166.39263492063498,
+          "hardwareFrames": 10
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-03.png",
+          "rect": [
+            288,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 49.91779047619049,
+          "hardwareFrames": 3
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-04.png",
+          "rect": [
+            384,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 66.55705396825398,
+          "hardwareFrames": 4
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-05.png",
+          "rect": [
+            480,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 49.91779047619049,
+          "hardwareFrames": 3
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-06.png",
+          "rect": [
+            576,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-07.png",
+          "rect": [
+            672,
+            0,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-08.png",
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-09.png",
+          "rect": [
+            96,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-10.png",
+          "rect": [
+            192,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-01-11.png",
+          "rect": [
+            288,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        }
+      ],
+      "comment": "01 的开火与命中音相隔 32 个 FC 帧。下方可单独试听。"
+    },
+    {
+      "id": "cannon-hit-27",
+      "name": "主炮大型爆炸 · 27",
+      "verified": true,
+      "loop": false,
+      "atlas": "cannon/atlas.png",
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": [
+        {
+          "file": "cannon/frames/cannon-hit-27-00.png",
+          "rect": [
+            384,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 49.91779047619049,
+          "hardwareFrames": 3
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-01.png",
+          "rect": [
+            480,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 66.55705396825398,
+          "hardwareFrames": 4
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-02.png",
+          "rect": [
+            576,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-03.png",
+          "rect": [
+            672,
+            96,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-04.png",
+          "rect": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-05.png",
+          "rect": [
+            96,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-06.png",
+          "rect": [
+            192,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-07.png",
+          "rect": [
+            288,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-08.png",
+          "rect": [
+            384,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-09.png",
+          "rect": [
+            480,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-10.png",
+          "rect": [
+            576,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-11.png",
+          "rect": [
+            672,
+            192,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-12.png",
+          "rect": [
+            0,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 49.91779047619049,
+          "hardwareFrames": 3
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-13.png",
+          "rect": [
+            96,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 66.55705396825398,
+          "hardwareFrames": 4
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-14.png",
+          "rect": [
+            192,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 49.91779047619049,
+          "hardwareFrames": 3
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-15.png",
+          "rect": [
+            288,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-16.png",
+          "rect": [
+            384,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-17.png",
+          "rect": [
+            480,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-18.png",
+          "rect": [
+            576,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-19.png",
+          "rect": [
+            672,
+            288,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        },
+        {
+          "file": "cannon/frames/cannon-hit-27-20.png",
+          "rect": [
+            0,
+            384,
+            96,
+            96
+          ],
+          "durationMs": 16.639263492063495,
+          "hardwareFrames": 1
+        }
+      ],
+      "comment": "27 的命中画面已核对，未确认独立音效。"
+    },
+    {
+      "id": "ground",
+      "name": "落地爆发",
+      "comment": "图中右侧爆发素材的上排。下方散粒和组合示意未混入。",
+      "verified": false,
+      "weapon": null,
+      "anchor": [
+        48,
+        68
+      ],
+      "loop": false,
+      "atlas": "study/atlas.png",
+      "frames": [
+        {
+          "file": "study/frames/ground-00.png",
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1296,
+            1344,
+            8,
+            16
+          ],
+          "offset": [
+            44,
+            52
+          ],
+          "pixels": 39,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/ground-01.png",
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1312,
+            1328,
+            8,
+            32
+          ],
+          "offset": [
+            44,
+            36
+          ],
+          "pixels": 81,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/ground-02.png",
+          "rect": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1332,
+            1344,
+            24,
+            16
+          ],
+          "offset": [
+            36,
+            52
+          ],
+          "pixels": 143,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/ground-03.png",
+          "rect": [
+            288,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1368,
+            1336,
+            32,
+            24
+          ],
+          "offset": [
+            32,
+            44
+          ],
+          "pixels": 391,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/ground-04.png",
+          "rect": [
+            384,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1408,
+            1320,
+            64,
+            40
+          ],
+          "offset": [
+            16,
+            28
+          ],
+          "pixels": 867,
+          "durationMs": null,
+          "previewMs": 100
+        }
+      ]
+    },
+    {
+      "id": "flame",
+      "name": "火柱受击",
+      "comment": "取自 Hit by Fire 下的 Original 一排，仅展示受击火焰。",
+      "verified": false,
+      "weapon": null,
+      "anchor": [
+        48,
+        68
+      ],
+      "loop": false,
+      "atlas": "study/atlas.png",
+      "frames": [
+        {
+          "file": "study/frames/flame-00.png",
+          "rect": [
+            480,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            224,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 19,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-01.png",
+          "rect": [
+            576,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            254,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 70,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-02.png",
+          "rect": [
+            672,
+            0,
+            96,
+            96
+          ],
+          "sourceRect": [
+            284,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 259,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-03.png",
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            314,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 331,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-04.png",
+          "rect": [
+            96,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            344,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 466,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-05.png",
+          "rect": [
+            192,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            374,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 470,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-06.png",
+          "rect": [
+            288,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            404,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 466,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-07.png",
+          "rect": [
+            384,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            434,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 331,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-08.png",
+          "rect": [
+            480,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            464,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 259,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-09.png",
+          "rect": [
+            576,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            494,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 70,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/flame-10.png",
+          "rect": [
+            672,
+            96,
+            96,
+            96
+          ],
+          "sourceRect": [
+            524,
+            1048,
+            16,
+            40
+          ],
+          "offset": [
+            40,
+            28
+          ],
+          "pixels": 19,
+          "durationMs": null,
+          "previewMs": 100
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "name": "光束落点",
+      "comment": "底部光束与火星的组合示意，按各列底沿对齐。",
+      "verified": false,
+      "weapon": null,
+      "anchor": [
+        48,
+        68
+      ],
+      "loop": false,
+      "atlas": "study/atlas.png",
+      "frames": [
+        {
+          "file": "study/frames/beam-00.png",
+          "rect": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1200,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 158,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-01.png",
+          "rect": [
+            96,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1225,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 165,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-02.png",
+          "rect": [
+            192,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1250,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 165,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-03.png",
+          "rect": [
+            288,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1275,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 165,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-04.png",
+          "rect": [
+            384,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1300,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 80,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-05.png",
+          "rect": [
+            480,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1325,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 80,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-06.png",
+          "rect": [
+            576,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1350,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 80,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-07.png",
+          "rect": [
+            672,
+            192,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1375,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 80,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-08.png",
+          "rect": [
+            0,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1400,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 80,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-09.png",
+          "rect": [
+            96,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1425,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 262,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-10.png",
+          "rect": [
+            192,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1450,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 262,
+          "durationMs": null,
+          "previewMs": 100
+        },
+        {
+          "file": "study/frames/beam-11.png",
+          "rect": [
+            288,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            1475,
+            1941,
+            24,
+            32
+          ],
+          "offset": [
+            36,
+            36
+          ],
+          "pixels": 246,
+          "durationMs": null,
+          "previewMs": 100
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "name": "爆心与环形碎片",
+      "comment": "单独的爆心和粒子图块，用于检查组成，不代表完整爆炸。",
+      "verified": false,
+      "weapon": null,
+      "anchor": [
+        48,
+        48
+      ],
+      "loop": false,
+      "atlas": "study/atlas.png",
+      "frames": [
+        {
+          "file": "study/frames/parts-00.png",
+          "rect": [
+            384,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            208,
+            1784,
+            16,
+            8
+          ],
+          "offset": [
+            40,
+            44
+          ],
+          "pixels": 24,
+          "durationMs": null,
+          "previewMs": 180
+        },
+        {
+          "file": "study/frames/parts-01.png",
+          "rect": [
+            480,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            240,
+            1784,
+            16,
+            8
+          ],
+          "offset": [
+            40,
+            44
+          ],
+          "pixels": 82,
+          "durationMs": null,
+          "previewMs": 180
+        },
+        {
+          "file": "study/frames/parts-02.png",
+          "rect": [
+            576,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            272,
+            1776,
+            32,
+            24
+          ],
+          "offset": [
+            32,
+            36
+          ],
+          "pixels": 471,
+          "durationMs": null,
+          "previewMs": 180
+        },
+        {
+          "file": "study/frames/parts-03.png",
+          "rect": [
+            672,
+            288,
+            96,
+            96
+          ],
+          "sourceRect": [
+            320,
+            1784,
+            8,
+            8
+          ],
+          "offset": [
+            44,
+            44
+          ],
+          "pixels": 52,
+          "durationMs": null,
+          "previewMs": 180
+        },
+        {
+          "file": "study/frames/parts-04.png",
+          "rect": [
+            0,
+            384,
+            96,
+            96
+          ],
+          "sourceRect": [
+            336,
+            1776,
+            16,
+            16
+          ],
+          "offset": [
+            40,
+            40
+          ],
+          "pixels": 64,
+          "durationMs": null,
+          "previewMs": 180
+        },
+        {
+          "file": "study/frames/parts-05.png",
+          "rect": [
+            96,
+            384,
+            96,
+            96
+          ],
+          "sourceRect": [
+            368,
+            1776,
+            16,
+            16
+          ],
+          "offset": [
+            40,
+            40
+          ],
+          "pixels": 128,
+          "durationMs": null,
+          "previewMs": 180
+        },
+        {
+          "file": "study/frames/parts-06.png",
+          "rect": [
+            192,
+            384,
+            96,
+            96
+          ],
+          "sourceRect": [
+            400,
+            1776,
+            16,
+            16
+          ],
+          "offset": [
+            40,
+            40
+          ],
+          "pixels": 43,
+          "durationMs": null,
+          "previewMs": 180
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "id": "41",
+      "name": "45炮",
+      "type": "主炮",
+      "effect": "01",
+      "verified": true
+    },
+    {
+      "id": "42",
+      "name": "55炮",
+      "type": "主炮",
+      "effect": "01",
+      "verified": true
+    },
+    {
+      "id": "43",
+      "name": "75炮",
+      "type": "主炮",
+      "effect": "01",
+      "verified": true
+    },
+    {
+      "id": "44",
+      "name": "80炮",
+      "type": "主炮",
+      "effect": "01",
+      "verified": true
+    },
+    {
+      "id": "45",
+      "name": "95炮",
+      "type": "主炮",
+      "effect": "01",
+      "verified": true
+    },
+    {
+      "id": "46",
+      "name": "105加农炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "47",
+      "name": "115T型炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "48",
+      "name": "125加农炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "49",
+      "name": "125T型炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "4A",
+      "name": "135加农炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "4B",
+      "name": "140高炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "4C",
+      "name": "155加农炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "4D",
+      "name": "160滑膛炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "4E",
+      "name": "165T型炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "4F",
+      "name": "175加农炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "50",
+      "name": "195加农炮",
+      "type": "主炮",
+      "effect": "05",
+      "verified": false
+    },
+    {
+      "id": "51",
+      "name": "165钢炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "52",
+      "name": "180高炮",
+      "type": "主炮",
+      "effect": "27",
+      "verified": true
+    },
+    {
+      "id": "53",
+      "name": "205加农炮",
+      "type": "主炮",
+      "effect": "05",
+      "verified": false
+    },
+    {
+      "id": "54",
+      "name": "220加农炮",
+      "type": "主炮",
+      "effect": "05",
+      "verified": false
+    },
+    {
+      "id": "55",
+      "name": "ATM导弹",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "56",
+      "name": "喷火",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "57",
+      "name": "弹炮",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "58",
+      "name": "LI旋炮",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "59",
+      "name": "电光",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "5A",
+      "name": "汽弹",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "5B",
+      "name": "拉卡",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "5C",
+      "name": "福特",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "5D",
+      "name": "火狼",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "5E",
+      "name": "台风",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "5F",
+      "name": "雷电",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "60",
+      "name": "巨炮",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "61",
+      "name": "火神",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "62",
+      "name": "气旋",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "63",
+      "name": "截击",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    },
+    {
+      "id": "64",
+      "name": "托卢",
+      "type": "S-E",
+      "effect": null,
+      "verified": false
+    }
+  ],
+  "sourceSheet": {
+    "file": "sources/attack-animation.png",
+    "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee",
+    "source": "https://www.spriters-resource.com/nes/metalmax/asset/252912/",
+    "credit": "sveoxhy"
+  },
+  "cannon01": {
+    "nsfFire": 24,
+    "nsfImpact": 25,
+    "offsetFrames": 32,
+    "frameRate": 60.0988138974405
+  }
+}

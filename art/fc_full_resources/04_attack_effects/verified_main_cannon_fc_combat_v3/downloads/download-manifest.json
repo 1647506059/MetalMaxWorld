@@ -1,0 +1,25 @@
+{
+  "sheets": [
+    {
+      "id": "metal-max-attack-animation",
+      "title": "Attack Animation",
+      "file": "downloads/metal-max-attack-animation.png",
+      "originalFilename": "252912.png",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/252912/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/250/252912.png?updated=1755493620",
+      "uploader": "sveoxhy",
+      "downloadDate": "2026-10-28",
+      "downloadMethod": "Verified in-app browser, original Download link",
+      "format": "PNG",
+      "dimensions": [
+        1600,
+        2432
+      ],
+      "bytes": 209133,
+      "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee",
+      "originalFileUnmodified": true,
+      "containsSourceAnnotations": true,
+      "individualAnimationTimelinesVerified": false
+    }
+  ]
+}

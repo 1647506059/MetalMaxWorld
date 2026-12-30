@@ -1,0 +1,3174 @@
+{
+  "format": "fc-full-resources.1",
+  "title": "FC 重装机兵 原版资源合集",
+  "preparedAt": "2026-12-29",
+  "game": {
+    "title": "Metal Max",
+    "titleJp": "メタルマックス",
+    "platform": "NES / Famicom (JPN)",
+    "year": 1991,
+    "rights": "Crea-Tech / Data East"
+  },
+  "root": "art/fc_full_resources",
+  "summary": {
+    "spritersResourceSheets": 12,
+    "wav65": 65,
+    "wav65ZipBytes": 9092726,
+    "zopharNumberedMp3": 53,
+    "nsfTracks": 96,
+    "verifiedCannonHitAnimations": 2,
+    "verifiedCannonHitPngFrames": 33,
+    "verifiedCannonOriginalWavs": 2,
+    "verifiedPackFiles": 183,
+    "payloadFiles": 320
+  },
+  "coverage": {
+    "spritersResourceListing": "https://www.spriters-resource.com/nes/metalmax/",
+    "spritersResourceSheetsOnListingAtDownload": 12,
+    "soundsResourceListing": "https://sounds.spriters-resource.com/nes/metalmax/",
+    "soundsResourceAssetsOnListingAtDownload": 1,
+    "wavArchiveFiles": 65,
+    "nsfTracks": 96,
+    "readyForDirectUse": [
+      "普通主炮命中爆炸 cannon-hit-01",
+      "大型主炮命中爆炸 cannon-hit-27",
+      "主炮发射原声 NSF 24 / driver 27",
+      "主炮命中原声 NSF 25 / driver 28"
+    ],
+    "notSeparatelyVerified": [
+      "副炮逐武器效果帧与音效对应",
+      "SE 逐武器爆炸/弹道帧与音效对应",
+      "人物与怪物逐动作音效对应",
+      "Attack Animation 中除两组主炮命中外其他分组的逐帧时序",
+      "主炮第三类动画 05",
+      "65 个 WAV 编号与游戏内部音效 ID 的对应"
+    ]
+  },
+  "sources": [
+    {
+      "role": "全部 12 张原版 PNG 图集",
+      "url": "https://www.spriters-resource.com/nes/metalmax/"
+    },
+    {
+      "role": "65 个 WAV Sound Effects 原包（J-Sinn）",
+      "url": "https://sounds.spriters-resource.com/nes/metalmax/asset/398397/"
+    },
+    {
+      "role": "53 个编号 MP3（Zophar's Domain，项目前序整理）",
+      "url": "https://www.zophar.net/music/nintendo-nes-nsf/metal-max"
+    },
+    {
+      "role": "NSF 96 个入口音源",
+      "url": "https://github.com/MetalMaxRemake/metalmax/tree/21ecbe0f2d5bb79b1ce31ae3738f6fdfdb13d359"
+    },
+    {
+      "role": "攻击动画表、原生执行器与主炮核对",
+      "url": "https://github.com/AFoolLove/MetalMaxRe"
+    }
+  ],
+  "sheets": [
+    {
+      "id": "75848",
+      "title": "Enemies",
+      "label": "怪物 · Enemies",
+      "description": "怪物 / 敌方单位图集；含有机体、机械、坦克、Boss 等。",
+      "file": "01_enemies/enemies_75848.png",
+      "dimensions": [
+        464,
+        2192
+      ],
+      "bytes": 181143,
+      "sha256": "e7cb85424e215496369553cfefafa2fc3a9dae19f756cf478e8288be43617373",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/75848/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/73/75848.png?updated=1757940905",
+      "uploader": "sveoxhy",
+      "submitted": "January 20, 2016",
+      "siteSection": "Enemies",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "249305",
+      "title": "Map Characters",
+      "label": "NPC 与地图角色 · Map Characters",
+      "description": "地图角色、NPC 行走图及相关图块；不是单独的 NPC 名单。",
+      "file": "02_characters_npcs/npc_map_characters_249305.png",
+      "dimensions": [
+        288,
+        1216
+      ],
+      "bytes": 57563,
+      "sha256": "a703541e4051772a7dfe9ccd21bb2a9d3f076564d202547b2a144ac1935fd631",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/249305/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/246/249305.png?updated=1755493265",
+      "uploader": "sveoxhy",
+      "submitted": "January 13, 2025",
+      "siteSection": "Overworld",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "249496",
+      "title": "Character",
+      "label": "主角队人类战斗 · Character",
+      "description": "主角队人类战斗动画（MM1 Human Combat），含射击、投掷、挥砍等姿势。",
+      "file": "02_characters_npcs/player_characters_combat_249496.png",
+      "dimensions": [
+        496,
+        416
+      ],
+      "bytes": 20681,
+      "sha256": "f151d17ecb38cb0814a69e04e5d6e143e12a1d83e688048e0c4989064a661aef",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/249496/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/246/249496.png?updated=1755493277",
+      "uploader": "sveoxhy",
+      "submitted": "January 15, 2025",
+      "siteSection": "Battle",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "249695",
+      "title": "Vehicles",
+      "label": "战车 · Vehicles",
+      "description": "战车战斗图与颜色变体，含 NES 黑底显示版本。",
+      "file": "03_vehicles/vehicles_249695.png",
+      "dimensions": [
+        544,
+        1360
+      ],
+      "bytes": 114029,
+      "sha256": "e5dec13c2a670388b5e7a79477b7063466e6b178bf3c6889886f56433f3f3a8a",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/249695/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/246/249695.png?updated=1755493303",
+      "uploader": "sveoxhy",
+      "submitted": "January 17, 2025",
+      "siteSection": "Battle",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "252912",
+      "title": "Attack Animation",
+      "label": "攻击动画全集 · Attack Animation",
+      "description": "完整原始攻击图集（含作者标注）；各种攻击、弹道、爆炸、元素效果的总表，未逐组拆帧。",
+      "file": "04_attack_effects/attack_animation_all_252912.png",
+      "dimensions": [
+        1600,
+        2432
+      ],
+      "bytes": 209133,
+      "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/252912/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/250/252912.png?updated=1755493620",
+      "uploader": "sveoxhy",
+      "submitted": "February 8, 2025",
+      "siteSection": "Battle",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "616922",
+      "title": "Tileset",
+      "label": "地图图块 · Tileset",
+      "description": "地图图块。",
+      "file": "07_other_sheets/tileset_616922.png",
+      "dimensions": [
+        256,
+        1920
+      ],
+      "bytes": 158409,
+      "sha256": "288ceeb9d2c5ad0b30b58005b9c7e51f5958d3a14ae530b4920bcb82311405e2",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/616922/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/595/616922.png?updated=1791465128",
+      "uploader": "04sama",
+      "submitted": "October 8, 2026",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "616926",
+      "title": "Active Tiles",
+      "label": "活动图块 · Active Tiles",
+      "description": "活动图块。",
+      "file": "07_other_sheets/active_tiles_616926.png",
+      "dimensions": [
+        336,
+        80
+      ],
+      "bytes": 7152,
+      "sha256": "b14c935ef8a2ece1774fdfdf468f71b7169eb0f7f6a8c6ee4cc64a7271f01f58",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/616926/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/595/616926.png?updated=1791465472",
+      "uploader": "04sama",
+      "submitted": "October 8, 2026",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "616925",
+      "title": "Caterpillars",
+      "label": "履带/毛毛虫 · Caterpillars",
+      "description": "履带 / Caterpillars 动画图块。",
+      "file": "07_other_sheets/caterpillars_616925.png",
+      "dimensions": [
+        512,
+        192
+      ],
+      "bytes": 11440,
+      "sha256": "a93b0882bb96f3f595155ef501a470f64f1741f3b5eabc36a66dec9598fedd7f",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/616925/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/595/616925.png?updated=1791465445",
+      "uploader": "04sama",
+      "submitted": "October 8, 2026",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "616924",
+      "title": "Escalator",
+      "label": "自动扶梯 · Escalator",
+      "description": "自动扶梯动画。",
+      "file": "07_other_sheets/escalator_616924.png",
+      "dimensions": [
+        512,
+        48
+      ],
+      "bytes": 1329,
+      "sha256": "61878da367c548a7f147079bd4dc646a4cc535b99f164df2a02466a17ac036b5",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/616924/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/595/616924.png?updated=1791465416",
+      "uploader": "04sama",
+      "submitted": "October 8, 2026",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "616958",
+      "title": "Quicksand",
+      "label": "流沙 · Quicksand",
+      "description": "流沙动画。",
+      "file": "07_other_sheets/quicksand_616958.png",
+      "dimensions": [
+        274,
+        36
+      ],
+      "bytes": 884,
+      "sha256": "7d632631bc5fd2b949f5511b736c22a6ab5fec601b2e12e30536884836655b20",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/616958/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/595/616958.png?updated=1791468852",
+      "uploader": "04sama",
+      "submitted": "October 8, 2026",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "247981",
+      "title": "Space Tunnels",
+      "label": "太空隧道 · Space Tunnels",
+      "description": "太空隧道场景图。",
+      "file": "07_other_sheets/space_tunnels_247981.png",
+      "dimensions": [
+        185,
+        184
+      ],
+      "bytes": 3043,
+      "sha256": "7c55cecd2eec40cfcd0643132f72d83104ba1cc807975ac2424f9e6681a88e91",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/247981/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/245/247981.png?updated=1755493163",
+      "uploader": "sveoxhy",
+      "submitted": "January 4, 2025",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    },
+    {
+      "id": "75778",
+      "title": "Wanted Posters",
+      "label": "通缉令 · Wanted Posters",
+      "description": "通缉令海报。",
+      "file": "07_other_sheets/wanted_posters_75778.png",
+      "dimensions": [
+        584,
+        912
+      ],
+      "bytes": 32725,
+      "sha256": "5276ab17a6641bbc88cb6bbb0d2c34bb7be203b9ebc8dc4f8773744cb5003ec3",
+      "sourcePage": "https://www.spriters-resource.com/nes/metalmax/asset/75778/",
+      "sourceMedia": "https://www.spriters-resource.com/media/assets/73/75778.png?updated=1755474160",
+      "uploader": "sveoxhy",
+      "submitted": "January 19, 2016",
+      "siteSection": "Miscellaneous",
+      "originalFileUnmodified": true
+    }
+  ],
+  "wav65": [
+    {
+      "index": 1,
+      "file": "05_sound_effects/wav65_sfx/sfx-01.wav",
+      "originalFilename": "Sound Effect (1).wav",
+      "bytes": 192818,
+      "sha256": "a1893460aa1bc14d6b9f94be67e72ff6e4247efd3c08ef8736a3d07f5cf37697",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 48128,
+      "durationSeconds": 1.091,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 2,
+      "file": "05_sound_effects/wav65_sfx/sfx-02.wav",
+      "originalFilename": "Sound Effect (2).wav",
+      "bytes": 192818,
+      "sha256": "d46a7efa11bc2dc39f701f7860fcd2787f3806b925efa70c920d8097ea8ed9d0",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 48128,
+      "durationSeconds": 1.091,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 3,
+      "file": "05_sound_effects/wav65_sfx/sfx-03.wav",
+      "originalFilename": "Sound Effect (3).wav",
+      "bytes": 192818,
+      "sha256": "ebb54a1f687777b6def4af433e77d112dc9ed72339c5feec0ec44e292fa6361b",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 48128,
+      "durationSeconds": 1.091,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 4,
+      "file": "05_sound_effects/wav65_sfx/sfx-04.wav",
+      "originalFilename": "Sound Effect (4).wav",
+      "bytes": 203058,
+      "sha256": "465de7a87ea8b3300fdbb9600a3e0b93d4eef3d02f373427c8272ba0816394b4",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 50688,
+      "durationSeconds": 1.149,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 5,
+      "file": "05_sound_effects/wav65_sfx/sfx-05.wav",
+      "originalFilename": "Sound Effect (5).wav",
+      "bytes": 203058,
+      "sha256": "099baca450627e4e2c5ff2015a2affdb4eb97e93170c652755562171ea83bc8f",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 50688,
+      "durationSeconds": 1.149,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 6,
+      "file": "05_sound_effects/wav65_sfx/sfx-06.wav",
+      "originalFilename": "Sound Effect (6).wav",
+      "bytes": 203058,
+      "sha256": "0eb542b7442c3317f880d9bf6b20eaa7c18c1dc4bd5707c7f90a82d264eec239",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 50688,
+      "durationSeconds": 1.149,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 7,
+      "file": "05_sound_effects/wav65_sfx/sfx-07.wav",
+      "originalFilename": "Sound Effect (7).wav",
+      "bytes": 203058,
+      "sha256": "f841151eeb27a9bcf2f62c9fa4dc4028f25e850b421944b95e8ebae82851909c",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 50688,
+      "durationSeconds": 1.149,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 8,
+      "file": "05_sound_effects/wav65_sfx/sfx-08.wav",
+      "originalFilename": "Sound Effect (8).wav",
+      "bytes": 207154,
+      "sha256": "d5fcf99777e47844bbd76da427717c36438de350da10e4fb6406cbb507d4571e",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 51712,
+      "durationSeconds": 1.173,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 9,
+      "file": "05_sound_effects/wav65_sfx/sfx-09.wav",
+      "originalFilename": "Sound Effect (9).wav",
+      "bytes": 207154,
+      "sha256": "410a965a7719eca6ed45c68ffc73eb4220bbab3d44e84d25e59ec550911a7904",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 51712,
+      "durationSeconds": 1.173,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 10,
+      "file": "05_sound_effects/wav65_sfx/sfx-10.wav",
+      "originalFilename": "Sound Effect (10).wav",
+      "bytes": 209202,
+      "sha256": "2ce2820713d30ad61db76d24b1d9d2aa3ee0fd7bacfb5e2403ef0ee92199ff27",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 52224,
+      "durationSeconds": 1.184,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 11,
+      "file": "05_sound_effects/wav65_sfx/sfx-11.wav",
+      "originalFilename": "Sound Effect (11).wav",
+      "bytes": 211250,
+      "sha256": "5d3712c18fc8658663fd859600214a293f03b41361f9d5babe0a49c803681984",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 52736,
+      "durationSeconds": 1.196,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 12,
+      "file": "05_sound_effects/wav65_sfx/sfx-12.wav",
+      "originalFilename": "Sound Effect (12).wav",
+      "bytes": 211250,
+      "sha256": "56c91ce184ebba83d9e89369e2855e17263dfebc3ec0dda1688a7fa1ba92f109",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 52736,
+      "durationSeconds": 1.196,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 13,
+      "file": "05_sound_effects/wav65_sfx/sfx-13.wav",
+      "originalFilename": "Sound Effect (13).wav",
+      "bytes": 213298,
+      "sha256": "c24fb6cc2be21692f4446bc55e1fc3f9fd5bf1a2c828168a37d71b6f937c9d52",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 53248,
+      "durationSeconds": 1.207,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 14,
+      "file": "05_sound_effects/wav65_sfx/sfx-14.wav",
+      "originalFilename": "Sound Effect (14).wav",
+      "bytes": 217394,
+      "sha256": "5a976e778a297cade3b00cc9e3514aa6de897b48f014ecf42aa926f58414a968",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 54272,
+      "durationSeconds": 1.231,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 15,
+      "file": "05_sound_effects/wav65_sfx/sfx-15.wav",
+      "originalFilename": "Sound Effect (15).wav",
+      "bytes": 217394,
+      "sha256": "6b936253f6c4cdd42039e92c298b9023f5e67569d387098c417d9c1bb467162c",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 54272,
+      "durationSeconds": 1.231,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 16,
+      "file": "05_sound_effects/wav65_sfx/sfx-16.wav",
+      "originalFilename": "Sound Effect (16).wav",
+      "bytes": 223538,
+      "sha256": "1e793b1fe96ccd9f77c9e8c0b8d06bd5f65077cb7cb1162e4bf8bf3a8a16c76a",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 55808,
+      "durationSeconds": 1.265,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 17,
+      "file": "05_sound_effects/wav65_sfx/sfx-17.wav",
+      "originalFilename": "Sound Effect (17).wav",
+      "bytes": 223538,
+      "sha256": "1899a8978d0376824683ff50148c9e0b4538ca1ad3d50c273bf8afb3cee734d7",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 55808,
+      "durationSeconds": 1.265,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 18,
+      "file": "05_sound_effects/wav65_sfx/sfx-18.wav",
+      "originalFilename": "Sound Effect (18).wav",
+      "bytes": 225586,
+      "sha256": "02c9038b6d43b27f602ea284e381be8bf847ab859e7cf2de80f2f09fb84d8289",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 56320,
+      "durationSeconds": 1.277,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 19,
+      "file": "05_sound_effects/wav65_sfx/sfx-19.wav",
+      "originalFilename": "Sound Effect (19).wav",
+      "bytes": 225586,
+      "sha256": "e3698bb8a12c8ded9c701273bbd8798e4f547c8e98e8560a0688806cfff5cd9c",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 56320,
+      "durationSeconds": 1.277,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 20,
+      "file": "05_sound_effects/wav65_sfx/sfx-20.wav",
+      "originalFilename": "Sound Effect (20).wav",
+      "bytes": 231730,
+      "sha256": "43f2c7c12647b915c46de4b4b7ac7a2425e42305637011d9a180b40c81717ce0",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 57856,
+      "durationSeconds": 1.312,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 21,
+      "file": "05_sound_effects/wav65_sfx/sfx-21.wav",
+      "originalFilename": "Sound Effect (21).wav",
+      "bytes": 231730,
+      "sha256": "2559dfe73d2ebd67b672246c0776546d7bd5c9e04791a86f6e6a01fe1f0f743e",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 57856,
+      "durationSeconds": 1.312,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 22,
+      "file": "05_sound_effects/wav65_sfx/sfx-22.wav",
+      "originalFilename": "Sound Effect (22).wav",
+      "bytes": 233778,
+      "sha256": "862b2335f306d69678562647cf2a75111e8d871a0c3ee9ba744789505726c87a",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 58368,
+      "durationSeconds": 1.324,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 23,
+      "file": "05_sound_effects/wav65_sfx/sfx-23.wav",
+      "originalFilename": "Sound Effect (23).wav",
+      "bytes": 237874,
+      "sha256": "d24a2022ff644846bdbad1fe19690a59d074c9d9dc77349220a43d87dc68e3bd",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 59392,
+      "durationSeconds": 1.347,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 24,
+      "file": "05_sound_effects/wav65_sfx/sfx-24.wav",
+      "originalFilename": "Sound Effect (24).wav",
+      "bytes": 239922,
+      "sha256": "68a909429e382f4c6e275e34238d8283ef952373141c386b814b5565822fbb51",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 59904,
+      "durationSeconds": 1.358,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 25,
+      "file": "05_sound_effects/wav65_sfx/sfx-25.wav",
+      "originalFilename": "Sound Effect (25).wav",
+      "bytes": 241970,
+      "sha256": "75011907b38641094102f02ba89c9a0eed07cba28a8204656e98d34416cf715f",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 60416,
+      "durationSeconds": 1.37,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 26,
+      "file": "05_sound_effects/wav65_sfx/sfx-26.wav",
+      "originalFilename": "Sound Effect (26).wav",
+      "bytes": 241970,
+      "sha256": "0c7c2f1d34050672f9354112b821fd0bc1ec021be8a447ef3333d6e7cb5b7aaf",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 60416,
+      "durationSeconds": 1.37,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 27,
+      "file": "05_sound_effects/wav65_sfx/sfx-27.wav",
+      "originalFilename": "Sound Effect (27).wav",
+      "bytes": 241970,
+      "sha256": "4f687ca58a56b8d04a4cf86de8128031eccc7cff8e29ef794085a42fdb7d32b4",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 60416,
+      "durationSeconds": 1.37,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 28,
+      "file": "05_sound_effects/wav65_sfx/sfx-28.wav",
+      "originalFilename": "Sound Effect (28).wav",
+      "bytes": 250162,
+      "sha256": "26b6ae5f56fd04726423a584b25b3d6a8bbba5761bba2c0111ec1616509044dc",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 62464,
+      "durationSeconds": 1.416,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 29,
+      "file": "05_sound_effects/wav65_sfx/sfx-29.wav",
+      "originalFilename": "Sound Effect (29).wav",
+      "bytes": 252210,
+      "sha256": "c9f78e787e45b0970ddf1fb269af046534d2b332a4a6aa387f958e0c6e2803ae",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 62976,
+      "durationSeconds": 1.428,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 30,
+      "file": "05_sound_effects/wav65_sfx/sfx-30.wav",
+      "originalFilename": "Sound Effect (30).wav",
+      "bytes": 270642,
+      "sha256": "863f1863ba50b905be968f1e232688114cdd7246f8b1cdcbdd89404b4ef6f945",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 67584,
+      "durationSeconds": 1.533,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 31,
+      "file": "05_sound_effects/wav65_sfx/sfx-31.wav",
+      "originalFilename": "Sound Effect (31).wav",
+      "bytes": 272690,
+      "sha256": "b973ff4d99787e3b014ae2c388b5d7bb66ee73e90c02d67e0e05012d7db82368",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 68096,
+      "durationSeconds": 1.544,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 32,
+      "file": "05_sound_effects/wav65_sfx/sfx-32.wav",
+      "originalFilename": "Sound Effect (32).wav",
+      "bytes": 278834,
+      "sha256": "8543cec2fe84695f1bf0bf971c20238f6aa1f61bf5ef7f87caf3df4e00c31a6f",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 69632,
+      "durationSeconds": 1.579,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 33,
+      "file": "05_sound_effects/wav65_sfx/sfx-33.wav",
+      "originalFilename": "Sound Effect (33).wav",
+      "bytes": 282930,
+      "sha256": "ffa7415805f4fbe297a3a532800c1c0dadfe38c50cb89c58613c0d61bccbb44c",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 70656,
+      "durationSeconds": 1.602,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 34,
+      "file": "05_sound_effects/wav65_sfx/sfx-34.wav",
+      "originalFilename": "Sound Effect (34).wav",
+      "bytes": 284978,
+      "sha256": "c45ad281e244424f4380d4e591f54ac1ff4cbb998f4e3b0aec1f0c9324d3eb30",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 71168,
+      "durationSeconds": 1.614,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 35,
+      "file": "05_sound_effects/wav65_sfx/sfx-35.wav",
+      "originalFilename": "Sound Effect (35).wav",
+      "bytes": 299314,
+      "sha256": "874ab6dd4a152a40bd15f6e7ff4b5d24e2fb50176beaacda78b69347fc60fc78",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 74752,
+      "durationSeconds": 1.695,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 36,
+      "file": "05_sound_effects/wav65_sfx/sfx-36.wav",
+      "originalFilename": "Sound Effect (36).wav",
+      "bytes": 301362,
+      "sha256": "9506978f105e90e6835ce1fe716c85ed84eec230ade89e238936bc7ef1278489",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 75264,
+      "durationSeconds": 1.707,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 37,
+      "file": "05_sound_effects/wav65_sfx/sfx-37.wav",
+      "originalFilename": "Sound Effect (37).wav",
+      "bytes": 311602,
+      "sha256": "4cbbf16b8799ecd95fc71405aa4fc9fabb719aaf35fdc379daeff102e5cfc91e",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 77824,
+      "durationSeconds": 1.765,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 38,
+      "file": "05_sound_effects/wav65_sfx/sfx-38.wav",
+      "originalFilename": "Sound Effect (38).wav",
+      "bytes": 315698,
+      "sha256": "f91fa7b40709b4caaeb34ed068c14d6c92bc6e20d1de5f4d941650339869238c",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 78848,
+      "durationSeconds": 1.788,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 39,
+      "file": "05_sound_effects/wav65_sfx/sfx-39.wav",
+      "originalFilename": "Sound Effect (39).wav",
+      "bytes": 319794,
+      "sha256": "5c43e71262553f6fcbd46f7b3440ab1906cd167353183d3fe572db72862fd6b0",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 79872,
+      "durationSeconds": 1.811,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 40,
+      "file": "05_sound_effects/wav65_sfx/sfx-40.wav",
+      "originalFilename": "Sound Effect (40).wav",
+      "bytes": 327986,
+      "sha256": "554081fe43773c4cf5273d796d99e0e7843339d0917c21ad320776f5528b4fa5",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 81920,
+      "durationSeconds": 1.858,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 41,
+      "file": "05_sound_effects/wav65_sfx/sfx-41.wav",
+      "originalFilename": "Sound Effect (41).wav",
+      "bytes": 330034,
+      "sha256": "ce9ea1a0a90278a1bf8ea9a694284b0fc9dd82f26c82f8089d311ac60d981eb9",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 82432,
+      "durationSeconds": 1.869,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 42,
+      "file": "05_sound_effects/wav65_sfx/sfx-42.wav",
+      "originalFilename": "Sound Effect (42).wav",
+      "bytes": 348466,
+      "sha256": "5d467103e92b21a9c7caef45e082aa218d29d7369173b19525092d47768e431d",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 87040,
+      "durationSeconds": 1.974,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 43,
+      "file": "05_sound_effects/wav65_sfx/sfx-43.wav",
+      "originalFilename": "Sound Effect (43).wav",
+      "bytes": 356658,
+      "sha256": "9a52a52e93b5f7fd2ed835d3e68048a2925ce4f097ef99fc0c93e693b4ce5989",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 89088,
+      "durationSeconds": 2.02,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 44,
+      "file": "05_sound_effects/wav65_sfx/sfx-44.wav",
+      "originalFilename": "Sound Effect (44).wav",
+      "bytes": 358706,
+      "sha256": "522fdf2000cc4880937fe646cac8d5b30bbfc1a5b2e9fa12fdcbb78131141956",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 89600,
+      "durationSeconds": 2.032,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 45,
+      "file": "05_sound_effects/wav65_sfx/sfx-45.wav",
+      "originalFilename": "Sound Effect (45).wav",
+      "bytes": 366898,
+      "sha256": "1da688b5f3762c749ca5a8030568aa06d368707f0e463d3098a53c8f4110da18",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 91648,
+      "durationSeconds": 2.078,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 46,
+      "file": "05_sound_effects/wav65_sfx/sfx-46.wav",
+      "originalFilename": "Sound Effect (46).wav",
+      "bytes": 370994,
+      "sha256": "0fa940c3194a5159f4b256d849a0072a653c8191686eed72d885c415bf015a68",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 92672,
+      "durationSeconds": 2.101,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 47,
+      "file": "05_sound_effects/wav65_sfx/sfx-47.wav",
+      "originalFilename": "Sound Effect (47).wav",
+      "bytes": 373042,
+      "sha256": "4f4bb74a248bb0575cf03cbc5b89b04aec006f6f95e9e1b1756fd616711266bf",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 93184,
+      "durationSeconds": 2.113,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 48,
+      "file": "05_sound_effects/wav65_sfx/sfx-48.wav",
+      "originalFilename": "Sound Effect (48).wav",
+      "bytes": 387378,
+      "sha256": "bc1cc3ef682117ef956d82098610d7ea47424b21211b443aaf67a17b9fa30506",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 96768,
+      "durationSeconds": 2.194,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 49,
+      "file": "05_sound_effects/wav65_sfx/sfx-49.wav",
+      "originalFilename": "Sound Effect (49).wav",
+      "bytes": 428338,
+      "sha256": "a3fec060c493999eaa90d3705c471c394e368c8976de1a4d559094f973156852",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 107008,
+      "durationSeconds": 2.426,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 50,
+      "file": "05_sound_effects/wav65_sfx/sfx-50.wav",
+      "originalFilename": "Sound Effect (50).wav",
+      "bytes": 477490,
+      "sha256": "d72b464e23f32f97f88f661ff9c9780540b0f119b91c2ea4aeecbfc58a1a24e0",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 119296,
+      "durationSeconds": 2.705,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 51,
+      "file": "05_sound_effects/wav65_sfx/sfx-51.wav",
+      "originalFilename": "Sound Effect (51).wav",
+      "bytes": 502066,
+      "sha256": "e493b7a90de527758161e027f04145ff05fd4b949109dd376c3ae48c60b941bc",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 125440,
+      "durationSeconds": 2.844,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 52,
+      "file": "05_sound_effects/wav65_sfx/sfx-52.wav",
+      "originalFilename": "Sound Effect (52).wav",
+      "bytes": 508210,
+      "sha256": "380ee7e19f04a27213a039ccb7207680fd8d0c54ae8e12396980b31572ef23ac",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 126976,
+      "durationSeconds": 2.879,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 53,
+      "file": "05_sound_effects/wav65_sfx/sfx-53.wav",
+      "originalFilename": "Sound Effect (53).wav",
+      "bytes": 569650,
+      "sha256": "89000eb5dae66edfe198097957d508c9d83e5b7d7c2d79ffeda75c76372f4655",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 142336,
+      "durationSeconds": 3.228,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 54,
+      "file": "05_sound_effects/wav65_sfx/sfx-54.wav",
+      "originalFilename": "Sound Effect (54).wav",
+      "bytes": 598322,
+      "sha256": "2f16b557f815de70c93e65d80e4b487e7047c633e415ea3c531d00a682e615a2",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 149504,
+      "durationSeconds": 3.39,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 55,
+      "file": "05_sound_effects/wav65_sfx/sfx-55.wav",
+      "originalFilename": "Sound Effect (55).wav",
+      "bytes": 651570,
+      "sha256": "d534ba4e0a3aa0e9d74268885788ea700f27de309f8c87011034b2e437b22796",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 162816,
+      "durationSeconds": 3.692,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 56,
+      "file": "05_sound_effects/wav65_sfx/sfx-56.wav",
+      "originalFilename": "Sound Effect (56).wav",
+      "bytes": 882970,
+      "sha256": "b5740902a554c9c397e2fdb1322ba985b0ef48c9cfea3f25e5f32dcd0d0958d3",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 220664,
+      "durationSeconds": 5.004,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 57,
+      "file": "05_sound_effects/wav65_sfx/sfx-57.wav",
+      "originalFilename": "Sound Effect (57).wav",
+      "bytes": 883170,
+      "sha256": "30361da97c2b6ca865512ce406a7dfb995cebf3fe5b0a9a42745b2efe79b43a7",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 220714,
+      "durationSeconds": 5.005,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 58,
+      "file": "05_sound_effects/wav65_sfx/sfx-58.wav",
+      "originalFilename": "Sound Effect (58).wav",
+      "bytes": 883754,
+      "sha256": "942b0f0833ed234af5fc2835da550601f02566a124387f3d84cd707235fe51a0",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 220860,
+      "durationSeconds": 5.008,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 59,
+      "file": "05_sound_effects/wav65_sfx/sfx-59.wav",
+      "originalFilename": "Sound Effect (59).wav",
+      "bytes": 885042,
+      "sha256": "923c99adfb6dc758680b7541667102a4bfb31f3815430677a5da46df587f45f1",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 221184,
+      "durationSeconds": 5.016,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 60,
+      "file": "05_sound_effects/wav65_sfx/sfx-60.wav",
+      "originalFilename": "Sound Effect (60).wav",
+      "bytes": 954674,
+      "sha256": "fb76f61c5c9bad35b38db1e210c722b3b31e5741b2b7dd6b625bd3eb29b136dc",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 238592,
+      "durationSeconds": 5.41,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 61,
+      "file": "05_sound_effects/wav65_sfx/sfx-61.wav",
+      "originalFilename": "Sound Effect (61).wav",
+      "bytes": 1020298,
+      "sha256": "27ded0f6abdee8d79b20fcdcb9fca75c0f7ff9264f41f24f98f7cb5c4b6e30da",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 254996,
+      "durationSeconds": 5.782,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 62,
+      "file": "05_sound_effects/wav65_sfx/sfx-62.wav",
+      "originalFilename": "Sound Effect (62).wav",
+      "bytes": 1038642,
+      "sha256": "a7320650494c43f1a05eec6ec2324b6d0031e19f53fa1cc07d6346c8b15d675e",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 259584,
+      "durationSeconds": 5.886,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 63,
+      "file": "05_sound_effects/wav65_sfx/sfx-63.wav",
+      "originalFilename": "Sound Effect (63).wav",
+      "bytes": 1102130,
+      "sha256": "86da05dce82afe294840d2c562076394a7ff430fcf50cc684ba066285b220c40",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 275456,
+      "durationSeconds": 6.246,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 64,
+      "file": "05_sound_effects/wav65_sfx/sfx-64.wav",
+      "originalFilename": "Sound Effect (64).wav",
+      "bytes": 1216818,
+      "sha256": "63a5daabea8d75b104d50a3a7277edb6e5052d8382032ec23870ef1a7397a4d4",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 304128,
+      "durationSeconds": 6.896,
+      "mappingStatus": "unverified"
+    },
+    {
+      "index": 65,
+      "file": "05_sound_effects/wav65_sfx/sfx-65.wav",
+      "originalFilename": "Sound Effect (65).wav",
+      "bytes": 1765314,
+      "sha256": "c28e61f317fb90a550bbe0fccb5716e5aa5102644cf7158af2508984a1a48d91",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleWidthBytes": 2,
+      "frames": 441250,
+      "durationSeconds": 10.006,
+      "mappingStatus": "unverified"
+    }
+  ],
+  "mp3": [
+    {
+      "index": 1,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-01.mp3",
+      "bytes": 27598,
+      "sha256": "58f3fd9b01afceb6b29e0201342f8766343e5f5f8a06137c5e4572d35ba49b1d",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.9331
+    },
+    {
+      "index": 2,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-02.mp3",
+      "bytes": 37335,
+      "sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.2465
+    },
+    {
+      "index": 3,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-03.mp3",
+      "bytes": 15334,
+      "sha256": "d96a5ea07a9c3bcc3d3989cf3ed470e50d9727541be7fcf1efe55933d5c66a05",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.489
+    },
+    {
+      "index": 4,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-04.mp3",
+      "bytes": 18307,
+      "sha256": "68469a52d658e88e2128a6d1b9ee7fdd3b978c0b35755e609f0d2518016fb1b4",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.6196
+    },
+    {
+      "index": 5,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-05.mp3",
+      "bytes": 26467,
+      "sha256": "825ae2c3eb86f18e1196c088802eac9994400fac73986144e57d5ccb10290b18",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.1682
+    },
+    {
+      "index": 6,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-06.mp3",
+      "bytes": 26860,
+      "sha256": "b8d1e0724af86cb491292c3edb0a89957dfce9eaf66cd9dfab182657678fecfb",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.142
+    },
+    {
+      "index": 7,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-07.mp3",
+      "bytes": 21434,
+      "sha256": "7da72dc6d8fcf0cb7ee164d693abb2d32a55246d356d4f8f4fa2a93e22238852",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.0376
+    },
+    {
+      "index": 8,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-08.mp3",
+      "bytes": 10821,
+      "sha256": "15038bc2f6e566f0b257e14f84c9ad605367380efc339d0fb8e9579841bc9021",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2539
+    },
+    {
+      "index": 9,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-09.mp3",
+      "bytes": 11733,
+      "sha256": "46b8aa3ceca30426808226745a740069a91d6a9d771b4c425b27ec2b60f90cf5",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3322
+    },
+    {
+      "index": 10,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-10.mp3",
+      "bytes": 12072,
+      "sha256": "e1b9ae42ac8b709160f1df816fa454af52e1b869d17ee7778846494031d32daa",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3322
+    },
+    {
+      "index": 11,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-11.mp3",
+      "bytes": 16275,
+      "sha256": "e52cbf20eb5b8999b39dbc199164d1d4745d1fedfdac183d0d425c9d3c319a04",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.4367
+    },
+    {
+      "index": 12,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-12.mp3",
+      "bytes": 17391,
+      "sha256": "74df60e51572cba2ad09be38e352192169261fe3cc11ed551b4b80595f941c71",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.6718
+    },
+    {
+      "index": 13,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-13.mp3",
+      "bytes": 17419,
+      "sha256": "a745b9921248e0859e41fabfa7ffd5e9b888558a810418f3e0f57abd4f0352b8",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.6457
+    },
+    {
+      "index": 14,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-14.mp3",
+      "bytes": 12934,
+      "sha256": "0672f9e97f25d0114875b24fff820c26584be7e561b312c3015f5793e951c586",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3845
+    },
+    {
+      "index": 15,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-15.mp3",
+      "bytes": 11603,
+      "sha256": "ff83936255ba65ae845a3d19e2c9998a12d0141aec4dcd9e6392817426d09a5a",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3061
+    },
+    {
+      "index": 16,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-16.mp3",
+      "bytes": 11527,
+      "sha256": "f4af9fdc2931ddfa6289d5803cd5368ca677f61ccb9b232fe571570e670600f5",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2539
+    },
+    {
+      "index": 17,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-17.mp3",
+      "bytes": 14605,
+      "sha256": "9f3f44807fb5d4613b7abb3770f7434102f60e1922d9eced4217c7406a6bae0d",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.4106
+    },
+    {
+      "index": 18,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-18.mp3",
+      "bytes": 31596,
+      "sha256": "d39098320d891f5845e0a150b1376d3269be15a4cbee2c8cb41088e74c54d98e",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.9331
+    },
+    {
+      "index": 19,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-19.mp3",
+      "bytes": 43560,
+      "sha256": "d1fb4cd807dc97aa9022fa607f9932d8281d2430f497a1969b09df2bce083cc5",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.8996
+    },
+    {
+      "index": 20,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-20.mp3",
+      "bytes": 24624,
+      "sha256": "199efb16f8603c8142cea48d3012cb07d08ff6e42beabd3f62ef5a5442709944",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.7502
+    },
+    {
+      "index": 21,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-21.mp3",
+      "bytes": 13820,
+      "sha256": "161921b8b5fdbc4b137bc4cdc9e52f3515eb4639892e1259acf491f41045d312",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.4367
+    },
+    {
+      "index": 22,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-22.mp3",
+      "bytes": 26548,
+      "sha256": "26ea534498ddae01af0eabdf849b9db401d532e97ed52746b5b7124260e62283",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.0898
+    },
+    {
+      "index": 23,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-23.mp3",
+      "bytes": 10090,
+      "sha256": "6b44ac01cf45a6552d410fb48a556e65a99e3f740656ac063296d7ccbea48b81",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2016
+    },
+    {
+      "index": 24,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-24.mp3",
+      "bytes": 9882,
+      "sha256": "27d7a73cde92a395f132d742828987b2f1d88521fd1596936b5f584d52b618c1",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2016
+    },
+    {
+      "index": 25,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-25.mp3",
+      "bytes": 10534,
+      "sha256": "7727799008c9f670d4baced6d93c982c32bdf063643cdea694c65e0a98e7a173",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2278
+    },
+    {
+      "index": 26,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-26.mp3",
+      "bytes": 10458,
+      "sha256": "64eee780ba33a763fa588e80929d06400d88aaacc812463f31a134d583c82d43",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2016
+    },
+    {
+      "index": 27,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-27.mp3",
+      "bytes": 13925,
+      "sha256": "323608b3f0fa93c5205aa8124c13aa2cd33847453e70f00666aaa1de3c764494",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.489
+    },
+    {
+      "index": 28,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-28.mp3",
+      "bytes": 18825,
+      "sha256": "76b30916a67133ef658d86151551781f7e42d4fd9fd5a1f7508d156ed82f4a76",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.8286
+    },
+    {
+      "index": 29,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-29.mp3",
+      "bytes": 44471,
+      "sha256": "83e5601d3c13e1c93e44a0c0b01d8c5f8c5773d802116a70b465079d664f92e5",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.9518
+    },
+    {
+      "index": 30,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-30.mp3",
+      "bytes": 10065,
+      "sha256": "23ffe6dc58c0daf8d4162fe08db6f68b111fe75078d4a06e26318fe8b3c0dfaa",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2278
+    },
+    {
+      "index": 31,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-31.mp3",
+      "bytes": 17781,
+      "sha256": "7a89abad5b1f0ab4ecc5ee242c3d571ca94b61230f793ca087f80543b6c944a7",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.7763
+    },
+    {
+      "index": 32,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-32.mp3",
+      "bytes": 14630,
+      "sha256": "0dc8311e273c2441cff7649d63bc028c7a1a5f88274807a96a08c558c052ec89",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.4367
+    },
+    {
+      "index": 33,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-33.mp3",
+      "bytes": 12806,
+      "sha256": "a19a25ffce0a42cc567a6f5a5634219ca231b9fc9e3ef4c14e7fcc1387c4bc81",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3061
+    },
+    {
+      "index": 34,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-34.mp3",
+      "bytes": 13456,
+      "sha256": "81b947b0fcc1146d9847a29c3d6d1e7d931b54fe601450c19e9e3fa6eaf18ced",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.4106
+    },
+    {
+      "index": 35,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-35.mp3",
+      "bytes": 15489,
+      "sha256": "9171b375da5626a9b338c9ffaee5502e7460924c97fb8b42e424f7ee9f6ffe33",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.6718
+    },
+    {
+      "index": 36,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-36.mp3",
+      "bytes": 46069,
+      "sha256": "d199d84ecb7f53ac155241f21002decc58f97251240c50886dd46a568499fe76",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.769
+    },
+    {
+      "index": 37,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-37.mp3",
+      "bytes": 10978,
+      "sha256": "eafd65f7e8d9e1c7711a33941fae86e03257ebfc2903cba569234203b8df0eb4",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2539
+    },
+    {
+      "index": 38,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-38.mp3",
+      "bytes": 12256,
+      "sha256": "ca7cfee66bbcf6f312c3e1a88710705c296ee2ac47a9f8dc5859acee5ffa0547",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3322
+    },
+    {
+      "index": 39,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-39.mp3",
+      "bytes": 13197,
+      "sha256": "b1f0d6819ff64913a8bee537f07f4fb55259a0d81545c3de65ec41a2c506fb2b",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.28
+    },
+    {
+      "index": 40,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-40.mp3",
+      "bytes": 9752,
+      "sha256": "984050953dd87bb80aac2a623fd4cef1490d99d95100b8e673678c9458e7f8e0",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.2016
+    },
+    {
+      "index": 41,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-41.mp3",
+      "bytes": 9179,
+      "sha256": "e94d897ee6239107257373d40622e6c8390c16b92a84dda75305d57f1d87168e",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.1494
+    },
+    {
+      "index": 42,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-42.mp3",
+      "bytes": 18409,
+      "sha256": "1f63fd69b90597bafec87c724b62416acfe4a689c16d97a97a5ed6b7cc91cc12",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.8808
+    },
+    {
+      "index": 43,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-43.mp3",
+      "bytes": 13247,
+      "sha256": "613d1e896fb1d1b21b4e6950c9118399e4265146f46d59ea892a46f1c473c814",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3845
+    },
+    {
+      "index": 44,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-44.mp3",
+      "bytes": 9388,
+      "sha256": "2be849c22f5f7c85137c873c8d77b4f54293de7338a23a59331218df130ad34b",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.1494
+    },
+    {
+      "index": 45,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-45.mp3",
+      "bytes": 22588,
+      "sha256": "2da9780b10d90cc21755fcd00cf384dd18be560620c440a8acd3e328c394b7ab",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.0898
+    },
+    {
+      "index": 46,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-46.mp3",
+      "bytes": 13925,
+      "sha256": "87dc0c18284c9bb0cb5f64db99b844a57ed52af027ed3b472424866d339babf6",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3322
+    },
+    {
+      "index": 47,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-47.mp3",
+      "bytes": 37335,
+      "sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.2465
+    },
+    {
+      "index": 48,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-48.mp3",
+      "bytes": 18048,
+      "sha256": "00ebff71305f018ba77d3ec3881d87c07a6791cfda464fde8eebd347ff0924d8",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.5935
+    },
+    {
+      "index": 49,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-49.mp3",
+      "bytes": 35220,
+      "sha256": "fb9bb29f32b64617e01f0b6a8cd6aa8b199cf3edbef6683f3bb602260b248476",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.1682
+    },
+    {
+      "index": 50,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-50.mp3",
+      "bytes": 27349,
+      "sha256": "35c353c92ee893e0d4ec83f419de01a2571d1ed678f918b9e6bad6374f37673d",
+      "mappingStatus": "unverified",
+      "durationSeconds": 2.4816
+    },
+    {
+      "index": 51,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-51.mp3",
+      "bytes": 9388,
+      "sha256": "b6ce91b021d94ab9586875572700824c57859156fed72550b2858a6472212e29",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.1494
+    },
+    {
+      "index": 52,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-52.mp3",
+      "bytes": 15704,
+      "sha256": "ca83b63f7f5bba70e934f577ea500283507914aa9cf7023aaf91afe9adde8a39",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.3845
+    },
+    {
+      "index": 53,
+      "file": "05_sound_effects/mp3_53_zophar/sfx-53.mp3",
+      "bytes": 19765,
+      "sha256": "cfc8ae3161386c9c72610d0579195fdae4c43b8434fd73bbeed27d13ba142e19",
+      "mappingStatus": "unverified",
+      "durationSeconds": 1.8547
+    }
+  ],
+  "files": [
+    {
+      "path": "01_enemies/enemies_75848.png",
+      "bytes": 181143,
+      "sha256": "e7cb85424e215496369553cfefafa2fc3a9dae19f756cf478e8288be43617373"
+    },
+    {
+      "path": "02_characters_npcs/npc_map_characters_249305.png",
+      "bytes": 57563,
+      "sha256": "a703541e4051772a7dfe9ccd21bb2a9d3f076564d202547b2a144ac1935fd631"
+    },
+    {
+      "path": "02_characters_npcs/player_characters_combat_249496.png",
+      "bytes": 20681,
+      "sha256": "f151d17ecb38cb0814a69e04e5d6e143e12a1d83e688048e0c4989064a661aef"
+    },
+    {
+      "path": "03_vehicles/vehicles_249695.png",
+      "bytes": 114029,
+      "sha256": "e5dec13c2a670388b5e7a79477b7063466e6b178bf3c6889886f56433f3f3a8a"
+    },
+    {
+      "path": "04_attack_effects/attack_animation_all_252912.png",
+      "bytes": 209133,
+      "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/cannon-fire-original.wav",
+      "bytes": 26504,
+      "sha256": "f399432e890da34788238d067f7a740ed108b00d2c96e40a89668b7f504bd5a3"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/cannon-impact-original.wav",
+      "bytes": 107552,
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/encounter.mp3",
+      "bytes": 86815,
+      "sha256": "f0be683182d353f3f07a04ae30829dc11b108693bce3ec3b5c15587bab7810de"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-01.mp3",
+      "bytes": 27598,
+      "sha256": "58f3fd9b01afceb6b29e0201342f8766343e5f5f8a06137c5e4572d35ba49b1d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-02.mp3",
+      "bytes": 37335,
+      "sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-03.mp3",
+      "bytes": 15334,
+      "sha256": "d96a5ea07a9c3bcc3d3989cf3ed470e50d9727541be7fcf1efe55933d5c66a05"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-04.mp3",
+      "bytes": 18307,
+      "sha256": "68469a52d658e88e2128a6d1b9ee7fdd3b978c0b35755e609f0d2518016fb1b4"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-05.mp3",
+      "bytes": 26467,
+      "sha256": "825ae2c3eb86f18e1196c088802eac9994400fac73986144e57d5ccb10290b18"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-06.mp3",
+      "bytes": 26860,
+      "sha256": "b8d1e0724af86cb491292c3edb0a89957dfce9eaf66cd9dfab182657678fecfb"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-07.mp3",
+      "bytes": 21434,
+      "sha256": "7da72dc6d8fcf0cb7ee164d693abb2d32a55246d356d4f8f4fa2a93e22238852"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-08.mp3",
+      "bytes": 10821,
+      "sha256": "15038bc2f6e566f0b257e14f84c9ad605367380efc339d0fb8e9579841bc9021"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-09.mp3",
+      "bytes": 11733,
+      "sha256": "46b8aa3ceca30426808226745a740069a91d6a9d771b4c425b27ec2b60f90cf5"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-10.mp3",
+      "bytes": 12072,
+      "sha256": "e1b9ae42ac8b709160f1df816fa454af52e1b869d17ee7778846494031d32daa"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-11.mp3",
+      "bytes": 16275,
+      "sha256": "e52cbf20eb5b8999b39dbc199164d1d4745d1fedfdac183d0d425c9d3c319a04"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-12.mp3",
+      "bytes": 17391,
+      "sha256": "74df60e51572cba2ad09be38e352192169261fe3cc11ed551b4b80595f941c71"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-13.mp3",
+      "bytes": 17419,
+      "sha256": "a745b9921248e0859e41fabfa7ffd5e9b888558a810418f3e0f57abd4f0352b8"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-14.mp3",
+      "bytes": 12934,
+      "sha256": "0672f9e97f25d0114875b24fff820c26584be7e561b312c3015f5793e951c586"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-15.mp3",
+      "bytes": 11603,
+      "sha256": "ff83936255ba65ae845a3d19e2c9998a12d0141aec4dcd9e6392817426d09a5a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-16.mp3",
+      "bytes": 11527,
+      "sha256": "f4af9fdc2931ddfa6289d5803cd5368ca677f61ccb9b232fe571570e670600f5"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-17.mp3",
+      "bytes": 14605,
+      "sha256": "9f3f44807fb5d4613b7abb3770f7434102f60e1922d9eced4217c7406a6bae0d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-18.mp3",
+      "bytes": 31596,
+      "sha256": "d39098320d891f5845e0a150b1376d3269be15a4cbee2c8cb41088e74c54d98e"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-19.mp3",
+      "bytes": 43560,
+      "sha256": "d1fb4cd807dc97aa9022fa607f9932d8281d2430f497a1969b09df2bce083cc5"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-20.mp3",
+      "bytes": 24624,
+      "sha256": "199efb16f8603c8142cea48d3012cb07d08ff6e42beabd3f62ef5a5442709944"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-21.mp3",
+      "bytes": 13820,
+      "sha256": "161921b8b5fdbc4b137bc4cdc9e52f3515eb4639892e1259acf491f41045d312"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-22.mp3",
+      "bytes": 26548,
+      "sha256": "26ea534498ddae01af0eabdf849b9db401d532e97ed52746b5b7124260e62283"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-23.mp3",
+      "bytes": 10090,
+      "sha256": "6b44ac01cf45a6552d410fb48a556e65a99e3f740656ac063296d7ccbea48b81"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-24.mp3",
+      "bytes": 9882,
+      "sha256": "27d7a73cde92a395f132d742828987b2f1d88521fd1596936b5f584d52b618c1"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-25.mp3",
+      "bytes": 10534,
+      "sha256": "7727799008c9f670d4baced6d93c982c32bdf063643cdea694c65e0a98e7a173"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-26.mp3",
+      "bytes": 10458,
+      "sha256": "64eee780ba33a763fa588e80929d06400d88aaacc812463f31a134d583c82d43"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-27.mp3",
+      "bytes": 13925,
+      "sha256": "323608b3f0fa93c5205aa8124c13aa2cd33847453e70f00666aaa1de3c764494"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-28.mp3",
+      "bytes": 18825,
+      "sha256": "76b30916a67133ef658d86151551781f7e42d4fd9fd5a1f7508d156ed82f4a76"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-29.mp3",
+      "bytes": 44471,
+      "sha256": "83e5601d3c13e1c93e44a0c0b01d8c5f8c5773d802116a70b465079d664f92e5"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-30.mp3",
+      "bytes": 10065,
+      "sha256": "23ffe6dc58c0daf8d4162fe08db6f68b111fe75078d4a06e26318fe8b3c0dfaa"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-31.mp3",
+      "bytes": 17781,
+      "sha256": "7a89abad5b1f0ab4ecc5ee242c3d571ca94b61230f793ca087f80543b6c944a7"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-32.mp3",
+      "bytes": 14630,
+      "sha256": "0dc8311e273c2441cff7649d63bc028c7a1a5f88274807a96a08c558c052ec89"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-33.mp3",
+      "bytes": 12806,
+      "sha256": "a19a25ffce0a42cc567a6f5a5634219ca231b9fc9e3ef4c14e7fcc1387c4bc81"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-34.mp3",
+      "bytes": 13456,
+      "sha256": "81b947b0fcc1146d9847a29c3d6d1e7d931b54fe601450c19e9e3fa6eaf18ced"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-35.mp3",
+      "bytes": 15489,
+      "sha256": "9171b375da5626a9b338c9ffaee5502e7460924c97fb8b42e424f7ee9f6ffe33"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-36.mp3",
+      "bytes": 46069,
+      "sha256": "d199d84ecb7f53ac155241f21002decc58f97251240c50886dd46a568499fe76"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-37.mp3",
+      "bytes": 10978,
+      "sha256": "eafd65f7e8d9e1c7711a33941fae86e03257ebfc2903cba569234203b8df0eb4"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-38.mp3",
+      "bytes": 12256,
+      "sha256": "ca7cfee66bbcf6f312c3e1a88710705c296ee2ac47a9f8dc5859acee5ffa0547"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-39.mp3",
+      "bytes": 13197,
+      "sha256": "b1f0d6819ff64913a8bee537f07f4fb55259a0d81545c3de65ec41a2c506fb2b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-40.mp3",
+      "bytes": 9752,
+      "sha256": "984050953dd87bb80aac2a623fd4cef1490d99d95100b8e673678c9458e7f8e0"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-41.mp3",
+      "bytes": 9179,
+      "sha256": "e94d897ee6239107257373d40622e6c8390c16b92a84dda75305d57f1d87168e"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-42.mp3",
+      "bytes": 18409,
+      "sha256": "1f63fd69b90597bafec87c724b62416acfe4a689c16d97a97a5ed6b7cc91cc12"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-43.mp3",
+      "bytes": 13247,
+      "sha256": "613d1e896fb1d1b21b4e6950c9118399e4265146f46d59ea892a46f1c473c814"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-44.mp3",
+      "bytes": 9388,
+      "sha256": "2be849c22f5f7c85137c873c8d77b4f54293de7338a23a59331218df130ad34b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-45.mp3",
+      "bytes": 22588,
+      "sha256": "2da9780b10d90cc21755fcd00cf384dd18be560620c440a8acd3e328c394b7ab"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-46.mp3",
+      "bytes": 13925,
+      "sha256": "87dc0c18284c9bb0cb5f64db99b844a57ed52af027ed3b472424866d339babf6"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-47.mp3",
+      "bytes": 37335,
+      "sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-48.mp3",
+      "bytes": 18048,
+      "sha256": "00ebff71305f018ba77d3ec3881d87c07a6791cfda464fde8eebd347ff0924d8"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-49.mp3",
+      "bytes": 35220,
+      "sha256": "fb9bb29f32b64617e01f0b6a8cd6aa8b199cf3edbef6683f3bb602260b248476"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-50.mp3",
+      "bytes": 27349,
+      "sha256": "35c353c92ee893e0d4ec83f419de01a2571d1ed678f918b9e6bad6374f37673d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-51.mp3",
+      "bytes": 9388,
+      "sha256": "b6ce91b021d94ab9586875572700824c57859156fed72550b2858a6472212e29"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-52.mp3",
+      "bytes": 15704,
+      "sha256": "ca83b63f7f5bba70e934f577ea500283507914aa9cf7023aaf91afe9adde8a39"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio/sfx-53.mp3",
+      "bytes": 19765,
+      "sha256": "cfc8ae3161386c9c72610d0579195fdae4c43b8434fd73bbeed27d13ba142e19"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/audio-index.csv",
+      "bytes": 6421,
+      "sha256": "bfcff937ac94e49065647993f4f70b97750e38416a7dcbed4a0227d8b282ef1a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/downloads/download-manifest.json",
+      "bytes": 882,
+      "sha256": "fd788cf42c570fc62aadc6671a2c035b5f0f091f0997ceffcf11177b29d05dc2"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/downloads/metal-max-attack-animation.png",
+      "bytes": 209133,
+      "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/cannon-hit-01-preview.gif",
+      "bytes": 14834,
+      "sha256": "8ae9d88757263ea46b689f6ed02a461fbb69047b25c84921fe5a743ef898d602"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/cannon-hit-27-preview.gif",
+      "bytes": 46472,
+      "sha256": "94362cd9579360bf59921dc43f83f051f95278f1596df97e4a22499f7425a9c6"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/effects-review.png",
+      "bytes": 17253,
+      "sha256": "8238f22da57b9f0cb736ab81ae466634b66a99319a91d7d1e5d59231afb67e17"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/fc-effects-atlas.png",
+      "bytes": 8111,
+      "sha256": "409a1750bd41d09ec3ae96577440e52014ce90f476ea42805b4ef841ec5e227d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-00.png",
+      "bytes": 195,
+      "sha256": "81c19a76b814158588990f0674289c51f186d6070a46965569fc88d46e7f4e98"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-01.png",
+      "bytes": 280,
+      "sha256": "4b03d01fd009dc7dcf8ffe564c1eebf256f59a7e6021ff7e6ccc3ba6a4430375"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-02.png",
+      "bytes": 821,
+      "sha256": "209bb61095393023ba4edf065920f060f5dcf8a9027a3cbaa00862e03066d37a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-03.png",
+      "bytes": 384,
+      "sha256": "6bccc47df2e9886112328f8e43e6c36466f21904e2a44d76c7c0f38d8f54cb2e"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-04.png",
+      "bytes": 386,
+      "sha256": "3c4e07665c5501e3838e1eb12caf027725e75c3d35cbde0a12cb2b2a6fadce93"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-05.png",
+      "bytes": 512,
+      "sha256": "f36d92d642f3ef9703f74fff7da52318fe40dfc9372fbeff4633108d7b12cbad"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-06.png",
+      "bytes": 551,
+      "sha256": "233a3b257bee26a225f866eb29279836e418106f39ff64f4737b31042c99973b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-07.png",
+      "bytes": 347,
+      "sha256": "a61bb158e13ec011c9dedb85dc1bfa7fd869327fc7352336c1fce8fd1d7bfdc6"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-08.png",
+      "bytes": 266,
+      "sha256": "11e26695e171b02ead30c5b21add04dbcfabd2b876099be5cb447159644eadcc"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-09.png",
+      "bytes": 377,
+      "sha256": "58f3d258960ceb39e2ef46895af4b895f2d003c50c3c20a16f9ea84e2521e72b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-10.png",
+      "bytes": 233,
+      "sha256": "bbbd05817fd4ddb8b7db464cab64e3e1205ded4a8b4123b44cd4d9b8ffca7482"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-01-11.png",
+      "bytes": 116,
+      "sha256": "e93cf7cf69e59a49eaaa011e5f0ec7b6e385408ba1b4025b9231832d7c87ec46"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-00.png",
+      "bytes": 195,
+      "sha256": "81c19a76b814158588990f0674289c51f186d6070a46965569fc88d46e7f4e98"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-01.png",
+      "bytes": 280,
+      "sha256": "4b03d01fd009dc7dcf8ffe564c1eebf256f59a7e6021ff7e6ccc3ba6a4430375"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-02.png",
+      "bytes": 1065,
+      "sha256": "e51eec5a6e0afa27af858472c6a74c799d46f0ce1a4d768ffc3c8e4a75f3f48f"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-03.png",
+      "bytes": 1091,
+      "sha256": "584d4bc10ec6f7403b67b3b48e807a8a8bf53395bcbf41d21b780dc4c3b7d314"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-04.png",
+      "bytes": 1065,
+      "sha256": "e51eec5a6e0afa27af858472c6a74c799d46f0ce1a4d768ffc3c8e4a75f3f48f"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-05.png",
+      "bytes": 1091,
+      "sha256": "584d4bc10ec6f7403b67b3b48e807a8a8bf53395bcbf41d21b780dc4c3b7d314"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-06.png",
+      "bytes": 1065,
+      "sha256": "e51eec5a6e0afa27af858472c6a74c799d46f0ce1a4d768ffc3c8e4a75f3f48f"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-07.png",
+      "bytes": 1091,
+      "sha256": "584d4bc10ec6f7403b67b3b48e807a8a8bf53395bcbf41d21b780dc4c3b7d314"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-08.png",
+      "bytes": 1065,
+      "sha256": "e51eec5a6e0afa27af858472c6a74c799d46f0ce1a4d768ffc3c8e4a75f3f48f"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-09.png",
+      "bytes": 1091,
+      "sha256": "584d4bc10ec6f7403b67b3b48e807a8a8bf53395bcbf41d21b780dc4c3b7d314"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-10.png",
+      "bytes": 1065,
+      "sha256": "e51eec5a6e0afa27af858472c6a74c799d46f0ce1a4d768ffc3c8e4a75f3f48f"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-11.png",
+      "bytes": 1091,
+      "sha256": "584d4bc10ec6f7403b67b3b48e807a8a8bf53395bcbf41d21b780dc4c3b7d314"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-12.png",
+      "bytes": 384,
+      "sha256": "6bccc47df2e9886112328f8e43e6c36466f21904e2a44d76c7c0f38d8f54cb2e"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-13.png",
+      "bytes": 386,
+      "sha256": "3c4e07665c5501e3838e1eb12caf027725e75c3d35cbde0a12cb2b2a6fadce93"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-14.png",
+      "bytes": 512,
+      "sha256": "f36d92d642f3ef9703f74fff7da52318fe40dfc9372fbeff4633108d7b12cbad"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-15.png",
+      "bytes": 551,
+      "sha256": "233a3b257bee26a225f866eb29279836e418106f39ff64f4737b31042c99973b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-16.png",
+      "bytes": 347,
+      "sha256": "a61bb158e13ec011c9dedb85dc1bfa7fd869327fc7352336c1fce8fd1d7bfdc6"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-17.png",
+      "bytes": 266,
+      "sha256": "11e26695e171b02ead30c5b21add04dbcfabd2b876099be5cb447159644eadcc"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-18.png",
+      "bytes": 377,
+      "sha256": "58f3d258960ceb39e2ef46895af4b895f2d003c50c3c20a16f9ea84e2521e72b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-19.png",
+      "bytes": 233,
+      "sha256": "bbbd05817fd4ddb8b7db464cab64e3e1205ded4a8b4123b44cd4d9b8ffca7482"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/effects/frames/cannon-hit-27-20.png",
+      "bytes": 116,
+      "sha256": "e93cf7cf69e59a49eaaa011e5f0ec7b6e385408ba1b4025b9231832d7c87ec46"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/impacts/preview.html",
+      "bytes": 7840,
+      "sha256": "7d515daf0057728abd2a7b62d304b3cd645e8ae3fbbfecdcee03707a31825f5b"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/impacts/runtime.generated.js",
+      "bytes": 10804,
+      "sha256": "684f9db6aed197217988b2b820a0b0d68852dd6eafe64e31f864275f1188f72a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/manifest.json",
+      "bytes": 56609,
+      "sha256": "004fe8e9260aab104a52f83337578122c75880a3178ef5a6224b104d41ab95b3"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/preview.html",
+      "bytes": 53561,
+      "sha256": "db234ff837db4ebd189f3c6cbc731e0f7703fe4feb455886213a1607c757d74c"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/README.md",
+      "bytes": 14553,
+      "sha256": "b254f6882eb9447d6961ccfb1aebca1906e1c7a9cb6d4b1a5226a7b6b9c21281"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/downloaded-sheet-preview.png",
+      "bytes": 133409,
+      "sha256": "03a1305199ff419fb87946ec5d68769ec4bdc770f6b6e4d8de85bb149332c47a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frame-12849.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frame-12856.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frame-12870.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12849.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12850.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12851.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12852.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12853.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12854.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12855.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12856.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12857.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12858.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12859.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12860.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12861.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12862.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12863.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12864.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12865.png",
+      "bytes": 2876,
+      "sha256": "689283b1b33a44b209626a494d77ff4b87bb633bf51087715b0e9ec73920c3ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12866.png",
+      "bytes": 2490,
+      "sha256": "faab3716102417c72be309829fa369de2df4c31e946a422a047093e021473774"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12867.png",
+      "bytes": 2490,
+      "sha256": "faab3716102417c72be309829fa369de2df4c31e946a422a047093e021473774"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12868.png",
+      "bytes": 2490,
+      "sha256": "faab3716102417c72be309829fa369de2df4c31e946a422a047093e021473774"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12869.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12870.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12871.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12872.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12873.png",
+      "bytes": 2587,
+      "sha256": "4dab85e38cd2b8bc1a19c25f07e1407856bc031fe4991275ec93e9adea26c00d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12874.png",
+      "bytes": 2587,
+      "sha256": "4dab85e38cd2b8bc1a19c25f07e1407856bc031fe4991275ec93e9adea26c00d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12875.png",
+      "bytes": 2587,
+      "sha256": "4dab85e38cd2b8bc1a19c25f07e1407856bc031fe4991275ec93e9adea26c00d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12876.png",
+      "bytes": 2661,
+      "sha256": "ec7839bf572289f9265eb7367329ab2aab81241a7e15bd8c14c06321994ba54a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12877.png",
+      "bytes": 2525,
+      "sha256": "4320ef9efcc41916c8a460973b807d5f1c606e131f81806b80726a8754d19fdd"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12878.png",
+      "bytes": 2405,
+      "sha256": "838afed94e445fce367d7e71f0a2acc2152ad5ec7641ef42fa891c648e0da680"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12879.png",
+      "bytes": 2462,
+      "sha256": "8ddd9a8749af2138f89b71408f73ec49d23be990426446ca97d9befa2c527cbe"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames/12880.png",
+      "bytes": 2386,
+      "sha256": "34e2441b43ab32943f88a0620dce5a3f46957e4f000ad397a2fc4e5c280d87ce"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12852.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12853.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12854.png",
+      "bytes": 2304,
+      "sha256": "6748174f15ace7b17ca14a4af73ba5bb48b3b01be093318c3d994d40122ef2bf"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12855.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12856.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12857.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12858.png",
+      "bytes": 2394,
+      "sha256": "00857279823419df568a62460e5697cf3b075488a29a75b811371b7bc87a1492"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12859.png",
+      "bytes": 3256,
+      "sha256": "6cd99060872019db24ba41e85b476fbf21705677da14267143b9b20c9da5ffe0"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12860.png",
+      "bytes": 3207,
+      "sha256": "314504ec87015af67556a2b049625d706d90eca4e44d10cb850ac623b5818011"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12861.png",
+      "bytes": 3256,
+      "sha256": "6cd99060872019db24ba41e85b476fbf21705677da14267143b9b20c9da5ffe0"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12862.png",
+      "bytes": 3207,
+      "sha256": "314504ec87015af67556a2b049625d706d90eca4e44d10cb850ac623b5818011"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12863.png",
+      "bytes": 3256,
+      "sha256": "6cd99060872019db24ba41e85b476fbf21705677da14267143b9b20c9da5ffe0"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12864.png",
+      "bytes": 3207,
+      "sha256": "314504ec87015af67556a2b049625d706d90eca4e44d10cb850ac623b5818011"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12865.png",
+      "bytes": 3256,
+      "sha256": "6cd99060872019db24ba41e85b476fbf21705677da14267143b9b20c9da5ffe0"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12866.png",
+      "bytes": 3207,
+      "sha256": "314504ec87015af67556a2b049625d706d90eca4e44d10cb850ac623b5818011"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12867.png",
+      "bytes": 3256,
+      "sha256": "6cd99060872019db24ba41e85b476fbf21705677da14267143b9b20c9da5ffe0"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12868.png",
+      "bytes": 3207,
+      "sha256": "314504ec87015af67556a2b049625d706d90eca4e44d10cb850ac623b5818011"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12869.png",
+      "bytes": 2490,
+      "sha256": "faab3716102417c72be309829fa369de2df4c31e946a422a047093e021473774"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12870.png",
+      "bytes": 2490,
+      "sha256": "faab3716102417c72be309829fa369de2df4c31e946a422a047093e021473774"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12871.png",
+      "bytes": 2490,
+      "sha256": "faab3716102417c72be309829fa369de2df4c31e946a422a047093e021473774"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12872.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12873.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12874.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12875.png",
+      "bytes": 2499,
+      "sha256": "bf9581b603b5a32259f94c0158ce12c5b31d241fc9ecc60f2d32b7ec8533dada"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12876.png",
+      "bytes": 2587,
+      "sha256": "4dab85e38cd2b8bc1a19c25f07e1407856bc031fe4991275ec93e9adea26c00d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12877.png",
+      "bytes": 2587,
+      "sha256": "4dab85e38cd2b8bc1a19c25f07e1407856bc031fe4991275ec93e9adea26c00d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12878.png",
+      "bytes": 2587,
+      "sha256": "4dab85e38cd2b8bc1a19c25f07e1407856bc031fe4991275ec93e9adea26c00d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12879.png",
+      "bytes": 2661,
+      "sha256": "ec7839bf572289f9265eb7367329ab2aab81241a7e15bd8c14c06321994ba54a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12880.png",
+      "bytes": 2525,
+      "sha256": "4320ef9efcc41916c8a460973b807d5f1c606e131f81806b80726a8754d19fdd"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12881.png",
+      "bytes": 2405,
+      "sha256": "838afed94e445fce367d7e71f0a2acc2152ad5ec7641ef42fa891c648e0da680"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12882.png",
+      "bytes": 2462,
+      "sha256": "8ddd9a8749af2138f89b71408f73ec49d23be990426446ca97d9befa2c527cbe"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/engine-frames-27/12883.png",
+      "bytes": 2386,
+      "sha256": "34e2441b43ab32943f88a0620dce5a3f46957e4f000ad397a2fc4e5c280d87ce"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/references/pixel-comparison.json",
+      "bytes": 343,
+      "sha256": "a0bced7aa48734575798aca36d6f300284b7204e6d67d319e1a8e562aafd5918"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/cannon-audio-extraction.json",
+      "bytes": 1166,
+      "sha256": "aae31c80ee092fc62338272f0504349714432abb5f34f0ea11adf04fec7cf376"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/cannon-hit-27-engine-trace.json",
+      "bytes": 95796,
+      "sha256": "58f4182064c7a48d5ca1c2a3a68a69187922a994a243430a177c4b79ef26ce25"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/cannon-hit-engine-trace.json",
+      "bytes": 71232,
+      "sha256": "60ee09482307f757e3ae47ac4c4e0df8e35daad83ecdd58a77886fe239459a56"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/combat-pixels.json",
+      "bytes": 38517,
+      "sha256": "ca79e660b0ee37621843014ea35e9b7a50d9772c549cb2a800f3d0a22dfd4f16"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/effect-catalog.json",
+      "bytes": 968,
+      "sha256": "f3ae42d3f15a251a636698ef4e7572a3401629c79094dda663e35ec2f370ada1"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/ground-burst.json",
+      "bytes": 2152,
+      "sha256": "933381d00c675fae0cc16f2e4c737ec0c1e3a9d0c60216e697690bfd9c244873"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/JSNES-LICENSE.txt",
+      "bytes": 10758,
+      "sha256": "530136cec696ac1fcdeb792a77472cb273f9f814ad0ed795dccdc95db7423e0a"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/metal-max-with-sfx.nsf",
+      "bytes": 36992,
+      "sha256": "67a5f87f20cb8362d8c8ecd966bd7da7fbb9e8b6285b38ac870855d5687f11fb"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/MetalMaxRe-LICENSE.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/MetalMaxRemake-LICENSE.txt",
+      "bytes": 552,
+      "sha256": "d9d8057daf9ee585f5dbd3319190f4f346e534c39f102ddb709efd1a9561f9ac"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/project-audio.json",
+      "bytes": 4356,
+      "sha256": "21b4c28c8a32318aa207968277ee58af0d0fed00ed8fc781f662be88165f217d"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/source/vehicle-shot-cuts.json",
+      "bytes": 1320,
+      "sha256": "844d7373e060063815ccc61c1edcd665621a5c192281c41569132efc61b3ded1"
+    },
+    {
+      "path": "04_attack_effects/verified_main_cannon_fc_combat_v3/verification.json",
+      "bytes": 1999,
+      "sha256": "af1ab47a16a8ce8f155d00e8491631d8f727cf668a95ee7802bcb50ec764d9f8"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-01.mp3",
+      "bytes": 27598,
+      "sha256": "58f3fd9b01afceb6b29e0201342f8766343e5f5f8a06137c5e4572d35ba49b1d"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-02.mp3",
+      "bytes": 37335,
+      "sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-03.mp3",
+      "bytes": 15334,
+      "sha256": "d96a5ea07a9c3bcc3d3989cf3ed470e50d9727541be7fcf1efe55933d5c66a05"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-04.mp3",
+      "bytes": 18307,
+      "sha256": "68469a52d658e88e2128a6d1b9ee7fdd3b978c0b35755e609f0d2518016fb1b4"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-05.mp3",
+      "bytes": 26467,
+      "sha256": "825ae2c3eb86f18e1196c088802eac9994400fac73986144e57d5ccb10290b18"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-06.mp3",
+      "bytes": 26860,
+      "sha256": "b8d1e0724af86cb491292c3edb0a89957dfce9eaf66cd9dfab182657678fecfb"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-07.mp3",
+      "bytes": 21434,
+      "sha256": "7da72dc6d8fcf0cb7ee164d693abb2d32a55246d356d4f8f4fa2a93e22238852"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-08.mp3",
+      "bytes": 10821,
+      "sha256": "15038bc2f6e566f0b257e14f84c9ad605367380efc339d0fb8e9579841bc9021"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-09.mp3",
+      "bytes": 11733,
+      "sha256": "46b8aa3ceca30426808226745a740069a91d6a9d771b4c425b27ec2b60f90cf5"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-10.mp3",
+      "bytes": 12072,
+      "sha256": "e1b9ae42ac8b709160f1df816fa454af52e1b869d17ee7778846494031d32daa"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-11.mp3",
+      "bytes": 16275,
+      "sha256": "e52cbf20eb5b8999b39dbc199164d1d4745d1fedfdac183d0d425c9d3c319a04"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-12.mp3",
+      "bytes": 17391,
+      "sha256": "74df60e51572cba2ad09be38e352192169261fe3cc11ed551b4b80595f941c71"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-13.mp3",
+      "bytes": 17419,
+      "sha256": "a745b9921248e0859e41fabfa7ffd5e9b888558a810418f3e0f57abd4f0352b8"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-14.mp3",
+      "bytes": 12934,
+      "sha256": "0672f9e97f25d0114875b24fff820c26584be7e561b312c3015f5793e951c586"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-15.mp3",
+      "bytes": 11603,
+      "sha256": "ff83936255ba65ae845a3d19e2c9998a12d0141aec4dcd9e6392817426d09a5a"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-16.mp3",
+      "bytes": 11527,
+      "sha256": "f4af9fdc2931ddfa6289d5803cd5368ca677f61ccb9b232fe571570e670600f5"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-17.mp3",
+      "bytes": 14605,
+      "sha256": "9f3f44807fb5d4613b7abb3770f7434102f60e1922d9eced4217c7406a6bae0d"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-18.mp3",
+      "bytes": 31596,
+      "sha256": "d39098320d891f5845e0a150b1376d3269be15a4cbee2c8cb41088e74c54d98e"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-19.mp3",
+      "bytes": 43560,
+      "sha256": "d1fb4cd807dc97aa9022fa607f9932d8281d2430f497a1969b09df2bce083cc5"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-20.mp3",
+      "bytes": 24624,
+      "sha256": "199efb16f8603c8142cea48d3012cb07d08ff6e42beabd3f62ef5a5442709944"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-21.mp3",
+      "bytes": 13820,
+      "sha256": "161921b8b5fdbc4b137bc4cdc9e52f3515eb4639892e1259acf491f41045d312"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-22.mp3",
+      "bytes": 26548,
+      "sha256": "26ea534498ddae01af0eabdf849b9db401d532e97ed52746b5b7124260e62283"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-23.mp3",
+      "bytes": 10090,
+      "sha256": "6b44ac01cf45a6552d410fb48a556e65a99e3f740656ac063296d7ccbea48b81"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-24.mp3",
+      "bytes": 9882,
+      "sha256": "27d7a73cde92a395f132d742828987b2f1d88521fd1596936b5f584d52b618c1"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-25.mp3",
+      "bytes": 10534,
+      "sha256": "7727799008c9f670d4baced6d93c982c32bdf063643cdea694c65e0a98e7a173"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-26.mp3",
+      "bytes": 10458,
+      "sha256": "64eee780ba33a763fa588e80929d06400d88aaacc812463f31a134d583c82d43"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-27.mp3",
+      "bytes": 13925,
+      "sha256": "323608b3f0fa93c5205aa8124c13aa2cd33847453e70f00666aaa1de3c764494"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-28.mp3",
+      "bytes": 18825,
+      "sha256": "76b30916a67133ef658d86151551781f7e42d4fd9fd5a1f7508d156ed82f4a76"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-29.mp3",
+      "bytes": 44471,
+      "sha256": "83e5601d3c13e1c93e44a0c0b01d8c5f8c5773d802116a70b465079d664f92e5"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-30.mp3",
+      "bytes": 10065,
+      "sha256": "23ffe6dc58c0daf8d4162fe08db6f68b111fe75078d4a06e26318fe8b3c0dfaa"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-31.mp3",
+      "bytes": 17781,
+      "sha256": "7a89abad5b1f0ab4ecc5ee242c3d571ca94b61230f793ca087f80543b6c944a7"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-32.mp3",
+      "bytes": 14630,
+      "sha256": "0dc8311e273c2441cff7649d63bc028c7a1a5f88274807a96a08c558c052ec89"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-33.mp3",
+      "bytes": 12806,
+      "sha256": "a19a25ffce0a42cc567a6f5a5634219ca231b9fc9e3ef4c14e7fcc1387c4bc81"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-34.mp3",
+      "bytes": 13456,
+      "sha256": "81b947b0fcc1146d9847a29c3d6d1e7d931b54fe601450c19e9e3fa6eaf18ced"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-35.mp3",
+      "bytes": 15489,
+      "sha256": "9171b375da5626a9b338c9ffaee5502e7460924c97fb8b42e424f7ee9f6ffe33"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-36.mp3",
+      "bytes": 46069,
+      "sha256": "d199d84ecb7f53ac155241f21002decc58f97251240c50886dd46a568499fe76"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-37.mp3",
+      "bytes": 10978,
+      "sha256": "eafd65f7e8d9e1c7711a33941fae86e03257ebfc2903cba569234203b8df0eb4"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-38.mp3",
+      "bytes": 12256,
+      "sha256": "ca7cfee66bbcf6f312c3e1a88710705c296ee2ac47a9f8dc5859acee5ffa0547"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-39.mp3",
+      "bytes": 13197,
+      "sha256": "b1f0d6819ff64913a8bee537f07f4fb55259a0d81545c3de65ec41a2c506fb2b"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-40.mp3",
+      "bytes": 9752,
+      "sha256": "984050953dd87bb80aac2a623fd4cef1490d99d95100b8e673678c9458e7f8e0"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-41.mp3",
+      "bytes": 9179,
+      "sha256": "e94d897ee6239107257373d40622e6c8390c16b92a84dda75305d57f1d87168e"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-42.mp3",
+      "bytes": 18409,
+      "sha256": "1f63fd69b90597bafec87c724b62416acfe4a689c16d97a97a5ed6b7cc91cc12"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-43.mp3",
+      "bytes": 13247,
+      "sha256": "613d1e896fb1d1b21b4e6950c9118399e4265146f46d59ea892a46f1c473c814"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-44.mp3",
+      "bytes": 9388,
+      "sha256": "2be849c22f5f7c85137c873c8d77b4f54293de7338a23a59331218df130ad34b"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-45.mp3",
+      "bytes": 22588,
+      "sha256": "2da9780b10d90cc21755fcd00cf384dd18be560620c440a8acd3e328c394b7ab"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-46.mp3",
+      "bytes": 13925,
+      "sha256": "87dc0c18284c9bb0cb5f64db99b844a57ed52af027ed3b472424866d339babf6"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-47.mp3",
+      "bytes": 37335,
+      "sha256": "18f2e55ec27c8f997034903a4124995ea79389db95fe51ce3f12e01cdf0abd47"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-48.mp3",
+      "bytes": 18048,
+      "sha256": "00ebff71305f018ba77d3ec3881d87c07a6791cfda464fde8eebd347ff0924d8"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-49.mp3",
+      "bytes": 35220,
+      "sha256": "fb9bb29f32b64617e01f0b6a8cd6aa8b199cf3edbef6683f3bb602260b248476"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-50.mp3",
+      "bytes": 27349,
+      "sha256": "35c353c92ee893e0d4ec83f419de01a2571d1ed678f918b9e6bad6374f37673d"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-51.mp3",
+      "bytes": 9388,
+      "sha256": "b6ce91b021d94ab9586875572700824c57859156fed72550b2858a6472212e29"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-52.mp3",
+      "bytes": 15704,
+      "sha256": "ca83b63f7f5bba70e934f577ea500283507914aa9cf7023aaf91afe9adde8a39"
+    },
+    {
+      "path": "05_sound_effects/mp3_53_zophar/sfx-53.mp3",
+      "bytes": 19765,
+      "sha256": "cfc8ae3161386c9c72610d0579195fdae4c43b8434fd73bbeed27d13ba142e19"
+    },
+    {
+      "path": "05_sound_effects/verified_cannon/cannon-fire-original.wav",
+      "bytes": 26504,
+      "sha256": "f399432e890da34788238d067f7a740ed108b00d2c96e40a89668b7f504bd5a3"
+    },
+    {
+      "path": "05_sound_effects/verified_cannon/cannon-impact-original.wav",
+      "bytes": 107552,
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d"
+    },
+    {
+      "path": "05_sound_effects/wav65_original.zip",
+      "bytes": 9092726,
+      "sha256": "0cc61ce48cd9196b847e7f3038cee383f612dd2416596529f0992b57d49f08a9"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-01.wav",
+      "bytes": 192818,
+      "sha256": "a1893460aa1bc14d6b9f94be67e72ff6e4247efd3c08ef8736a3d07f5cf37697"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-02.wav",
+      "bytes": 192818,
+      "sha256": "d46a7efa11bc2dc39f701f7860fcd2787f3806b925efa70c920d8097ea8ed9d0"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-03.wav",
+      "bytes": 192818,
+      "sha256": "ebb54a1f687777b6def4af433e77d112dc9ed72339c5feec0ec44e292fa6361b"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-04.wav",
+      "bytes": 203058,
+      "sha256": "465de7a87ea8b3300fdbb9600a3e0b93d4eef3d02f373427c8272ba0816394b4"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-05.wav",
+      "bytes": 203058,
+      "sha256": "099baca450627e4e2c5ff2015a2affdb4eb97e93170c652755562171ea83bc8f"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-06.wav",
+      "bytes": 203058,
+      "sha256": "0eb542b7442c3317f880d9bf6b20eaa7c18c1dc4bd5707c7f90a82d264eec239"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-07.wav",
+      "bytes": 203058,
+      "sha256": "f841151eeb27a9bcf2f62c9fa4dc4028f25e850b421944b95e8ebae82851909c"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-08.wav",
+      "bytes": 207154,
+      "sha256": "d5fcf99777e47844bbd76da427717c36438de350da10e4fb6406cbb507d4571e"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-09.wav",
+      "bytes": 207154,
+      "sha256": "410a965a7719eca6ed45c68ffc73eb4220bbab3d44e84d25e59ec550911a7904"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-10.wav",
+      "bytes": 209202,
+      "sha256": "2ce2820713d30ad61db76d24b1d9d2aa3ee0fd7bacfb5e2403ef0ee92199ff27"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-11.wav",
+      "bytes": 211250,
+      "sha256": "5d3712c18fc8658663fd859600214a293f03b41361f9d5babe0a49c803681984"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-12.wav",
+      "bytes": 211250,
+      "sha256": "56c91ce184ebba83d9e89369e2855e17263dfebc3ec0dda1688a7fa1ba92f109"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-13.wav",
+      "bytes": 213298,
+      "sha256": "c24fb6cc2be21692f4446bc55e1fc3f9fd5bf1a2c828168a37d71b6f937c9d52"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-14.wav",
+      "bytes": 217394,
+      "sha256": "5a976e778a297cade3b00cc9e3514aa6de897b48f014ecf42aa926f58414a968"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-15.wav",
+      "bytes": 217394,
+      "sha256": "6b936253f6c4cdd42039e92c298b9023f5e67569d387098c417d9c1bb467162c"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-16.wav",
+      "bytes": 223538,
+      "sha256": "1e793b1fe96ccd9f77c9e8c0b8d06bd5f65077cb7cb1162e4bf8bf3a8a16c76a"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-17.wav",
+      "bytes": 223538,
+      "sha256": "1899a8978d0376824683ff50148c9e0b4538ca1ad3d50c273bf8afb3cee734d7"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-18.wav",
+      "bytes": 225586,
+      "sha256": "02c9038b6d43b27f602ea284e381be8bf847ab859e7cf2de80f2f09fb84d8289"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-19.wav",
+      "bytes": 225586,
+      "sha256": "e3698bb8a12c8ded9c701273bbd8798e4f547c8e98e8560a0688806cfff5cd9c"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-20.wav",
+      "bytes": 231730,
+      "sha256": "43f2c7c12647b915c46de4b4b7ac7a2425e42305637011d9a180b40c81717ce0"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-21.wav",
+      "bytes": 231730,
+      "sha256": "2559dfe73d2ebd67b672246c0776546d7bd5c9e04791a86f6e6a01fe1f0f743e"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-22.wav",
+      "bytes": 233778,
+      "sha256": "862b2335f306d69678562647cf2a75111e8d871a0c3ee9ba744789505726c87a"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-23.wav",
+      "bytes": 237874,
+      "sha256": "d24a2022ff644846bdbad1fe19690a59d074c9d9dc77349220a43d87dc68e3bd"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-24.wav",
+      "bytes": 239922,
+      "sha256": "68a909429e382f4c6e275e34238d8283ef952373141c386b814b5565822fbb51"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-25.wav",
+      "bytes": 241970,
+      "sha256": "75011907b38641094102f02ba89c9a0eed07cba28a8204656e98d34416cf715f"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-26.wav",
+      "bytes": 241970,
+      "sha256": "0c7c2f1d34050672f9354112b821fd0bc1ec021be8a447ef3333d6e7cb5b7aaf"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-27.wav",
+      "bytes": 241970,
+      "sha256": "4f687ca58a56b8d04a4cf86de8128031eccc7cff8e29ef794085a42fdb7d32b4"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-28.wav",
+      "bytes": 250162,
+      "sha256": "26b6ae5f56fd04726423a584b25b3d6a8bbba5761bba2c0111ec1616509044dc"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-29.wav",
+      "bytes": 252210,
+      "sha256": "c9f78e787e45b0970ddf1fb269af046534d2b332a4a6aa387f958e0c6e2803ae"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-30.wav",
+      "bytes": 270642,
+      "sha256": "863f1863ba50b905be968f1e232688114cdd7246f8b1cdcbdd89404b4ef6f945"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-31.wav",
+      "bytes": 272690,
+      "sha256": "b973ff4d99787e3b014ae2c388b5d7bb66ee73e90c02d67e0e05012d7db82368"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-32.wav",
+      "bytes": 278834,
+      "sha256": "8543cec2fe84695f1bf0bf971c20238f6aa1f61bf5ef7f87caf3df4e00c31a6f"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-33.wav",
+      "bytes": 282930,
+      "sha256": "ffa7415805f4fbe297a3a532800c1c0dadfe38c50cb89c58613c0d61bccbb44c"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-34.wav",
+      "bytes": 284978,
+      "sha256": "c45ad281e244424f4380d4e591f54ac1ff4cbb998f4e3b0aec1f0c9324d3eb30"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-35.wav",
+      "bytes": 299314,
+      "sha256": "874ab6dd4a152a40bd15f6e7ff4b5d24e2fb50176beaacda78b69347fc60fc78"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-36.wav",
+      "bytes": 301362,
+      "sha256": "9506978f105e90e6835ce1fe716c85ed84eec230ade89e238936bc7ef1278489"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-37.wav",
+      "bytes": 311602,
+      "sha256": "4cbbf16b8799ecd95fc71405aa4fc9fabb719aaf35fdc379daeff102e5cfc91e"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-38.wav",
+      "bytes": 315698,
+      "sha256": "f91fa7b40709b4caaeb34ed068c14d6c92bc6e20d1de5f4d941650339869238c"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-39.wav",
+      "bytes": 319794,
+      "sha256": "5c43e71262553f6fcbd46f7b3440ab1906cd167353183d3fe572db72862fd6b0"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-40.wav",
+      "bytes": 327986,
+      "sha256": "554081fe43773c4cf5273d796d99e0e7843339d0917c21ad320776f5528b4fa5"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-41.wav",
+      "bytes": 330034,
+      "sha256": "ce9ea1a0a90278a1bf8ea9a694284b0fc9dd82f26c82f8089d311ac60d981eb9"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-42.wav",
+      "bytes": 348466,
+      "sha256": "5d467103e92b21a9c7caef45e082aa218d29d7369173b19525092d47768e431d"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-43.wav",
+      "bytes": 356658,
+      "sha256": "9a52a52e93b5f7fd2ed835d3e68048a2925ce4f097ef99fc0c93e693b4ce5989"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-44.wav",
+      "bytes": 358706,
+      "sha256": "522fdf2000cc4880937fe646cac8d5b30bbfc1a5b2e9fa12fdcbb78131141956"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-45.wav",
+      "bytes": 366898,
+      "sha256": "1da688b5f3762c749ca5a8030568aa06d368707f0e463d3098a53c8f4110da18"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-46.wav",
+      "bytes": 370994,
+      "sha256": "0fa940c3194a5159f4b256d849a0072a653c8191686eed72d885c415bf015a68"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-47.wav",
+      "bytes": 373042,
+      "sha256": "4f4bb74a248bb0575cf03cbc5b89b04aec006f6f95e9e1b1756fd616711266bf"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-48.wav",
+      "bytes": 387378,
+      "sha256": "bc1cc3ef682117ef956d82098610d7ea47424b21211b443aaf67a17b9fa30506"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-49.wav",
+      "bytes": 428338,
+      "sha256": "a3fec060c493999eaa90d3705c471c394e368c8976de1a4d559094f973156852"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-50.wav",
+      "bytes": 477490,
+      "sha256": "d72b464e23f32f97f88f661ff9c9780540b0f119b91c2ea4aeecbfc58a1a24e0"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-51.wav",
+      "bytes": 502066,
+      "sha256": "e493b7a90de527758161e027f04145ff05fd4b949109dd376c3ae48c60b941bc"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-52.wav",
+      "bytes": 508210,
+      "sha256": "380ee7e19f04a27213a039ccb7207680fd8d0c54ae8e12396980b31572ef23ac"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-53.wav",
+      "bytes": 569650,
+      "sha256": "89000eb5dae66edfe198097957d508c9d83e5b7d7c2d79ffeda75c76372f4655"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-54.wav",
+      "bytes": 598322,
+      "sha256": "2f16b557f815de70c93e65d80e4b487e7047c633e415ea3c531d00a682e615a2"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-55.wav",
+      "bytes": 651570,
+      "sha256": "d534ba4e0a3aa0e9d74268885788ea700f27de309f8c87011034b2e437b22796"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-56.wav",
+      "bytes": 882970,
+      "sha256": "b5740902a554c9c397e2fdb1322ba985b0ef48c9cfea3f25e5f32dcd0d0958d3"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-57.wav",
+      "bytes": 883170,
+      "sha256": "30361da97c2b6ca865512ce406a7dfb995cebf3fe5b0a9a42745b2efe79b43a7"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-58.wav",
+      "bytes": 883754,
+      "sha256": "942b0f0833ed234af5fc2835da550601f02566a124387f3d84cd707235fe51a0"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-59.wav",
+      "bytes": 885042,
+      "sha256": "923c99adfb6dc758680b7541667102a4bfb31f3815430677a5da46df587f45f1"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-60.wav",
+      "bytes": 954674,
+      "sha256": "fb76f61c5c9bad35b38db1e210c722b3b31e5741b2b7dd6b625bd3eb29b136dc"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-61.wav",
+      "bytes": 1020298,
+      "sha256": "27ded0f6abdee8d79b20fcdcb9fca75c0f7ff9264f41f24f98f7cb5c4b6e30da"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-62.wav",
+      "bytes": 1038642,
+      "sha256": "a7320650494c43f1a05eec6ec2324b6d0031e19f53fa1cc07d6346c8b15d675e"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-63.wav",
+      "bytes": 1102130,
+      "sha256": "86da05dce82afe294840d2c562076394a7ff430fcf50cc684ba066285b220c40"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-64.wav",
+      "bytes": 1216818,
+      "sha256": "63a5daabea8d75b104d50a3a7277edb6e5052d8382032ec23870ef1a7397a4d4"
+    },
+    {
+      "path": "05_sound_effects/wav65_sfx/sfx-65.wav",
+      "bytes": 1765314,
+      "sha256": "c28e61f317fb90a550bbe0fccb5716e5aa5102644cf7158af2508984a1a48d91"
+    },
+    {
+      "path": "06_music_nsf/metal-max-with-sfx.nsf",
+      "bytes": 36992,
+      "sha256": "67a5f87f20cb8362d8c8ecd966bd7da7fbb9e8b6285b38ac870855d5687f11fb"
+    },
+    {
+      "path": "07_other_sheets/active_tiles_616926.png",
+      "bytes": 7152,
+      "sha256": "b14c935ef8a2ece1774fdfdf468f71b7169eb0f7f6a8c6ee4cc64a7271f01f58"
+    },
+    {
+      "path": "07_other_sheets/caterpillars_616925.png",
+      "bytes": 11440,
+      "sha256": "a93b0882bb96f3f595155ef501a470f64f1741f3b5eabc36a66dec9598fedd7f"
+    },
+    {
+      "path": "07_other_sheets/escalator_616924.png",
+      "bytes": 1329,
+      "sha256": "61878da367c548a7f147079bd4dc646a4cc535b99f164df2a02466a17ac036b5"
+    },
+    {
+      "path": "07_other_sheets/quicksand_616958.png",
+      "bytes": 884,
+      "sha256": "7d632631bc5fd2b949f5511b736c22a6ab5fec601b2e12e30536884836655b20"
+    },
+    {
+      "path": "07_other_sheets/space_tunnels_247981.png",
+      "bytes": 3043,
+      "sha256": "7c55cecd2eec40cfcd0643132f72d83104ba1cc807975ac2424f9e6681a88e91"
+    },
+    {
+      "path": "07_other_sheets/tileset_616922.png",
+      "bytes": 158409,
+      "sha256": "288ceeb9d2c5ad0b30b58005b9c7e51f5958d3a14ae530b4920bcb82311405e2"
+    },
+    {
+      "path": "07_other_sheets/wanted_posters_75778.png",
+      "bytes": 32725,
+      "sha256": "5276ab17a6641bbc88cb6bbb0d2c34bb7be203b9ebc8dc4f8773744cb5003ec3"
+    },
+    {
+      "path": "sources/sounds-resource.json",
+      "bytes": 562,
+      "sha256": "f97f8bf44ceb2759b4e38ce391eb5a916d43c2a84807f44d662375537f31b7f0"
+    },
+    {
+      "path": "sources/spriters-resource.json",
+      "bytes": 16305,
+      "sha256": "9237aa5f7a8a4558f969e8159533efa93ac7e473c6e018fe2e494de68bd54b9a"
+    },
+    {
+      "path": "sources/wav65-index.json",
+      "bytes": 28074,
+      "sha256": "c27953d6e57b4164a3d2644f8c9bf197e487500bb4ab441e3b442906ddb7cd19"
+    }
+  ]
+}

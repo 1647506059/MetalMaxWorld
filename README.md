@@ -12,7 +12,7 @@
 
 **Creator 预览更新**　[工坊车辆辨识](docs/previews/chapter01-hunter/README.md#工坊车辆辨识)已加入[本机试玩](http://127.0.0.1:7457/?mmw=local)。归途保留绿色，巡路车为铜色，工坊备车为蓝色。多车停放时，靠近可登车的车辆会显示车名。[锈河战车店](docs/previews/chapter01-hunter/README.md#锈河战车店分柜与答疑)左柜补给维修，右柜找阿桐换炮，选「打听消息」能查看本镇车辆的弹仓和余重。战斗中可在「辅助 → 乘降」[和队友换驾](docs/previews/chapter01-hunter/README.md#战斗换驾)，先看双方主炮攻击，再决定是否各用一回合。同回合的[补甲与除酸](docs/previews/chapter01-hunter/README.md#换驾当回合的战斗补给)会留在选中的车上。锚湾和白垒的人物装备店新增[防潮手套与急救背带](docs/previews/chapter01-hunter/README.md#南线两件人物装备)。鸣瀑完成两趟救援后，可以向邹钩领[双程救援索](docs/previews/chapter01-hunter/README.md#鸣瀑双程救援索)，沿野外车道拖回故障车。塔集停掉假信标后找程笛装[短波校准盒](docs/previews/chapter01-hunter/README.md#塔集短波校准盒)，锁车前会提示车名和防御方法。以上改动尚未收入下方的 Windows 版。
 
-**车队版 · Windows x64**　[完整压缩包](exports/MetalMaxWorld-Convoy-Windows-x64-20261229.zip) · [文件校验和版本说明](docs/previews/chapter01-hunter/README.md#车队版-windows-x64)
+**车队版 · Windows x64**　[发行目录](exports/MetalMaxWorld-Convoy-Windows-x64-20261229/) · [完整压缩包](exports/MetalMaxWorld-Convoy-Windows-x64-20261229.zip) · [文件校验和版本说明](docs/previews/chapter01-hunter/README.md#车队版-windows-x64) · [历史版本](exports/)
 
 完整解压车队版 ZIP 后运行 `MetalMaxWorld.exe`，保留同目录的 DLL 和 Resources。以下十项更新已收入车队版，也可在 [Creator 本机预览](http://127.0.0.1:7457/?mmw=local)中试玩。
 

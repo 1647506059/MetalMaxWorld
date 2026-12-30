@@ -1,0 +1,8 @@
+# Preserve the bytes used by distribution and asset manifests across platforms.
+/exports/MetalMaxWorld-*Windows*/** -text
+/exports/MetalMaxWorld-*.sha256 -text
+/exports/fc-combat-sfx/** -text
+/art/fc_full_resources/** -text
+/client/preview-template/** -text
+/client/native/engine/** -text
+/client/assets/**/frames/native/*.meta -text

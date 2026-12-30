@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC 重装机兵 · 原版资源合集</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1118;--panel:#131b26;--panel2:#182333;--line:#2a3a4f;--ink:#e9f0f8;--muted:#91a5bb;--accent:#f3b54a;--accent2:#63d3ff;--good:#69d39a;--warn:#f4b860}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -100px,#1c2e44 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.hero{max-width:1480px;margin:0 auto;padding:46px 28px 24px}
+.eyebrow{font:600 12px/1.2 Consolas,monospace;letter-spacing:.26em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.12;margin:.28em 0 .1em;letter-spacing:.02em}h1 span{color:var(--muted);font-weight:350}
+.lead{max-width:980px;color:#c6d3e2;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.stat{min-width:126px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#172231,#111923)}
+.stat b{display:block;color:var(--accent);font:700 26px/1.15 Consolas,monospace}.stat span{color:var(--muted);font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+nav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#121b26;color:#c9d9e8;font-size:13px}
+.callout{border:1px solid #4e4228;border-left:4px solid var(--accent);background:#1b1a14;border-radius:9px;padding:10px 14px;color:#e8dcc0;max-width:1200px}
+main{max-width:1480px;margin:0 auto;padding:8px 28px 60px}
+section{padding-top:34px;border-top:1px solid #1e2c3c;margin-top:34px}
+h2{font-size:24px;margin:0 0 4px}h2 small{font-size:12px;color:var(--muted);font-weight:400;margin-left:10px}
+.sub{color:var(--muted);margin:.25em 0 18px;max-width:1100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:18px;align-items:start}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.card-head{padding:14px 16px 8px}.card-head h3{margin:4px 0 4px;font-size:18px}.card-head p{margin:0;color:var(--muted);font-size:13px}
+.folder{font:600 11px/1 Consolas,monospace;color:var(--accent);letter-spacing:.04em}
+.sheet-frame{height:min(62vh,620px);overflow:auto;background-color:#0a0e14;background-image:linear-gradient(45deg,#151e2a 25%,transparent 25%),linear-gradient(-45deg,#151e2a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#151e2a 75%),linear-gradient(-45deg,transparent 75%,#151e2a 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;border-top:1px solid #172334;border-bottom:1px solid #172334}
+.sheet-frame img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 16px 12px;font-size:12px;color:var(--muted);align-items:center}
+.meta a{margin-left:auto;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border:1px solid #31506a;background:#13273a;border-radius:6px;color:var(--accent2);font:600 11px/1.6 Consolas,monospace}
+.verified{border-color:#2e5b47;background:linear-gradient(160deg,#15281f,#111b18)}
+.verified h3{color:#a6e8c2}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.gifbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gifbox img{display:block;max-width:100%;height:auto;image-rendering:pixelated;background:#080c12;border-radius:8px;margin:0 auto}
+.gifbox p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.verified-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.btn{display:inline-block;padding:7px 13px;border-radius:8px;background:#223549;border:1px solid #38536d;color:#dcecfb;font-size:13px}
+.note{color:var(--muted);font-size:13px;max-width:1100px}
+.warn{border-left:3px solid var(--warn);padding:8px 13px;background:#1e1a12;border-radius:6px;color:#ead8b8}
+details{border:1px solid var(--line);border-radius:12px;background:#111a25;padding:0 14px;margin-top:15px}
+details>summary{cursor:pointer;padding:11px 2px;font-weight:600;color:#d7e4f1}
+.audio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:8px;padding:4px 0 14px}
+.audio-item{display:grid;grid-template-columns:34px 1fr 52px;align-items:center;gap:6px;min-width:0;padding:5px 6px;border:1px solid #203044;border-radius:8px;background:#0f1721}
+.audio-item .num{font:600 12px/1 Consolas,monospace;color:var(--accent);text-align:center}
+.audio-item audio{width:100%;height:34px;min-width:0}
+.audio-item .dur{font:11px/1 Consolas,monospace;color:var(--muted);text-align:right;padding-right:3px}
+.wav-title{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px}
+.pill{font:600 11px/1 Consolas,monospace;border-radius:5px;padding:2px 6px;background:#233247;color:#a9c0d7}
+.good{color:var(--good)}.bad{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;border-bottom:1px solid #223347;padding:7px 9px;vertical-align:top}th{color:var(--muted);font-weight:600}
+code{font:12px Consolas,monospace;background:#172334;border-radius:4px;padding:1px 5px}
+footer{max-width:1480px;margin:0 auto;padding:22px 28px 50px;color:var(--muted);font-size:12px;border-top:1px solid #1c2b3d}
+@media(max-width:560px){.hero,main,footer{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">METAL MAX · FAMICOM / NES · 1991 · OFFLINE ARCHIVE</div>
+  <h1>FC 重装机兵 <span>原版资源合集</span></h1>
+  <p class="lead">把公开素材站能下载到的原版图集和音效收齐，并与项目里已经过逐帧核对的主炮命中动画放在同一个文件夹。原始下载文件保持原样；编号、来源和 SHA-256 全部记录在 <a href="manifest.json">manifest.json</a>。本页离线即可预览和试听。</p>
+  <div class="stats">
+    <div class="stat"><b>12</b><span>张原版图集 · 全量</span></div>
+    <div class="stat"><b>65</b><span>个 WAV 原包音效</span></div>
+    <div class="stat"><b>53</b><span>个 Zophar 编号 MP3</span></div>
+    <div class="stat"><b>33</b><span>帧已核对主炮命中</span></div>
+    <div class="stat"><b>2</b><span>个已核对主炮原声</span></div>
+    <div class="stat"><b>96</b><span>个 NSF 入口</span></div>
+  </div>
+  <nav aria-label="页面目录">
+    <a href="#sheets">① 怪物 / NPC / 战车 / 攻击</a><a href="#cannon">② 主炮爆炸动画</a><a href="#wav65">③ 65 个 WAV</a><a href="#mp3">④ 53 个 MP3</a><a href="#other">⑤ 场景及其它图集</a><a href="#notes">⑥ 来源与边界</a>
+  </nav>
+  <div class="callout">直接看效果：<a href="#cannon">主炮爆炸动画和原声</a> 已可直接使用；副炮与 SE 的完整素材收在原始攻击图集与音效包中，但来源站没有给出逐武器命名，本包没有猜测或伪造对应关系。详见 <a href="#notes">来源与边界</a>。</div>
+</header>
+<main>
+<section id="sheets">
+  <h2>怪物 · NPC · 主角 · 战车 · 攻击图集 <small>原始 PNG，未改动字节</small></h2>
+  <p class="sub">直接来自 The Spriters Resource 的 Metal Max (JPN) 页面。图集带有原上传者的标注、背景或辅助色块，是来源原图而不是直接可用的引擎图集；要拆帧需按具体分组再处理。</p>
+  <div class="grid">
+<article class="card" id="sheet-75848">
+  <div class="card-head"><span class="folder">01_enemies/</span><h3>怪物 · Enemies</h3><p>怪物 / 敌方单位图集；含有机体、机械、坦克、Boss 等。</p></div>
+  <div class="sheet-frame"><img src="01_enemies/enemies_75848.png" alt="Enemies — 怪物 · Enemies" width="464" height="2192" loading="lazy"></div>
+  <div class="meta"><span>464 × 2192</span><span>181,143 字节</span><span>上传者 sveoxhy</span><a href="01_enemies/enemies_75848.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-249305">
+  <div class="card-head"><span class="folder">02_characters_npcs/</span><h3>NPC 与地图角色 · Map Characters</h3><p>地图角色、NPC 行走图及相关图块；不是单独的 NPC 名单。</p></div>
+  <div class="sheet-frame"><img src="02_characters_npcs/npc_map_characters_249305.png" alt="Map Characters — NPC 与地图角色 · Map Characters" width="288" height="1216" loading="lazy"></div>
+  <div class="meta"><span>288 × 1216</span><span>57,563 字节</span><span>上传者 sveoxhy</span><a href="02_characters_npcs/npc_map_characters_249305.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-249496">
+  <div class="card-head"><span class="folder">02_characters_npcs/</span><h3>主角队人类战斗 · Character</h3><p>主角队人类战斗动画（MM1 Human Combat），含射击、投掷、挥砍等姿势。</p></div>
+  <div class="sheet-frame"><img src="02_characters_npcs/player_characters_combat_249496.png" alt="Character — 主角队人类战斗 · Character" width="496" height="416" loading="lazy"></div>
+  <div class="meta"><span>496 × 416</span><span>20,681 字节</span><span>上传者 sveoxhy</span><a href="02_characters_npcs/player_characters_combat_249496.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-249695">
+  <div class="card-head"><span class="folder">03_vehicles/</span><h3>战车 · Vehicles</h3><p>战车战斗图与颜色变体，含 NES 黑底显示版本。</p></div>
+  <div class="sheet-frame"><img src="03_vehicles/vehicles_249695.png" alt="Vehicles — 战车 · Vehicles" width="544" height="1360" loading="lazy"></div>
+  <div class="meta"><span>544 × 1360</span><span>114,029 字节</span><span>上传者 sveoxhy</span><a href="03_vehicles/vehicles_249695.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-252912">
+  <div class="card-head"><span class="folder">04_attack_effects/</span><h3>攻击动画全集 · Attack Animation</h3><p>完整原始攻击图集（含作者标注）；各种攻击、弹道、爆炸、元素效果的总表，未逐组拆帧。</p></div>
+  <div class="sheet-frame"><img src="04_attack_effects/attack_animation_all_252912.png" alt="Attack Animation — 攻击动画全集 · Attack Animation" width="1600" height="2432" loading="lazy"></div>
+  <div class="meta"><span>1600 × 2432</span><span>209,133 字节</span><span>上传者 sveoxhy</span><a href="04_attack_effects/attack_animation_all_252912.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+  </div>
+</section>
+
+<section id="cannon">
+  <h2>主炮爆炸动画与原声 <small>项目已核对 · 原生引擎重放</small></h2>
+  <p class="sub">两组主炮命中爆炸共 33 个透明 PNG 帧（含最后一帧清空帧），逐帧像素与时长经过原生执行器重放核对。固定 96 × 96 画布，锚点 (48, 48)，按清单里的 <code>durationMs</code> 播放一次。原样收录在 <code>04_attack_effects/verified_main_cannon_fc_combat_v3/</code>，内含完整交互对照页、时间轴、引擎帧对照和 53 个编号 MP3。</p>
+  <div class="split">
+    <div class="gifbox verified"><img src="04_attack_effects/verified_main_cannon_fc_combat_v3/effects/cannon-hit-01-preview.gif" alt="主炮普通爆炸 cannon-hit-01 预览" width="384" height="384"><p><b>普通爆炸 · cannon-hit-01</b><br>12 个透明 PNG 帧，约 549 ms；4 倍最近邻 GIF 预览。</p></div>
+    <div class="gifbox verified"><img src="04_attack_effects/verified_main_cannon_fc_combat_v3/effects/cannon-hit-27-preview.gif" alt="主炮大型爆炸 cannon-hit-27 预览" width="384" height="384"><p><b>大型爆炸 · cannon-hit-27</b><br>21 个透明 PNG 帧，约 549 ms；4 倍最近邻 GIF 预览。</p></div>
+    <div class="gifbox verified"><h3 style="margin:2px 0 8px;font-size:16px">主炮原声（已核对）</h3>
+      <p style="margin:0 0 3px;color:#d7e4f1">发射 · <code>cannon-fire-original.wav</code> · NSF 24 / driver 27</p>
+      <audio controls preload="none" src="05_sound_effects/verified_cannon/cannon-fire-original.wav" style="width:100%"></audio>
+      <p style="margin:10px 0 3px;color:#d7e4f1">命中爆炸 · <code>cannon-impact-original.wav</code> · NSF 25 / driver 28</p>
+      <audio controls preload="none" src="05_sound_effects/verified_cannon/cannon-impact-original.wav" style="width:100%"></audio>
+      <p>由原版 NSF 音源经 JSNES 2.1.0 解码（22,050 Hz 单声道）。发射段只取了 300 ms 飞行窗口；命中保留完整原声和静音尾。</p>
+    </div>
+  </div>
+  <div class="verified-actions">
+    <a class="btn" href="04_attack_effects/verified_main_cannon_fc_combat_v3/preview.html" target="_blank" rel="noopener">打开主炮交互对照页 ↗</a>
+    <a class="btn" href="04_attack_effects/attack_animation_all_252912.png" target="_blank" rel="noopener">打开完整 Attack Animation 原图 ↗</a>
+    <a class="btn" href="04_attack_effects/verified_main_cannon_fc_combat_v3/manifest.json" target="_blank">查看主炮帧时间轴 / 清单 ↗</a>
+  </div>
+  <p class="warn note">只有上述两组主炮命中动画经过逐帧核对。攻击图集原图还包含大量其它效果分组；没有逐个证实它们与副炮、SE 或某个武器编号的对应关系，因此这里不把未经核对的整张图称作“可直接播放的全武器动画”。</p>
+</section>
+
+<section id="wav65">
+  <h2>65 个 WAV 音效原包 <small>The Sounds Resource · J-Sinn · 新下载补齐</small></h2>
+  <p class="sub">来源 ZIP 原样保存在 <a href="05_sound_effects/wav65_original.zip">05_sound_effects/wav65_original.zip</a>（9,092,726 字节，65 个 WAV，ZIP 校验通过）。解包文件改名为 <code>sfx-01.wav</code> … <code>sfx-65.wav</code>，字节不变；原名 <code>Sound Effect (N).wav</code> 记在 <a href="sources/wav65-index.json">sources/wav65-index.json</a>。44.1 kHz / 16-bit / 双声道；总时长约 152.5 秒（含尾部静音）。<br><span class="warn">编号只是来源站归档顺序（大致按时长递增），不是已确认的游戏内部音效 ID；原站未给每个文件标注“主炮 / 副炮 / SE”。</span></p>
+  <div class="audio-grid">
+<div class="audio-item" title="Sound Effect (1).wav"><span class="num">01</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-01.wav"></audio><span class="dur">1.09s</span></div>
+<div class="audio-item" title="Sound Effect (2).wav"><span class="num">02</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-02.wav"></audio><span class="dur">1.09s</span></div>
+<div class="audio-item" title="Sound Effect (3).wav"><span class="num">03</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-03.wav"></audio><span class="dur">1.09s</span></div>
+<div class="audio-item" title="Sound Effect (4).wav"><span class="num">04</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-04.wav"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="Sound Effect (5).wav"><span class="num">05</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-05.wav"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="Sound Effect (6).wav"><span class="num">06</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-06.wav"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="Sound Effect (7).wav"><span class="num">07</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-07.wav"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="Sound Effect (8).wav"><span class="num">08</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-08.wav"></audio><span class="dur">1.17s</span></div>
+<div class="audio-item" title="Sound Effect (9).wav"><span class="num">09</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-09.wav"></audio><span class="dur">1.17s</span></div>
+<div class="audio-item" title="Sound Effect (10).wav"><span class="num">10</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-10.wav"></audio><span class="dur">1.18s</span></div>
+<div class="audio-item" title="Sound Effect (11).wav"><span class="num">11</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-11.wav"></audio><span class="dur">1.20s</span></div>
+<div class="audio-item" title="Sound Effect (12).wav"><span class="num">12</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-12.wav"></audio><span class="dur">1.20s</span></div>
+<div class="audio-item" title="Sound Effect (13).wav"><span class="num">13</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-13.wav"></audio><span class="dur">1.21s</span></div>
+<div class="audio-item" title="Sound Effect (14).wav"><span class="num">14</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-14.wav"></audio><span class="dur">1.23s</span></div>
+<div class="audio-item" title="Sound Effect (15).wav"><span class="num">15</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-15.wav"></audio><span class="dur">1.23s</span></div>
+<div class="audio-item" title="Sound Effect (16).wav"><span class="num">16</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-16.wav"></audio><span class="dur">1.26s</span></div>
+<div class="audio-item" title="Sound Effect (17).wav"><span class="num">17</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-17.wav"></audio><span class="dur">1.26s</span></div>
+<div class="audio-item" title="Sound Effect (18).wav"><span class="num">18</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-18.wav"></audio><span class="dur">1.28s</span></div>
+<div class="audio-item" title="Sound Effect (19).wav"><span class="num">19</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-19.wav"></audio><span class="dur">1.28s</span></div>
+<div class="audio-item" title="Sound Effect (20).wav"><span class="num">20</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-20.wav"></audio><span class="dur">1.31s</span></div>
+<div class="audio-item" title="Sound Effect (21).wav"><span class="num">21</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-21.wav"></audio><span class="dur">1.31s</span></div>
+<div class="audio-item" title="Sound Effect (22).wav"><span class="num">22</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-22.wav"></audio><span class="dur">1.32s</span></div>
+<div class="audio-item" title="Sound Effect (23).wav"><span class="num">23</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-23.wav"></audio><span class="dur">1.35s</span></div>
+<div class="audio-item" title="Sound Effect (24).wav"><span class="num">24</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-24.wav"></audio><span class="dur">1.36s</span></div>
+<div class="audio-item" title="Sound Effect (25).wav"><span class="num">25</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-25.wav"></audio><span class="dur">1.37s</span></div>
+<div class="audio-item" title="Sound Effect (26).wav"><span class="num">26</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-26.wav"></audio><span class="dur">1.37s</span></div>
+<div class="audio-item" title="Sound Effect (27).wav"><span class="num">27</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-27.wav"></audio><span class="dur">1.37s</span></div>
+<div class="audio-item" title="Sound Effect (28).wav"><span class="num">28</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-28.wav"></audio><span class="dur">1.42s</span></div>
+<div class="audio-item" title="Sound Effect (29).wav"><span class="num">29</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-29.wav"></audio><span class="dur">1.43s</span></div>
+<div class="audio-item" title="Sound Effect (30).wav"><span class="num">30</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-30.wav"></audio><span class="dur">1.53s</span></div>
+<div class="audio-item" title="Sound Effect (31).wav"><span class="num">31</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-31.wav"></audio><span class="dur">1.54s</span></div>
+<div class="audio-item" title="Sound Effect (32).wav"><span class="num">32</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-32.wav"></audio><span class="dur">1.58s</span></div>
+<div class="audio-item" title="Sound Effect (33).wav"><span class="num">33</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-33.wav"></audio><span class="dur">1.60s</span></div>
+<div class="audio-item" title="Sound Effect (34).wav"><span class="num">34</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-34.wav"></audio><span class="dur">1.61s</span></div>
+<div class="audio-item" title="Sound Effect (35).wav"><span class="num">35</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-35.wav"></audio><span class="dur">1.70s</span></div>
+<div class="audio-item" title="Sound Effect (36).wav"><span class="num">36</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-36.wav"></audio><span class="dur">1.71s</span></div>
+<div class="audio-item" title="Sound Effect (37).wav"><span class="num">37</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-37.wav"></audio><span class="dur">1.76s</span></div>
+<div class="audio-item" title="Sound Effect (38).wav"><span class="num">38</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-38.wav"></audio><span class="dur">1.79s</span></div>
+<div class="audio-item" title="Sound Effect (39).wav"><span class="num">39</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-39.wav"></audio><span class="dur">1.81s</span></div>
+<div class="audio-item" title="Sound Effect (40).wav"><span class="num">40</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-40.wav"></audio><span class="dur">1.86s</span></div>
+<div class="audio-item" title="Sound Effect (41).wav"><span class="num">41</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-41.wav"></audio><span class="dur">1.87s</span></div>
+<div class="audio-item" title="Sound Effect (42).wav"><span class="num">42</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-42.wav"></audio><span class="dur">1.97s</span></div>
+<div class="audio-item" title="Sound Effect (43).wav"><span class="num">43</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-43.wav"></audio><span class="dur">2.02s</span></div>
+<div class="audio-item" title="Sound Effect (44).wav"><span class="num">44</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-44.wav"></audio><span class="dur">2.03s</span></div>
+<div class="audio-item" title="Sound Effect (45).wav"><span class="num">45</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-45.wav"></audio><span class="dur">2.08s</span></div>
+<div class="audio-item" title="Sound Effect (46).wav"><span class="num">46</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-46.wav"></audio><span class="dur">2.10s</span></div>
+<div class="audio-item" title="Sound Effect (47).wav"><span class="num">47</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-47.wav"></audio><span class="dur">2.11s</span></div>
+<div class="audio-item" title="Sound Effect (48).wav"><span class="num">48</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-48.wav"></audio><span class="dur">2.19s</span></div>
+<div class="audio-item" title="Sound Effect (49).wav"><span class="num">49</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-49.wav"></audio><span class="dur">2.43s</span></div>
+<div class="audio-item" title="Sound Effect (50).wav"><span class="num">50</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-50.wav"></audio><span class="dur">2.71s</span></div>
+<div class="audio-item" title="Sound Effect (51).wav"><span class="num">51</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-51.wav"></audio><span class="dur">2.84s</span></div>
+<div class="audio-item" title="Sound Effect (52).wav"><span class="num">52</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-52.wav"></audio><span class="dur">2.88s</span></div>
+<div class="audio-item" title="Sound Effect (53).wav"><span class="num">53</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-53.wav"></audio><span class="dur">3.23s</span></div>
+<div class="audio-item" title="Sound Effect (54).wav"><span class="num">54</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-54.wav"></audio><span class="dur">3.39s</span></div>
+<div class="audio-item" title="Sound Effect (55).wav"><span class="num">55</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-55.wav"></audio><span class="dur">3.69s</span></div>
+<div class="audio-item" title="Sound Effect (56).wav"><span class="num">56</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-56.wav"></audio><span class="dur">5.00s</span></div>
+<div class="audio-item" title="Sound Effect (57).wav"><span class="num">57</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-57.wav"></audio><span class="dur">5.00s</span></div>
+<div class="audio-item" title="Sound Effect (58).wav"><span class="num">58</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-58.wav"></audio><span class="dur">5.01s</span></div>
+<div class="audio-item" title="Sound Effect (59).wav"><span class="num">59</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-59.wav"></audio><span class="dur">5.02s</span></div>
+<div class="audio-item" title="Sound Effect (60).wav"><span class="num">60</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-60.wav"></audio><span class="dur">5.41s</span></div>
+<div class="audio-item" title="Sound Effect (61).wav"><span class="num">61</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-61.wav"></audio><span class="dur">5.78s</span></div>
+<div class="audio-item" title="Sound Effect (62).wav"><span class="num">62</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-62.wav"></audio><span class="dur">5.89s</span></div>
+<div class="audio-item" title="Sound Effect (63).wav"><span class="num">63</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-63.wav"></audio><span class="dur">6.25s</span></div>
+<div class="audio-item" title="Sound Effect (64).wav"><span class="num">64</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-64.wav"></audio><span class="dur">6.90s</span></div>
+<div class="audio-item" title="Sound Effect (65).wav"><span class="num">65</span><audio controls preload="none" src="05_sound_effects/wav65_sfx/sfx-65.wav"></audio><span class="dur">10.01s</span></div>
+  </div>
+</section>
+
+<section id="mp3">
+  <h2>53 个编号 MP3 <small>Zophar’s Domain · 项目前序已下载</small></h2>
+  <p class="sub">这是另一套独立的编号音频（SFX 1–53，总时长约 87.4 秒），不是 65 个 WAV 的逐项对应替换。完整原包与说明都在 <code>04_attack_effects/verified_main_cannon_fc_combat_v3/</code> 中；此处为按类别整理的副本（同一 SHA-256）。来源用途没有逐个核实。<br><a class="btn" href="05_sound_effects/mp3_53_zophar/sfx-01.mp3" target="_blank">从 sfx-01.mp3 起播放</a></p>
+  <details><summary>展开 / 收起 53 个 MP3 试听（每个约 1.1–3.0 秒）</summary><div class="audio-grid">
+<div class="audio-item" title="SFX 1.mp3"><span class="num">01</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-01.mp3"></audio><span class="dur">1.93s</span></div>
+<div class="audio-item" title="SFX 2.mp3"><span class="num">02</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-02.mp3"></audio><span class="dur">2.25s</span></div>
+<div class="audio-item" title="SFX 3.mp3"><span class="num">03</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-03.mp3"></audio><span class="dur">1.49s</span></div>
+<div class="audio-item" title="SFX 4.mp3"><span class="num">04</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-04.mp3"></audio><span class="dur">1.62s</span></div>
+<div class="audio-item" title="SFX 5.mp3"><span class="num">05</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-05.mp3"></audio><span class="dur">2.17s</span></div>
+<div class="audio-item" title="SFX 6.mp3"><span class="num">06</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-06.mp3"></audio><span class="dur">2.14s</span></div>
+<div class="audio-item" title="SFX 7.mp3"><span class="num">07</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-07.mp3"></audio><span class="dur">2.04s</span></div>
+<div class="audio-item" title="SFX 8.mp3"><span class="num">08</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-08.mp3"></audio><span class="dur">1.25s</span></div>
+<div class="audio-item" title="SFX 9.mp3"><span class="num">09</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-09.mp3"></audio><span class="dur">1.33s</span></div>
+<div class="audio-item" title="SFX 10.mp3"><span class="num">10</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-10.mp3"></audio><span class="dur">1.33s</span></div>
+<div class="audio-item" title="SFX 11.mp3"><span class="num">11</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-11.mp3"></audio><span class="dur">1.44s</span></div>
+<div class="audio-item" title="SFX 12.mp3"><span class="num">12</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-12.mp3"></audio><span class="dur">1.67s</span></div>
+<div class="audio-item" title="SFX 13.mp3"><span class="num">13</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-13.mp3"></audio><span class="dur">1.65s</span></div>
+<div class="audio-item" title="SFX 14.mp3"><span class="num">14</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-14.mp3"></audio><span class="dur">1.38s</span></div>
+<div class="audio-item" title="SFX 15.mp3"><span class="num">15</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-15.mp3"></audio><span class="dur">1.31s</span></div>
+<div class="audio-item" title="SFX 16.mp3"><span class="num">16</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-16.mp3"></audio><span class="dur">1.25s</span></div>
+<div class="audio-item" title="SFX 17.mp3"><span class="num">17</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-17.mp3"></audio><span class="dur">1.41s</span></div>
+<div class="audio-item" title="SFX 18.mp3"><span class="num">18</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-18.mp3"></audio><span class="dur">1.93s</span></div>
+<div class="audio-item" title="SFX 19.mp3"><span class="num">19</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-19.mp3"></audio><span class="dur">2.90s</span></div>
+<div class="audio-item" title="SFX 20.mp3"><span class="num">20</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-20.mp3"></audio><span class="dur">1.75s</span></div>
+<div class="audio-item" title="SFX 21.mp3"><span class="num">21</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-21.mp3"></audio><span class="dur">1.44s</span></div>
+<div class="audio-item" title="SFX 22.mp3"><span class="num">22</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-22.mp3"></audio><span class="dur">2.09s</span></div>
+<div class="audio-item" title="SFX 23.mp3"><span class="num">23</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-23.mp3"></audio><span class="dur">1.20s</span></div>
+<div class="audio-item" title="SFX 24.mp3"><span class="num">24</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-24.mp3"></audio><span class="dur">1.20s</span></div>
+<div class="audio-item" title="SFX 25.mp3"><span class="num">25</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-25.mp3"></audio><span class="dur">1.23s</span></div>
+<div class="audio-item" title="SFX 26.mp3"><span class="num">26</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-26.mp3"></audio><span class="dur">1.20s</span></div>
+<div class="audio-item" title="SFX 27.mp3"><span class="num">27</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-27.mp3"></audio><span class="dur">1.49s</span></div>
+<div class="audio-item" title="SFX 28.mp3"><span class="num">28</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-28.mp3"></audio><span class="dur">1.83s</span></div>
+<div class="audio-item" title="SFX 29.mp3"><span class="num">29</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-29.mp3"></audio><span class="dur">2.95s</span></div>
+<div class="audio-item" title="SFX 30.mp3"><span class="num">30</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-30.mp3"></audio><span class="dur">1.23s</span></div>
+<div class="audio-item" title="SFX 31.mp3"><span class="num">31</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-31.mp3"></audio><span class="dur">1.78s</span></div>
+<div class="audio-item" title="SFX 32.mp3"><span class="num">32</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-32.mp3"></audio><span class="dur">1.44s</span></div>
+<div class="audio-item" title="SFX 33.mp3"><span class="num">33</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-33.mp3"></audio><span class="dur">1.31s</span></div>
+<div class="audio-item" title="SFX 34.mp3"><span class="num">34</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-34.mp3"></audio><span class="dur">1.41s</span></div>
+<div class="audio-item" title="SFX 35.mp3"><span class="num">35</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-35.mp3"></audio><span class="dur">1.67s</span></div>
+<div class="audio-item" title="SFX 36.mp3"><span class="num">36</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-36.mp3"></audio><span class="dur">2.77s</span></div>
+<div class="audio-item" title="SFX 37.mp3"><span class="num">37</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-37.mp3"></audio><span class="dur">1.25s</span></div>
+<div class="audio-item" title="SFX 38.mp3"><span class="num">38</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-38.mp3"></audio><span class="dur">1.33s</span></div>
+<div class="audio-item" title="SFX 39.mp3"><span class="num">39</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-39.mp3"></audio><span class="dur">1.28s</span></div>
+<div class="audio-item" title="SFX 40.mp3"><span class="num">40</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-40.mp3"></audio><span class="dur">1.20s</span></div>
+<div class="audio-item" title="SFX 41.mp3"><span class="num">41</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-41.mp3"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="SFX 42.mp3"><span class="num">42</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-42.mp3"></audio><span class="dur">1.88s</span></div>
+<div class="audio-item" title="SFX 43.mp3"><span class="num">43</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-43.mp3"></audio><span class="dur">1.38s</span></div>
+<div class="audio-item" title="SFX 44.mp3"><span class="num">44</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-44.mp3"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="SFX 45.mp3"><span class="num">45</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-45.mp3"></audio><span class="dur">2.09s</span></div>
+<div class="audio-item" title="SFX 46.mp3"><span class="num">46</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-46.mp3"></audio><span class="dur">1.33s</span></div>
+<div class="audio-item" title="SFX 47.mp3"><span class="num">47</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-47.mp3"></audio><span class="dur">2.25s</span></div>
+<div class="audio-item" title="SFX 48.mp3"><span class="num">48</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-48.mp3"></audio><span class="dur">1.59s</span></div>
+<div class="audio-item" title="SFX 49.mp3"><span class="num">49</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-49.mp3"></audio><span class="dur">2.17s</span></div>
+<div class="audio-item" title="SFX 50.mp3"><span class="num">50</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-50.mp3"></audio><span class="dur">2.48s</span></div>
+<div class="audio-item" title="SFX 51.mp3"><span class="num">51</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-51.mp3"></audio><span class="dur">1.15s</span></div>
+<div class="audio-item" title="SFX 52.mp3"><span class="num">52</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-52.mp3"></audio><span class="dur">1.38s</span></div>
+<div class="audio-item" title="SFX 53.mp3"><span class="num">53</span><audio controls preload="none" src="05_sound_effects/mp3_53_zophar/sfx-53.mp3"></audio><span class="dur">1.85s</span></div>
+  </div></details>
+</section>
+
+<section id="other">
+  <h2>场景、图块与其他原版图集 <small>同一次 Spriters Resource 下载的其余 7 张</small></h2>
+  <p class="sub">为“全套”而一并收齐，不是本次战斗/音效整理的重点。包括 Tileset、Active Tiles、Caterpillars、Escalator、Quicksand、Space Tunnels、Wanted Posters。</p>
+  <div class="grid">
+<article class="card" id="sheet-616922">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>地图图块 · Tileset</h3><p>地图图块。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/tileset_616922.png" alt="Tileset — 地图图块 · Tileset" width="256" height="1920" loading="lazy"></div>
+  <div class="meta"><span>256 × 1920</span><span>158,409 字节</span><span>上传者 04sama</span><a href="07_other_sheets/tileset_616922.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-616926">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>活动图块 · Active Tiles</h3><p>活动图块。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/active_tiles_616926.png" alt="Active Tiles — 活动图块 · Active Tiles" width="336" height="80" loading="lazy"></div>
+  <div class="meta"><span>336 × 80</span><span>7,152 字节</span><span>上传者 04sama</span><a href="07_other_sheets/active_tiles_616926.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-616925">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>履带/毛毛虫 · Caterpillars</h3><p>履带 / Caterpillars 动画图块。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/caterpillars_616925.png" alt="Caterpillars — 履带/毛毛虫 · Caterpillars" width="512" height="192" loading="lazy"></div>
+  <div class="meta"><span>512 × 192</span><span>11,440 字节</span><span>上传者 04sama</span><a href="07_other_sheets/caterpillars_616925.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-616924">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>自动扶梯 · Escalator</h3><p>自动扶梯动画。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/escalator_616924.png" alt="Escalator — 自动扶梯 · Escalator" width="512" height="48" loading="lazy"></div>
+  <div class="meta"><span>512 × 48</span><span>1,329 字节</span><span>上传者 04sama</span><a href="07_other_sheets/escalator_616924.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-616958">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>流沙 · Quicksand</h3><p>流沙动画。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/quicksand_616958.png" alt="Quicksand — 流沙 · Quicksand" width="274" height="36" loading="lazy"></div>
+  <div class="meta"><span>274 × 36</span><span>884 字节</span><span>上传者 04sama</span><a href="07_other_sheets/quicksand_616958.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-247981">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>太空隧道 · Space Tunnels</h3><p>太空隧道场景图。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/space_tunnels_247981.png" alt="Space Tunnels — 太空隧道 · Space Tunnels" width="185" height="184" loading="lazy"></div>
+  <div class="meta"><span>185 × 184</span><span>3,043 字节</span><span>上传者 sveoxhy</span><a href="07_other_sheets/space_tunnels_247981.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+<article class="card" id="sheet-75778">
+  <div class="card-head"><span class="folder">07_other_sheets/</span><h3>通缉令 · Wanted Posters</h3><p>通缉令海报。</p></div>
+  <div class="sheet-frame"><img src="07_other_sheets/wanted_posters_75778.png" alt="Wanted Posters — 通缉令 · Wanted Posters" width="584" height="912" loading="lazy"></div>
+  <div class="meta"><span>584 × 912</span><span>32,725 字节</span><span>上传者 sveoxhy</span><a href="07_other_sheets/wanted_posters_75778.png" target="_blank" rel="noopener">打开原始 PNG ↗</a></div>
+</article>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>来源、覆盖范围与使用边界</h2>
+  <div class="two-col">
+    <div>
+      <h3>四个需求分别在哪</h3>
+      <table>
+        <tr><th>需求</th><th>位置</th><th>状态</th></tr>
+        <tr><td>音效</td><td><code>05_sound_effects/</code></td><td class="good">65 WAV + 53 MP3 已收齐</td></tr>
+        <tr><td>怪物</td><td><code>01_enemies/enemies_75848.png</code></td><td class="good">原版图集已下载</td></tr>
+        <tr><td>NPC</td><td><code>02_characters_npcs/npc_map_characters_249305.png</code></td><td class="good">原版地图角色图集已下载；并非独立 NPC 清单</td></tr>
+        <tr><td>主炮爆炸动画和音效</td><td><code>04_attack_effects/verified_main_cannon_fc_combat_v3/</code>、<code>05_sound_effects/verified_cannon/</code></td><td class="good">2 组命中帧 + 2 个原声已逐项核对</td></tr>
+        <tr><td>副炮效果和音效</td><td><code>04_attack_effects/attack_animation_all_252912.png</code> + 音效包</td><td class="bad">已收原始素材；未逐武器拆帧/绑定</td></tr>
+        <tr><td>SE 爆炸效果和音效</td><td><code>04_attack_effects/attack_animation_all_252912.png</code> + 音效包</td><td class="bad">已收原始素材；未逐武器拆帧/绑定</td></tr>
+      </table>
+      <p class="note">“全套”指本次从公开素材站能下载到的 Metal Max (JPN) 图集（站内列表 12/12）与 Sound Effects 资源（唯一一项，内含 65/65 个 WAV）。它不是 ROM、不是完整游戏数据解包，也不代表所有武器动画都已经拆帧并验证时序。</p>
+    </div>
+    <div>
+      <h3>原始下载来源</h3>
+      <ul>
+        <li><a href="https://www.spriters-resource.com/nes/metalmax/" target="_blank" rel="noopener">The Spriters Resource — Metal Max (JPN)</a>：全部 12 张图集；7 张由 sveoxhy 上传，5 张由 04sama 上传。</li>
+        <li><a href="https://sounds.spriters-resource.com/nes/metalmax/asset/398397/" target="_blank" rel="noopener">The Sounds Resource — Sound Effects (asset 398397)</a>：J-Sinn 上传，65 个 WAV，ZIP 原包。</li>
+        <li><a href="https://www.zophar.net/music/nintendo-nes-nsf/metal-max" target="_blank" rel="noopener">Zophar’s Domain — Metal Max</a>：53 个编号 MP3（前序整理，随本包收录）。</li>
+        <li><a href="https://github.com/MetalMaxRemake/metalmax" target="_blank" rel="noopener">MetalMaxRemake/metalmax</a>：NSF 数据来源 <code>metal-max-with-sfx.nsf</code>（96 个入口）。</li>
+        <li><a href="https://github.com/AFoolLove/MetalMaxRe" target="_blank" rel="noopener">AFoolLove/MetalMaxRe</a> 与 <a href="https://github.com/bfirsh/jsnes" target="_blank" rel="noopener">JSNES 2.1.0</a>：主炮原生执行器重放核对依据。</li>
+      </ul>
+      <h3>版权与使用</h3>
+      <p class="note">原游戏及美术/音频归 Crea-Tech / Data East 等原权利人所有。本目录是原版素材的整理归档，不是项目原创资产；仅用于个人研究、学习与素材比对，公开或商业使用前请自行确认授权及来源站条款。</p>
+      <h3>可复核</h3>
+      <p class="note">所有载荷文件的字节数和 SHA-256 在 <a href="manifest.json">manifest.json</a>；详细站点元数据在 <a href="sources/spriters-resource.json">sources/spriters-resource.json</a>、<a href="sources/sounds-resource.json">sources/sounds-resource.json</a>。运行 <code>python sources/verify_archive.py</code> 可重算并核对。主炮包另有自己的 <a href="04_attack_effects/verified_main_cannon_fc_combat_v3/verification.json">verification.json</a>。</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>FC 重装机兵 · 原版资源合集 · 整理于 2026-12-29 · 原始素材版权归原权利人所有 · 本页无外部依赖，可离线打开。</footer>
+<script>
+// Only one preview plays at a time.
+const players = Array.from(document.querySelectorAll('audio'));
+players.forEach(a => a.addEventListener('play', () => players.forEach(b => { if (b !== a && !b.paused) b.pause(); })));
+</script>
+</body>
+</html>

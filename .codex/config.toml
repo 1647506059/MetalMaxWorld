@@ -1,3 +1,6 @@
 [agents]
 default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "medium"
+
+[mcp_servers.cocos-client-ee2170]
+url = "http://127.0.0.1:28886/mcp/project/ee217076188a2bff107439d7/"

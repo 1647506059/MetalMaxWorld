@@ -1,0 +1,26 @@
+{
+  "format": "fc-cannon-audio.1",
+  "source": "metal-max-with-sfx.nsf",
+  "sourceSha256": "67a5f87f20cb8362d8c8ecd966bd7da7fbb9e8b6285b38ac870855d5687f11fb",
+  "decoder": "jsnes 2.1.0, original 6502 driver and APU",
+  "reference": "Original attack executor replay, effect 01: sound 0x1B at projectile frame 265, 0x1C at impact frame 297. Test character weapon selector/equipment were overridden to invoke the cannon effect; original sound driver and effect executor were unchanged.",
+  "scope": "Cannon fire is limited to the current 300ms projectile flight. Impact retains the full original sound and a silent tail. No gameplay music is mixed in.",
+  "files": [
+    {
+      "kind": "fire",
+      "file": "cannon-fire-original.wav",
+      "nsfTrackIndex": 24,
+      "driverSoundId": 27,
+      "durationMs": 300,
+      "sha256": "f399432e890da34788238d067f7a740ed108b00d2c96e40a89668b7f504bd5a3"
+    },
+    {
+      "kind": "impact",
+      "file": "cannon-impact-original.wav",
+      "nsfTrackIndex": 25,
+      "driverSoundId": 28,
+      "durationMs": 1218.9115646258504,
+      "sha256": "fea0f03003260dc5292e71e31fb6f696d65510b99ec6424f80d19b919114c37d"
+    }
+  ]
+}

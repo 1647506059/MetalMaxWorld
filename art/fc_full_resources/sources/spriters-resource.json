@@ -1,0 +1,330 @@
+{
+  "source": "https://www.spriters-resource.com/nes/metalmax/",
+  "fetchedAt": "2026-12-29T07:26:19.792Z",
+  "assets": [
+    {
+      "id": "75778",
+      "title": "Wanted Posters",
+      "sectionFromListing": "Miscellaneous",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/75778/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/73/75778.png?updated=1755474160",
+      "file": "spriters-75778-wanted-posters.png",
+      "bytes": 32725,
+      "sha256": "5276ab17a6641bbc88cb6bbb0d2c34bb7be203b9ebc8dc4f8773744cb5003ec3",
+      "dimensions": [
+        584,
+        912
+      ],
+      "info": {
+        "Name": "Wanted Posters",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "January 19, 2016",
+        "Uploaded By": "sveoxhy",
+        "Size": "31.96 KB (584x912)",
+        "Format": "PNG (image/png)",
+        "Hits": "8,015"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tWanted Posters\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tJanuary 19, 2016\nUploaded By\tsveoxhy\nSize\t31.96 KB (584x912)\nFormat\tPNG (image/png)\nHits\t8,015\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:28:52.260Z"
+    },
+    {
+      "id": "75848",
+      "title": "Enemies",
+      "sectionFromListing": "Enemies",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/75848/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/73/75848.png?updated=1757940905",
+      "file": "spriters-75848-enemies.png",
+      "bytes": 181143,
+      "sha256": "e7cb85424e215496369553cfefafa2fc3a9dae19f756cf478e8288be43617373",
+      "dimensions": [
+        464,
+        2192
+      ],
+      "info": {
+        "Name": "Enemies",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Enemies",
+        "Submitted": "January 20, 2016",
+        "Uploaded By": "sveoxhy",
+        "Size": "176.90 KB (464x2192)",
+        "Format": "PNG (image/png)",
+        "Hits": "11,676"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tEnemies\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tEnemies\nSubmitted\tJanuary 20, 2016\nUploaded By\tsveoxhy\nSize\t176.90 KB (464x2192)\nFormat\tPNG (image/png)\nHits\t11,676\nTags (2):\nGameplay Mechanic Bestiary Vehicle Tank\nAnimations (0)\nComments (2)\nYou must be logged in to post comments.\nnice!\nsadiluosi\nOct 28, 2026 3:31 PM\n \nThe Cyber Wall has animated sprites for its various attacks; they blend in with its main sprite, though. NOA also has an animated sprite part: its eyelid.\n//X-Gluon//\nJan 20, 2016 4:24 PM history\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n \n0:04",
+      "fetchedAt": "2026-12-29T07:26:36.289Z"
+    },
+    {
+      "id": "247981",
+      "title": "Space Tunnels",
+      "sectionFromListing": "Miscellaneous",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/247981/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/245/247981.png?updated=1755493163",
+      "file": "spriters-247981-space-tunnels.png",
+      "bytes": 3043,
+      "sha256": "7c55cecd2eec40cfcd0643132f72d83104ba1cc807975ac2424f9e6681a88e91",
+      "dimensions": [
+        185,
+        184
+      ],
+      "info": {
+        "Name": "Space Tunnels",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "January 4, 2025",
+        "Uploaded By": "sveoxhy",
+        "Size": "2.97 KB (185x184)",
+        "Format": "PNG (image/png)",
+        "Hits": "936"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tSpace Tunnels\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tJanuary 4, 2025\nUploaded By\tsveoxhy\nSize\t2.97 KB (185x184)\nFormat\tPNG (image/png)\nHits\t936\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:29:24.727Z"
+    },
+    {
+      "id": "249305",
+      "title": "Map Characters",
+      "sectionFromListing": "Overworld",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/249305/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/246/249305.png?updated=1755493265",
+      "file": "spriters-249305-map-characters.png",
+      "bytes": 57563,
+      "sha256": "a703541e4051772a7dfe9ccd21bb2a9d3f076564d202547b2a144ac1935fd631",
+      "dimensions": [
+        288,
+        1216
+      ],
+      "info": {
+        "Name": "Map Characters",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Overworld",
+        "Submitted": "January 13, 2025",
+        "Uploaded By": "sveoxhy",
+        "Size": "56.21 KB (288x1216)",
+        "Format": "PNG (image/png)",
+        "Hits": "1,793"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tMap Characters\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tOverworld\nSubmitted\tJanuary 13, 2025\nUploaded By\tsveoxhy\nSize\t56.21 KB (288x1216)\nFormat\tPNG (image/png)\nHits\t1,793\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:27:15.753Z"
+    },
+    {
+      "id": "249496",
+      "title": "Character",
+      "sectionFromListing": "Enemies",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/249496/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/246/249496.png?updated=1755493277",
+      "file": "spriters-249496-character.png",
+      "bytes": 20681,
+      "sha256": "f151d17ecb38cb0814a69e04e5d6e143e12a1d83e688048e0c4989064a661aef",
+      "dimensions": [
+        496,
+        416
+      ],
+      "info": {
+        "Name": "Character",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Battle",
+        "Submitted": "January 15, 2025",
+        "Uploaded By": "sveoxhy",
+        "Size": "20.20 KB (496x416)",
+        "Format": "PNG (image/png)",
+        "Hits": "2,106"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tCharacter\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tBattle\nSubmitted\tJanuary 15, 2025\nUploaded By\tsveoxhy\nSize\t20.20 KB (496x416)\nFormat\tPNG (image/png)\nHits\t2,106\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n \n0:03",
+      "fetchedAt": "2026-12-29T07:27:37.333Z"
+    },
+    {
+      "id": "249695",
+      "title": "Vehicles",
+      "sectionFromListing": "Battle",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/249695/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/246/249695.png?updated=1755493303",
+      "file": "spriters-249695-vehicles.png",
+      "bytes": 114029,
+      "sha256": "e5dec13c2a670388b5e7a79477b7063466e6b178bf3c6889886f56433f3f3a8a",
+      "dimensions": [
+        544,
+        1360
+      ],
+      "info": {
+        "Name": "Vehicles",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Battle",
+        "Submitted": "January 17, 2025",
+        "Uploaded By": "sveoxhy",
+        "Size": "111.36 KB (544x1360)",
+        "Format": "PNG (image/png)",
+        "Hits": "1,436"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tVehicles\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tBattle\nSubmitted\tJanuary 17, 2025\nUploaded By\tsveoxhy\nSize\t111.36 KB (544x1360)\nFormat\tPNG (image/png)\nHits\t1,436\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:27:54.430Z"
+    },
+    {
+      "id": "252912",
+      "title": "Attack Animation",
+      "sectionFromListing": "Battle",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/252912/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/250/252912.png?updated=1755493620",
+      "file": "spriters-252912-attack-animation.png",
+      "bytes": 209133,
+      "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee",
+      "dimensions": [
+        1600,
+        2432
+      ],
+      "info": {
+        "Name": "Attack Animation",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Battle",
+        "Submitted": "February 8, 2025",
+        "Uploaded By": "sveoxhy",
+        "Size": "204.23 KB (1600x2432)",
+        "Format": "PNG (image/png)",
+        "Hits": "1,281"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tAttack Animation\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tBattle\nSubmitted\tFebruary 8, 2025\nUploaded By\tsveoxhy\nSize\t204.23 KB (1600x2432)\nFormat\tPNG (image/png)\nHits\t1,281\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:28:22.183Z"
+    },
+    {
+      "id": "616922",
+      "title": "Tileset",
+      "sectionFromListing": "Overworld",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/616922/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/595/616922.png?updated=1791465128",
+      "file": "spriters-616922-tileset.png",
+      "bytes": 158409,
+      "sha256": "288ceeb9d2c5ad0b30b58005b9c7e51f5958d3a14ae530b4920bcb82311405e2",
+      "dimensions": [
+        256,
+        1920
+      ],
+      "info": {
+        "Name": "Tileset",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "October 8, 2026",
+        "Uploaded By": "04sama",
+        "Size": "154.70 KB (256x1920)",
+        "Format": "PNG (image/png)",
+        "Hits": "881"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tTileset\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tOctober 8, 2026\nUploaded By\t04sama\nSize\t154.70 KB (256x1920)\nFormat\tPNG (image/png)\nHits\t881\nTags (1):\nGameplay Mechanic Tilesets\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:29:52.818Z"
+    },
+    {
+      "id": "616924",
+      "title": "Escalator",
+      "sectionFromListing": "Overworld",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/616924/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/595/616924.png?updated=1791465416",
+      "file": "spriters-616924-escalator.png",
+      "bytes": 1329,
+      "sha256": "61878da367c548a7f147079bd4dc646a4cc535b99f164df2a02466a17ac036b5",
+      "dimensions": [
+        512,
+        48
+      ],
+      "info": {
+        "Name": "Escalator",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "October 8, 2026",
+        "Uploaded By": "04sama",
+        "Size": "1.30 KB (512x48)",
+        "Format": "PNG (image/png)",
+        "Hits": "209"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tEscalator\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tOctober 8, 2026\nUploaded By\t04sama\nSize\t1.30 KB (512x48)\nFormat\tPNG (image/png)\nHits\t209\nTags (1):\nGameplay Mechanic Tilesets\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:30:20.792Z"
+    },
+    {
+      "id": "616925",
+      "title": "Caterpillars",
+      "sectionFromListing": "Overworld",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/616925/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/595/616925.png?updated=1791465445",
+      "file": "spriters-616925-caterpillars.png",
+      "bytes": 11440,
+      "sha256": "a93b0882bb96f3f595155ef501a470f64f1741f3b5eabc36a66dec9598fedd7f",
+      "dimensions": [
+        512,
+        192
+      ],
+      "info": {
+        "Name": "Caterpillars",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "October 8, 2026",
+        "Uploaded By": "04sama",
+        "Size": "11.17 KB (512x192)",
+        "Format": "PNG (image/png)",
+        "Hits": "277"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tCaterpillars\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tOctober 8, 2026\nUploaded By\t04sama\nSize\t11.17 KB (512x192)\nFormat\tPNG (image/png)\nHits\t277\nTags (1):\nGameplay Mechanic Tilesets\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:30:50.452Z"
+    },
+    {
+      "id": "616926",
+      "title": "Active Tiles",
+      "sectionFromListing": "Miscellaneous",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/616926/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/595/616926.png?updated=1791465472",
+      "file": "spriters-616926-active-tiles.png",
+      "bytes": 7152,
+      "sha256": "b14c935ef8a2ece1774fdfdf468f71b7169eb0f7f6a8c6ee4cc64a7271f01f58",
+      "dimensions": [
+        336,
+        80
+      ],
+      "info": {
+        "Name": "Active Tiles",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "October 8, 2026",
+        "Uploaded By": "04sama",
+        "Size": "6.98 KB (336x80)",
+        "Format": "PNG (image/png)",
+        "Hits": "347"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tActive Tiles\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tOctober 8, 2026\nUploaded By\t04sama\nSize\t6.98 KB (336x80)\nFormat\tPNG (image/png)\nHits\t347\nTags (1):\nGameplay Mechanic Tilesets\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:30:58.336Z"
+    },
+    {
+      "id": "616958",
+      "title": "Quicksand",
+      "sectionFromListing": "Overworld",
+      "pageUrl": "https://www.spriters-resource.com/nes/metalmax/asset/616958/",
+      "mediaUrl": "https://www.spriters-resource.com/media/assets/595/616958.png?updated=1791468852",
+      "file": "spriters-616958-quicksand.png",
+      "bytes": 884,
+      "sha256": "7d632631bc5fd2b949f5511b736c22a6ab5fec601b2e12e30536884836655b20",
+      "dimensions": [
+        274,
+        36
+      ],
+      "info": {
+        "Name": "Quicksand",
+        "Category": "NES",
+        "Game": "Metal Max (JPN)",
+        "Section": "Miscellaneous",
+        "Submitted": "October 8, 2026",
+        "Uploaded By": "04sama",
+        "Size": "0.86 KB (274x36)",
+        "Format": "PNG (image/png)",
+        "Hits": "281"
+      },
+      "bodyStart": "Asset Info\nfavorite\n\nName\tQuicksand\nCategory\tNES\nGame\tMetal Max (JPN)\nSection\tMiscellaneous\nSubmitted\tOctober 8, 2026\nUploaded By\t04sama\nSize\t0.86 KB (274x36)\nFormat\tPNG (image/png)\nHits\t281\nTags (1):\nGameplay Mechanic Tilesets\nAnimations (0)\nComments (0)\nYou must be logged in to post comments.\n© The Spriters Resource 2003-2026\nTheme: Light | Dark | Classic\nContact | About | Stats | Privacy | Terms | Rules | Staff\n ",
+      "fetchedAt": "2026-12-29T07:31:30.021Z"
+    }
+  ]
+}
