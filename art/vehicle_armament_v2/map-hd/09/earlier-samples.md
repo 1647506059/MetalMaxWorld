@@ -1,0 +1,7 @@
+# 赤牙早期四向样稿
+
+本目录的 `source.png` 和 `source-v2.png` 是两次独立 ImageGen 原稿。后者按战斗车要求让机枪与尾舱偏置，分别表现前灯、尾灯与散热格栅。侧向等比放入 64×64 格后约 60×34，比早期要求的高度略低。当前正式图由主代理另行处理，以其文件和验收为准。
+
+第二次原稿提示为：
+
+> Create one transparent game map sprite sheet for the exact crimson tank in reference one, pixel density and high contrast outlines like reference two. Exactly FOUR isolated cardinal-view sprites in one horizontal row: SOUTH, WEST, EAST, NORTH. Rebuild proportions for overworld readability while retaining the reference's long low polygon red turret, segmented red side skirts, dark wide tracks and wheels, long gun with silver muzzle, offset small roof machine gun and offset angled rear launcher. Side view gun projects from hull by about one quarter of hull width. Slightly higher 3/4 camera to see turret roof and increase hull silhouette height. Accurate front SOUTH view has main gun extending only DOWN toward the viewer, NEVER up, with orange headlights, roof machine gun and rear launcher distinctly offset to either side. Rear NORTH view has main gun extending only UP away from viewer, NEVER down, two red tail lamps and visible rear cooling grille; offset roof and rear details. West and east sides face exactly left and right. Preserve red and maroon pixel clusters, restrained orange highlights, silver muzzle. Four individual crisp 64x64 game sprites, rich but clear, no diagonally facing vehicles, no background, no letters, no checkerboard, no guide lines and no ground shadow, clear transparent gaps.

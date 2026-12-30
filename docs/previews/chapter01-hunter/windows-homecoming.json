@@ -1,0 +1,50 @@
+{
+  "version": "MetalMaxWorld-Homecoming-Windows-x64-20261228",
+  "creator": "3.8.8",
+  "buildExit": 36,
+  "platform": "windows",
+  "debug": false,
+  "runAfterMake": false,
+  "executableRun": false,
+  "runtimeSource": "MetalMaxWorld-Chapter1-LensWorkshop-Windows-x64-20261228",
+  "commonFilesMatch": [
+    "application.js",
+    "main.js",
+    "jsb-adapter/engine-adapter.js",
+    "jsb-adapter/web-adapter.js",
+    "src/effect.bin",
+    "src/import-map.json",
+    "src/settings.json",
+    "src/system.bundle.js",
+    "src/chunks/bundle.js",
+    "src/cocos-js/cc.js"
+  ],
+  "scenes": {
+    "assets/scene/main.scene": [
+      "cb61ehizoxPvrsElXokMhph"
+    ],
+    "assets/resources/scenes/World_R01.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/resources/scenes/Town_RustRiver.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/resources/scenes/Town_Interior.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ]
+  },
+  "maps": 64,
+  "soundFiles": 104,
+  "mediaFiles": 580,
+  "openingPictures": 9,
+  "subtitles": 12,
+  "scriptSHA256": "f7d7adc97768dbcb8b812b7064c8c631b04e3792b24cabef8651d5880e561edd",
+  "files": 1784,
+  "zipSize": 58289741,
+  "sha256": "01dc4bb4bf185d1827ab5180464804eab1c016b08cfaad68a235bb793466a812",
+  "crcAndAllContentsVerified": true,
+  "openingRemix": {
+    "voice-opening.ogg": "23b0492d9c560dd3757fb9ddd439f1070191cfb54ada76d351674b2cba3e9dd1",
+    "music-opening.ogg": "a162b4e7590a501f7db5931329b822c08a15a18e0d2ef904bbd0cd66ef43629b"
+  }
+}

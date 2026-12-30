@@ -80,3 +80,20 @@ test('continuous travel obeys footprint and portal gates before yielding a story
     assert.equal(context.session.travelRemainder, 0);
     assert.deepEqual(context.events.map(event => event.type), ['Blocked', 'Blocked', 'PositionAdvanced', 'PositionAdvanced']);
 });
+
+test('stopped drivers see the damaged part and the right choice between tools and a workshop',()=>{
+    const {ecs,linked,actor}=setup();
+    for(const [fault,reason] of [
+        [{partDamage:{engine:'broken'}},/发动机损坏.*野外维修/],
+        [{partDamage:{chassis:'broken'}},/底盘损坏.*野外维修/],
+        [{partDamage:{control:'broken'}},/C装置损坏.*野外维修/],
+        [{wear:40},/发动机损坏.*整车磨损.*拖车/],
+        [{rental:true,partDamage:{control:'broken'}},/C装置损坏.*租用车.*工坊/]
+    ]) {
+        ecs.set(linked,'vehicle',fault); ecs.flush();
+        for(const command of [east,{type:'Step',direction:'east',distance:.1}]){
+            assert.match(prepareTravel(ecs,'player',map,{},command).error,reason);
+            assert.deepEqual(ecs.get(actor,'position'),position);
+        }
+    }
+});

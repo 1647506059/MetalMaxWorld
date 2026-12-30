@@ -1,5 +1,7 @@
-import { movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
+import { campTraderFlags } from './HunterStart';
+import { ferryFare, movementBarrier, passable, portalAt } from '../content/definitions/MapDefinition';
 import type { MapDefinition, MapObject, MapRegistry, TravelMode } from '../content/definitions/MapDefinition';
+import { restoredProficiency, startingProficiency } from './ActorProgression';
 import { chapterProgress } from '../content/definitions/ChapterProgress';
 import { MapEntities } from './ecs/MapEntities';
 import type { ActiveMapEntities, NearbyObject } from './ecs/MapEntities';
@@ -7,7 +9,7 @@ import { requireEntity } from './ecs/EntityQueries';
 import { copy, freeze, World } from './ecs/World';
 import type { ReadonlyData } from './ecs/World';
 import { Random } from './random/Random';
-import { DIRECTIONS, HERO, INVENTORY, SAVE_SCHEMA_VERSION, TANK } from './contracts/Contracts';
+import { DIRECTIONS, HERO, INVENTORY, SAVE_SCHEMA_VERSION, TANK, vehicleCamouflageDuration } from './contracts/Contracts';
 import type { Command, CommandResult, Components, DomainEvent, Position, Snapshot } from './contracts/Contracts';
 import { BATTLE_RESCUE_PORTAL, battleRecoveryDestination, battleRescueMap, completeBattle, requestBattleRescue } from './systems/BattleRecoverySystem';
 import { applyBattleLoadout, prepareBattleLoadout, resolveTurn, validateAction } from './systems/BattleSystem';
@@ -17,12 +19,13 @@ import { afterTravel, interact, prepareInteraction, resolveTransition, transferR
 import { applyService, prepareService } from './systems/PartyServiceSystem';
 import { applyTravel, isTravelCommand, prepareTravel, travelMode, travelPosition } from './systems/TravelSystem';
 import type { TravelPlan } from './systems/TravelSystem';
+import { chapterObjectLabel } from './ChapterDialogue';
 import { validGold, validateEquipmentSave } from './ChapterServices';
-import { applyExpedition, GARAGE_RENTAL, GARAGE_SECOND, prepareExpedition } from './systems/ExpeditionSystem';
+import { applyExpedition, GARAGE_RENTAL, GARAGE_SECOND, prepareExpedition, resolveVehicleSite } from './systems/ExpeditionSystem';
 import { applyFieldBounty, prepareFieldBounty, settleFieldBounty } from './systems/FieldBountySystem';
 import { applyTownLife, notifyGoldGoal, prepareTownLife, recordAdventureBattle, reliefTarget, validateTownLifeSave } from './systems/TownLifeSystem';
-import { recovered20mm, vehicleLoad } from './systems/VehicleSystem';
-import { applyParty, companionIds, finishPartyBattle, followParty, prepareParty, validateParty } from './systems/PartySystem';
+import { isVehicleDeposit, recovered20mm, vehicleLoad } from './systems/VehicleSystem';
+import { applyParty, capturePartyTrail, companionIds, finishPartyBattle, followParty, partyTravelChoices, prepareParty, restoreDismountedCrew, validateParty } from './systems/PartySystem';
 import { isVehicleCargo } from './InventoryOwnership';
 import { updateFieldEntity, validateFieldEntities } from './FieldEntityState';
 import { prepareWorldWindow, WorldChunksUnavailable } from './WorldStreaming';
@@ -54,7 +57,7 @@ export class GameWorld {
         this.ecs = new World<Components>();
         this.ecs.create({
             identity: { persistentId: HERO, kind: 'actor', templateId: 'actor.repairers_son' }, position,
-            actor: { ...startingLoadout.actor, hp: lab ? startingLoadout.labHp : startingLoadout.actor.hp },
+            actor: { ...startingLoadout.actor, proficiency:startingProficiency(), hp: lab ? startingLoadout.labHp : startingLoadout.actor.hp },
             driver: { actorId: HERO, vehicleId: TANK, mode: lab ? 'walk' : 'drive' },
         });
         this.ecs.create({
@@ -72,7 +75,7 @@ export class GameWorld {
         this.state = {
             schemaVersion: SAVE_SCHEMA_VERSION, contentVersion: map.contentVersion, tick: 0, commandSequence: 0, eventSequence: 0, transitionSequence: 0,
             map: { mapId: map.id, movedDistance: 0, encounterDistance: 0, safeDistance: 0 },
-            flags: lab ? { R01_WAKE: true } : {}, returnPoints: {}, pending: null,
+            flags: { ...campTraderFlags(maps,seed), ...(lab ? { R01_WAKE: true } : {}) }, returnPoints: {}, pending: null,
             random: { encounter: new Random(seed).save(), battle: new Random((seed ^ 0xabc123) >>> 0).save(), loot: new Random((seed ^ 0xdef456) >>> 0).save() },
             committedBattleIds: [], rewards: {}, mapChanges: {}, battle: null, battleSequence: 0,
         };
@@ -123,14 +126,26 @@ export class GameWorld {
             if ('error' in result) return;
             travel = result;
         }
+        if (!this.state.pending && !this.state.battle && command.type==='Party'
+            && (command.action==='formation' || command.action==='swapDrivers')) {
+            const plan=prepareParty(this.ecs,this.state,map,command,undefined,this.worldWindow?.grid);
+            if ('lead' in plan) travel=plan.lead;
+        }
         const position = this.destination(command, travel);
         if (position?.mapId === cache.manifest.worldId) return position;
+    }
+    partyTravelChoices() {
+        return partyTravelChoices(this.ecs,this.state,this.maps[this.state.map.mapId],this.worldWindow?.grid);
     }
     worldTiles(): Readonly<WorldTiles> | null { return this.worldWindow?.tiles ?? null; }
     fieldObjects(): ReadonlyData<MapObject[]> {
         const map = this.maps[this.state.map.mapId];
         const field = this.mapEntities.active(map.id);
-        if (!field) { this.fieldView = undefined; return map.objects; }
+        if (!field) {
+            this.fieldView = undefined;
+            const resolved = this.state.mapChanges[map.id]?.resolvedIds;
+            return resolved?.length ? map.objects.filter(o=>!resolved.includes(o.id)) : map.objects;
+        }
         if (this.fieldView?.source !== field) {
             this.fieldView = { source: field, objects: freeze(field.entities
                 .filter(({ status }) => status.unlocked && !status.resolved && !status.concealed)
@@ -149,13 +164,16 @@ export class GameWorld {
             Math.max(object.y - y, 0, y - object.y - object.height + 1);
         const footprint = travelMode(this.ecs,HERO) === 'drive' ? map.vehicleFootprint || 1 : 1;
         const objects = this.mapEntities.interactionsNear(map.id,position,footprint).filter(object => {
+            if (object.buried && this.state.flags[object.id]) return false;
             const status = this.mapEntities.status(map.id, object.id);
             return status?.unlocked && !status.resolved && !status.concealed;
         });
         objects.sort((a, b) => distance(a, position.x + direction.x, position.y + direction.y) -
             distance(b, position.x + direction.x, position.y + direction.y) ||
             distance(a, position.x, position.y) - distance(b, position.x, position.y));
-        return freeze(objects.map(({ id, label, x, y }) => ({ id, label, x, y })));
+        return freeze(objects.map(object => ({
+            id: object.id, label: chapterObjectLabel(this.state.flags, object), x: object.x, y: object.y,
+        })));
     }
     dispatch(sequence: number, command: Command): CommandResult {
         const events: DomainEvent[] = [];
@@ -195,6 +213,17 @@ export class GameWorld {
         if (isTravelCommand(command)) {
             const result = prepareTravel(this.ecs, HERO, map, this.state.flags, command, this.worldWindow?.grid);
             if ('error' in result) return reject(result.error);
+            if ((command.type==='Move' || command.type==='Step') && result.kind==='move') {
+                if (result.portal?.fareKind==='ferry' && result.travelled>0 && !result.blocked) {
+                    const fare=ferryFare(map.id,result.mode,this.state.flags);
+                    const balance=this.ecs.get(requireEntity(this.ecs,INVENTORY,'inventory'),'inventory').money;
+                    const destination=this.maps[result.portal.targetMapId].title;
+                    if (command.ferryFare!==fare || balance<fare) {
+                        return {...reject(balance<fare?'船费不足，可走东侧盐滩。':'请确认船票。'),
+                            ferryQuote:{fare,balance,mode:result.mode,destination}};
+                    }
+                } else if (command.ferryFare!==undefined) return reject('渡口位置已变，请重新登船。');
+            }
             travel = result;
         } else if (command.type === 'BattleAction' && command.action.type === 'Equip') {
             const result = prepareBattleLoadout(this.ecs, this.state, command.action);
@@ -233,7 +262,8 @@ export class GameWorld {
         let preparedWindow: LoadedWorldWindow | null | undefined;
         if (this.chunkCache) {
             // Stage the target window before changing position or resolving a transition/battle.
-            const position = this.destination(command, expedition?.action === 'board' ? expedition.travel : travel);
+            const position = this.destination(command, expedition?.action === 'board' ? expedition.travel
+                : party && 'lead' in party ? party.lead : travel);
             try {
                 if (position) preparedWindow = this.prepareWindow(position);
             } catch (error) { return rejectWindow(error); }
@@ -243,9 +273,19 @@ export class GameWorld {
         const emit: Emit = (type, data, presentation) => {
             events.push({ sequence: ++this.state.eventSequence, tick: this.state.tick, type, data, ...(presentation ? { presentation } : {}) });
         };
+        // A normal grid step can be followed from the old position. Transfers, recovery
+        // and changes to the roster need a fresh set of passable formation slots.
+        const regroup = internal || command.type === 'BattleAction' || this.state.battle?.outcome === 'defeat'
+            || (party && ['recruit','revive','carry'].includes(party.action));
+        // Seating already has validated destinations. Redrawing a formation here moves parked
+        // vehicles behind the leader, even when no one has taken a step.
+        const seatChange = travel?.kind==='mode' || expedition?.action==='board'
+            || party?.action==='assign' || party?.action==='formation' || party?.action==='swapDrivers';
+        const trailOrigin = !regroup && !seatChange ? capturePartyTrail(this.ecs) : undefined;
+        let followed = false;
         const passage = this.state.pending && map.portals.find(item => item.id === this.state.pending?.portalId);
-        const walkingTransfer = this.state.pending?.portalId === transferRouteId;
-        const field = { ecs: this.ecs, state: this.state, map, objects: this.mapEntities, emit };
+        const walkingTransfer = this.state.pending?.portalId === transferRouteId || !!this.state.pending?.portalId.startsWith('camp.enter.');
+        const field = { ecs: this.ecs, state: this.state, maps:this.maps, map, objects: this.mapEntities, emit };
         if (battleLoadout) {
             applyBattleLoadout(this.ecs, this.state, battleLoadout, emit);
         } else if (service) {
@@ -254,6 +294,17 @@ export class GameWorld {
             const advance = applyTravel(this.ecs, this.state.map, travel, emit);
             if (advance) {
                 this.focusField(advance.to, preparedWindow);
+                if (advance.entered && this.state.map.wardEscort && !advance.portal) {
+                    const tail = this.ecs.query('partyMember','position')
+                        .filter(e=>!this.ecs.get(e,'partyMember').recovery && this.ecs.get(e,'position').mapId===map.id);
+                    const point = tail.length ? this.ecs.get(tail[tail.length-1],'position') : advance.from;
+                    this.state.map.wardEscort={x:point.x,y:point.y};
+                }
+                // Resolve this cell for the entire party before it can trigger an encounter.
+                if (trailOrigin && advance.entered && !advance.portal) {
+                    followParty(this.ecs,map,this.state.flags,this.worldWindow?.grid,false,trailOrigin);
+                    followed = true;
+                }
                 afterTravel(field, advance);
             }
         } else if (party) {
@@ -289,12 +340,17 @@ export class GameWorld {
             resolveTransition(this.ecs, this.state, this.maps, command, emit);
         }
         this.ecs.flush();
+        if (this.state.flags.R01_HUNTER_START && this.state.flags.R01_FIRST_TANK && !this.state.flags.R01_HUNTER_BOARDED) {
+            const driver = this.ecs.get(requireEntity(this.ecs, HERO, 'driver'), 'driver');
+            if (driver.mode === 'drive' && driver.vehicleId === TANK) this.state.flags.R01_HUNTER_BOARDED = true;
+        }
         notifyGoldGoal(this.ecs, this.state, emit);
         this.focusField(travelPosition(this.ecs, HERO), preparedWindow);
         const lodgingInteraction = interaction?.fieldAction === 'rest' || interaction?.id === 'facility.r01.father';
-        if (!this.state.battle && !this.state.pending && !lodgingInteraction && townLife?.action !== 'stay')
+        const washed = command.type === 'Equipment' && command.action === 'wash';
+        if (!followed && !seatChange && !this.state.battle && !this.state.pending && !lodgingInteraction && townLife?.action !== 'stay' && !washed)
             followParty(this.ecs,this.maps[this.state.map.mapId],this.state.flags,this.worldWindow?.grid,
-                command.type==='CommitTransition' && (walkingTransfer || passage?.requiresMode==='walk'));
+                command.type==='CommitTransition' && (walkingTransfer || passage?.requiresMode==='walk'),trailOrigin);
         return { ok: true, events: freeze(events), snapshot: this.snapshot() };
     }
 
@@ -321,6 +377,10 @@ export class GameWorld {
         for (const counter of [data.tick, data.commandSequence, data.eventSequence, data.transitionSequence, data.battleSequence, data.map?.movedDistance, data.map?.encounterDistance, data.map?.safeDistance, data.ecs?.nextEntity]) {
             if (!Number.isSafeInteger(counter) || counter < 0) throw new Error('Invalid save counter');
         }
+        const escort=data.map.wardEscort;
+        if (escort && (data.map.mapId!=='r08_ward' || !data.flags?.WARD_ESCORT || !data.flags.WARD_CLEAR ||
+            data.flags.WARD_RESCUED || !maps.r08_ward || !passable(maps.r08_ward,escort,'walk')))
+            throw new Error('Invalid ward escort');
         const remainder = data.map.travelRemainder;
         if (remainder !== undefined && (!Number.isFinite(remainder) || remainder < 0 || remainder >= 1)) throw new Error('Invalid travel remainder');
         for (const state of Object.values(data.random || {})) if (!Number.isInteger(state) || state < 1 || state > 0xffffffff) throw new Error('Invalid random state');
@@ -331,9 +391,17 @@ export class GameWorld {
         // Selecting a destination is a local interaction. A restored game can investigate the pad again.
         delete data.selectedTransfer;
         if (!Object.values(data.flags).every(value => typeof value === 'boolean') || !Object.values(data.rewards).every(value => ['pending', 'claimed'].includes(value))) throw new Error('Invalid progress state');
+        if (!Object.keys(data.flags).some(key=>key.startsWith('CAMP_WEAPONS_')))
+            Object.assign(data.flags,campTraderFlags(maps,data.random.encounter));
+        // Legacy laboratory saves already recorded the departure point on the first crossing.
+        if (data.flags.R01_WAKE && data.flags.R01_FIRST_TANK && data.returnPoints.r01_lab)
+            data.flags.R01_TRANSFER_OPEN=true;
+        // Older hunter saves could enter the upper depot with its map still concealed.
+        if (data.flags.R01_HUNTER_START && data.map.mapId === 'r01_lab') data.flags.R01_FALL = true;
         // Surface saves from the first playable already own the initial tank. Open the
         // return ramp so they can revisit the factory and earn the missing H-07 drop.
-        if (maps.r01_lab && data.flags.R01_WAKE === undefined && ['r01_world', 'r01_town'].includes(data.map.mapId)) {
+        if (maps.r01_lab && !data.flags.R01_HUNTER_START && data.flags.R01_WAKE === undefined
+            && ['r01_world', 'r01_town'].includes(data.map.mapId)) {
             for (const flag of ['R01_WAKE', 'R01_TOOLBAG', 'R01_ALARM', 'R01_BULKHEAD', 'R01_FALL', 'R01_POWER',
                 'R01_FIRST_TANK', 'R01_FACTORY_OPEN', 'R01_SURFACE']) data.flags[flag] = true;
         }
@@ -371,8 +439,8 @@ export class GameWorld {
             const savedLayout = migrating ? map.previousLayouts?.[savedVersion] : undefined;
             const previous = savedLayout ? {...map, ...savedLayout} : map;
             if (!passable(previous, p, mode)) throw new Error('Invalid saved map position');
-            if (returnPoint && portalAt(previous, p)) throw new Error('Return point overlaps portal');
-            if (passable(map, p, mode) && (!(returnPoint || migrating) || !portalAt(map, p))) return p;
+            if (returnPoint && portalAt(previous, p, data.flags)) throw new Error('Return point overlaps portal');
+            if (passable(map, p, mode) && (!(returnPoint || migrating) || !portalAt(map, p, data.flags))) return p;
 
             const left = map.originX || 0, top = map.originY || 0;
             let nearest: Position | undefined, best = Infinity;
@@ -380,7 +448,7 @@ export class GameWorld {
                 const distance = Math.abs(p.x-x) + Math.abs(p.y-y);
                 if (distance >= best) continue;
                 const candidate = {x,y,mapId:p.mapId,facing:p.facing};
-                if (portalAt(map, candidate) || movementBarrier(map, candidate, mode, data.flags)) continue;
+                if (portalAt(map, candidate, data.flags) || movementBarrier(map, candidate, mode, data.flags)) continue;
                 nearest = candidate; best = distance;
             }
             if (!nearest) throw new Error('No safe position in the rebuilt town');
@@ -409,6 +477,7 @@ export class GameWorld {
         const inventory = world.ecs.get(requireEntity(world.ecs, INVENTORY, 'inventory'), 'inventory');
         if (!validGold(inventory.money) || !Array.isArray(inventory.items) || !inventory.items.every(item => typeof item.instanceId === 'string' && item.instanceId.length > 0 && typeof item.templateId === 'string' && item.templateId.length > 0) || new Set(inventory.items.map(item => item.instanceId)).size !== inventory.items.length) throw new Error('Invalid inventory');
         for (const item of inventory.items) {
+            if (isVehicleDeposit(item.templateId)) throw new Error('Vehicle deposit is not an inventory item');
             if (item.ownerId === undefined) continue;
             const kind = isVehicleCargo(item.templateId) ? 'vehicle' : 'actor';
             const owner = world.ecs.query('identity',kind).find(entity => world.ecs.get(entity,'identity').persistentId === item.ownerId);
@@ -423,10 +492,23 @@ export class GameWorld {
         if (cannonCount > 1 || (data.flags.R01_20MM_REWARD && cannonCount !== 1)) throw new Error('Invalid recovered cannon ownership');
         const instanceKeys = new Set([...inventory.items.map(item => item.instanceId), ...Object.values(inventory.equippedIds || {}),
             ...(data.townLife?.storage || []).map(item => item.instanceId)]);
+        if (data.committedBattleIds.length) restoreDismountedCrew(world.ecs);
         const memberCount=validateParty(world.ecs,maps,data.flags,instanceKeys);
+        for (const entity of world.ecs.query('actor','driver')) {
+            const unit = world.ecs.get(entity,'actor');
+            const role = entity===hero ? undefined : world.ecs.get(entity,'partyMember').role;
+            const proficiency = restoredProficiency(unit,role);
+            if (!unit.proficiency) world.ecs.set(entity,'actor',{...unit,proficiency});
+        }
+        world.ecs.flush();
         if (fleet.length !== ids.length - 2 - memberCount) throw new Error('Invalid fleet');
         for (const entity of fleet) {
             const car = world.ecs.get(entity, 'vehicle'), identity = world.ecs.get(entity, 'identity');
+            const camouflage = car.camouflageSteps;
+            if (car.deposit !== undefined && (!isVehicleDeposit(car.deposit) || car.rental))
+                throw new Error('Invalid vehicle deposit');
+            if (camouflage !== undefined && (!Number.isSafeInteger(camouflage) || camouflage < 0 || camouflage > vehicleCamouflageDuration))
+                throw new Error('Invalid vehicle camouflage');
             if (identity.kind !== 'vehicle' || (identity.persistentId === GARAGE_RENTAL ? car.rental !== true : car.rental !== undefined))
                 throw new Error('Invalid fleet vehicle');
             if (entity === tank) {
@@ -442,6 +524,7 @@ export class GameWorld {
                 const safe = restorePosition(parked, 'drive');
                 if (safe !== parked) world.ecs.set(entity, 'position', safe);
             }
+            resolveVehicleSite(data,identity.persistentId);
             // Older saves implied an open main-gun mount. An explicitly opened S-E
             // mount also survives, including its newly modeled chassis weight.
             if (!car.mountSlots?.includes('mainGun')) {
@@ -449,6 +532,12 @@ export class GameWorld {
                 if (car.mountSlots?.includes('special') && !originalStock?.vehicle.mountSlots?.includes('special') && !car.mountUpgrades)
                     car.mountUpgrades = ['special'];
                 car.mountSlots = ['mainGun', ...(car.mountSlots ?? ['secondaryGun', ...(car.special ? ['special' as const] : [])])];
+            }
+            // Earlier Sandlark saves shared the narrow-track chassis. Keep their equipment
+            // and ammunition while providing the redesigned chassis's rear mount.
+            if (identity.persistentId === 'vehicle.workshop.sandlark' && car.chassis === 'part.r01.reed_chassis') {
+                car.chassis = 'part.r01.sandlark_chassis';
+                if (!car.mountSlots.includes('special')) car.mountSlots = [...car.mountSlots, 'special'];
             }
             const { armorLimit } = vehicleLoad(car);
             if (car.sp > car.maxSp && car.maxSp !== armorLimit) throw new Error('Invalid vehicle armor');

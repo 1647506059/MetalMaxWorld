@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归途 · 战车图鉴</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#10171e;--ink:#f3eee3;--line:#344149;--muted:#a8bec9;--hot:#ffbf69;--unit:128px}
+body{margin:0;background:#0c1116;color:var(--ink);font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1360px;margin:auto;padding:0 3vw 24px}
+header,nav,.controls,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:22px 0 16px;justify-content:space-between}
+h1{margin:0;font-size:25px;letter-spacing:2px}
+small,footer{color:var(--muted);font-size:13px}
+strong,output,a{color:var(--hot)}
+a{font-size:14px;text-underline-offset:4px}
+nav{position:sticky;top:0;z-index:1;padding:10px 0;background:#0c1116;border-block:1px solid var(--line);justify-content:space-between}
+select,button{font:inherit;color:inherit;border:1px solid #485b66;background:#1e2c36;border-radius:4px;padding:6px 9px;cursor:pointer}
+button:hover,select:hover{border-color:var(--hot)}
+button:first-of-type{background:#ffbe6d;color:#191914;font-weight:bold;min-width:64px}
+output{font-variant-numeric:tabular-nums;font-size:13px}
+#list{overflow:auto}
+article,.columns{display:grid;grid-template-columns:82px 320px repeat(4,minmax(calc(var(--unit) + 6px),1fr));min-width:max-content;place-items:center}
+article{background:var(--paper);border-bottom:1px solid #ffffff14}
+article:nth-child(odd){background:#1d2932}
+.columns{font-size:14px;color:var(--muted);padding:12px 0}
+.tag{background:#10171ef2;color:var(--ink);border-left:2px solid #eeae58;padding:6px 12px;text-align:center;font-size:18px}
+.tag strong{display:block;font:600 14px/1.8 monospace}
+canvas{display:block;width:var(--unit);height:var(--unit);image-rendering:pixelated}
+canvas.battle{width:320px;height:128px}
+article[hidden]{display:none}
+[data-bg="grid"] article{background:repeating-conic-gradient(#24282a 0 25%,#15191b 0 50%) 0 0/20px 20px}
+[data-bg="sand"] article{background:#dfb77a}
+[data-bg="grass"] article{background:#7aab47}
+footer{padding:14px 0;justify-content:space-between}
+#error{color:#ff9a74}
+#fits{padding:12px 0;border-bottom:1px solid var(--line)}
+#fits[hidden]{display:none}
+#fits label{color:var(--muted)}
+#fits select{color:var(--ink)}
+input{accent-color:var(--hot)}
+@media(max-width:760px){
+main{padding:0 12px}.columns{display:none}article{margin-block:10px;grid-template-columns:repeat(4,minmax(max(78px,var(--unit)),1fr));gap:6px 0;padding:8px 0}
+.tag{grid-column:1/-1;font-size:16px;width:auto}.tag strong{display:inline;margin-right:8px}
+canvas.battle{grid-column:1/-1}
+nav{position:static}.controls{gap:6px}select,button{font-size:14px}header{padding:12px 0}
+}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs id="paint"></defs></svg>
+<main>
+<header><div><h1>归途 <strong>／</strong> 战车图鉴</h1><small>战斗配装与地图四向　下 · 左 · 右 · 上</small></div>
+<a href="pickup-heavy.png">查看沙脊换炮与磐炉侧面</a></header>
+<nav>
+<div class="controls">
+<select id="filter" aria-label="车型"><option value="all">编号战车 9 辆</option><option value="workshop">工坊车与归途</option><option value="pair">沙脊与磐炉</option></select>
+<select id="mode" aria-label="动作"><option value="drive">行驶</option><option value="idle">待机</option></select>
+<button id="toggle">暂停</button><button id="step">单步</button><button id="restart">从头播放</button>
+<select id="speed" aria-label="播放速度"><option value=".25">25%</option><option value=".5">50%</option><option value="1" selected>100%</option><option value="2">200%</option></select>
+<select id="zoom" aria-label="地图缩放"><option value="32">地图 32px</option><option value="64">原图 1×</option><option value="128" selected>放大 2×</option><option value="192">放大 3×</option></select>
+<select id="bg" aria-label="背景"><option value="dark">深色</option><option value="grid">透明棋盘</option><option value="grass">草地</option><option value="sand">沙地</option></select>
+</div><output id="status">正在读取图集</output>
+</nav>
+<div class="controls" id="fits" hidden>
+<label>全车主炮 <select id="barrel"><option value="-1">各车初装</option></select></label>
+<label>副炮 <select id="sidearm"><option value="-1">各车初装</option></select></label>
+<label>S-E <select id="pod"><option value="-1">各车初装</option></select></label>
+<button id="local">试装折管炮与铆钉炮</button>
+<button id="stock">恢复初装</button>
+<a href="../local-parts/comparison.png">两套武器对照</a>
+<a href="02/turret/loadouts.png">沙脊 20 款主炮</a>
+<a href="../brakes/main-guns.png">制退器近景</a><a href="loadouts.png">四向换装对照</a><a href="../brakes/nine-vehicle-preview.png">战斗对照</a>
+</div>
+<div id="error" role="alert"></div>
+<section id="list"><div class="columns"><span>车型</span><span>战斗 · 侧面</span><span>朝下</span><span>朝左</span><span>朝右</span><span>朝上</span></div></section>
+<footer><span>地图和战斗共用配装选择。试装只展示外观，实际槽位、承重和弹药以游戏为准。</span><a href="compare.png">九车静态总图</a></footer>
+</main>
+<script src="review-data.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const list=el('list'),rows=[]
+// Cocos Sprite samples source luminance before applying the vehicle's RGB colour.
+// Filter only the hull, main mount and barrel. The two auxiliary layers use their original palette.
+const workshop=[
+  {id:'ranger',name:'巡路车',tag:'购入',paint:'#ffc76a',initial:['item.first_main_gun','','']},
+  {id:'loaner',name:'工坊备车',tag:'租借',paint:'#8cdeff',initial:['item.first_main_gun','item.machine_gun','']}
+]
+function enamel(car){
+  const svg=name=>document.createElementNS('http://www.w3.org/2000/svg',name)
+  const filter=svg('filter'),matrix=svg('feColorMatrix')
+  filter.id='coat-'+car.id
+  filter.setAttribute('color-interpolation-filters','sRGB')
+  const values=car.paint.slice(1).match(/../g).flatMap(hex=>[.2126,.7152,.0722,0,0].map(c=>c*parseInt(hex,16)/255))
+  matrix.setAttribute('values',values.concat([0,0,0,1,0]).join(' '))
+  filter.append(matrix)
+  el('paint').append(filter)
+  return 'url(#'+filter.id+')'
+}
+let frame=0,elapsed=0,last=0,playing=true
+function readImage(url,w,h){
+  return new Promise((resolve,reject)=>{
+    const pic=new Image()
+    pic.onload=()=>pic.naturalWidth===w && pic.naturalHeight===h ? resolve(pic) : reject(Error('图片尺寸不匹配 '+url))
+    pic.onerror=()=>reject(Error('无法读取 '+url))
+    pic.src=url
+  })
+}
+function canvas(row,width,height,label){
+  const c=document.createElement('canvas')
+  c.width=width
+  c.height=height
+  c.setAttribute('aria-label',label)
+  row.append(c)
+  const context=c.getContext('2d')
+  context.imageSmoothingEnabled=false
+  return context
+}
+function durations(){return el('mode').value==='idle' ? [200] : fleet.frameMs}
+function draw(){
+  const frames=durations()
+  for(const r of rows) if(!r.node.hidden) r.views.forEach((ctx,col)=>{
+    ctx.clearRect(0,0,64,64)
+    if(r.sample)r.sample(ctx,col,frame)
+    else ctx.drawImage(r.sheet,col*64,frame*64,64,64,0,0,64,64)
+  })
+  el('status').textContent=(frames.length===1?'待机':'行驶')+'　'+(frame+1)+' / '+frames.length+' 帧　'+frames[frame]+' ms · '+(playing?'播放中':'已暂停')
+  el('toggle').textContent=playing?'暂停':'播放'
+}
+function tick(now){
+  if(playing && last){
+    const times=durations()
+    elapsed+=(now-last)*fleet.rate*Number(el('speed').value)
+    elapsed%=times.reduce((a,b)=>a+b,0)
+    while(elapsed>=times[frame]){
+      elapsed-=times[frame]
+      frame=(frame+1)%times.length
+      draw()
+    }
+  }
+  last=now
+  requestAnimationFrame(tick)
+}
+function mapSample(ctx,col,frame,base,gear,guns,aux,paint){
+  function layer(sheet,block,height,top=0){
+    const x=block%8*256+col*64,y=Math.floor(block/8)*height
+    if(paint && sheet===guns)ctx.filter=paint
+    ctx.drawImage(sheet,x,y,64,height,0,top,64,height)
+    if(paint && sheet===guns)ctx.filter='none'
+  }
+  const [main,secondary,special]=gear, bands=fleet.fitting.bands
+  layer(guns,base+frame,64)
+  if(special)layer(aux,special.block,32,bands[0][col])
+  if(main)layer(guns,main.block,64)
+  if(secondary)layer(aux,secondary.block,32,bands[1][col])
+}
+async function fitControls(){
+  const p=fleet.fitting
+  const [atlas,guns,aux]=await Promise.all([
+    readImage('../../../client/assets/resources/gameplay/v1/tank-battle-atlas.png',...p.size),
+    readImage('guns.png',2048,1664),
+    readImage('accessories.png',2048,1216)
+  ])
+  const ids=['barrel','sidearm','pod']
+  for(const [j,id] of ids.entries()){
+    const menu=el(id)
+    menu.add(new Option('空槽',0))
+    for(const key of p.options[j])menu.add(new Option(p.names[key],key))
+    menu.onchange=dress
+  }
+  function dress(){
+    for(const r of rows){
+      const parts=p.profiles[r.profile],initial=r.stock?.initial ?? parts.initial
+      const keys=ids.map((id,j)=>el(id).value==='-1'?initial[j]:el(id).value)
+      const gear=keys.map(key=>parts.parts[key])
+      const [main,secondary,special]=gear
+      r.sample=(ctx,col,frame)=>mapSample(ctx,col,frame,parts.base,gear,guns,aux,r.paint)
+      r.gun.canvas.setAttribute('aria-label',r.name+' '+keys.map(k=>p.names[k]||'空').join(' '))
+      r.gun.clearRect(0,0,320,128)
+      for(const part of [parts.body,special,main&&parts.carrier,main,secondary]){
+        if(!part)continue
+        const src=part.frame
+        if(r.paint && part!==special && part!==secondary)r.gun.filter=r.paint
+        r.gun.drawImage(atlas,src.x,src.y,src.w,src.h,part.x,part.y-52,part.w,part.h)
+        if(r.paint)r.gun.filter='none'
+      }
+    }
+    draw()
+  }
+  el('local').onclick=()=>{
+    el('barrel').value='item.gravel.fold'
+    el('sidearm').value='item.bridge.riveter'
+    el('pod').value='0'
+    dress()
+  }
+  el('stock').onclick=()=>{for(const id of ids)el(id).value='-1';dress()}
+  dress()
+  el('fits').hidden=false
+}
+async function start(){
+  const images=await Promise.all(fleet.names.map((name,i)=>{
+    const n=String(i+1).padStart(2,'0')
+    return Promise.all([n,name,readImage(n+'/drive.png',256,128),readImage(n+'/battle.png',320,180)])
+  }))
+  for(const car of workshop) images.push([car.id,car.name,images[0][2],images[0][3],car])
+  for (const [n,name,sheet,battle,stock] of images){
+    const node=document.createElement('article')
+    el('filter').add(new Option((stock?.tag ?? n)+' '+name,n))
+    const tag=document.createElement('div'),id=document.createElement('strong')
+    tag.className='tag'
+    id.textContent=stock?.tag ?? n
+    if(stock) {id.style.color=stock.paint;tag.style.borderColor=stock.paint}
+    tag.append(id,name)
+    node.append(tag)
+    const gun=canvas(node,320,128,name+'战斗初装')
+    gun.canvas.className='battle'
+    gun.drawImage(battle,0,52,320,128,0,0,320,128)
+    const views=['下','左','右','上'].map(d=>canvas(node,64,64,name+'朝'+d))
+    rows.push({node,n,name,views,sheet,gun,stock,profile:stock?0:Number(n)-1,paint:stock?enamel(stock):null})
+    list.append(node)
+  }
+  el('toggle').onclick=()=>{playing=!playing;last=0;draw()}
+  el('step').onclick=()=>{playing=false;elapsed=0;frame=(frame+1)%durations().length;draw()}
+  el('restart').onclick=el('mode').onchange=()=>{frame=elapsed=last=0;playing=true;draw()}
+  el('filter').onchange=()=>{
+    const choice=el('filter').value
+    for(const r of rows) r.node.hidden=choice==='pair' ? !['02','08'].includes(r.n)
+      : choice==='workshop' ? !r.stock && r.n!=='01'
+      : choice==='all' ? !!r.stock : choice!==r.n
+    draw()
+  }
+  el('bg').onchange=()=>list.dataset.bg=el('bg').value
+  el('zoom').onchange=()=>list.style.setProperty('--unit',el('zoom').value+'px')
+  if(location.hash==='#workshop')el('filter').value='workshop'
+  if(innerWidth<760)el('zoom').value='64'
+  el('zoom').onchange()
+  el('bg').onchange()
+  el('filter').onchange()
+  requestAnimationFrame(tick)
+  try {await fitControls()} catch(err){el('error').textContent='换装预览不可用，仍可查看各车初装。'+err.message}
+}
+start().catch(err=>{el('status').textContent='读取失败';el('error').textContent=err.message+'。请保留同目录的图集和 review-data.js。'})
+</script>
+</html>

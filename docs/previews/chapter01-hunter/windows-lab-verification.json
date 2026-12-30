@@ -1,0 +1,287 @@
+{
+  "engine": "3.8.8",
+  "target": "Windows x64",
+  "archive": "MetalMaxWorld-Hunter-Windows-x64.zip",
+  "bytes": 52924281,
+  "sha256": "fb54874fd3635535b3721a61f6b1e1a9a46e984c178547905bbf533ce73bdffa",
+  "executableSha256": "e3434c813fb56bfc3e53818fab59447ebac8e5c158360184d9aacf671f4e74f0",
+  "startedAt": "2026-12-25T08:25:17.433Z",
+  "finishedAt": "2026-12-25T08:26:54.618Z",
+  "passed": true,
+  "checks": [
+    "keyboard-bag-return",
+    "held-menu-key-release",
+    "tap-faces-only",
+    "partial-stop-and-save",
+    "held-turn-at-laboratory-wall",
+    "equip-recovered-gun",
+    "paid-armor-through-shop",
+    "bought-and-equipped-human-gear",
+    "sold-spare-gun",
+    "bought-field-supplies",
+    "upgraded-chassis",
+    "verified-repair-quote",
+    "used-purchased-shell-box",
+    "vehicle-equipment-counter",
+    "bar-rumor",
+    "town-room-round-trips",
+    "region-map",
+    "story-vehicle-battle",
+    "guild-payout",
+    "restored-post-bounty-equipment-and-ledger",
+    "exact-save-move-load",
+    "backup-save-restore",
+    "corrupt-save-preserves-current-game"
+  ],
+  "guildBalances": [
+    108,
+    108,
+    280,
+    580,
+    580,
+    580
+  ],
+  "checkpoints": [
+    {
+      "name": "laboratory-awakening",
+      "scene": "Town_RustRiver",
+      "map": "r01_lab",
+      "position": {
+        "x": 4,
+        "y": 7,
+        "facing": "east",
+        "mapId": "r01_lab"
+      },
+      "gold": 0
+    },
+    {
+      "name": "first-vehicle",
+      "scene": "Town_RustRiver",
+      "map": "r01_lab",
+      "position": {
+        "x": 29,
+        "y": 14,
+        "facing": "west",
+        "mapId": "r01_lab"
+      },
+      "gold": 0,
+      "ammo": 12,
+      "armor": 20
+    },
+    {
+      "name": "h07-encounter",
+      "scene": "Town_RustRiver",
+      "map": "r01_factory",
+      "position": {
+        "x": 12,
+        "y": 13,
+        "facing": "east",
+        "mapId": "r01_factory"
+      },
+      "gold": 0,
+      "ammo": 12,
+      "armor": 20
+    },
+    {
+      "name": "h07-victory",
+      "scene": "Town_RustRiver",
+      "map": "r01_factory",
+      "position": {
+        "x": 12,
+        "y": 13,
+        "facing": "east",
+        "mapId": "r01_factory"
+      },
+      "gold": 80,
+      "ammo": 10,
+      "armor": 20
+    },
+    {
+      "name": "first-upgrade",
+      "scene": "Town_RustRiver",
+      "map": "r01_factory",
+      "position": {
+        "x": 12,
+        "y": 13,
+        "facing": "east",
+        "mapId": "r01_factory"
+      },
+      "gold": 80,
+      "ammo": 10,
+      "armor": 20
+    },
+    {
+      "name": "factory-survivor-on-the-road",
+      "scene": "World_R01",
+      "map": "r01_world",
+      "position": {
+        "x": 31,
+        "y": 35,
+        "facing": "south",
+        "mapId": "r01_world"
+      },
+      "gold": 80,
+      "ammo": 10,
+      "armor": 20
+    },
+    {
+      "name": "father-reunion",
+      "scene": "Town_Interior",
+      "map": "r01_town_room_father",
+      "position": {
+        "x": 5,
+        "y": 6,
+        "facing": "north",
+        "mapId": "r01_town_room_father"
+      },
+      "gold": 108,
+      "ammo": 10,
+      "armor": 17
+    },
+    {
+      "name": "rivetjaw-encounter",
+      "scene": "World_R01",
+      "map": "r01_world",
+      "position": {
+        "x": 70,
+        "y": 33,
+        "facing": "north",
+        "mapId": "r01_world"
+      },
+      "gold": 130,
+      "ammo": 10,
+      "armor": 34
+    },
+    {
+      "name": "rivetjaw-victory",
+      "scene": "World_R01",
+      "map": "r01_world",
+      "position": {
+        "x": 70,
+        "y": 33,
+        "facing": "north",
+        "mapId": "r01_world"
+      },
+      "gold": 280,
+      "ammo": 7,
+      "armor": 19
+    },
+    {
+      "name": "bounty-claimed",
+      "scene": "Town_Interior",
+      "map": "r01_town_room_guild",
+      "position": {
+        "x": 5,
+        "y": 7,
+        "facing": "north",
+        "mapId": "r01_town_room_guild"
+      },
+      "gold": 580,
+      "ammo": 7,
+      "armor": 19
+    },
+    {
+      "name": "post-bounty-outfit",
+      "scene": "Town_Interior",
+      "map": "r01_town_room_home-2",
+      "position": {
+        "x": 2,
+        "y": 3,
+        "facing": "north",
+        "mapId": "r01_town_room_home-2"
+      },
+      "gold": 101,
+      "ammo": 11,
+      "armor": 19
+    },
+    {
+      "name": "save-restored",
+      "scene": "Town_RustRiver",
+      "map": "r01_town",
+      "position": {
+        "x": 32,
+        "y": 7,
+        "facing": "south",
+        "mapId": "r01_town"
+      },
+      "gold": 101,
+      "ammo": 11,
+      "armor": 19
+    },
+    {
+      "name": "bad-save-preserved",
+      "scene": "Town_RustRiver",
+      "map": "r01_town",
+      "position": {
+        "x": 32,
+        "y": 7,
+        "facing": "south",
+        "mapId": "r01_town"
+      },
+      "gold": 101,
+      "ammo": 11,
+      "armor": 19
+    }
+  ],
+  "captures": [
+    {
+      "file": "h07-cannon-hit.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "归途与阿岚攻击失控试验体 H-07，造成 55 伤害。"
+    },
+    {
+      "file": "first-upgrade.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "rust-river-survey.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "guild-payout-dialogue.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "equipped-protagonist.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "workshop-quote.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "town-map.png",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "runtimeExceptions": [],
+  "generatedInputs": [
+    {
+      "file": "main.js",
+      "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365"
+    },
+    {
+      "file": "jsb-adapter/web-adapter.js",
+      "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1"
+    },
+    {
+      "file": "assets/main/index.js",
+      "sha256": "aadb0167b49ab74bd5152fd1b04136dc493bc01319e2321f4b091b51e59e0ab8"
+    }
+  ],
+  "loadedInputsMatchExport": true,
+  "generatedInputsUnchanged": true,
+  "isolatedSave": true,
+  "cleanup": {
+    "testProcessStopped": true,
+    "executableAliasRemoved": true,
+    "saveJunctionRemoved": true
+  }
+}

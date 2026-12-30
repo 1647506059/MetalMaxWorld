@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归途 · 武器试射场</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1015;--panel:#131a21;--key:#ffcd80;--muted:#a3b1bb;--line:#33404b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf0ed;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:clamp(10px,2.5vw,40px)}
+header,nav,.track,.bar,.info,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.info{justify-content:space-between}header{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2.1vw,30px);letter-spacing:.12em}h2{font-size:24px}
+small,.muted,output{color:var(--muted);font-size:14px}b,em{font-style:normal;color:var(--key)}
+button,select,input[type=search]{font:inherit;line-height:1.4;background:#1b252e;border:1px solid #42505d;color:inherit;border-radius:4px;padding:8px 11px}
+button,select{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{color:#ffe2a6;border-color:var(--key)}
+button[aria-pressed=true],.primary{background:var(--key);color:#1a1712;font-weight:700;border-color:var(--key)}
+input{accent-color:var(--key)}.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:18px}
+aside,section{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:7px}
+aside{display:flex;flex-direction:column;gap:10px;min-height:0}
+nav{flex-wrap:nowrap;gap:4px}nav button{flex:1;white-space:nowrap;font-size:13px;padding:8px 1px}input[type=search]{width:100%}
+#list{height:0;min-height:325px;flex:1;overflow:auto;scrollbar-color:#475463 transparent}
+#list button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-radius:0;text-align:left;padding:11px 8px;border-bottom:1px solid #26323b}
+#list button[aria-pressed=true]{background:#342c20;color:var(--key);box-shadow:inset 3px 0 var(--key)}
+#list span{font:13px ui-monospace,monospace;color:#97a8b7}#list small{margin-left:auto}
+section{padding:clamp(11px,1.4vw,22px);min-width:0}
+.info{margin:0 0 14px} .info small{font-size:15px}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#070a0d;border:1px solid #06090c}
+.check{background:repeating-conic-gradient(#151c24 0 25%,#24303b 0 50%) 0 / 28px 28px}
+.track{margin:14px 0;gap:14px}.track input{flex:1;min-width:60px}
+output{font-variant-numeric:tabular-nums}label{display:inline-flex;align-items:center;gap:6px}
+#phase{display:block;min-width:4em;text-align:center}#loop{width:16px;height:16px}
+.bar{margin:11px 0 0;gap:8px}.rule{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+#note{color:#ccd4d8;margin:14px 0 0;min-height:3em}#error{color:#ffb283}footer{font-size:14px;color:var(--muted);margin-top:14px}
+#cuts{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:8px 0 12px}
+#cuts button{min-width:0;padding:3px;font-size:13px}
+#cuts canvas{border:0;background:#07090c}
+#pulses{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0}
+#pulses button{font-size:13px;padding:5px 8px;font-variant-numeric:tabular-nums}
+#pulses button[aria-current=true]{border-color:var(--key);color:var(--key);background:#32291c}
+#sheet a{color:var(--key)}#sheet{margin-top:10px}
+@media(max-width:560px){#cuts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:870px){.layout{display:flex;flex-direction:column;gap:10px}aside{order:1}#list{min-height:0;flex:none;height:225px}header{margin-bottom:12px;padding-bottom:10px}header small{display:none}select,button{font-size:14px;padding:7px 8px}.info{margin-bottom:10px}.track{gap:6px}#count{font-size:12px}#note{font-size:14px}h2{font-size:20px}}
+</style>
+<main>
+<header><h1><b>归途</b>　武器试射场</h1><small id="total">战斗实帧　/　载入中</small></header>
+<div class="layout">
+<aside>
+<nav><button data-type="main">主炮</button><button data-type="special">S-E</button><button data-type="secondary">副炮</button><button data-type="personal">人物</button></nav>
+<input id="query" type="search" placeholder="搜索全部武器，如 125、雷电" aria-label="搜索武器">
+<div id="list"></div>
+</aside>
+<section>
+<div class="info"><div><em id="type"></em><h2 id="name">正在读取装备表…</h2></div><small id="stats"></small></div>
+<canvas id="stage" width="960" height="400" aria-label="从右向左射击的战场"></canvas>
+<div class="track"><b id="phase">准备</b><input id="seek" type="range" min="0" max="1" value="0" aria-label="动作帧"><output id="count"></output></div>
+<div class="bar"><button id="play" class="primary">暂停</button><button id="back">上一帧</button><button id="next">下一帧</button><button id="zero">重播</button><button id="hit">到命中帧</button><button id="audio" aria-pressed="false">开启音效</button>
+<select id="rate" aria-label="播放速度"><option value=".25">25%</option><option value=".5">50%</option><option value="1" selected>100%</option><option value="2">200%</option></select><label><input id="loop" type="checkbox" checked>循环预览</label></div>
+<div class="bar rule"><select id="car" aria-label="试射战车"></select><select id="bg" aria-label="战场背景"></select>
+<select id="mode" aria-label="对照模式"><option value="">游戏实战</option><option value="ground">原图地爆 · 05</option><option value="01">FC 参考 · 普通爆炸 01</option><option value="27">FC 参考 · 大型爆炸 27</option><option value="fire">原图火柱</option><option value="arc">原图放电</option></select></div>
+<p id="note"></p><div id="pulses" aria-label="声音时点，点击定位并单独试听"></div><p id="error" role="status">正在加载项目本地素材…</p>
+<div id="sheet" hidden><div class="row"><small>05 地爆 · 点切片定位</small><a href="../../../docs/previews/chapter01-hunter/ground-burst-205-220.mp4" target="_blank" rel="noopener">205、220 有声连播 ↗</a><a href="../../fc_combat/downloads/metal-max-attack-animation.png" target="_blank" rel="noopener">查看整张原图 ↗</a></div><div id="cuts"></div></div>
+<div class="row"><button id="prevGun">↑ 上一件</button><small id="pos"></small><button id="nextGun">下一件 ↓</button></div>
+</section></div>
+<footer>方向键上下换武器，左右逐帧。空格播放或暂停。试射使用高耐久靶，演示完整攻击范围，换车仅切换车体和挂点，不改存档。音效按原速播放。</footer>
+</main>
+<script src="range.generated.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fail=msg=>$('error').textContent=msg;
+if(typeof rangeData==='undefined'){fail('缺少同目录的 range.generated.js。');throw Error('No range data')}
+const {guns:mounted,personal,models,bank,textures,sounds,backgrounds,effects,dt,ground,drivers,styles}=rangeData;
+const guns=[...mounted,...personal];
+const root='../../../client/assets/resources/gameplay/v1/', pictures={},tracks={};
+const ctx=$('stage').getContext('2d');ctx.imageSmoothingEnabled=false;
+const names={main:'主炮',special:'S-E',secondary:'副炮',personal:'人物'},scope={single:'单体',group:'同组',all:'全体'};
+const tabs=document.querySelectorAll('[data-type]');
+let gun=guns.find(g=>g.id==='item.fc.54'),last=0,time=0,playing=true,ready=false,audible=false,frame=0,cycle=0,visible=[];
+const reference=()=>$('mode').value;
+const refLabels={ground:'地爆 05','01':'普通爆炸 01','27':'大型爆炸 27',fire:'火柱',arc:'放电'};
+const groundTicks=ground.frames.reduce((n,c)=>n+c.ticks,ground.clearTicks);
+const ticks=()=>reference()==='ground'?groundTicks:reference()?33:gun.timeline.length;
+const duration=()=>reference()?ticks()*dt:gun.duration;
+const at=i=>reference()?dt*i:gun.timeline[i][0];
+const impact=()=>reference()?0:gun.impact;
+const refSounds={ground:ground.sound.key,fire:'flameJet',arc:'discharge','01':'cannonImpact','27':'cannonImpact'};
+const soundList=()=>reference()?[[0,refSounds[reference()]]]:gun.cues;
+const soundNames={guidance:'引导脉冲',interceptHit:'截击命中',bladeHit:'斩击',boltHit:'穿刺',powderShot:'枪声',shot:'发射',cannon:'开火',cannonImpact:'爆炸',groundImpact:'地爆',impact:'命中',burstShot:'点射',
+  rocketFire:'推进',launcher:'点火',beamFire:'光束',beamImpact:'脉冲',flameJet:'喷火',discharge:'放电',heavyLaunch:'重炮'};
+const pulseButtons=[];
+function showPulses(){
+  const panel=$('pulses');panel.replaceChildren();pulseButtons.length=0;
+  const hint=document.createElement('small');hint.textContent='单独试听';panel.append(hint);
+  for(const [ms,key] of soundList()){
+    const b=document.createElement('button');
+    b.textContent=soundNames[key]+' · '+Math.round(ms)+' ms';
+    b.title=(key==='guidance'?'项目合成，对应调用 ':'调用 ')+drivers[key]+'　'+sounds[key].split('/').pop();
+    b.onclick=()=>{
+      const i=reference()?0:gun.timeline.findIndex(row=>row[0]+.005>=ms);
+      seek(i);playCue(key);
+    };
+    panel.append(b);pulseButtons.push({b,ms});
+  }
+}
+const pad=n=>String(n).padStart(2,'0');
+$('total').textContent=guns.length+' 件武器　/　'+models.length+' 辆战车　/　960 × 400';
+models.forEach((name,i)=>$('car').add(new Option(name,i)));
+for(const [id,v] of Object.entries(backgrounds))$('bg').add(new Option(v.name,id));
+$('bg').add(new Option('透明棋盘','check'));$('bg').add(new Option('深色背景','dark'));$('bg').value='scrapyard';
+for(const tab of tabs){
+  const type=tab.dataset.type;
+  tab.textContent=names[type]+' '+guns.filter(g=>g.weapon===type).length;
+  tab.onclick=()=>{$('query').value='';choose(guns.find(g=>g.weapon===type))};
+}
+for(const item of mounted.filter(g=>g.weapon==='main'&&g.clip===ground.clip)){
+  const b=document.createElement('button');
+  b.dataset.gun=item.id;b.textContent=item.name.replace('加农炮',' 炮');
+  b.onclick=()=>{$('query').value='';choose(item)};
+  $('car').before(b);
+}
+function list(){
+  const q=$('query').value.trim().toLowerCase();
+  for(const tab of tabs)tab.setAttribute('aria-pressed',!q&&gun.weapon===tab.dataset.type);
+  visible=guns.filter(g=>q?g.name.toLowerCase().includes(q):g.weapon===gun.weapon);
+  $('list').replaceChildren();
+  visible.forEach((g,i)=>{
+    const b=document.createElement('button'),idx=document.createElement('span'),target=document.createElement('small');
+    b.setAttribute('aria-pressed',g===gun);idx.textContent=pad(i+1);target.textContent=scope[g.scope];
+    b.append(idx,g.name,target);b.onclick=()=>choose(g);$('list').append(b);
+    if(g===gun)$('pos').textContent=(i+1)+' / '+visible.length;
+  });
+  if(!visible.length){$('list').textContent='没有找到这件武器';$('pos').textContent='0 / 0'}
+}
+function choose(g){
+  if(!g)return;
+  gun=g;$('mode').value='';list();
+  const b=$('list').querySelector('[aria-pressed=true]');
+  if(b){const pane=$('list'),y=b.getBoundingClientRect().top-pane.getBoundingClientRect().top;
+    if(y<0)pane.scrollTop+=y;else if(y+b.offsetHeight>pane.clientHeight)pane.scrollTop+=y+b.offsetHeight-pane.clientHeight}
+  reload();
+}
+function move(by){if(visible.length)choose(visible[(visible.indexOf(gun)+by+visible.length)%visible.length])}
+$('query').oninput=()=>{list();if(visible.length&&!visible.includes(gun))choose(visible[0])};
+$('nextGun').onclick=()=>move(1);$('prevGun').onclick=()=>move(-1);
+const groundView=()=>reference()?reference()==='ground':gun.clip===ground.clip;
+const sourceSheet=new Image(), cuts=[];
+sourceSheet.onload=()=>{
+  let start=0;
+  for(const [i,cell] of ground.frames.entries()){
+    const [x,y,w,h]=cell.source, index=start, b=document.createElement('button'), c=document.createElement('canvas');
+    c.width=76;c.height=68;
+    c.getContext('2d').drawImage(sourceSheet,x,y,w,h,38-Math.floor(w/2)+(cell.offsetX||0),64-h-(cell.baselineOffset||0),w,h);
+    b.title='原图 ('+x+', '+y+') · '+w+' × '+h+' · '+cell.ticks+' 帧';
+    b.append(c,['起爆','火柱','闪光','火团','主爆','余波','飞散','余火','消散'][i]);
+    b.onclick=()=>seek(reference()?index:gun.timeline.findIndex(([ms])=>ms+.005>=gun.impact+dt*index));
+    $('cuts').append(b);
+    cuts.push({b,index,end:start+=cell.ticks});
+  }
+};
+sourceSheet.onerror=()=>fail('原图未能载入，仍可查看游戏内的爆炸。');
+sourceSheet.src='../../fc_combat/'+ground.source;
+function reload(){
+  for(const b of document.querySelectorAll('[data-gun]'))b.setAttribute('aria-pressed',!reference()&&gun.id===b.dataset.gun);
+  const ref=reference(),label=ref?'原图对照':names[gun.weapon];
+  $('sheet').hidden=!groundView();
+  $('name').textContent=ref?refLabels[ref]:gun.name;
+  $('type').textContent=label+'　/　'+Math.round(duration())+' ms';
+  $('stats').textContent=ref?'项目参考 · 命中段':('攻击 '+gun.attack+'　'+scope[gun.scope]+'　'+(gun.role|| (gun.capacity?'弹仓 '+gun.capacity+' 发':'不耗弹')));
+  $('car').disabled=!!ref||gun.weapon==='personal';$('car').hidden=!ref&&gun.weapon==='personal';$('hit').disabled=!!ref;
+  $('hit').textContent=!ref&&gun.contacts.length>1?'下一次命中':'到命中帧';
+  $('note').textContent=ref==='ground'?'地爆 05 · 9 格原图，按动作记录播放 36 帧，第 37 帧清空。点击任一格定位。':effects.contacts[ref]?'取自所选原图，按项目时长播放。切回「游戏实战」查看武器的弹道与攻击范围。':ref?'仅播放项目已核对的命中帧和通用冲击声。切回「游戏实战」看所选武器的完整动作。':gun.note;
+  $('seek').max=ticks()-1;showPulses();restart();
+}
+function rectangles(bucket){
+  for(const item of bank[bucket]){
+    let color,x,y,w,h,a;
+    if(typeof item==='number'){
+      [color,w,h,a]=styles[Math.floor(item/1048576)];
+      x=item&1023;y=(item>>10)&1023;
+    }else [color,x,y,w,h,a]=item;
+    ctx.globalAlpha=a??1;ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
+  }
+}
+function draw(){
+  if(!ready)return;
+  ctx.globalAlpha=1;ctx.clearRect(0,0,960,400);
+  const bg=backgrounds[$('bg').value]?.frame;
+  $('stage').className=$('bg').value==='check'?'check':'';
+  if(bg)ctx.drawImage(pictures['battle-backgrounds'],bg.x,bg.y,bg.w,bg.h,0,0,960,400);
+  if(groundView()){
+    const tick=(at(frame)-impact()+.005)/dt;
+    for(const cut of cuts)cut.b.setAttribute('aria-pressed',tick>=cut.index&&tick<cut.end);
+  }
+  if(reference()){
+    let end=0;
+    const ref=reference(),contact=effects.contacts[ref];
+    const clip=(contact||effects.animations['cannon-hit-'+ref]).find(f=>(end+=f.durationMs)>frame*dt+.001);
+    if(clip){
+      const r=(contact?effects.shots:effects.frames)[clip.frame],scale=groundView()?4:3,w=r.w*scale,h=r.h*scale;
+      ctx.drawImage(pictures['battle-effects'],r.x,r.y,r.w,r.h,Math.round(480-w/2),Math.round(ref==='fire'?260-h:200-h/2),w,h);
+    }
+  }else{
+    const row=bank[gun.timeline[frame][1]], [under,sprites,over,shake]=bank[row[gun.weapon==='personal'?0:Number($('car').value)]];
+    ctx.save();ctx.translate(0,shake||0);
+    rectangles(under);
+    for(const index of bank[sprites]){
+      const [key,sx,sy,sw,sh,x,y,w,h,a]=bank[index];ctx.globalAlpha=a??1;
+      ctx.drawImage(pictures[key],sx,sy,sw,sh,x,y,w,h);
+    }
+    rectangles(over);ctx.restore();
+  }
+  const now=at(frame);
+  pulseButtons.forEach(({b,ms},i)=>b.setAttribute('aria-current',ms<=now+.005 && (pulseButtons[i+1]?.ms??Infinity)>now+.005));
+  $('seek').value=frame;
+  $('count').textContent=(frame+1)+' / '+ticks()+' 帧　'+Math.round(at(frame))+' ms';
+  const n=gun.contacts.filter(ms=>ms<=at(frame)+.005).length;
+  $('phase').textContent=reference()?'命中':!n?(gun.weapon==='personal'?'出招':'发射'):gun.contacts.length>1?'命中 '+n+'/'+gun.contacts.length:at(frame)>impact()+330?'收尾':'命中';
+}
+function silence(){for(const a of Object.values(tracks)){a.pause();a.currentTime=0}}
+function playCue(key){
+  const a=tracks[key]??=new Audio(root+sounds[key]);
+  if(key==='interceptHit'&&tracks.guidance)tracks.guidance.pause();
+  a.loop=key==='guidance'&&playing&&Number($('rate').value)<1;
+  a.volume=.45;a.currentTime=0;
+  a.play().catch(err=>{if(err.name!=='AbortError')fail('音效未能播放，请检查项目音频文件或浏览器声音设置。')});
+}
+function startSounds(t){
+  const cues=soundList();
+  while(cycle<cues.length&&cues[cycle][0]<=t+.0001){
+    const key=cues[cycle++][1];
+    if(audible)playCue(key);
+  }
+}
+function toggle(v){playing=v;last=performance.now();$('play').textContent=v?'暂停':'播放';if(!v)silence()}
+function restart(){silence();time=frame=cycle=0;toggle(true);if(ready){startSounds(0);draw()}}
+function seek(i){toggle(false);frame=Math.max(0,Math.min(i,ticks()-1));time=at(frame);cycle=soundList().filter(s=>s[0]<=time+.001).length;draw()}
+$('back').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+$('seek').oninput=()=>seek(+ $('seek').value);
+$('play').onclick=()=>time>=duration()?restart():toggle(!playing);
+$('zero').onclick=restart;
+$('hit').onclick=()=>{
+  const contact=gun.contacts.find(ms=>ms>at(frame)+.005)??gun.contacts[0];
+  seek(gun.timeline.findIndex(row=>row[0]+.005>=contact));
+};
+$('audio').onclick=()=>{audible=!audible;$('audio').setAttribute('aria-pressed',audible);$('audio').textContent=audible?'关闭音效':'开启音效';if(audible)restart();else silence()};
+$('mode').onchange=reload;$('car').onchange=restart;$('bg').onchange=draw;
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select')||e.altKey||e.metaKey||e.ctrlKey)return;
+  const run={ArrowLeft:()=>seek(frame-1),ArrowRight:()=>seek(frame+1),ArrowUp:()=>move(-1),ArrowDown:()=>move(1),' ':()=>$('play').click()}[e.key];
+  if(run){e.preventDefault();run()}
+});
+function tick(now){
+  if(playing){
+    const rate=Number($('rate').value);
+    time+=Math.max(0,now-last)*rate;
+    while(frame+1<ticks()&&at(frame+1)<=time)frame++;
+    startSounds(time);draw();
+    if(time>=duration()){
+      if(!$('loop').checked){playing=false;$('play').textContent='播放'}
+      else if(time>=Math.max(duration()+350*rate,audible?impact()+(soundList().some(([,k])=>k===ground.sound.key)?ground.sound.activeMs+100:1320)*rate:0))restart();
+    }
+  }
+  last=now;requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)toggle(false)});
+choose(gun);
+Promise.all(textures.map(key=>new Promise((ok,bad)=>{
+  const img=pictures[key]=new Image();img.onload=ok;img.onerror=()=>bad(key);
+  img.src=root+key+'.png';
+}))).then(()=>{ready=true;fail('');restart();requestAnimationFrame(tick)}).catch(key=>fail('无法加载 '+key+'.png，请保持项目目录结构。'));
+</script></html>

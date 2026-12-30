@@ -1,6 +1,114 @@
-﻿npcId	id	label	lineId	alternateLineId	requiresFlag
+npcId	id	label	lineId	alternateLineId	requiresFlag
+npc.r01.town.father	first_patch	问第一次补胎	father.patch	father.patch-salt	SALT_LEDGER
+npc.r01.town.vehicle	supply	问怎么补给	npc.r01.town.vehicle.supply_before	npc.r01.town.vehicle.supply	R01_HOME
+npc.r01.town.gunner	gun	问旧炮的余弹	npc.r01.town.gunner.gun
+npc.r01.town.gunner	load	问余重	npc.r01.town.gunner.load
+npc.r01.town.gunner	special	问S-E装弹	npc.r01.town.gunner.special_before	npc.r01.town.gunner.special	R01_HOME
 npc.r01.world.shazhou	eastern_goods	打听东部装备	shazhou.eastern-goods.before-home	shazhou.eastern-goods.after-home	R01_HOME
-npc.r01.world.laoshuan	vehicle	问问战车整备	laoshuan.vehicle		
-npc.r01.world.ahe	route	打听道路与营地	ahe.route		
+npc.r01.world.laoshuan	vehicle	问问战车整备	laoshuan.vehicle
+npc.r01.world.ahe	route	打听道路与营地	ahe.route
 npc.r01.town.bar	road	问北边的路	npc.r01.town.bar.road
 npc.r01.town.bar	town	问镇上的去处	npc.r01.town.bar.town
+npc.r01.town.bar	ledger	问工钱簿	npc.r01.town.bar.ledger	npc.r01.town.bar.ledger-return	PORT_MANIFEST
+npc.r01.camp.south.keeper	road	问路	npc.r01.camp.south.keeper.road
+npc.r01.camp.south.keeper	merchant	问商人	npc.r01.camp.south.keeper.merchant-items	npc.r01.camp.south.keeper.merchant-weapons	CAMP_WEAPONS_SOUTH
+npc.r01.camp.south.keeper	local	当地情报	npc.r01.camp.south.keeper.local
+npc.r01.camp.south.trader	goods	问货物	npc.r01.camp.south.trader.goods-items	npc.r01.camp.south.trader.goods-weapons	CAMP_WEAPONS_SOUTH
+npc.r01.world.south_resident	camp_news	问当地见闻	npc.r01.world.south_resident.camp-news
+npc.r01.camp.lake.keeper	road	问路	npc.r01.camp.lake.keeper.road
+npc.r01.camp.lake.keeper	merchant	问商人	npc.r01.camp.lake.keeper.merchant-items	npc.r01.camp.lake.keeper.merchant-weapons	CAMP_WEAPONS_LAKE
+npc.r01.camp.lake.keeper	local	当地情报	npc.r01.camp.lake.keeper.local
+npc.r01.camp.lake.trader	goods	问货物	npc.r01.camp.lake.trader.goods-items	npc.r01.camp.lake.trader.goods-weapons	CAMP_WEAPONS_LAKE
+npc.r01.world.lake_resident	camp_news	问当地见闻	npc.r01.world.lake_resident.camp-news
+npc.r01.camp.west.keeper	road	问路	npc.r01.camp.west.keeper.road
+npc.r01.camp.west.keeper	merchant	问商人	npc.r01.camp.west.keeper.merchant-items	npc.r01.camp.west.keeper.merchant-weapons	CAMP_WEAPONS_WEST
+npc.r01.camp.west.keeper	local	当地情报	npc.r01.camp.west.keeper.local
+npc.r01.camp.west.trader	goods	问货物	npc.r01.camp.west.trader.goods-items	npc.r01.camp.west.trader.goods-weapons	CAMP_WEAPONS_WEST
+npc.r01.world.west_resident	camp_news	问当地见闻	npc.r01.world.west_resident.camp-news
+npc.r01.camp.ferry.keeper	road	问路	npc.r01.camp.ferry.keeper.road
+npc.r01.camp.ferry.keeper	merchant	问商人	npc.r01.camp.ferry.keeper.merchant-items	npc.r01.camp.ferry.keeper.merchant-weapons	CAMP_WEAPONS_FERRY
+npc.r01.camp.ferry.keeper	local	当地情报	npc.r01.camp.ferry.keeper.local
+npc.r01.camp.ferry.trader	goods	问货物	npc.r01.camp.ferry.trader.goods-items	npc.r01.camp.ferry.trader.goods-weapons	CAMP_WEAPONS_FERRY
+npc.r01.world.ferryman	camp_news	问当地见闻	npc.r01.world.ferryman.camp-news
+npc.r01.camp.oasis.keeper	road	问路	npc.r01.camp.oasis.keeper.road
+npc.r01.camp.oasis.keeper	merchant	问商人	npc.r01.camp.oasis.keeper.merchant-items	npc.r01.camp.oasis.keeper.merchant-weapons	CAMP_WEAPONS_OASIS
+npc.r01.camp.oasis.keeper	local	当地情报	npc.r01.camp.oasis.keeper.local
+npc.r01.camp.oasis.trader	goods	问货物	npc.r01.camp.oasis.trader.goods-items	npc.r01.camp.oasis.trader.goods-weapons	CAMP_WEAPONS_OASIS
+npc.r01.world.oasis_resident	camp_news	问当地见闻	npc.r01.world.oasis_resident.camp-news
+npc.r07.docker	warehouse	问旧仓入口	npc.r07.docker.warehouse.before	npc.r07.docker.warehouse.after	PORT_KEY_RECEIVED
+npc.r07.docker	cargo	问药车货号	npc.r07.docker.cargo.before	npc.r07.docker.cargo.after	PORT_MANIFEST
+npc.r07.docker	cable	问拖轮缆绳	npc.r07.docker.cable.before	npc.r07.docker.cable.after	PORT_CABLE
+npc.r07.docker	bounty	问拖轮通缉	npc.r07.docker.bounty.before	npc.r07.docker.bounty.after	PORT_TUG_CLEAR
+npc.r07.docker	paid	问港口近况	npc.r07.docker.paid.before	npc.r07.docker.paid.after	PORT_TUG_REWARDED
+npc.r07.inspector	manifest	核对货单	npc.r07.inspector.manifest.before	npc.r07.inspector.manifest.after	PORT_MANIFEST
+npc.r07.inspector	witness	问签收经过	npc.r07.inspector.witness.before
+npc.r07.inspector	onward	问白垒去路	npc.r07.inspector.onward.before
+npc.r07.inspector	driver	查老鲁的签名	npc.r07.inspector.driver	npc.r07.inspector.driver-checked	PORT_MANIFEST
+npc.r08.nurse	protection	问防护	npc.r08.nurse.protection.before	npc.r08.nurse.protection.after	WARD_MASK
+npc.r08.nurse	vent	问消毒喷口	npc.r08.nurse.vent.before	npc.r08.nurse.vent.after	WARD_VENT_OFF
+npc.r08.nurse	stretcher	问担架螳	npc.r08.nurse.stretcher.before	npc.r08.nurse.stretcher.after	WARD_CLEAR
+npc.r08.nurse	rescue	问病人情况	npc.r08.nurse.rescue.before	npc.r08.nurse.rescue.after	WARD_RESCUED
+npc.r08.nurse	van	问救护车	npc.r08.nurse.van.before	npc.r08.nurse.van.after	WARD_RESCUED
+npc.r08.nurse	reward	问救援委托	npc.r08.nurse.reward.before	npc.r08.nurse.reward.after	WARD_REWARDED
+npc.r08.patient	wristband	问腕带货号	npc.r08.patient.wristband.before
+npc.r08.patient	journey	问转运经过	npc.r08.patient.journey.before
+npc.r08.patient	return	问能不能走	npc.r08.patient.return.before	npc.r08.patient.return.after	WARD_RESCUED
+npc.r08.patient	driver	问药车司机	npc.r08.patient.driver	npc.r08.patient.driver-safe	WARD_RESCUED
+npc.r07.equipment	equipment	问下车装备	npc.r07.equipment.equipment.before
+npc.r07.vehicle	load	问载重	npc.r07.vehicle.load.before
+npc.r08.equipment	defense	问病区防护	npc.r08.equipment.defense.before
+npc.r08.vehicle	return	问远行整备	npc.r08.vehicle.return.before
+npc.r09.lockman	water	问排水顺序	lock.water.before	lock.water.after	LOCK_DRAINED
+npc.r09.lockman	bubble	打听逆流钻	lock.bubble.before	lock.bubble.after	LOCK_DRILL_CLEAR
+npc.r09.lockman	cross	问过河办法	lock.ferry.before	lock.ferry.after	SALT_WINCH
+npc.r09.ferryman	chain	打听拖锚兽	salt.chain.before	salt.chain.after	SALT_ANCHOR_CLEAR
+npc.r09.ferryman	price	问两岸船费	salt.price.before	salt.price.after	LOCK_DRAINED
+npc.r09.ferryman	book	翻旧船账	salt.book.before	salt.book.after	SALT_LEDGER
+npc.r09.master	seat	查空车位	salt.seat.before	salt.seat.after	PORT_MANIFEST
+npc.r09.master	route	问回程和停车	salt.route.back
+npc.r09.equipment	weapon	问弹筒和飞龙火	salt.weapon.help
+npc.r09.vehicle	load	问炮和载重	salt.load.help
+npc.r09.master	roads	问北边的路	npc.r09.master.roads	npc.r09.master.roads-after	NORTH_RELAY
+npc.r10.keeper	drain	问水尺	npc.r10.keeper.drain	npc.r10.keeper.drain-after	BRIDGE_DRAINED
+npc.r10.keeper	hunt	问桥墩钉群	npc.r10.keeper.hunt	npc.r10.keeper.hunt-after	BRIDGE_RIVETS_CLEAR
+npc.r10.keeper	relay	问桥下的值班人	npc.r10.keeper.relay	npc.r10.keeper.relay-after	NORTH_RELAY
+npc.r10.porter	well	问反向车辙	npc.r10.porter.well	npc.r10.porter.well-after	WIND_STATION
+npc.r10.porter	hunt	问沙钟母虫	npc.r10.porter.hunt	npc.r10.porter.hunt-after	WIND_BROOD_CLEAR
+npc.r10.porter	relay	问脚夫换班	npc.r10.porter.relay	npc.r10.porter.relay-after	NORTH_RELAY
+npc.r10.wind.equipment	lens	问配镜材料	npc.r10.wind.equipment.lens	npc.r10.wind.equipment.lens-after	WIND_STATION
+npc.r10.bridge.vehicle	rivet	问副炮	npc.r10.bridge.vehicle.rivet
+npc.r11.crane	scythe	问悬索镰	npc.r11.crane.scythe	npc.r11.crane.scythe-after	FALLS_SCYTHE_CLEAR
+npc.r11.crane	rescue	问第二趟	npc.r11.crane.rescue	npc.r11.crane.rescue-after	FALLS_SAVED
+npc.r11.falls.inn	message	问闻岬的口信	npc.r11.falls.inn.message	npc.r11.falls.inn.message-after	FALLS_KEY
+npc.r11.falls.inn	road	问去塔集	npc.r11.falls.inn.road
+npc.r11.falls.vehicle	weights	问换炮	npc.r11.falls.vehicle.weights
+npc.r11.radio	echo	问伪报机	npc.r11.radio.echo	npc.r11.radio.echo-after	TOWER_ECHO_CLEAR
+npc.r11.radio	voice	问闻苇	npc.r11.radio.voice	npc.r11.radio.voice-after	TOWER_SILENT
+npc.r11.radio	manual	问人工报站	npc.r11.radio.manual	npc.r11.radio.manual-after	TOWER_SILENT
+npc.r11.tower.inn	road	问去鸣瀑	npc.r11.tower.inn.road
+npc.r11.tower.equipment	flare	问标灯枪	npc.r11.tower.equipment.flare
+npc.r10.keeper	falls	问河谷上游	npc.r10.keeper.falls
+npc.r10.porter	tower	问塔集	npc.r10.porter.tower
+npc.r11.wheel	empty	问那辆空车	npc.r11.wheel.empty	npc.r11.wheel.empty-after	FALLS_RECORD
+npc.r11.medic	code	问箱上货号	npc.r11.medic.code
+npc.r12.fireman	road	问怎么通车	npc.r12.fireman.road	npc.r12.fireman.road-after	COAL_CLEARED
+npc.r12.fireman	canal	问废水渠	npc.r12.fireman.canal	npc.r12.fireman.canal-after	COAL_VALVE
+npc.r12.forester	furnace	问喷炉车	npc.r12.forester.furnace	npc.r12.forester.furnace-after	COAL_FURNACE_DEFEATED
+npc.r12.forester	water	问怎么泄压	npc.r12.forester.water	npc.r12.forester.water-after	COAL_VALVE
+npc.r12.forester	lab	问研究所	npc.r12.forester.lab
+npc.r12.scholar	pupa	问玻璃蛹	npc.r12.scholar.pupa	npc.r12.scholar.pupa-after	COAL_PUPA_DEFEATED
+npc.r12.scholar	cooling	问冷却口	npc.r12.scholar.cooling	npc.r12.scholar.cooling-after	COAL_COOLANT
+npc.r12.scholar	wei	问闻苇	npc.r12.scholar.wei	npc.r12.scholar.wei-after	TOWER_CONTACT
+npc.r12.coal.inn	wages	问领工钱的人	npc.r12.coal.inn.wages	npc.r12.coal.inn.wages-after	COAL_PAGE
+npc.r12.coal.equipment	cloak	问防火	npc.r12.coal.equipment.cloak
+npc.r12.coal.vehicle	fan	问冷风机	npc.r12.coal.vehicle.fan
+npc.r13.marshal	gate	问哪条路能走	npc.r13.marshal.gate	npc.r13.marshal.gate-after	GRAVEL_POWER
+npc.r13.marshal	cutter	问履带闸刀	npc.r13.marshal.cutter	npc.r13.marshal.cutter-after	GRAVEL_CUTTER_DEFEATED
+npc.r13.dispatch	train	问末班货列	npc.r13.dispatch.train	npc.r13.dispatch.train-after	GRAVEL_TRAIN_DEFEATED
+npc.r13.dispatch	seven	问七号车	npc.r13.dispatch.seven	npc.r13.dispatch.seven-after	GRAVEL_FREED
+npc.r13.wei	copies	问是谁代签	npc.r13.wei.copies	npc.r13.wei.copies-after	GRAVEL_PAGE_RETURNED
+npc.r13.wei	brake	问两脚刹车	npc.r13.wei.brake	npc.r13.wei.brake-after	GRAVEL_FREED
+npc.r13.gravel.inn	passenger	问夜班	npc.r13.gravel.inn.passenger	npc.r13.gravel.inn.passenger-after	GRAVEL_FREED
+npc.r13.gravel.equipment	workshop	问镜片工房	npc.r13.gravel.equipment.workshop
+npc.r13.gravel.vehicle	guns	问选哪门炮	npc.r13.gravel.vehicle.guns	npc.r13.gravel.vehicle.guns-after	GRAVEL_FREIGHT
+npc.r13.yard.vehicle	switch	问分线闸	npc.r13.yard.vehicle.switch	npc.r13.yard.vehicle.switch-after	GRAVEL_SUPPORT

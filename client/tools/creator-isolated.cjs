@@ -28,6 +28,7 @@ child.once('exit', code => {
     }
     try { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.renameSync(source, target); }
     catch (error) { if (backup && !fs.existsSync(target)) fs.renameSync(backup, target); throw error; }
+    require('./windows-local-debug.cjs').repairPublishedAssets(root, isolated);
     for (const name of ['windows-build.json', 'windows-make.json', 'windows-build.log', 'windows-make.log'])
         fs.copyFileSync(path.join(isolated, '.validation/creator', name), path.join(report, name));
     fs.writeFileSync(path.join(report, 'isolated-build.json'), JSON.stringify({ passed: true, isolatedProject: isolated,

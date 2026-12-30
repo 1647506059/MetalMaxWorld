@@ -1,11 +1,17 @@
 id	mapId	zoneId	tableId	payout	label	areaName	hint
-bounty.r01.ironback	r01_world	zone.r01.outer_forest	encounter.r01.ironback	180	铁背蜗	东线林带	城外林带有拖着铁壳的巨蜗。那里常见酸囊虫，沿着林缘走就能发现活动痕迹。
-bounty.r01.road_spike	r01_world	zone.r01.wilderness	encounter.bounty.road_spike	120	路钉群主	旧路荒地	锈河以西的旧路上有三角形齿痕。那只大蚁把路钉拖回巢，后面总跟着一只拾铁蚁。
-bounty.r01.signal_runner	r01_world	zone.r01.wilderness	encounter.bounty.signal_runner	145	三足信号车	旧路荒地	沿旧路往西，荒地夜里有短促的红光。那辆信号车会停下来架稳天线，闪过两次就准备开火。
-bounty.r01.press_claw	r01_world	zone.r01.scrapyard	encounter.bounty.press_claw	230	回收场压板机	北岸回收场	北岸回收场的围栏内有被压扁的车门。压板机开炮前会把作业灯转向路面。
-bounty.r01.ash_moth	r01_world	zone.r01.scrapyard	encounter.bounty.ash_moth	165	灰翅蚀蛾	北岸回收场	回收场的旧油桶外有一层灰色薄翅。那只蛾先喷酸再扑咬，出发前到道具店买中和补给。
-bounty.r01.branch_ant	r01_world	zone.r01.outer_forest	encounter.bounty.branch_ant	225	倒枝猎蚁	东线林带	经过东线林带时留意倒树下的回头足迹。猎蚁会在伏击前缩进树根，等它伸出来再开炮。
-bounty.r02.dry_pump	r02_tideworks	zone.r02.east	encounter.bounty.dry_pump	250	拒水旧泵	回潮堤站东设备堆	堤站东侧设备堆的旧泵拖着铁管来回滑动。它的喷口转向你时，留意下一次射击。
-bounty.r02.reed_snail	r02_tideworks	zone.r02.reeds	encounter.bounty.reed_snail	260	芦潮响螺	回潮堤站南芦苇带	堤站南侧的芦苇贴地倒伏，壳里的铁片会跟风敲响。芦苇深处适合步行，响螺开壳时防备酸雾。
-bounty.r03.rail_validator	r03_windlock	zone.r03.track	encounter.bounty.rail_validator	310	裂轨校验车	风阀试车场东跑道	风阀试车场东面的轮印呈锯齿形。校验车每次测轨后会发出两声鸣笛，接着放炮。
-bounty.r03.cellar_bug	r03_windlock	zone.r03.service	encounter.bounty.cellar_bug	295	盐背穴虫	风阀试车场西维护区	维护区的工具箱旁有蜕下的白壳。盐背穴虫占着背风的窄道，收尾前会伸出麻痹毒针。
+bounty.r01.ironback	r01_world	zone.r01.outer_forest	encounter.r01.ironback	10000	铁背蜗	东线林带	城外林带有拖着铁壳的巨蜗。那里常见酸囊虫，沿着林缘走就能发现活动痕迹。
+bounty.r01.road_spike	r01_world	zone.r01.wilderness	encounter.bounty.road_spike	3000	路钉群主	旧路荒地	锈河以西的旧路上有三角形齿痕。那只大蚁把路钉拖回巢，后面总跟着一只拾铁蚁。
+bounty.r01.signal_runner	r01_world	zone.r01.wilderness	encounter.bounty.signal_runner	5000	三足信号车	旧路荒地	沿旧路往西，荒地夜里有短促的红光。那辆信号车会停下来架稳天线，闪过两次就准备开火。
+bounty.r01.press_claw	r01_world	zone.r01.scrapyard	encounter.bounty.press_claw	22000	回收场压板机	北岸回收场	北岸回收场的围栏内有被压扁的车门。压板机开炮前会把作业灯转向路面。
+bounty.r01.ash_moth	r01_world	zone.r01.scrapyard	encounter.bounty.ash_moth	14000	灰翅蚀蛾	北岸回收场	回收场的旧油桶外有一层灰色薄翅。那只蛾先喷酸再扑咬，出发前到道具店买中和补给。
+bounty.r01.branch_ant	r01_world	zone.r01.outer_forest	encounter.bounty.branch_ant	18000	倒枝猎蚁	东线林带	经过东线林带时留意倒树下的回头足迹。猎蚁会在伏击前缩进树根，等它伸出来再开炮。
+bounty.r02.dry_pump	r02_tideworks	zone.r02.east	encounter.bounty.dry_pump	40000	拒水旧泵	回潮堤站东设备堆	堤站东侧设备堆的旧泵拖着铁管来回滑动。它的喷口转向你时，留意下一次射击。
+bounty.r02.reed_snail	r02_tideworks	zone.r02.reeds	encounter.bounty.reed_snail	50000	芦潮响螺	回潮堤站南芦苇带	堤站南侧的芦苇贴地倒伏，壳里的铁片会跟风敲响。芦苇深处适合步行，响螺开壳时防备酸雾。
+bounty.r03.rail_validator	r03_windlock	zone.r03.track	encounter.bounty.rail_validator	125000	裂轨校验车	风阀试车场东跑道	风阀试车场东面的轮印呈锯齿形。校验车每次测轨后会发出两声鸣笛，接着放炮。
+bounty.r03.cellar_bug	r03_windlock	zone.r03.service	encounter.bounty.cellar_bug	99800	盐背穴虫	风阀试车场西维护区	维护区的工具箱旁有蜕下的白壳。盐背穴虫占着背风的窄道，收尾前会伸出麻痹毒针。
+bounty.r04.tar_shell	r04_oilworks	zone.r04.west	encounter.bounty.tar_shell	26000	油皮甲螺	废油分离场西罐区	废弃加油棚向东两格，入口在大地图 (102,40)。从南口向西找黄护栏，灰厂房旁立着西罐区的牌子。油皮甲螺先缩壳，再喷酸，随后猛撞。带上石蜡。
+bounty.r04.hose_reel	r04_oilworks	zone.r04.east	encounter.bounty.hose_reel	32000	绞管炮车	废油分离场东卸油台	从大地图 (102,40) 进入废油分离场，入口在废弃加油棚东两格。东卸油台的路牌在竖护栏外。绞管炮车收管瞄准后就会炮击，旁边还跟着一只拾铁巨蚁。
+bounty.r05.bell_midge	r05_spillway	zone.r05.north	encounter.bounty.bell_midge	65000	钟腹毒蝇	沉井水道北闸	地库检修井西北的南北干道旁有条西侧支路，入口是大地图 (128,-39)。沿南岸向东或向西，过便桥去北闸。钟腹毒蝇振翅后会放麻痹针，第三次动作喷酸。
+bounty.r05.silt_jaw	r05_spillway	zone.r05.south	encounter.bounty.silt_jaw	81500	咬闸钳	沉井水道南浅滩	沉井水道入口在大地图 (128,-39)，位于地库检修井西北。沿路向北走到水边，留在南浅滩。咬闸钳先夹击，再闭甲，接着重夹。见它闭甲就准备防御。
+bounty.r06.toll_gun	r06_freight	zone.r06.west	encounter.bounty.toll_gun	160000	拦路税炮	断桥货场西货栈	侧翻运输车东南一格是大地图 (146,81)，由此进入断桥货场西口。沿护栏向北，西货栈的灰厂房旁有拦路税炮，先瞄准、再炮击、再扫射，出发前补足装甲。
+bounty.r06.span_walker	r06_freight	zone.r06.east	encounter.bounty.span_walker	200000	拆桥行者	断桥货场东桥头	从侧翻运输车东南的 (146,81) 进入货场，向东走到水边断桥，北边有旧便桥可绕行。拆桥行者先护甲，再架腿瞄准，随后发射重炮，身边还有两只拾铁巨蚁。

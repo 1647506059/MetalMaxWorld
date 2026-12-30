@@ -8,6 +8,108 @@ father.home	3	speech	actor.protagonist	爸，我回来了。
 father.home	4	speech	npc.r01.town.father	回来就好。车的事，等你坐下来再说。
 father.home	5	narration		你说起地下的事故，父亲替你包好伤口。
 father.home-end	1	speech	npc.r01.town.father	街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。
-father.home-end	2	narration		第一章完成。
+father.home-end	2	speech	npc.r01.town.father	松原的温缆还在等南线水泵的消息，车收拾好了可以去找他。
+father.home-end	3	narration		归途篇完成。你终于有了自己的战车，也有了可以回来的家。
+father.gun-origin	1	speech	actor.protagonist	那是绑在胳膊上的。它追我的时候，炮就架在这儿。
+father.gun-origin	2	narration		你往自己胳膊上一比，碰得桌上的筷子直响。
+father.gun-origin	3	speech	npc.r01.town.father	……行了，扳手搁下。你坐着，汤我给你端。
 father.rest	1	speech	npc.r01.town.father	先躺一会儿。扳手我放在老地方，醒了再看车。
 father.rest	2	narration		你休息到天亮，HP 已恢复。
+side.family-test	1	speech	npc.r01.town.father	这字你写了多少回。车都开回来了，还留着这本？
+side.family-test	2	speech	actor.protagonist	以前说过让您试试。坐我旁边吧，我们去南门掉个头。
+side.family-test	3	narration		父亲把副座上的旧雨衣折好。开第一辆战车到镇南门前，再回修理铺。
+side.family-report	1	speech	npc.r01.town.father	怠速稳，挡也换得顺。院门那一下记得慢点，别把我堆的旧轮胎带倒了。
+side.family-report	2	speech	actor.protagonist	知道了。下次捡到好零件，我带回来给您看。
+side.family-report	3	speech	npc.r01.town.father	行。饿了就回来，别等到车开不动才想起家。
+side.family-report	4	narration		旧记事本上的愿望实现了。
+side.search-recycler	1	speech	npc.r01.world.recycler	那晚你爹在旧桥来回跑，捡回几块零件，还拿到酒吧问有没有人见过你。
+side.search-recycler	2	speech	actor.protagonist	我去东岸酒吧问问。多谢。
+side.search-bar	1	speech	npc.r01.town.bar	来过，每天问一遍。回收工、护路车，只要有人从北面回来，他就走过去问。
+side.search-bar	2	speech	npc.r01.town.bar	喏，这张纸还夹在账夹里。下回出门，记得给家里留个话。
+side.search-review	1	speech	npc.r01.town.father	我托了谁记不清了。桥边天一黑，什么都看不见。
+side.search-review	2	speech	actor.protagonist	我以后出门先跟您说。
+side.search-review	3	narration		父亲把寻人纸折好，放进工具抽屉。
+side.experiment-guild	1	speech	npc.r01.town.guild	腕带编号查不到。这运输标签上的双刻痕像是南线装卸用的，签收栏却空着。
+side.experiment-guild	2	speech	npc.r01.town.guild	找松原的温缆和鸣沙跑过护路车的乔临问问。我们这儿只有公开业务的单子。
+side.experiment-review	1	speech	actor.protagonist	样本标签和封箱都写了编号，可谁装的车，谁收的货，没人说得清。
+side.experiment-review	2	speech	npc.r01.town.father	先把你知道的写下来。别听见个动静就往危险里去。
+side.experiment-review	3	narration		南线封箱曾运往试车场。实验室的组织和目的仍待查清。
+side.repair-pump	1	narration		你换上旧补给筒里的备用密封圈，拧紧管接头，再摸到开关。
+side.repair-pump	2	narration		泵轴慢慢转动，出水管传来流水声。急救铺从此有水可用。
+side.start-rescue	1	speech	npc.r03.fighter.qiao_lin	你扶住车门，我拆卡扣。能走的先靠墙，谁也别站到炮带上。
+side.start-rescue	2	narration		乔临包扎好伤员。你们集合仍能行走的人，准备返回回潮堤站急救铺。
+side.finish-rescue	1	narration		伤员被接进急救铺。一个工人从工具箱底取出旧铜钟，擦掉上面的沙。
+side.finish-rescue	2	speech	npc.r03.fighter.qiao_lin	以前发车就敲这个。送到你爹那儿吧，往后走锈河这条线，大家听见就知道到家门口了。
+side.hang-bell	1	speech	npc.r01.town.father	这钟还结实。绳子穿这边，风大也不会掉。
+side.hang-bell	2	narration		父亲挂好铜钟，拉了一下绳。钟声越过门口，街上有人停下来望了望。
+hunter.father	1	speech	npc.r01.town.father	钥匙拿稳了。你小时候垫两只木箱才够得着离合，今天总算能开归途了。
+hunter.father	2	speech	actor.protagonist	那两只箱子，昨晚我就搬走了。车呢？
+hunter.father	3	speech	npc.r01.town.father	回收工在北岸厂外验车。出镇沿旧路往西北找他，不用进厂房。
+hunter.father	4	speech	npc.r01.town.father	接活去镇东北的猎人中心。先问清楚，再看装甲和弹仓。饭在锅里，回来自己盛。
+hunter.recycler	1	speech	npc.r01.world.recycler	来领车？你爹打过招呼了。归途验好了，就在我北边。
+hunter.recycler	2	speech	actor.protagonist	发动机怎么样？
+hunter.recycler	3	speech	npc.r01.world.recycler	稳得很。装甲只留了一层，主炮也没装满。先回锈河大车库补给，别急着找硬家伙。
+hunter.recycler	4	speech	npc.r01.world.recycler	靠近车就能上去。进窄路前记得下车，认准停车的地儿。想挣赏金？锈河镇东北的猎人中心挂着铆牙的单。
+hunter.recycler-repeat	1	speech	npc.r01.world.recycler	车在路北。你爹连工具都给备齐了，剩下的路得你自己走。
+hunter.recycler-repeat	2	speech	npc.r01.world.recycler	铆牙的事去锈河猎人中心问。往南跑，先找松原的温缆，堤站那边还缺个能开车的人。
+side.north-relay	1	speech	npc.r09.master	从前也排过这样的班。后来他们说，车到了就算人到了。瞧这一页，七号车位空了整整三年。
+side.north-relay	2	narration		陶站长翻过旧账，在白纸上写下江尺和沙禾的名字。一个从桥下送来药箱，一个接过钥匙往北开。
+side.north-relay	3	speech	npc.r09.master	往后，两个人见了面再按手印。要是车来了，人没来，我就敲钟，叫大家出去找。
+side.lift-people	1	speech	npc.r11.crane	绳头系在腰上！你先别松，等后头那位攥住了再喊。
+side.lift-people	2	narration		两双沾泥的靴子落上了桥面。水一冲，药箱底朝天，撞在东边的事故药车上。
+side.lift-people	3	speech	npc.r11.crane	去车边，把黄钩挂回箱把手上。我把绳放长些。
+side.lift-medicine	1	speech	npc.r11.crane	当心，先把白箱子吊平！这一箱，白垒好几间病房等着用。
+side.lift-medicine	2	narration		箱底在桥栏上磕了一下。两个落水人抓住了桥柱，水已经没过了肩。
+side.lift-medicine	3	speech	npc.r11.crane	过桥找北边的上台铃！把架子上那捆绳放下去，快！
+side.lift-people.return	1	speech	npc.r11.crane	我看见绳头动了。慢点摇，别让他们撞着桥墩。
+side.lift-people.return	2	narration		两个人滚到桥上。后上来的那个咳出一口水，伸手摸了摸身边的白药箱。
+side.lift-people.return	3	speech	npc.r11.crane	人齐了，药也齐了。把毯子给他们吧。
+side.lift-people.return	4	speech	npc.r11.crane	等会儿开自己的车过来。我留了盘双程救援索，给你扣到车尾。
+side.lift-medicine.return	1	speech	npc.r11.crane	钩挂稳了。现在慢慢收，别把箱子拖进车底。
+side.lift-medicine.return	2	narration		两名获救的司机一人扶住一角，把白箱平放在岸上。拆开封条，药瓶一支也没破。
+side.lift-medicine.return	3	speech	npc.r11.crane	他俩刚才还在水里呢。一听见玻璃响，连鞋都没穿就跑来了。
+side.lift-medicine.return	4	speech	npc.r11.crane	开自己的车过来吧。那盘双程救援索归你，再遇上趴窝的车，你也能搭把手。
+side.take-line	1	narration		邹钩把绳盘扣上车尾，试着拉了两下。得到双程救援索。
+side.take-line	2	speech	npc.r11.crane	野外有车跑不动了，就从「道具」里放索。沿车道数十二格，拐弯也得算。
+side.take-line	3	speech	npc.r11.crane	拉回来就挂着走。要卸，进「整备」找「车队与旅途」。
+side.cut-signal	1	narration		一扳闸刀，两排指示灯一齐熄了。冒名的报站声和二楼的短波同时中断。
+side.cut-signal	2	narration		窗外有人举起白旗。报务员摊开纸簿，挨个叫司机的名字。
+side.cut-signal	3	narration		伪报机的分身失去了掩护。下楼找程笛改装车台，塔门东边还有纸质签收单。
+side.take-tuner	1	speech	npc.r11.radio	假信标一停，连盐渡那头收锚链的电码都听清了。借你车台试试。
+side.take-tuner	2	narration		程笛接好天线，拧了半圈旋钮。车台里响起两声短音。得到短波校准盒。
+side.take-tuner	3	speech	npc.r11.radio	锁车前，盒子会报车名。手动就选「辅助」里的「防御」。用自动，那辆车自己会架稳。
+side.wake-wei	1	narration		你按下白键，七号舱缓缓打开。一只手先伸出来，拔掉了椅背上的插头。
+side.wake-wei	2	speech	npc.r13.wei	让我缓口气……你们看见隔壁的三个人了吗？
+side.wake-wei	3	speech	npc.r13.wei	那年白垒断药，我答应教机器把车开到病院。就这一段，就那一趟。
+side.wake-wei	4	speech	npc.r13.wei	两年前，陆衡又把我叫了回来。他拿着旧签名，叫总调度机照着描。连睡着的时候，我都在签字。
+side.wake-wei	5	speech	npc.r13.wei	东边还有根拉杆。先让他们出去，听到三声短哨才算到齐。
+side.free-crew	1	narration		拉杆有点沉。第三道门卡住时，里面的人也跟着推了一把。
+side.free-crew	2	narration		两人架着一个瘸腿的司机走上楼梯。站台上传来两声短哨。过了一会儿，又响了一声。
+side.free-crew	3	speech	npc.r13.wei	三个。好，齐了。
+side.return-page	1	speech	npc.r13.wei	给我看看……这个草字头，总往右倒。那天车没熄火，笔尖一个劲地颤。
+side.return-page	2	narration		她在「自愿续班」上划了两道，把原件叠好，放进了胸前的口袋。
+side.return-page	3	speech	npc.r13.wei	药还得送。可我答应开哪一程，得让我自己写。
+side.reserve-medicine	1	speech	npc.r08.nurse	老周记得旧药房的钥匙放在哪儿。里头还有三天的量，我给病房留出来。
+side.reserve-medicine	2	narration		她在药箱上系了三根白绳。换班的日子，一天解一根。
+side.call-drivers	1	speech	npc.r11.radio	这里是塔集。缺两班司机，跑完一段就能回家。愿意来的，请报自己的名字。
+side.call-drivers	2	narration		沿线一片寂静。过了一会儿，一个人清了清嗓子。又有一个人接上了他的话。
+side.call-drivers	3	speech	npc.r11.radio	一个早班，一个夜班。我都记下了。两个人自己按的话筒。
+side.halt-line	1	narration		你拉下红柄。北岸传来的心跳声断了。椅背上的卡扣一只接一只弹开。
+side.halt-line	2	narration		药车停在半路。那一晚，沿线的车站一盏接一盏熄了灯。
+side.halt-line	3	speech	npc.r08.nurse	这里是白垒。今晚开始限药。车子能再开的时候，先给我捎个信。
+side.start-relay	1	narration		你扳下交班开关。采样线的指示灯暗下去。控制台里，落下一把磨得发亮的车钥匙。
+side.start-relay	2	narration		白垒拆开了第一箱存药。报站的话筒响起来了。
+side.resume-relay	1	narration		你把发车钥匙交给值班员。红柄还在底下，采样线再也用不着了。
+side.resume-relay	2	narration		停运后的第一班药车，天还没亮就出了站。
+side.open-ward	1	narration		门锁没电了。你把手指伸进门缝，一点点往外扳。消毒水的气味直往鼻子里钻。
+side.open-ward	2	narration		两张床并在一起。靠窗的那个人替同伴把鞋带系好，才问你，外头还是冬天吗？
+side.open-ward	3	speech	actor.protagonist	过了两个冬天了。走吧。锈河有个修理铺，炉子没熄过。
+side.open-ward	4	narration		你把两副担架扣在了一起。沿隧道向北，出去就是回收厂东南的岔口。
+side.take-cylinder	1	speech	npc.r12.fireman	旧消防车上拆的。拉环我换过了。车上着了火，你就拽这个，管用。
+side.take-cylinder	2	narration		岑灰把一支灭火栓扣在驾驶座旁。车载道具增加了灭火栓。
+side.take-sample	1	narration		手册后面是一排小抽屉。有一格铅封没动过，标签上写着「仅供紧急出车」。
+side.take-sample	2	narration		取出兴奋剂一份。本战提高一名队员的攻击，不能和军号叠加。
+side.pack-blue	1	narration		蓝布包里有件洗净的女内衣，包角绣着锈河洗衣房的记号。
+side.pack-blue	2	speech	npc.r01.town.father	留着吧。过路的人从水里捞上来，总得有身干衣裳换。
+side.pack-grey	1	narration		灰布包里是件男内衣。袖口补了三层，最外面那层还是旧座套的布。
+side.pack-grey	2	speech	npc.r01.town.father	看什么？爹也会使针。给轮胎缝帘子布，针脚可比这个密。

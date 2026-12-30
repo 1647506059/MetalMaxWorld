@@ -9,9 +9,16 @@ export const MAP_TILE_SIZE = FC_MAP_CELL_PIXELS * MAP_PIXEL_SCALE;
 export const MAP_UNIT_SIZE = MAP_TILE_SIZE;
 /** Map tread playback rate relative to the authored clip. */
 export const MAP_MOVEMENT_FRAME_RATE = 0.5;
-export const MAP_MOVE_TAIL_MS = 320;
-/** Time between repeated one-cell moves while a direction is held. */
+/** The same interval controls input repeat and visible travel for a committed cell. */
+export function gridStepSeconds(driving: boolean): number {
+    return driving ? 8 / 60 : 12 / 60;
+}
+/** Keep the gait continuous across the frame that submits the next grid command. */
+export const MAP_GRID_STEP_GRACE_MS = 40;
 export const MAP_MOVE_REPEAT_SECONDS = 0.28;
+/** Give a stationary tap time to release. A moving corner keeps the shorter buffer. */
+export const GRID_FACE_SECONDS = 0.085;
+export const GRID_TURN_SECONDS = 0.045;
 export const DIRECTION_TAP_SECONDS = 0.095;
 export const WALK_TILES_PER_SECOND = 4.25;
 export const DRIVE_TILES_PER_SECOND = 4.75;
@@ -27,10 +34,21 @@ export class MapGait {
         return blend * blend * (3 - 2 * blend);
     }
 
-    advance(ms: number, moving: boolean): void {
-        if (moving) this.time += ms;
+    reset(): void {
+        this.time = 0;
+        this.blendMs = 0;
+    }
+
+    advance(ms: number, moving: boolean, rate = 1): void {
+        if (moving) this.time += ms * rate;
         this.blendMs = Math.max(0, Math.min(90, this.blendMs + (moving ? ms : -ms)));
     }
+}
+
+/** Keep one walking step or two-frame tread cycle aligned with one grid cell. */
+export function gridGaitRate(driving: boolean, cycleMs: number): number {
+    const clipRate = driving ? MAP_MOVEMENT_FRAME_RATE : 1;
+    return cycleMs / (gridStepSeconds(driving) * 1000 * clipRate);
 }
 
 /** Continuous lift within one movement cycle, measured in display pixels. */
@@ -44,7 +62,8 @@ export function mapMotionLift(elapsed: number, period: number, height: number): 
 export function mapPixelZoom(width: number, height: number, ratio: number, dpr: number,
     streamed: boolean, interior: boolean, room?: {width: number; height: number}): number {
     const displayWidth = width * ratio / dpr, displayHeight = height * ratio / dpr;
-    const regularCell = Math.max(24, Math.min(48, displayWidth / 30, displayHeight / 18));
+    // Keep a readable walking radius around the party, including on a wide desktop.
+    const regularCell = Math.max(24, Math.min(48, displayWidth / 22, displayHeight / 14));
     const interiorCell = interior ? Math.min(64, displayWidth / 14, displayHeight / 18) : 0;
     const cell = room ? Math.min(80, displayWidth / (room.width + 1), displayHeight / (room.height + 1))
         : Math.max(regularCell, interiorCell);

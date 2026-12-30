@@ -3,7 +3,7 @@
   <properties>
     <property name="mapId" type="string" value="r01_town" />
     <property name="sceneKey" type="string" value="Town_RustRiver" />
-    <property name="title" type="string" value="锈河镇 · 维修师的家" />
+    <property name="title" type="string" value="锈河镇" />
     <property name="contentVersion" type="string" value="r01.fc.1" />
   </properties>
   <tileset firstgid="1" source="wasteland_r01_field.tsx" />

@@ -21,89 +21,117 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "id": "part.first_engine",
-      "name": "旧式发动机",
+      "name": "MOT1",
       "sell": 50,
+      "sourceId": "79",
       "slot": "engine",
-      "kg": 200,
-      "capacity": 3650
+      "kg": 100,
+      "defense": 24,
+      "capacity": 8000
     },
     {
       "id": "part.r01.cargo_engine",
-      "name": "增载发动机",
+      "name": "MOT2",
       "sell": 90,
+      "sourceId": "7A",
       "slot": "engine",
-      "kg": 260,
-      "capacity": 4200
+      "kg": 200,
+      "defense": 24,
+      "capacity": 9000
     },
     {
       "id": "part.first_control",
-      "name": "基础C装置",
+      "name": "HAL900",
       "sell": 30,
+      "sourceId": "75",
       "slot": "control",
-      "kg": 50,
-      "defense": 0
+      "kg": 800,
+      "defense": 30
     },
     {
       "id": "part.r02.aux_control",
-      "name": "巡航C装置Ⅰ",
+      "name": "尼克",
       "sell": 700,
+      "sourceId": "76",
       "slot": "control",
-      "kg": 65,
-      "defense": 3
+      "kg": 200,
+      "defense": 40
     },
     {
       "id": "item.first_main_gun",
       "name": "45炮",
       "sell": 50,
+      "sourceId": "41",
+      "cannonEffectId": 1,
       "slot": "mainGun",
-      "kg": 350,
+      "kg": 1200,
       "ammo": "main",
-      "attack": 60,
+      "target": "single",
+      "attack": 80,
+      "defense": 48,
       "ammoCapacity": 32
     },
     {
       "id": "item.r01.long_cannon",
-      "name": "长管主炮",
+      "name": "55炮",
       "sell": 110,
+      "sourceId": "42",
+      "cannonEffectId": 1,
       "slot": "mainGun",
-      "kg": 520,
+      "kg": 1600,
       "ammo": "main",
-      "attack": 74,
-      "ammoCapacity": 12
+      "target": "single",
+      "attack": 120,
+      "defense": 48,
+      "ammoCapacity": 32
     },
     {
       "id": "item.r01.20mm",
-      "name": "20mm机关炮",
+      "name": "07机关炮",
+      "sourceId": "65",
       "slot": "secondaryGun",
-      "kg": 100,
+      "kg": 800,
       "ammo": "none",
-      "attack": 34
+      "target": "single",
+      "attack": 40,
+      "defense": 28
     },
     {
       "id": "item.machine_gun",
-      "name": "副炮",
+      "name": "09机关炮",
+      "sourceId": "66",
       "slot": "secondaryGun",
-      "kg": 0,
+      "kg": 900,
       "ammo": "none",
-      "attack": 16
+      "target": "single",
+      "attack": 60,
+      "defense": 28
     },
     {
       "id": "item.missile",
-      "name": "S-E",
+      "name": "ATM导弹",
+      "sell": 525,
+      "sourceId": "55",
       "slot": "special",
-      "kg": 0,
+      "kg": 2000,
       "ammo": "special",
-      "attack": 40
+      "target": "single",
+      "attack": 320,
+      "defense": 25,
+      "ammoCapacity": 8
     },
     {
       "id": "item.r01.impulse_bay",
-      "name": "冲击投射舱",
+      "name": "喷火",
       "sell": 125,
+      "sourceId": "56",
       "slot": "special",
-      "kg": 190,
+      "kg": 2400,
       "ammo": "special",
-      "attack": 80,
-      "ammoCapacity": 5
+      "target": "group",
+      "attack": 250,
+      "defense": 20,
+      "ammoCapacity": 8
     },
     {
       "id": "part.r01.reed_chassis",
@@ -118,6 +146,22 @@ export const chapterItemsData: ChapterItemsData = {
       "openableMounts": [
         "mainGun",
         "secondaryGun"
+      ]
+    },
+    {
+      "id": "part.r01.sandlark_chassis",
+      "name": "越野底盘",
+      "slot": "chassis",
+      "kg": 1450,
+      "defense": 11,
+      "spWeightKg": 10,
+      "upgradeWeightKg": 35,
+      "upgradeDefense": 2,
+      "shellCapacity": 3,
+      "openableMounts": [
+        "mainGun",
+        "secondaryGun",
+        "special"
       ]
     },
     {
@@ -151,16 +195,881 @@ export const chapterItemsData: ChapterItemsData = {
         "secondaryGun",
         "special"
       ]
+    },
+    {
+      "id": "item.pine.field_cannon",
+      "name": "75炮",
+      "sell": 890,
+      "sourceId": "43",
+      "cannonEffectId": 1,
+      "slot": "mainGun",
+      "kg": 1800,
+      "ammo": "main",
+      "target": "single",
+      "attack": 160,
+      "defense": 48,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "part.pine.diesel",
+      "name": "SOLO",
+      "sell": 625,
+      "sourceId": "7C",
+      "slot": "engine",
+      "kg": 200,
+      "defense": 30,
+      "capacity": 12000
+    },
+    {
+      "id": "item.pine.chain_gun",
+      "name": "11机关炮",
+      "sell": 470,
+      "sourceId": "68",
+      "slot": "secondaryGun",
+      "kg": 1000,
+      "ammo": "none",
+      "target": "single",
+      "attack": 100,
+      "defense": 28
+    },
+    {
+      "id": "part.pine.tracker",
+      "name": "艾米",
+      "sell": 425,
+      "sourceId": "77",
+      "slot": "control",
+      "kg": 3000,
+      "defense": 100
+    },
+    {
+      "id": "item.dune.heavy_cannon",
+      "name": "80炮",
+      "sell": 7300,
+      "sourceId": "44",
+      "cannonEffectId": 1,
+      "slot": "mainGun",
+      "kg": 4000,
+      "ammo": "main",
+      "target": "single",
+      "attack": 200,
+      "defense": 60,
+      "ammoCapacity": 62
+    },
+    {
+      "id": "part.dune.turbo",
+      "name": "SOL1",
+      "sell": 5500,
+      "sourceId": "7D",
+      "slot": "engine",
+      "kg": 300,
+      "defense": 30,
+      "capacity": 15000
+    },
+    {
+      "id": "item.dune.twin_gun",
+      "name": "11火炮",
+      "sell": 4100,
+      "sourceId": "6A",
+      "slot": "secondaryGun",
+      "kg": 1800,
+      "ammo": "none",
+      "target": "group",
+      "attack": 130,
+      "defense": 32
+    },
+    {
+      "id": "part.dune.rangefinder",
+      "name": "SOLOMON2",
+      "sell": 2600,
+      "sourceId": "78",
+      "slot": "control",
+      "kg": 2000,
+      "defense": 190
+    },
+    {
+      "id": "item.dune.rail_cannon",
+      "name": "105加农炮",
+      "sell": 48000,
+      "sourceId": "46",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 2500,
+      "ammo": "main",
+      "target": "single",
+      "attack": 300,
+      "defense": 50,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "part.dune.twin_turbo",
+      "name": "SOL2",
+      "sell": 34000,
+      "sourceId": "7E",
+      "slot": "engine",
+      "kg": 400,
+      "defense": 30,
+      "capacity": 18000
+    },
+    {
+      "id": "item.bridge.riveter",
+      "name": "轻型铆钉炮",
+      "sell": 3800,
+      "slot": "secondaryGun",
+      "kg": 900,
+      "ammo": "none",
+      "target": "group",
+      "attack": 112,
+      "defense": 39
+    },
+    {
+      "id": "item.gravel.fold",
+      "name": "折管炮",
+      "sell": 31000,
+      "slot": "mainGun",
+      "kg": 2100,
+      "ammo": "main",
+      "target": "single",
+      "attack": 610,
+      "defense": 56,
+      "ammoCapacity": 24
+    },
+    {
+      "id": "item.fc.45",
+      "name": "95炮",
+      "sell": 16000,
+      "sourceId": "45",
+      "cannonEffectId": 1,
+      "slot": "mainGun",
+      "kg": 2200,
+      "ammo": "main",
+      "target": "single",
+      "attack": 230,
+      "defense": 48,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.47",
+      "name": "115T型炮",
+      "sell": 26000,
+      "sourceId": "47",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 2800,
+      "ammo": "main",
+      "target": "single",
+      "attack": 350,
+      "defense": 58,
+      "ammoCapacity": 48
+    },
+    {
+      "id": "item.fc.48",
+      "name": "125加农炮",
+      "sell": 31500,
+      "sourceId": "48",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 2600,
+      "ammo": "main",
+      "target": "single",
+      "attack": 400,
+      "defense": 50,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.49",
+      "name": "125T型炮",
+      "sell": 35000,
+      "sourceId": "49",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 3200,
+      "ammo": "main",
+      "target": "single",
+      "attack": 420,
+      "defense": 58,
+      "ammoCapacity": 48
+    },
+    {
+      "id": "item.fc.4a",
+      "name": "135加农炮",
+      "sell": 41000,
+      "sourceId": "4A",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 2700,
+      "ammo": "main",
+      "target": "single",
+      "attack": 470,
+      "defense": 58,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.4b",
+      "name": "140高炮",
+      "sell": 47000,
+      "sourceId": "4B",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 4800,
+      "ammo": "main",
+      "target": "single",
+      "attack": 520,
+      "defense": 60,
+      "ammoCapacity": 62
+    },
+    {
+      "id": "item.fc.4c",
+      "name": "155加农炮",
+      "sell": 48000,
+      "sourceId": "4C",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 2800,
+      "ammo": "main",
+      "target": "single",
+      "attack": 540,
+      "defense": 50,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.4d",
+      "name": "160滑膛炮",
+      "sell": 51000,
+      "sourceId": "4D",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 5600,
+      "ammo": "main",
+      "target": "single",
+      "attack": 570,
+      "defense": 65,
+      "ammoCapacity": 62
+    },
+    {
+      "id": "item.fc.4e",
+      "name": "165T型炮",
+      "sell": 61000,
+      "sourceId": "4E",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 3600,
+      "ammo": "main",
+      "target": "single",
+      "attack": 620,
+      "defense": 58,
+      "ammoCapacity": 48
+    },
+    {
+      "id": "item.fc.51",
+      "name": "165钢炮",
+      "sell": 79000,
+      "sourceId": "51",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 1000,
+      "ammo": "main",
+      "target": "single",
+      "attack": 670,
+      "defense": 50,
+      "ammoCapacity": 16
+    },
+    {
+      "id": "item.fc.4f",
+      "name": "175加农炮",
+      "sell": 67500,
+      "sourceId": "4F",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 2900,
+      "ammo": "main",
+      "target": "single",
+      "attack": 700,
+      "defense": 50,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.52",
+      "name": "180高炮",
+      "sell": 72000,
+      "sourceId": "52",
+      "cannonEffectId": 39,
+      "slot": "mainGun",
+      "kg": 10000,
+      "ammo": "main",
+      "target": "single",
+      "attack": 710,
+      "defense": 60,
+      "ammoCapacity": 62
+    },
+    {
+      "id": "item.fc.50",
+      "name": "195加农炮",
+      "sell": 76500,
+      "sourceId": "50",
+      "cannonEffectId": 5,
+      "slot": "mainGun",
+      "kg": 3000,
+      "ammo": "main",
+      "target": "single",
+      "attack": 720,
+      "defense": 50,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.53",
+      "name": "205加农炮",
+      "sell": 83000,
+      "sourceId": "53",
+      "cannonEffectId": 5,
+      "slot": "mainGun",
+      "kg": 3100,
+      "ammo": "main",
+      "target": "single",
+      "attack": 780,
+      "defense": 50,
+      "ammoCapacity": 32
+    },
+    {
+      "id": "item.fc.54",
+      "name": "220加农炮",
+      "sell": 92500,
+      "sourceId": "54",
+      "cannonEffectId": 5,
+      "slot": "mainGun",
+      "kg": 10000,
+      "ammo": "main",
+      "target": "single",
+      "attack": 800,
+      "defense": 86,
+      "ammoCapacity": 62
+    },
+    {
+      "id": "item.fc.67",
+      "name": "格林炮",
+      "sell": 1600,
+      "sourceId": "67",
+      "slot": "secondaryGun",
+      "kg": 1200,
+      "ammo": "none",
+      "target": "group",
+      "attack": 75,
+      "defense": 30
+    },
+    {
+      "id": "item.fc.69",
+      "name": "09火炮",
+      "sell": 600,
+      "sourceId": "69",
+      "slot": "secondaryGun",
+      "kg": 1400,
+      "ammo": "none",
+      "target": "group",
+      "attack": 80,
+      "defense": 32
+    },
+    {
+      "id": "item.fc.6b",
+      "name": "15机关炮",
+      "sell": 4050,
+      "sourceId": "6B",
+      "slot": "secondaryGun",
+      "kg": 1100,
+      "ammo": "none",
+      "target": "single",
+      "attack": 160,
+      "defense": 28
+    },
+    {
+      "id": "item.fc.6c",
+      "name": "激光",
+      "sell": 7400,
+      "sourceId": "6C",
+      "slot": "secondaryGun",
+      "kg": 2000,
+      "ammo": "none",
+      "target": "single",
+      "attack": 200,
+      "defense": 40
+    },
+    {
+      "id": "item.fc.6d",
+      "name": "雷神",
+      "sell": 8750,
+      "sourceId": "6D",
+      "slot": "secondaryGun",
+      "kg": 2000,
+      "ammo": "none",
+      "target": "group",
+      "attack": 210,
+      "defense": 45
+    },
+    {
+      "id": "item.fc.6e",
+      "name": "18机关炮",
+      "sell": 11400,
+      "sourceId": "6E",
+      "slot": "secondaryGun",
+      "kg": 1200,
+      "ammo": "none",
+      "target": "single",
+      "attack": 240,
+      "defense": 28
+    },
+    {
+      "id": "item.fc.6f",
+      "name": "闪电",
+      "sell": 12750,
+      "sourceId": "6F",
+      "slot": "secondaryGun",
+      "kg": 2500,
+      "ammo": "none",
+      "target": "single",
+      "attack": 245,
+      "defense": 40
+    },
+    {
+      "id": "item.fc.70",
+      "name": "20火炮",
+      "sell": 19500,
+      "sourceId": "70",
+      "slot": "secondaryGun",
+      "kg": 2200,
+      "ammo": "none",
+      "target": "group",
+      "attack": 280,
+      "defense": 32
+    },
+    {
+      "id": "item.fc.74",
+      "name": "波坦",
+      "sell": 47500,
+      "sourceId": "74",
+      "slot": "secondaryGun",
+      "kg": 100,
+      "ammo": "none",
+      "target": "group",
+      "attack": 340,
+      "defense": 95
+    },
+    {
+      "id": "item.fc.71",
+      "name": "25机关炮",
+      "sell": 26500,
+      "sourceId": "71",
+      "slot": "secondaryGun",
+      "kg": 1300,
+      "ammo": "none",
+      "target": "single",
+      "attack": 350,
+      "defense": 28
+    },
+    {
+      "id": "item.fc.72",
+      "name": "火龙",
+      "sell": 34000,
+      "sourceId": "72",
+      "slot": "secondaryGun",
+      "kg": 3500,
+      "ammo": "none",
+      "target": "group",
+      "attack": 355,
+      "defense": 45
+    },
+    {
+      "id": "item.fc.73",
+      "name": "风暴",
+      "sell": 41250,
+      "sourceId": "73",
+      "slot": "secondaryGun",
+      "kg": 3000,
+      "ammo": "none",
+      "target": "group",
+      "attack": 400,
+      "defense": 45
+    },
+    {
+      "id": "item.fc.5a",
+      "name": "汽弹",
+      "sell": 3950,
+      "sourceId": "5A",
+      "slot": "special",
+      "kg": 5200,
+      "ammo": "special",
+      "target": "group",
+      "attack": 340,
+      "defense": 200,
+      "ammoCapacity": 16
+    },
+    {
+      "id": "item.fc.58",
+      "name": "LI旋炮",
+      "sell": 10500,
+      "sourceId": "58",
+      "slot": "special",
+      "kg": 4000,
+      "ammo": "special",
+      "target": "all",
+      "attack": 380,
+      "defense": 100,
+      "ammoCapacity": 2
+    },
+    {
+      "id": "item.fc.59",
+      "name": "电光",
+      "sell": 7550,
+      "sourceId": "59",
+      "slot": "special",
+      "kg": 3600,
+      "ammo": "special",
+      "target": "group",
+      "attack": 410,
+      "defense": 100,
+      "ammoCapacity": 4
+    },
+    {
+      "id": "item.fc.5d",
+      "name": "火狼",
+      "sell": 9550,
+      "sourceId": "5D",
+      "slot": "special",
+      "kg": 7000,
+      "ammo": "special",
+      "target": "group",
+      "attack": 420,
+      "defense": 280,
+      "ammoCapacity": 16
+    },
+    {
+      "id": "item.fc.5e",
+      "name": "台风",
+      "sell": 14100,
+      "sourceId": "5E",
+      "slot": "special",
+      "kg": 11000,
+      "ammo": "special",
+      "target": "all",
+      "attack": 420,
+      "defense": 400,
+      "ammoCapacity": 4
+    },
+    {
+      "id": "item.fc.57",
+      "name": "弹炮",
+      "sell": 6600,
+      "sourceId": "57",
+      "slot": "special",
+      "kg": 1800,
+      "ammo": "special",
+      "target": "single",
+      "attack": 440,
+      "defense": 28,
+      "ammoCapacity": 4
+    },
+    {
+      "id": "item.fc.5b",
+      "name": "拉卡",
+      "sell": 15500,
+      "sourceId": "5B",
+      "slot": "special",
+      "kg": 4400,
+      "ammo": "special",
+      "target": "single",
+      "attack": 540,
+      "defense": 180,
+      "ammoCapacity": 8
+    },
+    {
+      "id": "item.fc.61",
+      "name": "火神",
+      "sell": 27500,
+      "sourceId": "61",
+      "slot": "special",
+      "kg": 9000,
+      "ammo": "special",
+      "target": "all",
+      "attack": 540,
+      "defense": 420,
+      "ammoCapacity": 8
+    },
+    {
+      "id": "item.fc.5c",
+      "name": "福特",
+      "sell": 18500,
+      "sourceId": "5C",
+      "slot": "special",
+      "kg": 6000,
+      "ammo": "special",
+      "target": "single",
+      "attack": 620,
+      "defense": 350,
+      "ammoCapacity": 16
+    },
+    {
+      "id": "item.fc.5f",
+      "name": "雷电",
+      "sell": 22250,
+      "sourceId": "5F",
+      "slot": "special",
+      "kg": 5600,
+      "ammo": "special",
+      "target": "single",
+      "attack": 650,
+      "defense": 410,
+      "ammoCapacity": 16
+    },
+    {
+      "id": "item.fc.62",
+      "name": "气旋",
+      "sell": 37100,
+      "sourceId": "62",
+      "slot": "special",
+      "kg": 12000,
+      "ammo": "special",
+      "target": "all",
+      "attack": 680,
+      "defense": 480,
+      "ammoCapacity": 4
+    },
+    {
+      "id": "item.fc.60",
+      "name": "巨炮",
+      "sell": 39000,
+      "sourceId": "60",
+      "slot": "special",
+      "kg": 2400,
+      "ammo": "special",
+      "target": "single",
+      "attack": 710,
+      "defense": 360,
+      "ammoCapacity": 4
+    },
+    {
+      "id": "item.fc.63",
+      "name": "截击",
+      "sell": 44250,
+      "sourceId": "63",
+      "slot": "special",
+      "kg": 8400,
+      "ammo": "special",
+      "target": "group",
+      "attack": 720,
+      "defense": 500,
+      "ammoCapacity": 8
+    },
+    {
+      "id": "item.fc.64",
+      "name": "托卢",
+      "sell": 50000,
+      "sourceId": "64",
+      "slot": "special",
+      "kg": 11000,
+      "ammo": "special",
+      "target": "group",
+      "attack": 760,
+      "defense": 600,
+      "ammoCapacity": 16
+    },
+    {
+      "id": "item.fc.7b",
+      "name": "MOT3",
+      "sell": 300,
+      "sourceId": "7B",
+      "slot": "engine",
+      "kg": 300,
+      "defense": 24,
+      "capacity": 10000
+    },
+    {
+      "id": "item.fc.7f",
+      "name": "BUL",
+      "sell": 14250,
+      "sourceId": "7F",
+      "slot": "engine",
+      "kg": 300,
+      "defense": 40,
+      "capacity": 20000
+    },
+    {
+      "id": "item.fc.80",
+      "name": "BUL1",
+      "sell": 18000,
+      "sourceId": "80",
+      "slot": "engine",
+      "kg": 400,
+      "defense": 40,
+      "capacity": 23000
+    },
+    {
+      "id": "item.fc.81",
+      "name": "BUL11",
+      "sell": 22000,
+      "sourceId": "81",
+      "slot": "engine",
+      "kg": 500,
+      "defense": 40,
+      "capacity": 26000
+    },
+    {
+      "id": "item.fc.82",
+      "name": "HUNO",
+      "sell": 22750,
+      "sourceId": "82",
+      "slot": "engine",
+      "kg": 400,
+      "defense": 58,
+      "capacity": 27000
+    },
+    {
+      "id": "item.fc.83",
+      "name": "HUN1",
+      "sell": 24500,
+      "sourceId": "83",
+      "slot": "engine",
+      "kg": 500,
+      "defense": 58,
+      "capacity": 29000
+    },
+    {
+      "id": "item.fc.84",
+      "name": "HUN2",
+      "sell": 26250,
+      "sourceId": "84",
+      "slot": "engine",
+      "kg": 600,
+      "defense": 58,
+      "capacity": 31000
+    },
+    {
+      "id": "item.fc.85",
+      "name": "V24",
+      "sell": 29500,
+      "sourceId": "85",
+      "slot": "engine",
+      "kg": 500,
+      "defense": 83,
+      "capacity": 32000
+    },
+    {
+      "id": "item.fc.86",
+      "name": "V32",
+      "sell": 34000,
+      "sourceId": "86",
+      "slot": "engine",
+      "kg": 600,
+      "defense": 83,
+      "capacity": 35000
+    },
+    {
+      "id": "item.fc.87",
+      "name": "V48",
+      "sell": 38000,
+      "sourceId": "87",
+      "slot": "engine",
+      "kg": 700,
+      "defense": 83,
+      "capacity": 38000
+    },
+    {
+      "id": "item.fc.88",
+      "name": "SIL0",
+      "sell": 45500,
+      "sourceId": "88",
+      "slot": "engine",
+      "kg": 600,
+      "defense": 90,
+      "capacity": 40000
+    },
+    {
+      "id": "item.fc.89",
+      "name": "SIL1",
+      "sell": 51500,
+      "sourceId": "89",
+      "slot": "engine",
+      "kg": 700,
+      "defense": 90,
+      "capacity": 42000
+    },
+    {
+      "id": "item.fc.8a",
+      "name": "SIL2",
+      "sell": 57500,
+      "sourceId": "8A",
+      "slot": "engine",
+      "kg": 800,
+      "defense": 90,
+      "capacity": 44000
+    },
+    {
+      "id": "item.fc.8b",
+      "name": "OHC",
+      "sell": 52000,
+      "sourceId": "8B",
+      "slot": "engine",
+      "kg": 700,
+      "defense": 100,
+      "capacity": 45000
+    },
+    {
+      "id": "item.fc.8c",
+      "name": "涡轮",
+      "sell": 56000,
+      "sourceId": "8C",
+      "slot": "engine",
+      "kg": 800,
+      "defense": 100,
+      "capacity": 48000
+    },
+    {
+      "id": "item.fc.8d",
+      "name": "喷气",
+      "sell": 64500,
+      "sourceId": "8D",
+      "slot": "engine",
+      "kg": 700,
+      "defense": 100,
+      "capacity": 51000
+    },
+    {
+      "id": "item.fc.8e",
+      "name": "V48（KONG）",
+      "sell": 68000,
+      "sourceId": "8E",
+      "slot": "engine",
+      "kg": 800,
+      "defense": 115,
+      "capacity": 52000
+    },
+    {
+      "id": "item.fc.8f",
+      "name": "V66",
+      "sell": 71000,
+      "sourceId": "8F",
+      "slot": "engine",
+      "kg": 900,
+      "defense": 115,
+      "capacity": 55000
+    },
+    {
+      "id": "item.fc.90",
+      "name": "V100",
+      "sell": 79000,
+      "sourceId": "90",
+      "slot": "engine",
+      "kg": 1000,
+      "defense": 115,
+      "capacity": 58000
     }
   ],
   "vehicleSupplies": [
     {
       "id": "item.repair",
-      "name": "装甲补充包",
+      "name": "PAG40",
       "sell": 20,
+      "sourceId": "CD",
+      "hint": "恢复单辆战车40点SP",
       "useId": "repair",
       "effect": "restoreSp",
-      "amount": 35,
+      "amount": 40,
       "exploration": "nearVehicle",
       "battle": "driving"
     },
@@ -175,8 +1084,10 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "id": "item.r01.armor_rinse",
-      "name": "装甲洗剂",
+      "name": "石蜡",
       "sell": 11,
+      "sourceId": "D2",
+      "hint": "解除战车酸蚀，消耗品",
       "useId": "cleanse_vehicle",
       "effect": "cleanseVehicle",
       "amount": 1,
@@ -185,105 +1096,1088 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "id": "item.r01.route_beacon",
-      "name": "车载领航器"
+      "name": "传真",
+      "sourceId": "CB",
+      "hint": "传送至到访过的城镇，或脱离迷宫；可重复使用",
+      "reusable": true
+    },
+    {
+      "id": "item.falls.line",
+      "name": "双程救援索",
+      "hint": "野外驾驶时，沿同图车道拉回12格内失去动力的自有车。可重复使用。",
+      "reusable": true
+    },
+    {
+      "id": "item.tower.tuner",
+      "name": "短波校准盒",
+      "hint": "随车参战，识别拖锚锁车和封锁车道。自动作战时被锁的驾驶员会防御。",
+      "reusable": true
+    },
+    {
+      "id": "item.fc.cc",
+      "name": "迷彩条",
+      "sell": 24,
+      "sourceId": "CC",
+      "hint": "降低遇敌率"
+    },
+    {
+      "id": "item.fc.ce",
+      "name": "PAG80",
+      "sell": 38,
+      "sourceId": "CE",
+      "hint": "恢复单辆战车80点SP",
+      "useId": "pag_eighty",
+      "effect": "restoreSp",
+      "amount": 80,
+      "exploration": "nearVehicle",
+      "battle": "driving"
+    },
+    {
+      "id": "item.fc.cf",
+      "name": "PAGL",
+      "sell": 92,
+      "sourceId": "CF",
+      "hint": "恢复单辆战车200点SP",
+      "useId": "pag_large",
+      "effect": "restoreSp",
+      "amount": 200,
+      "exploration": "nearVehicle",
+      "battle": "driving"
+    },
+    {
+      "id": "item.fc.d0",
+      "name": "PAGLL",
+      "sell": 180,
+      "sourceId": "D0",
+      "hint": "恢复单辆战车400点SP",
+      "useId": "pag_max",
+      "effect": "restoreSp",
+      "amount": 400,
+      "exploration": "nearVehicle",
+      "battle": "driving"
+    },
+    {
+      "id": "item.fc.d1",
+      "name": "药箱",
+      "sell": 600,
+      "sourceId": "D1",
+      "hint": "恢复队员HP，可重复使用",
+      "reusable": true,
+      "useId": "medicine_kit",
+      "effect": "restoreHp",
+      "amount": 100,
+      "exploration": "nearVehicle",
+      "battle": "driving"
+    },
+    {
+      "id": "item.fc.d3",
+      "name": "空调",
+      "sell": 2400,
+      "sourceId": "D3",
+      "hint": "战斗中提高火、冰、毒气耐性"
+    },
+    {
+      "id": "item.fc.d4",
+      "name": "暖风机",
+      "sell": 1400,
+      "sourceId": "D4",
+      "hint": "战斗中提高冰耐性"
+    },
+    {
+      "id": "item.fc.d5",
+      "name": "冷风机",
+      "sell": 1600,
+      "sourceId": "D5",
+      "hint": "战斗中提高火耐性"
+    },
+    {
+      "id": "item.fc.d6",
+      "name": "气扇",
+      "sell": 900,
+      "sourceId": "D6",
+      "hint": "战斗中提高毒气耐性"
+    },
+    {
+      "id": "item.fc.d7",
+      "name": "雷达",
+      "sell": 1100,
+      "sourceId": "D7",
+      "hint": "战斗中提高命中率"
+    },
+    {
+      "id": "item.fc.d8",
+      "name": "护屏",
+      "sourceId": "D8",
+      "hint": "战斗中提高电击耐性"
+    },
+    {
+      "id": "item.fc.d9",
+      "name": "灭火栓",
+      "sourceId": "D9",
+      "hint": "扑灭本车火势。炭林消防队留存的旧型号。",
+      "useId": "vehicle_extinguisher",
+      "effect": "extinguishVehicle",
+      "amount": 1,
+      "battle": "driving"
+    },
+    {
+      "id": "item.fc.da",
+      "name": "卡通兔",
+      "sell": 20,
+      "sourceId": "DA",
+      "hint": "卡通兔，趣味道具"
+    },
+    {
+      "id": "item.fc.db",
+      "name": "撞击板",
+      "sell": 280,
+      "sourceId": "DB",
+      "hint": "依守备力造成伤害"
+    },
+    {
+      "id": "item.fc.dc",
+      "name": "鸟粪",
+      "sourceId": "DC",
+      "hint": "战车闲置时可能附着，洗车清除"
+    },
+    {
+      "id": "item.fc.dd",
+      "name": "铅竹",
+      "sourceId": "DD",
+      "hint": "战车闲置时可能附着，洗车清除；重量0.1吨"
     }
   ],
   "personalEquipment": [
     {
       "id": "item.r01.default_sidearm",
-      "name": "随身短铳",
+      "name": "弩",
+      "sourceId": "2A",
       "slot": "weapon",
-      "attack": 16,
-      "defaultEquipment": true
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 12,
+      "defaultEquipment": true,
+      "target": "single"
     },
     {
       "id": "item.r01.default_workwear",
-      "name": "工作服",
+      "name": "布衣",
+      "sourceId": "09",
       "slot": "armor",
-      "defense": 4,
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 6,
       "defaultEquipment": true
     },
     {
       "id": "item.r01.carbine",
-      "name": "旧式卡宾枪",
+      "name": "短枪",
       "sell": 35,
+      "sourceId": "2B",
       "slot": "weapon",
-      "attack": 24
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 22,
+      "target": "single"
     },
     {
       "id": "item.r01.cluster_blaster",
-      "name": "簇弹喷铳",
+      "name": "长枪",
       "sell": 56,
+      "sourceId": "30",
       "slot": "weapon",
-      "attack": 22,
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 48,
       "target": "group"
     },
     {
       "id": "item.r01.vest",
-      "name": "防护背心",
+      "name": "皮衣",
       "sell": 25,
+      "sourceId": "0A",
       "slot": "armor",
-      "defense": 8
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 12
     },
     {
       "id": "item.r02.short_rifle",
-      "name": "短管步枪",
+      "name": "火枪",
       "sell": 450,
+      "sourceId": "2D",
       "slot": "weapon",
-      "attack": 34
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 35,
+      "target": "single"
     },
     {
       "id": "item.r02.dust_coat",
-      "name": "轻型防沙甲",
+      "name": "铁衣",
       "sell": 350,
+      "sourceId": "0C",
       "slot": "armor",
-      "defense": 13
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 40
     },
     {
       "id": "item.r01.work_helmet",
-      "name": "检修帽",
+      "name": "皮帽",
       "sell": 18,
+      "sourceId": "01",
       "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
       "defense": 2
     },
     {
       "id": "item.r01.work_gloves",
-      "name": "帆布护手",
+      "name": "布手套",
       "sell": 16,
+      "sourceId": "1D",
       "slot": "arms",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
       "defense": 2
     },
     {
       "id": "item.r01.rubber_boots",
-      "name": "厚底靴",
+      "name": "草鞋",
       "sell": 20,
+      "sourceId": "11",
       "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
       "defense": 3
     },
     {
       "id": "item.r01.impact_pad",
-      "name": "快拆护具",
+      "name": "背心",
       "sell": 25,
+      "sourceId": "18",
       "slot": "protector",
-      "defense": 4
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 30
+    },
+    {
+      "id": "item.pine.hunter_rifle",
+      "name": "弹筒枪",
+      "sell": 310,
+      "sourceId": "32",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 70,
+      "target": "single"
+    },
+    {
+      "id": "item.pine.rivet_blaster",
+      "name": "排炮",
+      "sell": 390,
+      "sourceId": "34",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 78,
+      "target": "group"
+    },
+    {
+      "id": "item.pine.hide_vest",
+      "name": "披风",
+      "sell": 210,
+      "sourceId": "0B",
+      "slot": "armor",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 28
+    },
+    {
+      "id": "item.pine.felling_helm",
+      "name": "布帽",
+      "sell": 115,
+      "sourceId": "02",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 7
+    },
+    {
+      "id": "item.dune.caravan_rifle",
+      "name": "声纳枪",
+      "sell": 2400,
+      "sourceId": "36",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 110,
+      "target": "single"
+    },
+    {
+      "id": "item.dune.scattergun",
+      "name": "火焰炮",
+      "sell": 3250,
+      "sourceId": "37",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 115,
+      "target": "group"
+    },
+    {
+      "id": "item.dune.plate",
+      "name": "铜衣",
+      "sell": 1700,
+      "sourceId": "0D",
+      "slot": "armor",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 65
+    },
+    {
+      "id": "item.dune.goggles",
+      "name": "铁盔",
+      "sell": 900,
+      "sourceId": "03",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 15
+    },
+    {
+      "id": "item.dune.rail_rifle",
+      "name": "中子炮",
+      "sell": 16000,
+      "sourceId": "38",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 135,
+      "target": "single"
+    },
+    {
+      "id": "item.dune.guard",
+      "name": "钢衣",
+      "sell": 13000,
+      "sourceId": "0E",
+      "slot": "armor",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 75
+    },
+    {
+      "id": "item.port.gloves",
+      "name": "防潮手套",
+      "sell": 375,
+      "slot": "arms",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 9
+    },
+    {
+      "id": "item.clinic.harness",
+      "name": "急救背带",
+      "sell": 800,
+      "slot": "armor",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 25
+    },
+    {
+      "id": "item.bridge.boots",
+      "name": "绝缘靴",
+      "sell": 1900,
+      "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 18
+    },
+    {
+      "id": "item.wind.goggles",
+      "name": "风镜",
+      "sell": 1800,
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 16
+    },
+    {
+      "id": "item.tower.flare",
+      "name": "标灯枪",
+      "sell": 9000,
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 140,
+      "target": "single"
+    },
+    {
+      "id": "item.coal.cloak",
+      "name": "耐热斗篷",
+      "sell": 11000,
+      "slot": "armor",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 58
+    },
+    {
+      "id": "item.fc.29",
+      "name": "弹弓",
+      "sell": 6,
+      "sourceId": "29",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 5,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.2c",
+      "name": "战斧",
+      "sell": 50,
+      "sourceId": "2C",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 26,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.2e",
+      "name": "回旋镖",
+      "sell": 160,
+      "sourceId": "2E",
+      "slot": "weapon",
+      "roles": [
+        "机械师"
+      ],
+      "attack": 40,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.2f",
+      "name": "钢刀",
+      "sell": 90,
+      "sourceId": "2F",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 45,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.31",
+      "name": "机枪",
+      "sell": 220,
+      "sourceId": "31",
+      "slot": "weapon",
+      "roles": [
+        "格斗家"
+      ],
+      "attack": 58,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.33",
+      "name": "来福枪",
+      "sell": 840,
+      "sourceId": "33",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 86,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.35",
+      "name": "军刀",
+      "sell": 1350,
+      "sourceId": "35",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 95,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.3e",
+      "name": "飞龙火",
+      "sell": 5600,
+      "sourceId": "3E",
+      "slot": "weapon",
+      "roles": [
+        "格斗家"
+      ],
+      "attack": 120,
+      "target": "all"
+    },
+    {
+      "id": "item.fc.39",
+      "name": "弹筒",
+      "sell": 8400,
+      "sourceId": "39",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 160,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.3a",
+      "name": "音波枪",
+      "sell": 14200,
+      "sourceId": "3A",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 190,
+      "target": "group"
+    },
+    {
+      "id": "item.fc.23",
+      "name": "激光炮200",
+      "sourceId": "23",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 200,
+      "target": "all"
+    },
+    {
+      "id": "item.fc.3b",
+      "name": "宝刀",
+      "sell": 17500,
+      "sourceId": "3B",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 205,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.3f",
+      "name": "迫击炮",
+      "sell": 25000,
+      "sourceId": "3F",
+      "slot": "weapon",
+      "roles": [
+        "格斗家"
+      ],
+      "attack": 210,
+      "target": "all"
+    },
+    {
+      "id": "item.fc.40",
+      "name": "首",
+      "sell": 19000,
+      "sourceId": "40",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 210,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.3c",
+      "name": "火箭炮",
+      "sell": 22000,
+      "sourceId": "3C",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 220,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.3d",
+      "name": "穿甲炮",
+      "sell": 29300,
+      "sourceId": "3D",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "attack": 250,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.26",
+      "name": "激光炮300",
+      "sourceId": "26",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 300,
+      "target": "all"
+    },
+    {
+      "id": "item.fc.25",
+      "name": "激光炮320",
+      "sourceId": "25",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 320,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.24",
+      "name": "激光炮350",
+      "sourceId": "24",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 350,
+      "target": "group"
+    },
+    {
+      "id": "item.fc.27",
+      "name": "激光炮380",
+      "sourceId": "27",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 380,
+      "target": "group"
+    },
+    {
+      "id": "item.fc.28",
+      "name": "激光炮500",
+      "sourceId": "28",
+      "slot": "weapon",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "attack": 500,
+      "target": "single"
+    },
+    {
+      "id": "item.fc.07",
+      "name": "草帽",
+      "sell": 4,
+      "sourceId": "07",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 1
+    },
+    {
+      "id": "item.fc.04",
+      "name": "钢盔",
+      "sell": 1200,
+      "sourceId": "04",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 22
+    },
+    {
+      "id": "item.fc.05",
+      "name": "银盔",
+      "sell": 4400,
+      "sourceId": "05",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 36
+    },
+    {
+      "id": "item.fc.08",
+      "name": "头巾",
+      "sell": 9200,
+      "sourceId": "08",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 40
+    },
+    {
+      "id": "item.fc.06",
+      "name": "金冠",
+      "sell": 13400,
+      "sourceId": "06",
+      "slot": "head",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 45
+    },
+    {
+      "id": "item.fc.0f",
+      "name": "银衣",
+      "sell": 16150,
+      "sourceId": "0F",
+      "slot": "armor",
+      "roles": [
+        "格斗家"
+      ],
+      "defense": 99
+    },
+    {
+      "id": "item.fc.10",
+      "name": "金衣",
+      "sell": 22400,
+      "sourceId": "10",
+      "slot": "armor",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 110
+    },
+    {
+      "id": "item.fc.1e",
+      "name": "皮手套",
+      "sell": 140,
+      "sourceId": "1E",
+      "slot": "arms",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 6
+    },
+    {
+      "id": "item.fc.1f",
+      "name": "铁爪",
+      "sell": 420,
+      "sourceId": "1F",
+      "slot": "arms",
+      "roles": [
+        "机械师"
+      ],
+      "defense": 11
+    },
+    {
+      "id": "item.fc.20",
+      "name": "铜爪",
+      "sell": 2200,
+      "sourceId": "20",
+      "slot": "arms",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 26
+    },
+    {
+      "id": "item.fc.21",
+      "name": "钢爪",
+      "sell": 5100,
+      "sourceId": "21",
+      "slot": "arms",
+      "roles": [
+        "驾驶员",
+        "格斗家"
+      ],
+      "defense": 28
+    },
+    {
+      "id": "item.fc.22",
+      "name": "金爪",
+      "sell": 10600,
+      "sourceId": "22",
+      "slot": "arms",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 35
+    },
+    {
+      "id": "item.fc.12",
+      "name": "布鞋",
+      "sell": 160,
+      "sourceId": "12",
+      "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 8
+    },
+    {
+      "id": "item.fc.13",
+      "name": "皮鞋",
+      "sell": 600,
+      "sourceId": "13",
+      "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 16
+    },
+    {
+      "id": "item.fc.14",
+      "name": "皮靴",
+      "sell": 510,
+      "sourceId": "14",
+      "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 20
+    },
+    {
+      "id": "item.fc.15",
+      "name": "铁靴",
+      "sell": 2700,
+      "sourceId": "15",
+      "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 32
+    },
+    {
+      "id": "item.fc.16",
+      "name": "钢靴",
+      "sell": 7950,
+      "sourceId": "16",
+      "slot": "legs",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 40
+    },
+    {
+      "id": "item.fc.17",
+      "name": "金靴（护甲残骸）",
+      "sell": 5,
+      "sourceId": "17",
+      "slot": "protector",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 0
+    },
+    {
+      "id": "item.fc.19",
+      "name": "皮甲",
+      "sell": 1300,
+      "sourceId": "19",
+      "slot": "protector",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 60
+    },
+    {
+      "id": "item.fc.1a",
+      "name": "金甲",
+      "sell": 4000,
+      "sourceId": "1A",
+      "slot": "protector",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 80
+    },
+    {
+      "id": "item.fc.1c",
+      "name": "铁甲",
+      "sell": 4300,
+      "sourceId": "1C",
+      "slot": "protector",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 100
+    },
+    {
+      "id": "item.fc.1b",
+      "name": "钢甲",
+      "sell": 8800,
+      "sourceId": "1B",
+      "slot": "protector",
+      "roles": [
+        "驾驶员",
+        "机械师",
+        "格斗家"
+      ],
+      "defense": 140
     }
   ],
   "personalItems": [
     {
       "id": "item.heal",
-      "name": "应急包",
+      "name": "参丸",
       "sell": 10,
+      "sourceId": "A9",
+      "hint": "恢复单人少量HP；资料称约100",
       "category": "consumable",
       "useId": "heal",
       "effect": "restoreHp",
-      "amount": 40,
+      "amount": 100,
       "exploration": "any",
       "battle": "any"
     },
     {
       "id": "item.r01.buffer_gel",
-      "name": "缓蚀凝胶",
+      "name": "解药",
       "sell": 8,
+      "sourceId": "C3",
+      "hint": "解除单人酸蚀",
       "category": "consumable",
       "useId": "cleanse_person",
       "effect": "cleansePerson",
@@ -318,14 +2212,23 @@ export const chapterItemsData: ChapterItemsData = {
       "category": "quest"
     },
     {
+      "id": "item.salt.pass",
+      "name": "旧站路签",
+      "hint": "记有两岸船费和盐滩绕行办法",
+      "category": "quest"
+    },
+    {
       "id": "item.personal_notebook",
       "name": "旧记事本",
       "category": "quest"
     },
     {
       "id": "item.r01.salvage_probe",
-      "name": "物资探针",
+      "name": "探测仪",
       "sell": 28,
+      "sourceId": "B4",
+      "hint": "探测周围7×7地面埋藏物，可重复使用",
+      "reusable": true,
       "category": "material"
     },
     {
@@ -335,8 +2238,429 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "id": "item.r01.repair_kit",
-      "name": "修理工具",
+      "name": "花板",
       "sell": 50,
+      "sourceId": "CA",
+      "hint": "修理战车破损部件，消耗品",
+      "category": "material"
+    },
+    {
+      "id": "item.north.marker",
+      "name": "北方路标",
+      "hint": "记着桥腹、风井和盐渡的换班安排",
+      "category": "quest"
+    },
+    {
+      "id": "item.falls.key",
+      "name": "旧车钥匙",
+      "hint": "闻岬交给你的，能打开鸣瀑事故药车的记录匣",
+      "category": "quest"
+    },
+    {
+      "id": "item.coal.page",
+      "name": "志愿签名页",
+      "hint": "炭林研究所保留的第一批药车司机签名，页脚有闻苇的手写附注",
+      "category": "quest"
+    },
+    {
+      "id": "item.fc.99",
+      "name": "毛巾",
+      "sourceId": "99",
+      "hint": "提高毒气耐性，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.9a",
+      "name": "面具",
+      "sourceId": "9A",
+      "hint": "提高毒气耐性，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.9b",
+      "name": "口罩",
+      "sourceId": "9B",
+      "hint": "提高毒气耐性，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.9c",
+      "name": "军号",
+      "sell": 300,
+      "sourceId": "9C",
+      "hint": "可重复使用；日文资料称播放音乐，中文资料称提升士气/战斗能力，效果待实机核对",
+      "reusable": true,
+      "category": "consumable",
+      "useId": "bugle",
+      "effect": "rally",
+      "amount": 20,
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.9d",
+      "name": "兴奋剂",
+      "sourceId": "9D",
+      "hint": "研究所封存品。本战一名队员的攻击提高25%。",
+      "category": "consumable",
+      "useId": "stimulant",
+      "effect": "stimulant",
+      "amount": 25,
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.9e",
+      "name": "灭火器",
+      "sell": 90,
+      "sourceId": "9E",
+      "hint": "战斗中扑灭一名队员身上的火",
+      "category": "consumable",
+      "useId": "extinguish",
+      "effect": "extinguish",
+      "amount": 1,
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.9f",
+      "name": "烟雾",
+      "sell": 25,
+      "sourceId": "9F",
+      "hint": "提高一名队员回避率",
+      "category": "consumable",
+      "useId": "smoke",
+      "effect": "smoke",
+      "amount": 40,
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.a0",
+      "name": "消炎栓",
+      "sourceId": "A0",
+      "hint": "扑灭火焰，可处理山火，可重复使用",
+      "reusable": true,
+      "category": "quest"
+    },
+    {
+      "id": "item.fc.a1",
+      "name": "榴弹",
+      "sell": 17,
+      "sourceId": "A1",
+      "hint": "攻击敌人；攻击范围资料有单体与一组两种说法，待核实",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a2",
+      "name": "穿甲弹",
+      "sell": 12,
+      "sourceId": "A2",
+      "hint": "攻击敌方单体",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a3",
+      "name": "手雷",
+      "sell": 10,
+      "sourceId": "A3",
+      "hint": "攻击敌方单体",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a4",
+      "name": "导弹",
+      "sell": 40,
+      "sourceId": "A4",
+      "hint": "攻击敌方单体",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a5",
+      "name": "火瓶",
+      "sell": 15,
+      "sourceId": "A5",
+      "hint": "攻击敌方单体并使其燃烧",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a6",
+      "name": "酸瓶",
+      "sell": 21,
+      "sourceId": "A6",
+      "hint": "攻击敌方单体并使其燃烧",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a7",
+      "name": "石子",
+      "sell": 1,
+      "sourceId": "A7",
+      "hint": "攻击敌方单体",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.a8",
+      "name": "钱包",
+      "sell": 6,
+      "sourceId": "A8",
+      "hint": "显示持有金钱；战斗中攻击敌方单体，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.aa",
+      "name": "党参",
+      "sell": 35,
+      "sourceId": "AA",
+      "hint": "恢复单人中量HP；资料称约300",
+      "category": "consumable",
+      "useId": "dangshen",
+      "effect": "restoreHp",
+      "amount": 300,
+      "exploration": "any",
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.ab",
+      "name": "人参",
+      "sell": 100,
+      "sourceId": "AB",
+      "hint": "恢复单人大量HP；资料称约1000",
+      "category": "consumable",
+      "useId": "ginseng",
+      "effect": "restoreHp",
+      "amount": 1000,
+      "exploration": "any",
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.ac",
+      "name": "灵丹",
+      "sell": 240,
+      "sourceId": "AC",
+      "hint": "恢复单人HP；资料称约4000，另一资料称恢复至最大",
+      "category": "consumable",
+      "useId": "elixir",
+      "effect": "restoreHp",
+      "amount": 4000,
+      "exploration": "any",
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.ad",
+      "name": "喷雾剂",
+      "sell": 105,
+      "sourceId": "AD",
+      "hint": "解除单人酸蚀，可重复使用",
+      "reusable": true,
+      "category": "consumable",
+      "useId": "spray",
+      "effect": "cleansePerson",
+      "amount": 1,
+      "exploration": "any",
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.ae",
+      "name": "地图",
+      "sell": 90,
+      "sourceId": "AE",
+      "hint": "查看地图；战斗中可呼叫卫星攻击，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b0",
+      "name": "修理箱",
+      "sell": 300,
+      "sourceId": "B0",
+      "hint": "修理战车破损部件，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b1",
+      "name": "再生丸",
+      "sourceId": "B1",
+      "hint": "复活队员，持有数量有限",
+      "category": "consumable",
+      "useId": "revive_pill",
+      "effect": "revivePerson",
+      "amount": 50,
+      "exploration": "any",
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.b2",
+      "name": "古币",
+      "sell": 25,
+      "sourceId": "B2",
+      "hint": "投硬币，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b3",
+      "name": "探雷器",
+      "sell": 15,
+      "sourceId": "B3",
+      "hint": "探测周围3×3地面埋藏物，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b5",
+      "name": "酸药",
+      "sell": 15,
+      "sourceId": "B5",
+      "hint": "解除单人麻痹",
+      "category": "consumable",
+      "useId": "paralysis_cure",
+      "effect": "cureParalysis",
+      "amount": 1,
+      "battle": "any"
+    },
+    {
+      "id": "item.fc.b6",
+      "name": "钥匙",
+      "sourceId": "B6",
+      "hint": "打开特定门",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b7",
+      "name": "扳手",
+      "sell": 60,
+      "sourceId": "B7",
+      "hint": "打开锁住的门，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b8",
+      "name": "象牙",
+      "sell": 300,
+      "sourceId": "B8",
+      "hint": "象牙，可卖钱",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.b9",
+      "name": "光镜",
+      "sourceId": "B9",
+      "hint": "激光炮组装镜片",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.ba",
+      "name": "宝石镜",
+      "sourceId": "BA",
+      "hint": "激光炮组装镜片；用戒指交换",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.bb",
+      "name": "太阳镜",
+      "sourceId": "BB",
+      "hint": "激光炮组装镜片",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.bc",
+      "name": "眼镜",
+      "sourceId": "BC",
+      "hint": "激光炮组装镜片",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.bd",
+      "name": "戒指",
+      "sourceId": "BD",
+      "hint": "可交换宝石镜",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.be",
+      "name": "纹身",
+      "sell": 10,
+      "sourceId": "BE",
+      "hint": "纹身贴纸，趣味道具",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.bf",
+      "name": "金棒",
+      "sell": 500,
+      "sourceId": "BF",
+      "hint": "金条，出售换钱",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c0",
+      "name": "游戏机",
+      "sell": 40,
+      "sourceId": "C0",
+      "hint": "可玩小游戏",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c1",
+      "name": "女内衣",
+      "sourceId": "C1",
+      "hint": "姐姐的内衣，趣味道具",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c2",
+      "name": "男内衣",
+      "sourceId": "C2",
+      "hint": "父亲的内衣，趣味道具",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c4",
+      "name": "药液",
+      "sell": 120,
+      "sourceId": "C4",
+      "hint": "攻击敌方单体，可重复使用",
+      "reusable": true,
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c5",
+      "name": "银棒",
+      "sell": 200,
+      "sourceId": "C5",
+      "hint": "银条，出售换钱",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c6",
+      "name": "铜棒",
+      "sell": 100,
+      "sourceId": "C6",
+      "hint": "铜条，出售换钱",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c7",
+      "name": "笔记",
+      "sourceId": "C7",
+      "hint": "阅读研究记录",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c8",
+      "name": "日记",
+      "sourceId": "C8",
+      "hint": "阅读日记",
+      "category": "material"
+    },
+    {
+      "id": "item.fc.c9",
+      "name": "密码本",
+      "sourceId": "C9",
+      "hint": "阅读密码记录",
       "category": "material"
     }
   ],
@@ -378,6 +2702,170 @@ export const chapterItemsData: ChapterItemsData = {
     }
   ],
   "shops": [
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.pine.hunter_rifle",
+      "operation": "buy",
+      "itemId": "item.pine.hunter_rifle",
+      "price": 620,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.pine.rivet_blaster",
+      "operation": "buy",
+      "itemId": "item.pine.rivet_blaster",
+      "price": 780,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.pine.hide_vest",
+      "operation": "buy",
+      "itemId": "item.pine.hide_vest",
+      "price": 420,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.pine.felling_helm",
+      "operation": "buy",
+      "itemId": "item.pine.felling_helm",
+      "price": 230,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.pine.field_cannon",
+      "operation": "buy",
+      "itemId": "item.pine.field_cannon",
+      "price": 1780,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:part.pine.diesel",
+      "operation": "buy",
+      "itemId": "part.pine.diesel",
+      "price": 1250,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.pine.chain_gun",
+      "operation": "buy",
+      "itemId": "item.pine.chain_gun",
+      "price": 940,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:part.pine.tracker",
+      "operation": "buy",
+      "itemId": "part.pine.tracker",
+      "price": 850,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.caravan_rifle",
+      "operation": "buy",
+      "itemId": "item.dune.caravan_rifle",
+      "price": 4800,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.scattergun",
+      "operation": "buy",
+      "itemId": "item.dune.scattergun",
+      "price": 6500,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.plate",
+      "operation": "buy",
+      "itemId": "item.dune.plate",
+      "price": 3400,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.goggles",
+      "operation": "buy",
+      "itemId": "item.dune.goggles",
+      "price": 1800,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.dune.heavy_cannon",
+      "operation": "buy",
+      "itemId": "item.dune.heavy_cannon",
+      "price": 14600,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:part.dune.turbo",
+      "operation": "buy",
+      "itemId": "part.dune.turbo",
+      "price": 11000,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.dune.twin_gun",
+      "operation": "buy",
+      "itemId": "item.dune.twin_gun",
+      "price": 8200,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:part.dune.rangefinder",
+      "operation": "buy",
+      "itemId": "part.dune.rangefinder",
+      "price": 5200,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.rail_rifle",
+      "operation": "buy",
+      "itemId": "item.dune.rail_rifle",
+      "price": 32000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.guard",
+      "operation": "buy",
+      "itemId": "item.dune.guard",
+      "price": 26000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.dune.rail_cannon",
+      "operation": "buy",
+      "itemId": "item.dune.rail_cannon",
+      "price": 96000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:part.dune.twin_turbo",
+      "operation": "buy",
+      "itemId": "part.dune.twin_turbo",
+      "price": 68000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune"
+    },
     {
       "shopId": "facility.r01.equipment",
       "offerId": "buy:item.r01.carbine",
@@ -461,6 +2949,12 @@ export const chapterItemsData: ChapterItemsData = {
     },
     {
       "shopId": "facility.r01.vehicle",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
       "offerId": "armor",
       "operation": "armor",
       "label": "补装甲",
@@ -481,6 +2975,15 @@ export const chapterItemsData: ChapterItemsData = {
       "label": "装填主炮",
       "price": 4,
       "limit": 4
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "unlockFlag": "R01_HOME"
     },
     {
       "shopId": "facility.r01.vehicle",
@@ -515,15 +3018,6 @@ export const chapterItemsData: ChapterItemsData = {
       "operation": "specialShell",
       "itemId": "shell.bore",
       "price": 32,
-      "limit": 1,
-      "unlockFlag": "R01_HOME"
-    },
-    {
-      "shopId": "facility.r01.vehicle",
-      "offerId": "special-ammo",
-      "operation": "specialAmmo",
-      "label": "装填S-E",
-      "price": 12,
       "limit": 1,
       "unlockFlag": "R01_HOME"
     },
@@ -729,7 +3223,7 @@ export const chapterItemsData: ChapterItemsData = {
       "offerId": "buy:item.r01.salvage_probe",
       "operation": "buy",
       "itemId": "item.r01.salvage_probe",
-      "detail": "探测野外未调查的物资。",
+      "detail": "反复探测周围 7×7 格内的埋藏物。",
       "price": 64,
       "unlockFlag": "R01_HOME"
     },
@@ -738,7 +3232,7 @@ export const chapterItemsData: ChapterItemsData = {
       "offerId": "buy:item.r01.repair_kit",
       "operation": "buy",
       "itemId": "item.r01.repair_kit",
-      "detail": "机械师用来修复一处破损部件，使用后消耗。",
+      "detail": "机械师修复一处破损部件，使用后消耗。",
       "price": 100,
       "unlockFlag": "R01_HOME"
     },
@@ -750,6 +3244,2561 @@ export const chapterItemsData: ChapterItemsData = {
       "detail": "从迷宫撤离，或开往已到访城镇。可反复使用。",
       "price": 100,
       "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.2c",
+      "operation": "buy",
+      "itemId": "item.fc.2c",
+      "price": 100,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.12",
+      "operation": "buy",
+      "itemId": "item.fc.12",
+      "price": 320,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.19",
+      "operation": "buy",
+      "itemId": "item.fc.19",
+      "price": 2600,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.31",
+      "operation": "buy",
+      "itemId": "item.fc.31",
+      "price": 440,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.2e",
+      "operation": "buy",
+      "itemId": "item.fc.2e",
+      "price": 320,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.1f",
+      "operation": "buy",
+      "itemId": "item.fc.1f",
+      "price": 840,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.1e",
+      "operation": "buy",
+      "itemId": "item.fc.1e",
+      "price": 280,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.13",
+      "operation": "buy",
+      "itemId": "item.fc.13",
+      "price": 1200,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.15",
+      "operation": "buy",
+      "itemId": "item.fc.15",
+      "price": 5400,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.04",
+      "operation": "buy",
+      "itemId": "item.fc.04",
+      "price": 2400,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.1a",
+      "operation": "buy",
+      "itemId": "item.fc.1a",
+      "price": 8000,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.67",
+      "operation": "buy",
+      "itemId": "item.fc.67",
+      "price": 3200,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.7b",
+      "operation": "buy",
+      "itemId": "item.fc.7b",
+      "price": 600,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.45",
+      "operation": "buy",
+      "itemId": "item.fc.45",
+      "price": 32000,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.58",
+      "operation": "buy",
+      "itemId": "item.fc.58",
+      "price": 21000,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b3",
+      "operation": "buy",
+      "itemId": "item.fc.b3",
+      "price": 30,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.aa",
+      "operation": "buy",
+      "itemId": "item.fc.aa",
+      "price": 70,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.ad",
+      "operation": "buy",
+      "itemId": "item.fc.ad",
+      "price": 210,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b0",
+      "operation": "buy",
+      "itemId": "item.fc.b0",
+      "price": 600,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.aa",
+      "operation": "buy",
+      "itemId": "item.fc.aa",
+      "price": 70,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.ab",
+      "operation": "buy",
+      "itemId": "item.fc.ab",
+      "price": 200,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.ac",
+      "operation": "buy",
+      "itemId": "item.fc.ac",
+      "price": 480,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.ad",
+      "operation": "buy",
+      "itemId": "item.fc.ad",
+      "price": 210,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b0",
+      "operation": "buy",
+      "itemId": "item.fc.b0",
+      "price": 600,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.ce",
+      "operation": "buy",
+      "itemId": "item.fc.ce",
+      "price": 76,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.d1",
+      "operation": "buy",
+      "itemId": "item.fc.d1",
+      "price": 1200,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.ce",
+      "operation": "buy",
+      "itemId": "item.fc.ce",
+      "price": 76,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.cf",
+      "operation": "buy",
+      "itemId": "item.fc.cf",
+      "price": 184,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.d0",
+      "operation": "buy",
+      "itemId": "item.fc.d0",
+      "price": 360,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.d1",
+      "operation": "buy",
+      "itemId": "item.fc.d1",
+      "price": 1200,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a3",
+      "operation": "buy",
+      "itemId": "item.fc.a3",
+      "price": 20
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a7",
+      "operation": "buy",
+      "itemId": "item.fc.a7",
+      "price": 2,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a8",
+      "operation": "buy",
+      "itemId": "item.fc.a8",
+      "price": 12,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a5",
+      "operation": "buy",
+      "itemId": "item.fc.a5",
+      "price": 30,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b2",
+      "operation": "buy",
+      "itemId": "item.fc.b2",
+      "price": 50,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a1",
+      "operation": "buy",
+      "itemId": "item.fc.a1",
+      "price": 34,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a2",
+      "operation": "buy",
+      "itemId": "item.fc.a2",
+      "price": 24,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a6",
+      "operation": "buy",
+      "itemId": "item.fc.a6",
+      "price": 42,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.ae",
+      "operation": "buy",
+      "itemId": "item.fc.ae",
+      "price": 180,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.a4",
+      "operation": "buy",
+      "itemId": "item.fc.a4",
+      "price": 80,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.c4",
+      "operation": "buy",
+      "itemId": "item.fc.c4",
+      "price": 240,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.cc",
+      "operation": "buy",
+      "itemId": "item.fc.cc",
+      "price": 48
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.db",
+      "operation": "buy",
+      "itemId": "item.fc.db",
+      "price": 560,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b5",
+      "operation": "buy",
+      "itemId": "item.fc.b5",
+      "price": 30,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b1",
+      "operation": "buy",
+      "itemId": "item.fc.b1",
+      "price": 540,
+      "stock": 1,
+      "stockKey": "pineRevive",
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b1",
+      "operation": "buy",
+      "itemId": "item.fc.b1",
+      "price": 540,
+      "stock": 2,
+      "stockKey": "duneRevive",
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.29",
+      "operation": "buy",
+      "itemId": "item.fc.29",
+      "price": 12,
+      "scope": "rust-river",
+      "ordersAfter": 0
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.2f",
+      "operation": "buy",
+      "itemId": "item.fc.2f",
+      "price": 180,
+      "scope": "rust-river",
+      "ordersAfter": 1
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.07",
+      "operation": "buy",
+      "itemId": "item.fc.07",
+      "price": 8,
+      "scope": "rust-river",
+      "ordersAfter": 0
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.05",
+      "operation": "buy",
+      "itemId": "item.fc.05",
+      "price": 8800,
+      "scope": "rust-river",
+      "ordersAfter": 4
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.20",
+      "operation": "buy",
+      "itemId": "item.fc.20",
+      "price": 4400,
+      "scope": "rust-river",
+      "ordersAfter": 4
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.47",
+      "operation": "buy",
+      "itemId": "item.fc.47",
+      "price": 52000,
+      "scope": "rust-river",
+      "ordersAfter": 5
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.48",
+      "operation": "buy",
+      "itemId": "item.fc.48",
+      "price": 63000,
+      "scope": "rust-river",
+      "ordersAfter": 6
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.4c",
+      "operation": "buy",
+      "itemId": "item.fc.4c",
+      "price": 96000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "rust-river",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.69",
+      "operation": "buy",
+      "itemId": "item.fc.69",
+      "price": 1200,
+      "scope": "rust-river",
+      "ordersAfter": 1
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.6b",
+      "operation": "buy",
+      "itemId": "item.fc.6b",
+      "price": 8100,
+      "scope": "rust-river",
+      "ordersAfter": 4
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.6e",
+      "operation": "buy",
+      "itemId": "item.fc.6e",
+      "price": 22800,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "rust-river",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.missile",
+      "operation": "buy",
+      "itemId": "item.missile",
+      "price": 1050,
+      "scope": "rust-river",
+      "ordersAfter": 1
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.57",
+      "operation": "buy",
+      "itemId": "item.fc.57",
+      "price": 13200,
+      "scope": "rust-river",
+      "ordersAfter": 3
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.5b",
+      "operation": "buy",
+      "itemId": "item.fc.5b",
+      "price": 31000,
+      "scope": "rust-river",
+      "ordersAfter": 6
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.7f",
+      "operation": "buy",
+      "itemId": "item.fc.7f",
+      "price": 28500,
+      "scope": "rust-river",
+      "ordersAfter": 5
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.80",
+      "operation": "buy",
+      "itemId": "item.fc.80",
+      "price": 36000,
+      "scope": "rust-river",
+      "ordersAfter": 6
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.81",
+      "operation": "buy",
+      "itemId": "item.fc.81",
+      "price": 44000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "rust-river",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.88",
+      "operation": "buy",
+      "itemId": "item.fc.88",
+      "price": 91000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "rust-river",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.89",
+      "operation": "buy",
+      "itemId": "item.fc.89",
+      "price": 103000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "rust-river",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "order:item.fc.8a",
+      "operation": "buy",
+      "itemId": "item.fc.8a",
+      "price": 115000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "rust-river",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.33",
+      "operation": "buy",
+      "itemId": "item.fc.33",
+      "price": 1680,
+      "scope": "pine",
+      "ordersAfter": 2
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.35",
+      "operation": "buy",
+      "itemId": "item.fc.35",
+      "price": 2700,
+      "scope": "pine",
+      "ordersAfter": 3
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.39",
+      "operation": "buy",
+      "itemId": "item.fc.39",
+      "price": 16800,
+      "scope": "pine",
+      "ordersAfter": 5
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.3b",
+      "operation": "buy",
+      "itemId": "item.fc.3b",
+      "price": 35000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.14",
+      "operation": "buy",
+      "itemId": "item.fc.14",
+      "price": 1020,
+      "scope": "pine",
+      "ordersAfter": 2
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.1c",
+      "operation": "buy",
+      "itemId": "item.fc.1c",
+      "price": 8600,
+      "scope": "pine",
+      "ordersAfter": 4
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.21",
+      "operation": "buy",
+      "itemId": "item.fc.21",
+      "price": 10200,
+      "scope": "pine",
+      "ordersAfter": 5
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.08",
+      "operation": "buy",
+      "itemId": "item.fc.08",
+      "price": 18400,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.49",
+      "operation": "buy",
+      "itemId": "item.fc.49",
+      "price": 70000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.4a",
+      "operation": "buy",
+      "itemId": "item.fc.4a",
+      "price": 82000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.4b",
+      "operation": "buy",
+      "itemId": "item.fc.4b",
+      "price": 94000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.4e",
+      "operation": "buy",
+      "itemId": "item.fc.4e",
+      "price": 122000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.51",
+      "operation": "buy",
+      "itemId": "item.fc.51",
+      "price": 158000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.6c",
+      "operation": "buy",
+      "itemId": "item.fc.6c",
+      "price": 14800,
+      "scope": "pine",
+      "ordersAfter": 5
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.6d",
+      "operation": "buy",
+      "itemId": "item.fc.6d",
+      "price": 17500,
+      "scope": "pine",
+      "ordersAfter": 6
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.6f",
+      "operation": "buy",
+      "itemId": "item.fc.6f",
+      "price": 25500,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.70",
+      "operation": "buy",
+      "itemId": "item.fc.70",
+      "price": 39000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.5a",
+      "operation": "buy",
+      "itemId": "item.fc.5a",
+      "price": 7900,
+      "scope": "pine",
+      "ordersAfter": 3
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.59",
+      "operation": "buy",
+      "itemId": "item.fc.59",
+      "price": 15100,
+      "scope": "pine",
+      "ordersAfter": 4
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.5d",
+      "operation": "buy",
+      "itemId": "item.fc.5d",
+      "price": 19100,
+      "scope": "pine",
+      "ordersAfter": 5
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.5e",
+      "operation": "buy",
+      "itemId": "item.fc.5e",
+      "price": 28200,
+      "scope": "pine",
+      "ordersAfter": 6
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.61",
+      "operation": "buy",
+      "itemId": "item.fc.61",
+      "price": 55000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.82",
+      "operation": "buy",
+      "itemId": "item.fc.82",
+      "price": 45500,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.83",
+      "operation": "buy",
+      "itemId": "item.fc.83",
+      "price": 49000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.84",
+      "operation": "buy",
+      "itemId": "item.fc.84",
+      "price": 52500,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.85",
+      "operation": "buy",
+      "itemId": "item.fc.85",
+      "price": 59000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.86",
+      "operation": "buy",
+      "itemId": "item.fc.86",
+      "price": 68000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.87",
+      "operation": "buy",
+      "itemId": "item.fc.87",
+      "price": 76000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "pine",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.3e",
+      "operation": "buy",
+      "itemId": "item.fc.3e",
+      "price": 11200,
+      "scope": "dune",
+      "ordersAfter": 4
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.3a",
+      "operation": "buy",
+      "itemId": "item.fc.3a",
+      "price": 28400,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.3f",
+      "operation": "buy",
+      "itemId": "item.fc.3f",
+      "price": 50000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.40",
+      "operation": "buy",
+      "itemId": "item.fc.40",
+      "price": 38000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.3c",
+      "operation": "buy",
+      "itemId": "item.fc.3c",
+      "price": 44000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.3d",
+      "operation": "buy",
+      "itemId": "item.fc.3d",
+      "price": 58600,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.06",
+      "operation": "buy",
+      "itemId": "item.fc.06",
+      "price": 26800,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.0f",
+      "operation": "buy",
+      "itemId": "item.fc.0f",
+      "price": 32300,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.10",
+      "operation": "buy",
+      "itemId": "item.fc.10",
+      "price": 44800,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.16",
+      "operation": "buy",
+      "itemId": "item.fc.16",
+      "price": 15900,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.1b",
+      "operation": "buy",
+      "itemId": "item.fc.1b",
+      "price": 17600,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 7
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "order:item.fc.22",
+      "operation": "buy",
+      "itemId": "item.fc.22",
+      "price": 21200,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.4d",
+      "operation": "buy",
+      "itemId": "item.fc.4d",
+      "price": 102000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.4f",
+      "operation": "buy",
+      "itemId": "item.fc.4f",
+      "price": 135000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.52",
+      "operation": "buy",
+      "itemId": "item.fc.52",
+      "price": 144000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.50",
+      "operation": "buy",
+      "itemId": "item.fc.50",
+      "price": 153000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.53",
+      "operation": "buy",
+      "itemId": "item.fc.53",
+      "price": 166000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.54",
+      "operation": "buy",
+      "itemId": "item.fc.54",
+      "price": 185000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 13
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.71",
+      "operation": "buy",
+      "itemId": "item.fc.71",
+      "price": 53000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.72",
+      "operation": "buy",
+      "itemId": "item.fc.72",
+      "price": 68000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.73",
+      "operation": "buy",
+      "itemId": "item.fc.73",
+      "price": 82500,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.74",
+      "operation": "buy",
+      "itemId": "item.fc.74",
+      "price": 95000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 13
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.5c",
+      "operation": "buy",
+      "itemId": "item.fc.5c",
+      "price": 37000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 8
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.5f",
+      "operation": "buy",
+      "itemId": "item.fc.5f",
+      "price": 44500,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 9
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.62",
+      "operation": "buy",
+      "itemId": "item.fc.62",
+      "price": 74200,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.60",
+      "operation": "buy",
+      "itemId": "item.fc.60",
+      "price": 78000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.63",
+      "operation": "buy",
+      "itemId": "item.fc.63",
+      "price": 88500,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.64",
+      "operation": "buy",
+      "itemId": "item.fc.64",
+      "price": 100000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 13
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.8b",
+      "operation": "buy",
+      "itemId": "item.fc.8b",
+      "price": 104000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 10
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.8c",
+      "operation": "buy",
+      "itemId": "item.fc.8c",
+      "price": 112000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.8d",
+      "operation": "buy",
+      "itemId": "item.fc.8d",
+      "price": 129000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 11
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.8e",
+      "operation": "buy",
+      "itemId": "item.fc.8e",
+      "price": 136000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.8f",
+      "operation": "buy",
+      "itemId": "item.fc.8f",
+      "price": 142000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 12
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "order:item.fc.90",
+      "operation": "buy",
+      "itemId": "item.fc.90",
+      "price": 158000,
+      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
+      "scope": "dune",
+      "ordersAfter": 13
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.9c",
+      "operation": "buy",
+      "itemId": "item.fc.9c",
+      "price": 600,
+      "scope": "dune"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.9f",
+      "operation": "buy",
+      "itemId": "item.fc.9f",
+      "price": 50,
+      "scope": "other"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.b7",
+      "operation": "buy",
+      "itemId": "item.fc.b7",
+      "price": 120,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.be",
+      "operation": "buy",
+      "itemId": "item.fc.be",
+      "price": 20,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.tools",
+      "offerId": "buy:item.fc.c0",
+      "operation": "buy",
+      "itemId": "item.fc.c0",
+      "price": 80,
+      "scope": "rust-river"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.da",
+      "operation": "buy",
+      "itemId": "item.fc.da",
+      "price": 40,
+      "scope": "pine"
+    },
+    {
+      "shopId": "facility.r01.vehicle",
+      "offerId": "buy:item.fc.d7",
+      "operation": "buy",
+      "itemId": "item.fc.d7",
+      "price": 2200,
+      "scope": "dune"
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "items:item.heal",
+      "operation": "buy",
+      "itemId": "item.heal",
+      "price": 22
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "items:item.r01.buffer_gel",
+      "operation": "buy",
+      "itemId": "item.r01.buffer_gel",
+      "price": 18
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "items:item.fc.a3",
+      "operation": "buy",
+      "itemId": "item.fc.a3",
+      "price": 22
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "items:item.fc.a5",
+      "operation": "buy",
+      "itemId": "item.fc.a5",
+      "price": 32
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "items:sell",
+      "operation": "sell",
+      "sellKinds": "personalItem"
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "weapons:item.r01.carbine",
+      "operation": "buy",
+      "itemId": "item.r01.carbine",
+      "price": 72
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "weapons:item.r01.cluster_blaster",
+      "operation": "buy",
+      "itemId": "item.r01.cluster_blaster",
+      "price": 116,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "weapons:item.fc.2c",
+      "operation": "buy",
+      "itemId": "item.fc.2c",
+      "price": 104
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "weapons:item.fc.29",
+      "operation": "buy",
+      "itemId": "item.fc.29",
+      "price": 14
+    },
+    {
+      "shopId": "camp.south.trader",
+      "offerId": "weapons:sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment"
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "items:item.heal",
+      "operation": "buy",
+      "itemId": "item.heal",
+      "price": 22
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "items:item.r01.buffer_gel",
+      "operation": "buy",
+      "itemId": "item.r01.buffer_gel",
+      "price": 18
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "items:item.fc.b5",
+      "operation": "buy",
+      "itemId": "item.fc.b5",
+      "price": 32
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "items:item.fc.9f",
+      "operation": "buy",
+      "itemId": "item.fc.9f",
+      "price": 52
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "items:sell",
+      "operation": "sell",
+      "sellKinds": "personalItem"
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "weapons:item.r01.carbine",
+      "operation": "buy",
+      "itemId": "item.r01.carbine",
+      "price": 74
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "weapons:item.fc.2e",
+      "operation": "buy",
+      "itemId": "item.fc.2e",
+      "price": 324
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "weapons:item.r01.cluster_blaster",
+      "operation": "buy",
+      "itemId": "item.r01.cluster_blaster",
+      "price": 120,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "weapons:item.fc.2f",
+      "operation": "buy",
+      "itemId": "item.fc.2f",
+      "price": 184
+    },
+    {
+      "shopId": "camp.lake.trader",
+      "offerId": "weapons:sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment"
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "items:item.heal",
+      "operation": "buy",
+      "itemId": "item.heal",
+      "price": 24
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "items:item.fc.aa",
+      "operation": "buy",
+      "itemId": "item.fc.aa",
+      "price": 74
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "items:item.fc.a6",
+      "operation": "buy",
+      "itemId": "item.fc.a6",
+      "price": 44
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "items:item.fc.b5",
+      "operation": "buy",
+      "itemId": "item.fc.b5",
+      "price": 34
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "items:sell",
+      "operation": "sell",
+      "sellKinds": "personalItem"
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "weapons:item.fc.2c",
+      "operation": "buy",
+      "itemId": "item.fc.2c",
+      "price": 108
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "weapons:item.fc.2e",
+      "operation": "buy",
+      "itemId": "item.fc.2e",
+      "price": 328
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "weapons:item.fc.31",
+      "operation": "buy",
+      "itemId": "item.fc.31",
+      "price": 446
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "weapons:item.pine.hunter_rifle",
+      "operation": "buy",
+      "itemId": "item.pine.hunter_rifle",
+      "price": 626
+    },
+    {
+      "shopId": "camp.west.trader",
+      "offerId": "weapons:sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment"
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "items:item.fc.aa",
+      "operation": "buy",
+      "itemId": "item.fc.aa",
+      "price": 76
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "items:item.fc.ad",
+      "operation": "buy",
+      "itemId": "item.fc.ad",
+      "price": 216
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "items:item.fc.a1",
+      "operation": "buy",
+      "itemId": "item.fc.a1",
+      "price": 36
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "items:item.fc.9f",
+      "operation": "buy",
+      "itemId": "item.fc.9f",
+      "price": 54
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "items:sell",
+      "operation": "sell",
+      "sellKinds": "personalItem"
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "weapons:item.r01.cluster_blaster",
+      "operation": "buy",
+      "itemId": "item.r01.cluster_blaster",
+      "price": 124,
+      "unlockFlag": "R01_HOME"
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "weapons:item.fc.31",
+      "operation": "buy",
+      "itemId": "item.fc.31",
+      "price": 452
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "weapons:item.pine.rivet_blaster",
+      "operation": "buy",
+      "itemId": "item.pine.rivet_blaster",
+      "price": 788
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "weapons:item.fc.2f",
+      "operation": "buy",
+      "itemId": "item.fc.2f",
+      "price": 192
+    },
+    {
+      "shopId": "camp.ferry.trader",
+      "offerId": "weapons:sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment"
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "items:item.fc.ab",
+      "operation": "buy",
+      "itemId": "item.fc.ab",
+      "price": 208
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "items:item.fc.aa",
+      "operation": "buy",
+      "itemId": "item.fc.aa",
+      "price": 78
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "items:item.fc.ad",
+      "operation": "buy",
+      "itemId": "item.fc.ad",
+      "price": 220
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "items:item.fc.9f",
+      "operation": "buy",
+      "itemId": "item.fc.9f",
+      "price": 56
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "items:sell",
+      "operation": "sell",
+      "sellKinds": "personalItem"
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "weapons:item.pine.hunter_rifle",
+      "operation": "buy",
+      "itemId": "item.pine.hunter_rifle",
+      "price": 636
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "weapons:item.pine.rivet_blaster",
+      "operation": "buy",
+      "itemId": "item.pine.rivet_blaster",
+      "price": 800
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "weapons:item.dune.caravan_rifle",
+      "operation": "buy",
+      "itemId": "item.dune.caravan_rifle",
+      "price": 4840
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "weapons:item.dune.scattergun",
+      "operation": "buy",
+      "itemId": "item.dune.scattergun",
+      "price": 6540
+    },
+    {
+      "shopId": "camp.oasis.trader",
+      "offerId": "weapons:sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.scattergun",
+      "operation": "buy",
+      "itemId": "item.dune.scattergun",
+      "price": 6500,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.14",
+      "operation": "buy",
+      "itemId": "item.fc.14",
+      "price": 900,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.port.gloves",
+      "operation": "buy",
+      "itemId": "item.port.gloves",
+      "price": 750,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.45",
+      "operation": "buy",
+      "itemId": "item.fc.45",
+      "price": 16500,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:part.dune.twin_turbo",
+      "operation": "buy",
+      "itemId": "part.dune.twin_turbo",
+      "price": 36000,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment",
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "detail": "维修车损，保留装甲与弹药。",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "port"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.dune.rail_rifle",
+      "operation": "buy",
+      "itemId": "item.dune.rail_rifle",
+      "price": 18000,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.1c",
+      "operation": "buy",
+      "itemId": "item.fc.1c",
+      "price": 5200,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.clinic.harness",
+      "operation": "buy",
+      "itemId": "item.clinic.harness",
+      "price": 1600,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.dune.rail_cannon",
+      "operation": "buy",
+      "itemId": "item.dune.rail_cannon",
+      "price": 52000,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.7f",
+      "operation": "buy",
+      "itemId": "item.fc.7f",
+      "price": 15200,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.d6",
+      "operation": "buy",
+      "itemId": "item.fc.d6",
+      "price": 1800,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment|vehicleSupply",
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "detail": "维修车损，保留装甲与弹药。",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "clinic"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.39",
+      "operation": "buy",
+      "itemId": "item.fc.39",
+      "price": 8400,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.3e",
+      "operation": "buy",
+      "itemId": "item.fc.3e",
+      "price": 5600,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.47",
+      "operation": "buy",
+      "itemId": "item.fc.47",
+      "price": 26000,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.80",
+      "operation": "buy",
+      "itemId": "item.fc.80",
+      "price": 18000,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment",
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "detail": "维修车损，保留装甲与弹药。",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "salt"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.3a",
+      "operation": "buy",
+      "itemId": "item.fc.3a",
+      "price": 14800,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.bridge.boots",
+      "operation": "buy",
+      "itemId": "item.bridge.boots",
+      "price": 3800,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.48",
+      "operation": "buy",
+      "itemId": "item.fc.48",
+      "price": 32800,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.bridge.riveter",
+      "operation": "buy",
+      "itemId": "item.bridge.riveter",
+      "price": 7600,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.wind.goggles",
+      "operation": "buy",
+      "itemId": "item.wind.goggles",
+      "price": 3600,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.b9",
+      "operation": "buy",
+      "itemId": "item.fc.b9",
+      "detail": "光镜，带到鸣沙镜片工房组装激光炮200",
+      "price": 2600,
+      "stock": 1,
+      "stockKey": "wind.b9",
+      "unlockFlag": "WIND_STATION",
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.bc",
+      "operation": "buy",
+      "itemId": "item.fc.bc",
+      "detail": "眼镜，带到鸣沙镜片工房组装激光炮200",
+      "price": 1800,
+      "stock": 1,
+      "stockKey": "wind.bc",
+      "unlockFlag": "WIND_STATION",
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.49",
+      "operation": "buy",
+      "itemId": "item.fc.49",
+      "price": 37500,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.82",
+      "operation": "buy",
+      "itemId": "item.fc.82",
+      "price": 23800,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment",
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "bridge"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment",
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "wind"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.3b",
+      "operation": "buy",
+      "itemId": "item.fc.3b",
+      "price": 18500,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.3f",
+      "operation": "buy",
+      "itemId": "item.fc.3f",
+      "price": 26800,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.4a",
+      "operation": "buy",
+      "itemId": "item.fc.4a",
+      "price": 44000,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.84",
+      "operation": "buy",
+      "itemId": "item.fc.84",
+      "price": 28500,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment",
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "falls"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.tower.flare",
+      "operation": "buy",
+      "itemId": "item.tower.flare",
+      "price": 18000,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.3c",
+      "operation": "buy",
+      "itemId": "item.fc.3c",
+      "price": 23600,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.4b",
+      "operation": "buy",
+      "itemId": "item.fc.4b",
+      "price": 49800,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.86",
+      "operation": "buy",
+      "itemId": "item.fc.86",
+      "price": 36500,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.d4",
+      "operation": "buy",
+      "itemId": "item.fc.d4",
+      "price": 2800,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment|vehicleSupply",
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "tower"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.coal.cloak",
+      "operation": "buy",
+      "itemId": "item.coal.cloak",
+      "price": 22000,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.3d",
+      "operation": "buy",
+      "itemId": "item.fc.3d",
+      "price": 31800,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.4c",
+      "operation": "buy",
+      "itemId": "item.fc.4c",
+      "price": 54000,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.89",
+      "operation": "buy",
+      "itemId": "item.fc.89",
+      "price": 55800,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.d5",
+      "operation": "buy",
+      "itemId": "item.fc.d5",
+      "price": 3200,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment|vehicleSupply",
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.9e",
+      "operation": "buy",
+      "itemId": "item.fc.9e",
+      "price": 180,
+      "scope": "coal"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.1b",
+      "operation": "buy",
+      "itemId": "item.fc.1b",
+      "price": 17600,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.bb",
+      "operation": "buy",
+      "itemId": "item.fc.bb",
+      "detail": "配光镜组装激光炮320，配宝石镜组装激光炮500。",
+      "price": 8400,
+      "stock": 1,
+      "stockKey": "gravel.bb",
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "buy:item.fc.a2",
+      "operation": "buy",
+      "itemId": "item.fc.a2",
+      "price": 24,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "personalEquipment|personalItem",
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.51",
+      "operation": "buy",
+      "itemId": "item.fc.51",
+      "price": 86400,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.4d",
+      "operation": "buy",
+      "itemId": "item.fc.4d",
+      "price": 59400,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.gravel.fold",
+      "operation": "buy",
+      "itemId": "item.gravel.fold",
+      "price": 67400,
+      "unlockFlag": "GRAVEL_FREIGHT",
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.90",
+      "operation": "buy",
+      "itemId": "item.fc.90",
+      "price": 89200,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "buy:item.fc.d3",
+      "operation": "buy",
+      "itemId": "item.fc.d3",
+      "price": 4800,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "sell",
+      "operation": "sell",
+      "sellKinds": "vehicleEquipment|vehicleSupply",
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "shell:bore",
+      "operation": "specialShell",
+      "itemId": "shell.bore",
+      "price": 32,
+      "limit": 1,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "gravel"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "refill",
+      "operation": "refill",
+      "label": "补装甲和弹药",
+      "scope": "yard"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "armor:full",
+      "operation": "armor",
+      "label": "补满装甲",
+      "price": 0.1,
+      "scope": "yard"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "ammo",
+      "operation": "ammo",
+      "label": "装填主炮",
+      "price": 4,
+      "limit": 4,
+      "scope": "yard"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "special-ammo",
+      "operation": "specialAmmo",
+      "label": "装填S-E",
+      "price": 12,
+      "limit": 1,
+      "scope": "yard"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "shell:bore",
+      "operation": "specialShell",
+      "itemId": "shell.bore",
+      "price": 32,
+      "limit": 1,
+      "scope": "yard"
+    },
+    {
+      "shopId": "facility.r01.vehicle-equipment",
+      "offerId": "repair",
+      "operation": "repair",
+      "label": "维修受损战车部件",
+      "price": 1,
+      "wearPerUnit": 2,
+      "scope": "yard"
+    }
+  ],
+  "lensRecipes": [
+    {
+      "left": "item.fc.b9",
+      "right": "item.fc.bc",
+      "weapon": "item.fc.23",
+      "price": 16000
+    },
+    {
+      "left": "item.fc.bb",
+      "right": "item.fc.bc",
+      "weapon": "item.fc.26",
+      "price": 32000
+    },
+    {
+      "left": "item.fc.b9",
+      "right": "item.fc.bb",
+      "weapon": "item.fc.25",
+      "price": 12000
+    },
+    {
+      "left": "item.fc.b9",
+      "right": "item.fc.ba",
+      "weapon": "item.fc.24",
+      "price": 24000
+    },
+    {
+      "left": "item.fc.ba",
+      "right": "item.fc.bc",
+      "weapon": "item.fc.27",
+      "price": 28000
+    },
+    {
+      "left": "item.fc.ba",
+      "right": "item.fc.bb",
+      "weapon": "item.fc.28",
+      "price": 40000
     }
   ]
 };

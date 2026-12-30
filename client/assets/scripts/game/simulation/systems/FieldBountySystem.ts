@@ -1,8 +1,8 @@
 import { chapterNpcsData } from '../../content/registries/chapter-npcs.generated';
 import { interactionInReach } from '../../content/definitions/MapDefinition';
 import type { MapDefinition, MapObject } from '../../content/definitions/MapDefinition';
-import { chapterSpeech, HUNTER_OFFICE } from '../ChapterDialogue';
-import { validGold } from '../ChapterServices';
+import { bountyLine, chapterSpeech, fieldBountyReport, fieldBountySeen, HUNTER_OFFICE } from '../ChapterDialogue';
+import { goldAfter, validGold } from '../ChapterServices';
 import { INVENTORY } from '../contracts/Contracts';
 import type { Components, Position } from '../contracts/Contracts';
 import { requireEntity } from '../ecs/EntityQueries';
@@ -15,9 +15,7 @@ type Bounty = typeof fieldBounties[number];
 const seen = (id: string) => id + '.seen';
 const bountyChance = 0.30;
 
-export function fieldBountySeen(flags: Readonly<Record<string,boolean>>, id: string): boolean {
-    return !!flags[seen(id)];
-}
+export { fieldBountySeen };
 
 export function encounterBounty(state: GameState, zoneId: string, draw: () => number): Bounty | undefined {
     if (!state.flags.R01_HOME) return;
@@ -59,16 +57,22 @@ export function applyFieldBounty(ecs: World<Components>, state: GameState, bount
         text = bounty.label + '　赏金 ' + bounty.payout + 'G。' + '出没地：' + bounty.areaName + '。' + bounty.hint;
     } else if (status === 'pending') {
         const id = requireEntity(ecs, INVENTORY, 'inventory'), bag = ecs.get(id, 'inventory');
-        if (!validGold(bag.money + bounty.payout)) {
-            text = '你携带的金币太多，请先存放或花去一部分。';
+        const balance = goldAfter(bag.money,bounty.payout);
+        if (!validGold(balance)) {
+            text = bountyLine('guild.full');
         } else {
-            bag.money += bounty.payout;
+            bag.money = balance;
             ecs.set(id, 'inventory', bag);
             state.rewards[bounty.id] = 'claimed';
             text = bounty.label + '已结案，支付 ' + bounty.payout + 'G。';
         }
     } else text = bounty.label + (status === 'claimed' ? '的赏金已领取。' : '目前没有可提交的战果。');
+    const lines = [chapterSpeech('npc.r01.town.guild',text)];
+    if (action==='notice') {
+        const {line} = fieldBountyReport(state,bounty);
+        lines.push(chapterSpeech('npc.r01.town.guild','这是'+line.speakerName+'捎来的口信。'),line);
+    }
     emit('Interaction', { id: bounty.id, text }, {
-        mapId: state.map.mapId, objectId: HUNTER_OFFICE, lines: [chapterSpeech('npc.r01.town.guild', text)],
+        mapId: state.map.mapId, objectId: HUNTER_OFFICE, lines,
     });
 }

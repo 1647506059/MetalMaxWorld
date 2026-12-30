@@ -76,7 +76,7 @@ export const CAMP_CHARACTERS = Object.freeze([
 ]);
 export function merchantDialogue(state: Pick<MerchantState,'flags'>, actorId: string, topic = 'greeting'): { text: string; options: Array<{ id: string; label: string }> } {
     if (actorId === CAMP_CHARACTERS[0].id) {
-        if (topic === 'eastern_goods') return { text: state.flags.R01_HOME ? '短管步枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。' : '好东西我替你留着。先回锈河镇报个平安，再来谈东边的货。普通补给现在就能买。', options: [{ id: 'goods', label: '看看商品' }, { id: 'greeting', label: '再聊几句' }] };
+        if (topic === 'eastern_goods') return { text: state.flags.R01_HOME ? '火枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。' : '好东西我替你留着。先回锈河镇报个平安，再来谈东边的货。普通补给现在就能买。', options: [{ id: 'goods', label: '看看商品' }, { id: 'greeting', label: '再聊几句' }] };
         return { text: '帐篷是临时的，货可不是。路上缺什么，先看看；东边带来的几件货可不常有。', options: [{ id: 'goods', label: '购买商品' }, { id: 'eastern_goods', label: '打听东部装备' }, { id: 'close', label: '告辞' }] };
     }
     if (actorId === CAMP_CHARACTERS[1].id) return { text: topic === 'vehicle' ? '新零件先收好，别见到插口就硬装。车况、承载和适配都得看清。你回收的机关炮有自己的用处，别急着换。' : '车停在帐篷外，货箱间留着人走的路。我得守着这车货，不能跟你走。', options: [{ id: 'vehicle', label: '问问战车整备' }, { id: 'close', label: '告辞' }] };

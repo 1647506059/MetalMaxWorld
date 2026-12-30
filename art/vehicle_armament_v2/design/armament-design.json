@@ -1,0 +1,6125 @@
+{
+  "formatVersion": 1,
+  "title": "归途 · 八车武器独立造型设计",
+  "packReference": "Guitu-vehicle-asset-pack-20261202",
+  "equipmentSource": "client/config/chapter01/vehicle-equipment.tsv",
+  "canvas": {
+    "size": [
+      320,
+      180
+    ],
+    "axis": "top-left",
+    "groundAnchor": [
+      190,
+      166
+    ],
+    "drawOrder": [
+      "special",
+      "main",
+      "secondary"
+    ],
+    "partScale": 1
+  },
+  "vehicles": [
+    {
+      "id": "01-guitu",
+      "name": "归途",
+      "vehicleType": "轻型履带战车",
+      "style": "橄榄绿锅盖炮塔、窄短履带",
+      "reference": {
+        "image": "sprites/01-guitu.png",
+        "drawBounds": [
+          122,
+          27,
+          134,
+          140
+        ],
+        "visibleBounds": [
+          122,
+          64,
+          134,
+          103
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            161,
+            89
+          ],
+          "appearance": "左侧圆弧炮盾，外壳后端与圆弧贴接",
+          "keepVisible": "炮根上缘留出塔顶舱盖与副炮座"
+        },
+        "secondary": {
+          "canvasPivot": [
+            213,
+            77
+          ],
+          "appearance": "贴塔顶的薄鞍座，脚下用短半月托",
+          "keepVisible": "炮匣放低，顶部舱盖边缘留线"
+        },
+        "special": {
+          "canvasPivot": [
+            245,
+            99
+          ],
+          "appearance": "近侧后甲板短导轨，外壳抬向左上",
+          "keepVisible": "尾架边缘独立，不盖住炮塔观察边"
+        }
+      },
+      "sceneReview": "荒野道路和锈河平地，先看轻型炮口与车头的间距"
+    },
+    {
+      "id": "02-sandcrest",
+      "name": "沙脊",
+      "vehicleType": "轻型越野车",
+      "style": "暖橙封闭驾驶舱、独立厚胎",
+      "reference": {
+        "image": "sprites/02-sandcrest.png",
+        "drawBounds": [
+          129,
+          83,
+          123,
+          84
+        ],
+        "visibleBounds": [
+          129,
+          83,
+          123,
+          84
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            224,
+            126
+          ],
+          "appearance": "近侧车身腰线的侧挂座，尾罩浅，轮廓向车外展开",
+          "keepVisible": "保留驾驶窗、车门把手及两侧轮拱的剪影"
+        },
+        "secondary": {
+          "canvasPivot": [
+            224,
+            115
+          ],
+          "appearance": "后部圆座，低偏置支壳向前翻",
+          "keepVisible": "与橙色驾驶窗分开，最低处高于主炮后匣"
+        },
+        "special": {
+          "canvasPivot": [
+            248,
+            113
+          ],
+          "appearance": "右后短平台和窄折片座，壳体朝左上",
+          "keepVisible": "侧护壳止于尾轮拱上方，车窗后角完整可见"
+        }
+      },
+      "sceneReview": "盐滩边缘和土路，请比较窗线、轮拱与悬空炮口"
+    },
+    {
+      "id": "03-fieldhaven",
+      "name": "白栈",
+      "vehicleType": "野战救护厢车",
+      "style": "米白箱厢、墨青车裙、浅色车顶设备",
+      "reference": {
+        "image": "sprites/03-fieldhaven.png",
+        "drawBounds": [
+          122,
+          74,
+          137,
+          93
+        ],
+        "visibleBounds": [
+          122,
+          74,
+          137,
+          93
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            177,
+            75
+          ],
+          "appearance": "前车顶独立低炮塔，保留适配炮塔底图",
+          "keepVisible": "保留挡风玻璃斜线与车顶设备，炮后端止于设备前",
+          "optionalAdapter": {
+            "id": "03-roof-turret",
+            "x": 175,
+            "y": 68,
+            "refLayer": "preview-assets/dedicated/03-roof-turret.png"
+          }
+        },
+        "secondary": {
+          "canvasPivot": [
+            157,
+            90
+          ],
+          "appearance": "前驾驶室顶偏前的小底座，武器靠外侧",
+          "keepVisible": "机匣顶部比主炮低，挡风玻璃四角可读"
+        },
+        "special": {
+          "canvasPivot": [
+            255,
+            85
+          ],
+          "appearance": "厢体后端短脚，前端抬向左上并尽量收窄",
+          "keepVisible": "厢顶设备和尾窗保留，尾门上方线条完整"
+        }
+      },
+      "sceneReview": "诊所短街和封闭厂房，比较车顶与车窗前的留白"
+    },
+    {
+      "id": "04-capeshell",
+      "name": "岬盾",
+      "vehicleType": "装甲巡逻车",
+      "style": "灰蓝低斜鼻、六轮与近侧后平台",
+      "reference": {
+        "image": "sprites/04-capeshell.png",
+        "drawBounds": [
+          115,
+          109,
+          151,
+          58
+        ],
+        "visibleBounds": [
+          115,
+          109,
+          151,
+          58
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            159,
+            107
+          ],
+          "appearance": "车顶前段附加低装甲炮塔，用扁肩衔接塔前",
+          "keepVisible": "炮前端越过斜顶线，后端给中置副座留独立轮廓",
+          "optionalAdapter": {
+            "id": "04-roof-turret",
+            "x": 156,
+            "y": 99,
+            "refLayer": "preview-assets/dedicated/04-roof-turret.png"
+          }
+        },
+        "secondary": {
+          "canvasPivot": [
+            208,
+            117
+          ],
+          "appearance": "车顶中段低圆台，底用反折梯片",
+          "keepVisible": "从车头看小武器仍在主炮上沿后方留白内"
+        },
+        "special": {
+          "canvasPivot": [
+            250,
+            117
+          ],
+          "appearance": "尾部小平台，底壳折线对齐车尾肩线",
+          "keepVisible": "保留后舱盖板角部和尾部六轮全轮廓"
+        }
+      },
+      "sceneReview": "码头、厂区巡逻，按三个挂位从前向后辨认"
+    },
+    {
+      "id": "05-arcstep",
+      "name": "弧阶",
+      "vehicleType": "中型履带战车",
+      "style": "蓝绿侧甲、前偏八角塔、明尾散热块",
+      "reference": {
+        "image": "sprites/05-arcstep.png",
+        "drawBounds": [
+          111,
+          97,
+          158,
+          70
+        ],
+        "visibleBounds": [
+          111,
+          97,
+          158,
+          70
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            147,
+            120
+          ],
+          "appearance": "主炮后端顺着前置八角塔折势切成两面",
+          "keepVisible": "炮根边缘不侵入塔顶副炮，不能用整块方座盖住折面"
+        },
+        "secondary": {
+          "canvasPivot": [
+            186,
+            102
+          ],
+          "appearance": "紧贴上顶的楔脚小副座",
+          "keepVisible": "留出副炮底下塔顶分界，镜头与炮口保持不同高度"
+        },
+        "special": {
+          "canvasPivot": [
+            232,
+            121
+          ],
+          "appearance": "近侧尾座两耳，底托中间保留一条透缝",
+          "keepVisible": "浅色尾部散热块全部可读"
+        }
+      },
+      "sceneReview": "碉堡路与狭窄战线，重点看散热块和两路火光"
+    },
+    {
+      "id": "06-saltbank",
+      "name": "盐垒",
+      "vehicleType": "长途履带战车",
+      "style": "浅石灰低塔、灰绿长裙、赤褐维修板",
+      "reference": {
+        "image": "sprites/06-saltbank.png",
+        "drawBounds": [
+          105,
+          98,
+          171,
+          69
+        ],
+        "visibleBounds": [
+          105,
+          98,
+          171,
+          69
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            154,
+            116
+          ],
+          "appearance": "后偏矮塔前侧的低长搭接面，尾罩嵌进宽肩",
+          "keepVisible": "短壳露出塔肩上缘，赤褐维修板完整"
+        },
+        "secondary": {
+          "canvasPivot": [
+            207,
+            102
+          ],
+          "appearance": "高于塔面的横向薄桥脚，尾盒向后收",
+          "keepVisible": "副座与尾件之间换成独立破折线，塔盖可见"
+        },
+        "special": {
+          "canvasPivot": [
+            257,
+            119
+          ],
+          "appearance": "后端横栏内侧，底脚外缘止于尾板上方",
+          "keepVisible": "留一段横栏亮边与后段维修板，无悬空支脚"
+        }
+      },
+      "sceneReview": "盐地与长直公路，确认低平车身及尾栏仍清楚"
+    },
+    {
+      "id": "07-duskbronze",
+      "name": "暮铜",
+      "vehicleType": "高速履带战车",
+      "style": "低矮酒红双折面塔、前段暗铜偏甲",
+      "reference": {
+        "image": "sprites/07-duskbronze.png",
+        "drawBounds": [
+          112,
+          96,
+          157,
+          71
+        ],
+        "visibleBounds": [
+          112,
+          96,
+          157,
+          71
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            201,
+            111
+          ],
+          "appearance": "后塔前缘的纵向暗铜窄鞍，根部偏高",
+          "keepVisible": "前段偏甲和侧裙轮廓完全露出，炮尾不占副座"
+        },
+        "secondary": {
+          "canvasPivot": [
+            227,
+            100
+          ],
+          "appearance": "后塔靠右的矮环脚，机匣尽量不高过原有罩",
+          "keepVisible": "与前主炮后沿、后S-E两端分开"
+        },
+        "special": {
+          "canvasPivot": [
+            259,
+            119
+          ],
+          "appearance": "车尾短凹台上用退阶尾脚，朝左上，家族件以原生像素制图",
+          "keepVisible": "尾托的三个边缘都可辨，禁止套用旧预览的0.9显示缩放"
+        }
+      },
+      "sceneReview": "砾坡与高速路，剪影保持低车身与前铜护板"
+    },
+    {
+      "id": "08-stoneforge",
+      "name": "磐炉",
+      "vehicleType": "重型履带战车",
+      "style": "冷紫灰六角塔、厚侧裙、一体双折面车鼻",
+      "reference": {
+        "image": "sprites/08-stoneforge.png",
+        "drawBounds": [
+          99,
+          79,
+          182,
+          88
+        ],
+        "visibleBounds": [
+          99,
+          79,
+          182,
+          88
+        ],
+        "groundAnchor": [
+          190,
+          166
+        ]
+      },
+      "mounts": {
+        "main": {
+          "canvasPivot": [
+            146,
+            104
+          ],
+          "appearance": "六角塔左前大炮盾，根部可做宽双颊",
+          "keepVisible": "炮盾和车鼻之间至少有一段开口，严禁上缘连成整堵墙"
+        },
+        "secondary": {
+          "canvasPivot": [
+            193,
+            85
+          ],
+          "appearance": "重塔顶的双肩副座，画出独立底座",
+          "keepVisible": "留出塔顶舱口和副座两侧暗缝"
+        },
+        "special": {
+          "canvasPivot": [
+            253,
+            113
+          ],
+          "appearance": "尾甲板宽双脚，中间留阴影，后端斜升",
+          "keepVisible": "尾脚不得截掉尾裙顶沿，副炮镜头保持可见"
+        }
+      },
+      "sceneReview": "重甲厂区与中枢平台，核对重炮块面及分层挂点"
+    }
+  ],
+  "itemProfiles": [
+    {
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "name": "45炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 45,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "轻型主炮",
+        "profile": "短细管与低平炮尾",
+        "front": "窄环只高过外管一像素簇",
+        "body": "绝大部分管身裸露，靠后留一个短抱箍",
+        "rear": "圆形套座露出下缘",
+        "gameVisual": "画一道短炮口光，细管清楚"
+      }
+    },
+    {
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "name": "55炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 55,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "轻型主炮",
+        "profile": "厚口与阶梯机匣",
+        "front": "六边口有内外两级，根部收成细颈",
+        "body": "前半裸管，中段只在上缘抬起短肩",
+        "rear": "低方套与炮塔连接",
+        "gameVisual": "突出阶梯口与短方套"
+      }
+    },
+    {
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "name": "75炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 75,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "常规主炮",
+        "profile": "短方口和错层下沿",
+        "front": "方领内留矩形暗口",
+        "body": "两片折角侧颊，中间留折线缝",
+        "rear": "炮尾下方有矮台阶",
+        "gameVisual": "出图保留短直轮廓"
+      }
+    },
+    {
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "name": "80炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 80,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 62
+      },
+      "art": {
+        "family": "常规主炮",
+        "profile": "短桥式罩和挑沿方口",
+        "front": "方口上缘有一小段帽檐",
+        "body": "罩体与管身之间有通透的短缝",
+        "rear": "罩尾分成上下两块",
+        "gameVisual": "开火后架空缝仍能读出"
+      }
+    },
+    {
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "name": "95炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 95,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "常规主炮",
+        "profile": "前楔后厚的单斜护套",
+        "front": "一边斜切，暗口保持正向",
+        "body": "由前至后加厚，侧面护片斜过长边",
+        "rear": "窄尾环从大套筒中露出",
+        "gameVisual": "斜罩留一块亮折面"
+      }
+    },
+    {
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "name": "105加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 105,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "加农炮",
+        "profile": "低长身与单向长台阶",
+        "front": "扁八角口下沿略外挑",
+        "body": "前段长裸颈，后半只升高一次",
+        "rear": "宽平侧板收进短鞍座",
+        "gameVisual": "使用普通主炮提示，长颈可读"
+      }
+    },
+    {
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "name": "115T型炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 115,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 48
+      },
+      "art": {
+        "family": "T型主炮",
+        "profile": "单横耳加长裸管",
+        "front": "一横耳向上下各探出一阶",
+        "body": "耳后立刻变细，长裸管保留大段直线",
+        "rear": "最后一小段矮套筒",
+        "gameVisual": "横耳宽于轻炮但低于机匣"
+      }
+    },
+    {
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "name": "125加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 125,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "加农炮",
+        "profile": "短方口与多边形中包",
+        "front": "前端有明显方肩",
+        "body": "中央鼓包两头都收细，后留分离细腰",
+        "rear": "低平护座独立显露",
+        "gameVisual": "与同口径T型共用口径基准"
+      }
+    },
+    {
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "name": "125T型炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 125,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 48
+      },
+      "art": {
+        "family": "T型主炮",
+        "profile": "双横耳与开放细腰",
+        "front": "两道扁耳中间留裸节",
+        "body": "口耳后是长直细管，后段突变为方节",
+        "rear": "方节切平下缘",
+        "gameVisual": "开口宽度与125加农炮一致"
+      }
+    },
+    {
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "name": "135加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 135,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "加农炮",
+        "profile": "八角短唇与偏心护片",
+        "front": "八角口下唇探出一截",
+        "body": "上肩与下侧护片错前后，腰线偏心",
+        "rear": "低尾座收进炮塔",
+        "gameVisual": "上短下长可从剪影识别"
+      }
+    },
+    {
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "name": "140高炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 140,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 62
+      },
+      "art": {
+        "family": "高炮",
+        "profile": "双窗口与斜切大沿",
+        "front": "左上斜切口套带长耳",
+        "body": "上部桥形罩有两处清楚的负空间",
+        "rear": "尾端两片搭接肩",
+        "gameVisual": "高护罩可见，不遮副炮"
+      }
+    },
+    {
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "name": "155加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 155,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "加农炮",
+        "profile": "钟口、细颈、连续高背",
+        "front": "端口外张，紧接窄短颈",
+        "body": "后半是一整条斜高背",
+        "rear": "后侧留显眼的插入环",
+        "gameVisual": "三段体量有清楚反差"
+      }
+    },
+    {
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "name": "160滑膛炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 160,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 62
+      },
+      "art": {
+        "family": "滑膛炮",
+        "profile": "整段顺滑的梭形包覆",
+        "front": "圆口用窄椭圆侧面暗环表示",
+        "body": "腹部连续弧面，一条长高光贯通",
+        "rear": "尾端环套藏在薄壳下方",
+        "gameVisual": "画面体现连续壳与开口"
+      }
+    },
+    {
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "name": "165T型炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 165,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 48
+      },
+      "art": {
+        "family": "T型主炮",
+        "profile": "裸长管与高低双耳",
+        "front": "两道横耳前大后小，首耳下缘再伸一齿",
+        "body": "长直管留出最多开放轮廓",
+        "rear": "后方另设上挑短护套",
+        "gameVisual": "保持165口径，重点是长细剪影"
+      }
+    },
+    {
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "name": "165钢炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 165,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 16
+      },
+      "art": {
+        "family": "钢炮",
+        "profile": "楔口与流线长斜壳",
+        "front": "楔形外壳抱圆口，唇部半收",
+        "body": "上方连续斜盖，下边内收成腰",
+        "rear": "后方尾环只露短短一圈",
+        "gameVisual": "保持165口径，重点是长斜盖"
+      }
+    },
+    {
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "name": "175加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 175,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "重型加农炮",
+        "profile": "方唇与下沉腹甲",
+        "front": "厚方领内有上下两层暗边",
+        "body": "整块梯形腹甲，前后都露细颈",
+        "rear": "宽肩尾盖与下腹错层",
+        "gameVisual": "上沿低平，下部体量重"
+      }
+    },
+    {
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "name": "180高炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 180,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 62
+      },
+      "art": {
+        "family": "高炮",
+        "profile": "大架空罩与三层短阶",
+        "front": "宽斜口上方有挑沿",
+        "body": "长眉下留一个大孔，下侧护片另起一阶",
+        "rear": "后罩延至独立矮接座",
+        "gameVisual": "与140高炮靠孔形和层数区分"
+      }
+    },
+    {
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "name": "195加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 195,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "重型加农炮",
+        "profile": "厚钟口与反向折肩",
+        "front": "钟口前外张，后侧快速收窄",
+        "body": "中段反斜肩与前口朝向相反",
+        "rear": "低平尾套显宽",
+        "gameVisual": "侧面折肩不作对称处理"
+      }
+    },
+    {
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "name": "205加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 205,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 32
+      },
+      "art": {
+        "family": "重型加农炮",
+        "profile": "双层方口与三阶上脊",
+        "front": "两层方领可分读",
+        "body": "厚护壳后方连续三阶起伏",
+        "rear": "尾部厚平连接板可见",
+        "gameVisual": "顶部三阶在小图仍读得出"
+      }
+    },
+    {
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "name": "220加农炮",
+      "category": "main",
+      "equipSlot": "mainGun",
+      "caliberMm": 220,
+      "targets": "single",
+      "ammunition": {
+        "storage": "main",
+        "capacity": 62
+      },
+      "art": {
+        "family": "特重加农炮",
+        "profile": "深八角口和大斜高肩",
+        "front": "最大一档的八角暗口",
+        "body": "偏斜高肩接整块壳，腹侧有凹口",
+        "rear": "下方大片侧盖伸入重座",
+        "gameVisual": "最大口径用实物面积表达"
+      }
+    },
+    {
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "name": "07机关炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 7,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体机关炮",
+        "profile": "细直管与低平盒",
+        "front": "细管单口一点暗槽",
+        "body": "短直机匣近似扁盒",
+        "rear": "底部单块薄夹脚",
+        "gameVisual": "细点短闪"
+      }
+    },
+    {
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "name": "09机关炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 9,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体机关炮",
+        "profile": "圆环单管与后段台阶",
+        "front": "窄圆环套住单口",
+        "body": "后半机匣有一级凸台",
+        "rear": "尾盖露窄短侧边",
+        "gameVisual": "单口，中低轮廓"
+      }
+    },
+    {
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "name": "格林炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "格林炮",
+        "profile": "三管错列与前箍",
+        "front": "三根短管端口高低错落",
+        "body": "厚箍通到斜切鼓形箱",
+        "rear": "后盖侧压三条短斜槽",
+        "gameVisual": "三口与暗缝最先读出"
+      }
+    },
+    {
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "name": "11机关炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 11,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体机关炮",
+        "profile": "方肩单管与断开的中套",
+        "front": "方肩小环托单口",
+        "body": "独立短套与后机匣留细节间隔",
+        "rear": "后盖内收",
+        "gameVisual": "单口有方肩"
+      }
+    },
+    {
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "name": "09火炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 9,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻火炮",
+        "profile": "并排双细管",
+        "front": "同宽窄口，中间可见暗缝",
+        "body": "短筒接斜顶后盒",
+        "rear": "矮托从中线抬起",
+        "gameVisual": "双口，09机关炮仍为单口"
+      }
+    },
+    {
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "name": "11火炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 11,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻火炮",
+        "profile": "双开口长肩",
+        "front": "两口上下差一阶",
+        "body": "宽套上方多一段凸肩，侧留三条暗窗",
+        "rear": "尾盒背部收成斜面",
+        "gameVisual": "双口高背，11机关炮仍为单口"
+      }
+    },
+    {
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "name": "15机关炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 15,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体机关炮",
+        "profile": "宽口单管与楔形中段",
+        "front": "口沿加厚形成一个短方口",
+        "body": "中段楔面，后背比口套高一阶",
+        "rear": "尾部保留高背挡板",
+        "gameVisual": "单口长眉"
+      }
+    },
+    {
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "name": "激光",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体光束副炮",
+        "profile": "一块透镜与厚下颌",
+        "front": "单片横窗为冷色青白",
+        "body": "厚下颌低于镜头，机匣侧面一短光槽",
+        "rear": "细背板不发光",
+        "gameVisual": "一束细光"
+      }
+    },
+    {
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "name": "雷神",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻扫描副炮",
+        "profile": "宽镜窗与后小镜",
+        "front": "大镜窗抬高，前壳上扬",
+        "body": "窄斜颈接一片朝外小镜",
+        "rear": "双窗由矮圆台分开",
+        "gameVisual": "扫过一组的视觉轮廓"
+      }
+    },
+    {
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "name": "18机关炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 18,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体机关炮",
+        "profile": "矩形前套和第二道暗箍",
+        "front": "宽口沿嵌在前套",
+        "body": "中段第二厚套和端面分开，侧面留一凹槽",
+        "rear": "后端斜盖压低",
+        "gameVisual": "单口双套"
+      }
+    },
+    {
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "name": "闪电",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体雷光副炮",
+        "profile": "窄亮楔与深下颌",
+        "front": "单个冷色楔尖",
+        "body": "暗色下沿托镜尖，后侧一条亮线",
+        "rear": "尾盖封闭无亮点",
+        "gameVisual": "一束短折线光"
+      }
+    },
+    {
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "name": "20火炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 20,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻火炮",
+        "profile": "三层厚口与高箱",
+        "front": "三层短口之间留低对比暗缝",
+        "body": "三层通入一片宽套，高背侧面有斜槽",
+        "rear": "机匣高于副座一层",
+        "gameVisual": "近景保留三口"
+      }
+    },
+    {
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "name": "25机关炮",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": 25,
+      "targets": "single",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "单体机关炮",
+        "profile": "本组最厚的单暗口",
+        "front": "大单孔配加宽边框",
+        "body": "箱形中套两处凹口",
+        "rear": "高背机匣后缘一层翻边",
+        "gameVisual": "单口较重，不画成三口"
+      }
+    },
+    {
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "name": "火龙",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻火焰副炮",
+        "profile": "热口和突出顶罩",
+        "front": "一个暖口由盖片压住上缘",
+        "body": "侧面三处琥珀点和高温色低窗",
+        "rear": "后段封闭，支座离热口有空隙",
+        "gameVisual": "热罩与窄喷口分离"
+      }
+    },
+    {
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "name": "风暴",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻雷光副炮",
+        "profile": "三根分离的电光端头",
+        "front": "中心尖端最长，两边各一短端",
+        "body": "后匣矮而宽，留清楚的三道缝",
+        "rear": "背缘冷灰框住三路光",
+        "gameVisual": "三尖冷色"
+      }
+    },
+    {
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "name": "波坦",
+      "category": "secondary",
+      "equipSlot": "secondaryGun",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "none",
+        "capacity": null
+      },
+      "art": {
+        "family": "组攻火炮",
+        "profile": "短双口与上覆异形甲",
+        "front": "双短口在扁壳内",
+        "body": "顶端扇瓣式护片，侧面暗面折成两瓣",
+        "rear": "后部短底板",
+        "gameVisual": "双口紧凑，用扇瓣轮廓区分"
+      }
+    },
+    {
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "name": "ATM导弹",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 8
+      },
+      "art": {
+        "family": "单体导弹S-E",
+        "profile": "单只长斜舱",
+        "front": "单扇舱门带端部内凹",
+        "body": "一整块矩形护壳，后半有独立压条",
+        "rear": "后盖下切一角",
+        "gameVisual": "抬头朝左上的单舱"
+      }
+    },
+    {
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "name": "喷火",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 8
+      },
+      "art": {
+        "family": "组攻喷火S-E",
+        "profile": "短热口与双层隔热檐",
+        "front": "宽热口缩进首层檐下",
+        "body": "两层护檐错位，从侧面能读到缝",
+        "rear": "尾舱压低，底座可见",
+        "gameVisual": "宽热色口"
+      }
+    },
+    {
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "name": "弹炮",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 4
+      },
+      "art": {
+        "family": "单体弹炮S-E",
+        "profile": "短圆鼓与底斜托",
+        "front": "单圆面留深色外圆",
+        "body": "短鼓侧面一圈带，后方留小面",
+        "rear": "斜托在鼓下，四周有负空间",
+        "gameVisual": "轮廓比汽弹短，圆面朝左上"
+      }
+    },
+    {
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "name": "LI旋炮",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "all",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 2
+      },
+      "art": {
+        "family": "全体旋炮S-E",
+        "profile": "一大一小双封闭舱",
+        "front": "两个圆头相向收中间",
+        "body": "两段鼓面由中间明显细腰连起",
+        "rear": "后舱独立短脚",
+        "gameVisual": "双瓣，外廓集中"
+      }
+    },
+    {
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "name": "电光",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 4
+      },
+      "art": {
+        "family": "组攻电光S-E",
+        "profile": "低背五格窗口",
+        "front": "前端小斜面带一道冷光",
+        "body": "5个露出上缘的小窗形成阶线",
+        "rear": "尾部宽浅后盖",
+        "gameVisual": "五窗从大轮廓上可数"
+      }
+    },
+    {
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "name": "汽弹",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 16
+      },
+      "art": {
+        "family": "组攻汽弹S-E",
+        "profile": "鼓腹罐、竖箍和矮脚",
+        "front": "鼓头暖色小窗",
+        "body": "罐子中腹外鼓，宽箍跨上下",
+        "rear": "脚底为短横板",
+        "gameVisual": "中腹宽于前后"
+      }
+    },
+    {
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "name": "拉卡",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 8
+      },
+      "art": {
+        "family": "单体拉卡S-E",
+        "profile": "长楔与截平后盖",
+        "front": "双折面在左上汇一短尖",
+        "body": "上斜下折，侧面分出两道长面",
+        "rear": "后端平切，尾脚在内缘",
+        "gameVisual": "单尖、不画分叉"
+      }
+    },
+    {
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "name": "福特",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 16
+      },
+      "art": {
+        "family": "单体福特S-E",
+        "profile": "开放弧框与一颗光珠",
+        "front": "外框分成前后两支弧臂",
+        "body": "中空让背景可见，内部一颗小光珠",
+        "rear": "弧根在后部接低脚",
+        "gameVisual": "C形开口在小图仍可见"
+      }
+    },
+    {
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "name": "火狼",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 16
+      },
+      "art": {
+        "family": "组攻火狼S-E",
+        "profile": "鼓盖、提环与外翻边",
+        "front": "前盖一圈翻边",
+        "body": "顶部小提环和短低壳相接，鼓盖偏上",
+        "rear": "后端有短下垂边",
+        "gameVisual": "提环须留一处负空间"
+      }
+    },
+    {
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "name": "台风",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "all",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 4
+      },
+      "art": {
+        "family": "全体台风S-E",
+        "profile": "三舱扇形",
+        "front": "三个舱头前后错开",
+        "body": "抬起的前舱比靠后两舱大一档",
+        "rear": "三舱向一个后鞍收束",
+        "gameVisual": "三舱与五窗电光区分"
+      }
+    },
+    {
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "name": "雷电",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 16
+      },
+      "art": {
+        "family": "单体雷电S-E",
+        "profile": "单亮尖、双短翼",
+        "front": "亮尖独自向斜上伸出",
+        "body": "两护翼较短，夹出明显凹形槽",
+        "rear": "后部也有薄脚，压低尾线",
+        "gameVisual": "单尖冷光"
+      }
+    },
+    {
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "name": "巨炮",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "single",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 4
+      },
+      "art": {
+        "family": "单体巨炮S-E",
+        "profile": "长棱脊及横肩",
+        "front": "浅色窄楔压住一处暗口",
+        "body": "长背直线，中后段有独立短横肩",
+        "rear": "尾座盖住下半截",
+        "gameVisual": "看作单体S-E尾件"
+      }
+    },
+    {
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "name": "火神",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "all",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 8
+      },
+      "art": {
+        "family": "全体火神S-E",
+        "profile": "展开扇面、窄后舱",
+        "front": "三道斜面向外展成扇沿",
+        "body": "扇面与窄后舱分开，暖口在前侧",
+        "rear": "后颈渐收进尾座",
+        "gameVisual": "扇面比台风平"
+      }
+    },
+    {
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "name": "气旋",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "all",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 4
+      },
+      "art": {
+        "family": "全体气旋S-E",
+        "profile": "带卷纹的独立圆盘",
+        "front": "圆盘前侧上缘有一圈浅弧",
+        "body": "大片圆环内留卷纹，短臂只伸向后",
+        "rear": "独立偏心脚托住圆盘",
+        "gameVisual": "保持轮廓接近圆"
+      }
+    },
+    {
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "name": "截击",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 8
+      },
+      "art": {
+        "family": "组攻截击S-E",
+        "profile": "错高双叶与截角后翼",
+        "front": "上下两片前端错位",
+        "body": "导流面呈两道清楚暗缝",
+        "rear": "尾端只伸一短翼",
+        "gameVisual": "两片清楚，前端指向左上"
+      }
+    },
+    {
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "name": "托卢",
+      "category": "special",
+      "equipSlot": "special",
+      "caliberMm": null,
+      "targets": "group",
+      "ammunition": {
+        "storage": "special",
+        "capacity": 16
+      },
+      "art": {
+        "family": "组攻托卢S-E",
+        "profile": "阶梯三箱与共用脊背",
+        "front": "三段前面窗口彼此独立",
+        "body": "低中高阶梯沿脊背向后堆叠",
+        "rear": "整体低平后脚有分缝",
+        "gameVisual": "三矩形而非台风的圆舱"
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "id": "01-guitu/41",
+      "vehicleId": "01-guitu",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "细管与单短抱箍，尾环留半月",
+      "previousReference": "catalog/01-guitu/main/41.png",
+      "proposedSprite": "01-guitu/main/41.png"
+    },
+    {
+      "id": "01-guitu/42",
+      "vehicleId": "01-guitu",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双阶六边短口，小抬肩和细颈留白",
+      "previousReference": "catalog/01-guitu/main/42.png",
+      "proposedSprite": "01-guitu/main/42.png"
+    },
+    {
+      "id": "01-guitu/43",
+      "vehicleId": "01-guitu",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "方帽下沿与矮炮尾在不同高度",
+      "previousReference": "catalog/01-guitu/main/43.png",
+      "proposedSprite": "01-guitu/main/43.png"
+    },
+    {
+      "id": "01-guitu/44",
+      "vehicleId": "01-guitu",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "短护眉通过两端支点悬在细管上",
+      "previousReference": "catalog/01-guitu/main/44.png",
+      "proposedSprite": "01-guitu/main/44.png"
+    },
+    {
+      "id": "01-guitu/45",
+      "vehicleId": "01-guitu",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "斜切口与后压片之间拉开明暗",
+      "previousReference": "catalog/01-guitu/main/45.png",
+      "proposedSprite": "01-guitu/main/45.png"
+    },
+    {
+      "id": "01-guitu/46",
+      "vehicleId": "01-guitu",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "扁口和上台阶之间保留一截细直",
+      "previousReference": "catalog/01-guitu/main/46.png",
+      "proposedSprite": "01-guitu/main/46.png"
+    },
+    {
+      "id": "01-guitu/47",
+      "vehicleId": "01-guitu",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "单横耳呈上下两级，裸管长于轻炮",
+      "previousReference": "catalog/01-guitu/main/47.png",
+      "proposedSprite": "01-guitu/main/47.png"
+    },
+    {
+      "id": "01-guitu/48",
+      "vehicleId": "01-guitu",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "方肩、鼓包和短窄腰顺序清楚",
+      "previousReference": "catalog/01-guitu/main/48.png",
+      "proposedSprite": "01-guitu/main/48.png"
+    },
+    {
+      "id": "01-guitu/49",
+      "vehicleId": "01-guitu",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双平耳贴管，方尾下方独立出阶",
+      "previousReference": "catalog/01-guitu/main/49.png",
+      "proposedSprite": "01-guitu/main/49.png"
+    },
+    {
+      "id": "01-guitu/4A",
+      "vehicleId": "01-guitu",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前唇下压，长下甲在短上肩之下",
+      "previousReference": "catalog/01-guitu/main/4A.png",
+      "proposedSprite": "01-guitu/main/4A.png"
+    },
+    {
+      "id": "01-guitu/4B",
+      "vehicleId": "01-guitu",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双开口都露背景，中间一根短柱",
+      "previousReference": "catalog/01-guitu/main/4B.png",
+      "proposedSprite": "01-guitu/main/4B.png"
+    },
+    {
+      "id": "01-guitu/4C",
+      "vehicleId": "01-guitu",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钟口外张并留一截细颈，高背靠后",
+      "previousReference": "catalog/01-guitu/main/4C.png",
+      "proposedSprite": "01-guitu/main/4C.png"
+    },
+    {
+      "id": "01-guitu/4D",
+      "vehicleId": "01-guitu",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "光滑梭罩通一条长亮线，尾环收进后座",
+      "previousReference": "catalog/01-guitu/main/4D.png",
+      "proposedSprite": "01-guitu/main/4D.png"
+    },
+    {
+      "id": "01-guitu/4E",
+      "vehicleId": "01-guitu",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双耳高低分级，长裸管和挑尾护套分离",
+      "previousReference": "catalog/01-guitu/main/4E.png",
+      "proposedSprite": "01-guitu/main/4E.png"
+    },
+    {
+      "id": "01-guitu/51",
+      "vehicleId": "01-guitu",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "一体斜盖走长线，炮根侧面内收",
+      "previousReference": "catalog/01-guitu/main/51.png",
+      "proposedSprite": "01-guitu/main/51.png"
+    },
+    {
+      "id": "01-guitu/4F",
+      "vehicleId": "01-guitu",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "短方领后两头细，中腹做下垂梯形",
+      "previousReference": "catalog/01-guitu/main/4F.png",
+      "proposedSprite": "01-guitu/main/4F.png"
+    },
+    {
+      "id": "01-guitu/52",
+      "vehicleId": "01-guitu",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "一大架空孔和下方独立短台阶",
+      "previousReference": "catalog/01-guitu/main/52.png",
+      "proposedSprite": "01-guitu/main/52.png"
+    },
+    {
+      "id": "01-guitu/50",
+      "vehicleId": "01-guitu",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "厚钟口快速收窄，后斜肩逆向折转",
+      "previousReference": "catalog/01-guitu/main/50.png",
+      "proposedSprite": "01-guitu/main/50.png"
+    },
+    {
+      "id": "01-guitu/53",
+      "vehicleId": "01-guitu",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双层方头与三道紧凑阶梯，尾板切平",
+      "previousReference": "catalog/01-guitu/main/53.png",
+      "proposedSprite": "01-guitu/main/53.png"
+    },
+    {
+      "id": "01-guitu/54",
+      "vehicleId": "01-guitu",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大八角口和斜肩均在炮塔左前，尾板浅贴",
+      "previousReference": "catalog/01-guitu/main/54.png",
+      "proposedSprite": "01-guitu/main/54.png"
+    },
+    {
+      "id": "01-guitu/65",
+      "vehicleId": "01-guitu",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "扁盒上伸一根细直管，半月脚",
+      "previousReference": "catalog/01-guitu/secondary/65.png",
+      "proposedSprite": "01-guitu/secondary/65.png"
+    },
+    {
+      "id": "01-guitu/66",
+      "vehicleId": "01-guitu",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "窄环与第一台阶之间有细直空节",
+      "previousReference": "catalog/01-guitu/secondary/66.png",
+      "proposedSprite": "01-guitu/secondary/66.png"
+    },
+    {
+      "id": "01-guitu/67",
+      "vehicleId": "01-guitu",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前箍落在三管中段，后鼓短圆",
+      "previousReference": "catalog/01-guitu/secondary/67.png",
+      "proposedSprite": "01-guitu/secondary/67.png"
+    },
+    {
+      "id": "01-guitu/68",
+      "vehicleId": "01-guitu",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "方肩单口前挑，短套平接半月脚",
+      "previousReference": "catalog/01-guitu/secondary/68.png",
+      "proposedSprite": "01-guitu/secondary/68.png"
+    },
+    {
+      "id": "01-guitu/69",
+      "vehicleId": "01-guitu",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双细管保持窄缝，后盒斜一角",
+      "previousReference": "catalog/01-guitu/secondary/69.png",
+      "proposedSprite": "01-guitu/secondary/69.png"
+    },
+    {
+      "id": "01-guitu/6A",
+      "vehicleId": "01-guitu",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双口略错高、宽套背后独立凸肩",
+      "previousReference": "catalog/01-guitu/secondary/6A.png",
+      "proposedSprite": "01-guitu/secondary/6A.png"
+    },
+    {
+      "id": "01-guitu/6B",
+      "vehicleId": "01-guitu",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "宽口楔身压低，背板短而直",
+      "previousReference": "catalog/01-guitu/secondary/6B.png",
+      "proposedSprite": "01-guitu/secondary/6B.png"
+    },
+    {
+      "id": "01-guitu/6C",
+      "vehicleId": "01-guitu",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "横镜内单条冷光，厚短下颌",
+      "previousReference": "catalog/01-guitu/secondary/6C.png",
+      "proposedSprite": "01-guitu/secondary/6C.png"
+    },
+    {
+      "id": "01-guitu/6D",
+      "vehicleId": "01-guitu",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "高前镜与矮小后镜之间凹一点",
+      "previousReference": "catalog/01-guitu/secondary/6D.png",
+      "proposedSprite": "01-guitu/secondary/6D.png"
+    },
+    {
+      "id": "01-guitu/6E",
+      "vehicleId": "01-guitu",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双套之间保留窄腰，第二套中段一暗箍",
+      "previousReference": "catalog/01-guitu/secondary/6E.png",
+      "proposedSprite": "01-guitu/secondary/6E.png"
+    },
+    {
+      "id": "01-guitu/6F",
+      "vehicleId": "01-guitu",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "冷楔尖和下颌间留细暗线",
+      "previousReference": "catalog/01-guitu/secondary/6F.png",
+      "proposedSprite": "01-guitu/secondary/6F.png"
+    },
+    {
+      "id": "01-guitu/70",
+      "vehicleId": "01-guitu",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三短口前后错一级，高箱紧凑",
+      "previousReference": "catalog/01-guitu/secondary/70.png",
+      "proposedSprite": "01-guitu/secondary/70.png"
+    },
+    {
+      "id": "01-guitu/71",
+      "vehicleId": "01-guitu",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "方厚单孔与高背壳用一线暗腰分开",
+      "previousReference": "catalog/01-guitu/secondary/71.png",
+      "proposedSprite": "01-guitu/secondary/71.png"
+    },
+    {
+      "id": "01-guitu/72",
+      "vehicleId": "01-guitu",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "突出顶罩下留窄暖口，三点沿侧不越界",
+      "previousReference": "catalog/01-guitu/secondary/72.png",
+      "proposedSprite": "01-guitu/secondary/72.png"
+    },
+    {
+      "id": "01-guitu/73",
+      "vehicleId": "01-guitu",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "中央一尖前探，两边短尖开细缝",
+      "previousReference": "catalog/01-guitu/secondary/73.png",
+      "proposedSprite": "01-guitu/secondary/73.png"
+    },
+    {
+      "id": "01-guitu/74",
+      "vehicleId": "01-guitu",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双短口上罩扇瓣起一小峰",
+      "previousReference": "catalog/01-guitu/secondary/74.png",
+      "proposedSprite": "01-guitu/secondary/74.png"
+    },
+    {
+      "id": "01-guitu/55",
+      "vehicleId": "01-guitu",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "单舱底脚窄，短后角贴住短导轨",
+      "previousReference": "catalog/01-guitu/special/55.png",
+      "proposedSprite": "01-guitu/special/55.png"
+    },
+    {
+      "id": "01-guitu/56",
+      "vehicleId": "01-guitu",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双檐边缘与塔尾隔开一条暗缝",
+      "previousReference": "catalog/01-guitu/special/56.png",
+      "proposedSprite": "01-guitu/special/56.png"
+    },
+    {
+      "id": "01-guitu/57",
+      "vehicleId": "01-guitu",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "圆鼓半径保持，斜托伸到尾导轨里",
+      "previousReference": "catalog/01-guitu/special/57.png",
+      "proposedSprite": "01-guitu/special/57.png"
+    },
+    {
+      "id": "01-guitu/58",
+      "vehicleId": "01-guitu",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双舱腰处背景留空，两舱上下错半级",
+      "previousReference": "catalog/01-guitu/special/58.png",
+      "proposedSprite": "01-guitu/special/58.png"
+    },
+    {
+      "id": "01-guitu/59",
+      "vehicleId": "01-guitu",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "五窗由高至低略退在短舱上",
+      "previousReference": "catalog/01-guitu/special/59.png",
+      "proposedSprite": "01-guitu/special/59.png"
+    },
+    {
+      "id": "01-guitu/5A",
+      "vehicleId": "01-guitu",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓腹罐宽箍停在后带，前暖孔朝斜上",
+      "previousReference": "catalog/01-guitu/special/5A.png",
+      "proposedSprite": "01-guitu/special/5A.png"
+    },
+    {
+      "id": "01-guitu/5B",
+      "vehicleId": "01-guitu",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "楔尖与塔尾分开，截平后盖露浅面",
+      "previousReference": "catalog/01-guitu/special/5B.png",
+      "proposedSprite": "01-guitu/special/5B.png"
+    },
+    {
+      "id": "01-guitu/5C",
+      "vehicleId": "01-guitu",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "C框开口较圆，珠和底托分开",
+      "previousReference": "catalog/01-guitu/special/5C.png",
+      "proposedSprite": "01-guitu/special/5C.png"
+    },
+    {
+      "id": "01-guitu/5D",
+      "vehicleId": "01-guitu",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扁鼓盖向前翻，短提环可透底色",
+      "previousReference": "catalog/01-guitu/special/5D.png",
+      "proposedSprite": "01-guitu/special/5D.png"
+    },
+    {
+      "id": "01-guitu/5E",
+      "vehicleId": "01-guitu",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "一大两小三圆舱前后错位置于尾轨",
+      "previousReference": "catalog/01-guitu/special/5E.png",
+      "proposedSprite": "01-guitu/special/5E.png"
+    },
+    {
+      "id": "01-guitu/5F",
+      "vehicleId": "01-guitu",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "单亮尖伸过短翼，脚与车尾分开",
+      "previousReference": "catalog/01-guitu/special/5F.png",
+      "proposedSprite": "01-guitu/special/5F.png"
+    },
+    {
+      "id": "01-guitu/60",
+      "vehicleId": "01-guitu",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "棱脊短直向左上，横肩靠后",
+      "previousReference": "catalog/01-guitu/special/60.png",
+      "proposedSprite": "01-guitu/special/60.png"
+    },
+    {
+      "id": "01-guitu/61",
+      "vehicleId": "01-guitu",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三斜条围住宽扇，尾颈从扇根渐缩",
+      "previousReference": "catalog/01-guitu/special/61.png",
+      "proposedSprite": "01-guitu/special/61.png"
+    },
+    {
+      "id": "01-guitu/62",
+      "vehicleId": "01-guitu",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "圆盘在尾轨上立起来，短臂向后伸",
+      "previousReference": "catalog/01-guitu/special/62.png",
+      "proposedSprite": "01-guitu/special/62.png"
+    },
+    {
+      "id": "01-guitu/63",
+      "vehicleId": "01-guitu",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "上下双叶错前后，短翼藏尾座内边",
+      "previousReference": "catalog/01-guitu/special/63.png",
+      "proposedSprite": "01-guitu/special/63.png"
+    },
+    {
+      "id": "01-guitu/64",
+      "vehicleId": "01-guitu",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三格暗窗从内侧低到后侧高，脊背露边",
+      "previousReference": "catalog/01-guitu/special/64.png",
+      "proposedSprite": "01-guitu/special/64.png"
+    },
+    {
+      "id": "02-sandcrest/41",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两片窄夹托沿门下边分开",
+      "previousReference": "catalog/02-sandcrest/main/41.png",
+      "proposedSprite": "02-sandcrest/main/41.png"
+    },
+    {
+      "id": "02-sandcrest/42",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "侧挂短套下切一角让车门缝连续",
+      "previousReference": "catalog/02-sandcrest/main/42.png",
+      "proposedSprite": "02-sandcrest/main/42.png"
+    },
+    {
+      "id": "02-sandcrest/43",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "方帽低于门线，尾颊平切轮拱",
+      "previousReference": "catalog/02-sandcrest/main/43.png",
+      "proposedSprite": "02-sandcrest/main/43.png"
+    },
+    {
+      "id": "02-sandcrest/44",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "护眉前斜，方沿最多凸一簇",
+      "previousReference": "catalog/02-sandcrest/main/44.png",
+      "proposedSprite": "02-sandcrest/main/44.png"
+    },
+    {
+      "id": "02-sandcrest/45",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "斜压片只加在近侧，门槛平直",
+      "previousReference": "catalog/02-sandcrest/main/45.png",
+      "proposedSprite": "02-sandcrest/main/45.png"
+    },
+    {
+      "id": "02-sandcrest/46",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "单长斜侧板藏于车门下，前口短",
+      "previousReference": "catalog/02-sandcrest/main/46.png",
+      "proposedSprite": "02-sandcrest/main/46.png"
+    },
+    {
+      "id": "02-sandcrest/47",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "单横耳扁平，侧夹长且沿门下齐",
+      "previousReference": "catalog/02-sandcrest/main/47.png",
+      "proposedSprite": "02-sandcrest/main/47.png"
+    },
+    {
+      "id": "02-sandcrest/48",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "鼓包压扁而且挪到门前，后鞍保持单薄",
+      "previousReference": "catalog/02-sandcrest/main/48.png",
+      "proposedSprite": "02-sandcrest/main/48.png"
+    },
+    {
+      "id": "02-sandcrest/49",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两耳分别为短矩形，护架贴腰带",
+      "previousReference": "catalog/02-sandcrest/main/49.png",
+      "proposedSprite": "02-sandcrest/main/49.png"
+    },
+    {
+      "id": "02-sandcrest/4A",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前短护唇与轮拱高线分开，近侧板低",
+      "previousReference": "catalog/02-sandcrest/main/4A.png",
+      "proposedSprite": "02-sandcrest/main/4A.png"
+    },
+    {
+      "id": "02-sandcrest/4B",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双窗紧贴管上侧，柱间保留门窗上沿",
+      "previousReference": "catalog/02-sandcrest/main/4B.png",
+      "proposedSprite": "02-sandcrest/main/4B.png"
+    },
+    {
+      "id": "02-sandcrest/4C",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钟口保持大端，后背沿门下平行",
+      "previousReference": "catalog/02-sandcrest/main/4C.png",
+      "proposedSprite": "02-sandcrest/main/4C.png"
+    },
+    {
+      "id": "02-sandcrest/4D",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "薄梭贴近侧装甲，露出门槛下面的车架",
+      "previousReference": "catalog/02-sandcrest/main/4D.png",
+      "proposedSprite": "02-sandcrest/main/4D.png"
+    },
+    {
+      "id": "02-sandcrest/4E",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "第二横耳紧凑，细管沿车身下缘稳直",
+      "previousReference": "catalog/02-sandcrest/main/4E.png",
+      "proposedSprite": "02-sandcrest/main/4E.png"
+    },
+    {
+      "id": "02-sandcrest/51",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "矮楔口和浅斜罩靠在窗下，轮拱无遮挡",
+      "previousReference": "catalog/02-sandcrest/main/51.png",
+      "proposedSprite": "02-sandcrest/main/51.png"
+    },
+    {
+      "id": "02-sandcrest/4F",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "梯形腹甲只留短台阶，让轮拱可见",
+      "previousReference": "catalog/02-sandcrest/main/4F.png",
+      "proposedSprite": "02-sandcrest/main/4F.png"
+    },
+    {
+      "id": "02-sandcrest/52",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "架空罩为低长孔，尾阶只沿侧门下线",
+      "previousReference": "catalog/02-sandcrest/main/52.png",
+      "proposedSprite": "02-sandcrest/main/52.png"
+    },
+    {
+      "id": "02-sandcrest/50",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钟领矮短，反斜肩留在进气网下方",
+      "previousReference": "catalog/02-sandcrest/main/50.png",
+      "proposedSprite": "02-sandcrest/main/50.png"
+    },
+    {
+      "id": "02-sandcrest/53",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "阶梯全压到门线以下，内外口沿清晰",
+      "previousReference": "catalog/02-sandcrest/main/53.png",
+      "proposedSprite": "02-sandcrest/main/53.png"
+    },
+    {
+      "id": "02-sandcrest/54",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "短大口低侧装，腹部凹口给门铰与轮拱",
+      "previousReference": "catalog/02-sandcrest/main/54.png",
+      "proposedSprite": "02-sandcrest/main/54.png"
+    },
+    {
+      "id": "02-sandcrest/65",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "单圆口和后圆座同轴，机匣短",
+      "previousReference": "catalog/02-sandcrest/secondary/65.png",
+      "proposedSprite": "02-sandcrest/secondary/65.png"
+    },
+    {
+      "id": "02-sandcrest/66",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "机匣后端加橙色弧切盖，窄环不变",
+      "previousReference": "catalog/02-sandcrest/secondary/66.png",
+      "proposedSprite": "02-sandcrest/secondary/66.png"
+    },
+    {
+      "id": "02-sandcrest/67",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三管偏上错开，鼓侧凹出车窗边",
+      "previousReference": "catalog/02-sandcrest/secondary/67.png",
+      "proposedSprite": "02-sandcrest/secondary/67.png"
+    },
+    {
+      "id": "02-sandcrest/68",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "短套向后下折，与圆座间隔一像素簇",
+      "previousReference": "catalog/02-sandcrest/secondary/68.png",
+      "proposedSprite": "02-sandcrest/secondary/68.png"
+    },
+    {
+      "id": "02-sandcrest/69",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "侧向两管上下错半级，根托贴圆座",
+      "previousReference": "catalog/02-sandcrest/secondary/69.png",
+      "proposedSprite": "02-sandcrest/secondary/69.png"
+    },
+    {
+      "id": "02-sandcrest/6A",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两口前下移，机匣宽肩收窄留窗",
+      "previousReference": "catalog/02-sandcrest/secondary/6A.png",
+      "proposedSprite": "02-sandcrest/secondary/6A.png"
+    },
+    {
+      "id": "02-sandcrest/6B",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "大单口留在侧窗后的外缘，底刃短",
+      "previousReference": "catalog/02-sandcrest/secondary/6B.png",
+      "proposedSprite": "02-sandcrest/secondary/6B.png"
+    },
+    {
+      "id": "02-sandcrest/6C",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "镜窗向前微探，橙舱后沿保留",
+      "previousReference": "catalog/02-sandcrest/secondary/6C.png",
+      "proposedSprite": "02-sandcrest/secondary/6C.png"
+    },
+    {
+      "id": "02-sandcrest/6D",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两镜收成前大后小的折台，避驾驶窗",
+      "previousReference": "catalog/02-sandcrest/secondary/6D.png",
+      "proposedSprite": "02-sandcrest/secondary/6D.png"
+    },
+    {
+      "id": "02-sandcrest/6E",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前方套窄，靠后一套扁长，车门不过界",
+      "previousReference": "catalog/02-sandcrest/secondary/6E.png",
+      "proposedSprite": "02-sandcrest/secondary/6E.png"
+    },
+    {
+      "id": "02-sandcrest/6F",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "楔尖位于车窗下后方，匣背压低",
+      "previousReference": "catalog/02-sandcrest/secondary/6F.png",
+      "proposedSprite": "02-sandcrest/secondary/6F.png"
+    },
+    {
+      "id": "02-sandcrest/70",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三口分成扁阶，窗下圆座后缘可见",
+      "previousReference": "catalog/02-sandcrest/secondary/70.png",
+      "proposedSprite": "02-sandcrest/secondary/70.png"
+    },
+    {
+      "id": "02-sandcrest/71",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "高背向外悬，以侧圆座后沿承接",
+      "previousReference": "catalog/02-sandcrest/secondary/71.png",
+      "proposedSprite": "02-sandcrest/secondary/71.png"
+    },
+    {
+      "id": "02-sandcrest/72",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "暖口靠前外伸，短罩与橙窗用暗缝隔开",
+      "previousReference": "catalog/02-sandcrest/secondary/72.png",
+      "proposedSprite": "02-sandcrest/secondary/72.png"
+    },
+    {
+      "id": "02-sandcrest/73",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三尖压成矮排条，尾箱紧贴圆座",
+      "previousReference": "catalog/02-sandcrest/secondary/73.png",
+      "proposedSprite": "02-sandcrest/secondary/73.png"
+    },
+    {
+      "id": "02-sandcrest/74",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "扇瓣向外翻折、两口沿车门腰线",
+      "previousReference": "catalog/02-sandcrest/secondary/74.png",
+      "proposedSprite": "02-sandcrest/secondary/74.png"
+    },
+    {
+      "id": "02-sandcrest/55",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "舱壳离后车窗远，短尾脚贴平台",
+      "previousReference": "catalog/02-sandcrest/special/55.png",
+      "proposedSprite": "02-sandcrest/special/55.png"
+    },
+    {
+      "id": "02-sandcrest/56",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "热罩前缘高于尾平台，朝外避窗",
+      "previousReference": "catalog/02-sandcrest/special/56.png",
+      "proposedSprite": "02-sandcrest/special/56.png"
+    },
+    {
+      "id": "02-sandcrest/57",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "窄圆鼓露侧面，短外托不越轮弧",
+      "previousReference": "catalog/02-sandcrest/special/57.png",
+      "proposedSprite": "02-sandcrest/special/57.png"
+    },
+    {
+      "id": "02-sandcrest/58",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "前舱抬起，后舱短平且避窗",
+      "previousReference": "catalog/02-sandcrest/special/58.png",
+      "proposedSprite": "02-sandcrest/special/58.png"
+    },
+    {
+      "id": "02-sandcrest/59",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "五小窗排窄长，尾脚偏外让窗角",
+      "previousReference": "catalog/02-sandcrest/special/59.png",
+      "proposedSprite": "02-sandcrest/special/59.png"
+    },
+    {
+      "id": "02-sandcrest/5A",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓腹横压为短体，用斜俯装配避窗",
+      "previousReference": "catalog/02-sandcrest/special/5A.png",
+      "proposedSprite": "02-sandcrest/special/5A.png"
+    },
+    {
+      "id": "02-sandcrest/5B",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "楔尖朝平台外前，门窗边缘看全",
+      "previousReference": "catalog/02-sandcrest/special/5B.png",
+      "proposedSprite": "02-sandcrest/special/5B.png"
+    },
+    {
+      "id": "02-sandcrest/5C",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "C框偏外上下两臂避开驾驶窗",
+      "previousReference": "catalog/02-sandcrest/special/5C.png",
+      "proposedSprite": "02-sandcrest/special/5C.png"
+    },
+    {
+      "id": "02-sandcrest/5D",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "提环沿车尾折起，鼓边压低避窗",
+      "previousReference": "catalog/02-sandcrest/special/5D.png",
+      "proposedSprite": "02-sandcrest/special/5D.png"
+    },
+    {
+      "id": "02-sandcrest/5E",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三圆舱缩成窄扇，尾台支架让窗线",
+      "previousReference": "catalog/02-sandcrest/special/5E.png",
+      "proposedSprite": "02-sandcrest/special/5E.png"
+    },
+    {
+      "id": "02-sandcrest/5F",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双翼收窄向外，上翼避尾侧车窗",
+      "previousReference": "catalog/02-sandcrest/special/5F.png",
+      "proposedSprite": "02-sandcrest/special/5F.png"
+    },
+    {
+      "id": "02-sandcrest/60",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "长脊偏向外侧，横肩避开尾窗线",
+      "previousReference": "catalog/02-sandcrest/special/60.png",
+      "proposedSprite": "02-sandcrest/special/60.png"
+    },
+    {
+      "id": "02-sandcrest/61",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇面改陡斜向外，不掩后窗上部",
+      "previousReference": "catalog/02-sandcrest/special/61.png",
+      "proposedSprite": "02-sandcrest/special/61.png"
+    },
+    {
+      "id": "02-sandcrest/62",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "盘向尾侧偏置，底偏心托留窗角",
+      "previousReference": "catalog/02-sandcrest/special/62.png",
+      "proposedSprite": "02-sandcrest/special/62.png"
+    },
+    {
+      "id": "02-sandcrest/63",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "上叶短而高，尾小翼避开窗下沿",
+      "previousReference": "catalog/02-sandcrest/special/63.png",
+      "proposedSprite": "02-sandcrest/special/63.png"
+    },
+    {
+      "id": "02-sandcrest/64",
+      "vehicleId": "02-sandcrest",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三箱低窄化，沿尾台外沿排高低阶",
+      "previousReference": "catalog/02-sandcrest/special/64.png",
+      "proposedSprite": "02-sandcrest/special/64.png"
+    },
+    {
+      "id": "03-fieldhaven/41",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "单片短托叠在圆边塔前",
+      "previousReference": "catalog/03-fieldhaven/main/41.png",
+      "proposedSprite": "03-fieldhaven/main/41.png"
+    },
+    {
+      "id": "03-fieldhaven/42",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "护壳抬肩收进圆顶的平切小盖",
+      "previousReference": "catalog/03-fieldhaven/main/42.png",
+      "proposedSprite": "03-fieldhaven/main/42.png"
+    },
+    {
+      "id": "03-fieldhaven/43",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "侧颊弧边贴前车顶，尾下阶留暗边",
+      "previousReference": "catalog/03-fieldhaven/main/43.png",
+      "proposedSprite": "03-fieldhaven/main/43.png"
+    },
+    {
+      "id": "03-fieldhaven/44",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "空缝布置在塔前外侧、屋檐完整",
+      "previousReference": "catalog/03-fieldhaven/main/44.png",
+      "proposedSprite": "03-fieldhaven/main/44.png"
+    },
+    {
+      "id": "03-fieldhaven/45",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前楔放低，厚根接成半圆肩",
+      "previousReference": "catalog/03-fieldhaven/main/45.png",
+      "proposedSprite": "03-fieldhaven/main/45.png"
+    },
+    {
+      "id": "03-fieldhaven/46",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "顶部一块长薄亮板，尾部下切至塔",
+      "previousReference": "catalog/03-fieldhaven/main/46.png",
+      "proposedSprite": "03-fieldhaven/main/46.png"
+    },
+    {
+      "id": "03-fieldhaven/47",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "横耳压成薄翼，留屋檐下透光",
+      "previousReference": "catalog/03-fieldhaven/main/47.png",
+      "proposedSprite": "03-fieldhaven/main/47.png"
+    },
+    {
+      "id": "03-fieldhaven/48",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "鼓包用切角短块，尾根不进米白车顶设备",
+      "previousReference": "catalog/03-fieldhaven/main/48.png",
+      "proposedSprite": "03-fieldhaven/main/48.png"
+    },
+    {
+      "id": "03-fieldhaven/49",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "上前耳小、下后耳宽，方段由低塔承接",
+      "previousReference": "catalog/03-fieldhaven/main/49.png",
+      "proposedSprite": "03-fieldhaven/main/49.png"
+    },
+    {
+      "id": "03-fieldhaven/4A",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "短上肩贴炮塔圆顶，长板前伸",
+      "previousReference": "catalog/03-fieldhaven/main/4A.png",
+      "proposedSprite": "03-fieldhaven/main/4A.png"
+    },
+    {
+      "id": "03-fieldhaven/4B",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "架空罩短，两孔停在塔前外侧",
+      "previousReference": "catalog/03-fieldhaven/main/4B.png",
+      "proposedSprite": "03-fieldhaven/main/4B.png"
+    },
+    {
+      "id": "03-fieldhaven/4C",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "短斜高背伸到独立炮座，细颈清晰",
+      "previousReference": "catalog/03-fieldhaven/main/4C.png",
+      "proposedSprite": "03-fieldhaven/main/4C.png"
+    },
+    {
+      "id": "03-fieldhaven/4D",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "独立梭壳底侧内切，顶部不压扶手",
+      "previousReference": "catalog/03-fieldhaven/main/4D.png",
+      "proposedSprite": "03-fieldhaven/main/4D.png"
+    },
+    {
+      "id": "03-fieldhaven/4E",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双耳叠在屋檐前，根部护壳收窄",
+      "previousReference": "catalog/03-fieldhaven/main/4E.png",
+      "proposedSprite": "03-fieldhaven/main/4E.png"
+    },
+    {
+      "id": "03-fieldhaven/51",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "斜壳与挡风玻璃斜线错向，车顶设备完整",
+      "previousReference": "catalog/03-fieldhaven/main/51.png",
+      "proposedSprite": "03-fieldhaven/main/51.png"
+    },
+    {
+      "id": "03-fieldhaven/4F",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "腹甲在塔前而非车顶，露出车灯方向",
+      "previousReference": "catalog/03-fieldhaven/main/4F.png",
+      "proposedSprite": "03-fieldhaven/main/4F.png"
+    },
+    {
+      "id": "03-fieldhaven/52",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "长眉抬到塔前，三层阶梯离车顶设备有空",
+      "previousReference": "catalog/03-fieldhaven/main/52.png",
+      "proposedSprite": "03-fieldhaven/main/52.png"
+    },
+    {
+      "id": "03-fieldhaven/50",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钟口和反肩错在厢式顶塔前方",
+      "previousReference": "catalog/03-fieldhaven/main/50.png",
+      "proposedSprite": "03-fieldhaven/main/50.png"
+    },
+    {
+      "id": "03-fieldhaven/53",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两层口颈较短，三阶后缘不伸过塔座",
+      "previousReference": "catalog/03-fieldhaven/main/53.png",
+      "proposedSprite": "03-fieldhaven/main/53.png"
+    },
+    {
+      "id": "03-fieldhaven/54",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "车顶大斜肩向炮口延伸，尾端留原救护设备",
+      "previousReference": "catalog/03-fieldhaven/main/54.png",
+      "proposedSprite": "03-fieldhaven/main/54.png"
+    },
+    {
+      "id": "03-fieldhaven/65",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前角留一块米灰托肩，细管越过屋檐",
+      "previousReference": "catalog/03-fieldhaven/secondary/65.png",
+      "proposedSprite": "03-fieldhaven/secondary/65.png"
+    },
+    {
+      "id": "03-fieldhaven/66",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "圆环露到驾驶室边前，凸台向外",
+      "previousReference": "catalog/03-fieldhaven/secondary/66.png",
+      "proposedSprite": "03-fieldhaven/secondary/66.png"
+    },
+    {
+      "id": "03-fieldhaven/67",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "后鼓紧放驾驶室边，三道管口展开在前",
+      "previousReference": "catalog/03-fieldhaven/secondary/67.png",
+      "proposedSprite": "03-fieldhaven/secondary/67.png"
+    },
+    {
+      "id": "03-fieldhaven/68",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "方口和车窗分开，后机匣收后内角",
+      "previousReference": "catalog/03-fieldhaven/secondary/68.png",
+      "proposedSprite": "03-fieldhaven/secondary/68.png"
+    },
+    {
+      "id": "03-fieldhaven/69",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双管伸出车顶前横线，后盖压低",
+      "previousReference": "catalog/03-fieldhaven/secondary/69.png",
+      "proposedSprite": "03-fieldhaven/secondary/69.png"
+    },
+    {
+      "id": "03-fieldhaven/6A",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "错高口露过前屋檐，尾斜盖在浅顶边内",
+      "previousReference": "catalog/03-fieldhaven/secondary/6A.png",
+      "proposedSprite": "03-fieldhaven/secondary/6A.png"
+    },
+    {
+      "id": "03-fieldhaven/6B",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "楔段贴向车头外侧，小高背避车顶件",
+      "previousReference": "catalog/03-fieldhaven/secondary/6B.png",
+      "proposedSprite": "03-fieldhaven/secondary/6B.png"
+    },
+    {
+      "id": "03-fieldhaven/6C",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "侧置小镜和一处独立短光槽，框边米灰",
+      "previousReference": "catalog/03-fieldhaven/secondary/6C.png",
+      "proposedSprite": "03-fieldhaven/secondary/6C.png"
+    },
+    {
+      "id": "03-fieldhaven/6D",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前镜落在屋檐外，后小镜斜向上开",
+      "previousReference": "catalog/03-fieldhaven/secondary/6D.png",
+      "proposedSprite": "03-fieldhaven/secondary/6D.png"
+    },
+    {
+      "id": "03-fieldhaven/6E",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "短前套呈横矩形，后盖沿顶缘切斜",
+      "previousReference": "catalog/03-fieldhaven/secondary/6E.png",
+      "proposedSprite": "03-fieldhaven/secondary/6E.png"
+    },
+    {
+      "id": "03-fieldhaven/6F",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "亮尖伸到屋檐外一格，暗颌沿顶边",
+      "previousReference": "catalog/03-fieldhaven/secondary/6F.png",
+      "proposedSprite": "03-fieldhaven/secondary/6F.png"
+    },
+    {
+      "id": "03-fieldhaven/70",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "副炮靠外，第三口贴近屋檐但保留空隙",
+      "previousReference": "catalog/03-fieldhaven/secondary/70.png",
+      "proposedSprite": "03-fieldhaven/secondary/70.png"
+    },
+    {
+      "id": "03-fieldhaven/71",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "主孔面伸过厢顶前缘，尾匣切平",
+      "previousReference": "catalog/03-fieldhaven/secondary/71.png",
+      "proposedSprite": "03-fieldhaven/secondary/71.png"
+    },
+    {
+      "id": "03-fieldhaven/72",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "隔热外罩避开厢前窗与顶灯，侧暖点横排",
+      "previousReference": "catalog/03-fieldhaven/secondary/72.png",
+      "proposedSprite": "03-fieldhaven/secondary/72.png"
+    },
+    {
+      "id": "03-fieldhaven/73",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三个头靠外，最远尖不会碰近侧窗框",
+      "previousReference": "catalog/03-fieldhaven/secondary/73.png",
+      "proposedSprite": "03-fieldhaven/secondary/73.png"
+    },
+    {
+      "id": "03-fieldhaven/74",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "米灰底上两个扁口，扇瓣朝外留厢前灯",
+      "previousReference": "catalog/03-fieldhaven/secondary/74.png",
+      "proposedSprite": "03-fieldhaven/secondary/74.png"
+    },
+    {
+      "id": "03-fieldhaven/55",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "单舱侧盖窄，厢尾线下留空切角",
+      "previousReference": "catalog/03-fieldhaven/special/55.png",
+      "proposedSprite": "03-fieldhaven/special/55.png"
+    },
+    {
+      "id": "03-fieldhaven/56",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "两道护檐更窄，暖口和厢顶设备分开",
+      "previousReference": "catalog/03-fieldhaven/special/56.png",
+      "proposedSprite": "03-fieldhaven/special/56.png"
+    },
+    {
+      "id": "03-fieldhaven/57",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "圆鼓和厢后顶件有一段横向白地",
+      "previousReference": "catalog/03-fieldhaven/special/57.png",
+      "proposedSprite": "03-fieldhaven/special/57.png"
+    },
+    {
+      "id": "03-fieldhaven/58",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "厢后面只露后小舱，与前大舱细颈分离",
+      "previousReference": "catalog/03-fieldhaven/special/58.png",
+      "proposedSprite": "03-fieldhaven/special/58.png"
+    },
+    {
+      "id": "03-fieldhaven/59",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "五窗每格较窄，最后一格退开顶灯",
+      "previousReference": "catalog/03-fieldhaven/special/59.png",
+      "proposedSprite": "03-fieldhaven/special/59.png"
+    },
+    {
+      "id": "03-fieldhaven/5A",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "罐尾缩短，箍跨罐顶到窄尾托",
+      "previousReference": "catalog/03-fieldhaven/special/5A.png",
+      "proposedSprite": "03-fieldhaven/special/5A.png"
+    },
+    {
+      "id": "03-fieldhaven/5B",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "细楔从厢后上探，末端平边不挡设备",
+      "previousReference": "catalog/03-fieldhaven/special/5B.png",
+      "proposedSprite": "03-fieldhaven/special/5B.png"
+    },
+    {
+      "id": "03-fieldhaven/5C",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "细弧保留大透空，可见厢顶背景",
+      "previousReference": "catalog/03-fieldhaven/special/5C.png",
+      "proposedSprite": "03-fieldhaven/special/5C.png"
+    },
+    {
+      "id": "03-fieldhaven/5D",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "提环窄、提耳高于顶篷外边但不挤灯",
+      "previousReference": "catalog/03-fieldhaven/special/5D.png",
+      "proposedSprite": "03-fieldhaven/special/5D.png"
+    },
+    {
+      "id": "03-fieldhaven/5E",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三舱排在尾顶外侧，跟厢体顶灯分开",
+      "previousReference": "catalog/03-fieldhaven/special/5E.png",
+      "proposedSprite": "03-fieldhaven/special/5E.png"
+    },
+    {
+      "id": "03-fieldhaven/5F",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "亮尖抬离厢边，翼的前沿不碰车顶器件",
+      "previousReference": "catalog/03-fieldhaven/special/5F.png",
+      "proposedSprite": "03-fieldhaven/special/5F.png"
+    },
+    {
+      "id": "03-fieldhaven/60",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "棱脊从厢后越向外，横肩沿尾短脚",
+      "previousReference": "catalog/03-fieldhaven/special/60.png",
+      "proposedSprite": "03-fieldhaven/special/60.png"
+    },
+    {
+      "id": "03-fieldhaven/61",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇弧紧凑藏后顶棚外，窄颈露出独立肩",
+      "previousReference": "catalog/03-fieldhaven/special/61.png",
+      "proposedSprite": "03-fieldhaven/special/61.png"
+    },
+    {
+      "id": "03-fieldhaven/62",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "短支臂压在厢后，盘的冷弧有透光边",
+      "previousReference": "catalog/03-fieldhaven/special/62.png",
+      "proposedSprite": "03-fieldhaven/special/62.png"
+    },
+    {
+      "id": "03-fieldhaven/63",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双叶偏外，前叶离顶灯边一截",
+      "previousReference": "catalog/03-fieldhaven/special/63.png",
+      "proposedSprite": "03-fieldhaven/special/63.png"
+    },
+    {
+      "id": "03-fieldhaven/64",
+      "vehicleId": "03-fieldhaven",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "窗盒侧缘贴厢顶尾边，低盒起步不压后窗",
+      "previousReference": "catalog/03-fieldhaven/special/64.png",
+      "proposedSprite": "03-fieldhaven/special/64.png"
+    },
+    {
+      "id": "04-capeshell/41",
+      "vehicleId": "04-capeshell",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "扁六边前夹嵌入塔面，炮尾平",
+      "previousReference": "catalog/04-capeshell/main/41.png",
+      "proposedSprite": "04-capeshell/main/41.png"
+    },
+    {
+      "id": "04-capeshell/42",
+      "vehicleId": "04-capeshell",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "方尾包出斜梯面，短口维持两级",
+      "previousReference": "catalog/04-capeshell/main/42.png",
+      "proposedSprite": "04-capeshell/main/42.png"
+    },
+    {
+      "id": "04-capeshell/43",
+      "vehicleId": "04-capeshell",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "左下短钩呼应车鼻，顶肩水平",
+      "previousReference": "catalog/04-capeshell/main/43.png",
+      "proposedSprite": "04-capeshell/main/43.png"
+    },
+    {
+      "id": "04-capeshell/44",
+      "vehicleId": "04-capeshell",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "挑沿贴合低炮塔前折线，留整条透孔",
+      "previousReference": "catalog/04-capeshell/main/44.png",
+      "proposedSprite": "04-capeshell/main/44.png"
+    },
+    {
+      "id": "04-capeshell/45",
+      "vehicleId": "04-capeshell",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "楔顶接主炮塔蓝灰斜边，尾套三角切线",
+      "previousReference": "catalog/04-capeshell/main/45.png",
+      "proposedSprite": "04-capeshell/main/45.png"
+    },
+    {
+      "id": "04-capeshell/46",
+      "vehicleId": "04-capeshell",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "低长台阶和扁八角口同轴，两个端点齐",
+      "previousReference": "catalog/04-capeshell/main/46.png",
+      "proposedSprite": "04-capeshell/main/46.png"
+    },
+    {
+      "id": "04-capeshell/47",
+      "vehicleId": "04-capeshell",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "上耳长、下耳短，合在一个端领",
+      "previousReference": "catalog/04-capeshell/main/47.png",
+      "proposedSprite": "04-capeshell/main/47.png"
+    },
+    {
+      "id": "04-capeshell/48",
+      "vehicleId": "04-capeshell",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前凸鼓包宽而低，尾段留开槽",
+      "previousReference": "catalog/04-capeshell/main/48.png",
+      "proposedSprite": "04-capeshell/main/48.png"
+    },
+    {
+      "id": "04-capeshell/49",
+      "vehicleId": "04-capeshell",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两道低耳间保持贯通暗缝，尾套前留细颈",
+      "previousReference": "catalog/04-capeshell/main/49.png",
+      "proposedSprite": "04-capeshell/main/49.png"
+    },
+    {
+      "id": "04-capeshell/4A",
+      "vehicleId": "04-capeshell",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "下侧护片切成折角呼应斜鼻，留后侧缺口",
+      "previousReference": "catalog/04-capeshell/main/4A.png",
+      "proposedSprite": "04-capeshell/main/4A.png"
+    },
+    {
+      "id": "04-capeshell/4B",
+      "vehicleId": "04-capeshell",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两个低扁窗各占独立护眉，与低塔相接",
+      "previousReference": "catalog/04-capeshell/main/4B.png",
+      "proposedSprite": "04-capeshell/main/4B.png"
+    },
+    {
+      "id": "04-capeshell/4C",
+      "vehicleId": "04-capeshell",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钟口稍向前探，单斜高背贴蓝塔",
+      "previousReference": "catalog/04-capeshell/main/4C.png",
+      "proposedSprite": "04-capeshell/main/4C.png"
+    },
+    {
+      "id": "04-capeshell/4D",
+      "vehicleId": "04-capeshell",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "椭圆口窄，梭壳尾部下折一角",
+      "previousReference": "catalog/04-capeshell/main/4D.png",
+      "proposedSprite": "04-capeshell/main/4D.png"
+    },
+    {
+      "id": "04-capeshell/4E",
+      "vehicleId": "04-capeshell",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前后耳平行错位，横盾保留矮平短台肩",
+      "previousReference": "catalog/04-capeshell/main/4E.png",
+      "proposedSprite": "04-capeshell/main/4E.png"
+    },
+    {
+      "id": "04-capeshell/51",
+      "vehicleId": "04-capeshell",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "塔前双斜护面横向展开，楔口留暗线",
+      "previousReference": "catalog/04-capeshell/main/51.png",
+      "proposedSprite": "04-capeshell/main/51.png"
+    },
+    {
+      "id": "04-capeshell/4F",
+      "vehicleId": "04-capeshell",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "方唇矮宽，腹甲与低鼻形成两道错角",
+      "previousReference": "catalog/04-capeshell/main/4F.png",
+      "proposedSprite": "04-capeshell/main/4F.png"
+    },
+    {
+      "id": "04-capeshell/52",
+      "vehicleId": "04-capeshell",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大型扁孔横过罩体，下面的独立甲片沿蓝鼻折",
+      "previousReference": "catalog/04-capeshell/main/52.png",
+      "proposedSprite": "04-capeshell/main/52.png"
+    },
+    {
+      "id": "04-capeshell/50",
+      "vehicleId": "04-capeshell",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大钟口压低，逆斜肩平接窄蓝塔",
+      "previousReference": "catalog/04-capeshell/main/50.png",
+      "proposedSprite": "04-capeshell/main/50.png"
+    },
+    {
+      "id": "04-capeshell/53",
+      "vehicleId": "04-capeshell",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "宽口护环有双矩形，小后阶连平尾板",
+      "previousReference": "catalog/04-capeshell/main/53.png",
+      "proposedSprite": "04-capeshell/main/53.png"
+    },
+    {
+      "id": "04-capeshell/54",
+      "vehicleId": "04-capeshell",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "偏置大壳顺斜鼻避开副炮，单独留嘴下凹",
+      "previousReference": "catalog/04-capeshell/main/54.png",
+      "proposedSprite": "04-capeshell/main/54.png"
+    },
+    {
+      "id": "04-capeshell/65",
+      "vehicleId": "04-capeshell",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "低圆台接单管短方盒，轮廓凸两簇",
+      "previousReference": "catalog/04-capeshell/secondary/65.png",
+      "proposedSprite": "04-capeshell/secondary/65.png"
+    },
+    {
+      "id": "04-capeshell/66",
+      "vehicleId": "04-capeshell",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "单管套口圆环靠前，后盖折向塔外侧",
+      "previousReference": "catalog/04-capeshell/secondary/66.png",
+      "proposedSprite": "04-capeshell/secondary/66.png"
+    },
+    {
+      "id": "04-capeshell/67",
+      "vehicleId": "04-capeshell",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "矮鼓有斜切背，三道短管像错梯探出",
+      "previousReference": "catalog/04-capeshell/secondary/67.png",
+      "proposedSprite": "04-capeshell/secondary/67.png"
+    },
+    {
+      "id": "04-capeshell/68",
+      "vehicleId": "04-capeshell",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "方肩开在薄檐内，斜尾盖沿圆台向后",
+      "previousReference": "catalog/04-capeshell/secondary/68.png",
+      "proposedSprite": "04-capeshell/secondary/68.png"
+    },
+    {
+      "id": "04-capeshell/69",
+      "vehicleId": "04-capeshell",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "暗缝完整，短斜匣藏在低圆台上",
+      "previousReference": "catalog/04-capeshell/secondary/69.png",
+      "proposedSprite": "04-capeshell/secondary/69.png"
+    },
+    {
+      "id": "04-capeshell/6A",
+      "vehicleId": "04-capeshell",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两口与塔边不重叠，近侧高肩一折",
+      "previousReference": "catalog/04-capeshell/secondary/6A.png",
+      "proposedSprite": "04-capeshell/secondary/6A.png"
+    },
+    {
+      "id": "04-capeshell/6B",
+      "vehicleId": "04-capeshell",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "中段和机匣用两级高低台，与盾线分开",
+      "previousReference": "catalog/04-capeshell/secondary/6B.png",
+      "proposedSprite": "04-capeshell/secondary/6B.png"
+    },
+    {
+      "id": "04-capeshell/6C",
+      "vehicleId": "04-capeshell",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "镜片为宽低矩形，壳底顺灰蓝圆台",
+      "previousReference": "catalog/04-capeshell/secondary/6C.png",
+      "proposedSprite": "04-capeshell/secondary/6C.png"
+    },
+    {
+      "id": "04-capeshell/6D",
+      "vehicleId": "04-capeshell",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "窄斜颈短，后斜镜顶露于蓝盾之后",
+      "previousReference": "catalog/04-capeshell/secondary/6D.png",
+      "proposedSprite": "04-capeshell/secondary/6D.png"
+    },
+    {
+      "id": "04-capeshell/6E",
+      "vehicleId": "04-capeshell",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双套与短凹带全在炮盾之后，轮廓低",
+      "previousReference": "catalog/04-capeshell/secondary/6E.png",
+      "proposedSprite": "04-capeshell/secondary/6E.png"
+    },
+    {
+      "id": "04-capeshell/6F",
+      "vehicleId": "04-capeshell",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "楔尖指左，后条光槽停在圆台上方",
+      "previousReference": "catalog/04-capeshell/secondary/6F.png",
+      "proposedSprite": "04-capeshell/secondary/6F.png"
+    },
+    {
+      "id": "04-capeshell/70",
+      "vehicleId": "04-capeshell",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "厚三口集中在低座前边，蓝塔仍为独立块",
+      "previousReference": "catalog/04-capeshell/secondary/70.png",
+      "proposedSprite": "04-capeshell/secondary/70.png"
+    },
+    {
+      "id": "04-capeshell/71",
+      "vehicleId": "04-capeshell",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两凹口略错开贴蓝灰底板，大孔独立",
+      "previousReference": "catalog/04-capeshell/secondary/71.png",
+      "proposedSprite": "04-capeshell/secondary/71.png"
+    },
+    {
+      "id": "04-capeshell/72",
+      "vehicleId": "04-capeshell",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "热罩前段略下折，后边紧接灰蓝短座",
+      "previousReference": "catalog/04-capeshell/secondary/72.png",
+      "proposedSprite": "04-capeshell/secondary/72.png"
+    },
+    {
+      "id": "04-capeshell/73",
+      "vehicleId": "04-capeshell",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "左指三尖上沿呈短梯，底座留斜线",
+      "previousReference": "catalog/04-capeshell/secondary/73.png",
+      "proposedSprite": "04-capeshell/secondary/73.png"
+    },
+    {
+      "id": "04-capeshell/74",
+      "vehicleId": "04-capeshell",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "把扇瓣作浅折蓝甲，双口短且并列",
+      "previousReference": "catalog/04-capeshell/secondary/74.png",
+      "proposedSprite": "04-capeshell/secondary/74.png"
+    },
+    {
+      "id": "04-capeshell/55",
+      "vehicleId": "04-capeshell",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "平蓝壳抬头露一扇门，折脚藏后舱角边",
+      "previousReference": "catalog/04-capeshell/special/55.png",
+      "proposedSprite": "04-capeshell/special/55.png"
+    },
+    {
+      "id": "04-capeshell/56",
+      "vehicleId": "04-capeshell",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "护檐做两级薄斜角，脚下贴后带轮廓",
+      "previousReference": "catalog/04-capeshell/special/56.png",
+      "proposedSprite": "04-capeshell/special/56.png"
+    },
+    {
+      "id": "04-capeshell/57",
+      "vehicleId": "04-capeshell",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓壳侧扁，斜托沿后平台蓝折线",
+      "previousReference": "catalog/04-capeshell/special/57.png",
+      "proposedSprite": "04-capeshell/special/57.png"
+    },
+    {
+      "id": "04-capeshell/58",
+      "vehicleId": "04-capeshell",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双舱轴线顺低甲起斜，尾跟短硬",
+      "previousReference": "catalog/04-capeshell/special/58.png",
+      "proposedSprite": "04-capeshell/special/58.png"
+    },
+    {
+      "id": "04-capeshell/59",
+      "vehicleId": "04-capeshell",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "五窗成低斜阶，蓝盖尾端反折",
+      "previousReference": "catalog/04-capeshell/special/59.png",
+      "proposedSprite": "04-capeshell/special/59.png"
+    },
+    {
+      "id": "04-capeshell/5A",
+      "vehicleId": "04-capeshell",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "箍向前斜过鼓腹，低蓝尾座露出",
+      "previousReference": "catalog/04-capeshell/special/5A.png",
+      "proposedSprite": "04-capeshell/special/5A.png"
+    },
+    {
+      "id": "04-capeshell/5B",
+      "vehicleId": "04-capeshell",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "前双折面错高贴蓝调，尾脚成窄角",
+      "previousReference": "catalog/04-capeshell/special/5B.png",
+      "proposedSprite": "04-capeshell/special/5B.png"
+    },
+    {
+      "id": "04-capeshell/5C",
+      "vehicleId": "04-capeshell",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "弧臂改两片低梯角，留开口与光珠",
+      "previousReference": "catalog/04-capeshell/special/5C.png",
+      "proposedSprite": "04-capeshell/special/5C.png"
+    },
+    {
+      "id": "04-capeshell/5D",
+      "vehicleId": "04-capeshell",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓盖翻成蓝灰扁边，提环在盖后",
+      "previousReference": "catalog/04-capeshell/special/5D.png",
+      "proposedSprite": "04-capeshell/special/5D.png"
+    },
+    {
+      "id": "04-capeshell/5E",
+      "vehicleId": "04-capeshell",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三圆头向后退成扁扇，底边顺灰蓝尾折",
+      "previousReference": "catalog/04-capeshell/special/5E.png",
+      "proposedSprite": "04-capeshell/special/5E.png"
+    },
+    {
+      "id": "04-capeshell/5F",
+      "vehicleId": "04-capeshell",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "上翼挑蓝、下翼收斜，保持中间的开槽",
+      "previousReference": "catalog/04-capeshell/special/5F.png",
+      "proposedSprite": "04-capeshell/special/5F.png"
+    },
+    {
+      "id": "04-capeshell/60",
+      "vehicleId": "04-capeshell",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "异形横肩做蓝灰扁带，长棱低伏",
+      "previousReference": "catalog/04-capeshell/special/60.png",
+      "proposedSprite": "04-capeshell/special/60.png"
+    },
+    {
+      "id": "04-capeshell/61",
+      "vehicleId": "04-capeshell",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扁扇面用一片蓝顶外壳，暖口朝左",
+      "previousReference": "catalog/04-capeshell/special/61.png",
+      "proposedSprite": "04-capeshell/special/61.png"
+    },
+    {
+      "id": "04-capeshell/62",
+      "vehicleId": "04-capeshell",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "低尾座和圆盘之间夹窄斜臂，圆缘保持",
+      "previousReference": "catalog/04-capeshell/special/62.png",
+      "proposedSprite": "04-capeshell/special/62.png"
+    },
+    {
+      "id": "04-capeshell/63",
+      "vehicleId": "04-capeshell",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "灰蓝上叶与下斜削片分层，尾翼切一角",
+      "previousReference": "catalog/04-capeshell/special/63.png",
+      "proposedSprite": "04-capeshell/special/63.png"
+    },
+    {
+      "id": "04-capeshell/64",
+      "vehicleId": "04-capeshell",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三段高度间隔小，带一片共用灰蓝斜脊",
+      "previousReference": "catalog/04-capeshell/special/64.png",
+      "proposedSprite": "04-capeshell/special/64.png"
+    },
+    {
+      "id": "05-arcstep/41",
+      "vehicleId": "05-arcstep",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "八角小尾环对准塔左折线",
+      "previousReference": "catalog/05-arcstep/main/41.png",
+      "proposedSprite": "05-arcstep/main/41.png"
+    },
+    {
+      "id": "05-arcstep/42",
+      "vehicleId": "05-arcstep",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "短肩与八角塔前折面构成台阶",
+      "previousReference": "catalog/05-arcstep/main/42.png",
+      "proposedSprite": "05-arcstep/main/42.png"
+    },
+    {
+      "id": "05-arcstep/43",
+      "vehicleId": "05-arcstep",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "八角尾颊横跨塔折缝，腹部短根",
+      "previousReference": "catalog/05-arcstep/main/43.png",
+      "proposedSprite": "05-arcstep/main/43.png"
+    },
+    {
+      "id": "05-arcstep/44",
+      "vehicleId": "05-arcstep",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "末段护眉分成两个斜耳，彼此透空",
+      "previousReference": "catalog/05-arcstep/main/44.png",
+      "proposedSprite": "05-arcstep/main/44.png"
+    },
+    {
+      "id": "05-arcstep/45",
+      "vehicleId": "05-arcstep",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "腰部斜盖在八角塔前复用一处折角",
+      "previousReference": "catalog/05-arcstep/main/45.png",
+      "proposedSprite": "05-arcstep/main/45.png"
+    },
+    {
+      "id": "05-arcstep/46",
+      "vehicleId": "05-arcstep",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "长前颈和八角短鞍分明，左侧加短横线",
+      "previousReference": "catalog/05-arcstep/main/46.png",
+      "proposedSprite": "05-arcstep/main/46.png"
+    },
+    {
+      "id": "05-arcstep/47",
+      "vehicleId": "05-arcstep",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "耳后用小方槽，主根八角壳低矮",
+      "previousReference": "catalog/05-arcstep/main/47.png",
+      "proposedSprite": "05-arcstep/main/47.png"
+    },
+    {
+      "id": "05-arcstep/48",
+      "vehicleId": "05-arcstep",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "多边包覆折线与塔尖分开",
+      "previousReference": "catalog/05-arcstep/main/48.png",
+      "proposedSprite": "05-arcstep/main/48.png"
+    },
+    {
+      "id": "05-arcstep/49",
+      "vehicleId": "05-arcstep",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前后扁耳形成错高短翼，根部露塔角",
+      "previousReference": "catalog/05-arcstep/main/49.png",
+      "proposedSprite": "05-arcstep/main/49.png"
+    },
+    {
+      "id": "05-arcstep/4A",
+      "vehicleId": "05-arcstep",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "上肩对齐塔上折点，下护片远离塔缝",
+      "previousReference": "catalog/05-arcstep/main/4A.png",
+      "proposedSprite": "05-arcstep/main/4A.png"
+    },
+    {
+      "id": "05-arcstep/4B",
+      "vehicleId": "05-arcstep",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双窗口内角切斜，塔顶不被高壳覆盖",
+      "previousReference": "catalog/05-arcstep/main/4B.png",
+      "proposedSprite": "05-arcstep/main/4B.png"
+    },
+    {
+      "id": "05-arcstep/4C",
+      "vehicleId": "05-arcstep",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "连续高背转折处露出塔角线",
+      "previousReference": "catalog/05-arcstep/main/4C.png",
+      "proposedSprite": "05-arcstep/main/4C.png"
+    },
+    {
+      "id": "05-arcstep/4D",
+      "vehicleId": "05-arcstep",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "梭壳弧背止于八角炮塔之前，保留折线差异",
+      "previousReference": "catalog/05-arcstep/main/4D.png",
+      "proposedSprite": "05-arcstep/main/4D.png"
+    },
+    {
+      "id": "05-arcstep/4E",
+      "vehicleId": "05-arcstep",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "尾护套切出上折，前双耳宽且薄",
+      "previousReference": "catalog/05-arcstep/main/4E.png",
+      "proposedSprite": "05-arcstep/main/4E.png"
+    },
+    {
+      "id": "05-arcstep/51",
+      "vehicleId": "05-arcstep",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "上斜盖合到八角尾接，腹线收成一凹",
+      "previousReference": "catalog/05-arcstep/main/51.png",
+      "proposedSprite": "05-arcstep/main/51.png"
+    },
+    {
+      "id": "05-arcstep/4F",
+      "vehicleId": "05-arcstep",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "腹甲有偏心下缘，后细颈咬合八角根",
+      "previousReference": "catalog/05-arcstep/main/4F.png",
+      "proposedSprite": "05-arcstep/main/4F.png"
+    },
+    {
+      "id": "05-arcstep/52",
+      "vehicleId": "05-arcstep",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大窗内两角切斜，三阶过渡连到塔前",
+      "previousReference": "catalog/05-arcstep/main/52.png",
+      "proposedSprite": "05-arcstep/main/52.png"
+    },
+    {
+      "id": "05-arcstep/50",
+      "vehicleId": "05-arcstep",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "肩线转折咬住塔角，尾套低平",
+      "previousReference": "catalog/05-arcstep/main/50.png",
+      "proposedSprite": "05-arcstep/main/50.png"
+    },
+    {
+      "id": "05-arcstep/53",
+      "vehicleId": "05-arcstep",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "用三道切角强调逐阶，塔根独立",
+      "previousReference": "catalog/05-arcstep/main/53.png",
+      "proposedSprite": "05-arcstep/main/53.png"
+    },
+    {
+      "id": "05-arcstep/54",
+      "vehicleId": "05-arcstep",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "偏肩上面沿八角塔的第一道折面走，露鼻线",
+      "previousReference": "catalog/05-arcstep/main/54.png",
+      "proposedSprite": "05-arcstep/main/54.png"
+    },
+    {
+      "id": "05-arcstep/65",
+      "vehicleId": "05-arcstep",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "扁楔底让细口顶出一阶",
+      "previousReference": "catalog/05-arcstep/secondary/65.png",
+      "proposedSprite": "05-arcstep/secondary/65.png"
+    },
+    {
+      "id": "05-arcstep/66",
+      "vehicleId": "05-arcstep",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "后套边缘与楔脚直角接合",
+      "previousReference": "catalog/05-arcstep/secondary/66.png",
+      "proposedSprite": "05-arcstep/secondary/66.png"
+    },
+    {
+      "id": "05-arcstep/67",
+      "vehicleId": "05-arcstep",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "偏侧短鼓咬楔脚，三口不压塔面",
+      "previousReference": "catalog/05-arcstep/secondary/67.png",
+      "proposedSprite": "05-arcstep/secondary/67.png"
+    },
+    {
+      "id": "05-arcstep/68",
+      "vehicleId": "05-arcstep",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "中套短面与楔脚连续，方肩突出",
+      "previousReference": "catalog/05-arcstep/secondary/68.png",
+      "proposedSprite": "05-arcstep/secondary/68.png"
+    },
+    {
+      "id": "05-arcstep/69",
+      "vehicleId": "05-arcstep",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双管共用小宽套但留两口，楔脚微挑",
+      "previousReference": "catalog/05-arcstep/secondary/69.png",
+      "proposedSprite": "05-arcstep/secondary/69.png"
+    },
+    {
+      "id": "05-arcstep/6A",
+      "vehicleId": "05-arcstep",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两口略错前后，宽肩顺塔尖落下",
+      "previousReference": "catalog/05-arcstep/secondary/6A.png",
+      "proposedSprite": "05-arcstep/secondary/6A.png"
+    },
+    {
+      "id": "05-arcstep/6B",
+      "vehicleId": "05-arcstep",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "楔身中缘接副座，炮口处肩低",
+      "previousReference": "catalog/05-arcstep/secondary/6B.png",
+      "proposedSprite": "05-arcstep/secondary/6B.png"
+    },
+    {
+      "id": "05-arcstep/6C",
+      "vehicleId": "05-arcstep",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "青白横窗在折面上缘，下面暗颌与脚分开",
+      "previousReference": "catalog/05-arcstep/secondary/6C.png",
+      "proposedSprite": "05-arcstep/secondary/6C.png"
+    },
+    {
+      "id": "05-arcstep/6D",
+      "vehicleId": "05-arcstep",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "主镜微倾，小镜与塔折边错开半级",
+      "previousReference": "catalog/05-arcstep/secondary/6D.png",
+      "proposedSprite": "05-arcstep/secondary/6D.png"
+    },
+    {
+      "id": "05-arcstep/6E",
+      "vehicleId": "05-arcstep",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "第二套变成斜边角体，露楔脚前端",
+      "previousReference": "catalog/05-arcstep/secondary/6E.png",
+      "proposedSprite": "05-arcstep/secondary/6E.png"
+    },
+    {
+      "id": "05-arcstep/6F",
+      "vehicleId": "05-arcstep",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "暗下颌切折成小斜阶，和楔脚反向",
+      "previousReference": "catalog/05-arcstep/secondary/6F.png",
+      "proposedSprite": "05-arcstep/secondary/6F.png"
+    },
+    {
+      "id": "05-arcstep/70",
+      "vehicleId": "05-arcstep",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "短厚三口与斜槽背板合成两层阶梯",
+      "previousReference": "catalog/05-arcstep/secondary/70.png",
+      "proposedSprite": "05-arcstep/secondary/70.png"
+    },
+    {
+      "id": "05-arcstep/71",
+      "vehicleId": "05-arcstep",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "加深单暗孔，箱两凹口分置楔脚上缘",
+      "previousReference": "catalog/05-arcstep/secondary/71.png",
+      "proposedSprite": "05-arcstep/secondary/71.png"
+    },
+    {
+      "id": "05-arcstep/72",
+      "vehicleId": "05-arcstep",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "宽罩折成两级薄檐，保留三点读取",
+      "previousReference": "catalog/05-arcstep/secondary/72.png",
+      "proposedSprite": "05-arcstep/secondary/72.png"
+    },
+    {
+      "id": "05-arcstep/73",
+      "vehicleId": "05-arcstep",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "把侧尖错半级，中央继续最长",
+      "previousReference": "catalog/05-arcstep/secondary/73.png",
+      "proposedSprite": "05-arcstep/secondary/73.png"
+    },
+    {
+      "id": "05-arcstep/74",
+      "vehicleId": "05-arcstep",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三瓣顶盖较扁，保留双口错位的暗缝",
+      "previousReference": "catalog/05-arcstep/secondary/74.png",
+      "proposedSprite": "05-arcstep/secondary/74.png"
+    },
+    {
+      "id": "05-arcstep/55",
+      "vehicleId": "05-arcstep",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "斜舱两脚入双耳，底部窄空缝贯通",
+      "previousReference": "catalog/05-arcstep/special/55.png",
+      "proposedSprite": "05-arcstep/special/55.png"
+    },
+    {
+      "id": "05-arcstep/56",
+      "vehicleId": "05-arcstep",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双檐前后错开，双耳托在冷色后舱",
+      "previousReference": "catalog/05-arcstep/special/56.png",
+      "proposedSprite": "05-arcstep/special/56.png"
+    },
+    {
+      "id": "05-arcstep/57",
+      "vehicleId": "05-arcstep",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓底斜托末段分成两耳",
+      "previousReference": "catalog/05-arcstep/special/57.png",
+      "proposedSprite": "05-arcstep/special/57.png"
+    },
+    {
+      "id": "05-arcstep/58",
+      "vehicleId": "05-arcstep",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "大小舱接缝比两耳距短，底下通透",
+      "previousReference": "catalog/05-arcstep/special/58.png",
+      "proposedSprite": "05-arcstep/special/58.png"
+    },
+    {
+      "id": "05-arcstep/59",
+      "vehicleId": "05-arcstep",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "从前两窗至后三窗分成两暗簇，均可数",
+      "previousReference": "catalog/05-arcstep/special/59.png",
+      "proposedSprite": "05-arcstep/special/59.png"
+    },
+    {
+      "id": "05-arcstep/5A",
+      "vehicleId": "05-arcstep",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "箍下切一道暗口，双耳连接但能分读",
+      "previousReference": "catalog/05-arcstep/special/5A.png",
+      "proposedSprite": "05-arcstep/special/5A.png"
+    },
+    {
+      "id": "05-arcstep/5B",
+      "vehicleId": "05-arcstep",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "楔脊短高，后小脚分入两耳",
+      "previousReference": "catalog/05-arcstep/special/5B.png",
+      "proposedSprite": "05-arcstep/special/5B.png"
+    },
+    {
+      "id": "05-arcstep/5C",
+      "vehicleId": "05-arcstep",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "弧根契合双耳中缝，光珠略离外沿",
+      "previousReference": "catalog/05-arcstep/special/5C.png",
+      "proposedSprite": "05-arcstep/special/5C.png"
+    },
+    {
+      "id": "05-arcstep/5D",
+      "vehicleId": "05-arcstep",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双耳脚暗分开，盖环更短而清楚",
+      "previousReference": "catalog/05-arcstep/special/5D.png",
+      "proposedSprite": "05-arcstep/special/5D.png"
+    },
+    {
+      "id": "05-arcstep/5E",
+      "vehicleId": "05-arcstep",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "前圆舱上挑，后两舱暗分区，双耳可见",
+      "previousReference": "catalog/05-arcstep/special/5E.png",
+      "proposedSprite": "05-arcstep/special/5E.png"
+    },
+    {
+      "id": "05-arcstep/5F",
+      "vehicleId": "05-arcstep",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双翼切成两折，低脚卡进尾双耳",
+      "previousReference": "catalog/05-arcstep/special/5F.png",
+      "proposedSprite": "05-arcstep/special/5F.png"
+    },
+    {
+      "id": "05-arcstep/60",
+      "vehicleId": "05-arcstep",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "斜脊末端向双耳根收，独立短肩仍突出",
+      "previousReference": "catalog/05-arcstep/special/60.png",
+      "proposedSprite": "05-arcstep/special/60.png"
+    },
+    {
+      "id": "05-arcstep/61",
+      "vehicleId": "05-arcstep",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇面下缘一长一短，颈低贴双耳",
+      "previousReference": "catalog/05-arcstep/special/61.png",
+      "proposedSprite": "05-arcstep/special/61.png"
+    },
+    {
+      "id": "05-arcstep/62",
+      "vehicleId": "05-arcstep",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "偏心脚分两耳，圆盘卷纹只留一条内折",
+      "previousReference": "catalog/05-arcstep/special/62.png",
+      "proposedSprite": "05-arcstep/special/62.png"
+    },
+    {
+      "id": "05-arcstep/63",
+      "vehicleId": "05-arcstep",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "两个导流叶沿尾耳方向错开，短翼靠后",
+      "previousReference": "catalog/05-arcstep/special/63.png",
+      "proposedSprite": "05-arcstep/special/63.png"
+    },
+    {
+      "id": "05-arcstep/64",
+      "vehicleId": "05-arcstep",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三箱错半格搭双耳，底脚仍可分",
+      "previousReference": "catalog/05-arcstep/special/64.png",
+      "proposedSprite": "05-arcstep/special/64.png"
+    },
+    {
+      "id": "06-saltbank/41",
+      "vehicleId": "06-saltbank",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "低平护套沿水平长缝嵌入塔",
+      "previousReference": "catalog/06-saltbank/main/41.png",
+      "proposedSprite": "06-saltbank/main/41.png"
+    },
+    {
+      "id": "06-saltbank/42",
+      "vehicleId": "06-saltbank",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "台阶压低并延向尾端，口领独立",
+      "previousReference": "catalog/06-saltbank/main/42.png",
+      "proposedSprite": "06-saltbank/main/42.png"
+    },
+    {
+      "id": "06-saltbank/43",
+      "vehicleId": "06-saltbank",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "上下两级护甲以一道水平凹缝分隔",
+      "previousReference": "catalog/06-saltbank/main/43.png",
+      "proposedSprite": "06-saltbank/main/43.png"
+    },
+    {
+      "id": "06-saltbank/44",
+      "vehicleId": "06-saltbank",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "护眉平长，尾端短斜坡让出副座",
+      "previousReference": "catalog/06-saltbank/main/44.png",
+      "proposedSprite": "06-saltbank/main/44.png"
+    },
+    {
+      "id": "06-saltbank/45",
+      "vehicleId": "06-saltbank",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "用长三角面抬起后壳，底端贴塔肩",
+      "previousReference": "catalog/06-saltbank/main/45.png",
+      "proposedSprite": "06-saltbank/main/45.png"
+    },
+    {
+      "id": "06-saltbank/46",
+      "vehicleId": "06-saltbank",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "把单台阶拉成低坡后接塔，留下扁端环",
+      "previousReference": "catalog/06-saltbank/main/46.png",
+      "proposedSprite": "06-saltbank/main/46.png"
+    },
+    {
+      "id": "06-saltbank/47",
+      "vehicleId": "06-saltbank",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "加低长尾套，横耳与塔肩拉开空间",
+      "previousReference": "catalog/06-saltbank/main/47.png",
+      "proposedSprite": "06-saltbank/main/47.png"
+    },
+    {
+      "id": "06-saltbank/48",
+      "vehicleId": "06-saltbank",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "鼓包后肩收进低塔，细腰留下两道高光",
+      "previousReference": "catalog/06-saltbank/main/48.png",
+      "proposedSprite": "06-saltbank/main/48.png"
+    },
+    {
+      "id": "06-saltbank/49",
+      "vehicleId": "06-saltbank",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "平耳与炮根保持同一线，向后保留短压板",
+      "previousReference": "catalog/06-saltbank/main/49.png",
+      "proposedSprite": "06-saltbank/main/49.png"
+    },
+    {
+      "id": "06-saltbank/4A",
+      "vehicleId": "06-saltbank",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两个护片错位延长，低尾台顺塔线",
+      "previousReference": "catalog/06-saltbank/main/4A.png",
+      "proposedSprite": "06-saltbank/main/4A.png"
+    },
+    {
+      "id": "06-saltbank/4B",
+      "vehicleId": "06-saltbank",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "扁长双孔，尾咬薄肩缝",
+      "previousReference": "catalog/06-saltbank/main/4B.png",
+      "proposedSprite": "06-saltbank/main/4B.png"
+    },
+    {
+      "id": "06-saltbank/4C",
+      "vehicleId": "06-saltbank",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钟口细颈后是一道低长斜背",
+      "previousReference": "catalog/06-saltbank/main/4C.png",
+      "proposedSprite": "06-saltbank/main/4C.png"
+    },
+    {
+      "id": "06-saltbank/4D",
+      "vehicleId": "06-saltbank",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "梭形顶面顺长低车肩，亮线延长",
+      "previousReference": "catalog/06-saltbank/main/4D.png",
+      "proposedSprite": "06-saltbank/main/4D.png"
+    },
+    {
+      "id": "06-saltbank/4E",
+      "vehicleId": "06-saltbank",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "长直管末段落进低肩方环，上挑壳只占短段",
+      "previousReference": "catalog/06-saltbank/main/4E.png",
+      "proposedSprite": "06-saltbank/main/4E.png"
+    },
+    {
+      "id": "06-saltbank/51",
+      "vehicleId": "06-saltbank",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "薄长斜盖顺后偏矮塔，下缘缓慢收腰",
+      "previousReference": "catalog/06-saltbank/main/51.png",
+      "proposedSprite": "06-saltbank/main/51.png"
+    },
+    {
+      "id": "06-saltbank/4F",
+      "vehicleId": "06-saltbank",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前后细颈压低，梯底留灰绿斜坡",
+      "previousReference": "catalog/06-saltbank/main/4F.png",
+      "proposedSprite": "06-saltbank/main/4F.png"
+    },
+    {
+      "id": "06-saltbank/52",
+      "vehicleId": "06-saltbank",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "最靠后的台阶与尾横栏不在同一水平",
+      "previousReference": "catalog/06-saltbank/main/52.png",
+      "proposedSprite": "06-saltbank/main/52.png"
+    },
+    {
+      "id": "06-saltbank/50",
+      "vehicleId": "06-saltbank",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "低套顺长塔肩排布，反坡向车头照出",
+      "previousReference": "catalog/06-saltbank/main/50.png",
+      "proposedSprite": "06-saltbank/main/50.png"
+    },
+    {
+      "id": "06-saltbank/53",
+      "vehicleId": "06-saltbank",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "三步阶梯排成长低顶面，两暗缝分开",
+      "previousReference": "catalog/06-saltbank/main/53.png",
+      "proposedSprite": "06-saltbank/main/53.png"
+    },
+    {
+      "id": "06-saltbank/54",
+      "vehicleId": "06-saltbank",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "压成长低重壳，前暗口宽，尾栏可见",
+      "previousReference": "catalog/06-saltbank/main/54.png",
+      "proposedSprite": "06-saltbank/main/54.png"
+    },
+    {
+      "id": "06-saltbank/65",
+      "vehicleId": "06-saltbank",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "极低薄桥托，单管下沿留暗线",
+      "previousReference": "catalog/06-saltbank/secondary/65.png",
+      "proposedSprite": "06-saltbank/secondary/65.png"
+    },
+    {
+      "id": "06-saltbank/66",
+      "vehicleId": "06-saltbank",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "圆环较短，后盒微微挑起",
+      "previousReference": "catalog/06-saltbank/secondary/66.png",
+      "proposedSprite": "06-saltbank/secondary/66.png"
+    },
+    {
+      "id": "06-saltbank/67",
+      "vehicleId": "06-saltbank",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "薄桥架起整簇管口，底下是长暗缝",
+      "previousReference": "catalog/06-saltbank/secondary/67.png",
+      "proposedSprite": "06-saltbank/secondary/67.png"
+    },
+    {
+      "id": "06-saltbank/68",
+      "vehicleId": "06-saltbank",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "一节薄套离开后盒，桥脚亮边保留",
+      "previousReference": "catalog/06-saltbank/secondary/68.png",
+      "proposedSprite": "06-saltbank/secondary/68.png"
+    },
+    {
+      "id": "06-saltbank/69",
+      "vehicleId": "06-saltbank",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双口横宽一阶，薄桥脚与下缘分开",
+      "previousReference": "catalog/06-saltbank/secondary/69.png",
+      "proposedSprite": "06-saltbank/secondary/69.png"
+    },
+    {
+      "id": "06-saltbank/6A",
+      "vehicleId": "06-saltbank",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "宽套短而平，三暗槽均在边缘",
+      "previousReference": "catalog/06-saltbank/secondary/6A.png",
+      "proposedSprite": "06-saltbank/secondary/6A.png"
+    },
+    {
+      "id": "06-saltbank/6B",
+      "vehicleId": "06-saltbank",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "厚口到高背的坡度分段，底托矮",
+      "previousReference": "catalog/06-saltbank/secondary/6B.png",
+      "proposedSprite": "06-saltbank/secondary/6B.png"
+    },
+    {
+      "id": "06-saltbank/6C",
+      "vehicleId": "06-saltbank",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "长低镜压在扁桥上，尾槽不盖尾栏",
+      "previousReference": "catalog/06-saltbank/secondary/6C.png",
+      "proposedSprite": "06-saltbank/secondary/6C.png"
+    },
+    {
+      "id": "06-saltbank/6D",
+      "vehicleId": "06-saltbank",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "侧镜低一格，桥架把两镜托离低塔平面",
+      "previousReference": "catalog/06-saltbank/secondary/6D.png",
+      "proposedSprite": "06-saltbank/secondary/6D.png"
+    },
+    {
+      "id": "06-saltbank/6E",
+      "vehicleId": "06-saltbank",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前后套高度差浅、侧凹槽贯出两节",
+      "previousReference": "catalog/06-saltbank/secondary/6E.png",
+      "proposedSprite": "06-saltbank/secondary/6E.png"
+    },
+    {
+      "id": "06-saltbank/6F",
+      "vehicleId": "06-saltbank",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "低长壳尾侧留长冷线，前端只一尖",
+      "previousReference": "catalog/06-saltbank/secondary/6F.png",
+      "proposedSprite": "06-saltbank/secondary/6F.png"
+    },
+    {
+      "id": "06-saltbank/70",
+      "vehicleId": "06-saltbank",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三口平排下斜，侧后板保持低长",
+      "previousReference": "catalog/06-saltbank/secondary/70.png",
+      "proposedSprite": "06-saltbank/secondary/70.png"
+    },
+    {
+      "id": "06-saltbank/71",
+      "vehicleId": "06-saltbank",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "高匣后部有短内收，桥脚不遮尾栏",
+      "previousReference": "catalog/06-saltbank/secondary/71.png",
+      "proposedSprite": "06-saltbank/secondary/71.png"
+    },
+    {
+      "id": "06-saltbank/72",
+      "vehicleId": "06-saltbank",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "热罩压低贴桥脚，暖口不要接触浅塔面",
+      "previousReference": "catalog/06-saltbank/secondary/72.png",
+      "proposedSprite": "06-saltbank/secondary/72.png"
+    },
+    {
+      "id": "06-saltbank/73",
+      "vehicleId": "06-saltbank",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三尖齐低向左，中央前探一格",
+      "previousReference": "catalog/06-saltbank/secondary/73.png",
+      "proposedSprite": "06-saltbank/secondary/73.png"
+    },
+    {
+      "id": "06-saltbank/74",
+      "vehicleId": "06-saltbank",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "扇瓣顺低桥脚收平，双口显出圆台边",
+      "previousReference": "catalog/06-saltbank/secondary/74.png",
+      "proposedSprite": "06-saltbank/secondary/74.png"
+    },
+    {
+      "id": "06-saltbank/55",
+      "vehicleId": "06-saltbank",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "斜舱底脚搭横栏边，后盖留下灰绿缝",
+      "previousReference": "catalog/06-saltbank/special/55.png",
+      "proposedSprite": "06-saltbank/special/55.png"
+    },
+    {
+      "id": "06-saltbank/56",
+      "vehicleId": "06-saltbank",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "横栏外留短斜托，两道檐保持分明",
+      "previousReference": "catalog/06-saltbank/special/56.png",
+      "proposedSprite": "06-saltbank/special/56.png"
+    },
+    {
+      "id": "06-saltbank/57",
+      "vehicleId": "06-saltbank",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "浅鼓圆环与尾栏亮线颜色断开",
+      "previousReference": "catalog/06-saltbank/special/57.png",
+      "proposedSprite": "06-saltbank/special/57.png"
+    },
+    {
+      "id": "06-saltbank/58",
+      "vehicleId": "06-saltbank",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "摆成前后半斜，长横栏不完全截断",
+      "previousReference": "catalog/06-saltbank/special/58.png",
+      "proposedSprite": "06-saltbank/special/58.png"
+    },
+    {
+      "id": "06-saltbank/59",
+      "vehicleId": "06-saltbank",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "五窗留小间隔，在长低后台上布排",
+      "previousReference": "catalog/06-saltbank/special/59.png",
+      "proposedSprite": "06-saltbank/special/59.png"
+    },
+    {
+      "id": "06-saltbank/5A",
+      "vehicleId": "06-saltbank",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓下用低横脚，长横栏露两处断点",
+      "previousReference": "catalog/06-saltbank/special/5A.png",
+      "proposedSprite": "06-saltbank/special/5A.png"
+    },
+    {
+      "id": "06-saltbank/5B",
+      "vehicleId": "06-saltbank",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "长低楔线连到浅石灰尾栏，收边明显",
+      "previousReference": "catalog/06-saltbank/special/5B.png",
+      "proposedSprite": "06-saltbank/special/5B.png"
+    },
+    {
+      "id": "06-saltbank/5C",
+      "vehicleId": "06-saltbank",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "开口低而宽，尾栏与下弧之间留细暗",
+      "previousReference": "catalog/06-saltbank/special/5C.png",
+      "proposedSprite": "06-saltbank/special/5C.png"
+    },
+    {
+      "id": "06-saltbank/5D",
+      "vehicleId": "06-saltbank",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "翻边宽、鼓体矮，紧贴横栏下半区",
+      "previousReference": "catalog/06-saltbank/special/5D.png",
+      "proposedSprite": "06-saltbank/special/5D.png"
+    },
+    {
+      "id": "06-saltbank/5E",
+      "vehicleId": "06-saltbank",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇形由低到高三个档，底脚顺横栏",
+      "previousReference": "catalog/06-saltbank/special/5E.png",
+      "proposedSprite": "06-saltbank/special/5E.png"
+    },
+    {
+      "id": "06-saltbank/5F",
+      "vehicleId": "06-saltbank",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "亮尖低角度沿尾栏上沿，双翼较长但矮",
+      "previousReference": "catalog/06-saltbank/special/5F.png",
+      "proposedSprite": "06-saltbank/special/5F.png"
+    },
+    {
+      "id": "06-saltbank/60",
+      "vehicleId": "06-saltbank",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "长脊与尾栏形成两线，低背下留透白",
+      "previousReference": "catalog/06-saltbank/special/60.png",
+      "proposedSprite": "06-saltbank/special/60.png"
+    },
+    {
+      "id": "06-saltbank/61",
+      "vehicleId": "06-saltbank",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇面放宽压低，窄颈在横栏内",
+      "previousReference": "catalog/06-saltbank/special/61.png",
+      "proposedSprite": "06-saltbank/special/61.png"
+    },
+    {
+      "id": "06-saltbank/62",
+      "vehicleId": "06-saltbank",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "低后脚和厚浅盘底分开一小段",
+      "previousReference": "catalog/06-saltbank/special/62.png",
+      "proposedSprite": "06-saltbank/special/62.png"
+    },
+    {
+      "id": "06-saltbank/63",
+      "vehicleId": "06-saltbank",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "上下叶压低成阶，短尾翼不越尾栏",
+      "previousReference": "catalog/06-saltbank/special/63.png",
+      "proposedSprite": "06-saltbank/special/63.png"
+    },
+    {
+      "id": "06-saltbank/64",
+      "vehicleId": "06-saltbank",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "矮阶梯墙沿尾栏排开，暗窗区分三段",
+      "previousReference": "catalog/06-saltbank/special/64.png",
+      "proposedSprite": "06-saltbank/special/64.png"
+    },
+    {
+      "id": "07-duskbronze/41",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前环暗铜、尾鞍露窄斜边",
+      "previousReference": "catalog/07-duskbronze/main/41.png",
+      "proposedSprite": "07-duskbronze/main/41.png"
+    },
+    {
+      "id": "07-duskbronze/42",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "窄颈伸在两道暗铜斜边之间",
+      "previousReference": "catalog/07-duskbronze/main/42.png",
+      "proposedSprite": "07-duskbronze/main/42.png"
+    },
+    {
+      "id": "07-duskbronze/43",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "炮盒低伏，末段顺着后塔小折线下收",
+      "previousReference": "catalog/07-duskbronze/main/43.png",
+      "proposedSprite": "07-duskbronze/main/43.png"
+    },
+    {
+      "id": "07-duskbronze/44",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两道低支脚与塔面开浅缝",
+      "previousReference": "catalog/07-duskbronze/main/44.png",
+      "proposedSprite": "07-duskbronze/main/44.png"
+    },
+    {
+      "id": "07-duskbronze/45",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "暗铜片斜前下，后壳不高过副炮",
+      "previousReference": "catalog/07-duskbronze/main/45.png",
+      "proposedSprite": "07-duskbronze/main/45.png"
+    },
+    {
+      "id": "07-duskbronze/46",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "后套与车塔斜线对合，长颈高于偏甲",
+      "previousReference": "catalog/07-duskbronze/main/46.png",
+      "proposedSprite": "07-duskbronze/main/46.png"
+    },
+    {
+      "id": "07-duskbronze/47",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "左耳暗铜，尾夹贴后塔上翘短边",
+      "previousReference": "catalog/07-duskbronze/main/47.png",
+      "proposedSprite": "07-duskbronze/main/47.png"
+    },
+    {
+      "id": "07-duskbronze/48",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "暗铜鼓包底部偏前，尾套短且保留斜面",
+      "previousReference": "catalog/07-duskbronze/main/48.png",
+      "proposedSprite": "07-duskbronze/main/48.png"
+    },
+    {
+      "id": "07-duskbronze/49",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前耳暗铜后耳深灰，折角仅用于机匣",
+      "previousReference": "catalog/07-duskbronze/main/49.png",
+      "proposedSprite": "07-duskbronze/main/49.png"
+    },
+    {
+      "id": "07-duskbronze/4A",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "铜下片向前走，上肩只搭后塔",
+      "previousReference": "catalog/07-duskbronze/main/4A.png",
+      "proposedSprite": "07-duskbronze/main/4A.png"
+    },
+    {
+      "id": "07-duskbronze/4B",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双孔一窄一宽，罩尾沿后塔折面向下",
+      "previousReference": "catalog/07-duskbronze/main/4B.png",
+      "proposedSprite": "07-duskbronze/main/4B.png"
+    },
+    {
+      "id": "07-duskbronze/4C",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "暗铜高背短峰降向后塔窄鞍",
+      "previousReference": "catalog/07-duskbronze/main/4C.png",
+      "proposedSprite": "07-duskbronze/main/4C.png"
+    },
+    {
+      "id": "07-duskbronze/4D",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "暗铜梭壳高脊渐落入双折面",
+      "previousReference": "catalog/07-duskbronze/main/4D.png",
+      "proposedSprite": "07-duskbronze/main/4D.png"
+    },
+    {
+      "id": "07-duskbronze/4E",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "前口下耳伸出，暗铜尾鞍比钢炮低",
+      "previousReference": "catalog/07-duskbronze/main/4E.png",
+      "proposedSprite": "07-duskbronze/main/4E.png"
+    },
+    {
+      "id": "07-duskbronze/51",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "钢壳尾端与铜鞍分开一条暗缝",
+      "previousReference": "catalog/07-duskbronze/main/51.png",
+      "proposedSprite": "07-duskbronze/main/51.png"
+    },
+    {
+      "id": "07-duskbronze/4F",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "腹甲与铜侧板形成两个切角，影调分开",
+      "previousReference": "catalog/07-duskbronze/main/4F.png",
+      "proposedSprite": "07-duskbronze/main/4F.png"
+    },
+    {
+      "id": "07-duskbronze/52",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "单孔后沿凸一截，第三级止于铜鞍",
+      "previousReference": "catalog/07-duskbronze/main/52.png",
+      "proposedSprite": "07-duskbronze/main/52.png"
+    },
+    {
+      "id": "07-duskbronze/50",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "逆斜铜肩从中段抬起，低尾接双折塔",
+      "previousReference": "catalog/07-duskbronze/main/50.png",
+      "proposedSprite": "07-duskbronze/main/50.png"
+    },
+    {
+      "id": "07-duskbronze/53",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "三阶脊落向后塔，终段小盾较窄",
+      "previousReference": "catalog/07-duskbronze/main/53.png",
+      "proposedSprite": "07-duskbronze/main/53.png"
+    },
+    {
+      "id": "07-duskbronze/54",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大肩向车头斜起，根尾留铜鞍完整下缘",
+      "previousReference": "catalog/07-duskbronze/main/54.png",
+      "proposedSprite": "07-duskbronze/main/54.png"
+    },
+    {
+      "id": "07-duskbronze/65",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "后塔矮环脚明显，细管只探出短节",
+      "previousReference": "catalog/07-duskbronze/secondary/65.png",
+      "proposedSprite": "07-duskbronze/secondary/65.png"
+    },
+    {
+      "id": "07-duskbronze/66",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "窄环压铜边，一道斜底保留低背",
+      "previousReference": "catalog/07-duskbronze/secondary/66.png",
+      "proposedSprite": "07-duskbronze/secondary/66.png"
+    },
+    {
+      "id": "07-duskbronze/67",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "把第三短口压成下层，另两口维持间距",
+      "previousReference": "catalog/07-duskbronze/secondary/67.png",
+      "proposedSprite": "07-duskbronze/secondary/67.png"
+    },
+    {
+      "id": "07-duskbronze/68",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "方口显铜暗边，低匣不连尾舱",
+      "previousReference": "catalog/07-duskbronze/secondary/68.png",
+      "proposedSprite": "07-duskbronze/secondary/68.png"
+    },
+    {
+      "id": "07-duskbronze/69",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双窄口向前，后匣避开S-E前沿",
+      "previousReference": "catalog/07-duskbronze/secondary/69.png",
+      "proposedSprite": "07-duskbronze/secondary/69.png"
+    },
+    {
+      "id": "07-duskbronze/6A",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两口保持高低错位，斜背和尾舱交界留白",
+      "previousReference": "catalog/07-duskbronze/secondary/6A.png",
+      "proposedSprite": "07-duskbronze/secondary/6A.png"
+    },
+    {
+      "id": "07-duskbronze/6B",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "铜质窄下沿托楔，后箱仍矮",
+      "previousReference": "catalog/07-duskbronze/secondary/6B.png",
+      "proposedSprite": "07-duskbronze/secondary/6B.png"
+    },
+    {
+      "id": "07-duskbronze/6C",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "单束镜头亮，低背保留铜窄边",
+      "previousReference": "catalog/07-duskbronze/secondary/6C.png",
+      "proposedSprite": "07-duskbronze/secondary/6C.png"
+    },
+    {
+      "id": "07-duskbronze/6D",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前镜抬一格，后镜紧贴矮环脚",
+      "previousReference": "catalog/07-duskbronze/secondary/6D.png",
+      "proposedSprite": "07-duskbronze/secondary/6D.png"
+    },
+    {
+      "id": "07-duskbronze/6E",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "前口短硬，后套暗铜底边内收",
+      "previousReference": "catalog/07-duskbronze/secondary/6E.png",
+      "proposedSprite": "07-duskbronze/secondary/6E.png"
+    },
+    {
+      "id": "07-duskbronze/6F",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "亮尖外露，暗下颌斜过铜边保持细窄",
+      "previousReference": "catalog/07-duskbronze/secondary/6F.png",
+      "proposedSprite": "07-duskbronze/secondary/6F.png"
+    },
+    {
+      "id": "07-duskbronze/70",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "高背只抬一簇，三口与暗铜挂座边界清楚",
+      "previousReference": "catalog/07-duskbronze/secondary/70.png",
+      "proposedSprite": "07-duskbronze/secondary/70.png"
+    },
+    {
+      "id": "07-duskbronze/71",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "冷暗单口和铜盒盖分开，高背短而紧",
+      "previousReference": "catalog/07-duskbronze/secondary/71.png",
+      "proposedSprite": "07-duskbronze/secondary/71.png"
+    },
+    {
+      "id": "07-duskbronze/72",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "暗铜罩内缘深红，暖口靠外，后缘短",
+      "previousReference": "catalog/07-duskbronze/secondary/72.png",
+      "proposedSprite": "07-duskbronze/secondary/72.png"
+    },
+    {
+      "id": "07-duskbronze/73",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "短翼靠在低罩里，前尖比暗铜支座突出",
+      "previousReference": "catalog/07-duskbronze/secondary/73.png",
+      "proposedSprite": "07-duskbronze/secondary/73.png"
+    },
+    {
+      "id": "07-duskbronze/74",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "暗铜后盖托扇瓣，双短口横线留清",
+      "previousReference": "catalog/07-duskbronze/secondary/74.png",
+      "proposedSprite": "07-duskbronze/secondary/74.png"
+    },
+    {
+      "id": "07-duskbronze/55",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "前舱压低，后盖贴凹台斜起点",
+      "previousReference": "catalog/07-duskbronze/special/55.png",
+      "proposedSprite": "07-duskbronze/special/55.png"
+    },
+    {
+      "id": "07-duskbronze/56",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "低罩挨近尾台，暖色限于口内不漫到铜甲",
+      "previousReference": "catalog/07-duskbronze/special/56.png",
+      "proposedSprite": "07-duskbronze/special/56.png"
+    },
+    {
+      "id": "07-duskbronze/57",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "矮鼓紧贴凹台，后底有缺角",
+      "previousReference": "catalog/07-duskbronze/special/57.png",
+      "proposedSprite": "07-duskbronze/special/57.png"
+    },
+    {
+      "id": "07-duskbronze/58",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "压低前鼓，下方移出铜台暗边",
+      "previousReference": "catalog/07-duskbronze/special/58.png",
+      "proposedSprite": "07-duskbronze/special/58.png"
+    },
+    {
+      "id": "07-duskbronze/59",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "窗带短低连贯，尾盖角度接铜台",
+      "previousReference": "catalog/07-duskbronze/special/59.png",
+      "proposedSprite": "07-duskbronze/special/59.png"
+    },
+    {
+      "id": "07-duskbronze/5A",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "鼓箍压住暖色点之外所有铜边，保留暗作底",
+      "previousReference": "catalog/07-duskbronze/special/5A.png",
+      "proposedSprite": "07-duskbronze/special/5A.png"
+    },
+    {
+      "id": "07-duskbronze/5B",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "低长楔面向左上，角度避开塔顶盒",
+      "previousReference": "catalog/07-duskbronze/special/5B.png",
+      "proposedSprite": "07-duskbronze/special/5B.png"
+    },
+    {
+      "id": "07-duskbronze/5C",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "铜弧根短，下臂平、上臂抬起",
+      "previousReference": "catalog/07-duskbronze/special/5C.png",
+      "proposedSprite": "07-duskbronze/special/5C.png"
+    },
+    {
+      "id": "07-duskbronze/5D",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "提环和尾托个别凸一簇暗铜边",
+      "previousReference": "catalog/07-duskbronze/special/5D.png",
+      "proposedSprite": "07-duskbronze/special/5D.png"
+    },
+    {
+      "id": "07-duskbronze/5E",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三舱呈窄角，铜台亮边由下方分离",
+      "previousReference": "catalog/07-duskbronze/special/5E.png",
+      "proposedSprite": "07-duskbronze/special/5E.png"
+    },
+    {
+      "id": "07-duskbronze/5F",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "两翼低窄，铜边单独保留只在底座",
+      "previousReference": "catalog/07-duskbronze/special/5F.png",
+      "proposedSprite": "07-duskbronze/special/5F.png"
+    },
+    {
+      "id": "07-duskbronze/60",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "铜色只落在小横肩，尾根斜嵌凹台",
+      "previousReference": "catalog/07-duskbronze/special/60.png",
+      "proposedSprite": "07-duskbronze/special/60.png"
+    },
+    {
+      "id": "07-duskbronze/61",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇面较窄高，几条暖线避开尾部铜板",
+      "previousReference": "catalog/07-duskbronze/special/61.png",
+      "proposedSprite": "07-duskbronze/special/61.png"
+    },
+    {
+      "id": "07-duskbronze/62",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "盘的光边为半弧，脚上铜段比盘宽少",
+      "previousReference": "catalog/07-duskbronze/special/62.png",
+      "proposedSprite": "07-duskbronze/special/62.png"
+    },
+    {
+      "id": "07-duskbronze/63",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "上长下短叶尖相错，尾翼紧贴凹台",
+      "previousReference": "catalog/07-duskbronze/special/63.png",
+      "proposedSprite": "07-duskbronze/special/63.png"
+    },
+    {
+      "id": "07-duskbronze/64",
+      "vehicleId": "07-duskbronze",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "低前盒与后高盒形成错层，中盒独立可见",
+      "previousReference": "catalog/07-duskbronze/special/64.png",
+      "proposedSprite": "07-duskbronze/special/64.png"
+    },
+    {
+      "id": "08-stoneforge/41",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "41",
+      "itemId": "item.first_main_gun",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "厚炮盾里让细管独立悬出",
+      "previousReference": "catalog/08-stoneforge/main/41.png",
+      "proposedSprite": "08-stoneforge/main/41.png"
+    },
+    {
+      "id": "08-stoneforge/42",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "42",
+      "itemId": "item.r01.long_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "宽口短管穿过炮盾，避免形成大罩",
+      "previousReference": "catalog/08-stoneforge/main/42.png",
+      "proposedSprite": "08-stoneforge/main/42.png"
+    },
+    {
+      "id": "08-stoneforge/43",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "43",
+      "itemId": "item.pine.field_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "方口与下错位厚颊之间留一道竖缝",
+      "previousReference": "catalog/08-stoneforge/main/43.png",
+      "proposedSprite": "08-stoneforge/main/43.png"
+    },
+    {
+      "id": "08-stoneforge/44",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "44",
+      "itemId": "item.dune.heavy_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "厚后罩加双折薄眉，中暗缝连续",
+      "previousReference": "catalog/08-stoneforge/main/44.png",
+      "proposedSprite": "08-stoneforge/main/44.png"
+    },
+    {
+      "id": "08-stoneforge/45",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "45",
+      "itemId": "item.fc.45",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "加厚炮盾只围炮根，不放大楔口",
+      "previousReference": "catalog/08-stoneforge/main/45.png",
+      "proposedSprite": "08-stoneforge/main/45.png"
+    },
+    {
+      "id": "08-stoneforge/46",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "46",
+      "itemId": "item.dune.rail_cannon",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "扁口空心，炮后高台靠两宽颊收住",
+      "previousReference": "catalog/08-stoneforge/main/46.png",
+      "proposedSprite": "08-stoneforge/main/46.png"
+    },
+    {
+      "id": "08-stoneforge/47",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "47",
+      "itemId": "item.fc.47",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "单领比165T低，中段留大面积细管",
+      "previousReference": "catalog/08-stoneforge/main/47.png",
+      "proposedSprite": "08-stoneforge/main/47.png"
+    },
+    {
+      "id": "08-stoneforge/48",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "48",
+      "itemId": "item.fc.48",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "厚鼓包和宽炮盾两块轮廓由细腰分开",
+      "previousReference": "catalog/08-stoneforge/main/48.png",
+      "proposedSprite": "08-stoneforge/main/48.png"
+    },
+    {
+      "id": "08-stoneforge/49",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "49",
+      "itemId": "item.fc.49",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "口径和48相同，尾方壳撑在炮盾外",
+      "previousReference": "catalog/08-stoneforge/main/49.png",
+      "proposedSprite": "08-stoneforge/main/49.png"
+    },
+    {
+      "id": "08-stoneforge/4A",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "4A",
+      "itemId": "item.fc.4a",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "炮盾外留两片错位板，两片起点不齐",
+      "previousReference": "catalog/08-stoneforge/main/4A.png",
+      "proposedSprite": "08-stoneforge/main/4A.png"
+    },
+    {
+      "id": "08-stoneforge/4B",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "4B",
+      "itemId": "item.fc.4b",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "两侧眉间成两个孔，低尾盖显炮盾",
+      "previousReference": "catalog/08-stoneforge/main/4B.png",
+      "proposedSprite": "08-stoneforge/main/4B.png"
+    },
+    {
+      "id": "08-stoneforge/4C",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "4C",
+      "itemId": "item.fc.4c",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "斜高背嵌在宽炮盾中，钟口轮廓单独",
+      "previousReference": "catalog/08-stoneforge/main/4C.png",
+      "proposedSprite": "08-stoneforge/main/4C.png"
+    },
+    {
+      "id": "08-stoneforge/4D",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "4D",
+      "itemId": "item.fc.4d",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "双颊炮盾接梭壳圆边，两侧留明暗反差",
+      "previousReference": "catalog/08-stoneforge/main/4D.png",
+      "proposedSprite": "08-stoneforge/main/4D.png"
+    },
+    {
+      "id": "08-stoneforge/4E",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "4E",
+      "itemId": "item.fc.4e",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "高低耳留空缝，长管从宽方炮盾中抽出",
+      "previousReference": "catalog/08-stoneforge/main/4E.png",
+      "proposedSprite": "08-stoneforge/main/4E.png"
+    },
+    {
+      "id": "08-stoneforge/51",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "51",
+      "itemId": "item.fc.51",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "厚肩贴合炮塔折面，侧装甲沿前段收尖",
+      "previousReference": "catalog/08-stoneforge/main/51.png",
+      "proposedSprite": "08-stoneforge/main/51.png"
+    },
+    {
+      "id": "08-stoneforge/4F",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "4F",
+      "itemId": "item.fc.4f",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "宽大的下腹从护座前缘垂出，鼻尖保持独立",
+      "previousReference": "catalog/08-stoneforge/main/4F.png",
+      "proposedSprite": "08-stoneforge/main/4F.png"
+    },
+    {
+      "id": "08-stoneforge/52",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "52",
+      "itemId": "item.fc.52",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大孔下方三道短折面，护壳未遮炮盾",
+      "previousReference": "catalog/08-stoneforge/main/52.png",
+      "proposedSprite": "08-stoneforge/main/52.png"
+    },
+    {
+      "id": "08-stoneforge/50",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "50",
+      "itemId": "item.fc.50",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "宽钟暗口和中段逆斜肩都保留完整",
+      "previousReference": "catalog/08-stoneforge/main/50.png",
+      "proposedSprite": "08-stoneforge/main/50.png"
+    },
+    {
+      "id": "08-stoneforge/53",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "53",
+      "itemId": "item.fc.53",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "大后块三阶轮廓清楚，宽炮盾未吞没尾板",
+      "previousReference": "catalog/08-stoneforge/main/53.png",
+      "proposedSprite": "08-stoneforge/main/53.png"
+    },
+    {
+      "id": "08-stoneforge/54",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "54",
+      "itemId": "item.fc.54",
+      "category": "main",
+      "artStatus": "design",
+      "finishBrief": "最宽八角口、下凹、长侧板同时可读",
+      "previousReference": "catalog/08-stoneforge/main/54.png",
+      "proposedSprite": "08-stoneforge/main/54.png"
+    },
+    {
+      "id": "08-stoneforge/65",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "65",
+      "itemId": "item.r01.20mm",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "压低盒身，让粗炮盾与细口易区分",
+      "previousReference": "catalog/08-stoneforge/secondary/65.png",
+      "proposedSprite": "08-stoneforge/secondary/65.png"
+    },
+    {
+      "id": "08-stoneforge/66",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "66",
+      "itemId": "item.machine_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "短环口与凹阶后盖两段高度分开",
+      "previousReference": "catalog/08-stoneforge/secondary/66.png",
+      "proposedSprite": "08-stoneforge/secondary/66.png"
+    },
+    {
+      "id": "08-stoneforge/67",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "67",
+      "itemId": "item.fc.67",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "后鼓扩大成切角块，各管口同样清楚",
+      "previousReference": "catalog/08-stoneforge/secondary/67.png",
+      "proposedSprite": "08-stoneforge/secondary/67.png"
+    },
+    {
+      "id": "08-stoneforge/68",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "68",
+      "itemId": "item.pine.chain_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "矩形前肩、露出短套、双肩脚三段分离",
+      "previousReference": "catalog/08-stoneforge/secondary/68.png",
+      "proposedSprite": "08-stoneforge/secondary/68.png"
+    },
+    {
+      "id": "08-stoneforge/69",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "69",
+      "itemId": "item.fc.69",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "小双管与大主炮保留明显尺度差",
+      "previousReference": "catalog/08-stoneforge/secondary/69.png",
+      "proposedSprite": "08-stoneforge/secondary/69.png"
+    },
+    {
+      "id": "08-stoneforge/6A",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "6A",
+      "itemId": "item.dune.twin_gun",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "双层端口与宽机匣较厚，底托显双肩",
+      "previousReference": "catalog/08-stoneforge/secondary/6A.png",
+      "proposedSprite": "08-stoneforge/secondary/6A.png"
+    },
+    {
+      "id": "08-stoneforge/6B",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "6B",
+      "itemId": "item.fc.6b",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "宽口留厚边，机匣做紧凑近方形",
+      "previousReference": "catalog/08-stoneforge/secondary/6B.png",
+      "proposedSprite": "08-stoneforge/secondary/6B.png"
+    },
+    {
+      "id": "08-stoneforge/6C",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "6C",
+      "itemId": "item.fc.6c",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "横镜厚护壳偏长，尾槽和大塔顶舱盖分离",
+      "previousReference": "catalog/08-stoneforge/secondary/6C.png",
+      "proposedSprite": "08-stoneforge/secondary/6C.png"
+    },
+    {
+      "id": "08-stoneforge/6D",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "6D",
+      "itemId": "item.fc.6d",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "高主镜宽于副座，大镜和小观察窗不合并",
+      "previousReference": "catalog/08-stoneforge/secondary/6D.png",
+      "proposedSprite": "08-stoneforge/secondary/6D.png"
+    },
+    {
+      "id": "08-stoneforge/6E",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "6E",
+      "itemId": "item.fc.6e",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "两级套筒宽低，凹带从架脚上边起",
+      "previousReference": "catalog/08-stoneforge/secondary/6E.png",
+      "proposedSprite": "08-stoneforge/secondary/6E.png"
+    },
+    {
+      "id": "08-stoneforge/6F",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "6F",
+      "itemId": "item.fc.6f",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "长亮楔与高箱用低暗颌隔开",
+      "previousReference": "catalog/08-stoneforge/secondary/6F.png",
+      "proposedSprite": "08-stoneforge/secondary/6F.png"
+    },
+    {
+      "id": "08-stoneforge/70",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "70",
+      "itemId": "item.fc.70",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三层口面明显，宽套顶部的斜槽保留",
+      "previousReference": "catalog/08-stoneforge/secondary/70.png",
+      "proposedSprite": "08-stoneforge/secondary/70.png"
+    },
+    {
+      "id": "08-stoneforge/71",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "71",
+      "itemId": "item.fc.71",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "本车最厚副炮单口，双凹带放在大箱中",
+      "previousReference": "catalog/08-stoneforge/secondary/71.png",
+      "proposedSprite": "08-stoneforge/secondary/71.png"
+    },
+    {
+      "id": "08-stoneforge/72",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "72",
+      "itemId": "item.fc.72",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "宽热罩下边缘切斜，给大塔顶留明暗分界",
+      "previousReference": "catalog/08-stoneforge/secondary/72.png",
+      "proposedSprite": "08-stoneforge/secondary/72.png"
+    },
+    {
+      "id": "08-stoneforge/73",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "73",
+      "itemId": "item.fc.73",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "三个尖端的负空间有清楚轮廓，根部宽",
+      "previousReference": "catalog/08-stoneforge/secondary/73.png",
+      "proposedSprite": "08-stoneforge/secondary/73.png"
+    },
+    {
+      "id": "08-stoneforge/74",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "74",
+      "itemId": "item.fc.74",
+      "category": "secondary",
+      "artStatus": "design",
+      "finishBrief": "宽座与扇瓣之间加暗台阶，两个短孔仍低",
+      "previousReference": "catalog/08-stoneforge/secondary/74.png",
+      "proposedSprite": "08-stoneforge/secondary/74.png"
+    },
+    {
+      "id": "08-stoneforge/55",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "55",
+      "itemId": "item.missile",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "长舱宽壳上抬，双脚不遮厚尾裙",
+      "previousReference": "catalog/08-stoneforge/special/55.png",
+      "proposedSprite": "08-stoneforge/special/55.png"
+    },
+    {
+      "id": "08-stoneforge/56",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "56",
+      "itemId": "item.r01.impulse_bay",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "热罩出两级大折面，后低壳双脚有间距",
+      "previousReference": "catalog/08-stoneforge/special/56.png",
+      "proposedSprite": "08-stoneforge/special/56.png"
+    },
+    {
+      "id": "08-stoneforge/57",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "57",
+      "itemId": "item.fc.57",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "用厚环抱鼓，宽托留成两个支点",
+      "previousReference": "catalog/08-stoneforge/special/57.png",
+      "proposedSprite": "08-stoneforge/special/57.png"
+    },
+    {
+      "id": "08-stoneforge/58",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "58",
+      "itemId": "item.fc.58",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "双舱大小不同但两处圆弧连贯，底两脚分置",
+      "previousReference": "catalog/08-stoneforge/special/58.png",
+      "proposedSprite": "08-stoneforge/special/58.png"
+    },
+    {
+      "id": "08-stoneforge/59",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "59",
+      "itemId": "item.fc.59",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "五窗分隔线延至宽壳前边，尾脚两旁留空",
+      "previousReference": "catalog/08-stoneforge/special/59.png",
+      "proposedSprite": "08-stoneforge/special/59.png"
+    },
+    {
+      "id": "08-stoneforge/5A",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "5A",
+      "itemId": "item.fc.5a",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "厚鼓壳上箍更宽，底托双脚落在尾板内",
+      "previousReference": "catalog/08-stoneforge/special/5A.png",
+      "proposedSprite": "08-stoneforge/special/5A.png"
+    },
+    {
+      "id": "08-stoneforge/5B",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "5B",
+      "itemId": "item.fc.5b",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "楔肩做厚而尾盖截平，脚下留浅暗隙",
+      "previousReference": "catalog/08-stoneforge/special/5B.png",
+      "proposedSprite": "08-stoneforge/special/5B.png"
+    },
+    {
+      "id": "08-stoneforge/5C",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "5C",
+      "itemId": "item.fc.5c",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "厚框后端做双底脚，前弧透空一块",
+      "previousReference": "catalog/08-stoneforge/special/5C.png",
+      "proposedSprite": "08-stoneforge/special/5C.png"
+    },
+    {
+      "id": "08-stoneforge/5D",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "5D",
+      "itemId": "item.fc.5d",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "提环做厚而中空，宽鼓边接双支壳",
+      "previousReference": "catalog/08-stoneforge/special/5D.png",
+      "proposedSprite": "08-stoneforge/special/5D.png"
+    },
+    {
+      "id": "08-stoneforge/5E",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "5E",
+      "itemId": "item.fc.5e",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "前大舱、后两矮舱之间保留暗缝，双脚宽",
+      "previousReference": "catalog/08-stoneforge/special/5E.png",
+      "proposedSprite": "08-stoneforge/special/5E.png"
+    },
+    {
+      "id": "08-stoneforge/5F",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "5F",
+      "itemId": "item.fc.5f",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "前尖与两厚翼切出阴影槽，双脚止于甲板",
+      "previousReference": "catalog/08-stoneforge/special/5F.png",
+      "proposedSprite": "08-stoneforge/special/5F.png"
+    },
+    {
+      "id": "08-stoneforge/60",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "60",
+      "itemId": "item.fc.60",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "长棱内收，宽横肩与双脚错开前后",
+      "previousReference": "catalog/08-stoneforge/special/60.png",
+      "proposedSprite": "08-stoneforge/special/60.png"
+    },
+    {
+      "id": "08-stoneforge/61",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "61",
+      "itemId": "item.fc.61",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "扇壳开一大片，三道斜暖条和双脚均可读",
+      "previousReference": "catalog/08-stoneforge/special/61.png",
+      "proposedSprite": "08-stoneforge/special/61.png"
+    },
+    {
+      "id": "08-stoneforge/62",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "62",
+      "itemId": "item.fc.62",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "圆盘线完整，短臂和两脚在厚甲之后露出",
+      "previousReference": "catalog/08-stoneforge/special/62.png",
+      "proposedSprite": "08-stoneforge/special/62.png"
+    },
+    {
+      "id": "08-stoneforge/63",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "63",
+      "itemId": "item.fc.63",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "宽双叶之间留下大暗槽，截角小翼独立指向",
+      "previousReference": "catalog/08-stoneforge/special/63.png",
+      "proposedSprite": "08-stoneforge/special/63.png"
+    },
+    {
+      "id": "08-stoneforge/64",
+      "vehicleId": "08-stoneforge",
+      "sourceId": "64",
+      "itemId": "item.fc.64",
+      "category": "special",
+      "artStatus": "design",
+      "finishBrief": "三箱体量大但短，最后一阶回扣在双脚上",
+      "previousReference": "catalog/08-stoneforge/special/64.png",
+      "proposedSprite": "08-stoneforge/special/64.png"
+    }
+  ]
+}

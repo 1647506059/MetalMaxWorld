@@ -42,7 +42,7 @@ test('H-07 guarantees one intact unequipped gun, persists both flags, and awards
         [{ instanceId: recovered20mmInstance, templateId: recovered20mm }]);
     assert.equal(state.ecs.entities[0].components.actor.level, 2);
     assert.equal(state.ecs.entities[0].components.actor.maxHp, 86);
-    assert.match(state.battle.log.at(-1), /20mm机关炮.*2级/);
+    assert.match(state.battle.log.at(-1), /07机关炮.*2级/);
     assert.equal(state.rewards[RIVETJAW_BOUNTY], undefined);
     send({ type: 'FinishBattle', battleId: state.battle.id });
     send({ type: 'Interact', objectId: H07_EVENT });
@@ -50,7 +50,21 @@ test('H-07 guarantees one intact unequipped gun, persists both flags, and awards
     assert.equal(world.snapshot().ecs.entities[2].components.inventory.items.filter(i => i.templateId === recovered20mm).length, 1);
 });
 
-test('the recovered 20mm finishes a small enemy on a hit and saves main gun ammunition', () => {
+test('H-07 settlement preserves damage on an existing gun and never bypasses the repair rule',()=>{
+    const {world,shoot,send,maps}=battleFixture('encounter.r01.h07',{source:H07_EVENT,
+        vehicle:{secondaryGun:'item.machine_gun',partDamage:{secondaryGun:'broken'}}});
+    for(let i=0;i<12 && world.snapshot().battle.phase==='command';i++)shoot();
+    const battle=world.snapshot().battle;
+    assert.equal(battle.outcome,'victory');
+    assert.ok(send({type:'FinishBattle',battleId:battle.id}).ok);
+    const settled=world.snapshot();
+    assert.equal(settled.ecs.entities[1].components.vehicle.partDamage.secondaryGun,'broken');
+    const attempt=send({type:'Equipment',action:'install20mm'});
+    assert.equal(attempt.ok,false);assert.match(attempt.error,/修复/);
+    assert.deepEqual(world.snapshot(),settled);
+    assert.deepEqual(GameWorld.restore(maps,settled).snapshot(),settled);
+});
+test('the recovered 07 autocannon finishes a small enemy on a hit and saves main gun ammunition', () => {
     const vehicle = { secondaryGun: recovered20mm, ammo: 6 };
     const ant = battleFixture('encounter.r01.wilderness', { vehicle });
     assert.equal(ant.enemies()[0].definitionId, 'ant');
@@ -77,6 +91,12 @@ test('the rivetjaw can be defeated before reading the notice; only the guild pay
     exploration.flags.R01_HOME = true;
     for (const legacy of [false, true]) {
         if (legacy) delete exploration.rewards[RIVETJAW_BOUNTY];
+        const full=structuredClone(exploration);
+        full.ecs.entities[2].components.inventory.money=Number.MAX_SAFE_INTEGER;
+        const refused=GameWorld.restore(maps,full);
+        claimRivetjawBounty(refused.ecs,refused.state,(_type,data)=>assert.match(data.text,/赏金给你留着/));
+        assert.equal(refused.snapshot().rewards[RIVETJAW_BOUNTY],legacy?undefined:'pending');
+        assert.equal(refused.snapshot().ecs.entities[2].components.inventory.money,Number.MAX_SAFE_INTEGER);
         const loaded = GameWorld.restore(maps, exploration);
         const events = [];
         for (let i = 0; i < 2; i++) claimRivetjawBounty(loaded.ecs, loaded.state, (_type, data) => events.push(data.text));

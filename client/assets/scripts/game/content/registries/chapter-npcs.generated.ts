@@ -33,6 +33,12 @@ export const chapterNpcsData: ChapterNpcContent = {
       "personalityId": "personality.r01.town.vehicle",
       "portraitKey": "speaker-town-vehicle"
     },
+    "npc.r01.town.gunner": {
+      "name": "炮匠阿桐",
+      "role": "锈河战车装备商",
+      "personalityId": "personality.r01.town.gunner",
+      "portraitKey": "speaker-npc"
+    },
     "npc.r01.pine.equipment": {
       "name": "松原装备店掌柜",
       "role": "人物装备店掌柜",
@@ -186,6 +192,444 @@ export const chapterNpcsData: ChapterNpcContent = {
       "personalityId": "personality.r01.town.bar",
       "portraitKey": "speaker-npc",
       "requiresWalk": true
+    },
+    "npc.r02.mechanic.wen_lan": {
+      "name": "温缆",
+      "role": "机械师",
+      "personalityId": "personality.r02.mechanic.wen_lan",
+      "portraitKey": "speaker-wen-lan",
+      "requiresWalk": true
+    },
+    "npc.r03.fighter.qiao_lin": {
+      "name": "乔临",
+      "role": "格斗家",
+      "personalityId": "personality.r03.fighter.qiao_lin",
+      "portraitKey": "speaker-qiao-lin",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.south.keeper": {
+      "name": "南岸掌事",
+      "role": "南岸村落掌事",
+      "personalityId": "personality.r01.camp.south.keeper",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.south.inn": {
+      "name": "南岸旅店老板",
+      "role": "南岸村落旅店老板",
+      "personalityId": "personality.r01.camp.south.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.south.trader": {
+      "name": "南岸商人",
+      "role": "南岸村落商人",
+      "personalityId": "personality.r01.camp.south.trader",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.lake.keeper": {
+      "name": "湖畔掌事",
+      "role": "北岸湖畔村掌事",
+      "personalityId": "personality.r01.camp.lake.keeper",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.lake.inn": {
+      "name": "湖畔旅店老板",
+      "role": "北岸湖畔村旅店老板",
+      "personalityId": "personality.r01.camp.lake.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.lake.trader": {
+      "name": "湖畔商人",
+      "role": "北岸湖畔村商人",
+      "personalityId": "personality.r01.camp.lake.trader",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.west.keeper": {
+      "name": "西河掌事",
+      "role": "西河村落掌事",
+      "personalityId": "personality.r01.camp.west.keeper",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.west.inn": {
+      "name": "西河旅店老板",
+      "role": "西河村落旅店老板",
+      "personalityId": "personality.r01.camp.west.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.west.trader": {
+      "name": "西河商人",
+      "role": "西河村落商人",
+      "personalityId": "personality.r01.camp.west.trader",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.ferry.keeper": {
+      "name": "渡口掌事",
+      "role": "南河渡口掌事",
+      "personalityId": "personality.r01.camp.ferry.keeper",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.ferry.inn": {
+      "name": "渡口旅店老板",
+      "role": "南河渡口旅店老板",
+      "personalityId": "personality.r01.camp.ferry.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.ferry.trader": {
+      "name": "渡口商人",
+      "role": "南河渡口商人",
+      "personalityId": "personality.r01.camp.ferry.trader",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.oasis.keeper": {
+      "name": "绿洲掌事",
+      "role": "东南绿洲掌事",
+      "personalityId": "personality.r01.camp.oasis.keeper",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.oasis.inn": {
+      "name": "绿洲旅店老板",
+      "role": "东南绿洲旅店老板",
+      "personalityId": "personality.r01.camp.oasis.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r01.camp.oasis.trader": {
+      "name": "绿洲商人",
+      "role": "东南绿洲商人",
+      "personalityId": "personality.r01.camp.oasis.trader",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r07.docker": {
+      "name": "老梁",
+      "role": "锚湾码头搬运工",
+      "personalityId": "personality.r07.docker",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r07.inspector": {
+      "name": "阿签",
+      "role": "锚湾验货员",
+      "personalityId": "personality.r07.inspector",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r08.nurse": {
+      "name": "林护士",
+      "role": "白垒病院护士",
+      "personalityId": "personality.r08.nurse",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r08.patient": {
+      "name": "老周",
+      "role": "等待转运的病人",
+      "personalityId": "personality.r08.patient",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r07.equipment": {
+      "name": "裘掌柜",
+      "role": "锚湾人物装备商",
+      "personalityId": "personality.r07.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r07.vehicle": {
+      "name": "洛师傅",
+      "role": "锚湾战车装备商",
+      "personalityId": "personality.r07.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r08.equipment": {
+      "name": "严掌柜",
+      "role": "白垒人物装备商",
+      "personalityId": "personality.r08.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r08.vehicle": {
+      "name": "孟师傅",
+      "role": "白垒战车装备商",
+      "personalityId": "personality.r08.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r09.lockman": {
+      "name": "罗闸工",
+      "role": "旧船闸守闸人",
+      "personalityId": "personality.r09.lockman",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r09.ferryman": {
+      "name": "桂嫂",
+      "role": "盐渡摆渡人",
+      "personalityId": "personality.r09.ferryman",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r09.master": {
+      "name": "陶站长",
+      "role": "盐渡旧站站长",
+      "personalityId": "personality.r09.master",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r09.inn": {
+      "name": "陈婶",
+      "role": "候船旅店老板",
+      "personalityId": "personality.r09.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r09.equipment": {
+      "name": "小盛",
+      "role": "盐渡武器商",
+      "personalityId": "personality.r09.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r09.vehicle": {
+      "name": "管师傅",
+      "role": "盐渡战车装备商",
+      "personalityId": "personality.r09.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r10.keeper": {
+      "name": "江尺",
+      "role": "桥腹镇水尺看守",
+      "personalityId": "personality.r10.keeper",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r10.bridge.inn": {
+      "name": "兰姨",
+      "role": "桥下客店老板",
+      "personalityId": "personality.r10.bridge.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r10.bridge.equipment": {
+      "name": "小岑",
+      "role": "桥腹镇装备商",
+      "personalityId": "personality.r10.bridge.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r10.bridge.vehicle": {
+      "name": "丁铆",
+      "role": "桥腹镇铆工",
+      "personalityId": "personality.r10.bridge.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r10.porter": {
+      "name": "沙禾",
+      "role": "风井镇脚夫",
+      "personalityId": "personality.r10.porter",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r10.wind.inn": {
+      "name": "常婆",
+      "role": "风井旅店老板",
+      "personalityId": "personality.r10.wind.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r10.wind.equipment": {
+      "name": "谷青",
+      "role": "风井镇配镜商",
+      "personalityId": "personality.r10.wind.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r10.wind.vehicle": {
+      "name": "秦叔",
+      "role": "风井镇车商",
+      "personalityId": "personality.r10.wind.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r11.crane": {
+      "name": "邹钩",
+      "role": "吊车工",
+      "personalityId": "personality.r11.crane",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.driver": {
+      "name": "闻岬",
+      "role": "老驾驶员",
+      "personalityId": "personality.r11.driver",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.falls.inn": {
+      "name": "石婶",
+      "role": "鸣瀑旅店老板",
+      "personalityId": "personality.r11.falls.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.falls.equipment": {
+      "name": "曲背",
+      "role": "鸣瀑兵器商",
+      "personalityId": "personality.r11.falls.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.falls.vehicle": {
+      "name": "董绳",
+      "role": "鸣瀑车行掌柜",
+      "personalityId": "personality.r11.falls.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r11.radio": {
+      "name": "程笛",
+      "role": "报务员",
+      "personalityId": "personality.r11.radio",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.wei": {
+      "name": "闻苇",
+      "role": "驾驶员",
+      "personalityId": "personality.r11.wei",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.tower.inn": {
+      "name": "焦叔",
+      "role": "塔集旅店老板",
+      "personalityId": "personality.r11.tower.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.tower.equipment": {
+      "name": "阿闪",
+      "role": "塔集武器商",
+      "personalityId": "personality.r11.tower.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.tower.vehicle": {
+      "name": "老陆",
+      "role": "塔集车行掌柜",
+      "personalityId": "personality.r11.tower.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r11.wheel": {
+      "name": "陆响",
+      "role": "获救的司机",
+      "personalityId": "personality.r11.wheel",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r11.medic": {
+      "name": "秦芦",
+      "role": "押车的司机",
+      "personalityId": "personality.r11.medic",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r12.fireman": {
+      "name": "岑灰",
+      "role": "消防员",
+      "personalityId": "personality.r12.fireman",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r12.forester": {
+      "name": "石杉",
+      "role": "林场巡护员",
+      "personalityId": "personality.r12.forester",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r12.scholar": {
+      "name": "顾苓",
+      "role": "研究员",
+      "personalityId": "personality.r12.scholar",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r12.coal.inn": {
+      "name": "姜婆婆",
+      "role": "炭林旅店老板",
+      "personalityId": "personality.r12.coal.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r12.coal.equipment": {
+      "name": "阿绒",
+      "role": "炭林防具商",
+      "personalityId": "personality.r12.coal.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r12.coal.vehicle": {
+      "name": "大焊",
+      "role": "炭林车行技师",
+      "personalityId": "personality.r12.coal.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r13.marshal": {
+      "name": "梁钳",
+      "role": "整备员",
+      "personalityId": "personality.r13.marshal",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r13.dispatch": {
+      "name": "许哨",
+      "role": "调度员",
+      "personalityId": "personality.r13.dispatch",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r13.wei": {
+      "name": "闻苇",
+      "role": "药车驾驶员",
+      "personalityId": "personality.r13.wei",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r13.gravel.inn": {
+      "name": "沈嫂",
+      "role": "砾关旅店老板",
+      "personalityId": "personality.r13.gravel.inn",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r13.gravel.equipment": {
+      "name": "瞿镜",
+      "role": "磨镜匠",
+      "personalityId": "personality.r13.gravel.equipment",
+      "portraitKey": "speaker-npc",
+      "requiresWalk": true
+    },
+    "npc.r13.gravel.vehicle": {
+      "name": "杜砧",
+      "role": "砾关车行技师",
+      "personalityId": "personality.r13.gravel.vehicle",
+      "portraitKey": "speaker-npc"
+    },
+    "npc.r13.yard.vehicle": {
+      "name": "田铆",
+      "role": "货场检修工",
+      "personalityId": "personality.r13.yard.vehicle",
+      "portraitKey": "speaker-npc"
     }
   },
   "personalities": {
@@ -223,6 +667,13 @@ export const chapterNpcsData: ChapterNpcContent = {
         "留心车况"
       ],
       "voice": "常以装甲、弹仓和出击时机解释风险。"
+    },
+    "personality.r01.town.gunner": {
+      "traits": [
+        "细致",
+        "爱算账"
+      ],
+      "voice": "报出口径和弹数，用刚卸下的旧炮讲明白换装的规矩。"
     },
     "personality.r01.pine.equipment": {
       "traits": [
@@ -399,6 +850,454 @@ export const chapterNpcsData: ChapterNpcContent = {
         "熟悉车队"
       ],
       "voice": "记得来客跑过的路线，转述见闻时会交代是谁看见的。"
+    },
+    "personality.r02.mechanic.wen_lan": {
+      "traits": [
+        "专注",
+        "务实"
+      ],
+      "voice": "先说部件状态和修理条件，再说能帮的忙。"
+    },
+    "personality.r03.fighter.qiao_lin": {
+      "traits": [
+        "爽朗",
+        "护路"
+      ],
+      "voice": "先确认伤员安全，说清车、人和风险的位置。"
+    },
+    "personality.r01.camp.south.keeper": {
+      "traits": [
+        "熟悉路况",
+        "务实"
+      ],
+      "voice": "先说营内位置，再按可辨认的路牌指路。只转述当地目击。"
+    },
+    "personality.r01.camp.south.inn": {
+      "traits": [
+        "周到",
+        "算账清楚"
+      ],
+      "voice": "报清全队一晚的总价，先问是否住宿，不替伤员许诺复活。"
+    },
+    "personality.r01.camp.south.trader": {
+      "traits": [
+        "公平",
+        "留心旅客"
+      ],
+      "voice": "问候不限定货物；谈货时按实际店种说明，不夸口包治危险。"
+    },
+    "personality.r01.camp.lake.keeper": {
+      "traits": [
+        "熟悉路况",
+        "务实"
+      ],
+      "voice": "先说营内位置，再按可辨认的路牌指路。只转述当地目击。"
+    },
+    "personality.r01.camp.lake.inn": {
+      "traits": [
+        "周到",
+        "算账清楚"
+      ],
+      "voice": "报清全队一晚的总价，先问是否住宿，不替伤员许诺复活。"
+    },
+    "personality.r01.camp.lake.trader": {
+      "traits": [
+        "公平",
+        "留心旅客"
+      ],
+      "voice": "问候不限定货物；谈货时按实际店种说明，不夸口包治危险。"
+    },
+    "personality.r01.camp.west.keeper": {
+      "traits": [
+        "熟悉路况",
+        "务实"
+      ],
+      "voice": "先说营内位置，再按可辨认的路牌指路。只转述当地目击。"
+    },
+    "personality.r01.camp.west.inn": {
+      "traits": [
+        "周到",
+        "算账清楚"
+      ],
+      "voice": "报清全队一晚的总价，先问是否住宿，不替伤员许诺复活。"
+    },
+    "personality.r01.camp.west.trader": {
+      "traits": [
+        "公平",
+        "留心旅客"
+      ],
+      "voice": "问候不限定货物；谈货时按实际店种说明，不夸口包治危险。"
+    },
+    "personality.r01.camp.ferry.keeper": {
+      "traits": [
+        "熟悉路况",
+        "务实"
+      ],
+      "voice": "先说营内位置，再按可辨认的路牌指路。只转述当地目击。"
+    },
+    "personality.r01.camp.ferry.inn": {
+      "traits": [
+        "周到",
+        "算账清楚"
+      ],
+      "voice": "报清全队一晚的总价，先问是否住宿，不替伤员许诺复活。"
+    },
+    "personality.r01.camp.ferry.trader": {
+      "traits": [
+        "公平",
+        "留心旅客"
+      ],
+      "voice": "问候不限定货物；谈货时按实际店种说明，不夸口包治危险。"
+    },
+    "personality.r01.camp.oasis.keeper": {
+      "traits": [
+        "熟悉路况",
+        "务实"
+      ],
+      "voice": "先说营内位置，再按可辨认的路牌指路。只转述当地目击。"
+    },
+    "personality.r01.camp.oasis.inn": {
+      "traits": [
+        "周到",
+        "算账清楚"
+      ],
+      "voice": "报清全队一晚的总价，先问是否住宿，不替伤员许诺复活。"
+    },
+    "personality.r01.camp.oasis.trader": {
+      "traits": [
+        "公平",
+        "留心旅客"
+      ],
+      "voice": "问候不限定货物；谈货时按实际店种说明，不夸口包治危险。"
+    },
+    "personality.r07.docker": {
+      "traits": [
+        "熟悉装卸",
+        "挂念同伴"
+      ],
+      "voice": "先数货、再问人，认得缆绳和库门，只说亲眼看过的交接。"
+    },
+    "personality.r07.inspector": {
+      "traits": [
+        "仔细",
+        "说话有凭据"
+      ],
+      "voice": "先把货号与签字摆出来，区分自己验过的货和听来的去向。"
+    },
+    "personality.r08.nurse": {
+      "traits": [
+        "镇定",
+        "重视救护"
+      ],
+      "voice": "先说明病人和通路状况，再给防护与救援办法，结算时说清凭证。"
+    },
+    "personality.r08.patient": {
+      "traits": [
+        "疲惫",
+        "记得细节"
+      ],
+      "voice": "话短，靠推床声、腕带和亲历的转运说明情况，不推断幕后。"
+    },
+    "personality.r07.equipment": {
+      "traits": [
+        "爽快",
+        "重视防潮"
+      ],
+      "voice": "用码头溅水和湿滑木板讲装备，先试合用再成交。"
+    },
+    "personality.r07.vehicle": {
+      "traits": [
+        "务实",
+        "熟悉载重"
+      ],
+      "voice": "看车况和货重，说清主炮、发动机与装甲余重的关系。"
+    },
+    "personality.r08.equipment": {
+      "traits": [
+        "谨慎",
+        "关心远行"
+      ],
+      "voice": "以徒步穿过病区的需要介绍货物，提醒客人看职业与防护。"
+    },
+    "personality.r08.vehicle": {
+      "traits": [
+        "细致",
+        "熟悉长途车"
+      ],
+      "voice": "围绕病院门外泊车和返程余量说车装，提醒留下补给钱。"
+    },
+    "personality.r09.lockman": {
+      "traits": [
+        "耳力好",
+        "惜工具"
+      ],
+      "voice": "靠阀响和气泡辨水情。先说哪处危险，再说怎么处理。"
+    },
+    "personality.r09.ferryman": {
+      "traits": [
+        "护乘客",
+        "记旧账"
+      ],
+      "voice": "招呼过路人用船上的话。把乘客和货物分得很清。"
+    },
+    "personality.r09.master": {
+      "traits": [
+        "念旧",
+        "眼尖"
+      ],
+      "voice": "从车号和记账习惯认出修理铺，不替账上失踪的人下结论。"
+    },
+    "personality.r09.inn": {
+      "traits": [
+        "麻利",
+        "心细"
+      ],
+      "voice": "把船期与住宿分开，怕人误船，报全队的床钱。"
+    },
+    "personality.r09.equipment": {
+      "traits": [
+        "熟悉盐滩",
+        "直爽"
+      ],
+      "voice": "用单个硬目标和成群小怪的区别说明货品。"
+    },
+    "personality.r09.vehicle": {
+      "traits": [
+        "计较载重",
+        "话少"
+      ],
+      "voice": "让买家先称车，再选发动机和炮。"
+    },
+    "personality.r10.keeper": {
+      "traits": [
+        "沉稳",
+        "爱记数"
+      ],
+      "voice": "说话先报水位，讲到同事只提他们留下的值班记号。"
+    },
+    "personality.r10.bridge.inn": {
+      "traits": [
+        "爽快",
+        "睡得轻"
+      ],
+      "voice": "把床位和过桥的动静一起交代。"
+    },
+    "personality.r10.bridge.equipment": {
+      "traits": [
+        "利落",
+        "仔细"
+      ],
+      "voice": "从靴底进水和漏电讲解防护。"
+    },
+    "personality.r10.bridge.vehicle": {
+      "traits": [
+        "老练",
+        "惜料"
+      ],
+      "voice": "讲清炮口的散布与装甲重量。"
+    },
+    "personality.r10.porter": {
+      "traits": [
+        "识路",
+        "谨慎"
+      ],
+      "voice": "说方向用水井和脚印，记得自己扛过多少药箱。"
+    },
+    "personality.r10.wind.inn": {
+      "traits": [
+        "耐心",
+        "念旧"
+      ],
+      "voice": "说风势和歇脚处，记得赶夜路的脚夫。"
+    },
+    "personality.r10.wind.equipment": {
+      "traits": [
+        "爱惜镜片",
+        "细致"
+      ],
+      "voice": "用布擦去浮沙，告诉客人备用镜片的去处。"
+    },
+    "personality.r10.wind.vehicle": {
+      "traits": [
+        "会算账",
+        "直爽"
+      ],
+      "voice": "先问载重，再谈上坡要换的机器。"
+    },
+    "personality.r11.crane": {
+      "traits": [
+        "惜命",
+        "果断"
+      ],
+      "voice": "短句喊号子，每次开机都先叫人离开钢索。"
+    },
+    "personality.r11.driver": {
+      "traits": [
+        "寡言",
+        "护短"
+      ],
+      "voice": "听发动机辨人，只把怀疑交给能修车的人。"
+    },
+    "personality.r11.falls.inn": {
+      "traits": [
+        "好客",
+        "记事"
+      ],
+      "voice": "替过路客捎口信，听水声辨天气。"
+    },
+    "personality.r11.falls.equipment": {
+      "traits": [
+        "爽快",
+        "老练"
+      ],
+      "voice": "拿劈缆绳试刀，认得格斗家的架势。"
+    },
+    "personality.r11.falls.vehicle": {
+      "traits": [
+        "务实",
+        "仔细"
+      ],
+      "voice": "每报一门炮先数弹仓里的弹位。"
+    },
+    "personality.r11.radio": {
+      "traits": [
+        "警觉",
+        "有条理"
+      ],
+      "voice": "把时刻念两遍，区分亲耳听见的和抄来的。"
+    },
+    "personality.r11.wei": {
+      "traits": [
+        "沉着",
+        "独立"
+      ],
+      "voice": "趁短波间歇报位置，要求自己作主。"
+    },
+    "personality.r11.tower.inn": {
+      "traits": [
+        "慢性子",
+        "热心"
+      ],
+      "voice": "把夜间收到的杂音当作天气预报。"
+    },
+    "personality.r11.tower.equipment": {
+      "traits": [
+        "好胜",
+        "熟练"
+      ],
+      "voice": "教人先照亮靶子再叫同伴开火。"
+    },
+    "personality.r11.tower.vehicle": {
+      "traits": [
+        "直率",
+        "爱算账"
+      ],
+      "voice": "看车架受力说价，提醒留出装甲重量。"
+    },
+    "personality.r11.wheel": {
+      "traits": [
+        "重情",
+        "嘴硬"
+      ],
+      "voice": "怕冷还不肯披毯子，先问车上的货。"
+    },
+    "personality.r11.medic": {
+      "traits": [
+        "干练",
+        "机警"
+      ],
+      "voice": "随身带着点货本，讲每一支药的下落。"
+    },
+    "personality.r12.fireman": {
+      "traits": [
+        "果断",
+        "惜命"
+      ],
+      "voice": "先指退路，再教人用工具，嗓子叫哑了。"
+    },
+    "personality.r12.forester": {
+      "traits": [
+        "务实",
+        "恋旧"
+      ],
+      "voice": "从树木的伤疤认路，把林场的老机器叫铁牛。"
+    },
+    "personality.r12.scholar": {
+      "traits": [
+        "严谨",
+        "愧疚"
+      ],
+      "voice": "逐字核对记录，谈到自己经手的签名时会停顿。"
+    },
+    "personality.r12.coal.inn": {
+      "traits": [
+        "热心",
+        "念旧"
+      ],
+      "voice": "留着林场旧床单，说起客人先记得鞋底。"
+    },
+    "personality.r12.coal.equipment": {
+      "traits": [
+        "利落",
+        "体贴"
+      ],
+      "voice": "给人量肩宽，开口先问在哪儿下车。"
+    },
+    "personality.r12.coal.vehicle": {
+      "traits": [
+        "直爽",
+        "细心"
+      ],
+      "voice": "用手掌试水箱，先问常开的车停在哪。"
+    },
+    "personality.r13.marshal": {
+      "traits": [
+        "谨慎",
+        "直爽"
+      ],
+      "voice": "凭铁臂的响声断毛病，分清哪边带电，报赏金时从不取整。"
+    },
+    "personality.r13.dispatch": {
+      "traits": [
+        "守时",
+        "细致"
+      ],
+      "voice": "随身揣着两只哨，长声发车，短声点名。"
+    },
+    "personality.r13.wei": {
+      "traits": [
+        "沉着",
+        "有主见"
+      ],
+      "voice": "熟悉卸药和交接程序，提起车祸会先问同车人，最后才说自己。"
+    },
+    "personality.r13.gravel.inn": {
+      "traits": [
+        "嘴快",
+        "心软"
+      ],
+      "voice": "拿车站钟算时间，给过夜司机留一只空杯。"
+    },
+    "personality.r13.gravel.equipment": {
+      "traits": [
+        "耐心",
+        "仔细"
+      ],
+      "voice": "把镜片放在深色袖口衬着看，说话轻，手很稳。"
+    },
+    "personality.r13.gravel.vehicle": {
+      "traits": [
+        "务实",
+        "惜料"
+      ],
+      "voice": "先问来回里程，再按重量和弹仓挑炮。"
+    },
+    "personality.r13.yard.vehicle": {
+      "traits": [
+        "干练",
+        "热心"
+      ],
+      "voice": "忙着补给下一趟车，随口提醒车组停车位置。"
     }
   },
   "placements": {
@@ -407,6 +1306,7 @@ export const chapterNpcsData: ChapterNpcContent = {
     "r01_town_room_equipment/facility.r01.equipment": "npc.r01.town.equipment",
     "r01_town_room_tools/facility.r01.tools": "npc.r01.town.tools",
     "r01_town_room_vehicle/facility.r01.vehicle": "npc.r01.town.vehicle",
+    "r01_town_room_vehicle/facility.r01.vehicle-equipment": "npc.r01.town.gunner",
     "r01_pine_room_equipment/facility.r01.equipment": "npc.r01.pine.equipment",
     "r01_pine_room_tools/facility.r01.tools": "npc.r01.pine.tools",
     "r01_pine_room_vehicle/facility.r01.vehicle": "npc.r01.pine.vehicle",
@@ -432,11 +1332,82 @@ export const chapterNpcsData: ChapterNpcContent = {
     "r01_world/landmark.r01.expansion.village_29_155": "npc.r01.world.ferryman",
     "r01_world/landmark.r01.expansion.village_198_150": "npc.r01.world.oasis_resident",
     "r01_town_room_home-2/facility.r01.bar": "npc.r01.town.bar",
+    "r01_pine_room_vehicle/npc.r02.mechanic.wen_lan": "npc.r02.mechanic.wen_lan",
+    "r01_dune_room_inn/npc.r03.fighter.qiao_lin": "npc.r03.fighter.qiao_lin",
+    "r01_camp_south/camp.south.keeper": "npc.r01.camp.south.keeper",
+    "r01_camp_south/camp.south.inn": "npc.r01.camp.south.inn",
+    "r01_camp_south/camp.south.trader": "npc.r01.camp.south.trader",
+    "r01_camp_south/camp.south.local": "npc.r01.world.south_resident",
+    "r01_camp_lake/camp.lake.keeper": "npc.r01.camp.lake.keeper",
+    "r01_camp_lake/camp.lake.inn": "npc.r01.camp.lake.inn",
+    "r01_camp_lake/camp.lake.trader": "npc.r01.camp.lake.trader",
+    "r01_camp_lake/camp.lake.local": "npc.r01.world.lake_resident",
+    "r01_camp_west/camp.west.keeper": "npc.r01.camp.west.keeper",
+    "r01_camp_west/camp.west.inn": "npc.r01.camp.west.inn",
+    "r01_camp_west/camp.west.trader": "npc.r01.camp.west.trader",
+    "r01_camp_west/camp.west.local": "npc.r01.world.west_resident",
+    "r01_camp_ferry/camp.ferry.keeper": "npc.r01.camp.ferry.keeper",
+    "r01_camp_ferry/camp.ferry.inn": "npc.r01.camp.ferry.inn",
+    "r01_camp_ferry/camp.ferry.trader": "npc.r01.camp.ferry.trader",
+    "r01_camp_ferry/camp.ferry.local": "npc.r01.world.ferryman",
+    "r01_camp_oasis/camp.oasis.keeper": "npc.r01.camp.oasis.keeper",
+    "r01_camp_oasis/camp.oasis.inn": "npc.r01.camp.oasis.inn",
+    "r01_camp_oasis/camp.oasis.trader": "npc.r01.camp.oasis.trader",
+    "r01_camp_oasis/camp.oasis.local": "npc.r01.world.oasis_resident",
+    "r07_port/npc.r07.docker": "npc.r07.docker",
+    "r07_warehouse/npc.r07.inspector": "npc.r07.inspector",
+    "r08_clinic/npc.r08.nurse": "npc.r08.nurse",
+    "r08_ward/npc.r08.patient": "npc.r08.patient",
+    "r07_port/facility.r01.equipment": "npc.r07.equipment",
+    "r07_port/facility.r01.vehicle-equipment": "npc.r07.vehicle",
+    "r08_clinic/facility.r01.equipment": "npc.r08.equipment",
+    "r08_clinic/facility.r01.vehicle-equipment": "npc.r08.vehicle",
+    "r08_clinic/npc.r08.patient": "npc.r08.patient",
+    "r09_lock/npc.r09.lockman": "npc.r09.lockman",
+    "r09_salt/npc.r09.ferryman": "npc.r09.ferryman",
+    "r09_salt/npc.r09.master": "npc.r09.master",
+    "r09_salt/facility.r01.inn": "npc.r09.inn",
+    "r09_salt/facility.r01.equipment": "npc.r09.equipment",
+    "r09_salt/facility.r01.vehicle-equipment": "npc.r09.vehicle",
+    "r10_bridge/npc.r10.keeper": "npc.r10.keeper",
+    "r10_bridge/facility.r01.inn": "npc.r10.bridge.inn",
+    "r10_bridge/facility.r01.equipment": "npc.r10.bridge.equipment",
+    "r10_bridge/facility.r01.vehicle-equipment": "npc.r10.bridge.vehicle",
+    "r10_wind/npc.r10.porter": "npc.r10.porter",
+    "r10_wind/facility.r01.inn": "npc.r10.wind.inn",
+    "r10_wind/facility.r01.equipment": "npc.r10.wind.equipment",
+    "r10_wind/facility.r01.vehicle-equipment": "npc.r10.wind.vehicle",
+    "r11_falls/npc.r11.crane": "npc.r11.crane",
+    "r11_falls/npc.r11.driver": "npc.r11.driver",
+    "r11_falls/facility.r01.inn": "npc.r11.falls.inn",
+    "r11_falls/facility.r01.equipment": "npc.r11.falls.equipment",
+    "r11_falls/facility.r01.vehicle-equipment": "npc.r11.falls.vehicle",
+    "r11_tower/npc.r11.radio": "npc.r11.radio",
+    "r11_radio2/site.r11.voice": "npc.r11.wei",
+    "r11_tower/facility.r01.inn": "npc.r11.tower.inn",
+    "r11_tower/facility.r01.equipment": "npc.r11.tower.equipment",
+    "r11_tower/facility.r01.vehicle-equipment": "npc.r11.tower.vehicle",
+    "r11_falls/npc.r11.wheel": "npc.r11.wheel",
+    "r11_falls/npc.r11.medic": "npc.r11.medic",
+    "r12_coal/npc.r12.fireman": "npc.r12.fireman",
+    "r12_town/npc.r12.forester": "npc.r12.forester",
+    "r12_lab/npc.r12.scholar": "npc.r12.scholar",
+    "r12_town/facility.r01.inn": "npc.r12.coal.inn",
+    "r12_town/facility.r01.equipment": "npc.r12.coal.equipment",
+    "r12_town/facility.r01.vehicle-equipment": "npc.r12.coal.vehicle",
+    "r13_pass/npc.r13.marshal": "npc.r13.marshal",
+    "r13_yard/npc.r13.dispatch": "npc.r13.dispatch",
+    "r13_transfer/npc.r13.wei": "npc.r13.wei",
+    "r13_pass/facility.r01.inn": "npc.r13.gravel.inn",
+    "r13_pass/facility.r01.equipment": "npc.r13.gravel.equipment",
+    "r13_pass/facility.r01.vehicle-equipment": "npc.r13.gravel.vehicle",
+    "r13_yard/facility.r01.vehicle-equipment": "npc.r13.yard.vehicle",
     "r01_town/facility.r01.father": "npc.r01.town.father",
     "r01_town/facility.r01.guild": "npc.r01.town.guild",
     "r01_town/facility.r01.equipment": "npc.r01.town.equipment",
     "r01_town/facility.r01.tools": "npc.r01.town.tools",
     "r01_town/facility.r01.vehicle": "npc.r01.town.vehicle",
+    "r01_town/facility.r01.vehicle-equipment": "npc.r01.town.gunner",
     "r01_pine/facility.r01.equipment": "npc.r01.pine.equipment",
     "r01_pine/facility.r01.tools": "npc.r01.pine.tools",
     "r01_pine/facility.r01.vehicle": "npc.r01.pine.vehicle",
@@ -445,43 +1416,54 @@ export const chapterNpcsData: ChapterNpcContent = {
     "r01_dune/facility.r01.tools": "npc.r01.dune.tools",
     "r01_dune/facility.r01.vehicle": "npc.r01.dune.vehicle",
     "r01_dune/r01_dune.inn": "npc.r01.dune.inn",
-    "r01_town/facility.r01.bar": "npc.r01.town.bar"
+    "r01_town/facility.r01.bar": "npc.r01.town.bar",
+    "r01_pine/npc.r02.mechanic.wen_lan": "npc.r02.mechanic.wen_lan",
+    "r01_dune/npc.r03.fighter.qiao_lin": "npc.r03.fighter.qiao_lin"
   },
   "lines": {
-    "npc.r01.town.father.clue": "我找你那几天，看见回收工绕开镇北的废料场。真要去追铆牙，先把归途的装甲和主炮弹补足。",
-    "npc.r01.town.father.aftermath": "回收工又从北边进货了。你把车开进院子，我听听发动机漏不漏气。",
-    "npc.r01.town.guild.clue": "通缉照上是台有大夹爪的履带拆解机。废料场里也有普通怪物。确认铆牙停机后回来找我，赏钱就记在这一单。",
-    "npc.r01.town.guild.aftermath": "通缉单已摘下来了。我给回收工留了一份结案的抄件。",
-    "npc.r01.town.equipment.greeting": "护具试了再买。荒地上哪块铁皮会飞起来，谁也说不准。",
+    "npc.r01.town.father.clue": "北边料场的铁都运不出来，铺里快没修车料了。要接铆牙的单，先补装甲和主炮弹。钱能慢慢挣，人得回来。",
+    "npc.r01.town.father.aftermath": "收铁车又来了，零件也有着落了。把车停好，我听听发动机。你呢，胳膊还抬得起来吧？",
+    "npc.r01.town.guild.clue": "认准履带和大夹爪。料场的小怪不算铆牙。确认它停机，回来提交战果，赏钱一分不少。",
+    "npc.r01.town.guild.aftermath": "铆牙这一单结了。回收队刚领走结案抄件，说今天能把货送进镇。",
+    "npc.r01.town.equipment.greeting": "护衣先试，合身再给钱。下车办事的时候，装甲片可护不着你。",
     "npc.r01.town.equipment.clue": "上次一位回收工从废料围栏的缺口逃回来，护背给刮成了两片。要去找铆牙，最好驾车穿过缺口。",
-    "npc.r01.town.tools.greeting": "应急包在这边，路上捡来的废件也能放秤上。战车补给去南边大车库。",
+    "npc.r01.town.tools.greeting": "药品这边，旧件上秤。要给战车补装甲、装炮弹，去南边大车库。",
     "npc.r01.town.tools.clue": "回收工说，通往废料堆的轮印在围栏缺口分开了。找那串最宽的履带印，顺着它往东北。车上留一包补装甲的耗材。",
-    "npc.r01.town.vehicle.greeting": "把车开进镇，我给你看装甲厚度和弹仓。炮弹和装甲片各有价。",
+    "npc.r01.town.vehicle.greeting": "补甲、装弹、修车找我。换炮找右边的阿桐。",
     "npc.r01.town.vehicle.clue": "铆牙会先把夹爪张开，下一回合才下重手。看见它张爪就准备防御。留几发主炮弹给它。",
-    "npc.r01.pine.equipment.greeting": "林边常挂破袖口。试试这件护衣，抬一抬胳膊。",
+    "npc.r01.town.vehicle.supply_before": "选「战车补给」，能一口气补满装甲和主炮弹。手头紧就分开补，别空着弹仓出镇。",
+    "npc.r01.town.vehicle.supply": "想省事就选「战车补给」，装甲、主炮弹和S-E弹一次补齐。只缺哪样，单补也成。",
+    "npc.r01.town.gunner.greeting": "换炮、换发动机，找我。车停在镇里就能试装。",
+    "npc.r01.town.gunner.clue": "昨天送来一根炮管，叫铆牙夹得跟把铲子似的。你要去北边料场，先补足装甲和炮弹，别把钱全花在换炮上。",
+    "npc.r01.town.gunner.aftermath": "回收队把那副大夹爪拖回来了。我拿它垫在台钳底下，正好压住这张晃了半年的桌子。",
+    "npc.r01.town.gunner.gun": "45炮里还剩几发？卸下来，一发也不少。新买的55炮自带32发，选「购买并装备」就能换上。",
+    "npc.r01.town.gunner.load": "先看余重。要是新炮太沉，装甲就得少带几片。舍不得卸甲，先挑台扛得动的发动机。",
+    "npc.r01.town.gunner.special_before": "S-E的货还在路上。你爹正到处找你，先回修理铺报个平安，再来挑吧。",
+    "npc.r01.town.gunner.special": "S-E出柜是空的。装上车，到左边选「战车补给」，请师傅给你装弹。",
+    "npc.r01.pine.equipment.greeting": "抬胳膊试试这件披风。要进林子，带把排炮，一枪能撂一排蚂蚁。",
     "npc.r01.pine.equipment.clue": "有个收铁的来换护衣，说是从锈河镇北那道废料围栏钻出来的。你在松原的林场找不到铆牙。",
     "npc.r01.pine.tools.greeting": "有松脂粘住了箱扣。你要补给，我拿干净的这箱。",
     "npc.r01.pine.tools.clue": "送货人把锈河镇北面的料场从货单上划掉了，就因为铆牙。到了镇上可以去公会问清岔路。",
-    "npc.r01.pine.vehicle.greeting": "木刺卷进履带得挑干净。弹仓也打开，我一道看。",
+    "npc.r01.pine.vehicle.greeting": "刚给运木车换了台SOLO。想装75炮？车停在镇里，我给你算算余重。",
     "npc.r01.pine.vehicle.clue": "我给北岸的拖车换过挡泥板，上头有被夹弯的折痕。追铆牙前算算装甲还剩多少，试炮留到车况查完。",
     "npc.r01.pine.inn.greeting": "松籽汤在炉上。把外套晾起来，床已经铺好了。",
     "npc.r01.pine.inn.clue": "跑短途的客人说，锈河公会那张通缉挂的是铆牙。它原先替人拆废车，现在连回收工的车也抓。",
-    "npc.r01.dune.equipment.greeting": "先把领口扣严。这里一阵风就能把沙灌进背心。",
+    "npc.r01.dune.equipment.greeting": "领口扣严，别灌进沙子。带了旧镜片？搁这块绒布上，我给你配门激光炮。",
     "npc.r01.dune.equipment.clue": "我见过一张铆牙的通缉抄件。有人把拆解机画成了沙虫，你到了锈河找公会看原单，别追错了影子。",
-    "npc.r01.dune.tools.greeting": "开盖前先把沙拍掉。应急包和装甲补充包在不同的箱子里。",
+    "npc.r01.dune.tools.greeting": "开盖前先把沙拍掉。参丸和PAG40在不同的箱子里。",
     "npc.r01.dune.tools.clue": "砂舟进过一批补装甲的货，说去锈河镇北料场的人总要多带些。你也可以直接在锈河补给。",
-    "npc.r01.dune.vehicle.greeting": "先清进气口里的细沙。要补装甲还是要装填主炮？",
+    "npc.r01.dune.vehicle.greeting": "80炮挺沉，先看看发动机。等风阀守门机倒了，车队还能送来105加农炮。",
     "npc.r01.dune.vehicle.clue": "北边的同行说，铆牙打起来会抬臂、张开大夹爪。夹爪张到头，就该防它下一击。",
     "npc.r01.dune.inn.greeting": "床铺上的沙刚抖掉。先喝口水，壶搁在门边。",
     "npc.r01.dune.inn.clue": "有客人拿了铆牙的抄件就往回赶。领钱得回锈河镇的猎人公会，这里只管留一张床。",
     "npc.r01.world.recycler.clue": "去镇北废料场找围栏南边的缺口。上回我就是从那儿倒车出来的。里头一响起铁爪拖地的声儿，我就知道它又来了。",
-    "npc.r01.world.recycler.aftermath": "今天我头一回敢靠近围栏里面。你爹该听听，回收工们都说这条路能走了。",
-    "npc.r01.world.shazhou.greeting": "货箱盖上有标价。常用的补给在手边，东边来的货另放一箱。",
+    "npc.r01.world.recycler.aftermath": "那副夹爪总算不响了！我今早进场装满了一车铁。你回镇时告诉你爹，这批料我亲自送。",
+    "npc.r01.world.shazhou.greeting": "药、装甲包，都在手边。想看东边来的货？我另开一个箱子。先看价，再伸手。",
     "npc.r01.world.shazhou.clue": "回收工改在锈河镇南边交货，说铆牙守着镇北的废料场。要回去打听，直接找镇上的猎人公会。",
     "npc.r01.world.shazhou.aftermath": "这趟货单又能写上北边废料场了。下回装车，大概能少绕一段。",
-    "npc.r01.world.laoshuan.greeting": "车停在帐篷外。里头几只箱子靠得紧，留给人走。",
+    "npc.r01.world.laoshuan.greeting": "车留外边，给箱子让条道。下车把扳手带上，别只想着炮。",
     "npc.r01.world.laoshuan.clue": "那种拆解机的重手在夹爪上。铆牙一张爪，下回合就压下来。出发前摸摸装甲片，底下的螺栓得结实。",
-    "npc.r01.world.ahe.greeting": "我刚把货单和车位记好。你也记住车停在哪，东林的小路得步行。",
+    "npc.r01.world.ahe.greeting": "我记货，也记路。你进林子前记好停车处，树缝里开不进战车。",
     "npc.r01.world.ahe.clue": "我给送货人描过路线。出锈河镇先向西，向北的岔口进回收场支路。看到围栏缺口，就照料场里的旧路向东北走。",
     "npc.r01.world.pine_station.greeting": "松枝添进炉里了。杯子捂一捂手，床铺给你留着。",
     "npc.r01.world.pine_station.clue": "锈河的车队最近只在镇南交货。北边的回收场有台铆牙，公会正找能开车进去的人。",
@@ -497,30 +1479,37 @@ export const chapterNpcsData: ChapterNpcContent = {
     "npc.r01.world.sand_station.clue": "有人从锈河回来借过拖绳。他在北面废料场撞上了铆牙，装甲打没了才想起还有补充包。",
     "npc.r01.world.dune_station.greeting": "水壶放在阴处，趁没晒热喝一口。累了就在里边躺会儿。",
     "npc.r01.world.dune_station.clue": "商队带的通缉抄件印着锈河公会的章。说的是镇北废料场的铆牙，不在这片沙里。",
-    "npc.r01.world.lake_resident.greeting": "把靴底的泥在门槛上蹭掉。炉边有位置，坐下暖暖手。",
+    "npc.r01.world.lake_resident.greeting": "靴底的泥先蹭掉。湖上那条空船，我还得留神它的缆绳。",
     "npc.r01.world.lake_resident.clue": "从锈河来的收铁人老提到一道废料围栏。铆牙在镇北那一处，湖边听见的响动是缆绳敲桩子。",
-    "npc.r01.world.west_resident.greeting": "桥上风大，进来缓一缓。刚烧好一壶水。",
+    "npc.r01.world.west_resident.greeting": "桥上风大，进来喝口水。刚才又有人来问桥边的小路。",
     "npc.r01.world.west_resident.clue": "去锈河问铆牙，过旧桥后别急着南下。北岔口通围栏废料场，进镇也能在公会打听。",
-    "npc.r01.world.south_resident.greeting": "给你留了床。要看镇上的烟，站到河边那块石头上。",
+    "npc.r01.world.south_resident.greeting": "我正收拾空车上的饭盒。住店去左边柜台问价。",
     "npc.r01.world.south_resident.clue": "北边来的回收工借过一间空屋，说是躲铆牙。赏钱挂在锈河镇东北的猎人公会，那边清楚详情。",
-    "npc.r01.world.ferryman.greeting": "绳子给我。你在岸边棚里歇一阵，我把船拴牢。",
+    "npc.r01.world.ferryman.greeting": "绳子先搭岸上。是几个人、带几辆车？问路也得先说清。",
     "npc.r01.world.ferryman.clue": "有一船本该从北岸废料场装的旧铁迟迟没来。货主说铆牙在锈河镇北，等公会结案才继续送。",
-    "npc.r01.world.oasis_resident.greeting": "借你一块阴凉地，水也放在这儿。睡醒再赶路吧。",
+    "npc.r01.world.oasis_resident.greeting": "水在阴凉处。北边来的运药车也在这里添过水。",
     "npc.r01.world.oasis_resident.clue": "那份通缉是西边锈河发的。追铆牙得先回锈河，镇北看见围栏了才算找对地方。",
     "townsperson.first": "回收工：你可算出来了！你爹找了好几天。沿旧路向东过桥，到锈河镇西南的修理铺报个平安。",
     "townsperson.after-home": "回收工：听说你到家了。你爹这下能睡个整觉。你要往废料场去，我能指一条路。",
     "townsperson.revisit": "回收工：你爹回铺子等消息去了。过桥往东，进锈河镇走西南边，瞧见修理铺就进去。",
+    "father.patch": "胶皮贴好，把内胎沉进水里，慢慢转。你头一回补胎，蹲在盆边守了大半天，生怕漏看一个泡。",
+    "father.patch-salt": "那张免工钱的单子是爹写的。我搭七号车去了趟盐渡，每到一站就下去摸摸那条胎。到岸的时候，气还足足的。",
     "father.before-news": "修理铺门上贴着寻人启事。先去回收厂外向回收工打听消息。",
-    "father.drive": "院门里传来收拾零件的声音。把车停在门前，按 V 下车，再进屋找父亲。",
+    "father.drive": "父亲放下扳手，朝你招了招手。按 V 下车，再和父亲说话。",
     "father.rest": "父亲：先躺一会儿。扳手我放在老地方，醒了再看车。\n你休息到天亮，HP 已恢复。",
     "father.home": "父亲放下扳手，握住你带着腕带的手：“回来就好。”你说起地下的事故，他替你包好伤口。",
-    "father.home-vehicle": "父亲检查了归途：装甲 {sp}/{maxSp}，主炮剩 {ammo} 发。需要补给可以去战车店。",
+    "father.home-vehicle": "父亲看了看「{vehicle}」的仪表。装甲 {sp}/{maxSp}，主炮还剩 {ammo} 发。补给去战车店。",
+    "father.gun-mounted": "副炮架焊得挺正。底下这半截铁箍，怎么还衬着皮子？",
+    "father.gun-packed": "箱里那门二十毫米能当副炮使。咦，这铁箍里头怎么衬着皮子？",
+    "father.gun-origin": "你告诉父亲，那门机关炮原来绑在追赶你的试验体手臂上。父亲收起了扳手，替你把汤端来。",
+    "father.gun-journal": "父亲认出了机关炮上的旧铁箍。我跟他说了回收厂里的事。",
     "father.homeless-vehicle": "战车停在镇外，父亲留了院中的车位。",
-    "father.home-end": "\n父亲：街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。\n第一章完成。",
+    "father.home-end": "\n父亲：街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。\n归途篇完成。你终于有了自己的战车，也有了可以回来的家。",
     "guild.before-home": "公会办事员：你父亲在柜台留过寻人启事。先去镇西南的修理铺见他，我替你把纸条收起来。",
-    "guild.claimed": "公会办事员：铆牙的赏金已经结清。今早有辆运料车去了北边，车主说终于敢走原路了。",
-    "guild.pending": "公会办事员：北线的回收队已经确认铆牙停机。通缉单盖个章，支付赏金 {payout}G。",
-    "guild.wanted": "公会办事员：通缉「铆牙」，赏金 {payout}G。{route}处理完回来领赏。",
+    "guild.claimed": "公会办事员：铆牙这单已经结清。北线运料车今天重新发车。南路还有事等人做，先去松原问温缆吧。",
+    "guild.claimed-crew": "公会办事员：铆牙那笔钱已经付清了。刚才过桥的那三辆运料车，拉的就是回收场的第一批旧钢。",
+    "guild.pending": "公会办事员：回收队确认铆牙停机。击破记录核对好了，支付赏金 {payout}G。",
+    "guild.wanted": "公会办事员：铆牙，赏金 {payout}G。{route}记得带回击破记录。",
     "scrapyard.before-home": "围栏南边有一道缺口，旧履带印向东北延伸。",
     "scrapyard.wanted": "最宽的一串履带印穿过围栏缺口，顺着场内旧路往东北。废车堆里传来铁爪拖地的声音。",
     "scrapyard.pending": "夹爪的拖痕断在废车堆旁。{collection}。",
@@ -533,54 +1522,905 @@ export const chapterNpcsData: ChapterNpcContent = {
     "bounty.journal.claimed": "铆牙　已领赏 {payout}G",
     "bounty.journal.pending": "铆牙　已击败，{collection}",
     "bounty.journal.wanted": "通缉　铆牙 · {payout}G\n{route}",
-    "bounty.journal.unseen": "可在锈河镇东北的猎人公会打听通缉",
-    "bounty.objective.claimed": "第一章已完成 · 自由探索锈河地区",
-    "bounty.objective.wanted": "第一章已完成 · 沿镇北回收场支路寻找铆牙",
-    "bounty.objective.unseen": "第一章已完成 · 到猎人公会打听铆牙",
+    "bounty.journal.unseen": "到锈河镇东北的赏金猎人中心，向公会打听通缉",
+    "bounty.objective.claimed": "北线赏金已结清 · 继续南路与自由探索",
+    "bounty.objective.wanted": "铆牙悬赏 · 补好装甲弹药，沿镇北回收场支路追查",
+    "bounty.objective.guild": "锈河悬赏 · 到锈河镇东北的赏金猎人中心查看通缉单",
+    "bounty.objective.unseen": "自由出发 · 去锈河镇东北的赏金猎人中心看公会通缉，或去松原找温缆",
     "camp.drive": "砂舟招手示意你把车留在帐篷外，再步行进营地。",
     "camp.shazhou.before-home": "砂舟：赶着回锈河？常用补给在手边，东边的货我先替你留着。",
     "shazhou.eastern-goods.before-home": "好东西我替你留着。先回锈河镇报个平安，再来谈东边的货。普通补给现在就能买。",
-    "shazhou.eastern-goods.after-home": "短管步枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。",
-    "laoshuan.vehicle": "新零件先收好，别见到插口就硬装。车况、承载和适配都得看清。你回收的机关炮有自己的用处，别急着换。",
-    "ahe.route": "往东走之前，把补给备齐。小树林得下车，密林就别硬钻了，进来时记住车停在哪。",
-    "npc.r01.town.bar.greeting": "坐吧。跑北线的车队都在这儿歇脚。想问哪段路？",
-    "npc.r01.town.bar.road": "早班车说旧桥还能走。要去北边回收场，过桥后找大路北侧的岔口。",
-    "npc.r01.town.bar.town": "通缉单贴在东北的猎人中心。南边大车库左右两个柜台，出镇前记得看看弹仓。",
-    "npc.r01.town.bar.clue": "昨晚一个回收工说，过了围栏缺口有两串车印。铆牙是履带车，跟最宽的那串往东北走。",
-    "guild.greeting": "通缉单在墙上。要查赏金，或是有战果要报，就来柜台。",
-    "guild.reward.wanted": "铆牙悬赏 {payout}G。回收队确认目标停机后，持击破记录到柜台结算。",
-    "guild.reward.pending": "铆牙悬赏 {payout}G，已确认停机。请选择「提交战果」领取。",
-    "guild.reward.claimed": "铆牙悬赏 {payout}G，已结清。",
+    "shazhou.eastern-goods.after-home": "火枪、防沙甲，还有一台巡航C装置，都是东边来的。各一件，卖完这趟就没了。装不装得上，还得看你的车。",
+    "laoshuan.vehicle": "先看承载，再装零件。满车挂炮却走不动，还不如带够装甲。副炮适合清小怪，主炮弹留给硬家伙。",
+    "ahe.route": "东林的小路只能步行，进去前记好停车处。往南找堤站，沿旧公路走，水和药多带一些。",
+    "npc.r01.town.bar.greeting": "坐。车队刚走，凳子还热着。问路，还是问镇上的事？",
+    "npc.r01.town.bar.road": "早班车说旧桥能过。找料场就留意大路北岔口。南边堤站缺水，跑那条线的人越来越少。",
+    "npc.r01.town.bar.town": "东北猎人中心看悬赏，南边大车库补装甲和炮弹。先去趟修理铺吧，你爹认得这镇上大半辆车。",
+    "npc.r01.town.bar.ledger": "昨晚押车的带了本工钱簿来。老鲁失踪快两年了，上个月还签了三趟。锚湾旧仓的阿签留着底单。",
+    "npc.r01.town.bar.ledger-return": "老鲁签完名总画条小鱼。他闺女那时还不识字，认得鱼。你瞧，我这本旧酒账上，条条都不一样。",
+    "npc.r01.town.bar.clue": "收铁的昨晚指给我看，料场缺口有两串印。跟最宽的履带印往东北，别跟着小车绕圈。",
+    "guild.greeting": "通缉单在墙上。认目标、接委托、交战果，都在这个柜台。",
+    "guild.reward.wanted": "铆牙悬赏 {payout}G。确认目标停机后，回柜台提交战果。",
+    "guild.reward.pending": "铆牙已确认停机。选择「提交战果」，领取 {payout}G。",
+    "guild.reward.claimed": "铆牙，{payout}G，已结清。北线运料恢复。",
     "guild.report.wanted": "还没有铆牙停机的记录。回收队确认后再来提交。",
     "town-life.bar.receipt": "今天煮了姜茶。坐暖和了再上路。",
     "town-life.lamp.receipt": "工位灯装上了。以后修东西，再晚也看得清刻度。",
     "town-life.relief.receipt": "这份钱记到驿站账上。补水桶和绷带都还缺货。",
     "town-life.relief.ready": "钱凑足了，水桶和绷带随下一班车送走。公会内西北边挂出了风路捐助纪念牌。",
-    "town-life.retire.closed": "卸下出门的工具包吧。明早铺门照常开，有人等着修车。",
-    "town-life.retire.summary": "车钥匙挂回工位旁。后来每有车队从锈河出发，总有人来修理铺问起这位走过北岸的驾驶员。",
-    "town-life.retire.road-closed": "那天傍晚，你把南路清障的消息带回修理铺。父亲挪开了工作台旁的凳子，让温缆和乔临也坐下。",
-    "town-life.retire.road-summary": "回潮堤站与风阀试车场重新有了来往的车辆。你把旧工牌挂在墙上，开始替走南路的人照看车辆。离开公会之后，你仍能认出每辆车带回来的尘土来自哪里。",
-    "town-life.retire.keeper-closed": "父亲听完守门机停转的消息，把风阀工人带来的小铜钟挂上了门框。「先坐一会儿，今天听听这条路有多安静。」",
-    "town-life.retire.keeper-summary": "试跑道改成了修车与救援的练习场。乔临领着新车队熟悉窄道，温缆在站里教人听辨发动机的杂音。你留在锈河。风大的时候，铺门的铜钟会响，路过的人知道可以停下来修车。",
-    "south-road.mechanic": "回家报平安后，去松原镇战车店找维修南线水泵的温缆。",
-    "south-road.fighter": "温缆已经同行。到鸣沙镇旅店找护路人乔临，打听风阀试车场的断路。",
-    "south-road.clear-track": "乔临已经加入。从回潮堤站经南渡板进入风阀试车场，清除试跑道游荡群。",
-    "south-road.ready": "南路已经恢复通行。可以继续探索，也可回锈河修理铺，与父亲谈隐退。",
-    "south-road.keeper-ready": "南路已经恢复通行。试跑道东南端的风阀守门机却还沿旧轨开火。可以去调查，也可先回锈河修理铺。",
-    "south-road.keeper-cleared": "风阀守门机已经停转，救援车可以驶入东南端。回锈河修理铺与父亲谈隐退时，将开启风阀终局。",
-    "companion.mechanic.before": "我是温缆。你父亲托车队找过你，能回去就好。回潮堤站东边的游荡群堵住了设备堆，修泵的人进不去。你替我们清条路，我把活交接好，就能跟你走。",
-    "companion.mechanic.ready": "堤站来信了，修泵的人已经进场。你带回的运输标记，我认得那道装卸刻痕，鸣沙的乔临也许见过。我带你去找，路上替你照看车。",
-    "companion.mechanic.joined": "破损部件先别扔，留一件回收废料给我试试。真到大破，得送回工坊。先去鸣沙旅店找乔临，那段路乔临走得多。",
-    "companion.fighter.before": "我叫乔临，以前给南线车队护路。温缆还在等堤站的消息，去松原战车店找找。下游那片围栏里的路，我一个人顾不过来。",
-    "companion.fighter.ready": "温缆，你总算来了。我押的补给车被困在试车场外，带伤的人都送到这间旅店了。你们开车压住试跑道，我守住得下车走的缺口。带上我，把南线接回来。",
-    "companion.fighter.joined": "车能开的地方交给你，进窄道时让我走前面。先补好人用装备，回潮堤站南渡板那头就是试车场。清出路，还要把人带回来。",
-    "south-road.pump-cleared": "东堤游荡群已清除，修泵的人终于能靠近设备。回松原镇战车店，把消息带给温缆。",
-    "south-road.mechanic-clear": "温缆请你清理回潮堤站东边设备堆的游荡群。沿锈河南侧旧公路，从南部荒原延伸口进入堤站。",
-    "south-road.mechanic-return": "东堤已经清出维修通道。回松原镇战车店找温缆，商量结伴上路。"
+    "town-life.retire.closed": "父亲接过你的工具包。「明早一起开铺。先吃饭，车明天再看。」",
+    "town-life.retire.hunter": "你把车钥匙挂回墙上。父亲朝门后努努嘴。「那两只木箱别扔。明早来个小徒弟，跟你当年一样，够不着离合。」",
+    "town-life.retire.hunter-summary": "第二天，你替新来的孩子垫好木箱，自己坐到副座。卷帘门一升，晨光照亮了旧路。你拍拍仪表盘，说起那年第一次去北岸领车的事。",
+    "town-life.retire.hunter-home": "清早交给你的车钥匙，傍晚又放回父亲手里。「不出远门也成。把袖子挽起来，搭把手。」",
+    "town-life.retire.summary": "车钥匙挂在工位旁。你留在锈河修车，听过路人带来远方的消息。偶尔有人问起你的旅程，你便指指门外，说路还在那里。",
+    "town-life.retire.road-closed": "你带回南路通车的消息。父亲多搬两张凳子，招呼温缆和乔临坐下。「锅里还有，谁也别急着走。」",
+    "town-life.retire.road-summary": "堤站又有车来，试跑道上的沙慢慢被车辙压平。你留在锈河，给往南的车检查弹仓和水箱。每逢出发，总有人向修理铺挥一挥手。",
+    "town-life.retire.keeper-closed": "父亲推开门，铜钟轻轻响了。「今天没有炮声了。进来吧，给你留了位置。」",
+    "town-life.retire.keeper-summary": "温缆把旧泵交给站里的学徒，乔临领新车队走过窄道。你留在锈河修理铺。南路来的车一停，门边的铜钟就会响，有人递来坏零件，也有人只想坐一会儿。",
+    "town-life.retire.keeper-carry": "你从包里捧出旧铜钟，磕在桌沿上。父亲停了扳手。「我认得这声儿。人都送到了？那就好。挂哪儿，咱俩慢慢挑。」",
+    "town-life.retire.keeper-carry-summary": "铜钟搁在窗台，压住了一叠运料单。每逢南路有车进镇，你就推开窗，向驾驶室里那几张熟面孔招手。",
+    "town-life.retire.keeper-escort": "父亲掀开门帘，看到车上的伤员，转身抓起药箱。「先送人去堤站急救铺。铺子我守着，等你回来。」",
+    "town-life.retire.keeper-escort-summary": "你和乔临沿南路往堤站赶。回头望去，修理铺的门还开着，门口那盏灯一直亮着。",
+    "town-life.retire.keeper-report": "父亲听完守门机停转的消息，替你掸去肩头的沙。「歇一晚。等工人进场，再把车队的铜钟找回来。」",
+    "town-life.retire.keeper-report-summary": "南路又响起车声，试车场的人开始清点设备。温缆和乔临仍往返两地，你留在锈河工位旁，修好一件件沿路送来的零件。",
+    "south-road.mechanic": "南路缺水断运。到松原镇战车店找温缆，问问回潮堤站的检修通道。",
+    "south-road.fighter": "温缆已同行。去鸣沙镇旅店找乔临，他的补给车困在风阀试车场。",
+    "south-road.clear-track": "乔临已同行。从回潮堤站南渡板进入风阀试车场，清除试跑道游荡群。",
+    "south-road.ready": "南路已经恢复通行。继续探索，或回锈河修理铺与父亲谈隐退。",
+    "south-road.keeper-ready": "南路已经恢复通行。东南端的风阀守门机还在开火，救援车被困。可以继续调查，也能先回镇整备。",
+    "south-road.keeper-cleared": "风阀守门机已经停转。东南角还有人敲车门。带能行动的乔临一起下车，调查救援车。",
+    "south-road.keeper-power": "风阀守门机已经停转。先下车去东侧控制箱切断炮带，再带乔临救人。",
+    "south-road.bell-hung": "铜钟已挂回修理铺。继续远行，或回父亲身边谈隐退。",
+    "companion.mechanic.before": "温缆。修车的。回潮堤站东边的游荡群挡住了检修通道，工人进不去。你清出那片设备堆，我就能跟你走。想顺手修泵，留意南边芦苇里的旧筒。",
+    "companion.mechanic.ready": "堤站来信了，路清出来了。好，我收工具。下一站去鸣沙旅店找乔临，他押的补给车困在风阀试车场。南线封箱的事，他也见过一些。",
+    "companion.mechanic.joined": "部件破了，给我花板或修理箱。维修到了{repairLevel}级，大破也能先修成破损。打起来我得下车，拿一件回收废料补装甲。去鸣沙旅店找乔临吧。要赶路，就在「车队与旅途」里用领航器。",
+    "companion.fighter.before": "乔临，给南线车队护过路。我的补给车困在试车场，先得有人把堤站接通。你去松原战车店找温缆，我在这儿等消息。",
+    "companion.fighter.ready": "温缆！工具都背来了？好，算我一个。那批车还困在风阀，得把人带出来。封箱运输我只见过货单，收货写的是旧试车场，箱里装什么我不知道。",
+    "companion.fighter.joined": "宽路你开车，窄道我在前。先补好人用装备，再从回潮堤站南渡板去试车场。清完游荡群，留心东南端的救援车。",
+    "south-road.pump-cleared": "东堤游荡群已清除，检修通道畅通。回松原镇战车店，请温缆同行。",
+    "south-road.mechanic-clear": "去回潮堤站清除东边设备堆的游荡群。沿锈河南侧旧公路，走南部荒原延伸口。",
+    "south-road.mechanic-return": "东堤检修通道已清出。回松原镇战车店，把消息带给温缆。",
+    "opening.wrist": "这手……腕带上有号码。谁在等我回家？",
+    "opening.toolbag": "往东找工具包，靠近后按 E 调查。",
+    "side.family-test.label": "让爹也试试",
+    "side.family-report.label": "聊聊南门试车",
+    "side.search-recycler.label": "打听失踪的那几天",
+    "side.search-bar.label": "打听父亲找人的事",
+    "side.search-review.label": "听父亲说寻人的经过",
+    "side.experiment-guild.label": "查询实验标签与运输标记",
+    "side.experiment-review.label": "整理地下实验线索",
+    "side.repair-pump.label": "安装旧泵备件",
+    "side.start-rescue.label": "下车护送伤员",
+    "side.finish-rescue.label": "交接救援伤员",
+    "side.hang-bell.label": "把铜钟交给父亲",
+    "side.family-test": "父亲翻开旧记事本，摸到那行字。你请他坐上第一辆战车的副座，约好去南门兜一圈。",
+    "side.family-report": "父亲下车，拍了拍还热着的车壳。他没再挑换挡的毛病，只嘱咐你，进镇时把速度放慢。",
+    "side.search-recycler": "回收工说，出事那晚父亲在旧桥边找到了落下的零件，又去了东岸酒吧问车队。",
+    "side.search-bar": "酒吧老板记得父亲问遍过路人，留下一张寻人纸，嘱托大家有消息就送去修理铺。",
+    "side.search-review": "父亲把皱巴巴的纸折好。你说以后出远门会先告诉他，他把纸收回工具抽屉。",
+    "side.experiment-guild": "公会查不到腕带编号，运输标记也没有正式签收记录。办事员建议找熟悉南路装卸的人。",
+    "side.experiment-review": "你把样本记录、实验标签和南路见闻整理在旧纸上。封箱曾经运到试车场，地下实验的幕后仍待追查。",
+    "side.repair-pump": "把从芦苇补给筒取出的备用密封圈装进旧泵，拧紧管接头。泵转了起来，出水管开始有水。",
+    "side.start-rescue": "乔临拆开救援车的卡扣，把伤员扶到安全位置。护送这队人回回潮堤站急救铺。",
+    "side.finish-rescue": "伤员已送到急救铺。工人交给你一只旧铜钟，请你带回锈河修理铺。",
+    "side.hang-bell": "父亲把铜钟挂在门边。钟响了一声。跑南路的车，往后也能在这里停下。",
+    "side.family.notebook": "去回收厂装配层的旧办公室，找那本画着战车的旧记事本。",
+    "side.family.start": "带旧记事本回修理铺，邀请父亲坐上你的第一辆战车。",
+    "side.family.bring": "先把第一辆战车开回锈河，再邀请父亲。",
+    "side.family.drive": "开第一辆战车到锈河镇南门前，再回修理铺与父亲交谈。",
+    "side.family.arrived": "试车顺利，回父亲修理铺聊聊这辆车。",
+    "side.family.done": "父亲坐在副座上，陪你兜到了南门。记事本上的愿望实现了。",
+    "side.search.recycler": "回访回收厂附近的回收工，问问父亲找人的事。",
+    "side.search.bar": "到锈河东岸酒吧确认父亲打听消息的经过。",
+    "side.search.review": "回修理铺听父亲说寻人的经过。",
+    "side.search.done": "寻人启事收了起来，父子约定出远门前先报平安。",
+    "side.experiment.guild": "去锈河赏金猎人中心查询实验标签和运输标记。",
+    "side.experiment.party": "去松原找温缆，再去鸣沙找乔临，了解南路封箱运输。",
+    "side.experiment.fighter": "温缆说乔临押过那批货。到鸣沙镇旅店问乔临，货单上写的收货地点在哪儿。",
+    "side.experiment.terminal": "回访地下样本终端或装配层旧办公室的图纸，核对实验记录。",
+    "side.experiment.review": "返回父亲修理铺，整理调查线索。",
+    "side.experiment.done": "已确认封箱曾经过试车场。样本记录的来源留待下一段旅程调查。",
+    "side.pump.clear": "先清除东堤设备堆的游荡群，旧泵才能安全检修。",
+    "side.pump.spare": "步行搜索堤站南侧芦苇中的旧补给筒，寻找备用密封圈。",
+    "side.pump.full": "取出了旧泵的密封圈。背包已满，腾出{slots}格再来取筒里的零件和药品。",
+    "side.pump.space": "取出了旧泵的密封圈。再腾出{slots}格，就能带走筒里的零件和药品。",
+    "side.pump.supplies": "取走了补给筒里剩下的零件和药品。",
+    "side.pump.ready": "到急救铺旁的旧水泵处，下车安装密封圈。",
+    "side.pump.done": "旧水泵已恢复供水。泵房东面的水退了，去看看露出轮子的巡逻车。",
+    "side.rescue.safe": "切断炮带、击败守门机，再步行靠近被困救援车。",
+    "side.rescue.ready": "车门卡住了，里面还有伤员。请带乔临下车，协助他们离开试车场。",
+    "side.rescue.fighter": "请带仍能行动的乔临到现场，两人都下车协助伤员。",
+    "side.rescue.escort": "伤员已经上路。返回回潮堤站急救铺，完成交接。",
+    "side.rescue.done": "受伤的车队成员已送到急救铺。",
+    "side.bell.deliver": "把从急救铺带回的旧铜钟交给锈河修理铺的父亲。",
+    "side.bell.done": "铜钟已经挂在修理铺门边。",
+    "hunter.opening": "清早，锈河修理铺。你伸手去拉卷帘门，一把沾着机油的车钥匙落进了掌心。",
+    "hunter.father": "父亲：车修好了，回收工在北岸厂外替你验着。出镇沿旧路往西北找他，不用进厂房。车是你的，路自己挑。接活去镇东北的猎人中心。饭在锅里，回来自己盛。",
+    "hunter.father-wait": "父亲：怕走错路？出镇往西北，瞧见北岸厂的磅秤就停。回收工在外头等你。歇够了再走，别把钥匙落下。",
+    "hunter.recycler": "回收工：你爹那辆归途，验好了！车在我北边，靠近后就能上车。装甲只留了薄薄一层，主炮也没装满，回锈河大车库补足再跑远路。想找活干，镇东北猎人中心挂着铆牙的单。",
+    "hunter.recycler-repeat": "回收工：车在路北，你爹连工具都给备齐了。想挣第一笔赏金，去锈河猎人中心看铆牙的通缉。要去南路，先到松原找温缆。",
+    "hunter.recycler-road": "回收工：{vehicle}，这名字我记下了。跑远路前记得去锈河的大车库补装甲，镇东北的猎人中心有活儿。",
+    "hunter.recycler-hunt": "回收工：要找铆牙？从锈河往北，拐上回收场那条岔路。它咬掉过我半边挡泥板，你可别让它贴上来。",
+    "hunter.recycler-report": "回收工：今早头一辆运料车，连块漆都没蹭掉！铆牙的赏金还在锈河猎人中心，记得去领。",
+    "hunter.recycler-clear": "回收工：铆牙一倒，运料车就排上了队。听，磅秤又响了。你爹来问，我就说这条路是你打通的。",
+    "hunter.recycler-bell": "回收工：昨儿送货到你家，一推门，叮的一声。那口铜钟又响了。以前跑南路，听见它就知道车队到齐了。",
+    "hunter.objective.father": "锈河出发 · 先与修理铺里的父亲交谈",
+    "hunter.objective.recycler": "领取归途 · 出镇沿旧路向西北，到北岸厂外找回收工",
+    "hunter.objective.board": "首次驾驶 · 靠近回收工北侧的「{vehicle}」，上车出发",
+    "hunter.journey.start": "清早从锈河修理铺出发，父亲准备把修好的旧车交给你。",
+    "hunter.journey.briefed": "父亲交代了验车地点。出镇沿旧路向西北，在北岸回收厂外找回收工。",
+    "hunter.journey.boarded": "从回收工处领到「{vehicle}」，第一次坐上驾驶席。补给、猎赏和南路，接下来由你选择。",
+    "hunter.field.recycler": "北岸过磅处 · 回收工",
+    "hunter.field.photo": "照片上，你骑在父亲肩头，手里的扳手比胳膊还长。照片下面多了一道新刻痕，旁边写着“今天够得着离合了”。",
+    "hunter.field.notebook-title": "旧记事本",
+    "hunter.field.notebook": "在旧工单底下，你认出了自己小时候画的战车。副驾驶的位置上，歪歪扭扭写着“让爹也试试”。你收好记事本。",
+    "hunter.field.south": "南行，回潮堤站。东边是检修通道。有人在箭头下刻了几个小字：“备用零件藏在芦苇丛里。”",
+    "hunter.field.lift-off": "升降台没电。去东北角找备用电闸。",
+    "hunter.field.power": "合上闸刀，升降台亮起绿灯。指示牌上写着“下层隔离门已开”。步行到西侧升降台可下楼。",
+    "hunter.field.descent": "升降台停在下层。隔离门开着，西边的准备室还有一盏灯亮着。回到升降台前就能上楼。",
+    "hunter.field.terminal": "屏幕停在最后一条出库记录上。领车人签着父亲的名字。东侧转运闸通往装配层。",
+    "hunter.field.window": "隔着观察窗，你看见一副扯断的束具。警报灯早灭了，玻璃上还留着几道爪痕。",
+    "hunter.field.toolbag": "你认出了父亲补过的那道缝。他把工具包落在这儿了。包里还有零件清单和两份急救药。",
+    "hunter.field.record": "屏幕上只剩一串腕带编号。末行写着“适配失败，生命监测中断”。签收人的位置空着。",
+    "lab.terminal.open": "车辆已启动。东侧转运闸已解锁，步行也能回装配层。西侧升降台通往准备室。",
+    "lab.switch.received": "得到{items}",
+    "lab.switch.full": "{bin}已满，补给留在开关旁。腾出空位再查。",
+    "lab.switch.repaired": "战车磨损已修复",
+    "field.cabinet.take": "掀开抽屉的夹层，得到{items}。",
+    "field.cabinet.empty": "抽屉拉到底了。夹层里只剩点铁锈。",
+    "field.cabinet.full": "{bin}已满。东西还在柜里，腾出空位再来取。",
+    "field.supply.full": "{bin}还得腾出{slots}格。东西先留在这里。",
+    "field.supply.take": "得到{items}。",
+    "field.supply.empty": "已经搜过了，没找到别的东西。",
+    "field.depot.empty": "柜门开着，里面已经空了。",
+    "factory.plans.bay": "纸背画着一道暗门。按下图钉，装配层东南角响起一阵铁链声。沿南墙往东，找黄黑斜纹的升降板。",
+    "hunter.journey.depot": "穿过回收厂的转运闸，找到地下维护库",
+    "hunter.journey.power": "接通备用电源，打开下层通道",
+    "hunter.journey.window": "在隔离观察窗里发现破损的束具",
+    "field.radio.hint": "猎区路牌背面装了通话器，能直接联系报信人。",
+    "field.radio.link": "你按下牌背的通话键，接通了{speaker}。",
+    "guild.full": "你带的金币太多了。先存些钱再来，赏金给你留着。",
+    "optics.start": "两片不同的镜片就能装一门炮。装好能拆，工钱可不退。材料放在领队包里。",
+    "optics.ring": "试车场那枚戒指是我闺女的。里头刻着两颗星。你捎回来，我拿宝石镜跟你换。",
+    "optics.strip": "先把炮卸下来，交给领队。拆开不收钱，包里给镜片腾两个空位。",
+    "optics.ring.place": "风阀试车场，外场路标往北四格（16，6）。",
+    "optics.light.place": "废油分离场，西罐区往西两格（4，9）。",
+    "optics.sun.place": "沉井水道，南浅滩往东两格（22，15）。",
+    "optics.glass.place": "断桥货场，西货栈往北两格（9，8）。",
+    "optics.start.journal": "鸣沙装备店收旧镜片，两片配一门激光炮。下车站在标注的格子上，调查脚下。",
+    "optics.finish.journal": "激光炮装好了。还想换个打法，就把炮卸下交给领队，回鸣沙装备店免费拆回镜片。",
+    "freight.c7.place": "回潮堤站，旧泵房路标往北两格（11，3）。",
+    "freight.c7.read": "旧泵抽上来一根铜棒。我把它埋在南渡板路标南边两步。油罐那头的账，记在分离场导向牌北边三步的日记里。",
+    "freight.c6.place": "回潮堤站，南渡板路标往南两格（20，17）。",
+    "freight.c8.place": "废油分离场，分离场导向牌往北三格（14，16）。",
+    "freight.c8.read": "十八日，东卸油台北边两步，埋好银棒。十九日，桥断了。他们让我把密码本送到水道北闸，我就藏在闸南两步。",
+    "freight.c5.place": "废油分离场，东卸油台往北两格（25，9）。",
+    "freight.c9.place": "沉井水道，北闸往南两格（15，8）。",
+    "freight.c9.read": "「白牙」在北闸密封箱南边三步，带扳手。货场指路牌南边三步取钥匙。东桥头南边两步，开金库门。",
+    "freight.b8.place": "沉井水道，北闸密封箱往南三格（17，8），带扳手。",
+    "freight.b6.place": "断桥货场，货场指路牌往南三格（3，18）。",
+    "freight.bf.place": "断桥货场，东桥头往南两格（26，16），带钥匙。",
+    "freight.be.read": "贴纸上是一只咬着螺丝的燕子。反过来看，倒像是燕子叼了枚戒指。",
+    "freight.da.read": "轻轻一碰，兔子就在仪表台上点头。底座刻着一排小字。「长途行车，记得歇脚。」",
+    "npc.r01.camp.south.keeper.greeting": "这里是南岸。左边住店，右边买货。车留在营外。",
+    "npc.r01.camp.south.inn.greeting": "热水还在。全队一晚4G，要歇吗？",
+    "npc.r01.camp.south.trader.greeting": "货箱都在这儿。要买还是要卖，慢慢挑。",
+    "npc.r01.camp.south.keeper.road": "回锈河沿岸找旧公路。锚湾港在营地南偏东，（64，101）是入口。去南河渡口认西南路牌。",
+    "npc.r01.camp.south.keeper.merchant-items": "右边卖药品和路用消耗品。缺什么，去柜台看价。",
+    "npc.r01.camp.south.keeper.merchant-weapons": "右边卖人物武器。带上要用的人，先比过再买。",
+    "npc.r01.camp.south.keeper.local": "空车还停在岸边，饭盒也没人收。问问旁边的南岸住户。",
+    "npc.r01.camp.south.trader.goods-items": "这批是药品和路用消耗品。按人挑，价钱都写在货单上。",
+    "npc.r01.camp.south.trader.goods-weapons": "这批是人物武器。先看谁能用，再和手里的比较。",
+    "npc.r01.world.south_resident.camp-news": "那辆空车留了几只饭盒，车主还没来拿。要找过路车队，可以再往南河渡口问。",
+    "npc.r01.camp.lake.keeper.greeting": "湖风冷，进来暖暖。左边床铺，右边货摊。",
+    "npc.r01.camp.lake.inn.greeting": "炉边有热水。全队一晚6G，要住吗？",
+    "npc.r01.camp.lake.trader.greeting": "湖风大，货都压好了。你先看看。",
+    "npc.r01.camp.lake.keeper.road": "湖面走不了车。出营沿岸绕行，往南回锈河，别朝空船直开。",
+    "npc.r01.camp.lake.keeper.merchant-items": "右边卖药品和路用消耗品。缺什么，去柜台看价。",
+    "npc.r01.camp.lake.keeper.merchant-weapons": "右边卖人物武器。带上要用的人，先比过再买。",
+    "npc.r01.camp.lake.keeper.local": "湖上那条船空着。旁边村民天天收缆绳，比我清楚。",
+    "npc.r01.camp.lake.trader.goods-items": "这批是药品和路用消耗品。按人挑，价钱都写在货单上。",
+    "npc.r01.camp.lake.trader.goods-weapons": "这批是人物武器。先看谁能用，再和手里的比较。",
+    "npc.r01.world.lake_resident.camp-news": "空船一直拴在岸上，响的是绳扣。赶路沿岸走，别把浅水当路。",
+    "npc.r01.camp.west.keeper.greeting": "西河到了。左边投宿，右边交易，过桥先问路。",
+    "npc.r01.camp.west.inn.greeting": "水刚烧开。全队一晚6G，床铺要留吗？",
+    "npc.r01.camp.west.trader.greeting": "过桥带来的货在这边。买卖都先看清价。",
+    "npc.r01.camp.west.keeper.road": "旧桥边的小路适合步行。开车先沿车辙找大路，别硬挤桥边。",
+    "npc.r01.camp.west.keeper.merchant-items": "右边卖药品和路用消耗品。缺什么，去柜台看价。",
+    "npc.r01.camp.west.keeper.merchant-weapons": "右边卖人物武器。带上要用的人，先比过再买。",
+    "npc.r01.camp.west.keeper.local": "河边有新车辙。旁边村民常走旧桥，你可以问问。",
+    "npc.r01.camp.west.trader.goods-items": "这批是药品和路用消耗品。按人挑，价钱都写在货单上。",
+    "npc.r01.camp.west.trader.goods-weapons": "这批是人物武器。先看谁能用，再和手里的比较。",
+    "npc.r01.world.west_resident.camp-news": "桥边近路能步行抄过去。车留在原处，回头还得从这里取。",
+    "npc.r01.camp.ferry.keeper.greeting": "这里是南河渡口。左边床铺，右边货摊，船工在中间。",
+    "npc.r01.camp.ferry.inn.greeting": "床铺没沾河水。全队一晚8G，要住吗？",
+    "npc.r01.camp.ferry.trader.greeting": "货上岸就摆在这儿了。你要什么，先看货单。",
+    "npc.r01.camp.ferry.keeper.road": "北行先认岸边路牌。要过河，先问船工人和车怎么走，别只报人数。",
+    "npc.r01.camp.ferry.keeper.merchant-items": "右边卖药品和路用消耗品。缺什么，去柜台看价。",
+    "npc.r01.camp.ferry.keeper.merchant-weapons": "右边卖人物武器。带上要用的人，先比过再买。",
+    "npc.r01.camp.ferry.keeper.local": "船工一直在核人数和货单。北岸旧铁没到，他正等消息。",
+    "npc.r01.camp.ferry.trader.goods-items": "这批是药品和路用消耗品。按人挑，价钱都写在货单上。",
+    "npc.r01.camp.ferry.trader.goods-weapons": "这批是人物武器。先看谁能用，再和手里的比较。",
+    "npc.r01.world.ferryman.camp-news": "人和车得分开问，别拿一张人票就把车推过来。走陆路先回岸边路牌认方向。",
+    "npc.r01.camp.oasis.keeper.greeting": "先避避风沙。左边有床，右边摆货，井水在营里。",
+    "npc.r01.camp.oasis.inn.greeting": "床铺扫过沙了。全队一晚10G，要歇吗？",
+    "npc.r01.camp.oasis.trader.greeting": "先把手上的沙拍掉，再看货。买卖都在这儿。",
+    "npc.r01.camp.oasis.keeper.road": "出营先认来路。往北走沙路前补好药和防护，风大时别贴水边赶路。",
+    "npc.r01.camp.oasis.keeper.merchant-items": "右边卖药品和路用消耗品。缺什么，去柜台看价。",
+    "npc.r01.camp.oasis.keeper.merchant-weapons": "右边卖人物武器。带上要用的人，先比过再买。",
+    "npc.r01.camp.oasis.keeper.local": "有辆运药的车从北边来过。绿洲住户帮着提过水，可以问他。",
+    "npc.r01.camp.oasis.trader.goods-items": "这批是药品和路用消耗品。按人挑，价钱都写在货单上。",
+    "npc.r01.camp.oasis.trader.goods-weapons": "这批是人物武器。先看谁能用，再和手里的比较。",
+    "npc.r01.world.oasis_resident.camp-news": "运药车从北线来，车缝里都是沙。往那边走，先备药，再检查身上的防护。",
+    "npc.r07.docker.greeting": "锚湾到了。车留在宽路上。阿签还在旧仓里，我正愁找不到人去接他。",
+    "npc.r07.docker.warehouse.before": "库门有钥匙。我这里登记过就能领，检修口也能用扳手打开。进去找验货员阿签。",
+    "npc.r07.docker.warehouse.after": "钥匙开库门，扳手开检修口。两边都能到旧仓，出来还走原路。",
+    "npc.r07.docker.cargo.before": "那趟药车在这里卸过箱。阿签记了货号，得找他核单。",
+    "npc.r07.docker.cargo.after": "你核到了两份单？我只管装卸。白垒收过这车药，去问病院的人。",
+    "npc.r07.docker.cable.before": "缆绳会自己往水里收。下车到缆桩放松它，再回车里打那条钩尾拖轮。",
+    "npc.r07.docker.cable.after": "缆桩已经松了。回车里备好主炮，等拖轮露出船腹。",
+    "npc.r07.docker.bounty.before": "钩尾拖轮挂了 18,000 G。先步行放缆，再上车；停机后回来找我验收。",
+    "npc.r07.docker.bounty.after": "钩尾拖轮停了。回来交战果，我核对后就付这 18,000 G。",
+    "npc.r07.docker.paid.before": "水边还不能靠，先把钩尾拖轮那单办妥。",
+    "npc.r07.docker.paid.after": "这单已经结清，卸货的人敢回码头了。阿签还等着把单据送去白垒。",
+    "npc.r07.inspector.greeting": "我在这儿。先别碰那摞单，我把受潮的两页分开。",
+    "npc.r07.inspector.manifest.before": "货号都是「湾七三」。港口写着药品已装车，白垒回单写着病员已接收。同一栏的签字不一样。",
+    "npc.r07.inspector.manifest.after": "两份单的货号都是「湾七三」，签的是两个人。去白垒核腕带，别只按货箱数人。",
+    "npc.r07.inspector.witness.before": "药箱是我验的。白垒那页是随回程车送来的，我没见过签字的人。",
+    "npc.r07.inspector.driver": "找老鲁的底单？这摞是锈河来的。先把「湾七三」那两页分开，别扯破了签名。",
+    "npc.r07.inspector.driver-checked": "老鲁签了三趟，名字旁边各有条小鱼。三张底单对着灯一照，连鱼尾上溅的墨点都重在一块儿。",
+    "npc.r07.inspector.onward.before": "出仓回锚湾，沿连着白垒的路走。车能到广场，进病院得下车。",
+    "npc.r08.nurse.greeting": "先把车停在广场。旧病区的推床还在响，里面有人等着出来。",
+    "npc.r08.nurse.protection.before": "进病区前先领一只口罩。毛巾、口罩、面具都可护住口鼻，喷口的阀也能关。",
+    "npc.r08.nurse.protection.after": "带好口罩再进。已有毛巾或面具也可用，先看喷口，再找阀。",
+    "npc.r08.nurse.vent.before": "喷口还在轮流作响。顺着墙找总阀，拧停后再通过走廊。",
+    "npc.r08.nurse.vent.after": "总阀已经关了，这趟可以沿走廊去找病人。",
+    "npc.r08.nurse.stretcher.before": "担架螳守着病床区。它停下之前，别往推床声里闯。清掉它，去看看老周。",
+    "npc.r08.nurse.stretcher.after": "担架螳停了。去病床边确认老周能走，再把他带到出口。",
+    "npc.r08.nurse.van.before": "白栈是这儿的救护车。老周还没回来，钥匙我得留着。",
+    "npc.r08.nurse.van.after": "白栈的后座能放平。你们肯回头接人，车交给你们，我放心。",
+    "npc.r08.nurse.rescue.before": "老周还在病床区，先清出通路。他的腕带可能能对上你说的货号。",
+    "npc.r08.nurse.rescue.after": "老周已经出来了。我给他换了腕带，旧的先收着，等货单核清。",
+    "npc.r08.nurse.reward.before": "救出老周后带消息回来。担架螳和救援这一单共 24,000 G，由我核验。",
+    "npc.r08.nurse.reward.after": "24,000 G 已经结清。旧病区恢复前，我会守着这道门。",
+    "npc.r08.patient.greeting": "你是来接人的？我能走，先让我把鞋穿好。",
+    "npc.r08.patient.wristband.before": "腕带背面是「湾七三」。车上有人念过这个号，后来只听见推床轮子响。",
+    "npc.r08.patient.journey.before": "我上车时坐在靠门的位置。到这里，换了推床和腕带，没人问我从哪里来。",
+    "npc.r08.patient.driver": "有人拍了两下车门，喊了声「老鲁，走吧」。我就挨着驾驶室坐。那张椅子一直空着。",
+    "npc.r08.patient.driver-safe": "那晚我在车里嘀咕了一声冷。前头明明没人，暖风却开了。你说，老鲁听得见吗？",
+    "npc.r08.patient.return.before": "通路清了，我就跟你去门口。走慢些，我脚还有点麻。",
+    "npc.r08.patient.return.after": "我已经出来了。你带走旧腕带吧，别再让他们把人和箱子记在一栏。",
+    "npc.r07.equipment.greeting": "木板滑，衣服湿了更重。人物用的东西摆这边，挑合身的。",
+    "npc.r07.equipment.equipment.before": "上栈桥得靠自己走。先看看手里的武器，再试防具，钱留些给回程。",
+    "npc.r07.vehicle.greeting": "车都进港了？报个车名就行。炮和发动机分开称，给装甲留点分量。",
+    "npc.r07.vehicle.load.before": "发动机承重得装得下炮和货。换炮时看弹仓、剩余载重，再决定带多少装甲。",
+    "npc.r08.equipment.greeting": "进病区走窄门，手里的武器先选稳。要给谁换，叫他来试。",
+    "npc.r08.equipment.defense.before": "护具先试合身。消毒喷口还得看阀门，口鼻用毛巾、口罩或面具护住。",
+    "npc.r08.vehicle.greeting": "车停广场就好。炮和发动机在这边挑，回程的装甲、炮弹也得留钱补。",
+    "npc.r08.vehicle.return.before": "换件先看余重。病院里面要步行，车在外头等，别把返程的补给钱全花了。",
+    "port.key.received": "你收好库门钥匙。老梁指向旧仓，提醒你记住停车的位置。",
+    "port.key.full": "领队的道具包已满。老梁先替你留着库门钥匙，腾出一格就能领。",
+    "port.key.repeat": "库门钥匙已经领过。拿钥匙开库门，或用扳手走检修口。",
+    "port.gate.locked": "库门需要钥匙，检修口可用扳手打开。码头工老梁那里能领取库门钥匙。",
+    "port.gate.key-open": "你转动库门钥匙，拉开锈住的门闩。通往旧仓的路开了。",
+    "port.gate.wrench-open": "你用扳手松开检修口的螺栓，移开门板。里面能通向旧仓。",
+    "port.gate.open": "这处门闩已经打开，可以通行。",
+    "port.manifest.received": "你核下两份单据。同车货号「湾七三」，港口签收药箱，白垒签收病员。两处的签字不同。",
+    "port.manifest.repeat": "两份单据已经核过。带着「湾七三」这个货号，去白垒病院问腕带。",
+    "port.cable.release": "你松开缆桩，放出压在船腹下的缆绳。水里传来铁钩刮过船壳的声音。",
+    "port.cable.repeat": "缆桩已经松开。回战车后可以迎击钩尾拖轮。",
+    "port.tug.bound": "缆绳绷得很紧，拖轮藏在水下。先下车调查缆桩，放缆后再回车迎击。",
+    "port.tug.victory": "钩尾拖轮不再收缆，铁钩沉进浅水。回码头找老梁核验战果。",
+    "port.tug.reward": "老梁核过拖轮的残骸，付清 18,000 G 赏金。港口这单已经结清。",
+    "port.tug.reward-repeat": "钩尾拖轮的 18,000 G 已经领取。老梁正在安排卸货。",
+    "ward.mask.received": "你收好一只口罩。林护士提醒你护住口鼻，沿墙找消毒喷口的总阀。",
+    "ward.mask.full": "领队的道具包已满。林护士把口罩放回抽屉，等你腾出一格再拿。",
+    "ward.mask.repeat": "林护士给的口罩已经领过。进病区前检查随身防护，再去找总阀。",
+    "ward.protection": "毛巾、口罩、面具可用于护住口鼻。喷口作响时留意脚下，关掉总阀再往里走。",
+    "ward.vent.off": "你拧停总阀。喷口的嘶声渐渐消失，走廊里的白雾散开了。",
+    "ward.vent.repeat": "总阀已经关闭，消毒喷口没有继续喷气。",
+    "ward.vent.active": "喷口嘶嘶作响，白雾涌过脚边。沿墙找到总阀，可以停掉喷气。",
+    "ward.patient.blocked": "病床区的门后传来铁轮声。担架螳还在，先清出能带人离开的通路。",
+    "ward.patient.rescued": "老周已经走出病院。带着印有「湾七三」的腕带，去找林护士。",
+    "ward.patient.repeat": "老周在护士身边坐下，指了指你手上的旧腕带。",
+    "ward.stretcher.victory": "担架螳的轮轴卡住，病床区安静下来。进去确认病人的情况。",
+    "ward.reward": "林护士确认老周已经脱险，付清 24,000 G。担架螳与救援这一单已经结清。",
+    "ward.reward-repeat": "这次救援的 24,000 G 已经领取。林护士收好了结算记录。",
+    "ward.patient.escort": "老周扶着你站了起来。他腕带背面印着「湾七三」。带他从南门走回白垒镇。",
+    "ward.patient.safe": "林护士给我留了床。你去忙吧，这回我哪儿也不去了。",
+    "ward.nurse.safe": "老周已经安顿好了。你送来的腕带，我和单据放在了一起。",
+    "port.docker.return": "验货的事，阿签都跟你讲了吧？",
+    "port.cable.clear": "绞钩已经拖上岸了。缆绳不再往水里滑。",
+    "film.ruins": "一场大破坏，熄灭了旧世界的万家灯火。",
+    "film.mainframe": "二十年前，猎人们炸毁了那台下令灭绝人类的计算机。",
+    "film.patrol": "可荒野上的战车，再也没等到停火的命令。",
+    "film.beasts": "变异的野兽，霸占了水源。",
+    "film.well": "幸存的人，守着仅剩的几口井，建起了镇子。",
+    "film.bounty": "各镇凑钱，挂出了悬赏。",
+    "film.hunters": "赏金猎人开着战车，一条路，一条路地往外打。",
+    "film.convoy": "第四年，车队终于过了锈河。",
+    "film.winter": "第十二年，北方的病区断了药。",
+    "film.medicine": "修车匠教会了机器开车。药车，日夜不停地往北走。",
+    "film.drivers": "可这两年，锈河镇的司机，接连失踪。",
+    "film.ledger": "工钱簿上，却还有他们新签的名字。",
+    "npc.r09.lockman.greeting": "脚下当心。听见铁管子里打雷，就离水边远点。",
+    "npc.r09.ferryman.greeting": "来，踩稳了。回旧闸的船不收钱，走的时候人头可得点清。",
+    "npc.r09.master.greeting": "锈河来的？等我把这页纸揭开。盐结得太厚，账都粘住了。",
+    "npc.r09.inn.greeting": "船开前我去叫你。全队住一晚十六块，床单刚晒干。",
+    "npc.r09.equipment.greeting": "先把枪口的盐抖掉。看弹筒，还是看看飞龙火？",
+    "npc.r09.vehicle.greeting": "镇里的车，我挨辆称。你挑好炮，我算算还能披多少装甲。",
+    "lock.water.before": "下车拧开北边的侧阀。把钻头清走，再去阀南边开排水泵。水一退，闸顶就能走车。",
+    "lock.water.after": "闸顶干了。西南那艘旧船也露了舱门，下车进去瞧瞧。",
+    "lock.bubble.before": "看水面，泡泡往上游跑的地方，就是逆流钻。先开侧阀，它就潜不下去了。赏金两万八。",
+    "lock.bubble.after": "往常一开泵，那东西就钻到叶轮里。今晚总算能听见水声了。",
+    "lock.ferry.before": "修好北边绞盘就有船。赶路的话，东边盐滩也能过，绕得远点，省张船票。",
+    "lock.ferry.after": "上船往北走。人走左边栈桥，车走右边栈桥。回程不收钱。",
+    "salt.chain.before": "西南角那根锚链，绷直了就要扯车。看准它盯的车，赶紧防御。也可以下车先把链子斩了。",
+    "salt.chain.after": "没了那头拖锚兽，夜船也敢点灯了。听，岸上又有人喊着卖热汤了。",
+    "salt.price.before": "旧闸过来，人票八块，车票一百二。等闸顶能走车，车票降到四十。回程我捎你。",
+    "salt.price.after": "如今车票四十，人票八块。回旧闸照样免费。要是怕晕船，走东边闸顶就成。",
+    "salt.book.before": "你看这三年，七号车位的工钱，一笔没落。那位置一直空着。找站长，他还留着修车的底账。",
+    "salt.book.after": "那张修车单是我送来的。锈河那位老师傅把工钱划了，说孩子头一回补胎，怕补不牢。",
+    "salt.seat.before": "七号车一直没回来。工钱却照领。拿这笔账跟锚湾旧仓的签收单对对看。",
+    "salt.seat.after": "你说「湾七三」？我这儿，七号车的最后一趟也押着这批药。那张回单上写的是病人吧？",
+    "salt.route.back": "从南边栈桥回去。步行过河的，车还在对岸。到了旧闸，往西就回白垒。",
+    "salt.weapon.help": "弹筒打一个，劲儿大。飞龙火能扫一片，得让格斗家来使。",
+    "salt.load.help": "BUL1 能驮二十三吨。115T型炮重两吨八，弹仓跟着炮走，装好再去补满。",
+    "lock.objective.east": "老周已获救。沿白垒东路去旧船闸，南路回锚湾。",
+    "lock.objective.choose": "北边修绞盘乘船，东侧盐滩绕行。想通闸就找罗闸工。",
+    "lock.objective.drill": "侧阀已开。打倒北边的逆流钻，再开排水泵。",
+    "lock.objective.pump": "逆流钻已经停转。下车启动排水泵，打通闸顶。",
+    "lock.objective.claim": "找西侧罗闸工领 28000G。开侧阀、启动排水泵即可通闸。",
+    "lock.objective.open": "闸顶已通车，往北到盐渡。西南废船舱可步行进入。",
+    "lock.objective.ferry": "绞盘已修好。往北乘船，人走左、车走右。东侧可绕行。",
+    "lock.objective.hold": "废船舱深处有只箱子。面向它调查。",
+    "lock.objective.exit": "船舱已搜过。沿南侧舱门回旧船闸。",
+    "salt.objective.claim": "找栈桥边的船工桂嫂，领 36000G 赏金。",
+    "salt.objective.ledger": "在镇中找陶站长查空车位。栈桥边的桂嫂知道船账的事。",
+    "salt.objective.chain": "西南栈桥有拖锚兽。先下车斩链，或防住它的拖拽。",
+    "salt.objective.hunt": "锚链已断。去西南水边迎战拖锚兽。",
+    "salt.objective.return": "走南边栈桥免费返回旧闸。旧站路签上记着渡口和绕路。",
+    "lock.valve.turn": "转了三圈，水流慢下来。上游露出半截钻头。",
+    "lock.valve.repeat": "侧阀已开，压力表的指针落到了底。",
+    "lock.pump.pressure": "表针顶在红线上。先到北边拧开侧阀。",
+    "lock.pump.blocked": "泵轴被钻头卡住了。清掉北边的逆流钻再来。",
+    "lock.pump.open": "闸里的水退了下去。闸顶路障升起，西南的旧船露出了舱门。盐渡车票降到 40G。",
+    "lock.pump.repeat": "水位已降到底，闸顶可通车，西南废船舱可步行进入。",
+    "lock.winch.repair": "你把钢索绕回绞盘。对岸响了两声汽笛。北边的渡船开了。",
+    "lock.winch.repeat": "绞盘转得很稳。北边栈桥可以上船。",
+    "lock.drill.hint": "罗闸工指着上游翻涌的气泡。逆流钻悬赏 28000G，可以先下车开侧阀。",
+    "lock.drill.victory": "逆流钻卡在碎石里，不动了。回旧船闸找罗闸工领赏。",
+    "lock.drill.reward": "罗闸工在通缉单上按了手印。领到 28000G。",
+    "lock.drill.after": "钻头清掉了。打开侧阀，再启动排水泵。",
+    "salt.chain.cut": "你用岸边的断链钳绞断锚链。剩下的半截滑进水里，拖锚兽再也拖不动车了。",
+    "salt.chain.repeat": "断掉的锚链盘在岸上。往南就是拖锚兽的老窝。",
+    "salt.chain.clear": "断锚捞上来了。船工把它垫在了跳板底下。",
+    "salt.anchor.hint": "船工指着西南角的断锚。拖锚兽悬赏 36000G。下车先断链，能保住车。",
+    "salt.anchor.victory": "锚爪松了，渡船靠了岸。短栈桥尽头有只木箱。回盐渡找桂嫂领赏。",
+    "salt.anchor.reward": "桂嫂把湿漉漉的通缉单摊开。领到 36000G。",
+    "salt.anchor.paid": "这笔赏金已经结清。渡船照常往返。",
+    "salt.ledger.reveal": "七号车位空了三年，月月有人签领工钱。站长从账页里抽出一张修车单。落款是父亲的修理铺，下面还有一行小字。「孩子初次补胎，免收工钱。」",
+    "salt.ledger.journal": "盐渡七号车位空了三年，仍有人领钱。回锈河问问父亲，头一回补胎修的是哪辆车。",
+    "salt.pass.give": "陶站长抄了一张「旧站路签」。在「道具」里选中路签，随时能看。",
+    "salt.pass.read": "旧闸北岸往盐渡，徒步走左桥，车走右桥。人票8G，车票120G，排水后40G。步行过河，车留在原岸。回旧闸免费。东侧盐滩可绕行。",
+    "npc.r10.keeper.greeting": "脚底这道白线，看见了吧？我上回换班，水才到这儿。看水位，得认准这道线。",
+    "npc.r10.bridge.inn.greeting": "大车一过桥，床就晃两下。睡不惯就挑里间。二十块，够你们全队了。",
+    "npc.r10.bridge.equipment.greeting": "靴子翻过来我看看。底上有眼的，别穿着下水。桥墩底下漏电。",
+    "npc.r10.bridge.vehicle.greeting": "瞧见那一排钉子没？你拿主炮一颗颗敲，我这把铆钉炮早收工了。",
+    "npc.r10.porter.greeting": "往回走的人脚跟重。你看这两行车辙，回来的那道浅多了。",
+    "npc.r10.wind.inn.greeting": "二十四块，楼上的床随你们挑。夜里要是听见铃响，把窗扣紧，别往井边跑。",
+    "npc.r10.wind.equipment.greeting": "风镜试试松紧。脸颊上留条缝，沙子就往眼里钻。",
+    "npc.r10.wind.vehicle.greeting": "上坡踩到底还往下滑？先看看发动机。多挂一层铁，未必就走得更远。",
+    "npc.r09.master.roads": "西口出去是桥腹，找看水尺的江尺。东口出去是风井，问扛药箱的沙禾。只要通一边，就有路标带车往北走。",
+    "npc.r09.master.roads-after": "两边都有人跑车了。桥腹那班把药交到我这儿，风井那班接着送。交班得按手印，空车可按不了。",
+    "npc.r10.keeper.drain": "水尺最底下那道刻线，早给淹了。从这儿往东北走，桥边有只闸轮。下车拧开它，水退了，桥下的门也就露出来了。",
+    "npc.r10.keeper.drain-after": "你看，最低那格露出来了。北面桥墩底下有道门，进去找找护屏。装在谁的车上，就替谁挡电。",
+    "npc.r10.keeper.hunt": "东边那三只钉在桥墩上，碰水就带电。先排水，再用打整组的副炮扫。谁把它们拔了，我给四万二。",
+    "npc.r10.keeper.hunt-after": "桥底下那几声脆响，刚开始我还以为你把桥打穿了。走，去看看水尺。",
+    "npc.r10.keeper.relay": "那年北边断药，车走到桥头，司机就把钥匙递给下一班。你瞧，水尺背面还刻着值夜人的名字。",
+    "npc.r10.keeper.relay-after": "昨晚上交班，新来的小子也往水尺背面刻了个名。一刀一刀刻的，我在上头听得真切。",
+    "npc.r10.porter.well": "井东那两道车辙，一深一浅。深的是满载的药车，顺着它找。你走到老井正北三格，下车查脚底。",
+    "npc.r10.porter.well-after": "站台底下挖出一箱备用镜片，我让人抬到西北角的装备铺了。走中间那道坡就能到。",
+    "npc.r10.porter.hunt": "井西北的沙包一响，小虫就跟着钻出来。先挖开旧站台，堵住一条虫道。留主炮打大的，四万八我给你结。",
+    "npc.r10.porter.hunt-after": "风一吹，我还当它又在叫。走近才看清，是井绳上落了个空水罐。",
+    "npc.r10.porter.relay": "我爹跑药车那阵，车顶绑两把扫帚。换人就扫一次沙，底下那块铁牌写着下一班的名字。",
+    "npc.r10.porter.relay-after": "今天轮到我接车了。你瞧，牌上写的「沙禾」，末笔还没干呢。",
+    "npc.r10.wind.equipment.lens": "货箱还压在旧站台下面。水井往北数三格，你下车找找。",
+    "npc.r10.wind.equipment.lens-after": "光镜、眼镜各有一片。带去鸣沙装备店的镜片工房，付一万六工钱，能配出激光炮200。",
+    "npc.r10.bridge.vehicle.rivet": "轻型铆钉炮重九百公斤，一梭能扫同组。拿来拔桥下那排钉子，正好省下主炮弹。",
+    "bridge.rivets.victory": "三枚带电的钉子落进淤泥。回桥下找看水尺的江尺领赏。",
+    "bridge.rivets.reward": "江尺逐一清点三只断钳，在通缉单上签了字。领到 42000G。",
+    "bridge.rivets.before": "桥东的钉群悬赏 42000G。先下车拧开东北闸轮，退水后再用副炮扫一排。",
+    "bridge.rivets.open": "东面的桥能通车了。带组攻副炮去清钉群，赏金 42000G。北边机房有护屏。",
+    "bridge.rivets.paid": "钉群的赏金已结清。桥下只剩水声。",
+    "bridge.sluice.open": "闸轮转过半圈，桥下露出最后一道水刻。东侧跨渠桥可以走车了，北面的机房也露出了门。",
+    "bridge.sluice.repeat": "水面已经退到尺底。北面的机房只能步行进入。",
+    "wind.brood.victory": "沙里最后一声钟响断了。回老井西边，找沙禾领赏。",
+    "wind.brood.reward": "沙禾把一包卷得紧紧的纸钞塞给你。领到 48000G。",
+    "wind.brood.before": "井西北的沙钟母虫悬赏 48000G。井东车辙旁有线索，先找到站台能少对付一只小虫。",
+    "wind.brood.open": "站台堵上了一条虫道。去井西北打沙钟母虫，留主炮打大的。赏金 48000G。",
+    "wind.brood.paid": "母虫的赏金已付清。井边又有人排队打水了。",
+    "wind.tracks.found": "两道车辙深浅相反。载重的那道绕过井口，断在老井正北三格。站到那里，下车调查脚下。",
+    "wind.tracks.done": "深车辙一直通到旧站台。井边的运货车又跑起来了。",
+    "wind.platform.open": "脚底传来一声空响。你扒掉浮沙，掀起压在旧站牌上的铁板。中间的坡道通了，脚夫把镜箱抬往西北装备铺。",
+    "north.marker.give": "铁牌背面刻着两条北线。收好「北方路标」，在道具里可以反复查看。",
+    "north.marker.both": "两边的交班地点都齐了。回盐渡，站长东边的白牌下挂着接力簿。",
+    "north.marker.bridge": "河谷线通了，桥腹东桥可走车。要找高地线，从盐渡东口去风井，在老井正北三格下车查脚底。",
+    "north.marker.wind": "高地线通了，风井中坡可走车。要找河谷线，从盐渡西口去桥腹，在东侧跨渠桥旁下车拧闸轮。",
+    "north.marker.ready": "桥腹的桥和风井的中坡都通车了。回盐渡找陶站长，选「排药车的班」。",
+    "north.marker.joined": "交班地点为盐渡旧站。桥腹夜班送到站里，风井早班接车。每次换人都得本人签字。",
+    "north.roster.empty": "最后一页只有车号，司机那栏空着。西去桥腹，转开闸轮。东去风井，在老井以北找到旧站台。",
+    "north.roster.bridge": "夜班已有人签字。早班还差风井的脚夫。从盐渡东口出发，找老井西边的沙禾。",
+    "north.roster.wind": "早班的脚夫到了。夜班还差桥腹的看守。从盐渡西口出发，找江尺打听水位。",
+    "north.roster.ready": "江尺认下夜班，沙禾认下早班。两行名字中间留着一个空格。找左边的陶站长排班。",
+    "north.roster.joined": "昨夜，江尺。今晨，沙禾。两枚新鲜的指印按在同一个车号下面。车号旁边，写着「交车时两人都在」。",
+    "side.north-relay.label": "排药车的班",
+    "side.north-relay": "陶站长把空车领薪的旧页折起，另铺一张白纸。江尺送到盐渡，沙禾接着往北跑。第一次交班，两个人一块儿按了手印。",
+    "bridge.objective.claim": "到桥下找江尺领 42000G。水尺在镇南。",
+    "bridge.objective.wheel": "下车拧开东北面的闸轮，排水露出机房。",
+    "bridge.objective.hunt": "水已退。北侧机房有护屏，东侧钉群可用组攻副炮打。",
+    "bridge.objective.vault": "桥下机房北侧有只箱子，调查可得护屏。",
+    "bridge.objective.exit": "护屏已收好。沿南门回桥下取车。",
+    "wind.objective.claim": "到老井西侧找沙禾领 48000G。",
+    "wind.objective.tracks": "老井东面有两道车辙。下车调查，找出旧站台。",
+    "wind.objective.platform": "站到井口正北第三格，下车调查脚下。",
+    "wind.objective.hunt": "井西北的母虫会召来幼虫。先清小的，主炮留给母虫。",
+    "north.objective.roads": "从盐渡西口去桥腹，东口去风井。两条路任选一条。",
+    "north.objective.bridge": "河谷已通。盐渡东口可到风井，找脚夫沙禾。",
+    "north.objective.wind": "高地已通。盐渡西口可到桥腹，找水尺看守。",
+    "north.objective.ready": "两条路都通了，找盐渡的陶站长排药车的班。",
+    "north.objective.joined": "药车已有人接班。盐渡站长旁能查接力簿。",
+    "npc.r11.crane.greeting": "退开，别站在绳圈里！桥下挂着俩人，旁边漂着药箱。绳子只够吊一头。",
+    "npc.r11.driver.greeting": "我拦的那辆药车，门上还挂着我妹的名牌。",
+    "npc.r11.falls.inn.greeting": "一宿二十八。睡靠墙那排吧，外头瀑布响，尽做下雨的梦。",
+    "npc.r11.falls.equipment.greeting": "我这刀，湿透的麻缆也能一刀断。那门迫击炮得交给当兵的。",
+    "npc.r11.falls.vehicle.greeting": "一三五，三十二发。要是连装甲也想多带些，看看那台 HUN2。",
+    "npc.r11.radio.greeting": "七点零三，盐渡签收。七点零三，塔集签收。你瞧，两个地方填的都是闻苇。",
+    "npc.r11.wei.greeting": "收得到吗？把耳朵贴近些。别报我的车号。",
+    "npc.r11.tower.inn.greeting": "三十二块，睡到早班响铃。床头的喇叭，嫌吵就拿袜子堵上。",
+    "npc.r11.tower.equipment.greeting": "用标灯枪的得抢先开火。看见那点亮光，大伙儿就知道该朝哪儿打。",
+    "npc.r11.tower.vehicle.greeting": "高炮足有四吨八。先看看车上还空几吨，别把护身的装甲全扒了。",
+    "npc.r11.crane.scythe": "过桥往右找上台铃。敲响它，那只铁镰就会上平台，炮口才跟得住。赏金六万，我这儿结。",
+    "npc.r11.crane.scythe-after": "绳上再没东西往下爬了。往后半夜听见钢丝响，那就是起风。",
+    "npc.r11.crane.rescue": "有人先上岸，药箱就会漂到事故车下。药箱先上岸，就得去北边的铃架放救生绳。",
+    "npc.r11.crane.rescue-after": "我把今天的事记在绞盘背面了。两个活人，一箱药，全上来了。",
+    "npc.r11.falls.inn.message": "老闻在河边盯着那辆药车，水都快没过他膝盖了。去问他要把开匣子的钥匙。",
+    "npc.r11.falls.inn.message-after": "老闻留了话。碰见他妹妹，千万听她自己说。别跟着车上那块破牌子跑。",
+    "npc.r11.falls.inn.road": "往西进炭林南口，再从东南那条路下去，能抄到塔集。用不着掉头回盐渡。",
+    "npc.r11.falls.vehicle.weights": "旧炮带几发收起来，装回去还是几发。新炮自带一仓弹。",
+    "npc.r11.radio.echo": "东边那台黑炮冒我的名头发车。三楼拉下闸，两台分身就不见了。七万八，得回来找我。",
+    "npc.r11.radio.echo-after": "这回对面总算肯等我把一句话说完了。那些假回音全没了。",
+    "npc.r11.radio.voice": "旧塔二楼那部应答机，夜里有人在敲话筒。先听，再上三楼拉闸。",
+    "npc.r11.radio.voice-after": "断了电也能查。看我东边那张签收单，抬头写着来电的地方。",
+    "npc.r11.radio.manual": "塔顶那盏灯自己报站，连车没到都报。底下还有人肯拿笔记账。",
+    "npc.r11.radio.manual-after": "我把车号念一遍，司机自己答一遍。炭林往北的消息，认纸上这行「北线中枢」。",
+    "npc.r11.tower.inn.road": "沿塔集东路去炭林南口，转西南走便是鸣瀑。走西边也能绕回盐渡。",
+    "npc.r11.tower.equipment.flare": "照中一个，趁光还在，后出手的同伴打它更准。换个靶子就不管用了。下一轮得再照。",
+    "npc.r10.keeper.falls": "桥腹往西走就到鸣瀑。山水下得急，过桥前找绞盘边的邹钩。",
+    "npc.r10.porter.tower": "从风井东边上高地，塔集的程笛在塔门外。你问她，怎么一辆车能同时到两个站？",
+    "side.take-tuner.label": "装上短波校准盒",
+    "side.take-tuner": "程笛把校准盒接到车台上。「听见自己的车号，就架稳车。别的车照常开火。」",
+    "tower.tuner.detail": "「假信标熄了，空下来的短波能听清谁被锁车。把车开过来，我给你接上。」",
+    "tower.tuner.park": "「把自己的车停在报务台跟前。下车来找我，天线就差这一截。」",
+    "tower.tuner.waiting": "塔集改用人工报站。把自己的车停在报务台旁，下车找程笛装短波校准盒。",
+    "side.take-line.label": "领取双程救援索",
+    "side.take-line": "邹钩把绳盘扣上车尾。「拉回来就挂着走。要卸，进整备找『车队与旅途』。」",
+    "falls.line.detail": "「两趟都跑完了，这盘索归你。野外有车趴窝，十二格车道够得着，就能把它拉回来。」",
+    "falls.line.park": "「开自己的车停到吊机跟前，下车喊我。得把这盘索固定在车尾。」",
+    "falls.line.waiting": "吊车工邹钩留了一盘双程救援索。把自己的车停在吊机旁，下车找他领。",
+    "side.lift-people.label": "先吊人上岸",
+    "side.lift-people": "两个落水人都被吊了上来，药箱漂到事故药车下。",
+    "side.lift-medicine.label": "先吊药箱",
+    "side.lift-medicine": "药箱安稳落地，两个人还抱着桥柱。",
+    "side.lift-people.return.label": "把人拉上来",
+    "side.lift-people.return": "把救生绳接回绞盘，落水者都上了岸。",
+    "side.lift-medicine.return.label": "吊回药箱",
+    "side.lift-medicine.return": "黄钩吃上了劲，药品完好无损。",
+    "side.cut-signal.label": "拉闸停假信标",
+    "side.cut-signal": "假信标停发，塔集改用人工报站。",
+    "falls.crane.people": "绳子还够来一趟。去东边的事故药车，把黄钩挂到药箱上。",
+    "falls.crane.medicine": "人在桥柱底下！过桥，去上台铃旁边放绳。",
+    "falls.crane.hook": "黄钩挂稳了，搭把手，再摇一圈！",
+    "falls.crane.rope": "桥底下俩人都攥住绳了。咱们一块儿拉。",
+    "falls.crane.done": "听见吗？岸边那两位又在吵谁开车了。吵吧，人都在就好。",
+    "falls.crane.people-detail": "把两名司机救上岸，随后去事故药车找药箱。",
+    "falls.crane.medicine-detail": "先保住药瓶，再去北岸上台铃放绳救人。",
+    "falls.hook": "白药箱卡在车轴下。你把黄钩穿进把手，朝邹钩挥了挥手。可以回绞盘吊药了。",
+    "falls.rope": "你把铃架上的绳子抛到桥下。一双手接住绳头，又递给身后的人。快回绞盘拉人。",
+    "falls.lure": "铜铃一响，水下的钢索猛地绷直。悬索镰爬上平台，露出了肚子下的接缝。",
+    "falls.lure.repeat": "钢索已松，悬索镰还守在铃东边的上平台。",
+    "falls.lure.clear": "铃铛撞在空荡荡的钢架上，这回没有东西爬上来。",
+    "falls.driver.first": "她叫闻苇。踩刹车前，总要轻点两下。昨晚那车也点了两下。可我爬上去，座上只有根铁杆。",
+    "falls.driver.heard": "你听见小苇了？让我等她自己选？……头一回跑夜车，她也是这么说的。好，我去找她。听她的。",
+    "falls.driver.lost": "塔上没声了？那就看车上那本簿子。谁动过她的刹车，我一笔一笔都记着。",
+    "falls.key.give": "闻岬把「旧车钥匙」塞到你手里，顺着车辙走远了。去东边调查事故药车，用钥匙开记录匣。",
+    "falls.key.read": "钥匙柄刻着七号车位。到鸣瀑镇绞盘东侧，步行面对事故药车，选「调查」。",
+    "falls.truck.locked": "驾驶台下有个上锁的记录匣。车窗边刻着一个「岬」字。旁边那位老驾驶员也许有钥匙。",
+    "falls.truck.read": "七号车位，修车记录。四月初九拆下脚踏板。十一日起，操纵杆每次停车仍会轻点两下。指令来自北线中枢。签字，闻岬。",
+    "falls.truck.cross": "单上写着闻苇的名字。她的车却早就没人踩刹车了。",
+    "falls.scythe.victory": "最后一根钢索垂进水里。回鸣瀑南岸找吊车工邹钩领赏。",
+    "falls.scythe.reward": "邹钩把六沓钱压在绞盘上。领到悬索镰的赏金 60000G。",
+    "tower.radio.silent": "停了假信标，司机们得自己应声了。要查以前是谁报的，翻我东边的纸单。",
+    "tower.radio.contact": "刚才那几下敲话筒的声音，你也听见了？我在最后一下底下画了个圈，省得谁再抄一遍。",
+    "tower.radio.proof": "两地报的是同一个时刻，连签名里那滴墨都没差。原件只有一张，在北线中枢。",
+    "tower.echo.victory": "一道假回音也听不见了。回塔门外找报务员程笛领赏。",
+    "tower.echo.reward": "程笛划掉伪报机的车号，数给你 78000G。收据上只让你签了一次名。",
+    "tower.paper": "两张签收单，一张盐渡，一张塔集。都是七点零三，都签着闻苇。落款的墨点分毫不差。纸背印着「北线中枢转发，炭林以北」。",
+    "tower.paper.match": "发车牌上七点零三那栏是空的。那天根本没发车。",
+    "tower.list": "七号药车，七点零三。发车牌上这行被擦掉了，下面的小字写着「驾驶员未到」。",
+    "tower.list.manual": "新排的班次用粉笔写着。报车号，等人答，最后一笔由司机自己填。",
+    "tower.voice.first": "我是闻苇。别认车号，我人早下车了。听见水声吗？我在炭林北边，车都从底下过。",
+    "tower.voice.brother": "我哥还在追那辆空车？告诉他，我早下车了。我在炭林北边，车都从底下过。别让他炸断路。",
+    "tower.voice.wish": "给病区送药，是我自己答应的。可我没答应替他们开一辈子。见到我哥，让他等我自己选。",
+    "tower.voice.repeat": "话筒里只剩三下轻响。你在手记里记下了闻苇说的地方，炭林以北的地下车道。",
+    "tower.voice.offline": "断电了。你翻开手记，闻苇说的地方已经圈了出来。炭林以北，地下车道。",
+    "tower.voice.dark": "应答机没有电了。背板上夹着封存的发报底稿。七号车的人被转往炭林北面的地下车道。塔门东边还有一份纸单。",
+    "tower.beacon": "假信标把同一个到站号发给两座镇子。闸刀连着二楼的短波，拉下后就听不到对方了。可以先回二楼试试应答机。",
+    "tower.beacon.heard": "应答机那头已经收线。断开假信标能让伪报机的分身失去掩护。闸刀一落，二楼也会断电。",
+    "tower.beacon.off": "闸刀在下方。现在靠人报站，底稿和签收单都还在。",
+    "falls.objective.claim": "回南岸绞盘，找邹钩领 60000G。",
+    "falls.objective.crane": "南岸找吊车工，决定先救人还是先吊药。",
+    "falls.objective.truck": "去绞盘东边，调查事故药车，挂回黄钩。",
+    "falls.objective.rope": "过桥去北岸，调查上台诱饵铃，把绳放下。",
+    "falls.objective.back": "回到南岸，找邹钩再摇一次绞盘。",
+    "falls.objective.driver": "找南岸药车旁的老驾驶员，问问车窗上的名字。",
+    "falls.objective.record": "用旧车钥匙调查事故药车，打开记录匣。",
+    "falls.objective.hunt": "上平台摇铃，把悬索镰引到地面再打。",
+    "falls.objective.lured": "悬索镰已落地，在北岸铃架东边迎战。",
+    "falls.objective.done": "从西口进炭林南口，沿东南岔道去塔集。",
+    "tower.objective.claim": "到塔门外找程笛，领取伪报机赏金 78000G。",
+    "tower.objective.paper": "塔门东边有纸质签收单，下车调查。",
+    "tower.objective.climb": "下车进旧塔。先听二楼应答机，再看三楼信标。",
+    "tower.objective.list": "核对一楼发车牌。西梯上楼，东梯下楼。",
+    "tower.objective.voice": "调查二楼应答机，再走西梯去三楼。",
+    "tower.objective.beacon": "调查三楼假信标。断电会中断二楼的通话。",
+    "tower.objective.leave": "沿东梯回一楼，从南门回塔集取车。",
+    "tower.objective.hunt": "到塔集东边找伪报机，留意两台分身。",
+    "tower.objective.done": "从东口进炭林南口，往西南能绕去鸣瀑。",
+    "coal.objective.south": "找消防员借消炎栓，或在西边停车，步行穿废水渠。",
+    "north.roster.people": "早班后面，添了两名获救司机的手印。药箱一栏还空着。",
+    "north.roster.medicine": "白垒在药箱一栏盖了收讫章。落水的两名司机还没签名。",
+    "north.roster.saved-people": "先送来两张平安条，后补一张药品收据。两名司机用同一支笔签了名。",
+    "north.roster.saved-medicine": "先到的是药箱，水印压住了章。下面一行，两个获救的司机写着「人也到了」。",
+    "north.roster.manual": "塔集新规，报车号后等本人应声。陶站长把这句抄在交班簿封底。",
+    "north.objective.upper": "桥腹往西到鸣瀑，风井向东到塔集。两条路在炭林南口相接。",
+    "npc.r11.wheel.greeting": "咳……我认得那只白箱。它浮到东边那辆药车底下了。快去看看！",
+    "npc.r11.wheel.hook": "看见了，钩子挂牢了。快叫邹钩开绞盘！",
+    "npc.r11.wheel.saved": "先把我们俩从水里捞出来，再让我们替你接药箱。这趟活儿干得值。",
+    "npc.r11.wheel.late": "在水里看着箱子上了岸，我还想，完了。没想到你又从岸上扔下来一条绳。",
+    "npc.r11.medic.greeting": "药箱两头各有个铜把手，挂靠岸的那个。绞盘在左手边。",
+    "npc.r11.medic.hook": "我在这儿接着。你回左边的绞盘，让邹钩把箱子吊上来。",
+    "npc.r11.medic.saved": "四十支，一支没少。等白垒收了货，我和陆响都去盐渡签字。你也去看一眼吧。",
+    "npc.r11.wheel.empty": "车拐弯前点了两下刹车。我以为闻苇坐在里面，敲了半天窗也没人理。",
+    "npc.r11.wheel.empty-after": "你说连脚踏板都拆了？难怪那辆车点完两下刹车，一头往桥柱上撞。",
+    "npc.r11.medic.code": "白箱上的「湾七三」是装运号。装车时还没点完数，塔集就来电说收齐了。",
+    "tower.beacon.prompt": "切断假信标？",
+    "tower.beacon.warn": "二楼的应答机也会断电。想先听短波，就保留供电。",
+    "tower.beacon.ready": "闻苇已收线。停掉信标，伪报机就叫不来分身。",
+    "tower.beacon.cancel": "保留供电",
+    "tower.beacon.keep": "先离开开关，去二楼查看应答机。",
+    "tower.beacon.after": "拉闸后无法恢复供电。",
+    "npc.r12.fireman.greeting": "咳……别往烟里开！看见我右手边的接水口没有？从那儿接水。",
+    "npc.r12.fireman.road": "消炎栓交给领队。下车，面朝林道边的接水口调查。往焦木根上浇，别冲着树梢白费水！",
+    "npc.r12.fireman.road-after": "这回能通车了。你瞧，灰底下那一尺绿的还在呢。",
+    "npc.r12.fireman.canal": "往西走到头，把车停在渠口。人贴着渠底往北走。听见管子里轰隆轰隆响，记得拧开水闸。",
+    "npc.r12.fireman.canal-after": "听，管子不打哆嗦了。炉膛里的劲儿也小了。车要是还在西边，就顺原路去取。",
+    "npc.r12.forester.greeting": "我栽下的松树，最高的那棵比我儿子还大两岁。铁牛一口火，给它烧得只剩个桩。",
+    "npc.r12.forester.furnace": "镇东南那辆喷炉车，以前拖木头用的。进气口一红，下回它就要喷火。开车去，守住那一下。我出九万二。",
+    "npc.r12.forester.furnace-after": "拆下来的履带我留了。往喷炉车停的地方看，西边那堆灰底下还有一辆磐炉。",
+    "npc.r12.forester.water": "它从地下抽水烧蒸汽。镇西下废水渠，朝水闸拧一把，能卸掉它一半的威风。",
+    "npc.r12.forester.water-after": "水都从旁管走了。进气口再亮也别硬扛，蒸汽还是烫的。",
+    "npc.r12.forester.lab": "镇当中的研究所，门窄，车开不进去。找顾苓，药车司机的字样她收过一份。",
+    "npc.r12.scholar.greeting": "把手擦干净。这页纸只剩一张。第一批教机器开车的人，都在这儿按过手印。",
+    "npc.r12.scholar.pupa": "北门后是玻璃温室。西面的遮光板能转，先挡住太阳，东面的蛹就借不到光了。清掉它，研究所付十一万。",
+    "npc.r12.scholar.pupa-after": "终于能进去收种子了。我还以为，那排幼苗得跟我一块儿老死在这儿。",
+    "npc.r12.scholar.cooling": "手头有光镜一类的镜片吗？装好的激光炮也行。试试右边的观测镜。没带就翻北墙的机房手册。",
+    "npc.r12.scholar.cooling-after": "中枢的热水从西墙底下排出去。你要进检修道，就沿着白汽找。",
+    "npc.r12.scholar.wei": "闻苇最后一趟开往砾关。她说送完药要自己回家。后来，地下转运所还在领她的工钱。",
+    "npc.r12.scholar.wei-after": "你在塔上听见她了？谢天谢地……她当年跟我讲了三遍，只教这一路，教完就走。",
+    "npc.r12.coal.inn.greeting": "一晚三十六。进门跺两脚，床单上可别再给我留一双黑鞋印。",
+    "npc.r12.coal.inn.wages": "以前，一发工钱门口就排满了靴子。现在工钱照发，我这地板倒干净了。",
+    "npc.r12.coal.inn.wages-after": "这签名我认得。小苇写「苇」字，草字头总往右倒。她签完还管我借了支铅笔。",
+    "npc.r12.coal.equipment.greeting": "要钻温室，就把穿甲炮背好。要在林子里下车，来，试试这件斗篷。",
+    "npc.r12.coal.equipment.cloak": "斗篷能挡三成半的喷火。步行挨烧，衣服会着两回合的火。要么提前防御，要么用灭火器扑掉。",
+    "npc.r12.coal.vehicle.greeting": "你的炮架不歪。一五五能装，比一四〇高炮轻两吨，可一仓只有三十二发。想多带装甲就看 SIL1。",
+    "npc.r12.coal.vehicle.fan": "冷风机得放在挨打的那辆车上。喷火能少吃四成半。装两台也一样，给同伴的车留一台吧。",
+    "coal.fireman.ready": "管子接这边。消炎栓拧上去，朝着根儿浇！",
+    "coal.fireman.done": "头一趟过林道慢点开。路边有灰坑，车轮陷进去可得我去拉。",
+    "coal.hydrant.give": "接过消炎栓。让领队带着它，步行面对东边的接水口调查。",
+    "coal.hydrant.other": "消炎栓在同伴手里。先交给领队，再去接水。",
+    "coal.fire.missing": "接水口喷着白汽，少了一截接头。去西边找消防员，或往西下废水渠。",
+    "coal.fire.open": "你拧上消炎栓。水柱钻进焦木底下，黑烟慢慢散了。林道开通，战车也能往返了。",
+    "coal.fire.done": "路面还冒着热气，北边的车辙已经露了出来。消炎栓收好了。",
+    "coal.valve.open": "闸轮转过半圈，热水从旁管涌出来。通往喷炉车的管子瘪了下去。",
+    "coal.valve.done": "水仍从旁管流走。北口通炭林镇，南口通回停车处。",
+    "coal.forester.ready": "铁牛熄火了？让我先把这笔钱点给你。",
+    "coal.forester.done": "有空去看看那株老松吧。根儿底下冒出个绿尖。",
+    "coal.furnace.victory": "喷炉车的进气口暗了下去。下车找炭林镇的石杉领赏。",
+    "coal.furnace.reward": "石杉在烧焦的木桩上点清了 92000G。喷炉车的赏金已领取。",
+    "coal.scholar.heard": "你听见的那句话，我也听她说过。她只答应替病区送药。你看，她亲手加了这么一行。",
+    "coal.scholar.dark": "底稿上写着转运。你往下看，闻苇在同意书上多写了八个字。",
+    "coal.scholar.new": "闻苇，七号车的驾驶员。看这行铅笔字，纸都快叫她写透了。",
+    "coal.page.give": "顾苓交给你一页志愿签名。页脚有一行歪斜的铅笔字。",
+    "coal.page.read": "「只教此程，不许代签。」闻苇。纸背盖着砾关地下转运所的收件章。",
+    "coal.page.match": "签名页上「苇」字的草字头倒向右边。塔门那份签收单上的字却像用尺子描的。",
+    "coal.scholar.repeat": "这页纸保管好。到砾关以后，带它去地下转运所。签字的人有权自己改主意。",
+    "coal.scholar.reward": "玻璃不晃眼了。过来，把你该得的领了。",
+    "coal.lens.missing": "目镜裂了一道口子。用随身的镜片或激光炮可以补光。没带的话，北墙的机房手册里夹着一张图。",
+    "coal.lens.found": "借着镜片，白汽下露出一排铁梯，直通中枢西墙底下的冷却口。你把位置描进手记。",
+    "coal.manual": "手册最后一页画着检修道。中枢西墙下的冷却口旁有一排铁梯，白汽散开时就能看见。",
+    "coal.coolant": "中枢西墙下，循白汽找冷却口。旁边的铁梯通检修道。",
+    "coal.shade.open": "遮光板吱呀一声转过来。玻璃蛹壳上刺眼的亮斑消失了。",
+    "coal.shade.done": "遮光板已经挡住了直射进来的阳光。",
+    "coal.shade.late": "你把遮光板转向西边。阳光从碎壳上退去，底下有一排刚发芽的幼苗。",
+    "coal.pupa.victory": "蛹壳裂成两半，泥里露出一排幼苗。回研究所找顾苓领赏。",
+    "coal.pupa.reward": "顾苓把 110000G 装在种子袋里交给你。玻璃蛹的赏金已领取。",
+    "coal.objective.fire": "步行面向消防员右侧的接水口，用消炎栓打通林道。",
+    "coal.objective.road": "林道已通，向北进炭林镇。西南回鸣瀑，东南回塔集。",
+    "coal.objective.valve": "调查渠中的水闸，给喷炉车泄压。北口通炭林镇。",
+    "coal.objective.canal": "北口通炭林镇，南口返回炭林南口取车。",
+    "coal.objective.hunt": "找石杉问喷炉车。镇西水渠能泄压，镇东南可迎战。",
+    "coal.objective.claim": "下车找炭林镇的石杉领喷炉车赏金 92000G。",
+    "coal.objective.lab": "步行进入镇中的研究所，找顾苓查志愿签名。",
+    "coal.objective.scholar": "找研究所西侧的顾苓，核对药车司机的签名。",
+    "coal.objective.clue": "用右侧观测镜查看中枢，或翻北墙的机房手册。",
+    "coal.objective.glass": "从研究所北门进玻璃温室。先转西侧遮光板。",
+    "coal.objective.pupa": "东边的玻璃蛹已经失去反光的掩护。",
+    "coal.objective.reward": "回研究所找顾苓，领玻璃蛹赏金 110000G。",
+    "coal.objective.exit": "沿南门返回，塔门外可取回战车。",
+    "coal.objective.done": "从镇东北口去砾关。回南口可走林道或西侧水渠。",
+    "coal.roster": "药车换班簿多了一条新规矩。「到站须本人签名。代签无效。」",
+    "npc.r13.marshal.greeting": "别蹲在栏杆底下！它上回落下来，把我的台钳都咬成了两半。",
+    "npc.r13.dispatch.greeting": "上车点一次，下车再点一次。昨晚这趟，下来的比上去的多了三张工钱条。",
+    "npc.r13.wei.greeting": "叫我闻苇就好。喊车号，头顶那只喇叭也会答应。",
+    "npc.r13.gravel.inn.greeting": "铺位四十金。钟走得快，我把叫早的铃拨慢了一刻。踏实睡吧。",
+    "npc.r13.gravel.equipment.greeting": "把镜片搁这块绒布上。别拿袖口蹭，砾关的风里全是石英砂。",
+    "npc.r13.gravel.vehicle.greeting": "十六发够打完这一仗吗？你先数清楚。北边能补弹，可没我这几门炮换。",
+    "npc.r13.yard.vehicle.greeting": "靠台，熄火。补弹、贴甲、修零件，都能办。西边那口梯子只许人下去。",
+    "npc.r13.marshal.gate": "往西头开，停在坡口。步行进去，左手是电闸，断了电，正门就抬起来。右手的绞盘能拉起东边的货道。",
+    "npc.r13.marshal.gate-after": "正门抬着呢。东边要是还堵着，用拔下来的闸柄摇绞盘。人得从坡口走回来取车。",
+    "npc.r13.marshal.cutter": "东边那个铁疙瘩，两只拦车臂合拢前会先扣上护板。用钻壳弹打穿它，或者去检修坡断电。干掉它，我付十三万八。",
+    "npc.r13.marshal.cutter-after": "我把拦车臂拆了。明天找块平地，给过关的司机搭个修车棚。",
+    "npc.r13.dispatch.train": "机车在东北角。先下车，走到西北的检修道拉分线闸，调车机就上不了轨了。听见长笛要防撞。赏金十八万。",
+    "npc.r13.dispatch.train-after": "调车机已经推回库里了。这次终于能听清站台上谁在喊人了。",
+    "npc.r13.dispatch.seven": "往西南走，车停楼梯外。下去先找唤醒台，再挨个查舱门。那趟车的司机叫闻苇。",
+    "npc.r13.dispatch.seven-after": "从七号车下来的人我一个个点过了。一个没少。这回我要他们自己签。",
+    "npc.r13.wei.copies": "我签字时，陆衡就站在桌边。他拿走那份底样，让总调度机在每一趟的工钱簿上描我的名字。",
+    "npc.r13.wei.copies-after": "我用铅笔写的那八个字，陆衡没让机器学。现在原件在我手上，我去跟他对。",
+    "npc.r13.wei.brake": "装满玻璃药瓶，进站可不能猛刹。我总要轻点两下。有人看见空车也这么停，还以为我没下车。",
+    "npc.r13.wei.brake-after": "同车那几位要回家。等他们出了关，我自己去报到。报到簿摊开，跑多远我自己填。",
+    "npc.r13.gravel.inn.passenger": "我把每晚剩下的热水都记在墙上。车照常来，喝水的人却一天比一天少。",
+    "npc.r13.gravel.inn.passenger-after": "今天热水壶见底啦。楼底下那几位，喝完还排着队跟我借笔写信。",
+    "npc.r13.gravel.equipment.workshop": "两片合一门炮。太阳镜配宝石镜，打一个最狠。配上光镜也不错。镜片能拆回来，拆前记得把炮卸下。",
+    "npc.r13.gravel.vehicle.guns": "165钢炮一吨，打得狠，只有十六发。160滑膛炮重五吨六，能打六十二发。想折中，开通货道再来找我。",
+    "npc.r13.gravel.vehicle.guns-after": "货架到齐了。折管炮两吨一，二十四发。三门炮各用各的弹仓。",
+    "npc.r13.yard.vehicle.switch": "机车一鸣笛，两台调车机就跟着推。西北角拉闸，把岔轨拨向空线。",
+    "npc.r13.yard.vehicle.switch-after": "他们都在空线上候着呢。正轨只剩车头，听见长笛可得当心。",
+    "gravel.objective.pass": "砾关西侧停车，步行进检修坡。左闸通北门，右绞盘通东线。",
+    "gravel.objective.ramp": "左边分区电闸可停拦车臂。右边绞盘缺把手，西墙有工具箱。",
+    "gravel.objective.main": "检修坡南口回去取车，沿砾关正北的路去货场。东线可另修。",
+    "gravel.objective.side": "检修坡南口回去取车。沿砾关东侧重车道开往货场。",
+    "gravel.objective.front": "北门通车。镇东可迎战履带闸刀，货场西南下楼找司机。",
+    "gravel.objective.freight": "重车道已通。往东进北线货场，向北仍需断开分区电闸。",
+    "gravel.objective.cutter": "下车找砾关的整备员梁钳，领取履带闸刀赏金 138000G。",
+    "gravel.objective.train": "回货场找许哨领取末班货列赏金 180000G。",
+    "gravel.objective.yard": "西南楼梯通地下转运所。北路可直达中枢外站。",
+    "gravel.objective.hub": "货场北口通中枢外站。东北有末班货列，西北分线闸能切断支援。",
+    "gravel.objective.wake": "调查转运所中间的唤醒台。七号车还有人在等。",
+    "gravel.objective.release": "闻苇已经醒了。东边的同车舱门还能放出三个人。",
+    "gravel.objective.paper": "把炭林的志愿签名页交还闻苇，由她决定下一趟。",
+    "gravel.objective.fetch": "可以回炭林研究所找顾苓取签名页。南边楼梯回货场。",
+    "gravel.objective.return": "南边楼梯回货场。北口可到中枢外站。",
+    "gravel.objective.record": "在外站下车，调查西侧值班录音。南门可回北线货场。",
+    "gravel.objective.back": "录音已存。南门回货场，西南楼梯下到地下转运所。",
+    "gravel.objective.end": "北门通北线中枢。往南可回货场补给，或到转运所探望司机。",
+    "gravel.power": "扳下闸刀，北门的配重缓缓沉下去。两块闸板升起，东边传来一声铁臂脱力的闷响。",
+    "gravel.power.done": "分区已断电。北门开着，绞盘也能借用拔下来的闸柄。",
+    "gravel.power.late": "分区电源切断，北门抬起。东边那堆铁臂一动不动。",
+    "gravel.freight": "你把扳手套上绞盘。每摇一圈，链条就短一截。东边的重车道终于露了出来。",
+    "gravel.freight.handle": "你把电闸的活动把手插进方孔。绞盘一圈圈收进铁链，东边的重车道通了。",
+    "gravel.freight.missing": "绞盘把手折了。领队带扳手来就能摇，西墙的工具箱里有一把。也可以先拉左闸，借用闸柄。",
+    "gravel.freight.done": "货道已通。沿东侧支线可去北线货场，装着折管炮的货车也到了。",
+    "gravel.support": "拨动分线闸，钢轨在脚下轻轻一错。两台调车机进了空线，只有车头还停在正轨上。",
+    "gravel.support.late": "你把岔轨拨回空线。调车场安静下来，只有一颗螺帽顺着轨道滚远了。",
+    "gravel.support.done": "岔轨锁住了。分线闸的手柄上挂着一枚旧哨子。",
+    "gravel.cutter.victory": "拦车臂砸进了碎石。回砾关找整备员梁钳领赏。",
+    "gravel.cutter.reward": "梁钳从台钳底下抽出一沓联票。领到履带闸刀赏金 138000G。",
+    "gravel.cutter.paid": "听！从这头能听到那头的人说话了。以前光剩咔嚓咔嚓的响声。",
+    "gravel.train.victory": "机车缓缓滑到止挡前。回北线货场找调度员许哨领赏。",
+    "gravel.train.reward": "许哨翻过一张写满了名字的旧时刻表。领到末班货列赏金 180000G。",
+    "gravel.train.paid": "最后一班已经注销。下回发车，我要先看见驾驶员的脸。",
+    "gravel.wake": "七号车，闻苇。舱盖里起了一层薄雾。有根手指在玻璃上轻点了两下。",
+    "gravel.wake.heard": "喇叭里传来两声轻响。跟塔上听见的一样。七号舱里，有人正在摸索开关。",
+    "gravel.wake.dark": "发报底稿上的七号车就停在这里。舱里有人在敲玻璃。",
+    "gravel.wake.late": "录音里报过的七号车。屏幕写着「已离站」，舱盖里却有新鲜的雾气。",
+    "gravel.wake.done": "七号舱已开启。台面上多了两个灰扑扑的手印。",
+    "gravel.wake.detail": "解除七号舱的自动值班，听司机本人说话。",
+    "gravel.release": "舱门后面有人咳嗽。控制板亮着三盏灯，手动释放得先解除七号舱的值班。",
+    "gravel.release.ready": "三道舱门共用一根拉杆。门边的病历卡都盖着「自愿续班」。",
+    "gravel.release.done": "空舱里只剩三条叠好的毯子。楼上响起了三声短哨。",
+    "gravel.release.detail": "让同车的三人从货场撤离。签名页可以稍后再还。",
+    "gravel.return.detail": "把原件交给闻苇。手记仍保留笔迹和收件章。",
+    "gravel.return.other": "请先把志愿签名页交给领队。",
+    "gravel.wei.heard": "塔上的人，是你吧？那次通完话，他们就拔了这根线。你还真找来了。",
+    "gravel.wei.dark": "那份底稿送出去了？我敲门没人理，只好把车号留在报站机里。",
+    "gravel.wei.late": "你从外站回来的？我每天都听见那头换班的铃响。这里连钟都没有。",
+    "gravel.wei.safe": "他们三个都上去了。听见短哨了吗？一人一声，少一声我也不走。",
+    "gravel.wei.kept": "这张纸我自己收着。以后有谁替我填下一班，你叫他先问问我。",
+    "gravel.wei.wait": "我哥要是来了，让他先把扳手放下。桥断了，药怎么送过去？",
+    "gravel.siblings": "闻岬在楼梯口停了一阵，才把那把沾油的扳手塞回腰里。",
+    "gravel.brother": "我以为把车砸了，你就能回家。小苇，要不我开第一程？",
+    "gravel.sister": "行。你送到桥头，我在那儿接班。几点交车，咱俩现在写。",
+    "gravel.record": "「值班留音，研究主管陆衡。七号车司机拒签。往后的班次，照第一趟的字样填。工钱照发，别让家属来问。」",
+    "gravel.record.cross": "手记里，七点零三的两个签名终于有了来处。",
+    "gravel.record.wei": "这道声音和闻苇说的一样。机器照描笔迹，发令的人是陆衡。",
+    "gravel.record.path": "录音最后夹着水流声。你在炭林查到的冷却口就在外站西墙后面。",
+    "gravel.roster": "七号车同行三人已撤出，交接簿改由本人签收。",
+    "gravel.roster.ready": "闻岬押头一段，闻苇在桥头接车。交车时刻一人填了一半。",
+    "gravel.radio": "应答机里传来许哨的声音。七号舱空了，找闻苇请去地下转运所的站台。",
+    "gravel.driver": "你见到她了？活着就好。钥匙你拿着。我去地下站找她，这一回，听她把话说完。",
+    "gravel.scholar": "小苇拿回原件了？好。登记册上那一栏，我留给她自己填。",
+    "side.wake-wei.label": "唤醒闻苇",
+    "side.wake-wei": "七号舱自动值班解除。闻苇指出代签命令来自陆衡。",
+    "side.free-crew.label": "拉杆放人",
+    "side.free-crew": "三名同车人员已离开转运所，在货场报到。",
+    "side.return-page.label": "归还签名页",
+    "side.return-page": "闻苇收回签名页，亲手划掉了续班一栏。",
+    "gravel.reunion": "闻岬放下扳手，兄妹约好在桥头亲手交车。",
+    "gravel.wei.ask": "我哥还在鸣瀑找车吧？要是碰见他，告诉他，人找着了。让他来这儿一趟。",
+    "gravel.objective.meet": "闻岬已动身。回地下转运所找闻苇，兄妹俩还有话说。",
+    "gravel.objective.ready": "货场北门通中枢外站，西南楼梯可回转运所。",
+    "gravel.wei.reunited": "我哥在楼梯口给手表上发条。怕我等他。跑了这么多年车，他还没迟过一回。",
+    "gravel.delay.label": "先留在手里",
+    "gravel.delay.detail": "稍后仍能交还原件。",
+    "gravel.objective.stairs": "从西南楼梯下到转运所。闻苇醒了，同车的三个人还在等你开门。",
+    "gravel.voice.closed": "七号舱已经空了。闻苇在地下转运所的站台上，能当面问她了。",
+    "gravel.radio.greeting": "今天的签到簿，我给闻苇留了一行空白。她哪天愿意开车了，哪天再填。",
+    "gravel.radio.awake": "她醒了？那可得问问她，话筒里那阵哗哗响，是不是车站后头那条水管。",
+    "gravel.scholar.awake": "醒了就好。我把她的搪瓷杯搁窗台上了。把儿缠着细铜丝，她一眼就认得。",
+    "hub.victory": "总调度机停了。北面的两扇门已经打开。下车去交接台，药车还等着发令。",
+    "hub.road.bridge": "桥腹的闸轮已转开。药车可以沿河谷过桥。",
+    "hub.road.wind": "风井旧站台已经清出来了。药车能改走高地。",
+    "hub.road.missing": "去桥腹镇开闸，或到风井镇清出旧站台。",
+    "hub.medicine.falls": "鸣瀑打捞的药箱到了白垒，够病区用三天。",
+    "hub.medicine.ward": "林护士从白垒旧病区调出了三天的药。",
+    "hub.medicine.missing": "找鸣瀑邹钩吊药，或救出老周后找白垒林护士。",
+    "hub.medicine.hook": "鸣瀑东边的事故药车上有黄钩，挂好再找邹钩。",
+    "hub.medicine.return": "黄钩挂好了，回鸣瀑南岸找邹钩吊起药箱。",
+    "hub.medicine.available": "白垒的老周已获救。找林护士预留三天药。",
+    "hub.drivers.salt": "江尺和沙禾已在盐渡排好班，交车时两人都到场。",
+    "hub.drivers.tower": "程笛收到了两声回话。两班司机都报了自己的名字。",
+    "hub.drivers.missing": "桥腹和风井都通才能排班。也可去塔集关信标。",
+    "hub.drivers.bridge": "先去桥腹开闸再到盐渡排班，或去塔集关信标。",
+    "hub.drivers.wind": "先清出风井站台再到盐渡排班，或去塔集关信标。",
+    "hub.drivers.master": "两路都通了。找盐渡的陶站长排药车的班。",
+    "hub.drivers.radio": "假信标已关。去塔集，请程笛广播招司机。",
+    "hub.drivers.both": "找盐渡陶站长排班，或请塔集程笛广播招司机。",
+    "hub.objective.bypass": "北梯通往中枢。要取车，走南梯回外站，再从外站北门开进去。",
+    "hub.objective.relay": "检修道中间有一排继电器。断开侧线，可以拦住调度机的空车。",
+    "hub.objective.resume": "药和人手都凑齐了。回北线中枢的交接台，恢复供药。",
+    "hub.objective.prepare": "交接室东北是返乡隧道。白垒暂时限药，手记里写了补齐路、药和人手的办法。",
+    "hub.objective.home": "交接室东北的门通运输隧道。沿隧道回锈河，路上留意东侧病房。",
+    "hub.objective.inside": "从外站正北进中枢，沿车道走到北端的交接台。",
+    "hub.objective.open": "正北能开车进中枢，西墙冷却口可步行进检修道。",
+    "hub.objective.coolant": "北门通中枢。先查西侧冷却口，可以步行去切断调度机的支援。",
+    "hub.objective.record": "北门可直达中枢。西边的值班录音里，有人叫过七号车。",
+    "hub.objective.gate": "往北开进中枢。炭林研究所的手册上，还画着一条检修道。",
+    "hub.objective.console": "北边门禁已开。到交接台下车，核对药车的路、药和人手。",
+    "hub.objective.log": "北线中枢西南有一台档案机，东边是总调度机。",
+    "hub.objective.weakened": "继电器断开了。到中枢东侧迎战总调度机，可从南门回货场补给。",
+    "hub.objective.fight": "击破中枢东侧的总调度机，才能进入北边的交接室。",
+    "hub.coolant.hint": "墙缝里冒着白汽。三个阀门都没挂牌。炭林研究所的机房手册画过这段水管。",
+    "hub.coolant.open": "照着炭林的水路图，你关了最底下的阀门。白汽散了，西墙露出一架铁梯。",
+    "hub.coolant.repeat": "水管已经凉了。车停西边，沿铁梯下去就是冷却检修道。",
+    "hub.relay.cut": "你拔掉侧线继电器。锁车器松开，远处接连响了几声闷响。一列空车停在半路上。",
+    "hub.relay.repeat": "继电器已经断开。南边回外站取车，北边能步行进中枢。",
+    "hub.relay.late": "电流表停在零上。总调度机再也调不来车了。",
+    "hub.log.order": "两年前的批文，落款陆衡。「教学车次改为长班。司机不再下车，醒后照旧采样。」下面压着一叠失踪启事。",
+    "hub.log.hunter": "最近一张记录来自北岸回收厂。「凌晨二点十七分，试车员死亡。二点十九分，车辆通过验收。」死人的工钱，还在照发。",
+    "hub.log.lab": "北岸回收厂，二点十七分。你的名字旁写着「适配失败，心跳停止」。两分钟后，同一双手又在驾驶台上点了火。",
+    "hub.log.wei": "七号车旁边写着「本人同意」。可闻苇说过，她只教过那趟去白垒的路。",
+    "hub.log.tape": "签收栏里，那滴墨印了上百次。外站录音里的陆衡吩咐过，照着第一张填。",
+    "hub.log.paper": "闻苇拿回去的原件上，那一行已经被她划掉了。机器还在一张接一张地抄。",
+    "hub.log.relay": "旧班表藏在抽屉背面。每到一站，司机当面交钥匙。旁边一行小字「换班那三天，先用病院的存药。」",
+    "hub.console": "北岸的采样线还亮着。两只开关都能切断它。拉下红柄，所有药车就地停驶。扳到交班位，要有人接过车钥匙。",
+    "hub.halt.detail": "立即切断采样。药车全停，白垒暂时限药。日后可以补开。",
+    "hub.relay.detail": "切断采样，由司机逐站交车。换班期间先用白垒的存药。",
+    "hub.medicine.detail": "把旧病区的存药留给病房，够换班时用三天。",
+    "hub.drivers.detail": "请程笛用人工报站频道招募两班司机。",
+    "hub.later": "离开交接台，回来仍可决定。",
+    "hub.confirm.haltline": "立即停止采样和发车？白垒将限药，日后仍能补办交班。",
+    "hub.confirm.startrelay": "切断采样，让两班司机接手药车？第一班今晚出发。",
+    "hub.confirm.resumerelay": "恢复人工送药？采样电路保持断开，停运的记录也会保留。",
+    "side.halt-line.label": "紧急停机",
+    "side.halt-line": "你拉下红柄，切断了强制采样。药车全部停驶，白垒开始限药。",
+    "side.start-relay.label": "人工接力",
+    "side.start-relay": "采样机永远停了。第一班药车由司机开往白垒。",
+    "side.resume-relay.label": "恢复供药",
+    "side.resume-relay": "急停之后，第一班人工驾驶的药车重新进了白垒。药房撤下了限供牌。",
+    "side.reserve-medicine.label": "预留三天药",
+    "side.reserve-medicine": "林护士拨出三天的存药。",
+    "side.call-drivers.label": "广播招司机",
+    "side.call-drivers": "程笛叫来了自愿轮班的司机。",
+    "hub.result.halt": "车站熄灯。采样已停止，药房暂时限供。备齐路、药和人手，可以回来恢复供药。",
+    "hub.result.relay": "人工接力。采样线已拆，司机们在站台上当面交车。",
+    "hub.result.restored": "车站熄灯那晚的记录还在。下一页写着「药车复行，司机本人签收」。",
+    "hub.wei.stop": "我听见电机停了。先让人从椅子上下来。那段路，咱们还认得。",
+    "hub.wei.join": "我跟我哥商量好了。他开到桥头，我接着开到白垒。这一趟，我自己签。",
+    "hub.wei.rest": "这趟我不去。我想找张能翻身的床，睡到自己醒。你们一路小心。",
+    "hub.dispatch.salt": "江尺到了，沙禾也到了。钥匙从一只手里交到另一只手里。发车！",
+    "hub.dispatch.tower": "早班报了名，夜班也回了话。我把话筒留着。路上有事，随时叫我。",
+    "hub.dispatch.arrival": "白垒收到了。药箱四角都干着，司机正在门口喝水。给你们报一声平安。",
+    "hub.roster.halt": "最后一趟空车下面，陶站长盖了红章。停发。有人用铅笔写了两行可以借到车的地址。",
+    "hub.roster.relay": "每趟车留了两个手印。交出去一个，接过来一个。",
+    "hub.roster.restored": "停发的红章没有刮掉。下头多了一行，复行首班，白垒收讫。",
+    "hub.roster.wei": "桥头那一格写着闻苇。墨迹有点歪，旁边还洇了一滴茶水。",
+    "hub.nurse.halt": "我把今天的药分成了小包。门外还有人等，下一趟车有着落了吗？",
+    "hub.nurse.relay": "药送到了。司机不肯进来，说还得把空箱子捎回去。",
+    "hub.nurse.restored": "我把限药的牌子摘下来了。钉子还留着，挂新班表用。",
+    "hub.master.halt": "钟停了。先把能走的路和能开车的人记下来，车还得再跑。",
+    "hub.master.relay": "今天晚了半个钟头。司机给路边的人补了个胎。晚点的缘由我也记下了。",
+    "hub.master.restored": "复行的头一班，大家伙儿都来送。连那口哑钟都叫人敲响了。",
+    "hub.wei.halt": "终于安静了。你听，水管里还有水在流。",
+    "hub.wei.relay": "今天有人来问我，明天还开不开车。好久没人这么问过我了。",
+    "hub.wei.restored": "捎回来一张收条。白垒收到药了，签字的人还画了只小狗。",
+    "hub.father.halt": "今晚没听见药车过桥。我给你留了盏灯。先把手洗了，明天咱们找车。",
+    "hub.father.relay": "刚才那辆药车停在门前，司机下来借扳手。好多年了，头一回有人敲这扇门。",
+    "hub.father.restored": "你停掉药车那晚，我守着炉子没睡。昨儿第一班车过桥，我倒睡着了。",
+    "hub.epilogue.halt": "锈河的夜里没了车响。白垒还在限药。你在修理铺给一辆旧车装上方向盘，给下一位肯开车的人留着。",
+    "hub.epilogue.relay": "两班司机在盐渡交钥匙。有人报早，有人报晚。锈河的工钱簿上，迟到的人亲手写下了迟到的缘由。",
+    "hub.epilogue.restored": "停运那页纸留在账本里。又过了几页，药车重新有了司机。父亲把夜班的灯移到窗边，好让晚归的人看清门。",
+    "hub.ward.find": "交接台东北的门开了。运输隧道通往锈河。东侧的留观室里，还有两个人在等。",
+    "hub.ward.detail": "带两名伤员回锈河，进镇西南的修理铺，步行找父亲。",
+    "hub.ward.home": "留观室的两名伤员到了锈河。父亲腾出了修理铺里靠炉子的床。",
+    "hub.ward.hunter": "门牌已经锈了。北岸回收厂，留观室。你敲了两下，里面有人敲了三下。",
+    "hub.ward.lab": "你认得这扇门。醒来那天，你从另一面推过它。隔着玻璃，能看见两张床。",
+    "hub.ward.arrive": "里屋的折叠床都支好了。你扶稳这个，我背那个。慢点儿，门槛高。",
+    "hub.ward.empty": "床上的两条毯子已经带去了锈河。枕头底下只剩两张剪断的腕带。",
+    "hub.tunnel.both": "北口通回收厂东南，南口回北线中枢。留观室已经空了。",
+    "hub.tunnel.exit": "走隧道北口到回收厂东南，再往东南去锈河。到修理铺找父亲安顿伤员。",
+    "hub.tunnel.ward": "北口回锈河。东侧是北岸回收厂的留观室，下车去敲敲门。",
+    "hub.home.bell": "门口的铜钟响了两次。第一声惊醒了担架上的人。第二声响时，他自己伸手扶住了门。",
+    "hub.home.lamp": "父亲把工位上的灯拧亮。担架上的人睁开眼，盯着那道光看了好一会儿。",
+    "hub.home.wen": "温缆留在铺里的那副旧轮子，正好给担架装上。",
+    "hub.home.qiao": "门背后挂着乔临写的夜班表。两个名字旁边，已经有人添上了饭量。",
+    "hub.home.seven": "货场来的三个人捎来一壶热汤。壶底，还贴着七号车的旧车签。",
+    "side.open-ward.label": "推开病房门",
+    "side.open-ward": "留观室两名伤员已脱险。带他们到锈河镇西南的修理铺，请父亲安置。",
+    "hub.objective.complete": "药车已经上路。交接室东北的隧道通往回收厂，锈河的修理铺随时能回去。",
+    "side.take-cylinder.label": "领取车用灭火栓",
+    "side.take-cylinder": "岑灰把灭火栓装上了你的战车。",
+    "side.take-sample.label": "取出封存样品",
+    "side.take-sample": "从研究所的样品柜里取出一份兴奋剂。",
+    "side.pack-blue.label": "收好蓝布包",
+    "side.pack-blue": "收好了一件女内衣。",
+    "side.pack-grey.label": "收好灰布包",
+    "side.pack-grey": "收好了一件男内衣。",
+    "supplies.cylinder": "车用灭火栓只剩一个。把车停在我身边，下车来取。",
+    "supplies.sample": "兴奋剂一份。本战一名队员攻击提高25%。",
+    "supplies.blue": "洗好叠好的女内衣。家里留着的旧物，不能卖。",
+    "supplies.grey": "打着补丁的男内衣。父亲以前穿过的，不能卖。",
+    "supplies.linen": "你替父亲收拾床铺，床底下有只旧衣箱。两包换洗衣物，外面各缝着一截布头。",
+    "supplies.linen.last": "床底的衣箱里，还剩一个小布包。",
+    "supplies.linen.empty": "衣箱里只剩一张写着洗衣次序的纸条。最末一行是爹写的，先洗伤员的。",
+    "supplies.leave": "先放回去",
+    "supplies.park": "开车到炭林南口，停在岑灰身旁，再下车领取。",
+    "supplies.full": "领队的道具包已满。腾出一格再来拿。",
+    "supplies.tank-full": "车载道具栏满了。腾出一格再来装。",
+    "supplies.keep": "东西留在原处。下次调查还可以取走。"
   },
   "dialogue": {
     "npc.r01.town.father": {
       "aftermath": "npc.r01.town.father.aftermath",
+      "topics": [
+        {
+          "id": "first_patch",
+          "label": "问第一次补胎",
+          "lineId": "father.patch",
+          "alternateLineId": "father.patch-salt",
+          "requiresFlag": "SALT_LEDGER"
+        }
+      ],
       "clue": "npc.r01.town.father.clue"
     },
     "npc.r01.town.guild": {
@@ -598,7 +2438,40 @@ export const chapterNpcsData: ChapterNpcContent = {
     },
     "npc.r01.town.vehicle": {
       "greeting": "npc.r01.town.vehicle.greeting",
+      "topics": [
+        {
+          "id": "supply",
+          "label": "问怎么补给",
+          "lineId": "npc.r01.town.vehicle.supply_before",
+          "alternateLineId": "npc.r01.town.vehicle.supply",
+          "requiresFlag": "R01_HOME"
+        }
+      ],
       "clue": "npc.r01.town.vehicle.clue"
+    },
+    "npc.r01.town.gunner": {
+      "greeting": "npc.r01.town.gunner.greeting",
+      "aftermath": "npc.r01.town.gunner.aftermath",
+      "topics": [
+        {
+          "id": "gun",
+          "label": "问旧炮的余弹",
+          "lineId": "npc.r01.town.gunner.gun"
+        },
+        {
+          "id": "load",
+          "label": "问余重",
+          "lineId": "npc.r01.town.gunner.load"
+        },
+        {
+          "id": "special",
+          "label": "问S-E装弹",
+          "lineId": "npc.r01.town.gunner.special_before",
+          "alternateLineId": "npc.r01.town.gunner.special",
+          "requiresFlag": "R01_HOME"
+        }
+      ],
+      "clue": "npc.r01.town.gunner.clue"
     },
     "npc.r01.pine.equipment": {
       "greeting": "npc.r01.pine.equipment.greeting",
@@ -702,22 +2575,57 @@ export const chapterNpcsData: ChapterNpcContent = {
     },
     "npc.r01.world.lake_resident": {
       "greeting": "npc.r01.world.lake_resident.greeting",
+      "topics": [
+        {
+          "id": "camp_news",
+          "label": "问当地见闻",
+          "lineId": "npc.r01.world.lake_resident.camp-news"
+        }
+      ],
       "clue": "npc.r01.world.lake_resident.clue"
     },
     "npc.r01.world.west_resident": {
       "greeting": "npc.r01.world.west_resident.greeting",
+      "topics": [
+        {
+          "id": "camp_news",
+          "label": "问当地见闻",
+          "lineId": "npc.r01.world.west_resident.camp-news"
+        }
+      ],
       "clue": "npc.r01.world.west_resident.clue"
     },
     "npc.r01.world.south_resident": {
       "greeting": "npc.r01.world.south_resident.greeting",
+      "topics": [
+        {
+          "id": "camp_news",
+          "label": "问当地见闻",
+          "lineId": "npc.r01.world.south_resident.camp-news"
+        }
+      ],
       "clue": "npc.r01.world.south_resident.clue"
     },
     "npc.r01.world.ferryman": {
       "greeting": "npc.r01.world.ferryman.greeting",
+      "topics": [
+        {
+          "id": "camp_news",
+          "label": "问当地见闻",
+          "lineId": "npc.r01.world.ferryman.camp-news"
+        }
+      ],
       "clue": "npc.r01.world.ferryman.clue"
     },
     "npc.r01.world.oasis_resident": {
       "greeting": "npc.r01.world.oasis_resident.greeting",
+      "topics": [
+        {
+          "id": "camp_news",
+          "label": "问当地见闻",
+          "lineId": "npc.r01.world.oasis_resident.camp-news"
+        }
+      ],
       "clue": "npc.r01.world.oasis_resident.clue"
     },
     "npc.r01.town.bar": {
@@ -732,9 +2640,913 @@ export const chapterNpcsData: ChapterNpcContent = {
           "id": "town",
           "label": "问镇上的去处",
           "lineId": "npc.r01.town.bar.town"
+        },
+        {
+          "id": "ledger",
+          "label": "问工钱簿",
+          "lineId": "npc.r01.town.bar.ledger",
+          "alternateLineId": "npc.r01.town.bar.ledger-return",
+          "requiresFlag": "PORT_MANIFEST"
         }
       ],
       "clue": "npc.r01.town.bar.clue"
+    },
+    "npc.r02.mechanic.wen_lan": {},
+    "npc.r03.fighter.qiao_lin": {},
+    "npc.r01.camp.south.keeper": {
+      "greeting": "npc.r01.camp.south.keeper.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问路",
+          "lineId": "npc.r01.camp.south.keeper.road"
+        },
+        {
+          "id": "merchant",
+          "label": "问商人",
+          "lineId": "npc.r01.camp.south.keeper.merchant-items",
+          "alternateLineId": "npc.r01.camp.south.keeper.merchant-weapons",
+          "requiresFlag": "CAMP_WEAPONS_SOUTH"
+        },
+        {
+          "id": "local",
+          "label": "当地情报",
+          "lineId": "npc.r01.camp.south.keeper.local"
+        }
+      ]
+    },
+    "npc.r01.camp.south.inn": {
+      "greeting": "npc.r01.camp.south.inn.greeting"
+    },
+    "npc.r01.camp.south.trader": {
+      "greeting": "npc.r01.camp.south.trader.greeting",
+      "topics": [
+        {
+          "id": "goods",
+          "label": "问货物",
+          "lineId": "npc.r01.camp.south.trader.goods-items",
+          "alternateLineId": "npc.r01.camp.south.trader.goods-weapons",
+          "requiresFlag": "CAMP_WEAPONS_SOUTH"
+        }
+      ]
+    },
+    "npc.r01.camp.lake.keeper": {
+      "greeting": "npc.r01.camp.lake.keeper.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问路",
+          "lineId": "npc.r01.camp.lake.keeper.road"
+        },
+        {
+          "id": "merchant",
+          "label": "问商人",
+          "lineId": "npc.r01.camp.lake.keeper.merchant-items",
+          "alternateLineId": "npc.r01.camp.lake.keeper.merchant-weapons",
+          "requiresFlag": "CAMP_WEAPONS_LAKE"
+        },
+        {
+          "id": "local",
+          "label": "当地情报",
+          "lineId": "npc.r01.camp.lake.keeper.local"
+        }
+      ]
+    },
+    "npc.r01.camp.lake.inn": {
+      "greeting": "npc.r01.camp.lake.inn.greeting"
+    },
+    "npc.r01.camp.lake.trader": {
+      "greeting": "npc.r01.camp.lake.trader.greeting",
+      "topics": [
+        {
+          "id": "goods",
+          "label": "问货物",
+          "lineId": "npc.r01.camp.lake.trader.goods-items",
+          "alternateLineId": "npc.r01.camp.lake.trader.goods-weapons",
+          "requiresFlag": "CAMP_WEAPONS_LAKE"
+        }
+      ]
+    },
+    "npc.r01.camp.west.keeper": {
+      "greeting": "npc.r01.camp.west.keeper.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问路",
+          "lineId": "npc.r01.camp.west.keeper.road"
+        },
+        {
+          "id": "merchant",
+          "label": "问商人",
+          "lineId": "npc.r01.camp.west.keeper.merchant-items",
+          "alternateLineId": "npc.r01.camp.west.keeper.merchant-weapons",
+          "requiresFlag": "CAMP_WEAPONS_WEST"
+        },
+        {
+          "id": "local",
+          "label": "当地情报",
+          "lineId": "npc.r01.camp.west.keeper.local"
+        }
+      ]
+    },
+    "npc.r01.camp.west.inn": {
+      "greeting": "npc.r01.camp.west.inn.greeting"
+    },
+    "npc.r01.camp.west.trader": {
+      "greeting": "npc.r01.camp.west.trader.greeting",
+      "topics": [
+        {
+          "id": "goods",
+          "label": "问货物",
+          "lineId": "npc.r01.camp.west.trader.goods-items",
+          "alternateLineId": "npc.r01.camp.west.trader.goods-weapons",
+          "requiresFlag": "CAMP_WEAPONS_WEST"
+        }
+      ]
+    },
+    "npc.r01.camp.ferry.keeper": {
+      "greeting": "npc.r01.camp.ferry.keeper.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问路",
+          "lineId": "npc.r01.camp.ferry.keeper.road"
+        },
+        {
+          "id": "merchant",
+          "label": "问商人",
+          "lineId": "npc.r01.camp.ferry.keeper.merchant-items",
+          "alternateLineId": "npc.r01.camp.ferry.keeper.merchant-weapons",
+          "requiresFlag": "CAMP_WEAPONS_FERRY"
+        },
+        {
+          "id": "local",
+          "label": "当地情报",
+          "lineId": "npc.r01.camp.ferry.keeper.local"
+        }
+      ]
+    },
+    "npc.r01.camp.ferry.inn": {
+      "greeting": "npc.r01.camp.ferry.inn.greeting"
+    },
+    "npc.r01.camp.ferry.trader": {
+      "greeting": "npc.r01.camp.ferry.trader.greeting",
+      "topics": [
+        {
+          "id": "goods",
+          "label": "问货物",
+          "lineId": "npc.r01.camp.ferry.trader.goods-items",
+          "alternateLineId": "npc.r01.camp.ferry.trader.goods-weapons",
+          "requiresFlag": "CAMP_WEAPONS_FERRY"
+        }
+      ]
+    },
+    "npc.r01.camp.oasis.keeper": {
+      "greeting": "npc.r01.camp.oasis.keeper.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问路",
+          "lineId": "npc.r01.camp.oasis.keeper.road"
+        },
+        {
+          "id": "merchant",
+          "label": "问商人",
+          "lineId": "npc.r01.camp.oasis.keeper.merchant-items",
+          "alternateLineId": "npc.r01.camp.oasis.keeper.merchant-weapons",
+          "requiresFlag": "CAMP_WEAPONS_OASIS"
+        },
+        {
+          "id": "local",
+          "label": "当地情报",
+          "lineId": "npc.r01.camp.oasis.keeper.local"
+        }
+      ]
+    },
+    "npc.r01.camp.oasis.inn": {
+      "greeting": "npc.r01.camp.oasis.inn.greeting"
+    },
+    "npc.r01.camp.oasis.trader": {
+      "greeting": "npc.r01.camp.oasis.trader.greeting",
+      "topics": [
+        {
+          "id": "goods",
+          "label": "问货物",
+          "lineId": "npc.r01.camp.oasis.trader.goods-items",
+          "alternateLineId": "npc.r01.camp.oasis.trader.goods-weapons",
+          "requiresFlag": "CAMP_WEAPONS_OASIS"
+        }
+      ]
+    },
+    "npc.r07.docker": {
+      "greeting": "npc.r07.docker.greeting",
+      "topics": [
+        {
+          "id": "warehouse",
+          "label": "问旧仓入口",
+          "lineId": "npc.r07.docker.warehouse.before",
+          "alternateLineId": "npc.r07.docker.warehouse.after",
+          "requiresFlag": "PORT_KEY_RECEIVED"
+        },
+        {
+          "id": "cargo",
+          "label": "问药车货号",
+          "lineId": "npc.r07.docker.cargo.before",
+          "alternateLineId": "npc.r07.docker.cargo.after",
+          "requiresFlag": "PORT_MANIFEST"
+        },
+        {
+          "id": "cable",
+          "label": "问拖轮缆绳",
+          "lineId": "npc.r07.docker.cable.before",
+          "alternateLineId": "npc.r07.docker.cable.after",
+          "requiresFlag": "PORT_CABLE"
+        },
+        {
+          "id": "bounty",
+          "label": "问拖轮通缉",
+          "lineId": "npc.r07.docker.bounty.before",
+          "alternateLineId": "npc.r07.docker.bounty.after",
+          "requiresFlag": "PORT_TUG_CLEAR"
+        },
+        {
+          "id": "paid",
+          "label": "问港口近况",
+          "lineId": "npc.r07.docker.paid.before",
+          "alternateLineId": "npc.r07.docker.paid.after",
+          "requiresFlag": "PORT_TUG_REWARDED"
+        }
+      ]
+    },
+    "npc.r07.inspector": {
+      "greeting": "npc.r07.inspector.greeting",
+      "topics": [
+        {
+          "id": "manifest",
+          "label": "核对货单",
+          "lineId": "npc.r07.inspector.manifest.before",
+          "alternateLineId": "npc.r07.inspector.manifest.after",
+          "requiresFlag": "PORT_MANIFEST"
+        },
+        {
+          "id": "witness",
+          "label": "问签收经过",
+          "lineId": "npc.r07.inspector.witness.before"
+        },
+        {
+          "id": "onward",
+          "label": "问白垒去路",
+          "lineId": "npc.r07.inspector.onward.before"
+        },
+        {
+          "id": "driver",
+          "label": "查老鲁的签名",
+          "lineId": "npc.r07.inspector.driver",
+          "alternateLineId": "npc.r07.inspector.driver-checked",
+          "requiresFlag": "PORT_MANIFEST"
+        }
+      ]
+    },
+    "npc.r08.nurse": {
+      "greeting": "npc.r08.nurse.greeting",
+      "topics": [
+        {
+          "id": "protection",
+          "label": "问防护",
+          "lineId": "npc.r08.nurse.protection.before",
+          "alternateLineId": "npc.r08.nurse.protection.after",
+          "requiresFlag": "WARD_MASK"
+        },
+        {
+          "id": "vent",
+          "label": "问消毒喷口",
+          "lineId": "npc.r08.nurse.vent.before",
+          "alternateLineId": "npc.r08.nurse.vent.after",
+          "requiresFlag": "WARD_VENT_OFF"
+        },
+        {
+          "id": "stretcher",
+          "label": "问担架螳",
+          "lineId": "npc.r08.nurse.stretcher.before",
+          "alternateLineId": "npc.r08.nurse.stretcher.after",
+          "requiresFlag": "WARD_CLEAR"
+        },
+        {
+          "id": "rescue",
+          "label": "问病人情况",
+          "lineId": "npc.r08.nurse.rescue.before",
+          "alternateLineId": "npc.r08.nurse.rescue.after",
+          "requiresFlag": "WARD_RESCUED"
+        },
+        {
+          "id": "van",
+          "label": "问救护车",
+          "lineId": "npc.r08.nurse.van.before",
+          "alternateLineId": "npc.r08.nurse.van.after",
+          "requiresFlag": "WARD_RESCUED"
+        },
+        {
+          "id": "reward",
+          "label": "问救援委托",
+          "lineId": "npc.r08.nurse.reward.before",
+          "alternateLineId": "npc.r08.nurse.reward.after",
+          "requiresFlag": "WARD_REWARDED"
+        }
+      ]
+    },
+    "npc.r08.patient": {
+      "greeting": "npc.r08.patient.greeting",
+      "topics": [
+        {
+          "id": "wristband",
+          "label": "问腕带货号",
+          "lineId": "npc.r08.patient.wristband.before"
+        },
+        {
+          "id": "journey",
+          "label": "问转运经过",
+          "lineId": "npc.r08.patient.journey.before"
+        },
+        {
+          "id": "return",
+          "label": "问能不能走",
+          "lineId": "npc.r08.patient.return.before",
+          "alternateLineId": "npc.r08.patient.return.after",
+          "requiresFlag": "WARD_RESCUED"
+        },
+        {
+          "id": "driver",
+          "label": "问药车司机",
+          "lineId": "npc.r08.patient.driver",
+          "alternateLineId": "npc.r08.patient.driver-safe",
+          "requiresFlag": "WARD_RESCUED"
+        }
+      ]
+    },
+    "npc.r07.equipment": {
+      "greeting": "npc.r07.equipment.greeting",
+      "topics": [
+        {
+          "id": "equipment",
+          "label": "问下车装备",
+          "lineId": "npc.r07.equipment.equipment.before"
+        }
+      ]
+    },
+    "npc.r07.vehicle": {
+      "greeting": "npc.r07.vehicle.greeting",
+      "topics": [
+        {
+          "id": "load",
+          "label": "问载重",
+          "lineId": "npc.r07.vehicle.load.before"
+        }
+      ]
+    },
+    "npc.r08.equipment": {
+      "greeting": "npc.r08.equipment.greeting",
+      "topics": [
+        {
+          "id": "defense",
+          "label": "问病区防护",
+          "lineId": "npc.r08.equipment.defense.before"
+        }
+      ]
+    },
+    "npc.r08.vehicle": {
+      "greeting": "npc.r08.vehicle.greeting",
+      "topics": [
+        {
+          "id": "return",
+          "label": "问远行整备",
+          "lineId": "npc.r08.vehicle.return.before"
+        }
+      ]
+    },
+    "npc.r09.lockman": {
+      "greeting": "npc.r09.lockman.greeting",
+      "topics": [
+        {
+          "id": "water",
+          "label": "问排水顺序",
+          "lineId": "lock.water.before",
+          "alternateLineId": "lock.water.after",
+          "requiresFlag": "LOCK_DRAINED"
+        },
+        {
+          "id": "bubble",
+          "label": "打听逆流钻",
+          "lineId": "lock.bubble.before",
+          "alternateLineId": "lock.bubble.after",
+          "requiresFlag": "LOCK_DRILL_CLEAR"
+        },
+        {
+          "id": "cross",
+          "label": "问过河办法",
+          "lineId": "lock.ferry.before",
+          "alternateLineId": "lock.ferry.after",
+          "requiresFlag": "SALT_WINCH"
+        }
+      ]
+    },
+    "npc.r09.ferryman": {
+      "greeting": "npc.r09.ferryman.greeting",
+      "topics": [
+        {
+          "id": "chain",
+          "label": "打听拖锚兽",
+          "lineId": "salt.chain.before",
+          "alternateLineId": "salt.chain.after",
+          "requiresFlag": "SALT_ANCHOR_CLEAR"
+        },
+        {
+          "id": "price",
+          "label": "问两岸船费",
+          "lineId": "salt.price.before",
+          "alternateLineId": "salt.price.after",
+          "requiresFlag": "LOCK_DRAINED"
+        },
+        {
+          "id": "book",
+          "label": "翻旧船账",
+          "lineId": "salt.book.before",
+          "alternateLineId": "salt.book.after",
+          "requiresFlag": "SALT_LEDGER"
+        }
+      ]
+    },
+    "npc.r09.master": {
+      "greeting": "npc.r09.master.greeting",
+      "topics": [
+        {
+          "id": "seat",
+          "label": "查空车位",
+          "lineId": "salt.seat.before",
+          "alternateLineId": "salt.seat.after",
+          "requiresFlag": "PORT_MANIFEST"
+        },
+        {
+          "id": "route",
+          "label": "问回程和停车",
+          "lineId": "salt.route.back"
+        },
+        {
+          "id": "roads",
+          "label": "问北边的路",
+          "lineId": "npc.r09.master.roads",
+          "alternateLineId": "npc.r09.master.roads-after",
+          "requiresFlag": "NORTH_RELAY"
+        }
+      ]
+    },
+    "npc.r09.inn": {
+      "greeting": "npc.r09.inn.greeting"
+    },
+    "npc.r09.equipment": {
+      "greeting": "npc.r09.equipment.greeting",
+      "topics": [
+        {
+          "id": "weapon",
+          "label": "问弹筒和飞龙火",
+          "lineId": "salt.weapon.help"
+        }
+      ]
+    },
+    "npc.r09.vehicle": {
+      "greeting": "npc.r09.vehicle.greeting",
+      "topics": [
+        {
+          "id": "load",
+          "label": "问炮和载重",
+          "lineId": "salt.load.help"
+        }
+      ]
+    },
+    "npc.r10.keeper": {
+      "greeting": "npc.r10.keeper.greeting",
+      "topics": [
+        {
+          "id": "drain",
+          "label": "问水尺",
+          "lineId": "npc.r10.keeper.drain",
+          "alternateLineId": "npc.r10.keeper.drain-after",
+          "requiresFlag": "BRIDGE_DRAINED"
+        },
+        {
+          "id": "hunt",
+          "label": "问桥墩钉群",
+          "lineId": "npc.r10.keeper.hunt",
+          "alternateLineId": "npc.r10.keeper.hunt-after",
+          "requiresFlag": "BRIDGE_RIVETS_CLEAR"
+        },
+        {
+          "id": "relay",
+          "label": "问桥下的值班人",
+          "lineId": "npc.r10.keeper.relay",
+          "alternateLineId": "npc.r10.keeper.relay-after",
+          "requiresFlag": "NORTH_RELAY"
+        },
+        {
+          "id": "falls",
+          "label": "问河谷上游",
+          "lineId": "npc.r10.keeper.falls"
+        }
+      ]
+    },
+    "npc.r10.bridge.inn": {
+      "greeting": "npc.r10.bridge.inn.greeting"
+    },
+    "npc.r10.bridge.equipment": {
+      "greeting": "npc.r10.bridge.equipment.greeting"
+    },
+    "npc.r10.bridge.vehicle": {
+      "greeting": "npc.r10.bridge.vehicle.greeting",
+      "topics": [
+        {
+          "id": "rivet",
+          "label": "问副炮",
+          "lineId": "npc.r10.bridge.vehicle.rivet"
+        }
+      ]
+    },
+    "npc.r10.porter": {
+      "greeting": "npc.r10.porter.greeting",
+      "topics": [
+        {
+          "id": "well",
+          "label": "问反向车辙",
+          "lineId": "npc.r10.porter.well",
+          "alternateLineId": "npc.r10.porter.well-after",
+          "requiresFlag": "WIND_STATION"
+        },
+        {
+          "id": "hunt",
+          "label": "问沙钟母虫",
+          "lineId": "npc.r10.porter.hunt",
+          "alternateLineId": "npc.r10.porter.hunt-after",
+          "requiresFlag": "WIND_BROOD_CLEAR"
+        },
+        {
+          "id": "relay",
+          "label": "问脚夫换班",
+          "lineId": "npc.r10.porter.relay",
+          "alternateLineId": "npc.r10.porter.relay-after",
+          "requiresFlag": "NORTH_RELAY"
+        },
+        {
+          "id": "tower",
+          "label": "问塔集",
+          "lineId": "npc.r10.porter.tower"
+        }
+      ]
+    },
+    "npc.r10.wind.inn": {
+      "greeting": "npc.r10.wind.inn.greeting"
+    },
+    "npc.r10.wind.equipment": {
+      "greeting": "npc.r10.wind.equipment.greeting",
+      "topics": [
+        {
+          "id": "lens",
+          "label": "问配镜材料",
+          "lineId": "npc.r10.wind.equipment.lens",
+          "alternateLineId": "npc.r10.wind.equipment.lens-after",
+          "requiresFlag": "WIND_STATION"
+        }
+      ]
+    },
+    "npc.r10.wind.vehicle": {
+      "greeting": "npc.r10.wind.vehicle.greeting"
+    },
+    "npc.r11.crane": {
+      "greeting": "npc.r11.crane.greeting",
+      "topics": [
+        {
+          "id": "scythe",
+          "label": "问悬索镰",
+          "lineId": "npc.r11.crane.scythe",
+          "alternateLineId": "npc.r11.crane.scythe-after",
+          "requiresFlag": "FALLS_SCYTHE_CLEAR"
+        },
+        {
+          "id": "rescue",
+          "label": "问第二趟",
+          "lineId": "npc.r11.crane.rescue",
+          "alternateLineId": "npc.r11.crane.rescue-after",
+          "requiresFlag": "FALLS_SAVED"
+        }
+      ]
+    },
+    "npc.r11.driver": {
+      "greeting": "npc.r11.driver.greeting"
+    },
+    "npc.r11.falls.inn": {
+      "greeting": "npc.r11.falls.inn.greeting",
+      "topics": [
+        {
+          "id": "message",
+          "label": "问闻岬的口信",
+          "lineId": "npc.r11.falls.inn.message",
+          "alternateLineId": "npc.r11.falls.inn.message-after",
+          "requiresFlag": "FALLS_KEY"
+        },
+        {
+          "id": "road",
+          "label": "问去塔集",
+          "lineId": "npc.r11.falls.inn.road"
+        }
+      ]
+    },
+    "npc.r11.falls.equipment": {
+      "greeting": "npc.r11.falls.equipment.greeting"
+    },
+    "npc.r11.falls.vehicle": {
+      "greeting": "npc.r11.falls.vehicle.greeting",
+      "topics": [
+        {
+          "id": "weights",
+          "label": "问换炮",
+          "lineId": "npc.r11.falls.vehicle.weights"
+        }
+      ]
+    },
+    "npc.r11.radio": {
+      "greeting": "npc.r11.radio.greeting",
+      "topics": [
+        {
+          "id": "echo",
+          "label": "问伪报机",
+          "lineId": "npc.r11.radio.echo",
+          "alternateLineId": "npc.r11.radio.echo-after",
+          "requiresFlag": "TOWER_ECHO_CLEAR"
+        },
+        {
+          "id": "voice",
+          "label": "问闻苇",
+          "lineId": "npc.r11.radio.voice",
+          "alternateLineId": "npc.r11.radio.voice-after",
+          "requiresFlag": "TOWER_SILENT"
+        },
+        {
+          "id": "manual",
+          "label": "问人工报站",
+          "lineId": "npc.r11.radio.manual",
+          "alternateLineId": "npc.r11.radio.manual-after",
+          "requiresFlag": "TOWER_SILENT"
+        }
+      ]
+    },
+    "npc.r11.wei": {
+      "greeting": "npc.r11.wei.greeting"
+    },
+    "npc.r11.tower.inn": {
+      "greeting": "npc.r11.tower.inn.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问去鸣瀑",
+          "lineId": "npc.r11.tower.inn.road"
+        }
+      ]
+    },
+    "npc.r11.tower.equipment": {
+      "greeting": "npc.r11.tower.equipment.greeting",
+      "topics": [
+        {
+          "id": "flare",
+          "label": "问标灯枪",
+          "lineId": "npc.r11.tower.equipment.flare"
+        }
+      ]
+    },
+    "npc.r11.tower.vehicle": {
+      "greeting": "npc.r11.tower.vehicle.greeting"
+    },
+    "npc.r11.wheel": {
+      "greeting": "npc.r11.wheel.greeting",
+      "topics": [
+        {
+          "id": "empty",
+          "label": "问那辆空车",
+          "lineId": "npc.r11.wheel.empty",
+          "alternateLineId": "npc.r11.wheel.empty-after",
+          "requiresFlag": "FALLS_RECORD"
+        }
+      ]
+    },
+    "npc.r11.medic": {
+      "greeting": "npc.r11.medic.greeting",
+      "topics": [
+        {
+          "id": "code",
+          "label": "问箱上货号",
+          "lineId": "npc.r11.medic.code"
+        }
+      ]
+    },
+    "npc.r12.fireman": {
+      "greeting": "npc.r12.fireman.greeting",
+      "topics": [
+        {
+          "id": "road",
+          "label": "问怎么通车",
+          "lineId": "npc.r12.fireman.road",
+          "alternateLineId": "npc.r12.fireman.road-after",
+          "requiresFlag": "COAL_CLEARED"
+        },
+        {
+          "id": "canal",
+          "label": "问废水渠",
+          "lineId": "npc.r12.fireman.canal",
+          "alternateLineId": "npc.r12.fireman.canal-after",
+          "requiresFlag": "COAL_VALVE"
+        }
+      ]
+    },
+    "npc.r12.forester": {
+      "greeting": "npc.r12.forester.greeting",
+      "topics": [
+        {
+          "id": "furnace",
+          "label": "问喷炉车",
+          "lineId": "npc.r12.forester.furnace",
+          "alternateLineId": "npc.r12.forester.furnace-after",
+          "requiresFlag": "COAL_FURNACE_DEFEATED"
+        },
+        {
+          "id": "water",
+          "label": "问怎么泄压",
+          "lineId": "npc.r12.forester.water",
+          "alternateLineId": "npc.r12.forester.water-after",
+          "requiresFlag": "COAL_VALVE"
+        },
+        {
+          "id": "lab",
+          "label": "问研究所",
+          "lineId": "npc.r12.forester.lab"
+        }
+      ]
+    },
+    "npc.r12.scholar": {
+      "greeting": "npc.r12.scholar.greeting",
+      "topics": [
+        {
+          "id": "pupa",
+          "label": "问玻璃蛹",
+          "lineId": "npc.r12.scholar.pupa",
+          "alternateLineId": "npc.r12.scholar.pupa-after",
+          "requiresFlag": "COAL_PUPA_DEFEATED"
+        },
+        {
+          "id": "cooling",
+          "label": "问冷却口",
+          "lineId": "npc.r12.scholar.cooling",
+          "alternateLineId": "npc.r12.scholar.cooling-after",
+          "requiresFlag": "COAL_COOLANT"
+        },
+        {
+          "id": "wei",
+          "label": "问闻苇",
+          "lineId": "npc.r12.scholar.wei",
+          "alternateLineId": "npc.r12.scholar.wei-after",
+          "requiresFlag": "TOWER_CONTACT"
+        }
+      ]
+    },
+    "npc.r12.coal.inn": {
+      "greeting": "npc.r12.coal.inn.greeting",
+      "topics": [
+        {
+          "id": "wages",
+          "label": "问领工钱的人",
+          "lineId": "npc.r12.coal.inn.wages",
+          "alternateLineId": "npc.r12.coal.inn.wages-after",
+          "requiresFlag": "COAL_PAGE"
+        }
+      ]
+    },
+    "npc.r12.coal.equipment": {
+      "greeting": "npc.r12.coal.equipment.greeting",
+      "topics": [
+        {
+          "id": "cloak",
+          "label": "问防火",
+          "lineId": "npc.r12.coal.equipment.cloak"
+        }
+      ]
+    },
+    "npc.r12.coal.vehicle": {
+      "greeting": "npc.r12.coal.vehicle.greeting",
+      "topics": [
+        {
+          "id": "fan",
+          "label": "问冷风机",
+          "lineId": "npc.r12.coal.vehicle.fan"
+        }
+      ]
+    },
+    "npc.r13.marshal": {
+      "greeting": "npc.r13.marshal.greeting",
+      "topics": [
+        {
+          "id": "gate",
+          "label": "问哪条路能走",
+          "lineId": "npc.r13.marshal.gate",
+          "alternateLineId": "npc.r13.marshal.gate-after",
+          "requiresFlag": "GRAVEL_POWER"
+        },
+        {
+          "id": "cutter",
+          "label": "问履带闸刀",
+          "lineId": "npc.r13.marshal.cutter",
+          "alternateLineId": "npc.r13.marshal.cutter-after",
+          "requiresFlag": "GRAVEL_CUTTER_DEFEATED"
+        }
+      ]
+    },
+    "npc.r13.dispatch": {
+      "greeting": "npc.r13.dispatch.greeting",
+      "topics": [
+        {
+          "id": "train",
+          "label": "问末班货列",
+          "lineId": "npc.r13.dispatch.train",
+          "alternateLineId": "npc.r13.dispatch.train-after",
+          "requiresFlag": "GRAVEL_TRAIN_DEFEATED"
+        },
+        {
+          "id": "seven",
+          "label": "问七号车",
+          "lineId": "npc.r13.dispatch.seven",
+          "alternateLineId": "npc.r13.dispatch.seven-after",
+          "requiresFlag": "GRAVEL_FREED"
+        }
+      ]
+    },
+    "npc.r13.wei": {
+      "greeting": "npc.r13.wei.greeting",
+      "topics": [
+        {
+          "id": "copies",
+          "label": "问是谁代签",
+          "lineId": "npc.r13.wei.copies",
+          "alternateLineId": "npc.r13.wei.copies-after",
+          "requiresFlag": "GRAVEL_PAGE_RETURNED"
+        },
+        {
+          "id": "brake",
+          "label": "问两脚刹车",
+          "lineId": "npc.r13.wei.brake",
+          "alternateLineId": "npc.r13.wei.brake-after",
+          "requiresFlag": "GRAVEL_FREED"
+        }
+      ]
+    },
+    "npc.r13.gravel.inn": {
+      "greeting": "npc.r13.gravel.inn.greeting",
+      "topics": [
+        {
+          "id": "passenger",
+          "label": "问夜班",
+          "lineId": "npc.r13.gravel.inn.passenger",
+          "alternateLineId": "npc.r13.gravel.inn.passenger-after",
+          "requiresFlag": "GRAVEL_FREED"
+        }
+      ]
+    },
+    "npc.r13.gravel.equipment": {
+      "greeting": "npc.r13.gravel.equipment.greeting",
+      "topics": [
+        {
+          "id": "workshop",
+          "label": "问镜片工房",
+          "lineId": "npc.r13.gravel.equipment.workshop"
+        }
+      ]
+    },
+    "npc.r13.gravel.vehicle": {
+      "greeting": "npc.r13.gravel.vehicle.greeting",
+      "topics": [
+        {
+          "id": "guns",
+          "label": "问选哪门炮",
+          "lineId": "npc.r13.gravel.vehicle.guns",
+          "alternateLineId": "npc.r13.gravel.vehicle.guns-after",
+          "requiresFlag": "GRAVEL_FREIGHT"
+        }
+      ]
+    },
+    "npc.r13.yard.vehicle": {
+      "greeting": "npc.r13.yard.vehicle.greeting",
+      "topics": [
+        {
+          "id": "switch",
+          "label": "问分线闸",
+          "lineId": "npc.r13.yard.vehicle.switch",
+          "alternateLineId": "npc.r13.yard.vehicle.switch-after",
+          "requiresFlag": "GRAVEL_SUPPORT"
+        }
+      ]
     }
   },
   "clues": {
@@ -931,6 +3743,11 @@ export const chapterNpcsData: ChapterNpcContent = {
           "trigger": "ask-bounty"
         },
         {
+          "npcId": "npc.r01.town.gunner",
+          "lineId": "npc.r01.town.gunner.clue",
+          "trigger": "ask-bounty"
+        },
+        {
           "npcId": "npc.r01.pine.vehicle",
           "lineId": "npc.r01.pine.vehicle.clue",
           "trigger": "ask-bounty"
@@ -1026,8 +3843,29 @@ export const chapterNpcsData: ChapterNpcContent = {
         "text": "街上要是有人塞给你一张通缉单，先去镇东北找公会问清楚。"
       },
       {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "松原的温缆还在等南线水泵的消息，车收拾好了可以去找他。"
+      },
+      {
         "kind": "narration",
-        "text": "第一章完成。"
+        "text": "归途篇完成。你终于有了自己的战车，也有了可以回来的家。"
+      }
+    ],
+    "father.gun-origin": [
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "那是绑在胳膊上的。它追我的时候，炮就架在这儿。"
+      },
+      {
+        "kind": "narration",
+        "text": "你往自己胳膊上一比，碰得桌上的筷子直响。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "……行了，扳手搁下。你坐着，汤我给你端。"
       }
     ],
     "father.rest": [
@@ -1039,6 +3877,527 @@ export const chapterNpcsData: ChapterNpcContent = {
       {
         "kind": "narration",
         "text": "你休息到天亮，HP 已恢复。"
+      }
+    ],
+    "side.family-test": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "这字你写了多少回。车都开回来了，还留着这本？"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "以前说过让您试试。坐我旁边吧，我们去南门掉个头。"
+      },
+      {
+        "kind": "narration",
+        "text": "父亲把副座上的旧雨衣折好。开第一辆战车到镇南门前，再回修理铺。"
+      }
+    ],
+    "side.family-report": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "怠速稳，挡也换得顺。院门那一下记得慢点，别把我堆的旧轮胎带倒了。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "知道了。下次捡到好零件，我带回来给您看。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "行。饿了就回来，别等到车开不动才想起家。"
+      },
+      {
+        "kind": "narration",
+        "text": "旧记事本上的愿望实现了。"
+      }
+    ],
+    "side.search-recycler": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.world.recycler",
+        "text": "那晚你爹在旧桥来回跑，捡回几块零件，还拿到酒吧问有没有人见过你。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "我去东岸酒吧问问。多谢。"
+      }
+    ],
+    "side.search-bar": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.bar",
+        "text": "来过，每天问一遍。回收工、护路车，只要有人从北面回来，他就走过去问。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.bar",
+        "text": "喏，这张纸还夹在账夹里。下回出门，记得给家里留个话。"
+      }
+    ],
+    "side.search-review": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "我托了谁记不清了。桥边天一黑，什么都看不见。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "我以后出门先跟您说。"
+      },
+      {
+        "kind": "narration",
+        "text": "父亲把寻人纸折好，放进工具抽屉。"
+      }
+    ],
+    "side.experiment-guild": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.guild",
+        "text": "腕带编号查不到。这运输标签上的双刻痕像是南线装卸用的，签收栏却空着。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.guild",
+        "text": "找松原的温缆和鸣沙跑过护路车的乔临问问。我们这儿只有公开业务的单子。"
+      }
+    ],
+    "side.experiment-review": [
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "样本标签和封箱都写了编号，可谁装的车，谁收的货，没人说得清。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "先把你知道的写下来。别听见个动静就往危险里去。"
+      },
+      {
+        "kind": "narration",
+        "text": "南线封箱曾运往试车场。实验室的组织和目的仍待查清。"
+      }
+    ],
+    "side.repair-pump": [
+      {
+        "kind": "narration",
+        "text": "你换上旧补给筒里的备用密封圈，拧紧管接头，再摸到开关。"
+      },
+      {
+        "kind": "narration",
+        "text": "泵轴慢慢转动，出水管传来流水声。急救铺从此有水可用。"
+      }
+    ],
+    "side.start-rescue": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r03.fighter.qiao_lin",
+        "text": "你扶住车门，我拆卡扣。能走的先靠墙，谁也别站到炮带上。"
+      },
+      {
+        "kind": "narration",
+        "text": "乔临包扎好伤员。你们集合仍能行走的人，准备返回回潮堤站急救铺。"
+      }
+    ],
+    "side.finish-rescue": [
+      {
+        "kind": "narration",
+        "text": "伤员被接进急救铺。一个工人从工具箱底取出旧铜钟，擦掉上面的沙。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r03.fighter.qiao_lin",
+        "text": "以前发车就敲这个。送到你爹那儿吧，往后走锈河这条线，大家听见就知道到家门口了。"
+      }
+    ],
+    "side.hang-bell": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "这钟还结实。绳子穿这边，风大也不会掉。"
+      },
+      {
+        "kind": "narration",
+        "text": "父亲挂好铜钟，拉了一下绳。钟声越过门口，街上有人停下来望了望。"
+      }
+    ],
+    "hunter.father": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "钥匙拿稳了。你小时候垫两只木箱才够得着离合，今天总算能开归途了。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "那两只箱子，昨晚我就搬走了。车呢？"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "回收工在北岸厂外验车。出镇沿旧路往西北找他，不用进厂房。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "接活去镇东北的猎人中心。先问清楚，再看装甲和弹仓。饭在锅里，回来自己盛。"
+      }
+    ],
+    "hunter.recycler": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.world.recycler",
+        "text": "来领车？你爹打过招呼了。归途验好了，就在我北边。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "发动机怎么样？"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.world.recycler",
+        "text": "稳得很。装甲只留了一层，主炮也没装满。先回锈河大车库补给，别急着找硬家伙。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.world.recycler",
+        "text": "靠近车就能上去。进窄路前记得下车，认准停车的地儿。想挣赏金？锈河镇东北的猎人中心挂着铆牙的单。"
+      }
+    ],
+    "hunter.recycler-repeat": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.world.recycler",
+        "text": "车在路北。你爹连工具都给备齐了，剩下的路得你自己走。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.world.recycler",
+        "text": "铆牙的事去锈河猎人中心问。往南跑，先找松原的温缆，堤站那边还缺个能开车的人。"
+      }
+    ],
+    "side.north-relay": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r09.master",
+        "text": "从前也排过这样的班。后来他们说，车到了就算人到了。瞧这一页，七号车位空了整整三年。"
+      },
+      {
+        "kind": "narration",
+        "text": "陶站长翻过旧账，在白纸上写下江尺和沙禾的名字。一个从桥下送来药箱，一个接过钥匙往北开。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r09.master",
+        "text": "往后，两个人见了面再按手印。要是车来了，人没来，我就敲钟，叫大家出去找。"
+      }
+    ],
+    "side.lift-people": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "绳头系在腰上！你先别松，等后头那位攥住了再喊。"
+      },
+      {
+        "kind": "narration",
+        "text": "两双沾泥的靴子落上了桥面。水一冲，药箱底朝天，撞在东边的事故药车上。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "去车边，把黄钩挂回箱把手上。我把绳放长些。"
+      }
+    ],
+    "side.lift-medicine": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "当心，先把白箱子吊平！这一箱，白垒好几间病房等着用。"
+      },
+      {
+        "kind": "narration",
+        "text": "箱底在桥栏上磕了一下。两个落水人抓住了桥柱，水已经没过了肩。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "过桥找北边的上台铃！把架子上那捆绳放下去，快！"
+      }
+    ],
+    "side.lift-people.return": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "我看见绳头动了。慢点摇，别让他们撞着桥墩。"
+      },
+      {
+        "kind": "narration",
+        "text": "两个人滚到桥上。后上来的那个咳出一口水，伸手摸了摸身边的白药箱。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "人齐了，药也齐了。把毯子给他们吧。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "等会儿开自己的车过来。我留了盘双程救援索，给你扣到车尾。"
+      }
+    ],
+    "side.lift-medicine.return": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "钩挂稳了。现在慢慢收，别把箱子拖进车底。"
+      },
+      {
+        "kind": "narration",
+        "text": "两名获救的司机一人扶住一角，把白箱平放在岸上。拆开封条，药瓶一支也没破。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "他俩刚才还在水里呢。一听见玻璃响，连鞋都没穿就跑来了。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "开自己的车过来吧。那盘双程救援索归你，再遇上趴窝的车，你也能搭把手。"
+      }
+    ],
+    "side.take-line": [
+      {
+        "kind": "narration",
+        "text": "邹钩把绳盘扣上车尾，试着拉了两下。得到双程救援索。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "野外有车跑不动了，就从「道具」里放索。沿车道数十二格，拐弯也得算。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.crane",
+        "text": "拉回来就挂着走。要卸，进「整备」找「车队与旅途」。"
+      }
+    ],
+    "side.cut-signal": [
+      {
+        "kind": "narration",
+        "text": "一扳闸刀，两排指示灯一齐熄了。冒名的报站声和二楼的短波同时中断。"
+      },
+      {
+        "kind": "narration",
+        "text": "窗外有人举起白旗。报务员摊开纸簿，挨个叫司机的名字。"
+      },
+      {
+        "kind": "narration",
+        "text": "伪报机的分身失去了掩护。下楼找程笛改装车台，塔门东边还有纸质签收单。"
+      }
+    ],
+    "side.take-tuner": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.radio",
+        "text": "假信标一停，连盐渡那头收锚链的电码都听清了。借你车台试试。"
+      },
+      {
+        "kind": "narration",
+        "text": "程笛接好天线，拧了半圈旋钮。车台里响起两声短音。得到短波校准盒。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.radio",
+        "text": "锁车前，盒子会报车名。手动就选「辅助」里的「防御」。用自动，那辆车自己会架稳。"
+      }
+    ],
+    "side.wake-wei": [
+      {
+        "kind": "narration",
+        "text": "你按下白键，七号舱缓缓打开。一只手先伸出来，拔掉了椅背上的插头。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "让我缓口气……你们看见隔壁的三个人了吗？"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "那年白垒断药，我答应教机器把车开到病院。就这一段，就那一趟。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "两年前，陆衡又把我叫了回来。他拿着旧签名，叫总调度机照着描。连睡着的时候，我都在签字。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "东边还有根拉杆。先让他们出去，听到三声短哨才算到齐。"
+      }
+    ],
+    "side.free-crew": [
+      {
+        "kind": "narration",
+        "text": "拉杆有点沉。第三道门卡住时，里面的人也跟着推了一把。"
+      },
+      {
+        "kind": "narration",
+        "text": "两人架着一个瘸腿的司机走上楼梯。站台上传来两声短哨。过了一会儿，又响了一声。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "三个。好，齐了。"
+      }
+    ],
+    "side.return-page": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "给我看看……这个草字头，总往右倒。那天车没熄火，笔尖一个劲地颤。"
+      },
+      {
+        "kind": "narration",
+        "text": "她在「自愿续班」上划了两道，把原件叠好，放进了胸前的口袋。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r13.wei",
+        "text": "药还得送。可我答应开哪一程，得让我自己写。"
+      }
+    ],
+    "side.reserve-medicine": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r08.nurse",
+        "text": "老周记得旧药房的钥匙放在哪儿。里头还有三天的量，我给病房留出来。"
+      },
+      {
+        "kind": "narration",
+        "text": "她在药箱上系了三根白绳。换班的日子，一天解一根。"
+      }
+    ],
+    "side.call-drivers": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.radio",
+        "text": "这里是塔集。缺两班司机，跑完一段就能回家。愿意来的，请报自己的名字。"
+      },
+      {
+        "kind": "narration",
+        "text": "沿线一片寂静。过了一会儿，一个人清了清嗓子。又有一个人接上了他的话。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r11.radio",
+        "text": "一个早班，一个夜班。我都记下了。两个人自己按的话筒。"
+      }
+    ],
+    "side.halt-line": [
+      {
+        "kind": "narration",
+        "text": "你拉下红柄。北岸传来的心跳声断了。椅背上的卡扣一只接一只弹开。"
+      },
+      {
+        "kind": "narration",
+        "text": "药车停在半路。那一晚，沿线的车站一盏接一盏熄了灯。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r08.nurse",
+        "text": "这里是白垒。今晚开始限药。车子能再开的时候，先给我捎个信。"
+      }
+    ],
+    "side.start-relay": [
+      {
+        "kind": "narration",
+        "text": "你扳下交班开关。采样线的指示灯暗下去。控制台里，落下一把磨得发亮的车钥匙。"
+      },
+      {
+        "kind": "narration",
+        "text": "白垒拆开了第一箱存药。报站的话筒响起来了。"
+      }
+    ],
+    "side.resume-relay": [
+      {
+        "kind": "narration",
+        "text": "你把发车钥匙交给值班员。红柄还在底下，采样线再也用不着了。"
+      },
+      {
+        "kind": "narration",
+        "text": "停运后的第一班药车，天还没亮就出了站。"
+      }
+    ],
+    "side.open-ward": [
+      {
+        "kind": "narration",
+        "text": "门锁没电了。你把手指伸进门缝，一点点往外扳。消毒水的气味直往鼻子里钻。"
+      },
+      {
+        "kind": "narration",
+        "text": "两张床并在一起。靠窗的那个人替同伴把鞋带系好，才问你，外头还是冬天吗？"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "actor.protagonist",
+        "text": "过了两个冬天了。走吧。锈河有个修理铺，炉子没熄过。"
+      },
+      {
+        "kind": "narration",
+        "text": "你把两副担架扣在了一起。沿隧道向北，出去就是回收厂东南的岔口。"
+      }
+    ],
+    "side.take-cylinder": [
+      {
+        "kind": "speech",
+        "speakerId": "npc.r12.fireman",
+        "text": "旧消防车上拆的。拉环我换过了。车上着了火，你就拽这个，管用。"
+      },
+      {
+        "kind": "narration",
+        "text": "岑灰把一支灭火栓扣在驾驶座旁。车载道具增加了灭火栓。"
+      }
+    ],
+    "side.take-sample": [
+      {
+        "kind": "narration",
+        "text": "手册后面是一排小抽屉。有一格铅封没动过，标签上写着「仅供紧急出车」。"
+      },
+      {
+        "kind": "narration",
+        "text": "取出兴奋剂一份。本战提高一名队员的攻击，不能和军号叠加。"
+      }
+    ],
+    "side.pack-blue": [
+      {
+        "kind": "narration",
+        "text": "蓝布包里有件洗净的女内衣，包角绣着锈河洗衣房的记号。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "留着吧。过路的人从水里捞上来，总得有身干衣裳换。"
+      }
+    ],
+    "side.pack-grey": [
+      {
+        "kind": "narration",
+        "text": "灰布包里是件男内衣。袖口补了三层，最外面那层还是旧座套的布。"
+      },
+      {
+        "kind": "speech",
+        "speakerId": "npc.r01.town.father",
+        "text": "看什么？爹也会使针。给轮胎缝帘子布，针脚可比这个密。"
       }
     ]
   },
@@ -1062,106 +4421,524 @@ export const chapterNpcsData: ChapterNpcContent = {
       "mapId": "r01_world",
       "zoneId": "zone.r01.outer_forest",
       "tableId": "encounter.r01.ironback",
-      "payout": 180,
+      "payout": 10000,
       "label": "铁背蜗",
       "areaName": "东线林带",
-      "hint": "城外林带有拖着铁壳的巨蜗。那里常见酸囊虫，沿着林缘走就能发现活动痕迹。"
+      "hint": "城外林带有拖着铁壳的巨蜗。那里常见酸囊虫，沿着林缘走就能发现活动痕迹。",
+      "report": {
+        "npcId": "npc.r01.world.east_station",
+        "questions": {
+          "rumor": "往东线林带走，有什么得留神的？",
+          "tracking": "铁背蜗的单我看过了，该从哪里找？",
+          "pending": "铁背蜗已经不动了，我来告诉你一声。",
+          "aftermath": "铁背蜗那单结了，林路上的车回来了吗？"
+        },
+        "rumor": "先把车停在宽地。东线林带那只铁背蜗拖出了一道深沟，送货的都在绕。想接这单，去锈河公会看看通缉。",
+        "tracking": "找铁背蜗就沿东线林缘走，别钻进窄树缝。它先把铁壳合上，接着才冲过来，装甲留足再追。",
+        "pending": "铁背蜗停了？那道沟我还认得。你先回锈河公会交战果，领了钱再来，我替你留着热水。",
+        "aftermath": "公会结案的抄件送到了。今天送柴的车没再绕那段林子，炉边也终于堆满了。"
+      }
     },
     {
       "id": "bounty.r01.road_spike",
       "mapId": "r01_world",
       "zoneId": "zone.r01.wilderness",
       "tableId": "encounter.bounty.road_spike",
-      "payout": 120,
+      "payout": 3000,
       "label": "路钉群主",
       "areaName": "旧路荒地",
-      "hint": "锈河以西的旧路上有三角形齿痕。那只大蚁把路钉拖回巢，后面总跟着一只拾铁蚁。"
+      "hint": "锈河以西的旧路上有三角形齿痕。那只大蚁把路钉拖回巢，后面总跟着一只拾铁蚁。",
+      "report": {
+        "npcId": "npc.r01.world.west_resident",
+        "questions": {
+          "rumor": "西边旧路还能走吗？我想去看看。",
+          "tracking": "我想去找路钉群主，路上有什么记号？",
+          "pending": "路钉群主已经倒下了，捡钉的人可以放心了。",
+          "aftermath": "赏钱领到了。那些捡路钉的人回来了吗？"
+        },
+        "rumor": "进来避避风。西边旧路的路钉全少了，路钉群主把它们拖到巢边，还追过捡钉的人。锈河公会正在悬赏。",
+        "tracking": "找西边旧路上的三角齿痕，路钉群主就在那片荒地。它只管扑咬，后面还跟着一只拾铁巨蚁，别只盯着大的。",
+        "pending": "你说路钉群主已经倒下了？好，我给那几个捡钉的传话。赏钱还得去锈河公会领，别白跑这一趟。",
+        "aftermath": "那群捡路钉的回来了，给我门口补上了缺钉的木板。你带回来的消息，比那几颗钉子还顶用。"
+      }
     },
     {
       "id": "bounty.r01.signal_runner",
       "mapId": "r01_world",
       "zoneId": "zone.r01.wilderness",
       "tableId": "encounter.bounty.signal_runner",
-      "payout": 145,
+      "payout": 5000,
       "label": "三足信号车",
       "areaName": "旧路荒地",
-      "hint": "沿旧路往西，荒地夜里有短促的红光。那辆信号车会停下来架稳天线，闪过两次就准备开火。"
+      "hint": "沿旧路往西，荒地夜里有短促的红光。那辆信号车会停下来架稳天线，闪过两次就准备开火。",
+      "report": {
+        "npcId": "npc.r01.world.laoshuan",
+        "questions": {
+          "rumor": "老栓，西边荒地有什么要留神的？",
+          "tracking": "三足信号车开火前，会露出什么动静？",
+          "pending": "三足信号车停了，我回来给你报个信。",
+          "aftermath": "那辆信号车的单结了，商队还绕路吗？"
+        },
+        "rumor": "先让车停稳。西边荒地有辆三足信号车，夜里红灯一亮就有人挨打。锈河公会有它的单，你去认清样子。",
+        "tracking": "沿锈河以西的旧路找红灯。三足信号车先架稳桅杆，下一回合才从底座点射，看到它停住就留神。",
+        "pending": "三足信号车的桅杆折了？先别急着再跑远路。把弹仓检查一遍，顺道去锈河公会交这单。",
+        "aftermath": "那段路夜里不再闪红灯了。商队敢按原路赶夜路，我还是让他们在出发前多摸一遍装甲螺栓。"
+      }
     },
     {
       "id": "bounty.r01.press_claw",
       "mapId": "r01_world",
       "zoneId": "zone.r01.scrapyard",
       "tableId": "encounter.bounty.press_claw",
-      "payout": 230,
+      "payout": 22000,
       "label": "回收场压板机",
       "areaName": "北岸回收场",
-      "hint": "北岸回收场的围栏内有被压扁的车门。压板机开炮前会把作业灯转向路面。"
+      "hint": "北岸回收场的围栏内有被压扁的车门。压板机开炮前会把作业灯转向路面。",
+      "report": {
+        "npcId": "npc.r01.world.recycler",
+        "questions": {
+          "rumor": "你常进北岸回收场，最近里面怎么样？",
+          "tracking": "压板机和铆牙怎么分？我可不想认错。",
+          "pending": "压板机已经停了，你们能去看看货了。",
+          "aftermath": "压板机的赏金领了，那批车门收回来了吗？"
+        },
+        "rumor": "北岸回收场又压扁了几扇车门，这回是压板机干的。你要接回收场压板机的单，先去锈河公会，不要认错铆牙。",
+        "tracking": "回收场围栏里找压扁的车门。压板机把作业灯转向路面时，是在撑底座瞄准，下一回合会开管炮。",
+        "pending": "压板机真停了？我去喊装车的人。你把战果交给锈河公会，这趟赏金可别忘在柜台上。",
+        "aftermath": "我把压平的车门拉回来了，挑出几块还能用的铁皮。现在进场先看路，不用再追着那盏灯躲。"
+      }
     },
     {
       "id": "bounty.r01.ash_moth",
       "mapId": "r01_world",
       "zoneId": "zone.r01.scrapyard",
       "tableId": "encounter.bounty.ash_moth",
-      "payout": 165,
+      "payout": 14000,
       "label": "灰翅蚀蛾",
       "areaName": "北岸回收场",
-      "hint": "回收场的旧油桶外有一层灰色薄翅。那只蛾先喷酸再扑咬，出发前到道具店买中和补给。"
+      "hint": "回收场的旧油桶外有一层灰色薄翅。那只蛾先喷酸再扑咬，出发前到道具店买中和补给。",
+      "report": {
+        "npcId": "npc.r01.town.tools",
+        "questions": {
+          "rumor": "我想进回收场找找，有什么补给要带？",
+          "tracking": "灰翅蚀蛾去哪儿找？碰上它该防着什么？",
+          "pending": "灰翅蚀蛾已经打掉了，我回来看看补给。",
+          "aftermath": "灰翅蚀蛾那单结了，回收工还提它吗？"
+        },
+        "rumor": "回收工拿来的旧油桶上粘满灰翅，说是灰翅蚀蛾留下的。锈河公会挂了单，去看完再备解酸的补给。",
+        "tracking": "北岸回收场里找挂着灰翅的旧油桶。灰翅蚀蛾先撒腐蚀翅粉，再扑咬，人物和车上用的解酸补给可别拿混。",
+        "pending": "灰翅蚀蛾已经打掉了？把用过的补给记一记，回头好补齐。战果去锈河公会报，柜台就在镇里。",
+        "aftermath": "这回收来的油桶外壁干净多了，至少不用先抖掉一层灰翅。解酸补给我还放老位置，别全留在家里。"
+      }
     },
     {
       "id": "bounty.r01.branch_ant",
       "mapId": "r01_world",
       "zoneId": "zone.r01.outer_forest",
       "tableId": "encounter.bounty.branch_ant",
-      "payout": 225,
+      "payout": 18000,
       "label": "倒枝猎蚁",
       "areaName": "东线林带",
-      "hint": "经过东线林带时留意倒树下的回头足迹。猎蚁会在伏击前缩进树根，等它伸出来再开炮。"
+      "hint": "经过东线林带时留意倒树下的回头足迹。猎蚁会在伏击前缩进树根，等它伸出来再开炮。",
+      "report": {
+        "npcId": "npc.r01.pine.equipment",
+        "questions": {
+          "rumor": "常跑东线林带的人，最近有来换护衣吗？",
+          "tracking": "我要找倒枝猎蚁，怎么认它的藏身处？",
+          "pending": "倒枝猎蚁清掉了，你帮我看看肩上的衣料。",
+          "aftermath": "倒枝猎蚁那单结了，收木料的人还好吗？"
+        },
+        "rumor": "袖口又挂破了？东线林带有人碰上倒枝猎蚁，护背都刮开了。锈河公会有通缉，认清目标再进林。",
+        "tracking": "沿东线林带找倒树下折返的足印。倒枝猎蚁先缩进树根护住背部，再伸出来突刺，别看它停着就下车。",
+        "pending": "倒枝猎蚁清掉了？先抬抬胳膊，我看看肩上有没有擦伤。确认人没事，再回锈河公会领赏。",
+        "aftermath": "收木料的来缝过衣服，说那段倒树边安静了。我多留了两块护背布，给接着跑林路的人。"
+      }
     },
     {
       "id": "bounty.r02.dry_pump",
       "mapId": "r02_tideworks",
       "zoneId": "zone.r02.east",
       "tableId": "encounter.bounty.dry_pump",
-      "payout": 250,
+      "payout": 40000,
       "label": "拒水旧泵",
       "areaName": "回潮堤站东设备堆",
-      "hint": "堤站东侧设备堆的旧泵拖着铁管来回滑动。它的喷口转向你时，留意下一次射击。"
+      "hint": "堤站东侧设备堆的旧泵拖着铁管来回滑动。它的喷口转向你时，留意下一次射击。",
+      "report": {
+        "npcId": "npc.r01.pine.vehicle",
+        "questions": {
+          "rumor": "去回潮堤站一趟，整备上有什么要紧的？",
+          "tracking": "拒水旧泵在堤站哪边？喷口怎么转的？",
+          "pending": "拒水旧泵停转了，东边设备堆能再去了。",
+          "aftermath": "拒水旧泵的赏金领了，送修的车还带碎渣吗？"
+        },
+        "rumor": "先看看你的进气口。回潮堤站东边有台拒水旧泵，往过路车上喷碎渣。想去拆它，先到锈河公会看这单。",
+        "tracking": "去回潮堤站东设备堆，找拖着铁管滑动的拒水旧泵。喷口转过来，是在瞄准，下一回合才压喷，旁边还有断管生物炮。",
+        "pending": "拒水旧泵停转就好。先把车身上的碎渣清掉，再回锈河公会提交战果，别让一趟赏金磨坏滤网。",
+        "aftermath": "送修的车不再带着那种碎渣了，滤网里多半只剩泥。我在工位边放了个盆，跑堤站回来照样先洗。"
+      }
     },
     {
       "id": "bounty.r02.reed_snail",
       "mapId": "r02_tideworks",
       "zoneId": "zone.r02.reeds",
       "tableId": "encounter.bounty.reed_snail",
-      "payout": 260,
+      "payout": 50000,
       "label": "芦潮响螺",
       "areaName": "回潮堤站南芦苇带",
-      "hint": "堤站南侧的芦苇贴地倒伏，壳里的铁片会跟风敲响。芦苇深处适合步行，响螺开壳时防备酸雾。"
+      "hint": "堤站南侧的芦苇贴地倒伏，壳里的铁片会跟风敲响。芦苇深处适合步行，响螺开壳时防备酸雾。",
+      "report": {
+        "npcId": "npc.r01.world.ferryman",
+        "questions": {
+          "rumor": "最近去回潮堤站的船工，有没有捎话？",
+          "tracking": "芦潮响螺躲在哪儿？那阵壳响说明什么？",
+          "pending": "芦潮响螺的壳不再动了，来给你捎个信。",
+          "aftermath": "响螺那单办完了，南边装货还顺当吗？"
+        },
+        "rumor": "绳子先搭岸上。回潮堤站南边有只芦潮响螺，铁片敲得像空货箱，我的同行听见就折返。锈河公会收它的战果。",
+        "tracking": "去堤站南芦苇带，找贴地倒伏的芦苇。芦潮响螺先合壳再开壳吐酸，别把那阵铁片响当成风吹船帮。",
+        "pending": "响螺的壳不再动了？我让去堤站的人留意你说的位置。你到锈河公会报战果，船工可付不出那份赏钱。",
+        "aftermath": "南边捆芦苇的人又肯等到傍晚收工了。我这趟装货只听见绳扣响，总算不用回头认那只螺。"
+      }
     },
     {
       "id": "bounty.r03.rail_validator",
       "mapId": "r03_windlock",
       "zoneId": "zone.r03.track",
       "tableId": "encounter.bounty.rail_validator",
-      "payout": 310,
+      "payout": 125000,
       "label": "裂轨校验车",
       "areaName": "风阀试车场东跑道",
-      "hint": "风阀试车场东面的轮印呈锯齿形。校验车每次测轨后会发出两声鸣笛，接着放炮。"
+      "hint": "风阀试车场东面的轮印呈锯齿形。校验车每次测轨后会发出两声鸣笛，接着放炮。",
+      "report": {
+        "npcId": "npc.r01.dune.vehicle",
+        "questions": {
+          "rumor": "风阀的跑道还能走吗？有人送车来修吗？",
+          "tracking": "裂轨校验车在哪里？它开炮前有动静吗？",
+          "pending": "裂轨校验车已经停了，我从跑道回来了。",
+          "aftermath": "校验车的单结了，试车的人捎消息了吗？"
+        },
+        "rumor": "先把进气口的沙掏净。风阀试车场东跑道有台裂轨校验车，测轨变成了轰路。锈河公会正在找人处理。",
+        "tracking": "东跑道找锯齿轮印。裂轨校验车先夹住导轨鸣笛，接着投射，再闭护罩。趁它忙着校准，看看自己的装甲够不够。",
+        "pending": "校验车已经停了？轮子和底盘都检查一下，跑道上尽是碎轨。拿着这趟战果回锈河公会，别漏了赏金。",
+        "aftermath": "试车的人带回一截被夹变形的轨道，说校验车不会再沿轨开炮了。我把那截铁留着，提醒新手先查路况。"
+      }
     },
     {
       "id": "bounty.r03.cellar_bug",
       "mapId": "r03_windlock",
       "zoneId": "zone.r03.service",
       "tableId": "encounter.bounty.cellar_bug",
-      "payout": 295,
+      "payout": 99800,
       "label": "盐背穴虫",
       "areaName": "风阀试车场西维护区",
-      "hint": "维护区的工具箱旁有蜕下的白壳。盐背穴虫占着背风的窄道，收尾前会伸出麻痹毒针。"
+      "hint": "维护区的工具箱旁有蜕下的白壳。盐背穴虫占着背风的窄道，收尾前会伸出麻痹毒针。",
+      "report": {
+        "npcId": "npc.r01.dune.tools",
+        "questions": {
+          "rumor": "我想去风阀附近看看，这边常有人补药吗？",
+          "tracking": "盐背穴虫在维护区哪一段？要防着什么？",
+          "pending": "盐背穴虫倒了，我来核对一下剩下的药。",
+          "aftermath": "穴虫的赏金领过了，维护队有人回来吗？"
+        },
+        "rumor": "跑风阀的客人添了好几回药。西维护区有盐背穴虫，白壳堆在工具箱旁。要找它，先到锈河公会看通缉。",
+        "tracking": "风阀西维护区，沿背风窄道找工具箱。盐背穴虫前两次贴壁扑咬，第三次才伸麻痹针，别把补给都用在路上。",
+        "pending": "盐背穴虫倒了？先核对剩下的药，再回锈河公会报战果。那里结这张单，我这里能给你补回路上的用量。",
+        "aftermath": "维护队来取走了寄存的工具箱，缝里还留着白壳。我给他们装货时多加了层布，免得扎破药袋。"
+      }
+    },
+    {
+      "id": "bounty.r04.tar_shell",
+      "mapId": "r04_oilworks",
+      "zoneId": "zone.r04.west",
+      "tableId": "encounter.bounty.tar_shell",
+      "payout": 26000,
+      "label": "油皮甲螺",
+      "areaName": "废油分离场西罐区",
+      "hint": "废弃加油棚向东两格，入口在大地图 (102,40)。从南口向西找黄护栏，灰厂房旁立着西罐区的牌子。油皮甲螺先缩壳，再喷酸，随后猛撞。带上石蜡。",
+      "report": {
+        "npcId": "npc.r01.pine.tools",
+        "questions": {
+          "rumor": "你这儿的货从哪边来？最近送得顺利吗？",
+          "tracking": "油皮甲螺在分离场哪边？怎么认出它？",
+          "pending": "油皮甲螺清掉了，罐底不会再被它堵着。",
+          "aftermath": "那只甲螺的单结了，送货人有新消息吗？"
+        },
+        "rumor": "这张货单又沾黑油了。送货人说废油分离场的油皮甲螺把罐底堵住了，锈河公会刚挂出通缉，想去先看榜。",
+        "tracking": "进场就往西拐。黄护栏里那间灰厂房，门口的牌子写着西罐区。上回送货的以为它缩壳是怕人，凑近一瞧，半箱扳手叫酸给泡了。",
+        "pending": "油皮甲螺不再堵罐底了？这回货单总能写得清楚些。你先到锈河公会报战果，把这趟赏钱拿到手。",
+        "aftermath": "运货人把那张黑油货单换成了新纸，还说罐底清理出几桶能用的旧油。我收箱时总算不用再垫两层布。"
+      },
+      "radio": {
+        "objectId": "sign.r04.west_tanks",
+        "calls": {
+          "rumor": {
+            "observation": "黄护栏下有道黑油印。顺着它走了半圈，又回到这块牌子前。",
+            "question": "西罐区这道黑油拖痕，是你说的那只螺？",
+            "answer": "送货人说油皮甲螺就在罐底磨蹭。油印能绕厂房三圈，别跟着它转。先到锈河公会看榜。"
+          },
+          "tracking": {
+            "observation": "罐底传来一阵刮擦声。油印到这儿断了，黑油底下正往外冒泡。",
+            "question": "听说它一缩壳，扳手就全泡坏了？",
+            "answer": "半箱呢！壳缝一冒泡就防御。先喷酸，接着连壳撞过来。石蜡带了吧？"
+          },
+          "pending": {
+            "observation": "罐底露出半截空壳。最后一道油印拖到护栏边，没再绕回来。",
+            "question": "罐底那只已经不动了，我接下来去哪儿？",
+            "answer": "先离开油地，回锈河公会报战果领赏。我记下西罐区清掉了，免得送货的还在外头等。"
+          },
+          "aftermath": {
+            "observation": "有人拿沙土盖住了油印。沙地上，两排小车辙笔直地通到罐底。",
+            "question": "公会结案了，你那边还收到沾油的货单吗？",
+            "answer": "换成干净纸了，我正把旧单一张张揭开。送货人还带出了几桶旧油，这回总算看得清数目。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bounty.r04.hose_reel",
+      "mapId": "r04_oilworks",
+      "zoneId": "zone.r04.east",
+      "tableId": "encounter.bounty.hose_reel",
+      "payout": 32000,
+      "label": "绞管炮车",
+      "areaName": "废油分离场东卸油台",
+      "hint": "从大地图 (102,40) 进入废油分离场，入口在废弃加油棚东两格。东卸油台的路牌在竖护栏外。绞管炮车收管瞄准后就会炮击，旁边还跟着一只拾铁巨蚁。",
+      "report": {
+        "npcId": "npc.r01.world.shazhou",
+        "questions": {
+          "rumor": "砂舟，最近东边的货还运得过来吗？",
+          "tracking": "绞管炮车守在哪儿？你跟它照过面吗？",
+          "pending": "绞管炮车已经倒了，你那批货可以去点了。",
+          "aftermath": "绞管炮车的赏金领了，卸油台的货到手了吗？"
+        },
+        "rumor": "分离场东边那批货压住了，绞管炮车守着卸油台，连拉空箱也挨炮。要挣这份钱，去锈河公会核对通缉。",
+        "tracking": "进分离场往东绕过护栏，看见东卸油台的牌子就到了。那车一收管，趴下！上回炮弹从我头顶飞过去，底下还来只巨蚁扯我的裤脚。",
+        "pending": "绞管炮车倒了，货就有望装出来了。你的战果先拿去锈河公会兑钱，我得派人把积在卸油台的箱数点清。",
+        "aftermath": "东卸油台的旧货重新入账了。账上多出来的搬运费我会算，少绕的路也得算，这回是你替商队省了脚程。"
+      },
+      "radio": {
+        "objectId": "sign.r04.east_rack",
+        "calls": {
+          "rumor": {
+            "observation": "一只空箱挂在油管上。日光穿过箱板，在脚下照出七八个亮点。",
+            "question": "卸油台的空箱上怎么全是炮眼？",
+            "answer": "绞管炮车打的。它倒舍得，一炮比我那十个箱子还贵！到锈河公会看榜，有人出钱收拾它。"
+          },
+          "tracking": {
+            "observation": "卸油台上的软管猛地绷直。铆钉滚下斜坡，撞在南边的工具匣上。",
+            "question": "砂舟，管子一收紧，我有多久能躲？",
+            "answer": "够你趴下。收管就是瞄准，下一发准是炮弹。还有只拾铁巨蚁，趴下记得收脚！"
+          },
+          "pending": {
+            "observation": "软管瘫在地上，另一头还缠着炮车的轮轴。箱子上的封条都在。",
+            "question": "炮车停了，卸油台这批货能点数了吧？",
+            "answer": "我会安排人去点，先别替我搬箱。你回锈河公会交战果领赏，这趟该结的账先结清。"
+          },
+          "aftermath": {
+            "observation": "每只箱子上都添了一个粉笔号。连挂在油管上的空箱也算了一只。",
+            "question": "这单结了，你的货账也对上了？",
+            "answer": "对上了，压在卸油台的箱子重新记了数。我刚把绕路那一栏划掉，搬运的看着比我还高兴。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bounty.r05.bell_midge",
+      "mapId": "r05_spillway",
+      "zoneId": "zone.r05.north",
+      "tableId": "encounter.bounty.bell_midge",
+      "payout": 65000,
+      "label": "钟腹毒蝇",
+      "areaName": "沉井水道北闸",
+      "hint": "地库检修井西北的南北干道旁有条西侧支路，入口是大地图 (128,-39)。沿南岸向东或向西，过便桥去北闸。钟腹毒蝇振翅后会放麻痹针，第三次动作喷酸。",
+      "report": {
+        "npcId": "npc.r01.world.north_station",
+        "questions": {
+          "rumor": "最近过北闸的人多吗？我想问问那边的路。",
+          "tracking": "钟腹毒蝇在哪段桥边？有什么响动要躲？",
+          "pending": "钟腹毒蝇打落了，来给你报个平安。",
+          "aftermath": "毒蝇那张单结了，过北闸的人还有消息吗？"
+        },
+        "rumor": "先把斗篷晾开。过北闸的人说钟腹毒蝇振翅像敲空钟，听过就腿软。锈河公会有它的通缉，别只凭响声去找。",
+        "tracking": "两头的便桥都通北闸。我过桥听见当的一声，还张望谁在敲钟。下一刻腿就麻了。同行的人把我拖开，后头那阵酸雨全落在斗篷上。",
+        "pending": "钟腹毒蝇被你打落了？好，我给下一班过闸的人记上。你先回锈河公会交战果，湿斗篷我替你再晾一会儿。",
+        "aftermath": "过北闸的人这两天只抱怨鞋湿，没人再说那阵空钟响了。门边晾衣的绳子也有了空位，你回来还能挂。"
+      },
+      "radio": {
+        "objectId": "sign.r05.north_sluice",
+        "calls": {
+          "rumor": {
+            "observation": "桥台上有件湿透的外套。闸房里空荡荡的，头顶却响了一声钟。",
+            "question": "我到北闸了，那阵钟声是虫子发的？",
+            "answer": "钟腹毒蝇。别探头找钟！它的通缉贴在锈河公会。先回去看榜，两头的便桥都能走。"
+          },
+          "tracking": {
+            "observation": "一根细针扎在桥栏上，还在颤。闸房那边传来第二声钟响。",
+            "question": "要是又响了，我能跑过桥吗？",
+            "answer": "我才迈出半步就中了麻痹针。听见钟响就防，躲过针还得防它往下泼酸。"
+          },
+          "pending": {
+            "observation": "毒蝇仰躺在闸口。水珠从它腹下滴进铁槽，响一声，停一声。",
+            "question": "毒蝇落地了，这个消息能报给过闸的人吗？",
+            "answer": "能，我记下了。你先退到干处，回锈河公会报战果领赏，别在湿桥台上忙着查伤。"
+          },
+          "aftermath": {
+            "observation": "桥台上晾了三双鞋。有人光脚踩着湿木板，一路走过了北闸。",
+            "question": "北闸这单结了，驿站最近怎么样？",
+            "answer": "门边的晾衣绳空出一截了。过闸的人只说鞋进水，坐下也不再追问有没有听见钟响。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bounty.r05.silt_jaw",
+      "mapId": "r05_spillway",
+      "zoneId": "zone.r05.south",
+      "tableId": "encounter.bounty.silt_jaw",
+      "payout": 81500,
+      "label": "咬闸钳",
+      "areaName": "沉井水道南浅滩",
+      "hint": "沉井水道入口在大地图 (128,-39)，位于地库检修井西北。沿路向北走到水边，留在南浅滩。咬闸钳先夹击，再闭甲，接着重夹。见它闭甲就准备防御。",
+      "report": {
+        "npcId": "npc.r01.world.lake_resident",
+        "questions": {
+          "rumor": "最近有人从沉井水道回来吗？路好不好走？",
+          "tracking": "咬闸钳在水道哪边？那对钳子有多厉害？",
+          "pending": "南浅滩的咬闸钳已经不动了，我回来了。",
+          "aftermath": "咬闸钳的赏金领了，去捆芦苇的人回来了吗？"
+        },
+        "rumor": "靴底的泥先蹭掉。有人从沉井水道带来两道钳痕，说咬闸钳守着南浅滩。锈河公会贴了通缉，去那里问清再走。",
+        "tracking": "在南浅滩等它，别过桥。瞧这桶，头一下只夹了个印。它把甲一合，我当它要走，伸手去捡，桶就成两半了。",
+        "pending": "南浅滩那只咬闸钳也不动了？坐下暖暖手再赶路。战果回锈河公会报，别把领赏的事也搁在泥里。",
+        "aftermath": "往南浅滩捆芦苇的人回来借过炉火，说带去的桶终于没被夹坏。我替他们把桶箍烤干了，省得又松。"
+      },
+      "radio": {
+        "objectId": "sign.r05.south_reeds",
+        "calls": {
+          "rumor": {
+            "observation": "浅滩上竖着半圈铁皮。扒开浮泥，桶把上有两道深深的钳印。",
+            "question": "南浅滩这片泥翻得厉害，钳痕也是这里来的？",
+            "answer": "是啊，咬闸钳就在泥底下。那只铁桶只剩个把手了。先回锈河公会看榜，别拿脚去试。"
+          },
+          "tracking": {
+            "observation": "芦苇往两边倒，一只桶底慢慢浮了上来。泥底下响了两声脆响。",
+            "question": "这泥地上有个桶底。它一钳就剪断了？",
+            "answer": "第一下只夹个印。它一合甲我就去捡，第二钳才把桶剪断。见它合甲，下回合赶紧防御！"
+          },
+          "pending": {
+            "observation": "断钳还夹着半截桶箍。你拿树枝拨了拨，泥水终于静了下来。",
+            "question": "咬闸钳倒在泥里了，赏金得回镇领？",
+            "answer": "对，回锈河公会报战果领赏。先看看手脚有没有伤，别只顾着蹭掉泥，冷了就找个干处缓缓。"
+          },
+          "aftermath": {
+            "observation": "芦苇扎成捆，齐齐地码在浅滩上。旁边的铁桶盛了满满一桶水。",
+            "question": "公会结案了，捆芦苇的人回来了吗？",
+            "answer": "回来借过炉火，桶也好端端地搁在门口。我烤桶箍的时候，他们总算肯坐下把手暖热了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bounty.r06.toll_gun",
+      "mapId": "r06_freight",
+      "zoneId": "zone.r06.west",
+      "tableId": "encounter.bounty.toll_gun",
+      "payout": 160000,
+      "label": "拦路税炮",
+      "areaName": "断桥货场西货栈",
+      "hint": "侧翻运输车东南一格是大地图 (146,81)，由此进入断桥货场西口。沿护栏向北，西货栈的灰厂房旁有拦路税炮，先瞄准、再炮击、再扫射，出发前补足装甲。",
+      "report": {
+        "npcId": "npc.r01.world.ahe",
+        "questions": {
+          "rumor": "阿禾，断桥货场那边的交货路还通吗？",
+          "tracking": "我接了拦路税炮的单，怎么走才能找到它？",
+          "pending": "拦路税炮已经拆了，先来告诉你这个消息。",
+          "aftermath": "税炮那单结了，你记的货路能改回来了吗？"
+        },
+        "rumor": "我记的货路又多了一处禁停。断桥货场西货栈有门拦路税炮，没交货先挨炮。它的通缉在锈河公会，去看过再排路线。",
+        "tracking": "从西口进去，沿护栏往北，西货栈的牌子就在灰厂房边。我在货单上记了三笔。抬杆，开炮，机枪找零。最后这笔最费车皮。",
+        "pending": "拦路税炮已经拆了？我把货单上的禁停记号圈起来，等结案消息。你先回锈河公会交战果，赏金不能拿货单抵。",
+        "aftermath": "公会的结案消息到了，西货栈那条禁停我划掉了。这次交货路线能写成一整段，不用再画个大圈。"
+      },
+      "radio": {
+        "objectId": "sign.r06.west_depot",
+        "calls": {
+          "rumor": {
+            "observation": "西货栈的栏杆垂着。杆上绑了一张货单，「停车」两字被人涂掉了。",
+            "question": "西货栈这根栏杆，就是你记的禁停处？",
+            "answer": "对，拦路税炮守在这里，别停着翻货单。先去锈河公会看榜，我记的路只能帮你找到它。"
+          },
+          "tracking": {
+            "observation": "栏杆升到一半，红灯忽然亮了。杆下的碎纸上，密密麻麻全是弹孔。",
+            "question": "阿禾，栏杆抬起来就能走了吧？",
+            "answer": "停！抬杆是瞄准，红灯一亮就防炮。听见炮响也别急，它还得拿机枪给你找零。"
+          },
+          "pending": {
+            "observation": "炮管歪在地上。红灯灭了，原先挂货单的铁丝还在来回晃。",
+            "question": "炮和机枪都停了，禁停记号能划了吗？",
+            "answer": "我先圈起来，等公会结案再划。你回锈河公会交战果领赏，我把这处的位置再核一遍。"
+          },
+          "aftermath": {
+            "observation": "一张新货单夹在值班柜上。路线画得很直，西货栈旁的红圈划掉了。",
+            "question": "公会结案了，货单上的圈还在吗？",
+            "answer": "圈也划掉了，西货栈这一段能直着写。以前绕路的箭头挤在纸边，现在交货的人一眼就看懂。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bounty.r06.span_walker",
+      "mapId": "r06_freight",
+      "zoneId": "zone.r06.east",
+      "tableId": "encounter.bounty.span_walker",
+      "payout": 200000,
+      "label": "拆桥行者",
+      "areaName": "断桥货场东桥头",
+      "hint": "从侧翻运输车东南的 (146,81) 进入货场，向东走到水边断桥，北边有旧便桥可绕行。拆桥行者先护甲，再架腿瞄准，随后发射重炮，身边还有两只拾铁巨蚁。",
+      "report": {
+        "npcId": "npc.r01.dune.inn",
+        "questions": {
+          "rumor": "从断桥那边来的客人，有没有提起路况？",
+          "tracking": "我要找拆桥行者，你听客人说过它吗？",
+          "pending": "拆桥行者倒了，有人要回货场就捎个信吧。",
+          "aftermath": "拆桥行者的单结了，跑货场的客人回来了吗？"
+        },
+        "rumor": "先喝口水。有个从东桥头逃回来的客人，一宿都在学拆桥行者架腿的响声。它在断桥货场，通缉得去锈河公会看。",
+        "tracking": "客人拿茶水在桌上给我画的路。南桥断了，绕北桥过去，再朝南找东桥头。看见两只巨蚁就当心，后头那家伙支腿一钉死，下一炮就来了。",
+        "pending": "东桥头安静了？那位客人的行李还放在我这儿，等我给他带个信。你到锈河公会领赏，回来我再给你烧一壶水。",
+        "aftermath": "那位客人取走行李了，说能回货场收拾剩下的货。我把他腾出的床重新铺好，你跑远路回来也有地方歇。"
+      },
+      "radio": {
+        "objectId": "sign.r06.east_bridge",
+        "calls": {
+          "rumor": {
+            "observation": "南桥从中间断了。东桥头的护栏上，有两道擦痕一直磨到了铁芯。",
+            "question": "我在东桥头，护栏这些擦痕是谁留下的？",
+            "answer": "住过店的客人说，拆桥行者就在那边架腿。先去锈河公会看榜。回程绕北便桥，南边断口别试。"
+          },
+          "tracking": {
+            "observation": "桥板上多了两排窟窿。最靠近断口的那一对，木屑还在往下落。",
+            "question": "桥板上怎么多了两排窟窿？",
+            "answer": "是它架炮钉出来的。客人说，先扣甲，再钉腿，腿钉稳了就得防重炮。还有两只拾铁巨蚁！"
+          },
+          "pending": {
+            "observation": "两根断腿钉在桥板里。隔着断口望过去，回程还得走北便桥。",
+            "question": "东桥头那家伙倒了，你能告诉那位客人吗？",
+            "answer": "我这就给他带话。你回锈河公会领赏得走北便桥。那家伙倒了，南边的桥可还断着呢。"
+          },
+          "aftermath": {
+            "observation": "桥头的麻袋搬空了。有人拿木炭在桥板上写了四个大字「北边过桥」。",
+            "question": "这单结了，那位客人的行李取走了吗？",
+            "answer": "取走了，说回货场收拾剩货。我把空出的床铺好了，柜台边也不用再绕着他那包行李走。"
+          }
+        }
+      }
     }
   ],
   "bounty": {
     "id": "bounty.r01.rivetjaw",
     "objectId": "visible.r01.scrap_guard",
-    "payout": 300,
+    "payout": 1000,
     "route": "出锈河镇沿大路向西，在拐角向北。接上通旧桥的横路后向东，走北岔进回收场支路。过了围栏缺口，往东北找。",
     "collection": "回锈河镇东北的猎人公会领赏",
     "landmarkId": "landmark.r01.scrapyard"

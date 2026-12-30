@@ -1,0 +1,150 @@
+{
+  "engine": "3.8.8",
+  "target": "Windows x64",
+  "archive": "MetalMaxWorld-Hunter-Windows-x64.zip",
+  "bytes": 52924281,
+  "sha256": "fb54874fd3635535b3721a61f6b1e1a9a46e984c178547905bbf533ce73bdffa",
+  "executableSha256": "e3434c813fb56bfc3e53818fab59447ebac8e5c158360184d9aacf671f4e74f0",
+  "startedAt": "2026-12-25T08:24:01.062Z",
+  "finishedAt": "2026-12-25T08:24:24.202Z",
+  "passed": true,
+  "fixture": "trial-track",
+  "start": "r03_windlock",
+  "recruitmentSource": "client/tests/helpers/trial-track.cjs",
+  "checks": [
+    "party-field",
+    "queued-orders",
+    "nested-back",
+    "keyboard-undo",
+    "touch-undo",
+    "resource-invariance",
+    "stop-auto",
+    "single-round"
+  ],
+  "checkpoints": [
+    {
+      "name": "crew-field",
+      "scene": "World_R01",
+      "map": "r03_windlock",
+      "position": {
+        "x": 24,
+        "y": 11,
+        "facing": "east",
+        "mapId": "r03_windlock"
+      },
+      "gold": 60,
+      "ammo": 8,
+      "armor": 0
+    },
+    {
+      "name": "crew-queued",
+      "scene": "World_R01",
+      "map": "r03_windlock",
+      "position": {
+        "x": 24,
+        "y": 11,
+        "facing": "east",
+        "mapId": "r03_windlock"
+      },
+      "gold": 60,
+      "round": 0,
+      "active": "actor.companion.fighter",
+      "orders": {
+        "actor.protagonist": {
+          "type": "Attack",
+          "targetId": "battle.2.enemy.0",
+          "weapon": "main",
+          "actorId": "actor.protagonist"
+        },
+        "actor.companion.mechanic": {
+          "type": "Defend",
+          "actorId": "actor.companion.mechanic"
+        }
+      },
+      "ammo": 8,
+      "armor": 0
+    },
+    {
+      "name": "crew-revised",
+      "scene": "World_R01",
+      "map": "r03_windlock",
+      "position": {
+        "x": 24,
+        "y": 11,
+        "facing": "east",
+        "mapId": "r03_windlock"
+      },
+      "gold": 60,
+      "round": 0,
+      "active": "actor.protagonist",
+      "orders": {},
+      "ammo": 8,
+      "armor": 0
+    },
+    {
+      "name": "crew-volley",
+      "scene": "World_R01",
+      "map": "r03_windlock",
+      "position": {
+        "x": 24,
+        "y": 11,
+        "facing": "east",
+        "mapId": "r03_windlock"
+      },
+      "gold": 60,
+      "round": 1,
+      "active": "actor.protagonist",
+      "orders": {},
+      "ammo": 7,
+      "armor": 0
+    }
+  ],
+  "captures": [
+    {
+      "file": "crew-field.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "crew-queued.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "遭遇 轨道巡查机、轨道拦截机"
+    },
+    {
+      "file": "crew-revised.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "遭遇 轨道巡查机、轨道拦截机"
+    },
+    {
+      "file": "crew-volley.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "轨道拦截机竖起拦截护板。"
+    }
+  ],
+  "runtimeExceptions": [],
+  "generatedInputs": [
+    {
+      "file": "main.js",
+      "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365"
+    },
+    {
+      "file": "jsb-adapter/web-adapter.js",
+      "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1"
+    },
+    {
+      "file": "assets/main/index.js",
+      "sha256": "aadb0167b49ab74bd5152fd1b04136dc493bc01319e2321f4b091b51e59e0ab8"
+    }
+  ],
+  "loadedInputsMatchExport": true,
+  "generatedInputsUnchanged": true,
+  "isolatedSave": true,
+  "cleanup": {
+    "testProcessStopped": true,
+    "executableAliasRemoved": true,
+    "saveJunctionRemoved": true
+  }
+}

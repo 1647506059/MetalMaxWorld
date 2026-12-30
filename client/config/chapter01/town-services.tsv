@@ -9,3 +9,15 @@ lodging	r01_dune_room_inn	r01_dune.inn		12
 donate	r01_town_room_guild	facility.r01.guild		30	90
 vending	r01_town_room_tools	facility.r01.tools		18		item.heal	item.r01.buffer_gel	20	8
 retire	r01_town_room_father	facility.r01.father	R01_HOME
+lodging	r01_camp_south	camp.south.inn		4
+lodging	r01_camp_lake	camp.lake.inn		6
+lodging	r01_camp_west	camp.west.inn		6
+lodging	r01_camp_ferry	camp.ferry.inn		8
+lodging	r01_camp_oasis	camp.oasis.inn		10
+lodging	r09_salt	facility.r01.inn		16
+lodging	r10_bridge	facility.r01.inn		20
+lodging	r10_wind	facility.r01.inn		24
+lodging	r11_falls	facility.r01.inn		28
+lodging	r11_tower	facility.r01.inn		32
+lodging	r12_town	facility.r01.inn		36
+lodging	r13_pass	facility.r01.inn		40

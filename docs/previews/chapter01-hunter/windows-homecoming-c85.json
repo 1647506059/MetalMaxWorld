@@ -1,0 +1,63 @@
+{
+  "version": "MetalMaxWorld-Homecoming-Windows-x64-20261229",
+  "creator": "3.8.8",
+  "preview": "cfb336388f7e",
+  "buildExit": 36,
+  "platform": "windows",
+  "debug": false,
+  "sourceMaps": false,
+  "runAfterMake": false,
+  "executableRun": false,
+  "runtimeSource": "MetalMaxWorld-Homecoming-Windows-x64-20261228",
+  "runtimeFiles": 21,
+  "staticDependencyCheck": {
+    "tool": "Visual Studio 2022 dumpbin /headers /dependents",
+    "x64Binaries": 21,
+    "distinctImports": 74,
+    "unresolvedOnBuildHost": 0,
+    "systemApiSets": "api-ms-win-* and ext-ms-win-* treated as Windows contracts"
+  },
+  "commonFilesMatch": [
+    "application.js",
+    "main.js",
+    "jsb-adapter/engine-adapter.js",
+    "jsb-adapter/web-adapter.js",
+    "src/effect.bin",
+    "src/import-map.json",
+    "src/settings.json",
+    "src/system.bundle.js",
+    "src/chunks/bundle.js",
+    "src/cocos-js/cc.js"
+  ],
+  "inputFiles": 2468,
+  "scenes": {
+    "assets/scene/main.scene": [
+      "cb61ehizoxPvrsElXokMhph"
+    ],
+    "assets/resources/scenes/World_R01.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/resources/scenes/Town_RustRiver.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/resources/scenes/Town_Interior.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ]
+  },
+  "maps": 65,
+  "jsonResources": 109,
+  "soundFiles": 113,
+  "mediaFiles": 599,
+  "openingPictures": 9,
+  "subtitles": 12,
+  "scriptSHA256": "99f5d81d36e4f8af2f264f0fedec45be9509735d28b1bbc7974541e35952c3dc",
+  "files": 1832,
+  "zipSize": 60795089,
+  "sha256": "f3be6112e5d22583c9afeb4f13834aac9e24d05b85121cefc060082957861fb4",
+  "crcAndAllContentsVerified": true,
+  "verifiedAudio": {
+    "interface-chest.ogg": "41cf3f8ce64cf34cfbad2bd801c26892c5e9e2d1b763a79abf132300574b5816",
+    "music-opening.ogg": "a162b4e7590a501f7db5931329b822c08a15a18e0d2ef904bbd0cd66ef43629b",
+    "voice-opening.ogg": "6ccc0d6f63e2b97ad66676e9c72661df7d28f8502f6dac06ab3ade898ef98a5c"
+  }
+}

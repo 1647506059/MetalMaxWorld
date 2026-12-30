@@ -1,0 +1,62 @@
+mapId	id	x	y	gid	label	itemId	text	note
+r01_town_room_father	chest.r01.father.crate	8	1	783	旧木箱	item.r01.salvage_probe	探测仪底下压着张手绘图。	手绘图上写着：「出锈河镇，往东四格，再往南四格。在林边步行调查脚下，就能找到战车『沙脊』。」
+r01_town_room_father	chest.r01.father.bench	5	1	773	零件箱	item.scrap	掀开盖子，里面是一捆拆下来的旧齿轮。
+r01_town_room_father	chest.r01.father.door	8	5	773	工具箱	item.heal	箱盖上贴着父亲写的纸条。「磕了碰了就用，别省。」
+r01_town_room_tools	chest.r01.tools.counter	2	4	773	补给箱	item.r01.buffer_gel	最底下还有一管没拆封的凝胶。
+r01_pine_room_tools	chest.pine.tools.north	6	1	783	药品箱	item.heal	干松针下面垫着一只药包。
+r01_pine_room_tools	chest.pine.tools.west	1	2	783	旧木箱	item.scrap	木箱里装着一截生锈的锯链。
+r01_pine_room_tools	chest.pine.tools.shelf	7	2	773	工具箱	item.r01.repair_kit	防水布里卷着一套小扳手。
+r01_pine_room_tools	chest.pine.tools.counter	7	3	773	药箱	item.r01.buffer_gel	一管凝胶滚到了箱角。
+r01_pine_room_tools	chest.pine.tools.middle	6	4	773	铁皮箱	item.scrap	箱底躺着几块拆下来的钢板。
+r01_pine_room_tools	chest.pine.tools.east	8	5	783	旧木箱	item.heal	掸去锯末，翻出一只药包。
+r01_pine_room_tools	chest.pine.tools.door	7	6	783	木箱	item.scrap	一把旧锯齿还用铁丝串着。
+r01_pine_room_vehicle	chest.pine.garage.west	1	2	773	零件箱	item.r01.repair_kit	掀开油布，下面的工具还很趁手。
+r01_pine_room_vehicle	chest.pine.garage.east	7	2	783	木箱	item.scrap	剩下几片磨损的履带板。
+r01_dune_room_tools	chest.dune.tools.north	5	1	773	药箱	item.heal	药包外面包了两层防沙布。
+r01_dune_room_tools	chest.dune.tools.east	6	2	783	木箱	item.r01.buffer_gel	拨开填缝用的碎纸，找到一管凝胶。
+r01_dune_room_vehicle	chest.dune.garage.east	6	3	783	木箱	item.r01.repair_kit	一卷修车工具卡在箱板缝里。
+r01_dune_room_vehicle	chest.dune.garage.west	2	4	773	铁皮箱	item.scrap	厚厚一层沙子下面压着几把旧锉刀。
+r08_clinic	chest.r08.towel	3	6	783	洗衣房木箱	item.fc.99	一角绣着白垒病区的床号。
+r08_ward	chest.r08.mask	4	11	773	防护器材箱	item.fc.9a	滤罐上的封条还没拆。
+r09_hold	chest.r09.hold	9	3	783	搁浅的救援箱	item.fc.b1	油纸里裹着最后一粒。
+r09_salt	chest.r09.pier	5	17	783	船工的木箱	item.fc.b0	箱底垫着一张泡皱的渡船票。	「夜班的，修好绞盘就把家伙带走。北去的药车等不起。」
+r10_vault	chest.r10.screen	9	3	773	机房备件箱	item.fc.d8	放在车上就能减轻这辆车受到的电击。
+r01_town	chest.goods.rust.north	15	19	571	街边药箱	item.heal	盖子内侧写着「出镇的，一人一颗」。
+r01_town	chest.goods.rust.south	15	20	571	回收箱	item.scrap	锈得厉害，兴许还能卖几个钱。
+r01_pine	chest.goods.pine	24	16	571	护林员的木箱	item.r01.buffer_gel	瓶口塞着一小块松脂。
+r01_dune	chest.goods.dune	10	16	571	路边木箱	item.fc.9f	纸筒外面粘满了细沙。
+r07_port	chest.goods.port.landing	3	12	571	码头药箱	item.fc.aa	船工们拿旧帆布裹了三层。
+r07_port	chest.goods.port.net	5	12	571	渔网箱	item.r01.buffer_gel	渔网已经烂透，药瓶倒完好。
+r07_port	chest.goods.port.crane	18	12	571	吊车备件箱	item.repair	铁皮罐上还贴着锚湾的装货单。
+r07_warehouse	chest.goods.warehouse.one	2	2	783	一号货箱	item.fc.9f	拉环卡在箱缝里，差一点就扯开了。
+r07_warehouse	chest.goods.warehouse.two	3	2	783	二号货箱	item.heal	药纸上盖着白垒的红印。
+r07_warehouse	chest.goods.warehouse.three	13	2	783	三号货箱	item.r01.armor_rinse	封口沾着一圈白蜡。
+r07_warehouse	chest.goods.warehouse.four	14	2	783	四号货箱	item.shells	压在底下的货单写着「北运」。
+r07_warehouse	chest.goods.warehouse.west	2	4	571	旧木箱	item.scrap	一把断掉的铜钥匙，早就配不上锁了。
+r07_warehouse	chest.goods.warehouse.east	15	4	571	维修箱	item.r01.repair_kit	扳手都让人拿走了。
+r07_warehouse	chest.goods.warehouse.spares	13	9	571	垫脚箱	item.scrap	箱底有一堆弯钉子。
+r07_warehouse	chest.goods.warehouse.meds	14	9	783	防潮箱	item.fc.aa	有股淡淡的药味。
+r08_clinic	chest.goods.clinic	16	6	571	候诊处药箱	item.fc.aa	领药簿上有好几天没人签字。
+r09_lock	chest.goods.lock.wheel	10	7	783	闸工的木箱	item.r01.repair_kit	说明书上画着一把大扳手。
+r09_lock	chest.goods.lock.east	16	15	571	水边木箱	item.r01.armor_rinse	旧水线离箱顶还有两指。
+r09_lock	chest.goods.lock.west	2	16	571	值夜箱	item.fc.aa	还剩个空饭盒，冷了很久。
+r09_lock	chest.goods.lock.spares	5	16	783	抢修箱	item.fc.ce	罐底刻着「汛期备用」。
+r09_salt	chest.goods.salt.inn	11	6	571	旅店后箱	item.fc.9f	谁把这玩意儿当成了驱蚊香？
+r09_salt	chest.goods.salt.road	24	7	783	东路货箱	item.shells	收货一栏，写的是风井。
+r09_salt	chest.goods.salt.south	10	14	783	渡工药箱	item.fc.aa	纸袋上的盐霜一抖就掉了。
+r09_hold	chest.goods.hold.upper	10	2	783	密封药箱	item.fc.ab	里面没进过水。
+r09_hold	chest.goods.hold.tools	10	3	773	船匠的铁箱	item.r01.repair_kit	一张小纸条写着「还我时记得擦干」。
+r09_hold	chest.goods.hold.left	2	4	571	漂来的木箱	item.scrap	有半截螺旋桨。
+r09_hold	chest.goods.hold.tank	8	8	783	压舱箱	item.fc.cf	还好，铆钉没锈穿罐子。
+r09_hold	chest.goods.hold.aft	11	8	571	船尾木箱	item.r01.buffer_gel	玻璃瓶浮在半箱积水上。
+r10_bridge	chest.goods.bridge	22	4	571	桥工的箱子	item.fc.ce	一张旧工票上写着「放水前先下车」。
+r10_vault	chest.goods.vault	3	7	571	备用工具箱	item.r01.repair_kit	底下还压着一双烧焦的手套。
+r11_radio1	chest.r11.dispatch	9	6	783	随车药箱	item.fc.ab	箱盖里贴着一张退货条。	「七号车没出站，药还搁在这儿。谁在塔门外那张单子上签的收？」
+r11_radio2	chest.r11.operator	4	6	783	值班木箱	item.fc.cf	压在罐底的是半页交班簿。	「三楼的闸也管着二楼。要等谁的回话，先守着应答机，别忙着拉闸。」
+r11_radio3	chest.r11.maintenance	3	5	773	检修工具箱	item.r01.repair_kit	一张接线图折了又折。	「假信标一开，就多出两个假车号。拉掉这道闸，东边只剩一台真家伙。」
+r12_canal	chest.r12.canal	3	5	571	防水木箱	item.fc.cf	两层油布裹着一罐装甲补充剂。	「水闸向左拧到底。林场那台车还在抽水，别把蒸汽全送进它的炉膛。」
+r12_lab	chest.r12.lab	13	8	773	药剂箱	item.fc.ac	还剩一瓶用蜡封住的药。	「没带镜片，翻北墙的机房手册。图纸夹在最后。」
+r12_greenhouse	chest.r12.greenhouse	4	8	783	育苗箱	item.fc.ab	沙土里还埋着一株细瘦的根。	「上午十点，蛹壳上的光晃瞎了两台相机。明早记得先把西边的遮光板转过来。」
+r13_ramp	chest.r13.ramp	3	5	773	检修工具箱	item.fc.b7	箱盖压着一把开口扳手，柄上还缠着布。	「东线绞盘缺摇柄。套上扳手也能转，别碰左边的电闸。」
+r13_transfer	chest.r13.transfer	13	8	571	随车急救箱	item.fc.b1	棉垫底下还留着最后一支急救药。	「七号车转运。唤醒台在中间。同车人员由东侧舱门撤离。」
+r13_hub	chest.r13.hub	11	7	783	留站补给	item.fc.d0	值班室里留了一罐装甲补充剂。	「总调度机再发签收单，一律先听西墙边的值班录音。」

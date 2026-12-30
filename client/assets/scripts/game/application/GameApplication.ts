@@ -59,6 +59,7 @@ export class GameApplication {
     get snapshot(): ReadonlyData<Snapshot> { return this.update.snapshot; }
     get currentUpdate(): GameUpdate { return this.update; }
     get listenerCount(): number { return this.listeners.size; }
+    partyTravelChoices() { return this.world.partyTravelChoices(); }
     worldChunkDiagnostics(): ReturnType<WorldChunkResidency['diagnostics']> | undefined { return this.residency?.diagnostics(); }
 
     /** The first update contains the current state and no previously delivered events. */

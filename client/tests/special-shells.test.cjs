@@ -52,6 +52,29 @@ function fixture({ table = 'encounter.r01.forest', formation = 12000, vehicle = 
     };
 }
 
+test('the next command remembers the exact special shell only while that shell is loaded',()=>{
+    // The target must survive two boosted rounds to exercise both cursor states.
+    const f=fixture({table:'encounter.r01.bounty',vehicle:{ammo:4,loadedShells:{[disruptor]:2,[fragment]:1}}});
+    f.start();
+    const menu=new BattleMenu();
+    let s=f.world.snapshot();menu.observe(s);
+    const cursor=()=>menu.view(s,true).entries[menu.initialCursor(s)].id;
+    for(const left of [1,0]){
+        menu.choose('ammo',s,true);
+        if(left===1)assert.equal(cursor(),fragment);
+        else assert.equal(cursor(),disruptor);
+        menu.choose(disruptor,s,true);
+        const shot=menu.choose(menu.targetForEntry(cursor(),s),s,true);
+        const turn=f.turn(shot);assert.ok(turn.ok,turn.error);
+        s=turn.snapshot;menu.observe(s,turn.events);
+        assert.equal(s.battle.phase,'command');
+        assert.equal(byKind(s,'vehicle').loadedShells[disruptor]??0,left);
+        assert.equal(cursor(),left?'ammo':'main');
+    }
+    assert.equal(byKind(s,'vehicle').ammo,4);
+    assert.equal(byKind(s,'vehicle').loadedShells[fragment],1);
+});
+
 test('the workshop fills a shared special magazine without spending bag slots or changing ordinary and S-E ammunition', () => {
     const { world, maps, buy } = fixture({ vehicle: { ammo: 5, specialAmmo: 3 } });
     const before = world.snapshot();
@@ -81,7 +104,7 @@ test('a loaded fragment shell is selected from the gun menu and blasts its group
     menu.observe(initial);
     assert.equal(menu.view(initial, true).entries.find(entry => entry.id === 'main').enabled, false);
     assert.equal(menu.choose('ammo', initial, true), null);
-    assert.match(menu.view(initial, true).context, /特种弹仓 1\/4发/);
+    assert.match(menu.view(initial, true).context, /普通炮弹已用完，仍可发射特种弹/);
     assert.equal(menu.choose(disruptor, initial, true), null);
     assert.equal(menu.page, 'ammo');
     assert.equal(menu.choose(fragment, initial, true), null);
@@ -125,7 +148,9 @@ test('shop-bought drowse rounds sleep organic foes for two actions and cannot sl
     menu.observe(snapshot);
     menu.choose('ammo',snapshot,true);
     menu.choose(drowse,snapshot,true);
-    assert.match(menu.view(snapshot,true).entries[0].label,/附加效果适用/);
+    const selected = menu.view(snapshot,true).entries[0];
+    assert.match(selected.label,/锅壳蜗牛/);
+    assert.match(menu.targetPreview(selected.id,snapshot).detail,/适用附加效果/);
     const action = menu.choose('enemy:'+target.unitId,snapshot,true);
     assert.deepEqual(action,{type:'Attack',targetId:target.unitId,weapon:'main',shellId:drowse});
     const slept = organic.turn(action);
@@ -146,8 +171,8 @@ test('shop-bought drowse rounds sleep organic foes for two actions and cannot sl
 
 test('a bore round ignores mechanical defense without granting armor penetration against an organism', () => {
     for (const [table, formation, damage, armored] of [
-        ['encounter.r01.h07',1,46,true],
-        ['encounter.r01.wilderness',15000,40,false],
+        ['encounter.r01.h07',1,68,true],
+        ['encounter.r01.wilderness',15000,62,false],
     ]) {
         const f = fixture({table,formation,vehicle:{ammo:0}});
         assert.ok(f.buy('shell:bore').ok && f.start().ok);
@@ -183,7 +208,7 @@ test('a foot weapon bought from the chapter outfitter attacks every living membe
     menu.observe(snapshot);
     assert.equal(menu.view(snapshot,true).entries.find(entry=>entry.id==='attack').label,'组攻');
     menu.choose('attack',snapshot,true);
-    assert.match(menu.view(snapshot,true).heading,/簇弹喷铳 · 选择敌群/);
+    assert.match(menu.view(snapshot,true).heading,/长枪 · 选择敌群/);
     assert.equal(targets.length,2);
     const action=menu.choose('enemy:'+targets[1].unitId,snapshot,true);
     const result=f.turn(action);
@@ -206,7 +231,7 @@ test('an unprotected vehicle takes component damage before crew injury while the
 });
 
 test('a purchased S-E launcher uses only S-E ammunition from the vehicle counter', () => {
-    const f = fixture({ table: 'encounter.r01.bounty', money: 400, vehicle: { ammo: 0, loadedShells: { [fragment]: 1 } } });
+    const f = fixture({ table: 'encounter.r01.bounty', money: 436, vehicle: { ammo: 0, loadedShells: { [fragment]: 1 } } });
     const order = { type: 'Shop', objectId: armory, offerId: 'buy:item.r01.impulse_bay', equipNow: true };
     assert.equal(fixture({ home: false, money: 400 }).send(order).ok, false);
     assert.match(f.buy('special-ammo').error, /先安装 S-E/);
@@ -216,17 +241,17 @@ test('a purchased S-E launcher uses only S-E ammunition from the vehicle counter
     assert.equal(f.send({type:'ChangeTravelMode',mode:'drive'}).ok,true);
     const installation = f.send(order);
     assert.equal(installation.ok, true, installation.error);
-    for (let i = 0; i < 5; ++i) assert.equal(f.buy('special-ammo').ok, true);
+    for (let i = 0; i < 8; ++i) assert.equal(f.buy('special-ammo').ok, true);
     assert.match(f.buy('special-ammo').error, /弹仓已满/);
     const loaded = f.world.snapshot();
     assert.equal(byKind(loaded, 'vehicle').special, 'item.r01.impulse_bay');
-    assert.equal(byKind(loaded, 'vehicle').specialAmmo, 5);
+    assert.equal(byKind(loaded, 'vehicle').specialAmmo, 8);
     assert.equal(byKind(loaded, 'inventory').money, 0);
     assert.deepEqual(GameWorld.restore(f.maps, loaded).snapshot(), loaded);
     assert.equal(f.start().ok, true);
     const shot = f.turn({ type: 'Attack', weapon: 'special', targetId: f.units()[0].unitId });
     assert.ok(shot.events.some(event => event.data.weapon === 'special'));
-    assert.equal(byKind(shot.snapshot, 'vehicle').specialAmmo, 4);
+    assert.equal(byKind(shot.snapshot, 'vehicle').specialAmmo, 7);
     assert.equal(byKind(shot.snapshot, 'vehicle').ammo, 0);
     assert.deepEqual(byKind(shot.snapshot, 'vehicle').loadedShells, { [fragment]: 1 });
 });
@@ -279,5 +304,81 @@ test('a worn protector is removed from the equipped inventory after a damaging h
     assert.equal(byKind(result.snapshot, 'actor').protector, null);
     assert.equal(byKind(result.snapshot, 'actor').protectorWear, undefined);
     assert.equal(byKind(result.snapshot, 'inventory').equippedIds.protector, undefined);
-    assert.ok(result.events.some(event => event.data.hpDamage > 0 && /快拆护具损坏报废/.test(event.data.text)));
+    assert.ok(result.events.some(event => event.data.hpDamage > 0 && /背心损坏报废。回收护甲残骸/.test(event.data.text)));
+    const scrap = {templateId:'item.fc.17',instanceId:'trade.protector'};
+    const scraps = s=>byKind(s,'inventory').items.filter(item=>item.templateId===scrap.templateId);
+    assert.deepEqual(scraps(result.snapshot),[scrap]);
+    const attempt=f.turn({type:'Equip',action:'equip',instanceId:scrap.instanceId});
+    assert.match(attempt.error,/残骸不能装备/);
+    assert.deepEqual(f.world.snapshot(),result.snapshot);
+    assert.ok(f.turn({type:'Defend'}).ok);
+    assert.deepEqual(scraps(f.world.snapshot()),[scrap]);
+    const resale=fixture({mode:'walk',items:[scrap.templateId]});
+    const stored=GameWorld.restore(resale.maps,resale.world.snapshot());
+    const send=cmd=>stored.dispatch(stored.snapshot().commandSequence+1,cmd);
+    const equip=send({type:'Equipment',action:'equip',instanceId:scraps(stored.snapshot())[0].instanceId});
+    assert.match(equip.error,/残骸不能装备/);
+    const sold=send({type:'Shop',objectId:outfitter,offerId:'sell:'+scrap.templateId});
+    assert.ok(sold.ok,sold.error);
+    assert.equal(byKind(sold.snapshot,'inventory').money,105);
+    assert.deepEqual(scraps(sold.snapshot),[]);
+});
+
+test('a full equipment bag keeps its contents when a protector breaks on the last hit',()=>{
+    const f=fixture({mode:'walk',table:'encounter.r01.bounty',actor:{hp:1,protector:'item.r01.impact_pad',protectorWear:2},
+        equippedIds:{protector:'trade.pad'},items:Array(8).fill('item.r01.vest')});
+    const before=byKind(f.world.snapshot(),'inventory').items;
+    assert.ok(f.start().ok);
+    const result=f.turn({type:'Defend'});
+    assert.ok(result.ok,result.error);
+    assert.equal(result.snapshot.battle.outcome,'defeat');
+    assert.ok(result.events.some(e=>/装备已满，未带走残骸/.test(e.data.text)));
+    assert.deepEqual(byKind(result.snapshot,'inventory').items,before);
+    assert.equal(byKind(result.snapshot,'inventory').equippedIds.protector,undefined);
+});
+
+test('port gloves shorten only a new personal acid exposure, never a vehicle splash or an existing condition',()=>{
+    for(const mode of ['walk','drive']){
+        const f=fixture({mode,formation:1,vehicle:{secondaryGun:'item.machine_gun'},
+            actor:{arms:'item.port.gloves'},equippedIds:{arms:'harbor.gloves'}});
+        assert.equal(f.start().ok,true);
+        const first=f.turn(mode==='drive'?{type:'Attack',weapon:'secondary',targetId:f.units().find(u=>u.definitionId==='ant').unitId}:{type:'Defend'});
+        const kind=mode==='drive'?'vehicle':'actor';
+        assert.equal(byKind(first.snapshot,kind).corrosion,mode==='drive'?3:2);
+        assert.equal(first.events.some(e=>e.data.text?.includes('防潮手套')),mode==='walk');
+        const second=f.turn({type:'Defend'});
+        assert.equal(byKind(second.snapshot,kind).corrosion,mode==='drive'?2:1);
+    }
+    const f=fixture({mode:'walk',actor:{arms:'item.port.gloves',corrosion:3},equippedIds:{arms:'wet.gloves'}});
+    assert.equal(f.start().ok,true);
+    assert.equal(byKind(f.turn({type:'Defend'}).snapshot,'actor').corrosion,2);
+});
+
+test('clinic harness improves personal medicines in field and battle without increasing kit or revival healing',()=>{
+    const {chapterSupply}=require('../.logic-build/content/definitions/ChapterItems');
+    const {planSupply}=require('../.logic-build/simulation/systems/VehicleSystem');
+    const {advanceExperience}=require('../.logic-build/simulation/ActorProgression');
+    const actor={hp:10,maxHp:80,level:1};
+    advanceExperience(actor,16000);
+    Object.assign(actor,{hp:10,armor:'item.clinic.harness'});
+    const load={actor,equippedIds:{armor:'ward.harness'},items:['item.heal','item.fc.d1']};
+    const field=fixture(load);
+    const result=field.send({type:'UseSupply',itemId:'heal'});
+    assert.ok(result.ok,result.error);
+    assert.equal(byKind(result.snapshot,'actor').hp,130);
+    const f=fixture(load);
+    const s=f.start().snapshot;
+    const menu=new BattleMenu();menu.observe(s);menu.choose('items',s,true);
+    const detail=id=>menu.view(s,true).entries.find(e=>e.id===id).detail;
+    assert.match(detail('heal'),/HP 10 → 130/);
+    assert.match(detail('medicine_kit'),/HP 10 → 110/);
+    assert.equal(f.turn({type:'Item',itemId:'heal'}).events.find(e=>e.data.kind==='heal').data.value,120);
+    const target={...actor,maxHp:5000};
+    const dose=(id,hp=10,armor=actor.armor)=>planSupply(chapterSupply(id),'battle',{...target,hp,armor},undefined,{driving:false,atVehicle:false}).amount;
+    for(const [id,n] of [['heal',100],['item.fc.aa',300],['item.fc.ab',1000],['item.fc.ac',4000]]){
+        assert.equal(dose(id),n+20);
+        assert.equal(dose(id,10,'item.coal.cloak'),n);
+        assert.equal(dose(id,4995),5);
+    }
+    assert.equal(dose('revive_pill',0),2500);
 });

@@ -1,4 +1,5 @@
 import type { Bounds, MapDefinition, MapObject, Point } from '../../content/definitions/MapDefinition';
+import { fieldContainer } from '../../content/definitions/MapDefinition';
 import { inspectionImageKey } from '../../simulation/ChapterDialogue';
 import { isFieldPerson } from './FieldGuide';
 import type { FieldDressing, FieldTheme } from './FieldArtTypes';
@@ -6,11 +7,31 @@ import { factoryFieldTheme } from './FactoryFieldArt';
 import { outpostFieldDressing, outpostFieldTheme } from './OutpostFieldArt';
 import { townFieldTheme } from './TownFieldArt';
 
+export const OPEN_CHEST_GID = 874;
+/** Already loaded town-atlas cells for containers on the factory and road maps. */
+export function supplyChestGid(site: Pick<MapObject,'id' | 'fieldAction' | 'flag' | 'buried'>,
+    flags: Readonly<Record<string, boolean>>): number | undefined {
+    if (site.fieldAction === 'chest') return;
+    const kind = fieldContainer(site);
+    if (kind) return flags[site.flag ?? site.id] ? OPEN_CHEST_GID : kind === 'cabinet' ? 773 : 783;
+}
+const CLOSED_CHEST_GIDS = new Set([571, 773, 783]);
+
+export function isChestTile(layer: string, gid: number): boolean {
+    return (layer === 'Structures' || layer === 'Decor') && CLOSED_CHEST_GIDS.has(gid);
+}
+
+/** The field atlases use 16 columns and a one-pixel gutter on each edge. */
+export function fieldAtlasRect(id: number) {
+    return { x: 1 + id % 16 * 34, y: 1 + Math.floor(id / 16) * 34, w: 32, h: 32 };
+}
+
 export const worldFieldTheme: FieldTheme = {
     kind: 'world', area: '锈河地区', panel: '#202b22', line: '#53634a', accent: '#c7d59d',
 };
-export const fieldInk = '#101917';
-export const fieldText = '#f2e9cd';
+export const fieldInk = '#080c16';
+export const fieldText = '#f6f6ed';
+export const commandColors = { panel: fieldInk, line: '#c7d5e6', accent: '#ffcf69' };
 
 export function fieldTheme(map: MapDefinition, point: Point): FieldTheme {
     const inside = map.parentTownId && townFieldTheme(map.parentTownId);
@@ -53,9 +74,12 @@ export function paintFieldSign(sign: FieldSign, theme: FieldTheme, box: Bounds, 
 export function paintFieldFrame(theme: FieldTheme, box: Bounds,
     paint: (color: string, x: number, y: number, w: number, h: number) => void): void {
     const {x,y,width:w,height:h} = box;
-    paint(fieldInk,x,y,w,h);
-    paint(theme.line,x+2,y+2,w-4,h-4);
-    paint(theme.panel,x+4,y+4,w-8,h-8);
-    paint(theme.accent,x+4,y+4,12,2);
-    paint(theme.accent,x+4,y+4,2,8);
+    // Four nested, pixel-aligned edges. Thin plates use only the outer keyline.
+    paint('#010308',x,y,w,h);
+    paint(fieldText,x+1,y+1,w-2,h-2);
+    paint(fieldInk,x+3,y+3,w-6,h-6);
+    if (Math.min(w,h) > 48) {
+        paint(theme.line,x+5,y+5,w-10,h-10);
+        paint(fieldInk,x+6,y+6,w-12,h-12);
+    }
 }

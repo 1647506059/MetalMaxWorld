@@ -334,7 +334,7 @@
             {
               "name": "tableId",
               "type": "string",
-              "value": "encounter.r01.wilderness"
+              "value": "encounter.r03.trial_patrol"
             },
             {
               "name": "backgroundKey",
@@ -393,7 +393,7 @@
             {
               "name": "tableId",
               "type": "string",
-              "value": "encounter.r01.wilderness"
+              "value": "encounter.r03.track"
             },
             {
               "name": "backgroundKey",
@@ -416,7 +416,7 @@
             {
               "name": "tableId",
               "type": "string",
-              "value": "encounter.r01.scrap"
+              "value": "encounter.r03.service"
             },
             {
               "name": "backgroundKey",

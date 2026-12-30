@@ -1,4 +1,24 @@
-shopId	offerId	operation	itemId	label	detail	price	limit	priceStep	wearPerUnit	stock	stockKey	unlockFlag	sellKinds	scope
+shopId	offerId	operation	itemId	label	detail	price	limit	priceStep	wearPerUnit	stock	stockKey	unlockFlag	sellKinds	scope	ordersAfter
+facility.r01.equipment	buy:item.pine.hunter_rifle	buy	item.pine.hunter_rifle			620								pine
+facility.r01.equipment	buy:item.pine.rivet_blaster	buy	item.pine.rivet_blaster			780								pine
+facility.r01.equipment	buy:item.pine.hide_vest	buy	item.pine.hide_vest			420								pine
+facility.r01.equipment	buy:item.pine.felling_helm	buy	item.pine.felling_helm			230								pine
+facility.r01.vehicle	buy:item.pine.field_cannon	buy	item.pine.field_cannon			1780								pine
+facility.r01.vehicle	buy:part.pine.diesel	buy	part.pine.diesel			1250								pine
+facility.r01.vehicle	buy:item.pine.chain_gun	buy	item.pine.chain_gun			940								pine
+facility.r01.vehicle	buy:part.pine.tracker	buy	part.pine.tracker			850								pine
+facility.r01.equipment	buy:item.dune.caravan_rifle	buy	item.dune.caravan_rifle			4800								dune
+facility.r01.equipment	buy:item.dune.scattergun	buy	item.dune.scattergun			6500								dune
+facility.r01.equipment	buy:item.dune.plate	buy	item.dune.plate			3400								dune
+facility.r01.equipment	buy:item.dune.goggles	buy	item.dune.goggles			1800								dune
+facility.r01.vehicle	buy:item.dune.heavy_cannon	buy	item.dune.heavy_cannon			14600								dune
+facility.r01.vehicle	buy:part.dune.turbo	buy	part.dune.turbo			11000								dune
+facility.r01.vehicle	buy:item.dune.twin_gun	buy	item.dune.twin_gun			8200								dune
+facility.r01.vehicle	buy:part.dune.rangefinder	buy	part.dune.rangefinder			5200								dune
+facility.r01.equipment	buy:item.dune.rail_rifle	buy	item.dune.rail_rifle			32000						WINDLOCK_KEEPER_CLEAR		dune
+facility.r01.equipment	buy:item.dune.guard	buy	item.dune.guard			26000						WINDLOCK_KEEPER_CLEAR		dune
+facility.r01.vehicle	buy:item.dune.rail_cannon	buy	item.dune.rail_cannon			96000						WINDLOCK_KEEPER_CLEAR		dune
+facility.r01.vehicle	buy:part.dune.twin_turbo	buy	part.dune.twin_turbo			68000						WINDLOCK_KEEPER_CLEAR		dune
 facility.r01.equipment	buy:item.r01.carbine	buy	item.r01.carbine			70
 facility.r01.equipment	buy:item.r01.cluster_blaster	buy	item.r01.cluster_blaster		攻击同类敌群	112						R01_HOME
 facility.r01.equipment	buy:item.r01.vest	buy	item.r01.vest			50
@@ -10,14 +30,15 @@ facility.r01.vehicle	buy:item.repair	buy	item.repair			40								rust-river
 facility.r01.tools	buy:item.shells	buy	item.shells			24								other
 facility.r01.tools	sell	sell											personalItem|vehicleSupply	other
 facility.r01.tools	sell	sell											personalItem	rust-river
+facility.r01.vehicle	refill	refill		补装甲和弹药
 facility.r01.vehicle	armor	armor		补装甲		0.1	20
 facility.r01.vehicle	armor:full	armor		补满装甲		0.1
 facility.r01.vehicle	ammo	ammo		装填主炮		4	4
+facility.r01.vehicle	special-ammo	specialAmmo		装填S-E		12	1					R01_HOME
 facility.r01.vehicle	shell:fragment	specialShell	shell.fragment			16	1					R01_HOME
 facility.r01.vehicle	shell:disruptor	specialShell	shell.disruptor			22	1					R01_HOME
 facility.r01.vehicle	shell:drowse	specialShell	shell.drowse			27	1					R01_HOME
 facility.r01.vehicle	shell:bore	specialShell	shell.bore			32	1					R01_HOME
-facility.r01.vehicle	special-ammo	specialAmmo		装填S-E		12	1					R01_HOME
 facility.r01.vehicle	upgrade	upgrade		强化底盘		100	2	60
 facility.r01.vehicle	buy:item.r01.long_cannon	buy	item.r01.long_cannon			220								other
 facility.r01.vehicle-equipment	buy:item.r01.long_cannon	buy	item.r01.long_cannon			220
@@ -43,6 +64,308 @@ facility.r01.equipment	buy:item.r01.work_helmet	buy	item.r01.work_helmet			36
 facility.r01.equipment	buy:item.r01.work_gloves	buy	item.r01.work_gloves			32
 facility.r01.equipment	buy:item.r01.rubber_boots	buy	item.r01.rubber_boots			40
 facility.r01.equipment	buy:item.r01.impact_pad	buy	item.r01.impact_pad			50
-facility.r01.tools	buy:item.r01.salvage_probe	buy	item.r01.salvage_probe		探测野外未调查的物资。	64						R01_HOME
-facility.r01.tools	buy:item.r01.repair_kit	buy	item.r01.repair_kit		机械师用来修复一处破损部件，使用后消耗。	100						R01_HOME
+facility.r01.tools	buy:item.r01.salvage_probe	buy	item.r01.salvage_probe		反复探测周围 7×7 格内的埋藏物。	64						R01_HOME
+facility.r01.tools	buy:item.r01.repair_kit	buy	item.r01.repair_kit		机械师修复一处破损部件，使用后消耗。	100						R01_HOME
 facility.r01.vehicle	buy:item.r01.route_beacon	buy	item.r01.route_beacon		从迷宫撤离，或开往已到访城镇。可反复使用。	100						R01_HOME
+facility.r01.equipment	buy:item.fc.2c	buy	item.fc.2c			100								rust-river
+facility.r01.equipment	buy:item.fc.12	buy	item.fc.12			320								pine
+facility.r01.equipment	buy:item.fc.19	buy	item.fc.19			2600								pine
+facility.r01.equipment	buy:item.fc.31	buy	item.fc.31			440								pine
+facility.r01.equipment	buy:item.fc.2e	buy	item.fc.2e			320								pine
+facility.r01.equipment	buy:item.fc.1f	buy	item.fc.1f			840								pine
+facility.r01.equipment	buy:item.fc.1e	buy	item.fc.1e			280								pine
+facility.r01.equipment	buy:item.fc.13	buy	item.fc.13			1200								dune
+facility.r01.equipment	buy:item.fc.15	buy	item.fc.15			5400								dune
+facility.r01.equipment	buy:item.fc.04	buy	item.fc.04			2400								dune
+facility.r01.equipment	buy:item.fc.1a	buy	item.fc.1a			8000								dune
+facility.r01.vehicle	buy:item.fc.67	buy	item.fc.67			3200								pine
+facility.r01.vehicle	buy:item.fc.7b	buy	item.fc.7b			600								pine
+facility.r01.vehicle	buy:item.fc.45	buy	item.fc.45			32000								dune
+facility.r01.vehicle	buy:item.fc.58	buy	item.fc.58			21000								dune
+facility.r01.tools	buy:item.fc.b3	buy	item.fc.b3			30								rust-river
+facility.r01.tools	buy:item.fc.aa	buy	item.fc.aa			70								pine
+facility.r01.tools	buy:item.fc.ad	buy	item.fc.ad			210								pine
+facility.r01.tools	buy:item.fc.b0	buy	item.fc.b0			600								pine
+facility.r01.tools	buy:item.fc.aa	buy	item.fc.aa			70								dune
+facility.r01.tools	buy:item.fc.ab	buy	item.fc.ab			200								dune
+facility.r01.tools	buy:item.fc.ac	buy	item.fc.ac			480								dune
+facility.r01.tools	buy:item.fc.ad	buy	item.fc.ad			210								dune
+facility.r01.tools	buy:item.fc.b0	buy	item.fc.b0			600								dune
+facility.r01.vehicle	buy:item.fc.ce	buy	item.fc.ce			76								pine
+facility.r01.vehicle	buy:item.fc.d1	buy	item.fc.d1			1200								pine
+facility.r01.vehicle	buy:item.fc.ce	buy	item.fc.ce			76								dune
+facility.r01.vehicle	buy:item.fc.cf	buy	item.fc.cf			184								dune
+facility.r01.vehicle	buy:item.fc.d0	buy	item.fc.d0			360								dune
+facility.r01.vehicle	buy:item.fc.d1	buy	item.fc.d1			1200								dune
+facility.r01.tools	buy:item.fc.a3	buy	item.fc.a3			20
+facility.r01.tools	buy:item.fc.a7	buy	item.fc.a7			2								rust-river
+facility.r01.tools	buy:item.fc.a8	buy	item.fc.a8			12								rust-river
+facility.r01.tools	buy:item.fc.a5	buy	item.fc.a5			30								rust-river
+facility.r01.tools	buy:item.fc.b2	buy	item.fc.b2			50								rust-river
+facility.r01.tools	buy:item.fc.a1	buy	item.fc.a1			34								other
+facility.r01.tools	buy:item.fc.a2	buy	item.fc.a2			24								other
+facility.r01.tools	buy:item.fc.a6	buy	item.fc.a6			42								other
+facility.r01.tools	buy:item.fc.ae	buy	item.fc.ae			180								other
+facility.r01.tools	buy:item.fc.a4	buy	item.fc.a4			80								dune
+facility.r01.tools	buy:item.fc.c4	buy	item.fc.c4			240								dune
+facility.r01.vehicle	buy:item.fc.cc	buy	item.fc.cc			48
+facility.r01.vehicle	buy:item.fc.db	buy	item.fc.db			560								other
+facility.r01.tools	buy:item.fc.b5	buy	item.fc.b5			30								other
+facility.r01.tools	buy:item.fc.b1	buy	item.fc.b1			540				1	pineRevive			pine
+facility.r01.tools	buy:item.fc.b1	buy	item.fc.b1			540				2	duneRevive			dune
+facility.r01.equipment	order:item.fc.29	buy	item.fc.29			12								rust-river	0
+facility.r01.equipment	order:item.fc.2f	buy	item.fc.2f			180								rust-river	1
+facility.r01.equipment	order:item.fc.07	buy	item.fc.07			8								rust-river	0
+facility.r01.equipment	order:item.fc.05	buy	item.fc.05			8800								rust-river	4
+facility.r01.equipment	order:item.fc.20	buy	item.fc.20			4400								rust-river	4
+facility.r01.vehicle-equipment	order:item.fc.47	buy	item.fc.47			52000								rust-river	5
+facility.r01.vehicle-equipment	order:item.fc.48	buy	item.fc.48			63000								rust-river	6
+facility.r01.vehicle-equipment	order:item.fc.4c	buy	item.fc.4c			96000						WINDLOCK_KEEPER_CLEAR		rust-river	9
+facility.r01.vehicle-equipment	order:item.fc.69	buy	item.fc.69			1200								rust-river	1
+facility.r01.vehicle-equipment	order:item.fc.6b	buy	item.fc.6b			8100								rust-river	4
+facility.r01.vehicle-equipment	order:item.fc.6e	buy	item.fc.6e			22800						WINDLOCK_KEEPER_CLEAR		rust-river	7
+facility.r01.vehicle-equipment	order:item.missile	buy	item.missile			1050								rust-river	1
+facility.r01.vehicle-equipment	order:item.fc.57	buy	item.fc.57			13200								rust-river	3
+facility.r01.vehicle-equipment	order:item.fc.5b	buy	item.fc.5b			31000								rust-river	6
+facility.r01.vehicle-equipment	order:item.fc.7f	buy	item.fc.7f			28500								rust-river	5
+facility.r01.vehicle-equipment	order:item.fc.80	buy	item.fc.80			36000								rust-river	6
+facility.r01.vehicle-equipment	order:item.fc.81	buy	item.fc.81			44000						WINDLOCK_KEEPER_CLEAR		rust-river	7
+facility.r01.vehicle-equipment	order:item.fc.88	buy	item.fc.88			91000						WINDLOCK_KEEPER_CLEAR		rust-river	10
+facility.r01.vehicle-equipment	order:item.fc.89	buy	item.fc.89			103000						WINDLOCK_KEEPER_CLEAR		rust-river	11
+facility.r01.vehicle-equipment	order:item.fc.8a	buy	item.fc.8a			115000						WINDLOCK_KEEPER_CLEAR		rust-river	12
+facility.r01.equipment	order:item.fc.33	buy	item.fc.33			1680								pine	2
+facility.r01.equipment	order:item.fc.35	buy	item.fc.35			2700								pine	3
+facility.r01.equipment	order:item.fc.39	buy	item.fc.39			16800								pine	5
+facility.r01.equipment	order:item.fc.3b	buy	item.fc.3b			35000						WINDLOCK_KEEPER_CLEAR		pine	8
+facility.r01.equipment	order:item.fc.14	buy	item.fc.14			1020								pine	2
+facility.r01.equipment	order:item.fc.1c	buy	item.fc.1c			8600								pine	4
+facility.r01.equipment	order:item.fc.21	buy	item.fc.21			10200								pine	5
+facility.r01.equipment	order:item.fc.08	buy	item.fc.08			18400						WINDLOCK_KEEPER_CLEAR		pine	7
+facility.r01.vehicle	order:item.fc.49	buy	item.fc.49			70000						WINDLOCK_KEEPER_CLEAR		pine	7
+facility.r01.vehicle	order:item.fc.4a	buy	item.fc.4a			82000						WINDLOCK_KEEPER_CLEAR		pine	8
+facility.r01.vehicle	order:item.fc.4b	buy	item.fc.4b			94000						WINDLOCK_KEEPER_CLEAR		pine	8
+facility.r01.vehicle	order:item.fc.4e	buy	item.fc.4e			122000						WINDLOCK_KEEPER_CLEAR		pine	10
+facility.r01.vehicle	order:item.fc.51	buy	item.fc.51			158000						WINDLOCK_KEEPER_CLEAR		pine	12
+facility.r01.vehicle	order:item.fc.6c	buy	item.fc.6c			14800								pine	5
+facility.r01.vehicle	order:item.fc.6d	buy	item.fc.6d			17500								pine	6
+facility.r01.vehicle	order:item.fc.6f	buy	item.fc.6f			25500						WINDLOCK_KEEPER_CLEAR		pine	7
+facility.r01.vehicle	order:item.fc.70	buy	item.fc.70			39000						WINDLOCK_KEEPER_CLEAR		pine	9
+facility.r01.vehicle	order:item.fc.5a	buy	item.fc.5a			7900								pine	3
+facility.r01.vehicle	order:item.fc.59	buy	item.fc.59			15100								pine	4
+facility.r01.vehicle	order:item.fc.5d	buy	item.fc.5d			19100								pine	5
+facility.r01.vehicle	order:item.fc.5e	buy	item.fc.5e			28200								pine	6
+facility.r01.vehicle	order:item.fc.61	buy	item.fc.61			55000						WINDLOCK_KEEPER_CLEAR		pine	9
+facility.r01.vehicle	order:item.fc.82	buy	item.fc.82			45500						WINDLOCK_KEEPER_CLEAR		pine	7
+facility.r01.vehicle	order:item.fc.83	buy	item.fc.83			49000						WINDLOCK_KEEPER_CLEAR		pine	7
+facility.r01.vehicle	order:item.fc.84	buy	item.fc.84			52500						WINDLOCK_KEEPER_CLEAR		pine	8
+facility.r01.vehicle	order:item.fc.85	buy	item.fc.85			59000						WINDLOCK_KEEPER_CLEAR		pine	8
+facility.r01.vehicle	order:item.fc.86	buy	item.fc.86			68000						WINDLOCK_KEEPER_CLEAR		pine	9
+facility.r01.vehicle	order:item.fc.87	buy	item.fc.87			76000						WINDLOCK_KEEPER_CLEAR		pine	10
+facility.r01.equipment	order:item.fc.3e	buy	item.fc.3e			11200								dune	4
+facility.r01.equipment	order:item.fc.3a	buy	item.fc.3a			28400						WINDLOCK_KEEPER_CLEAR		dune	7
+facility.r01.equipment	order:item.fc.3f	buy	item.fc.3f			50000						WINDLOCK_KEEPER_CLEAR		dune	9
+facility.r01.equipment	order:item.fc.40	buy	item.fc.40			38000						WINDLOCK_KEEPER_CLEAR		dune	9
+facility.r01.equipment	order:item.fc.3c	buy	item.fc.3c			44000						WINDLOCK_KEEPER_CLEAR		dune	10
+facility.r01.equipment	order:item.fc.3d	buy	item.fc.3d			58600						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.equipment	order:item.fc.06	buy	item.fc.06			26800						WINDLOCK_KEEPER_CLEAR		dune	8
+facility.r01.equipment	order:item.fc.0f	buy	item.fc.0f			32300						WINDLOCK_KEEPER_CLEAR		dune	8
+facility.r01.equipment	order:item.fc.10	buy	item.fc.10			44800						WINDLOCK_KEEPER_CLEAR		dune	10
+facility.r01.equipment	order:item.fc.16	buy	item.fc.16			15900						WINDLOCK_KEEPER_CLEAR		dune	7
+facility.r01.equipment	order:item.fc.1b	buy	item.fc.1b			17600						WINDLOCK_KEEPER_CLEAR		dune	7
+facility.r01.equipment	order:item.fc.22	buy	item.fc.22			21200						WINDLOCK_KEEPER_CLEAR		dune	8
+facility.r01.vehicle	order:item.fc.4d	buy	item.fc.4d			102000						WINDLOCK_KEEPER_CLEAR		dune	9
+facility.r01.vehicle	order:item.fc.4f	buy	item.fc.4f			135000						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.vehicle	order:item.fc.52	buy	item.fc.52			144000						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.vehicle	order:item.fc.50	buy	item.fc.50			153000						WINDLOCK_KEEPER_CLEAR		dune	12
+facility.r01.vehicle	order:item.fc.53	buy	item.fc.53			166000						WINDLOCK_KEEPER_CLEAR		dune	12
+facility.r01.vehicle	order:item.fc.54	buy	item.fc.54			185000						WINDLOCK_KEEPER_CLEAR		dune	13
+facility.r01.vehicle	order:item.fc.71	buy	item.fc.71			53000						WINDLOCK_KEEPER_CLEAR		dune	10
+facility.r01.vehicle	order:item.fc.72	buy	item.fc.72			68000						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.vehicle	order:item.fc.73	buy	item.fc.73			82500						WINDLOCK_KEEPER_CLEAR		dune	12
+facility.r01.vehicle	order:item.fc.74	buy	item.fc.74			95000						WINDLOCK_KEEPER_CLEAR		dune	13
+facility.r01.vehicle	order:item.fc.5c	buy	item.fc.5c			37000						WINDLOCK_KEEPER_CLEAR		dune	8
+facility.r01.vehicle	order:item.fc.5f	buy	item.fc.5f			44500						WINDLOCK_KEEPER_CLEAR		dune	9
+facility.r01.vehicle	order:item.fc.62	buy	item.fc.62			74200						WINDLOCK_KEEPER_CLEAR		dune	10
+facility.r01.vehicle	order:item.fc.60	buy	item.fc.60			78000						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.vehicle	order:item.fc.63	buy	item.fc.63			88500						WINDLOCK_KEEPER_CLEAR		dune	12
+facility.r01.vehicle	order:item.fc.64	buy	item.fc.64			100000						WINDLOCK_KEEPER_CLEAR		dune	13
+facility.r01.vehicle	order:item.fc.8b	buy	item.fc.8b			104000						WINDLOCK_KEEPER_CLEAR		dune	10
+facility.r01.vehicle	order:item.fc.8c	buy	item.fc.8c			112000						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.vehicle	order:item.fc.8d	buy	item.fc.8d			129000						WINDLOCK_KEEPER_CLEAR		dune	11
+facility.r01.vehicle	order:item.fc.8e	buy	item.fc.8e			136000						WINDLOCK_KEEPER_CLEAR		dune	12
+facility.r01.vehicle	order:item.fc.8f	buy	item.fc.8f			142000						WINDLOCK_KEEPER_CLEAR		dune	12
+facility.r01.vehicle	order:item.fc.90	buy	item.fc.90			158000						WINDLOCK_KEEPER_CLEAR		dune	13
+facility.r01.tools	buy:item.fc.9c	buy	item.fc.9c			600								dune
+facility.r01.tools	buy:item.fc.9f	buy	item.fc.9f			50								other
+facility.r01.tools	buy:item.fc.b7	buy	item.fc.b7			120								pine
+facility.r01.tools	buy:item.fc.be	buy	item.fc.be			20								rust-river
+facility.r01.tools	buy:item.fc.c0	buy	item.fc.c0			80								rust-river
+facility.r01.vehicle	buy:item.fc.da	buy	item.fc.da			40								pine
+facility.r01.vehicle	buy:item.fc.d7	buy	item.fc.d7			2200								dune
+camp.south.trader	items:item.heal	buy	item.heal			22
+camp.south.trader	items:item.r01.buffer_gel	buy	item.r01.buffer_gel			18
+camp.south.trader	items:item.fc.a3	buy	item.fc.a3			22
+camp.south.trader	items:item.fc.a5	buy	item.fc.a5			32
+camp.south.trader	items:sell	sell											personalItem
+camp.south.trader	weapons:item.r01.carbine	buy	item.r01.carbine			72
+camp.south.trader	weapons:item.r01.cluster_blaster	buy	item.r01.cluster_blaster			116						R01_HOME
+camp.south.trader	weapons:item.fc.2c	buy	item.fc.2c			104
+camp.south.trader	weapons:item.fc.29	buy	item.fc.29			14
+camp.south.trader	weapons:sell	sell											personalEquipment
+camp.lake.trader	items:item.heal	buy	item.heal			22
+camp.lake.trader	items:item.r01.buffer_gel	buy	item.r01.buffer_gel			18
+camp.lake.trader	items:item.fc.b5	buy	item.fc.b5			32
+camp.lake.trader	items:item.fc.9f	buy	item.fc.9f			52
+camp.lake.trader	items:sell	sell											personalItem
+camp.lake.trader	weapons:item.r01.carbine	buy	item.r01.carbine			74
+camp.lake.trader	weapons:item.fc.2e	buy	item.fc.2e			324
+camp.lake.trader	weapons:item.r01.cluster_blaster	buy	item.r01.cluster_blaster			120						R01_HOME
+camp.lake.trader	weapons:item.fc.2f	buy	item.fc.2f			184
+camp.lake.trader	weapons:sell	sell											personalEquipment
+camp.west.trader	items:item.heal	buy	item.heal			24
+camp.west.trader	items:item.fc.aa	buy	item.fc.aa			74
+camp.west.trader	items:item.fc.a6	buy	item.fc.a6			44
+camp.west.trader	items:item.fc.b5	buy	item.fc.b5			34
+camp.west.trader	items:sell	sell											personalItem
+camp.west.trader	weapons:item.fc.2c	buy	item.fc.2c			108
+camp.west.trader	weapons:item.fc.2e	buy	item.fc.2e			328
+camp.west.trader	weapons:item.fc.31	buy	item.fc.31			446
+camp.west.trader	weapons:item.pine.hunter_rifle	buy	item.pine.hunter_rifle			626
+camp.west.trader	weapons:sell	sell											personalEquipment
+camp.ferry.trader	items:item.fc.aa	buy	item.fc.aa			76
+camp.ferry.trader	items:item.fc.ad	buy	item.fc.ad			216
+camp.ferry.trader	items:item.fc.a1	buy	item.fc.a1			36
+camp.ferry.trader	items:item.fc.9f	buy	item.fc.9f			54
+camp.ferry.trader	items:sell	sell											personalItem
+camp.ferry.trader	weapons:item.r01.cluster_blaster	buy	item.r01.cluster_blaster			124						R01_HOME
+camp.ferry.trader	weapons:item.fc.31	buy	item.fc.31			452
+camp.ferry.trader	weapons:item.pine.rivet_blaster	buy	item.pine.rivet_blaster			788
+camp.ferry.trader	weapons:item.fc.2f	buy	item.fc.2f			192
+camp.ferry.trader	weapons:sell	sell											personalEquipment
+camp.oasis.trader	items:item.fc.ab	buy	item.fc.ab			208
+camp.oasis.trader	items:item.fc.aa	buy	item.fc.aa			78
+camp.oasis.trader	items:item.fc.ad	buy	item.fc.ad			220
+camp.oasis.trader	items:item.fc.9f	buy	item.fc.9f			56
+camp.oasis.trader	items:sell	sell											personalItem
+camp.oasis.trader	weapons:item.pine.hunter_rifle	buy	item.pine.hunter_rifle			636
+camp.oasis.trader	weapons:item.pine.rivet_blaster	buy	item.pine.rivet_blaster			800
+camp.oasis.trader	weapons:item.dune.caravan_rifle	buy	item.dune.caravan_rifle			4840
+camp.oasis.trader	weapons:item.dune.scattergun	buy	item.dune.scattergun			6540
+camp.oasis.trader	weapons:sell	sell											personalEquipment
+facility.r01.equipment	buy:item.dune.scattergun	buy	item.dune.scattergun			6500								port
+facility.r01.equipment	buy:item.fc.14	buy	item.fc.14			900								port
+facility.r01.equipment	buy:item.port.gloves	buy	item.port.gloves			750								port
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	port
+facility.r01.vehicle-equipment	buy:item.fc.45	buy	item.fc.45			16500								port
+facility.r01.vehicle-equipment	buy:part.dune.twin_turbo	buy	part.dune.twin_turbo			36000								port
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment	port
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										port
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								port
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							port
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							port
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件	维修车损，保留装甲与弹药。	1			2					port
+facility.r01.equipment	buy:item.dune.rail_rifle	buy	item.dune.rail_rifle			18000								clinic
+facility.r01.equipment	buy:item.fc.1c	buy	item.fc.1c			5200								clinic
+facility.r01.equipment	buy:item.clinic.harness	buy	item.clinic.harness			1600								clinic
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	clinic
+facility.r01.vehicle-equipment	buy:item.dune.rail_cannon	buy	item.dune.rail_cannon			52000								clinic
+facility.r01.vehicle-equipment	buy:item.fc.7f	buy	item.fc.7f			15200								clinic
+facility.r01.vehicle-equipment	buy:item.fc.d6	buy	item.fc.d6			1800								clinic
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment|vehicleSupply	clinic
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										clinic
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								clinic
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							clinic
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							clinic
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件	维修车损，保留装甲与弹药。	1			2					clinic
+facility.r01.equipment	buy:item.fc.39	buy	item.fc.39			8400								salt
+facility.r01.equipment	buy:item.fc.3e	buy	item.fc.3e			5600								salt
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	salt
+facility.r01.vehicle-equipment	buy:item.fc.47	buy	item.fc.47			26000								salt
+facility.r01.vehicle-equipment	buy:item.fc.80	buy	item.fc.80			18000								salt
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment	salt
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										salt
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								salt
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							salt
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							salt
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件	维修车损，保留装甲与弹药。	1			2					salt
+facility.r01.equipment	buy:item.fc.3a	buy	item.fc.3a			14800								bridge
+facility.r01.equipment	buy:item.bridge.boots	buy	item.bridge.boots			3800								bridge
+facility.r01.vehicle-equipment	buy:item.fc.48	buy	item.fc.48			32800								bridge
+facility.r01.vehicle-equipment	buy:item.bridge.riveter	buy	item.bridge.riveter			7600								bridge
+facility.r01.equipment	buy:item.wind.goggles	buy	item.wind.goggles			3600								wind
+facility.r01.equipment	buy:item.fc.b9	buy	item.fc.b9		光镜，带到鸣沙镜片工房组装激光炮200	2600				1	wind.b9	WIND_STATION		wind
+facility.r01.equipment	buy:item.fc.bc	buy	item.fc.bc		眼镜，带到鸣沙镜片工房组装激光炮200	1800				1	wind.bc	WIND_STATION		wind
+facility.r01.vehicle-equipment	buy:item.fc.49	buy	item.fc.49			37500								wind
+facility.r01.vehicle-equipment	buy:item.fc.82	buy	item.fc.82			23800								wind
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	bridge
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment	bridge
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										bridge
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								bridge
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							bridge
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							bridge
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					bridge
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	wind
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment	wind
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										wind
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								wind
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							wind
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							wind
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					wind
+facility.r01.equipment	buy:item.fc.3b	buy	item.fc.3b			18500								falls
+facility.r01.equipment	buy:item.fc.3f	buy	item.fc.3f			26800								falls
+facility.r01.vehicle-equipment	buy:item.fc.4a	buy	item.fc.4a			44000								falls
+facility.r01.vehicle-equipment	buy:item.fc.84	buy	item.fc.84			28500								falls
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	falls
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment	falls
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										falls
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								falls
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							falls
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							falls
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					falls
+facility.r01.equipment	buy:item.tower.flare	buy	item.tower.flare			18000								tower
+facility.r01.equipment	buy:item.fc.3c	buy	item.fc.3c			23600								tower
+facility.r01.vehicle-equipment	buy:item.fc.4b	buy	item.fc.4b			49800								tower
+facility.r01.vehicle-equipment	buy:item.fc.86	buy	item.fc.86			36500								tower
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	tower
+facility.r01.vehicle-equipment	buy:item.fc.d4	buy	item.fc.d4			2800								tower
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment|vehicleSupply	tower
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										tower
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								tower
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							tower
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							tower
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					tower
+facility.r01.equipment	buy:item.coal.cloak	buy	item.coal.cloak			22000								coal
+facility.r01.equipment	buy:item.fc.3d	buy	item.fc.3d			31800								coal
+facility.r01.vehicle-equipment	buy:item.fc.4c	buy	item.fc.4c			54000								coal
+facility.r01.vehicle-equipment	buy:item.fc.89	buy	item.fc.89			55800								coal
+facility.r01.vehicle-equipment	buy:item.fc.d5	buy	item.fc.d5			3200								coal
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	coal
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment|vehicleSupply	coal
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										coal
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								coal
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							coal
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							coal
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					coal
+facility.r01.equipment	buy:item.fc.9e	buy	item.fc.9e			180								coal
+facility.r01.equipment	buy:item.fc.1b	buy	item.fc.1b			17600								gravel
+facility.r01.equipment	buy:item.fc.bb	buy	item.fc.bb		配光镜组装激光炮320，配宝石镜组装激光炮500。	8400				1	gravel.bb			gravel
+facility.r01.equipment	buy:item.fc.a2	buy	item.fc.a2			24								gravel
+facility.r01.equipment	sell	sell											personalEquipment|personalItem	gravel
+facility.r01.vehicle-equipment	buy:item.fc.51	buy	item.fc.51			86400								gravel
+facility.r01.vehicle-equipment	buy:item.fc.4d	buy	item.fc.4d			59400								gravel
+facility.r01.vehicle-equipment	buy:item.gravel.fold	buy	item.gravel.fold			67400						GRAVEL_FREIGHT		gravel
+facility.r01.vehicle-equipment	buy:item.fc.90	buy	item.fc.90			89200								gravel
+facility.r01.vehicle-equipment	buy:item.fc.d3	buy	item.fc.d3			4800								gravel
+facility.r01.vehicle-equipment	sell	sell											vehicleEquipment|vehicleSupply	gravel
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										gravel
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								gravel
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							gravel
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							gravel
+facility.r01.vehicle-equipment	shell:bore	specialShell	shell.bore			32	1							gravel
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					gravel
+facility.r01.vehicle-equipment	refill	refill		补装甲和弹药										yard
+facility.r01.vehicle-equipment	armor:full	armor		补满装甲		0.1								yard
+facility.r01.vehicle-equipment	ammo	ammo		装填主炮		4	4							yard
+facility.r01.vehicle-equipment	special-ammo	specialAmmo		装填S-E		12	1							yard
+facility.r01.vehicle-equipment	shell:bore	specialShell	shell.bore			32	1							yard
+facility.r01.vehicle-equipment	repair	repair		维修受损战车部件		1			2					yard

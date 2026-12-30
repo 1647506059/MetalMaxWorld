@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { build } = require('../tools/export-v1-content.cjs');
 const { fieldTile, parkingCorners, pickupDecorUnderActors, projectField } = loadPresentation('presentation/shared/FieldProjection.ts');
+const { fieldTargets, fieldMarkers } = loadPresentation('presentation/shared/FieldGuide.ts');
 const { mapCamera } = loadPresentation('presentation/shared/MapMovement.ts');
 const { mapPixelZoom, MAP_TILE_SIZE } = loadPresentation('presentation/shared/MapScale.ts');
 const { GameWorld } = loadPresentation('simulation/GameWorld.ts');
@@ -26,6 +27,26 @@ function overlap(a,b) {
     return a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
 }
 
+test('a field sign reveals a detected buried cache only until its supplies have been collected',()=>{
+    const {map,state,hero,tank,view}=scene('r02_tideworks');
+    const spot=map.objects.find(o=>o.buried);
+    const sign=(signPlacement='world')=>projectField(map,view,state,{x:4,y:2},hero.position,tank,18*32,14*32,
+        {signPlacement}).objects.find(o=>o.id===spot.id);
+    Object.assign(hero.position,{x:spot.x,y:spot.y-1});
+    state.flags.R01_HOME=true;
+    assert.equal(sign(),undefined);
+    state.flags['probe.'+spot.id]=true;
+    assert.equal(sign().sign.title,spot.label);
+    for (const style of ['world','viewport']) {
+        hero.position.y=spot.y-1;
+        assert.ok(sign(style).label.y>sign(style).center.y,'move the label below a signal when the player is directly north');
+        hero.position.y=spot.y+1;
+        assert.ok(sign(style).label.y<sign(style).center.y);
+    }
+    state.flags[spot.id]=true;
+    assert.equal(sign(),undefined);
+});
+
 test('town residents remain visible at their authored tile without portraits or names on the map', () => {
     for (const {id} of Object.values(maps).filter(map => map.parentTownId)) {
         const {map,project} = scene(id);
@@ -42,6 +63,130 @@ test('town residents remain visible at their authored tile without portraits or 
             assert.deepEqual(npc.sign,{});
             assert.equal(npc.label,undefined);
         }
+    }
+});
+
+test('only the faced garage resident turns, and looking at an empty visitor tile does not call a mechanic',()=>{
+    const {state,hero,tank,map,view}=scene('r01_town_room_vehicle');
+    const vendor=map.objects.find(o=>o.id==='facility.r01.vehicle');
+    const nearby=map.objects.slice().reverse();
+    for(const [x,y,facing,expected] of [[7,3,'west','right'],[5,3,'east','left'],[6,2,'south','up'],[6,4,'north','down'],[4,5,'north',undefined],[4,4,'east',undefined],[7,3,'south',undefined]]) {
+        Object.assign(hero.position,{x,y,facing});
+        const {primary,talk,inspect}=fieldTargets(map,{snapshot:state,nearby,fieldObjects:map.objects});
+        assert.equal(primary?.id,expected ? vendor.id : undefined);
+        assert.equal(primary,talk);assert.equal(inspect,undefined);
+        const render=display=>projectField(map,view,state,{x:0,y:0},display,tank,384,352,
+            {focusedId:primary?.id}).objects;
+        const atRest=render(hero.position);
+        assert.equal(atRest.find(o=>o.id===vendor.id).residentHeading,expected);
+        assert.ok(atRest.filter(o=>o.id!==vendor.id).every(o=>!o.residentHeading));
+        assert.ok(render({...hero.position,x:x-.25}).every(o=>!o.residentHeading));
+    }
+});
+
+test('a solid counter allows conversation from its customer side but a floor tile does not',()=>{
+    for (const [room,x,y,expected] of [
+        ['r01_town_room_guild',5,6,'facility.r01.guild'],
+        ['r01_town_room_guild',5,7,undefined],
+        ['r01_town_room_father',5,6,undefined],
+        ['r01_town_room_father',7,5,'facility.r01.father'],
+        ['r01_town_room_home-2',2,3,undefined],
+        ['r01_town_room_home-2',2,2,'facility.r01.bar'],
+        ['r01_pine_room_tools',3,4,'facility.r01.tools'],
+        ['r01_pine_room_tools',4,4,'facility.r01.tools'],
+    ]) {
+        const {state,hero,map}=scene(room);
+        hero.driver.mode='walk';
+        const talk=facing=>{
+            Object.assign(hero.position,{x,y,facing});
+            return fieldTargets(map,{snapshot:state,nearby:map.objects,fieldObjects:map.objects}).talk?.id;
+        };
+        assert.equal(talk('north'),expected,room+' '+x+','+y);
+        assert.equal(talk('south'),undefined,room+' facing away');
+    }
+});
+
+test('the survey locates each indoor resident at their sprite, away from the customer position',()=>{
+    for (const room of Object.values(maps).filter(m=>m.parentTownId && m.objects.some(o=>o.resident))) {
+        const {state}=scene(room.id);
+        const markers=fieldMarkers(room,state);
+        for (const resident of room.objects.filter(o=>o.resident&&!o.unlockFlag)) {
+            const mark=markers.find(m=>m.id===resident.id);
+            assert.deepEqual([mark?.x,mark?.y],[resident.resident.x,resident.resident.y],room.id+' '+resident.id);
+        }
+    }
+});
+
+test('the recycler faces the driver from the visible post, independent of the wider conversation zone',()=>{
+    const {state,project}=scene('r01_world');
+    Object.assign(state.flags,{R01_HUNTER_START:true,R01_FIRST_TANK:true,R01_HUNTER_BOARDED:true});
+    const id='story.r01.townsperson';
+    const facing=(x,y,focus)=>project(x,y,26,13,focus).objects.find(o=>o.id===id).residentHeading;
+    assert.equal(facing(31,34,id),'right');
+    assert.equal(facing(30,33,id),'up');
+    assert.equal(facing(29,34,id),'left');
+    const {camera,objects}=project(31,34,26,13,id);
+    assert.deepEqual(objects.find(o=>o.id===id).center,{x:(30-camera.x)*32+16,y:(34-camera.y)*32+16});
+    assert.equal(facing(31,34,undefined),undefined);
+});
+
+test('field zoom uses whole source pixels, with space to see the road on smaller screens',()=>{
+    for (const [w,h,pixels] of [[1248,592,48],[960,450,32],[720,420,32]]) {
+        assert.equal(mapPixelZoom(w,h,1,1,true,false)*MAP_TILE_SIZE,pixels);
+    }
+    assert.equal(mapPixelZoom(1248,592,1,1,false,true,{width:9,height:8})*MAP_TILE_SIZE,64);
+});
+
+test('a forest sign in front of a rest stop wins direct interaction and leaves both commands available',()=>{
+    const {state,hero,map}=scene('r01_world');
+    const nearby=map.objects.filter(o=>o.id==='grove.r01.1'||o.id==='landmark.r01.expansion.village_142_65');
+    Object.assign(hero.position,{x:140,y:67,facing:'south'});
+    const targets=()=>fieldTargets(map,{snapshot:state,nearby,fieldObjects:map.objects});
+    assert.equal(targets().primary?.id,'grove.r01.1');
+    assert.equal(targets().talk?.id,'landmark.r01.expansion.village_142_65');
+    assert.equal(targets().inspect?.id,'grove.r01.1');
+    Object.assign(hero.position,{y:68,facing:'north'});
+    assert.equal(targets().primary?.id,'landmark.r01.expansion.village_142_65');
+});
+
+test('a grove never hides a wreck, road sign or lumberyard and the mooring does not fight the tug on selection',()=>{
+    for (const [mapId,x,y,facing,front,floor] of [
+        ['r01_world',144,80,'east','cache.r01.overturned','grove.r01.1'],
+        ['r01_world',145,81,'east','sign.r01.to_freight','grove.r01.1'],
+        ['r01_world',-20,-35,'east','landmark.r01.expansion.lumberyard_-17_-37','grove.r01.0'],
+        ['r07_port',6,6,'south','site.r07.cable','enemy.r07.tug'],
+    ]){
+        const {state,hero,map}=scene(mapId);
+        Object.assign(hero.position,{x,y,facing});
+        const nearby=[floor,front,front].map(id=>map.objects.find(o=>o.id===id));
+        const targets=fieldTargets(map,{snapshot:state,nearby,fieldObjects:map.objects});
+        assert.equal(targets.primary.id,front);
+        assert.deepEqual(targets.inspections.map(o=>o.site.id),[front,floor]);
+        assert.match(targets.inspections[0].label,/^前方/);
+        assert.match(targets.inspections[1].label,/^脚下/);
+        if (mapId==='r07_port') assert.match(targets.inspections[1].detail,/开战/);
+        const hidden=fieldTargets(map,{snapshot:state,nearby,fieldObjects:map.objects.filter(o=>o.id!==front)});
+        assert.deepEqual(hidden.inspections.map(o=>o.site.id),[floor]);
+    }
+});
+
+test('hunter rooms reveal an inspection caption only when settled and facing its tile',()=>{
+    const {state,hero,tank,map,view}=scene('r01_town_room_father');
+    Object.assign(state.flags,{R01_HUNTER_START:true,R01_HOME:true});
+    hero.driver.mode='walk';
+    Object.assign(hero.position,{x:3,y:3,facing:'north'});
+    for(const signPlacement of ['world','viewport']){
+        const signs=(focusedId,display=hero.position)=>projectField(map,view,state,{x:-1,y:-1},display,tank,384,352,
+            {focusedId,signPlacement}).objects.filter(o=>o.label).map(o=>o.sign.title);
+        assert.deepEqual(signs(),[]);
+        assert.deepEqual(signs('site.r01.photo',{x:3.25,y:3}),[],'no caption during the step');
+        assert.deepEqual(signs('site.r01.photo'),['旧合照']);
+        hero.position.facing='south';
+        assert.deepEqual(signs('site.r01.photo'),[],'turning away clears a nearby hint');
+        hero.position.facing='north';
+        state.flags.R01_HUNTER_START=false;
+        assert.ok(signs().includes('旧合照'),'the laboratory route keeps its existing sign rules');
+        state.flags.R01_HUNTER_START=true;
     }
 });
 
@@ -154,6 +299,12 @@ test('the tool bag floor art yields when the player crosses it and returns until
     assert.ok(draw(variant(tools.x+1)),'stepping off the tile does not collect the item');
     assert.equal(draw(variant(tools.x+1),{...state.flags,[tools.flag]:true}),0,'the art stays gone after collection');
     assert.notEqual(hero.position.x,tools.x,'rendering does not modify position');
+    const id='actor.companion.mechanic';
+    state.ecs.entities.push({components:{identity:{persistentId:id},partyMember:{role:'mechanic'},
+        position:{mapId:map.id,x:tools.x+1,y:tools.y},driver:{mode:'walk'}}});
+    const covered=x=>pickupDecorUnderActors(map,view,state,{x:tools.x+2,y:tools.y},tank,new Map([[id,{x,y:tools.y}]]));
+    assert.equal(draw(covered(tools.x+.5)),0,'a trailing actor still covers the bag halfway through a step');
+    assert.ok(draw(covered(tools.x+1)));
 });
 
 test('the observation window caption stays attached to its glass while focus uses the corridor trigger', () => {
@@ -238,5 +389,27 @@ test('large Creator viewports stay inside the resident chunk margin', () => {
         const zoom = mapPixelZoom(width,height,ratio,dpr,true,false);
         assert.ok(width / (MAP_TILE_SIZE * zoom) <= 60);
         assert.ok(height / (MAP_TILE_SIZE * zoom) <= 60);
+    }
+});
+
+test('facing the recycling box never hides the next crate behind its name or empty caption',()=>{
+    const {map,state,view,hero,tank}=scene('r01_town');
+    const north=map.objects.find(o=>o.id==='chest.goods.rust.north');
+    const south=map.objects.find(o=>o.id==='chest.goods.rust.south');
+    const camera={x:6,y:14};
+    for (const signPlacement of ['viewport','world']) for (const facing of ['north','east','west']) {
+        const dx=facing==='east'?-1:facing==='west'?1:0;
+        Object.assign(hero.position,{x:south.x+dx,y:south.y+(dx?0:1),facing});
+        for(const open of [false,true]){
+            state.flags[south.id]=open;
+            const frame=projectField(map,view,state,camera,hero.position,tank,576,352,{signPlacement,focusedId:south.id});
+            const row=frame.objects.find(o=>o.id===south.id);
+            assert.ok(row.label);
+            assert.equal(row.sign.title,open?'空箱':'回收箱');
+            for(const point of [north,south,hero.position]) {
+                const tile={x:32*(point.x-camera.x),y:32*(point.y-camera.y),width:32,height:32};
+                assert.ok(!overlap(row.label,tile),facing+' '+row.sign.title+' covers '+point.x+','+point.y);
+            }
+        }
     }
 });

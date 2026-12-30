@@ -97,7 +97,11 @@ def main():
                 reference='MetalMaxRemake/metalmax@21ecbe0f: render_battle.cpp changeAudio(23); zero-based NSF track',
                 sha256=hashlib.sha256((ROOT / 'art/fc_combat/audio/encounter.mp3').read_bytes()).hexdigest())))
     write(ART / 'battle-data.json', data)
-    files = ['battle-backgrounds.png', 'battle-data.json'] + [f'battle-{name}.wav' for name in sfx]
+    # Keep the chapter atlas in sync with the user-selected sheet cuts.
+    import subprocess
+    subprocess.run(['node', str(ROOT / 'client/tools/pack-ground-burst.cjs')], check=True)
+    effects = json.loads((ART / 'battle-data.json').read_text(encoding='utf-8'))['effects']
+    files = ['battle-backgrounds.png', 'battle-data.json', 'battle-effects.png'] + [f'battle-{name}.wav' for name in sfx]
     OUT.mkdir(parents=True, exist_ok=True)
     for name in files:
         shutil.copyfile(ART / name, OUT / name); meta(OUT / name)
@@ -107,12 +111,13 @@ def main():
         target = f"battle-cannon-{'impact-' if name == 'impact' else ''}original.wav"
         shutil.copyfile(ROOT / f'art/fc_combat/audio/cannon-{name}-original.wav', OUT / target)
         meta(OUT / target)
-    shutil.copyfile(ROOT / 'art/fc_combat/effects/fc-effects-atlas.png', OUT / 'battle-effects.png')
-    meta(OUT / 'battle-effects.png')
     write(ART / 'validation.json', dict(passed=True, backgroundCount=4, effectFrames=len(effects['frames']),
         effectTimelines=len(effects['animations']), originalChipCues=len(sfx),
+        vehicleShotFrames=len(json.loads((ROOT / 'art/fc_combat/source/vehicle-shot-cuts.json').read_text(encoding='utf-8'))['cells']),
+        personalShotFrames=len(json.loads((ROOT / 'art/fc_combat/source/personal-shot-cuts.json').read_text(encoding='utf-8'))['cells']),
+        vehicleContactTimelines=len(effects['contacts']),
         files={name: hashlib.sha256((ART/name).read_bytes()).hexdigest() for name in files}))
-    print('Battle assets: 4 backdrops, 2 verified hit timelines, 8 synthesized cues, original FC cannon fire/impact and encounter audio.')
+    print('Battle assets: 4 backdrops, 2 verified hit timelines + 1 ground burst, 8 synthesized cues, original FC cannon fire/impact and encounter audio.')
 
 
 if __name__ == '__main__':

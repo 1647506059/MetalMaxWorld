@@ -235,6 +235,9 @@ def source_tiles():
         original_id, column, first_row = primary
         put(gid, original_id, name, wall=WallSource(role, column, first_row, secondary))
 
-    if sorted(tiles) != list(range(414, 874)):
+    # The open frame is shown only in projection after a registered box is looted.
+    put(874, 551, 'open_crate')
+
+    if sorted(tiles) != list(range(414, 875)):
         raise ValueError('Town GIDs must occupy a stable, contiguous range')
     return tiles

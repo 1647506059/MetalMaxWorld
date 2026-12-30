@@ -1,11 +1,12 @@
 import { movementBarrier, portalAt } from '../../content/definitions/MapDefinition';
 import type { LoadedCollision, MapDefinition, Portal, TravelMode } from '../../content/definitions/MapDefinition';
-import { DIRECTIONS } from '../contracts/Contracts';
+import { DIRECTIONS, isPersonalSlot, TANK } from '../contracts/Contracts';
 import type { Command, Components, DomainEvent, MapSession, Position } from '../contracts/Contracts';
 import { requireEntity } from '../ecs/EntityQueries';
 import type { Entity, World } from '../ecs/World';
 import { MAX_TRAVEL_STEP, travelStep } from '../Movement';
-import { tankDriveReady, travelDestination, vehiclePartReady } from './VehicleSystem';
+import { brokenDrivingPart, partDisabledByWear, travelDestination, vehicleOverload, vehiclePartLabels } from './VehicleSystem';
+import { hunterVehiclePending } from '../HunterStart';
 
 type TravelCommand = Extract<Command, { type: 'Move' | 'Step' | 'Face' | 'ChangeTravelMode' }>;
 type TravelEmit = (type: DomainEvent['type'], data: DomainEvent['data']) => void;
@@ -60,6 +61,23 @@ export function travelMode(ecs: World<Components>, actorId: string): TravelMode 
     return ecs.get(driverEntity(ecs, actorId), 'driver').mode;
 }
 
+/** Only the leader's current vehicle shares the party's active equipment table.
+ * Keep the item instances with their vehicle when boarding, trading seats or returning a rental. */
+export function activateVehicleEquipment(ecs: World<Components>, inventory: Entity, next: Entity, previous?: Entity): void {
+    const bag = ecs.get(inventory,'inventory');
+    const equipped = Object.entries(bag.equippedIds ?? {}).filter(([,id])=>!!id);
+    if (previous !== undefined) {
+        const car = ecs.get(previous,'vehicle');
+        car.storedMounts = Object.fromEntries(equipped.filter(([slot])=>!isPersonalSlot(slot)));
+        ecs.set(previous,'vehicle',car);
+    }
+    const car = ecs.get(next,'vehicle');
+    bag.equippedIds = { ...Object.fromEntries(equipped.filter(([slot])=>isPersonalSlot(slot))), ...car.storedMounts };
+    delete car.storedMounts;
+    ecs.set(next,'vehicle',car);
+    ecs.set(inventory,'inventory',bag);
+}
+
 function writePosition(ecs: World<Components>, traveler: Traveler, position: Position): void {
     ecs.set(traveler.actor, 'position', position);
     if (traveler.vehicle !== undefined) ecs.set(traveler.vehicle, 'position', position);
@@ -97,6 +115,9 @@ export function prepareTravel(ecs: World<Components>, actorId: string, map: MapD
     const mode = driver.mode;
     if (command.type === 'ChangeTravelMode') {
         const vehicleId = command.mode === 'drive' ? selectedVehicle || driver.vehicleId : driver.vehicleId;
+        if (command.mode === 'drive' && vehicleId === TANK && hunterVehiclePending(flags)) {
+            return { error: '先到北岸回收厂外，找过磅处的回收工验车。' };
+        }
         const linked = vehicleEntity(ecs, vehicleId);
         const position = travelDestination(map, from, ecs.get(linked, 'position'), mode, command.mode, flags, collision);
         if (typeof position === 'string') return { error: position };
@@ -111,15 +132,25 @@ export function prepareTravel(ecs: World<Components>, actorId: string, map: MapD
     }
     if (vehicle !== undefined) {
         const condition = ecs.get(vehicle, 'vehicle');
-        if (!tankDriveReady(condition)) return { error: !vehiclePartReady(condition, 'engine')
-            ? '发动机损坏。请下车回修理铺拖车。' : '战车无法自走。请检查部件和载重，或回修理铺拖车。' };
+        const fault = brokenDrivingPart(condition);
+        if (fault) {
+            const advice = condition.rental ? '租用车请交工坊维修。'
+                : partDisabledByWear(condition,fault) ? '整车磨损，请下车回修理铺拖车。'
+                : '请查看「整备 → 野外维修」，也可回修理铺拖车。';
+            return { error: vehiclePartLabels[fault]+'损坏。'+advice };
+        }
+        const over = vehicleOverload(condition);
+        if (over && condition.deposit === 'item.fc.dd')
+            return { error: '战车超载 ' + over.kg + ' kg，铅竹重 100 kg。请先在「整备 → 洗车」清理铅竹。' };
+        if (over) return { error: '战车超载 ' + over.kg + ' kg。' + (over.unloadSp && !condition.rental
+            ? '在「整备」卸下 ' + over.unloadSp + ' SP。' : '请减轻部件重量或更换发动机。') };
     }
 
     const delta = DIRECTIONS[command.direction];
     const step = command.type === 'Step' ? travelStep(map, from, command.direction, command.distance, mode, flags, collision) : undefined;
     const to = step?.position ?? { ...from, x: from.x + delta.x, y: from.y + delta.y, facing: command.direction };
     const entered = from.x !== to.x || from.y !== to.y;
-    const portal = entered ? portalAt(map, to) : undefined;
+    const portal = entered ? portalAt(map, to, flags) : undefined;
     const barrier = step ? step.stopped : movementBarrier(map, to, mode, flags, portal ?? null, collision);
     const obstacle = step?.neighbour ?? to;
     return { kind: 'move', actor, vehicle, from, to, mode, entered, portal, continuous: !!step,

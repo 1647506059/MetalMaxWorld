@@ -1,0 +1,5 @@
+# 赤牙第二版 09 机关炮
+
+以内置 ImageGen 的透明背景模式生成。用户参考图仅供理解车顶机枪的安装位置。
+
+> Create one original tiny fictional game tank auxiliary gun sprite on true transparent alpha. Side-on view, gun points horizontally LEFT, stylized retro pixel art with strong clusters that read at approximately 30 pixels wide and 15 pixels tall. One short straight steel-grey gun barrel toward the left, a compact rectangular dark charcoal receiver to the right, and a distinct short vertical dark red steel pedestal descending from the REAR third of the receiver into a flat wide foot at the bottom right. Upper steel edges are soft silver, with a sparse warm rim so the barrel is easy to see on a dark navy background. Strong silhouette: the left half is a clean empty gap BELOW the barrel, and the entire right-hand pedestal visibly touches the mounting foot. Use the supplied tank reference only for understanding the position of its roof gun, use a new stylized design. No actual tank, no vehicle parts, no flag, no marks, no text, no other detached pieces, no glow or shadow outside the gun. Full object centered with transparent margins.

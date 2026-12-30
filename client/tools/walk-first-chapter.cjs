@@ -12,10 +12,10 @@ module.exports = async function walkFirstChapter(host) {
         const dy = Math.max(object.y-p.y,0,p.y-object.y-object.height+1);
         return dx+dy <= 1;
     };
-    const portalContains = (portal, point) => at(portal, point) || (portal.trigger && within(point, portal.trigger, 0));
+    const portalContains = (portal, point) => portal.trigger ? within(point, portal.trigger, 0) : at(portal, point);
 
     async function travel(goal, options = {}) {
-        const before = map(), path = findRoute(before, hero().position, goal, hero().driver.mode);
+        const before = map(), path = findRoute(before, hero().position, goal, hero().driver.mode, snapshot().flags);
         for (const direction of path) {
             const r = await send({ type: 'Move', direction });
             assert(r.events.some(e => e.type === 'Moved'), 'Blocked on route from ' + JSON.stringify(hero().position) + ' going ' + direction);

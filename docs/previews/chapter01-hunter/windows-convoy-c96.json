@@ -1,0 +1,80 @@
+{
+  "version": "MetalMaxWorld-Convoy-Windows-x64-20261229",
+  "creator": "3.8.8",
+  "preview": "8ba5b7962cef",
+  "buildExit": 36,
+  "platform": "windows",
+  "debug": false,
+  "sourceMaps": false,
+  "runAfterMake": false,
+  "executableRun": false,
+  "runtimeSource": "MetalMaxWorld-Homecoming-Windows-x64-20261229",
+  "runtimeFiles": 21,
+  "commonFilesMatch": [
+    "application.js",
+    "main.js",
+    "jsb-adapter/engine-adapter.js",
+    "jsb-adapter/web-adapter.js",
+    "src/effect.bin",
+    "src/import-map.json",
+    "src/settings.json",
+    "src/system.bundle.js",
+    "src/chunks/bundle.js",
+    "src/cocos-js/cc.js"
+  ],
+  "inputFiles": 2468,
+  "scenes": {
+    "assets/resources/scenes/Town_Interior.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/resources/scenes/Town_RustRiver.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/resources/scenes/World_R01.scene": [
+      "17541AFF41DwYYbeRPHJoH3"
+    ],
+    "assets/scene/main.scene": [
+      "cb61ehizoxPvrsElXokMhph"
+    ]
+  },
+  "maps": 65,
+  "jsonResources": 109,
+  "soundFiles": 113,
+  "mediaFiles": 599,
+  "openingPictures": 9,
+  "subtitles": 12,
+  "scriptSHA256": "ec746bd2a308a1490e1253cebf417535dd08ca318dbeb7ec9e4feb64228755b9",
+  "verifiedAudio": {
+    "interface-chest.ogg": "41cf3f8ce64cf34cfbad2bd801c26892c5e9e2d1b763a79abf132300574b5816",
+    "music-opening.ogg": "a162b4e7590a501f7db5931329b822c08a15a18e0d2ef904bbd0cd66ef43629b",
+    "voice-opening.ogg": "6ccc0d6f63e2b97ad66676e9c72661df7d28f8502f6dac06ab3ade898ef98a5c"
+  },
+  "markers": [
+    "确认拖车",
+    "维修另办",
+    "战车已经在车位上",
+    "野外维修",
+    "确认维修",
+    "自动作战",
+    "查看背包",
+    "确认补给",
+    "选择对象",
+    "无需维修"
+  ],
+  "outputFiles": 1811,
+  "staticDependencyCheck": {
+    "tool": "Visual Studio 2022 dumpbin /headers /dependents",
+    "x64Binaries": 21,
+    "distinctImports": 74,
+    "unresolvedOnBuildHost": 0,
+    "systemApiSets": "api-ms-win-* and ext-ms-win-* treated as Windows contracts"
+  },
+  "files": 1832,
+  "changedFromPrevious": [
+    "Resources/assets/main/index.js"
+  ],
+  "testsPassed": 905,
+  "crcAndAllContentsVerified": true,
+  "zipSize": 60788356,
+  "sha256": "bed2dd492e9d8a8a14efc8453c8783f9a2ad778e286e22b944d5ea5978fbad89"
+}

@@ -7,7 +7,7 @@
 | 内容 | 位置与规格 |
 | --- | --- |
 | FC 初代像素来源与拼装配方 | [原版图块索引](../world_r01_streamed/references/original-tile-contact.png)、[来源说明](../world_r01_streamed/references/README.md)、[城镇选块配置](../../tools/maps/town_field_source.py) |
-| 现行 Cocos 与 Tiled 图集 | `client/assets/maps/r01_fc/wasteland_r01_field.png`，544 × 1870 px，873 格，16 列 |
+| 现行 Cocos 与 Tiled 图集 | `client/assets/maps/r01_fc/wasteland_r01_field.png`，544 × 1870 px，874 格，16 列 |
 | 瓦片定义 | 同目录 `wasteland_r01_field.tsj` 与 `.tsx`，32 px，margin 1，spacing 2，四边各外扩 1 px |
 | 锈河镇地图 | 同目录 `Town_RustRiver.tmj/.tmx`、`r01_town.logic/view/events.json` 与 `r01_town.rooms.json` |
 | 松原镇与鸣沙镇布局 | [首章野外与贸易镇配置](../../client/tools/first-chapter-field.cjs) |
@@ -15,7 +15,11 @@
 
 ## 现行图集与旧资源
 
-三镇街面和室内使用图集的 GID 414–873。立面与房间分别布置，并用同一套 TSJ 属性导出步行和车辆通行。`tiles16/`、`tiles32/`、[历史地形目录](terrain-catalog.png)、[历史建筑目录](objects-catalog.png)和 `wasteland_r01.png` 保留旧版 411 格工程瓦片，用于编号兼容和既有像素校验。
+三镇街面和室内使用图集的 GID 414–874。立面与房间分别布置，并用同一套 TSJ 属性导出步行和车辆通行。`tiles16/`、`tiles32/`、[历史地形目录](terrain-catalog.png)、[历史建筑目录](objects-catalog.png)和 `wasteland_r01.png` 保留旧版 411 格工程瓦片，用于编号兼容和既有像素校验。
+
+运行时依照存档中的箱子 ID，将已取空箱子的 571、773 或 783 在原绘制层替换为开盖图块 874。开盖图块取自仓库原版数据索引 551，原地图保留关闭图块和原通行属性。
+
+[工厂与南路的五处箱柜](../../docs/previews/chapter01-hunter/README.md#工厂工具柜与南路补给箱)在运行时的 Decor 层借用同一套城镇图块。装配层（23,17）和断桥货场（12,11）用 773，风阀试车场（6,15）、废油分离场（19,14）和沉井水道（17,5）用 783。领取后五处均显示 874。坐标取自地图物件，原有碰撞与通行方式不变。调查窗图标与地图共用帧。
 
 街面的房门通往独立室内场景。室内使用各自的通道、柜台、床位和隔墙，NPC 站位与顾客交互点分别标记。车库用双格门接到同一地坪上的车道，设备在两侧。 [房屋实拍与验收](../../docs/previews/chapter01-houses/README.md)
 
@@ -50,7 +54,7 @@ npm --prefix client run export:v1
 
 ## 验证记录
 
-- 现行图集通过 873 格图块与外扩边检查。旧版 411 格单块保留 16 色和精确 2 倍像素发布校验。
+- 现行图集通过 874 格图块与外扩边检查。旧版 411 格单块保留 16 色和精确 2 倍像素发布校验。
 - 新增墙体取自仓库保留的 FC 墙面像素。图集从同一截面拼出四角、墙边、门柱和隔断。父亲修理铺的木墙和钢墙在交界处使用配套接件。 [墙体拼装代码](../../tools/maps/town_wall_profiles.py)
 - 锈河镇 TMJ/TSJ 重算结果与导出的逻辑、表现和事件一致。Tiled 对 TMJ、TMX 的原生渲染与工程预览逐像素一致。
 - 三镇的步行格和 2 × 2 战车落脚点均连到各自南门。出入口每条车道、步行店铺、停车点、公会赏金流程及鸣沙池岸拼接通过 [城镇通行测试](../../client/tests/v1-town-navigation.test.cjs)和[野外与城镇流程测试](../../client/tests/v1-field-sites.test.cjs)。

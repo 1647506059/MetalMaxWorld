@@ -108,7 +108,12 @@ test('both outlying trading towns admit a tank, expose their services, and retur
             travel(w,p=>portalAt(town,p)===door);commit(w);
             const room = maps[door.targetMapId];
             for (const o of room.objects) {
-                travel(w,reach(o));assert.ok(commands(w,{type:'Interact',objectId:o.id}).events.length,o.label);
+                if (o.fieldAction==='chest') {
+                    travel(w,p=>Math.abs(p.x-o.x)+Math.abs(p.y-o.y)===1);
+                    const direction=Object.keys(vector).find(d=>pos(w).x+vector[d][0]===o.x && pos(w).y+vector[d][1]===o.y);
+                    commands(w,{type:'Face',direction});
+                } else travel(w,reach(o));
+                assert.ok(commands(w,{type:'Interact',objectId:o.id}).events.length,o.label);
             }
             travel(w,p=>!!portalAt(room,p));commit(w);
             assert.equal(w.snapshot().map.mapId,town.id);
@@ -121,6 +126,23 @@ test('both outlying trading towns admit a tank, expose their services, and retur
         travel(w,p=>p.x===parked.x&&p.y===parked.y);commands(w,{type:'ChangeTravelMode',mode:'drive'});
         travel(w,p=>p.x===exit.x&&p.y===exit.y);commit(w);
         assert.deepEqual(pos(w),{...safe,mapId:'r01_world'});assert.deepEqual(vehiclePos(w),pos(w));
+    }
+});
+
+test('travelling west and east on each town approach stays outside until moving north into the gate',()=>{
+    for (const [id,x,y] of [['r01_town',65,51],['r01_pine',116,-51],['r01_dune',170,112]]) {
+        const gate=field.portals.find(p=>p.targetMapId===id), safe=field.spawns[gate.returnSpawnId];
+        assert.equal(portalAt(field,{x,y}),undefined,id+' legacy coordinate');
+        for (const mode of ['walk','drive']) {
+            const w=fieldCheckpoint(safe,mode,safe,80);
+            for (const offset of [-1,-2,-3,-2,-1,0]) {
+                travel(w,p=>p.x===safe.x+offset && p.y===safe.y);
+                assert.equal(w.snapshot().map.mapId,field.id);
+                assert.ok(!w.snapshot().pending,id+' '+mode+' at '+pos(w).x+','+pos(w).y);
+            }
+            const result=commands(w,{type:'Move',direction:'north'});
+            assert.equal(result.snapshot.pending?.portalId,gate.id,id+' '+mode);
+        }
     }
 });
 
@@ -198,7 +220,7 @@ test('the story lock also covers the full Rust River entrance frontage',()=>{
     }
 });
 
-test('all 38 field sites have a reachable pedestrian interaction edge without crossing another map entrance',()=>{
+test('all 47 field sites have a reachable pedestrian interaction edge without crossing another map entrance',()=>{
     const visited=new Uint8Array(field.width*field.height), queue=[anchor];
     const index=(x,y)=>(y-field.originY)*field.width+x-field.originX;
     visited[index(anchor.x,anchor.y)]=1;
@@ -207,8 +229,13 @@ test('all 38 field sites have a reachable pedestrian interaction edge without cr
         if(!passable(field,to,'walk')||visited[index(to.x,to.y)]||portalAt(field,to)) continue;
         visited[index(to.x,to.y)]=1; queue.push(to);
     }
-    assert.equal(field.objects.length,38);
+    assert.equal(field.objects.length,47);
+    const tunnel=field.objects.find(o=>o.id==='sign.r14.world.tunnel');
+    assert.equal(tunnel.unlockFlag,'HUB_CLOSED');
+    assert.ok(visited[index(tunnel.x,tunnel.y+1)],'the return lane faces the tunnel sign');
+    assert.ok(field.objects.some(o=>o.id==='landmark.r07.port'));
     for(const o of field.objects) {
+        if(o.buried) { assert.ok(visited[index(o.x,o.y)],o.id+' must be reachable on foot'); continue; }
         const edge=[];
         for(let x=o.x;x<o.x+o.width;x++) edge.push([x,o.y-1],[x,o.y+o.height]);
         for(let y=o.y;y<o.y+o.height;y++) edge.push([o.x-1,y],[o.x+o.width,y]);
@@ -218,9 +245,9 @@ test('all 38 field sites have a reachable pedestrian interaction edge without cr
 
 test('each surface speaker has an individual playable bounty clue after the player returns home', () => {
     const snapshot = fieldCheckpoint(anchor, 'walk').snapshot();
-    const speakers = [field, ...Object.values(maps).filter(map => map.parentTownId)].flatMap(map =>
+    const speakers = [field, ...Object.values(maps).filter(map => map.parentTownId || map.campCode)].flatMap(map =>
         map.objects.filter(o => map === field ? ['rest', 'camp-talk'].includes(o.fieldAction) || o.id === 'story.r01.townsperson'
-            : !!chapterNpcProfile(map.id, o.id, map.parentTownId))
+            : map.campCode ? o.id.endsWith('.local') : !o.recruitment && !!chapterNpcProfile(map.id, o.id, map.parentTownId))
             .map(o => ({ mapId: map.id, id: o.id })));
     const clues = new Set();
     for (const { mapId, id } of speakers) {
@@ -233,7 +260,8 @@ test('each surface speaker has an individual playable bounty clue after the play
         assert.match(clue.text, /.+：.+/);
         clues.add(clue.text.split('：')[1]);
     }
-    assert.equal(speakers.length, 30);
+    assert.equal(speakers.length, 31);
+    assert.ok(speakers.some(s=>s.mapId==='r01_town_room_vehicle' && s.id==='facility.r01.vehicle-equipment'));
     assert.equal(clues.size, speakers.length);
     assert.deepEqual(conversationTopics('npc.r01.merchant.guard', fieldCheckpoint(anchor, 'drive').snapshot()), []);
 });
@@ -262,13 +290,13 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     commit(w);
     travel(w, reach(guild));
     assert.match(interact(w, guild), /通缉单在墙上/);
-    assert.match(interact(w, guild, 'reward'), /300G/);
+    assert.match(interact(w, guild, 'reward'), /1000G/);
     assert.match(interact(w, guild, 'report'), /还没有铆牙停机的记录/);
     assert.equal(w.snapshot().flags.R01_BOUNTY_NOTICE, undefined);
     travel(w, reach(notice));
-    assert.match(interact(w, notice), /通缉「铆牙」.*300G.*向西.*向北.*向东.*东北/);
+    assert.match(interact(w, notice), /铆牙.*赏金 1000G.*向西.*向北.*向东.*东北/);
     assert.equal(w.snapshot().flags.R01_BOUNTY_NOTICE, true);
-    assert.match(chapterObjective(w.snapshot()), /回收场支路寻找铆牙/);
+    assert.match(chapterObjective(w.snapshot()), /铆牙悬赏.*镇北回收场支路/);
     assert.match(journeyRecord(w.snapshot()), /围栏缺口/);
     travel(w,p=>!!portalAt(office,p));
     commit(w);
@@ -291,7 +319,7 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     commands(w, { type: 'FinishBattle', battleId: w.snapshot().battle.id });
     w = GameWorld.restore(maps, w.snapshot());
     const witness = 'story.r01.townsperson';
-    assert.match(conversationTopics(witness, w.snapshot())[0].text, /已经停机.*猎人公会领赏.*300G/);
+    assert.match(conversationTopics(witness, w.snapshot())[0].text, /已经停机.*猎人公会领赏.*1000G/);
     const legacy = { ...w.snapshot(), rewards: {} };
     assert.match(journeyRecord(legacy), /已击败.*猎人公会领赏/);
     travel(w, p => portalAt(field, p) === entrance);
@@ -304,7 +332,7 @@ test('the guild notice follows the drivable scrap route and the clue advances fr
     assert.match(interact(w, guild), /通缉单在墙上/);
     assert.match(interact(w, guild, 'reward'), /已确认停机/);
     assert.equal(state(w, 'inventory').money, before);
-    assert.match(interact(w, guild, 'report'), /支付赏金 300G/);
+    assert.match(interact(w, guild, 'report'), /支付赏金 1000G/);
     assert.match(interact(w, guild, 'report'), /已经结清/);
     assert.equal(state(w, 'inventory').money, before + RIVETJAW_PAYOUT);
     assert.equal(w.snapshot().rewards[RIVETJAW_BOUNTY], 'claimed');

@@ -1,11 +1,13 @@
 /* Exercise the exported Cocos JSB game in its own native process and save directory.
- * No renderer doubles, rewritten bundles, coordinate edits or forged battle results. */
+ * No renderer doubles, rewritten bundles, in-engine coordinate edits or forged battle results.
+ * Optional --crew starts from the recruitment test's pre-battle checkpoint (npm run build:logic first). */
 const fs = require('node:fs');
 const path = require('node:path');
 const net = require('node:net');
 const crypto = require('node:crypto');
 const { spawn, execFileSync } = require('node:child_process');
 const assert = require('node:assert/strict');
+const { inspectorVariable, requireLocalDebugBuild } = require('./windows-local-debug.cjs');
 const root = path.resolve(__dirname, '..');
 const creator = process.env.MMW_CREATOR_EXE || 'D:\\Softwares\\CocosDashboard\\resources\\editors\\Creator\\3.8.8\\CocosCreator.exe';
 const engine = path.join(path.dirname(creator), 'resources/resources/3d/engine');
@@ -30,8 +32,12 @@ async function requireFree(port) {
 }
 function assertOwnedPort(port) {
     if (process.platform !== 'win32') throw Error('This native verification targets Windows.');
-    const value = execFileSync('powershell.exe', ['-NoProfile', '-Command', `(Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique) -join ','`], { encoding: 'utf8', windowsHide: true }).trim();
-    assert.equal(value, String(child.pid), 'Only the debugger belonging to the spawned test process may be used');
+    const query = `Get-NetTCPConnection -LocalPort ${port} -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress,OwningProcess | ConvertTo-Json -Compress`;
+    const value = execFileSync('powershell.exe', ['-NoProfile', '-Command', query], { encoding:'utf8', windowsHide:true }).trim();
+    const listener = JSON.parse(value || 'null');
+    assert.equal(listener?.OwningProcess, child.pid, 'Only the debugger belonging to the spawned test process may be used');
+    if (nativeExe) assert.equal(listener.LocalAddress, '127.0.0.1', 'The Windows inspector must listen only on loopback');
+    report.debugAddress = listener.LocalAddress;
 }
 async function debugUrl(port) {
     const until = Date.now() + 90000;
@@ -40,15 +46,16 @@ async function debugUrl(port) {
         if (report.spawnError) throw Error(report.spawnError);
         for (const endpoint of ['/json/list', '/json']) {
             try {
-                const response = await fetch(`http://127.0.0.1:${port}${endpoint}`, { signal: AbortSignal.timeout(700) });
+                const response = await fetch(`http://127.0.0.1:${port}${endpoint}`, { signal: AbortSignal.timeout(700), redirect: 'error' });
                 if (!response.ok) continue;
                 const targets = await response.json();
                 const target = targets.find(item => item.webSocketDebuggerUrl || item.id);
                 if (target) {
                     assertOwnedPort(port);
-                    return target.webSocketDebuggerUrl?.replace('0.0.0.0', '127.0.0.1') || `ws://127.0.0.1:${port}/${target.id}`;
+                    const endpointPath = target.webSocketDebuggerUrl ? new URL(target.webSocketDebuggerUrl).pathname : '/' + target.id;
+                    return `ws://127.0.0.1:${port}${endpointPath}`;
                 }
-            } catch (error) { if (/Only the debugger/.test(error.message)) throw error; }
+            } catch (error) { if (error instanceof assert.AssertionError) throw error; }
         }
         await sleep(200);
     }
@@ -80,7 +87,7 @@ async function connect(url) {
 }
 
 // This function runs inside the unmodified generated game's V8 context.
-async function exercise(expectedWritable, captureImages, walkChapter) {
+async function exercise(expectedWritable, captureImages, walkChapter, hunter, crewSave) {
     const ensure = (value, text) => { if (!value) throw Error(text); };
     const pause = () => new Promise(resolve => setTimeout(resolve, 20));
     const wait = async (check, label, attempts = 2000) => {
@@ -95,8 +102,39 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     ]);
     const getApp = () => context.AppContext.application;
     const getBoot = () => cc.director.getScene()?.getComponentInChildren(bootstrapModule.GameBootstrap);
+    await wait(() => getBoot()?.panel?.showingTitle && !getBoot().loading, 'title screen');
+    const launch = getBoot();
+    const fileUtils = jsb.fileUtils, actualWritable = fileUtils.getWritablePath(), captures = [];
+    ensure(actualWritable.replace(/\\/g, '/').toLowerCase().startsWith(expectedWritable.replace(/\\/g, '/').toLowerCase()), 'Native writable path is not isolated');
+    const capture = async name => {
+        if (!captureImages) return;
+        const cameras = [...new Set([...cc.director.getScene().getComponentsInChildren(cc.Camera),
+            ...getBoot().node.getComponentsInChildren(cc.Camera)])].filter(camera=>camera.enabledInHierarchy);
+        const texture = new cc.RenderTexture();
+        texture.reset({width:1280,height:720}); const previous = cameras.map(camera=>camera.targetTexture);
+        try {
+            cameras.forEach(camera=>camera.targetTexture=texture);
+            await new Promise(resolve => cc.director.once(cc.Director.EVENT_AFTER_DRAW, resolve));
+            await new Promise(resolve => cc.director.once(cc.Director.EVENT_AFTER_DRAW, resolve));
+            const pixels = texture.readPixels(); ensure(pixels && pixels.length === 1280*720*4, 'Native render texture readback failed');
+            const file = actualWritable.replace(/\\/g,'/').replace(/\/$/,'') + '/' + name + '.png';
+            const upright = new Uint8Array(pixels.length), stride = 1280 * 4;
+            for (let y = 0; y < 720; y++) upright.set(pixels.subarray((719-y)*stride,(720-y)*stride),y*stride);
+            await cc.native.saveImageData(upright,1280,720,file);
+            captures.push({name,file,width:1280,height:720,battle:getApp()?.snapshot.battle?.id,
+                caption:getBoot().battleView?.playback.caption, elapsed:getBoot().battleView?.playback.elapsed,
+                textureKeys:Object.keys(getBoot().assets.textures), sounds:Object.keys(getBoot().assets.sounds), readbackVerticalFlip:true});
+        } finally { cameras.forEach((camera,i)=>camera.targetTexture=previous[i]); texture.destroy(); }
+    };
+    await capture('title');
+    const title = launch.panel.options.findIndex(o=>o.label===(hunter ? '锈河出发' : '实验室序章'));
+    ensure(title >= 0,'Requested starting route was not available');
+    launch.panel.choose(title);
+    ensure(launch.panel.enteringName, 'Missing hero name entry');
+    launch.panel.suggestName(1);
+    launch.panel.confirm();
     await wait(() => getApp() && getBoot() && !getBoot().loading && !getApp().scenes.busy, 'initial map');
-    const boot = getBoot(), fileUtils = jsb.fileUtils;
+    const boot = getBoot();
     const manifest = boot.assets.worldChunks?.manifest;
     ensure(manifest?.worldId === 'r01_world' && manifest.size === 32 && Object.keys(manifest.chunks).length === 90,
         'The native resource loader did not open the world chunk manifest');
@@ -106,8 +144,6 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     ensure(boot.assets.content.views[manifest.worldId].layers.every(layer => layer.data.length === 0),
         'The native startup region data contains a flattened world tile layer');
     ensure(cc.sys.isNative, 'The test must execute inside native Cocos JSB');
-    const actualWritable = fileUtils.getWritablePath();
-    ensure(actualWritable.replace(/\\/g, '/').toLowerCase().startsWith(expectedWritable.replace(/\\/g, '/').toLowerCase()), 'Native writable path is not isolated');
     const stable = async () => {
         await wait(() => getApp() && !getApp().scenes.busy && !getBoot().loading, 'scene commit');
         ensure(!getApp().scenes.blocked, 'Scene coordinator blocked: ' + getApp().scenes.lastError);
@@ -124,32 +160,12 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         return { file, resolvedPath };
     });
     const evidence = { native: cc.sys.isNative, writablePath: actualWritable, loadedFiles,
-        engineVersion: cc.ENGINE_VERSION || cc.VERSION, checkpoints: [], commands: {}, battleActions: [], menuChecks: [], captures: [], cannonExplosions: [], passages: [], worldStreaming: { loaded: 0, released: 0, maxActive: 0, fileReads: 0, leaseReleases: 0, maxResident: 0 } };
-    const capture = async name => {
-        if (!captureImages) return;
-        const cameras = [...new Set([...cc.director.getScene().getComponentsInChildren(cc.Camera),
-            ...getBoot().node.getComponentsInChildren(cc.Camera)])].filter(camera=>camera.enabledInHierarchy);
-        const texture = new cc.RenderTexture();
-        texture.reset({width:1280,height:720}); const previous = cameras.map(camera=>camera.targetTexture);
-        try {
-            cameras.forEach(camera=>camera.targetTexture=texture);
-            await new Promise(resolve => cc.director.once(cc.Director.EVENT_AFTER_DRAW, resolve));
-            await new Promise(resolve => cc.director.once(cc.Director.EVENT_AFTER_DRAW, resolve));
-            const pixels = texture.readPixels(); ensure(pixels && pixels.length === 1280*720*4, 'Native render texture readback failed');
-            const file = actualWritable.replace(/\\/g,'/').replace(/\/$/,'') + '/' + name + '.png';
-            const upright = new Uint8Array(pixels.length), stride = 1280 * 4;
-            for (let y = 0; y < 720; y++) upright.set(pixels.subarray((719-y)*stride,(720-y)*stride),y*stride);
-            await cc.native.saveImageData(upright,1280,720,file);
-            evidence.captures.push({name,file,width:1280,height:720,battle:snapshot().battle?.id,
-                caption:getBoot().battleView.playback.caption, elapsed:getBoot().battleView.playback.elapsed,
-                textureKeys:Object.keys(getBoot().assets.textures), sounds:Object.keys(getBoot().assets.sounds), readbackVerticalFlip:true});
-        } finally { cameras.forEach((camera,i)=>camera.targetTexture=previous[i]); texture.destroy(); }
-    };
+        engineVersion: cc.ENGINE_VERSION || cc.VERSION, checkpoints: [], commands: {}, battleActions: [], menuChecks: [], captures, cannonExplosions: [], passages: [], worldStreaming: { loaded: 0, released: 0, maxActive: 0, fileReads: 0, leaseReleases: 0, maxResident: 0 } };
     const mark = name => {
         const s = snapshot(), scene = cc.director.getScene(), sprites = scene.getComponentsInChildren(cc.Sprite);
         evidence.checkpoints.push({ name, actualScene: scene.name, logicMap: s.map.mapId, sceneInstance: getApp().scenes.instanceId,
             actorPosition: hero(s).position, actor: hero(s).actor, vehicle: tank(s).vehicle, inventory: bag(s), flags: s.flags,
-            battle: s.battle, map: s.map, status: getBoot().status.string,
+            battle: s.battle, map: s.map, status: getBoot().statusText,
             spriteCount: sprites.length, spritesWithFrames: sprites.filter(sprite => sprite.spriteFrame).length,
             mapPresenterEnabled: !!scene.getComponentInChildren(presenterModule.V1MapPresenter)?.enabled });
     };
@@ -159,8 +175,9 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     };
     const overlay = () => boot.node.getChildByName('BattleOverlay');
     const active = (parent, name) => parent.children.find(node => node.name === name && node.activeInHierarchy);
-    const panel = () => active(boot.node, 'FieldPanel');
-    const interaction = () => active(boot.node, 'InteractionPanel');
+    const layer = boot.node.getChildByName('FieldOverlayLayer');
+    const panel = () => active(layer, 'FieldPanel');
+    const interaction = () => active(layer, 'InteractionPanel');
     const labelText = (parent, name) => active(parent,name)?.getComponent(cc.Label)?.string || '';
     const closeField = () => {
         if (interaction()) emit('InteractionClose', interaction());
@@ -176,6 +193,206 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         jsb.onKeyDown(event); jsb.onKeyUp(event); await nextFrame();
         count(code);
     };
+    // Drive real key-down/up events. Check the immediate move and the first timed move independently.
+    const holdForRepeat = async (code, keyCode, read, first, second) => {
+        const event = {code,keyCode,windowId:0};
+        jsb.onKeyDown(event);
+        try {
+            await nextFrame();
+            ensure(read()===first,code+' first cursor was '+read()+', expected '+first);
+            for(let i=0;i<120 && read()===first;i++) await nextFrame();
+            ensure(read()===second,code+' held cursor was '+read()+', expected '+second);
+        } finally {
+            jsb.onKeyUp(event);
+        }
+        for(let i=0;i<9;i++) await nextFrame();
+        ensure(read()===second,code+' moved again after release');
+        count('held-'+code);
+    };
+    const readyDialogue = async () => {
+        await wait(()=>{
+            const current = boot.panel.interaction;
+            return interaction() && current && boot.panel.interactionView?.line===current.presentation.lines[current.index];
+        },'dialogue artwork');
+        if (!labelText(interaction(),'InteractionBody')) await tap('KeyZ',90);
+    };
+    const closeDialogue = async () => {
+        for (let n=0; n<40 && boot.panel.interactionActive; n++) {
+            await readyDialogue();
+            await tap('KeyZ',90);
+        }
+        ensure(!boot.panel.interactionActive,'Unfinished dialogue');
+    };
+    if (crewSave) {
+        // Use the game's regular save reader inside this run's private JSB database.
+        const previous = getApp();
+        cc.sys.localStorage.setItem('mmw.cocos.v1',JSON.stringify(crewSave));
+        await boot.load(false);
+        ensure(getApp() !== previous && snapshot().map.mapId === 'r03_windlock', 'Could not load the trial track checkpoint');
+        await stable();
+        await tap('KeyZ',90);
+        const roster = active(panel(),'FieldParty');
+        ensure(labelText(roster,'PartyName2') === '温缆' && labelText(roster,'PartyName3') === '乔临',
+            'Party members missing from field commands');
+        mark('crew-field'); await capture('crew-field');
+        await tap('KeyX',88);
+        ensure(!panel(),'Field menu did not close');
+        const enter = await getApp().sendWhenReady({type:'Interact',objectId:'enemy.r03.patrol'});
+        ensure(enter.ok && snapshot().battle?.partyIds?.length === 3, enter.error || 'No three-person encounter');
+        const battle = boot.battleView;
+        await wait(()=>!battle.playback.busy && battle.menuIds.includes('main'),'crew tank commands');
+        const start = snapshot(), [leader,mechanic,fighter] = start.battle.partyIds;
+        const member = () => snapshot().battle.activeMemberId;
+        const cursor = () => battle.menuIds[battle.menuCursor];
+        await holdForRepeat('ArrowDown',40,cursor,'ammo','auxiliary');
+        ensure(same(start.battle,snapshot().battle),'Moving the battle cursor issued a command');
+        await tap('ArrowUp',38); await tap('ArrowUp',38);
+        ensure(cursor()==='main','Up should skip unavailable weapons');
+        const confirm = () => tap('KeyZ',90), back = () => tap('KeyX',88);
+        const attack = async () => {
+            await confirm();
+            ensure(battle.menu.page === 'targets','Expected weapon target selection');
+            await confirm();
+        };
+        await attack();
+        ensure(member()===mechanic && battle.status.string.includes('主炮'),'First order not displayed');
+        await confirm(); await back();
+        ensure(member()===mechanic && battle.menu.page==='commands','Target back retracted an order');
+        const shortcut = async id => {
+            const number = battle.menuIds.indexOf(id)+1;
+            ensure(number > 0 && number <= 6 && battle.available[number-1], 'Missing shortcut for ' + id);
+            await tap('Digit'+number,48+number);
+        };
+        await shortcut('auxiliary'); await shortcut('defend'); await confirm();
+        ensure(member()===fighter && battle.status.string.includes('防御'),'Second order not displayed');
+        mark('crew-queued'); await capture('crew-queued');
+        await back();
+        ensure(member()===mechanic && battle.menuIds[battle.menuCursor]==='auxiliary','Keyboard did not restore the mechanic’s auxiliary cursor');
+        const button = battle.controls.find(n=>n.activeInHierarchy && n.name.startsWith('重选'));
+        ensure(button,'Missing touch undo button');
+        button.emit(cc.Node.EventType.TOUCH_END); await nextFrame();
+        ensure(member()===leader && battle.menuIds[battle.menuCursor]==='main','Touch did not restore the tank');
+        ensure(same(start.battle,snapshot().battle) && same(start.random,snapshot().random) && same(start.ecs,snapshot().ecs),
+            'Revising orders spent a turn or changed battle resources');
+        mark('crew-revised'); await capture('crew-revised');
+        await shortcut('auxiliary'); await shortcut('presentation'); await shortcut('automatic');
+        ensure(battle.automatic,'Automatic orders did not start');
+        await back();
+        ensure(!battle.automatic && same(start.battle,snapshot().battle),'Cancel must stop automatic orders before choosing an action');
+        await shortcut('main'); await confirm();
+        await attack(); await attack();
+        await wait(()=>!battle.playback.busy,'crew volley');
+        ensure(snapshot().battle?.round === 1 && !snapshot().battle.queuedActions, 'Crew did not share a single round');
+        ensure(tank().vehicle.ammo === tank(start).vehicle.ammo-1,'Undo or replay spent extra cannon rounds');
+        mark('crew-volley'); await capture('crew-volley');
+        evidence.menuChecks.push('party-field','battle-held-cursor','queued-orders','nested-back','keyboard-undo','touch-undo','resource-invariance','stop-auto','single-round');
+        evidence.finalSnapshot=snapshot(); evidence.finalScene=cc.director.getScene().name;
+        return evidence;
+    }
+    if (hunter) {
+        const maps = boot.assets.content.maps;
+        const command = async value => {
+            const result = await getApp().sendWhenReady(value);
+            ensure(result.ok,result.error || value.type);
+            if (result.snapshot.pending) await getApp().completeSceneTransition();
+            await stable();
+        };
+        ensure(snapshot().flags.R01_HUNTER_START && snapshot().heroName==='阿岚','Missing named hunter start');
+        ensure(hero().position.mapId==='r01_town_room_father' && !snapshot().flags.R01_FIRST_TANK,'Invalid departure');
+        for (const key of ['cursor','confirm','cancel','deny','board','leave','door','record','text']) {
+            ensure(boot.assets.sounds[key]?.getDuration()>0,'Missing playable audio '+key);
+        }
+        mark('hunter-home'); await capture('hunter-home');
+        ensure(boot.commandBadge.activeInHierarchy && !boot.headerPlate.activeInHierarchy,'Compact controls not active');
+        await tap('KeyZ',90);
+        ensure(labelText(panel(),'PanelTitle')==='探索菜单','Z did not open commands');
+        const partyWindow = () => active(panel(),'FieldParty');
+        ensure(labelText(partyWindow(),'PartyName0')==='阿岚' && labelText(partyWindow(),'PartyMeter0')==='HP 80/80' &&
+            !active(partyWindow(),'PartyName1'),'The field menu must hide an unclaimed tank');
+        ensure(labelText(panel(),'CommandDetail').includes('父亲') && active(panel(),'CommandCursor'),
+            'No field cursor or contextual speaker');
+        await capture('hunter-commands');
+        await tap('ArrowDown',40);
+        await holdForRepeat('ArrowRight',39,()=>boot.panel.menuSelection.focus,4,5);
+        await tap('ArrowRight',39);
+        ensure(boot.panel.menuSelection.focus===3,'Wrapping the command row should return to status');
+        await tap('KeyZ',90);
+        ensure(labelText(panel(),'PanelTitle')==='队伍状态' && labelText(panel(),'PanelBody').includes('HP 80/80')
+            && !labelText(panel(),'PanelBody').includes('清早') && panel().getComponent(cc.UITransform).height<300,
+            'The compact party status should contain no transient prompts');
+        await capture('hunter-status'); await tap('KeyX',88);
+        ensure(boot.panel.menuSelection.focus===3,'Returning to commands lost focus');
+        await tap('ArrowUp',38); await tap('KeyZ',90);
+        await wait(()=>interaction() && labelText(interaction(),'InteractionBody'),'father dialogue');
+        await capture('hunter-briefing'); await closeDialogue(); closeField();
+        ensure(snapshot().flags.R01_HUNTER_BRIEFED,'Father briefing missing');
+        const atShop = hero().position;
+        await tap('ArrowDown',40);
+        ensure(hero().position.facing==='south' && hero().position.x===atShop.x && hero().position.y===atShop.y,'A turn moved the player');
+        await tap('ArrowDown',40);
+        await wait(()=>snapshot().map.mapId==='r01_town','step through shop door',250); await stable();
+        mark('hunter-town');
+        const world=maps.r01_world;
+        await tap('KeyJ',74);
+        ensure(labelText(panel(),'PanelBody').includes('北岸厂外找回收工'),'Journal lost the departure objective');
+        await capture('hunter-journal');
+        const assist = boot.panel.options.findIndex(o=>o.label==='沿旧路找回收工');
+        ensure(assist>=0,'Missing route assistance');
+        await tap('Digit'+(assist+1),49+assist);
+        await wait(()=>!boot.fieldRoute.status && boot.fieldReady(),'guided walk to the recycler',3000);
+        ensure(snapshot().map.mapId===world.id && !snapshot().battle && boot.interactionTarget()?.id==='story.r01.townsperson',
+            'Protected walk did not finish facing the recycler at '+JSON.stringify(hero().position));
+        await capture('hunter-recycler');
+        await tap('KeyE',69);
+        await wait(()=>snapshot().flags.R01_FIRST_TANK && interaction(),'vehicle handover',200);
+        await closeDialogue();
+        ensure(boot.panel.enteringName,'No first vehicle registration');
+        await capture('hunter-registration'); await tap('Enter',13);
+        await tap('KeyV',86);
+        ensure(hero().driver.mode==='drive' && snapshot().flags.R01_HUNTER_BOARDED,'First boarding failed');
+        mark('hunter-boarded'); await capture('hunter-boarded');
+        emit('QuickCommands',boot.commandBadge);
+        ensure(labelText(partyWindow(),'PartyName1')===tank().vehicle.name &&
+            labelText(partyWindow(),'PartyMeter1')==='SP 20/120' && labelText(partyWindow(),'PartyExtra1')==='主炮 12/32',
+            'The command window did not reflect the registered vehicle');
+        await capture('hunter-party');
+        await tap('KeyX',88);
+        emit('QuickControls',boot.commandBadge);
+        ensure(boot.headerPlate.activeInHierarchy && boot.exploration.activeInHierarchy,'Touch shortcuts did not open');
+        emit('Menu保存');
+        const before=getApp(), saved = snapshot();
+        await tap('KeyV',86); ensure(hero().driver.mode==='walk','Could not exit tank');
+        emit('Menu读取'); await wait(()=>getApp()!==before && !boot.loading,'hunter reload');
+        ensure(same(snapshot(),saved),'Reload changed the first vehicle or player');
+        mark('hunter-restored');
+        // Use ordinary driving commands until a random encounter, then select a gun and a target by keyboard.
+        const roadToTown = navigation.findRoute(world,hero().position,p=>p.x===70 && p.y===42,'drive',snapshot().flags);
+        for (let i=0; i<roadToTown.length+160 && !snapshot().battle; i++) {
+            await command({type:'Move',direction:roadToTown[i] || (i%2 ? 'west' : 'east')});
+        }
+        ensure(snapshot().battle,'Expected an overworld encounter');
+        const battle = boot.battleView;
+        await wait(()=>!battle.playback.busy && battle.menuIds.includes('main'),'battle commands');
+        await capture('hunter-battle');
+        const choose = async test => {
+            const i = battle.menuIds.findIndex((key,index)=>test(key) && battle.available[index]);
+            ensure(i>=0 && i<6,'Expected an enabled battle command: '+battle.menuIds);
+            await tap('Digit'+(i+1),49+i);
+        };
+        await choose(id=>id==='main');
+        await wait(()=>battle.menuIds.some(id=>id.startsWith('enemy:')),'battle target');
+        await capture('hunter-target');
+        await tap('KeyX',88);
+        await wait(()=>battle.menuIds.includes('main'),'return from target selection');
+        await choose(id=>id==='main');
+        await choose(id=>id.startsWith('enemy:'));
+        await wait(()=>!battle.playback.busy,'cannon playback');
+        ensure(tank().vehicle.ammo===tank(saved).vehicle.ammo-1,'Shot did not consume one round');
+        mark('hunter-cannon'); await capture('hunter-cannon');
+        evidence.menuChecks.push('context-cursor','field-held-cursor','compact-status','guided-walk','command-target-back','main-gun','hunter-start','nine-sounds','father-dialogue','turn-in-place','grid-step','first-vehicle','save-reload','party-window','touch-shortcuts');
+        evidence.finalSnapshot=snapshot(); evidence.finalScene=cc.director.getScene().name;
+        return evidence;
+    }
     const findOption = text => {
         while (Number(labelText(panel(),'Page').split(' / ')[0])>1) emit('PrevPage',panel());
         for (let i=0;i<8;i++) {
@@ -187,7 +404,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
             if (!(page[0]<page[1])) break;
             emit('NextPage',p);
         }
-        throw Error('Visible menu option missing: '+text);
+        throw Error('Visible menu option missing: '+text+' in '+boot.panel.options.map(o=>o.label).join(', '));
     };
     const selectOption = text => { findOption(text).emit(cc.Node.EventType.TOUCH_END); count('menu-selection'); };
     const selectOffer = text => { selectOption(text); selectOption('确认'); };
@@ -204,11 +421,14 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         await tap('KeyI',73);
         ensure(labelText(panel(),'PanelTitle')==='队伍整备','I did not open the equipment menu');
         const slot=Number(findOption('查看背包').name.slice('FieldOption'.length));
-        for(let n=0;n<slot;n++)await tap('ArrowDown',40);
+        for(let n=0;n<boot.panel.options.length && boot.panel.menuSelection.focus!==slot;n++) await tap('ArrowDown',40);
+        ensure(boot.panel.menuSelection.focus===slot,'The inventory row is not reachable with the keyboard');
         await tap('Enter',13);
-        ensure(labelText(panel(),'PanelTitle')==='随身背包','Menu cursor did not open the highlighted bag');
+        ensure(labelText(panel(),'PanelTitle')==='携行库存','Menu cursor did not open the highlighted bag');
         await tap('Escape',27); await tap('Enter',13);
-        ensure(labelText(panel(),'PanelTitle')==='随身背包','Returning from the bag lost the equipment selection');
+        ensure(labelText(panel(),'PanelTitle')==='携行库存','Returning from the bag lost the equipment selection');
+        await tap('KeyX',88);
+        ensure(labelText(panel(),'PanelTitle')==='队伍整备','X did not return to equipment');
         const up={code:'ArrowUp',keyCode:38,windowId:0},right={code:'ArrowRight',keyCode:39,windowId:0};
         jsb.onKeyDown(up);
         try {
@@ -263,6 +483,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     const send = async command => {
         if (command.type !== 'Shop' && !(command.type === 'Interact' && command.action)) closeField();
         const before=snapshot(), events=[], previousChunks=getApp().currentUpdate.fieldChunkKeys;
+        if (command.type !== 'Move') console.info('[chapter-verify] '+JSON.stringify(command));
         const off=getApp().subscribe((_,batch)=>events.push(...batch));
         try {
             if (command.type === 'Move') {
@@ -270,6 +491,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                 // the same application command with a full cell for an exact checkpoint.
                 const moved=await getApp().sendWhenReady(command);
                 ensure(moved.ok,'Route command failed: '+moved.error);
+                if (!moved.snapshot.pending && !moved.snapshot.battle) await nextFrame();
                 if (moved.snapshot.map.mapId === manifest.worldId) {
                     const { fieldChunkKeys, worldTiles } = getApp().currentUpdate, p = hero().position;
                     const center = Math.floor(p.x / manifest.size) + ',' + Math.floor(p.y / manifest.size);
@@ -320,7 +542,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                     ensure(boot.interactionTarget()?.id === object.id,'Unable to face '+object.id);
                     await tap('KeyE',69);
                 }
-                if (!snapshot().battle && (panel() || interaction())) {
+                if (!snapshot().battle && (panel() || boot.panel.interactionActive)) {
+                    if (boot.panel.interactionActive) await readyDialogue();
                     const dialog = interaction() ? labelText(interaction(),'InteractionBody') : labelText(panel(),'PanelBody');
                     ensure(dialog.length>0,'Blank conversation for '+object.id);
                     if (object.id==='facility.r01.father' || object.id==='facility.r01.guild') {
@@ -328,16 +551,15 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                         if (object.id==='facility.r01.father') await capture('father-dialogue');
                         if (snapshot().rewards['bounty.r01.rivetjaw']==='claimed' && before.rewards['bounty.r01.rivetjaw']!=='claimed') await capture('guild-payout-dialogue');
                     }
-                    for (let page = 0; page < 16 && interaction(); page++) await tap('KeyE',69);
-                    ensure(!interaction(),'Conversation did not finish for '+object.id);
+                    await closeDialogue();
                 }
             } else if (command.type === 'Shop') {
-                ensure(command.offerId==='armor' && panel() && labelText(panel(),'PanelTitle')==='战车道具柜台','Expected open vehicle shop');
+                ensure(command.offerId==='armor' && panel() && boot.panel.atCounter && labelText(panel(),'PanelTitle')==='战车道具柜台','Expected open vehicle shop');
                 await capture('vehicle-shop'); selectOption('补给'); selectOffer('补装甲');
                 ensure(tank().vehicle.sp>tank(before).vehicle.sp && bag().money<bag(before).money,'Shop menu did not exchange gold for armor');
                 evidence.menuChecks.push('paid-armor-through-shop');
             } else throw Error('Missing native UI input for '+command.type);
-            ensure(snapshot().commandSequence>before.commandSequence, 'Input was not accepted: '+JSON.stringify(command)+' / '+getBoot().status.string);
+            ensure(snapshot().commandSequence>before.commandSequence, 'Input was not accepted: '+JSON.stringify(command)+' / '+getBoot().statusText);
             evidence.commands[command.type]=(evidence.commands[command.type]||0)+1;
             return {events};
         } finally { off(); }
@@ -366,19 +588,9 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     };
     const install = async () => {
         closeField();
-        emit('整备 I', boot.exploration);
-        let button;
-        for (let page = 0; page < 5; page++) {
-            const panel = active(boot.node, 'FieldPanel');
-            ensure(panel, 'Equipment menu is not visible');
-            button = panel.children.find(n => n.activeInHierarchy && n.name.startsWith('FieldOption') &&
-                n.getComponent(cc.Label).string.includes('装备20mm机关炮'));
-            if (button || !active(panel, 'NextPage')) break;
-            emit('NextPage', panel);
-        }
-        ensure(button, 'Recovered 20mm gun was not offered in equipment');
-        button.emit(cc.Node.EventType.TOUCH_END);
-        emit('FieldClose', active(boot.node, 'FieldPanel'));
+        await tap('KeyI',73);
+        selectOption('装备07机关炮');
+        closeField();
         evidence.menuChecks.push('equip-recovered-gun');
     };
     const fight = async () => {
@@ -388,19 +600,22 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         const bounty = battle.sourceObjectId === 'visible.r01.scrap_guard';
         const at = { ...hero().position };
         // The encounter flash precedes the active battle controls.
-        await wait(() => active(overlay(), '跳过演出'), 'battle controls');
-        emit('跳过演出', overlay());
+        await wait(() => boot.battleView?.root.activeInHierarchy, 'battle controls');
+        await tap('Space',32);
+        await wait(() => !boot.battleView.playback.busy,'end encounter intro');
         if (firstBoss || bounty) await checkpoint(firstBoss ? 'h07-encounter' : 'rivetjaw-encounter');
         else evidence.roadEncounters = (evidence.roadEncounters || 0) + 1;
         for (let turn = 0; turn < 100 && snapshot().battle?.phase === 'command'; turn++) {
             const state = snapshot(), h = hero(state), v = tank(state).vehicle, ammo = v.ammo;
-            const weapon = h.driver.mode === 'walk' ? '个人武器' : v.secondaryGun && !bounty ? '20mm机关炮' :
-                ammo > 0 && (v.wear || 0) < 15 ? '主炮' : '20mm机关炮';
+            const weapon = h.driver.mode === 'walk' ? '个人武器' : v.secondaryGun && !bounty ? '07机关炮' :
+                ammo > 0 && (v.wear || 0) < 15 ? '主炮' : '07机关炮';
             const target = state.ecs.entities.map(e => e.components.battleUnit).filter(u => u?.side === 'enemy').findIndex(u => u.hp > 0);
             ensure(target >= 0, 'No living enemy to target');
             const sequence = state.commandSequence;
-            const command = weapon === '个人武器' ? '攻击' : weapon === '20mm机关炮' ? '副炮' : weapon;
-            emit(command, overlay());
+            const command = weapon === '个人武器' ? 'attack' : weapon === '07机关炮' ? 'secondary' : 'main';
+            const slot = boot.battleView.menuIds.indexOf(command);
+            ensure(slot>=0 && boot.battleView.available[slot], 'Weapon unavailable: '+weapon);
+            await tap('Digit'+(slot+1),49+slot);
             ensure(snapshot().commandSequence === sequence && boot.battleView.menu.page === 'targets', 'Weapon selection spent a turn');
             if (captureImages && firstBoss && turn === 0) await capture('battle-target-menu');
             emit('Enemy' + target, active(overlay(), 'Battlefield'));
@@ -415,7 +630,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
                 evidence.cannonExplosions.push({ battle: battle.id, round: turn + 1, visible: explosions.length });
                 await capture('h07-cannon-hit');
             }
-            emit('跳过演出', overlay());
+            await tap('Space',32);
         }
         ensure(snapshot().battle?.outcome === 'victory', 'Encounter did not finish in victory: ' + battle.id);
         if (firstBoss || bounty) await checkpoint(firstBoss ? 'h07-victory' : 'rivetjaw-victory');
@@ -442,24 +657,24 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         const rifle='item.r01.carbine',vest='item.r01.vest';
         await investigate('facility.r01.equipment');
         selectOption('购买');
-        trade('旧式卡宾枪 70G',rifle,1,70);
-        trade('旧式卡宾枪 70G',rifle,1,70);
+        trade('短枪 70G',rifle,1,70);
+        trade('短枪 70G',rifle,1,70);
         emit('FieldClose',panel());selectOption('出售');
-        trade('旧式卡宾枪 35G',rifle,-1,-35);
+        trade('短枪 35G',rifle,-1,-35);
         emit('FieldClose',panel());selectOption('购买');
-        trade('防护背心 50G',vest,1,50);
+        trade('皮衣 50G',vest,1,50);
         await equipmentMenu();
-        for (const [slot,id,caption] of [['weapon',rifle,'装备旧式卡宾枪'],['armor',vest,'装备防护背心']]) {
+        for (const [slot,id,caption] of [['weapon',rifle,'装备短枪'],['armor',vest,'装备皮衣']]) {
             const held=bag().items.find(i=>i.templateId===id),funds=bag().money;
             selectOption(caption);
             ensure(held && hero().actor[slot]===id && bag().equippedIds[slot]===held.instanceId &&
                 !bag().items.some(i=>i.instanceId===held.instanceId) && bag().money===funds,'Incorrect equipped item identity in '+slot);
         }
-        ensure(labelText(panel(),'PanelBody').includes('旧式卡宾枪 / 防护背心'),'Equipment display omits bought and fitted items');
+        ensure(labelText(panel(),'PanelBody').includes('短枪 / 皮衣'),'Equipment display omits bought and fitted items');
         await capture('equipped-protagonist');
         await investigate('facility.r01.tools');
         selectOption('购买');
-        trade('应急包 20G','item.heal',1,20);
+        trade('参丸 20G','item.heal',1,20);
         await investigate('facility.r01.vehicle');
         selectOption('购买');
         trade('备用炮弹箱 24G','item.shells',1,24);
@@ -494,8 +709,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
         selectOption('购买');
         const stock = panel().children.filter(node => node.name.startsWith('FieldOption'))
             .map(node => node.getComponent(cc.Label).string).join(' ');
-        ensure(stock.includes('长管主炮') && stock.includes('增载发动机') && !stock.includes('炮弹箱'),'Vehicle gear stock is incorrect');
-        if (bag().money >= 180) trade('增载发动机 180G','part.r01.cargo_engine',1,180);
+        ensure(stock.includes('55炮') && stock.includes('MOT2') && !stock.includes('炮弹箱'),'Vehicle gear stock is incorrect');
+        if (bag().money >= 180) trade('MOT2 180G','part.r01.cargo_engine',1,180);
         await investigate('facility.r01.bar');
         selectOption('打听消息'); selectOption('问北边的路');
         ensure(interaction() && labelText(interaction(),'InteractionBody').includes('旧桥'),'Bar should open the road-rumor dialogue');
@@ -521,11 +736,11 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     }
     evidence.menuChecks.push('town-room-round-trips');
     closeField();
-    ensure(evidence.battleActions.some(a => a.weapon === '20mm机关炮'), 'Road battles did not exercise the recovered gun');
+    ensure(evidence.battleActions.some(a => a.weapon === '07机关炮'), 'Road battles did not exercise the recovered gun');
     ensure(cc.director.getScene().name === 'Town_RustRiver', 'Town should use its own native scene');
-    emit('地图 M', boot.exploration);
-    ensure(active(active(boot.node, 'FieldPanel'), 'MapSurvey'), 'Region map did not produce a map widget');
-    await capture('town-map'); emit('FieldClose', active(boot.node, 'FieldPanel'));
+    await tap('KeyM',77);
+    ensure(panel() && active(panel(), 'MapSurvey'), 'Region map did not produce a map widget');
+    await capture('town-map'); closeField();
     evidence.menuChecks.push('region-map', 'story-vehicle-battle', 'guild-payout');
     const sourcePosition = { ...hero().position };
     const geometry = await System.import('chunks:///_virtual/MapDefinition.ts');
@@ -554,7 +769,7 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     const beforeBad = getApp(), beforeBadSnapshot = snapshot();
     cc.sys.localStorage.setItem('mmw.cocos.v1', '{broken'); emit('Menu读取'); await pause();
     ensure(getApp() === beforeBad && same(snapshot(), beforeBadSnapshot), 'Malformed native save destroyed active progress');
-    ensure(getBoot().status.string.includes('当前进度已保留'), 'Failed native load did not show progress preservation');
+    ensure(getBoot().statusText.includes('当前进度已保留'), 'Failed native load did not show progress preservation');
     evidence.menuChecks.push('corrupt-save-preserves-current-game');
     // Repair only the isolated test storage; gameplay remains exclusively command-driven.
     cc.sys.localStorage.setItem('mmw.cocos.v1', saved);
@@ -573,7 +788,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     const inputs = ['main.js', 'jsb-adapter/web-adapter.js', 'assets/main/index.js'];
     for (const file of inputs) assert.ok(fs.existsSync(path.join(data, file)), `Run the Creator Windows resource build first: ${file}`);
     report.generatedInputs = inputs.map(file => ({ file, sha256: hash(path.join(data, file)) }));
-    for (const port of [5086, 6086]) await requireFree(port);
+    if (nativeExe) requireLocalDebugBuild(nativeExe);
+    await requireFree(nativeExe ? 6086 : 5086);
     runDir = fs.mkdtempSync(path.join(output, nativeExe ? 'native-exe-smoke-' : 'simulator-smoke-'));
     writable = path.join(runDir, 'writable'); fs.mkdirSync(writable);
     consoleLog = path.join(runDir, 'console.log'); fs.writeFileSync(consoleLog, '');
@@ -582,26 +798,30 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     let expectedWritable = writable;
     if (nativeExe) {
         assert.ok(fs.existsSync(nativeExe), 'The supplied native executable does not exist');
-        const name = `MMWNativeSmoke_${path.basename(runDir).replace(/[^a-zA-Z0-9_]/g, '_')}_${process.pid}`;
-        executableLink = path.join(path.dirname(nativeExe), `${name}.exe`);
-        // Same binary, same resource directory; only its unique name changes the native save namespace.
-        fs.linkSync(nativeExe, executableLink);
+        // A stable alias keeps the save namespace separate. Claim both links atomically and
+        // clean up only those we actually created, never pre-existing files or another run's links.
+        const name = 'MMWNativeSmoke_Local';
+        const alias = path.join(path.dirname(nativeExe), name + '.exe');
+        fs.linkSync(nativeExe, alias);
+        executableLink = alias;
         assert.equal(hash(executableLink), hash(nativeExe));
-        appDataLink = path.join(process.env.LOCALAPPDATA, name);
-        assert.ok(!fs.existsSync(appDataLink), 'Native smoke storage namespace must be new');
-        fs.symlinkSync(writable, appDataLink, 'junction');
+        const storage = path.join(process.env.LOCALAPPDATA, name);
+        fs.symlinkSync(writable, storage, 'junction');
+        appDataLink = storage;
         executable = executableLink; args = []; expectedWritable = appDataLink;
     }
     report.executable = nativeExe || simulator; report.launchedExecutable = executable; report.executableSha256 = hash(executable);
     report.runDirectory = runDir; report.writableDirectory = writable; report.logs = { process: processLog, protocolConsole: consoleLog, engine: path.join(runDir, 'engine.log') };
     const env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
+    if (nativeExe) env[inspectorVariable] = '1';
     child = spawn(executable, args, { cwd: nativeExe ? path.dirname(nativeExe) : data, env, windowsHide: true, stdio: ['ignore', fd, fd] }); fs.closeSync(fd);
     child.once('error', error => { report.spawnError = error.message; }); report.pid = child.pid;
     console.log(`Cocos native smoke started: ${report.mode}, PID ${child.pid}, ${runDir}`);
     const port = nativeExe ? 6086 : 5086, url = await debugUrl(port), call = await connect(url);
     report.debugPort = port;
     await call('Runtime.enable');
-    const result = await call('Runtime.evaluate', { expression: `(${exercise.toString()})(${JSON.stringify(expectedWritable.replace(/\\/g, '/') + '/')},${process.argv.includes('--capture')},(${walkFirstChapter.toString()}))`, awaitPromise: true, returnByValue: true });
+    const crewSave = process.argv.includes('--crew') ? require('../tests/helpers/trial-track.cjs').trialTrackStart().snapshot() : null;
+    const result = await call('Runtime.evaluate', { expression: `(${exercise.toString()})(${JSON.stringify(expectedWritable.replace(/\\/g, '/') + '/')},${process.argv.includes('--capture')},(${walkFirstChapter.toString()}),${process.argv.includes('--hunter')},${JSON.stringify(crewSave)})`, awaitPromise: true, returnByValue: true });
     if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     report.game = result.result?.value; assert.ok(report.game?.native, 'No actual native game result was returned');
     assert.equal(report.game.engineVersion, '3.8.8', 'The running JSB engine must be Creator 3.8.8');
@@ -626,7 +846,8 @@ async function exercise(expectedWritable, captureImages, walkChapter) {
     for (const input of report.generatedInputs) assert.equal(hash(path.join(data, input.file)), input.sha256, 'Verification must not rewrite generated game modules');
     report.generatedInputsUnchanged = true;
     report.passed = true;
-    console.log(`Native JSB smoke passed: ${report.game.checkpoints.length} scene checkpoints; ${report.game.menuChecks.join(', ')}.`);
+    const checks = report.game.menuChecks.map(check => typeof check === 'string' ? check : check.dialog);
+    console.log(`Native JSB smoke passed: ${report.game.checkpoints.length} scene checkpoints; ${[...new Set(checks)].join(', ')}.`);
 })().catch(error => {
     report.error = error.stack || String(error); console.error(report.error); process.exitCode = 1;
 }).finally(async () => {

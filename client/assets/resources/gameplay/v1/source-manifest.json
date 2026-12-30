@@ -24,20 +24,36 @@
   "recruitment": [
     {
       "source": "client/assets/maps/recruitment/Tideworks.tmj",
-      "sha256": "9a8a6d61adaddb3c546364f5d1ce95f8afee196febd37d6071b82f003c44ad2c"
+      "sha256": "dfcbd6b22bf6d62d14ff9c45c26c2d5cfc7cca78e259166dbb1e45abd2c6f9aa"
     },
     {
       "source": "client/assets/maps/recruitment/Windlock.tmj",
-      "sha256": "975d3f115895d570a0db1ad95c0539b13113019e7fcf7d443540571c5c04f0c7"
+      "sha256": "2251313732f29ce2550b8bc55d9d83b08733429ff18b8aa98660f3ffc6b2f2bb"
+    },
+    {
+      "source": "client/assets/maps/recruitment/Oilworks.tmj",
+      "sha256": "5bbb7b2d3399d00a9c91a39c090613edf73f9d3bf04d89b05ef280513a407bd8"
+    },
+    {
+      "source": "client/assets/maps/recruitment/Spillway.tmj",
+      "sha256": "21b72eceecdf2374a04fec2f702a572823649bd1e0b240946c17e530fe958858"
+    },
+    {
+      "source": "client/assets/maps/recruitment/Freight.tmj",
+      "sha256": "cb29eecf564104a5468f426f424c7c0cdb7f66e14a15cb75a51929c4c454728d"
     },
     {
       "source": "client/config/chapter01/recruitment-routes.tsv",
-      "sha256": "042acf8dac8b1ec70a65a6f29e1562f97d8e0c6562af2b8c7f0ed66a4fae7185"
+      "sha256": "d058b8adc7c68fd6eb66182a703b86e412130f802ff816d51010c8aa1b256695"
     }
   ],
+  "roomChests": {
+    "source": "client/config/chapter01/room-chests.tsv",
+    "sha256": "32f89ab7eba26db0114ac67c87cde1f816a02d723d9069122a52995c386748bc"
+  },
   "systemSites": {
     "source": "client/config/chapter01/system-sites.tsv",
-    "sha256": "b359ed5f14b8269d4650fb1f57a578cf5f47251e034a7a03429382a8b9a05c94"
+    "sha256": "74850d727ccf0ba575d3f6c4b453425fae80ac4d3afe4e5f37f56d25b6ad470e"
   },
   "assets": [
     {
@@ -48,7 +64,7 @@
     {
       "file": "town-atlas.png",
       "source": "client/assets/maps/r01_fc/wasteland_r01_field.png",
-      "sha256": "762c0860fa0028838c4739cc747f41d7d61c78ae3967e59d436fdae50eece9f9"
+      "sha256": "7447efcfdfff3659c5d16a71e45a4d62dc3395f64546040968f992bfc7907abb"
     },
     {
       "file": "interior-atlas.png",
@@ -73,22 +89,22 @@
     {
       "file": "tank-battle-atlas.png",
       "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png",
-      "sha256": "75a68d50213fbc698171862c2815112923d149d560b5a4cb457ce442844b3e2d"
+      "sha256": "01a87d139c1eb7c1b8a0662a476c6d715a22e158eb91ba4fb5d421838a395a30"
     },
     {
       "file": "tank-animations.json",
       "source": "art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json",
-      "sha256": "896bef6562c342ddd14bf279d11169e585cc16dd04e4648bb30ee044fc8a1cfa"
+      "sha256": "40bb09a0ab72d323b4c0d1f4272fff7a381504775ddbc7bec07f9d8beafadb8f"
     },
     {
       "file": "monsters-atlas.png",
-      "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png",
-      "sha256": "0a1d8b052ed14e9cb6576391652c047f86b89202d64a26d44967dc4b32d232eb"
+      "source": "art/region01_design/animations/field_monsters_v03/monsters-atlas.png",
+      "sha256": "96a7872fb52cabc85dc61c7eec62a939a2de8f42ca3eb166ada67d45ff3f18ea"
     },
     {
       "file": "monsters-animations.json",
-      "source": "art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json",
-      "sha256": "0b6a78867dc563363e78d2e20f139d074dd267a4ea3e5b199a7395b5e03fc3a2"
+      "source": "art/region01_design/animations/field_monsters_v03/monsters-animations.json",
+      "sha256": "aed0004dc513d2f904f1857ad66c52445f6232753280e65c7637c4f434888e97"
     },
     {
       "file": "battle-backgrounds.png",
@@ -98,12 +114,12 @@
     {
       "file": "battle-data.json",
       "source": "art/battle_r01_v01/battle-data.json",
-      "sha256": "b15023c6da53c9e009e967ea0a72796be88e8c18077dec0cfd4804d83b390d2b"
+      "sha256": "48cc2339ce2950eec521a763010601e61b3aebb286646a543c9745b510d4d370"
     },
     {
       "file": "battle-effects.png",
-      "source": "art/fc_combat/effects/fc-effects-atlas.png",
-      "sha256": "409a1750bd41d09ec3ae96577440e52014ce90f476ea42805b4ef841ec5e227d"
+      "source": "art/battle_r01_v01/battle-effects.png",
+      "sha256": "8afab4af487f7d4eb704e9547c865b217ae571e6b68462ec5f1f9aa35ba502c7"
     },
     {
       "file": "battle-encounter.mp3",

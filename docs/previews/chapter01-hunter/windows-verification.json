@@ -1,0 +1,188 @@
+{
+  "engine": "3.8.8",
+  "target": "Windows x64",
+  "archive": "MetalMaxWorld-Hunter-Windows-x64.zip",
+  "bytes": 52924281,
+  "sha256": "fb54874fd3635535b3721a61f6b1e1a9a46e984c178547905bbf533ce73bdffa",
+  "executableSha256": "e3434c813fb56bfc3e53818fab59447ebac8e5c158360184d9aacf671f4e74f0",
+  "startedAt": "2026-12-25T08:24:29.203Z",
+  "finishedAt": "2026-12-25T08:25:12.416Z",
+  "passed": true,
+  "checks": [
+    "context-cursor",
+    "compact-status",
+    "guided-walk",
+    "command-target-back",
+    "main-gun",
+    "hunter-start",
+    "nine-sounds",
+    "father-dialogue",
+    "turn-in-place",
+    "grid-step",
+    "first-vehicle",
+    "save-reload",
+    "party-window",
+    "touch-shortcuts"
+  ],
+  "checkpoints": [
+    {
+      "name": "hunter-home",
+      "scene": "Town_Interior",
+      "map": "r01_town_room_father",
+      "position": {
+        "x": 5,
+        "y": 6,
+        "facing": "north",
+        "mapId": "r01_town_room_father"
+      },
+      "gold": 60
+    },
+    {
+      "name": "hunter-town",
+      "scene": "Town_RustRiver",
+      "map": "r01_town",
+      "position": {
+        "x": 8,
+        "y": 22,
+        "facing": "south",
+        "mapId": "r01_town"
+      },
+      "gold": 60
+    },
+    {
+      "name": "hunter-boarded",
+      "scene": "World_R01",
+      "map": "r01_world",
+      "position": {
+        "x": 31,
+        "y": 33,
+        "facing": "south",
+        "mapId": "r01_world"
+      },
+      "gold": 60,
+      "ammo": 12,
+      "armor": 20
+    },
+    {
+      "name": "hunter-restored",
+      "scene": "World_R01",
+      "map": "r01_world",
+      "position": {
+        "x": 31,
+        "y": 33,
+        "facing": "south",
+        "mapId": "r01_world"
+      },
+      "gold": 60,
+      "ammo": 12,
+      "armor": 20
+    },
+    {
+      "name": "hunter-cannon",
+      "scene": "World_R01",
+      "map": "r01_world",
+      "position": {
+        "x": 57,
+        "y": 41,
+        "facing": "east",
+        "mapId": "r01_world"
+      },
+      "gold": 80,
+      "ammo": 11,
+      "armor": 20
+    }
+  ],
+  "captures": [
+    {
+      "file": "title.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-home.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-commands.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-status.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-briefing.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-journal.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-recycler.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-registration.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-boarded.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-party.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "hunter-battle.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "遭遇 锅壳蜗牛"
+    },
+    {
+      "file": "hunter-target.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "遭遇 锅壳蜗牛"
+    },
+    {
+      "file": "hunter-cannon.png",
+      "width": 1280,
+      "height": 720,
+      "caption": "归途与阿岚攻击锅壳蜗牛，造成 54 伤害。"
+    }
+  ],
+  "runtimeExceptions": [],
+  "generatedInputs": [
+    {
+      "file": "main.js",
+      "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365"
+    },
+    {
+      "file": "jsb-adapter/web-adapter.js",
+      "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1"
+    },
+    {
+      "file": "assets/main/index.js",
+      "sha256": "aadb0167b49ab74bd5152fd1b04136dc493bc01319e2321f4b091b51e59e0ab8"
+    }
+  ],
+  "loadedInputsMatchExport": true,
+  "generatedInputsUnchanged": true,
+  "isolatedSave": true,
+  "cleanup": {
+    "testProcessStopped": true,
+    "executableAliasRemoved": true,
+    "saveJunctionRemoved": true
+  }
+}

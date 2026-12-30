@@ -1,0 +1,135 @@
+{
+  "source": "art/fc_combat/source/metal-max-with-sfx.nsf",
+  "sourceSha256": "67a5f87f20cb8362d8c8ecd966bd7da7fbb9e8b6285b38ac870855d5687f11fb",
+  "decoder": "JSNES 2.1.0, 22,050 Hz mono; FFmpeg Vorbis compression",
+  "files": [
+    {
+      "resource": "music-fc-title.ogg",
+      "nsfTrackIndex": 0,
+      "driverSoundId": 3,
+      "sourceStartSeconds": 14.966068,
+      "sourceEndSeconds": 50.147994,
+      "sha256": "151ba345661e16d76e5c9a07a8e5d260a6b955f972dadd46da821ad0acd3e62a"
+    },
+    {
+      "resource": "music-fc-field.ogg",
+      "nsfTrackIndex": 2,
+      "driverSoundId": 5,
+      "sourceStartSeconds": 0.199992,
+      "sourceEndSeconds": 40.348386,
+      "sha256": "09d44b9d78cdbe24499c2134627e25a9d771104019a553602c70bdb93b079458"
+    },
+    {
+      "resource": "music-fc-drive.ogg",
+      "nsfTrackIndex": 21,
+      "driverSoundId": 24,
+      "sourceStartSeconds": 0.199992,
+      "sourceEndSeconds": 24.299028,
+      "sha256": "cf3e9e8daf926ce8ffa6d9bae0e7cbf64c3ada1286a588b53e6f94950cd184d0"
+    },
+    {
+      "resource": "music-fc-town.ogg",
+      "nsfTrackIndex": 9,
+      "driverSoundId": 12,
+      "sourceStartSeconds": 1.299948,
+      "sourceEndSeconds": 29.265496,
+      "sha256": "b8d27084fed7cd9619e3cc0056af3a5e27e81d798571c0f3e500b0adfe181014"
+    },
+    {
+      "resource": "music-fc-home.ogg",
+      "nsfTrackIndex": 15,
+      "driverSoundId": 18,
+      "sourceStartSeconds": 0.116662,
+      "sourceEndSeconds": 48.114742,
+      "sha256": "b10e8e57d69af41265233abe8acfe89b4a591719eec884c89d173744a42dd483"
+    },
+    {
+      "resource": "music-fc-battle.ogg",
+      "nsfTrackIndex": 4,
+      "driverSoundId": 7,
+      "sourceStartSeconds": 9.9996,
+      "sourceEndSeconds": 38.965108,
+      "sha256": "789fbebf8c7db81e1d1b3b67d36fea0e538df9a026e68d38a700b0dcdad24211"
+    },
+    {
+      "resource": "music-fc-encounter.ogg",
+      "nsfTrackIndex": 23,
+      "driverSoundId": 26,
+      "sourceStartSeconds": 0.5,
+      "sourceEndSeconds": 2.13,
+      "sha256": "e0a7efecbdb011b9829ea662254373cbbb2e57fec28797a5e2f0b889cb3a2769"
+    },
+    {
+      "resource": "sound-fc-cursor.ogg",
+      "nsfTrackIndex": 77,
+      "driverSoundId": 103,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.12,
+      "sha256": "00efb9f1c27c4a2ecea727592518546e99e07430d44930d96b9903f6a5250c5b"
+    },
+    {
+      "resource": "sound-fc-confirm.ogg",
+      "nsfTrackIndex": 63,
+      "driverSoundId": 79,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.3,
+      "sha256": "22ca6935fee1ce65f02b1e8d99f2979f7bd54614e857309680acceb3f05fb05a"
+    },
+    {
+      "resource": "sound-fc-text.ogg",
+      "nsfTrackIndex": 70,
+      "driverSoundId": 89,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.12,
+      "sha256": "0c89c880508698980b7b5524169be50c074e004f1f5a66ea8696fac8da542707"
+    },
+    {
+      "resource": "sound-fc-door.ogg",
+      "nsfTrackIndex": 59,
+      "driverSoundId": 71,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.72,
+      "sha256": "b77c51f348d8910677d39796c8324c72d0a63bf8b76a22dc3ae16a5d5ebe1c74"
+    },
+    {
+      "resource": "sound-fc-item.ogg",
+      "nsfTrackIndex": 72,
+      "driverSoundId": 91,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.31,
+      "sha256": "c75f3168343a86b143551d08209e4dccf57c0626840144fc878bbed3ec604a06"
+    },
+    {
+      "resource": "sound-fc-shot.ogg",
+      "nsfTrackIndex": 36,
+      "driverSoundId": 39,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.61,
+      "sha256": "e6f2f8335d573d3ff68098164e071f9509f3e751f43cd52573d9aea10d390041"
+    },
+    {
+      "resource": "sound-fc-impact.ogg",
+      "nsfTrackIndex": 27,
+      "driverSoundId": 30,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.64,
+      "sha256": "854290c6e78d2fbc015f2a0f996b1b82bf6d0d24fcd6d591d45985ad7cecc909"
+    },
+    {
+      "resource": "sound-fc-enemy.ogg",
+      "nsfTrackIndex": 38,
+      "driverSoundId": 41,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 0.33,
+      "sha256": "aa67fd39d3374db7b1afc4ec324923eabb47a88635023eeaf21c9d1c89f74eff"
+    },
+    {
+      "resource": "sound-fc-victory.ogg",
+      "nsfTrackIndex": 85,
+      "driverSoundId": 113,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 2.45,
+      "sha256": "abf96d328c678ab817647ee8f035f5d060cb9d66ce70227c97c73db70352c876"
+    }
+  ]
+}

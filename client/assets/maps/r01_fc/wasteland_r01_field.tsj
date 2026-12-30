@@ -8,7 +8,7 @@
   "spacing": 2,
   "margin": 1,
   "columns": 16,
-  "tilecount": 873,
+  "tilecount": 874,
   "image": "wasteland_r01_field.png",
   "imagewidth": 544,
   "imageheight": 1870,
@@ -21213,6 +21213,32 @@
           "name": "secondaryProfileLTRB",
           "type": "string",
           "value": "8,0,9,8"
+        }
+      ]
+    },
+    {
+      "id": 873,
+      "type": "open_crate",
+      "properties": [
+        {
+          "name": "walk",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "drive",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "originalTileId",
+          "type": "int",
+          "value": 551
         }
       ]
     }

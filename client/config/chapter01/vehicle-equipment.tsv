@@ -1,15 +1,88 @@
-id	name	slot	kg	attack	defense	capacity	ammo	ammoCapacity	spWeightKg	upgradeWeightKg	upgradeDefense	sell	shellCapacity	openableMounts
+id	name	slot	kg	attack	defense	capacity	ammo	ammoCapacity	spWeightKg	upgradeWeightKg	upgradeDefense	sell	shellCapacity	openableMounts	sourceId	target
 part.first_chassis	轻型底盘	chassis	1850		14				10	50	2		4	mainGun|secondaryGun|special
-part.first_engine	旧式发动机	engine	200			3650						50
-part.r01.cargo_engine	增载发动机	engine	260			4200						90
-part.first_control	基础C装置	control	50		0							30
-part.r02.aux_control	巡航C装置Ⅰ	control	65		3							700
-item.first_main_gun	45炮	mainGun	350	60			main	32				50
-item.r01.long_cannon	长管主炮	mainGun	520	74			main	12				110
-item.r01.20mm	20mm机关炮	secondaryGun	100	34			none
-item.machine_gun	副炮	secondaryGun	0	16			none
-item.missile	S-E	special	0	40			special
-item.r01.impulse_bay	冲击投射舱	special	190	80			special	5				125
+part.first_engine	MOT1	engine	100		24	8000						50			79
+part.r01.cargo_engine	MOT2	engine	200		24	9000						90			7A
+part.first_control	HAL900	control	800		30							30			75
+part.r02.aux_control	尼克	control	200		40							700			76
+item.first_main_gun	45炮	mainGun	1200	80	48		main	32				50			41	single
+item.r01.long_cannon	55炮	mainGun	1600	120	48		main	32				110			42	single
+item.r01.20mm	07机关炮	secondaryGun	800	40	28		none								65	single
+item.machine_gun	09机关炮	secondaryGun	900	60	28		none								66	single
+item.missile	ATM导弹	special	2000	320	25		special	8				525			55	single
+item.r01.impulse_bay	喷火	special	2400	250	20		special	8				125			56	group
 part.r01.reed_chassis	窄履底盘	chassis	1450		11				10	35	2		3	mainGun|secondaryGun
+part.r01.sandlark_chassis	越野底盘	chassis	1450		11				10	35	2		3	mainGun|secondaryGun|special
 part.r01.works_chassis	堤务底盘	chassis	2200		17				10	55	3		5	mainGun|secondaryGun|special
 part.r01.freight_chassis	铁路工程底盘	chassis	2500		21				10	70	3		6	mainGun|secondaryGun|special
+item.pine.field_cannon	75炮	mainGun	1800	160	48		main	32				890			43	single
+part.pine.diesel	SOLO	engine	200		30	12000						625			7C
+item.pine.chain_gun	11机关炮	secondaryGun	1000	100	28		none					470			68	single
+part.pine.tracker	艾米	control	3000		100							425			77
+item.dune.heavy_cannon	80炮	mainGun	4000	200	60		main	62				7300			44	single
+part.dune.turbo	SOL1	engine	300		30	15000						5500			7D
+item.dune.twin_gun	11火炮	secondaryGun	1800	130	32		none					4100			6A	group
+part.dune.rangefinder	SOLOMON2	control	2000		190							2600			78
+item.dune.rail_cannon	105加农炮	mainGun	2500	300	50		main	32				48000			46	single
+part.dune.twin_turbo	SOL2	engine	400		30	18000						34000			7E
+item.bridge.riveter	轻型铆钉炮	secondaryGun	900	112	39		none					3800				group
+item.gravel.fold	折管炮	mainGun	2100	610	56		main	24				31000				single
+item.fc.45	95炮	mainGun	2200	230	48		main	32				16000			45	single
+item.fc.47	115T型炮	mainGun	2800	350	58		main	48				26000			47	single
+item.fc.48	125加农炮	mainGun	2600	400	50		main	32				31500			48	single
+item.fc.49	125T型炮	mainGun	3200	420	58		main	48				35000			49	single
+item.fc.4a	135加农炮	mainGun	2700	470	58		main	32				41000			4A	single
+item.fc.4b	140高炮	mainGun	4800	520	60		main	62				47000			4B	single
+item.fc.4c	155加农炮	mainGun	2800	540	50		main	32				48000			4C	single
+item.fc.4d	160滑膛炮	mainGun	5600	570	65		main	62				51000			4D	single
+item.fc.4e	165T型炮	mainGun	3600	620	58		main	48				61000			4E	single
+item.fc.51	165钢炮	mainGun	1000	670	50		main	16				79000			51	single
+item.fc.4f	175加农炮	mainGun	2900	700	50		main	32				67500			4F	single
+item.fc.52	180高炮	mainGun	10000	710	60		main	62				72000			52	single
+item.fc.50	195加农炮	mainGun	3000	720	50		main	32				76500			50	single
+item.fc.53	205加农炮	mainGun	3100	780	50		main	32				83000			53	single
+item.fc.54	220加农炮	mainGun	10000	800	86		main	62				92500			54	single
+item.fc.67	格林炮	secondaryGun	1200	75	30		none					1600			67	group
+item.fc.69	09火炮	secondaryGun	1400	80	32		none					600			69	group
+item.fc.6b	15机关炮	secondaryGun	1100	160	28		none					4050			6B	single
+item.fc.6c	激光	secondaryGun	2000	200	40		none					7400			6C	single
+item.fc.6d	雷神	secondaryGun	2000	210	45		none					8750			6D	group
+item.fc.6e	18机关炮	secondaryGun	1200	240	28		none					11400			6E	single
+item.fc.6f	闪电	secondaryGun	2500	245	40		none					12750			6F	single
+item.fc.70	20火炮	secondaryGun	2200	280	32		none					19500			70	group
+item.fc.74	波坦	secondaryGun	100	340	95		none					47500			74	group
+item.fc.71	25机关炮	secondaryGun	1300	350	28		none					26500			71	single
+item.fc.72	火龙	secondaryGun	3500	355	45		none					34000			72	group
+item.fc.73	风暴	secondaryGun	3000	400	45		none					41250			73	group
+item.fc.5a	汽弹	special	5200	340	200		special	16				3950			5A	group
+item.fc.58	LI旋炮	special	4000	380	100		special	2				10500			58	all
+item.fc.59	电光	special	3600	410	100		special	4				7550			59	group
+item.fc.5d	火狼	special	7000	420	280		special	16				9550			5D	group
+item.fc.5e	台风	special	11000	420	400		special	4				14100			5E	all
+item.fc.57	弹炮	special	1800	440	28		special	4				6600			57	single
+item.fc.5b	拉卡	special	4400	540	180		special	8				15500			5B	single
+item.fc.61	火神	special	9000	540	420		special	8				27500			61	all
+item.fc.5c	福特	special	6000	620	350		special	16				18500			5C	single
+item.fc.5f	雷电	special	5600	650	410		special	16				22250			5F	single
+item.fc.62	气旋	special	12000	680	480		special	4				37100			62	all
+item.fc.60	巨炮	special	2400	710	360		special	4				39000			60	single
+item.fc.63	截击	special	8400	720	500		special	8				44250			63	group
+item.fc.64	托卢	special	11000	760	600		special	16				50000			64	group
+item.fc.7b	MOT3	engine	300		24	10000						300			7B
+item.fc.7f	BUL	engine	300		40	20000						14250			7F
+item.fc.80	BUL1	engine	400		40	23000						18000			80
+item.fc.81	BUL11	engine	500		40	26000						22000			81
+item.fc.82	HUNO	engine	400		58	27000						22750			82
+item.fc.83	HUN1	engine	500		58	29000						24500			83
+item.fc.84	HUN2	engine	600		58	31000						26250			84
+item.fc.85	V24	engine	500		83	32000						29500			85
+item.fc.86	V32	engine	600		83	35000						34000			86
+item.fc.87	V48	engine	700		83	38000						38000			87
+item.fc.88	SIL0	engine	600		90	40000						45500			88
+item.fc.89	SIL1	engine	700		90	42000						51500			89
+item.fc.8a	SIL2	engine	800		90	44000						57500			8A
+item.fc.8b	OHC	engine	700		100	45000						52000			8B
+item.fc.8c	涡轮	engine	800		100	48000						56000			8C
+item.fc.8d	喷气	engine	700		100	51000						64500			8D
+item.fc.8e	V48（KONG）	engine	800		115	52000						68000			8E
+item.fc.8f	V66	engine	900		115	55000						71000			8F
+item.fc.90	V100	engine	1000		115	58000						79000			90

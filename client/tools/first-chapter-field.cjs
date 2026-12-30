@@ -62,12 +62,12 @@ const pineTown = {
         // Stock shelves enclose the offset aisles inside the continuous outside wall.
         [11,4,'tools','松原工具店',3,[
             'A--------C',
-            '[hah.cahh]',
+            '[hhh.cahh]',
             '[a.....th]',
             '[.ddd..th]',
             '[..,,.t..]',
             '[hPPPkPPa]',
-            '[hq....at]',
+            '[hq....ah]',
             '###.######',
         ]],
         // Lodge with a sitting room, reception, and a rear pair of sleeping bays.
@@ -133,7 +133,7 @@ const duneTown = {
         // Pantry and connected stock aisle behind the supply counters.
         [2,4,'tools','鸣沙工具商铺',3,[
             'M~~~~~~~N',
-            '(aa.hth.)',
+            '(hh.hth.)',
             '(w..h.a.)',
             '(h......)',
             '(drr...r)',
@@ -144,7 +144,7 @@ const duneTown = {
         // Sand-cleaning garage. Equipment stays in the wings beside the long paved bay.
         [17,1,'vehicle','鸣沙战车车库',4,[
             'A-------C',
-            '[ax.++qw]',
+            '[hx.++qw]',
             '[w..**.h]',
             '[..r++a.]',
             '[.t.**..]',
@@ -345,6 +345,15 @@ function addFieldSites(world, manifest, town) {
         const obj = objects.get(source.id) || { id: source.id, kind: source.kind === 'npc' ? 'facility' : 'landmark',
             label: source.label, x: source.x, y: source.y, width: source.width, height: source.height };
         if (!objects.has(obj.id)) world.objects.push(obj);
+        if (source.id === 'story.r01.townsperson') {
+            // Keep the original story trigger. The mechanic stands on the west shoulder,
+            // one step from the handover tile, leaving the factory lane clear for vehicles.
+            const gate = world.spawns.from_factory;
+            const post = { x:gate.x-1, y:gate.y+1 };
+            if (!driveAt(world,post.x,post.y) || !driveAt(world,gate.x,post.y))
+                throw Error('Missing road at the first vehicle handover');
+            obj.resident = post;
+        }
         if (source.kind === 'town') {
             const north = source.label === '松原镇';
             const id = north ? 'r01_pine' : 'r01_dune';
@@ -352,7 +361,7 @@ function addFieldSites(world, manifest, town) {
             const approach = { x:source.x+1, y:source.y+source.height, facing:'south' };
             if (!driveAt(world,x,y) || !driveAt(world,approach.x,approach.y)) throw Error('World town entrance is not drivable: ' + id);
             world.spawns[id] = approach;
-            world.portals.push({ id: 'portal.to.' + id, x, y, targetMapId: id, targetSpawnId: 'south_gate', returnSpawnId: id,
+            world.portals.push({ id: 'portal.to.' + id, x:source.x, y:source.y+source.height-1, targetMapId: id, targetSpawnId: 'south_gate', returnSpawnId: id,
                 trigger: {x:source.x, y:source.y+source.height-1, width:source.width, height:1} });
             obj.x = x; obj.y = y; obj.width = obj.height = 1;
             obj.text = source.label + '城门。沿城门地标入镇，南门返回荒野。';

@@ -1,12 +1,13 @@
 import type { GameApplication } from '../../application/GameApplication';
 import { findRoute } from '../../application/Navigation';
 import { portalAt } from '../../content/definitions/MapDefinition';
-import type { MapRegistry, Point } from '../../content/definitions/MapDefinition';
+import type { Facing, MapRegistry, Point } from '../../content/definitions/MapDefinition';
+import { HUNTER_RECYCLER } from '../../simulation/HunterStart';
 import { HERO } from '../../simulation/contracts/Contracts';
 import type { PlayerCommand } from '../../simulation/contracts/Contracts';
-import { MAP_MOVE_REPEAT_SECONDS } from '../shared/MapScale';
+import { gridStepSeconds, MAP_MOVE_REPEAT_SECONDS } from '../shared/MapScale';
 
-export type FieldRouteKind = 'home' | 'encounter';
+export type FieldRouteKind = 'home' | 'encounter' | 'recycler';
 
 const samePoint = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
@@ -28,7 +29,7 @@ export class FieldRoute {
 
     async run(kind: FieldRouteKind, app: GameApplication, maps: MapRegistry, paused: () => boolean): Promise<void> {
         const token = ++this.generation;
-        this.status = kind === 'home' ? '正在沿路回家补给…' : '正在出镇搜索敌人…';
+        this.status = kind === 'home' ? '正在沿路回家补给…' : kind === 'recycler' ? '正在沿旧路前往北岸…' : '正在出镇搜索敌人…';
         this.refresh();
         const active = () => token === this.generation && !app.snapshot.battle;
         const location = () => maps[app.snapshot.map.mapId];
@@ -43,6 +44,8 @@ export class FieldRoute {
                 throw new Error(app.currentUpdate.scene.lastError || '未能进入下一张地图。');
             return active();
         };
+        const travelDelay = () => app.snapshot.flags.R01_HUNTER_START
+            ? gridStepSeconds(hero().driver!.mode === 'drive') : MAP_MOVE_REPEAT_SECONDS;
         const travel = async (goal: (point: Point) => boolean): Promise<boolean> => {
             if (!active()) return false;
             const map = location(), actor = hero();
@@ -50,11 +53,21 @@ export class FieldRoute {
             for (const direction of path) {
                 if (!await send({type:'Move',direction})) return false;
                 if (location() !== map) return true;
-                await wait(MAP_MOVE_REPEAT_SECONDS * 1000);
+                await wait(travelDelay() * 1000);
             }
             return active();
         };
         const exitRoom = () => travel(point => !!portalAt(location(),point));
+        // A doorway or a counter's service area can be several steps from the person.
+        const approach = async (person: Point, stop?: Point): Promise<boolean> => {
+            const map = location();
+            const arrived = await travel(p => stop ? samePoint(p,stop) : Math.abs(p.x-person.x)+Math.abs(p.y-person.y) === 1);
+            if (!arrived || location() !== map) return false;
+            const here = hero().position!;
+            const direction: Facing = here.x < person.x ? 'east' : here.x > person.x ? 'west'
+                : here.y < person.y ? 'south' : 'north';
+            return here.facing === direction || send({type:'Face',direction});
+        };
         const enterMap = (destination: string): Promise<boolean> => {
             const map = location();
             const doorway = map.portals.find(portal => portal.targetMapId === destination);
@@ -84,15 +97,22 @@ export class FieldRoute {
                 const father = home.objects.find(object => object.id === 'facility.r01.father');
                 if (!father) throw new Error('父亲暂时不在修理铺。');
                 if (hero().driver!.mode === 'drive' && !await send({type:'ChangeTravelMode',mode:'walk'})) return;
-                if (await travel(p => Math.abs(p.x-father.x)+Math.abs(p.y-father.y)<=1)) await send({type:'Interact',objectId:father.id});
+                if (await approach(father.resident ?? father)) await send({type:'Interact',objectId:father.id});
             } else {
                 if (!app.snapshot.flags.R01_HOME) throw new Error('请先回家，在父亲修理铺报平安。');
                 if (location().parentTownId === 'r01_town' && !await exitRoom()) return;
                 if (location().id === 'r01_town' && !await enterMap('r01_world')) return;
+                if (kind === 'recycler') {
+                    if (location().id !== 'r01_world') return;
+                    const post = location().objects.find(o=>o.id===HUNTER_RECYCLER)?.resident;
+                    if (!post) throw new Error('找不到回收工的站位。');
+                    await approach(post,{x:post.x+1,y:post.y});
+                    return;
+                }
                 if (location().id !== 'r01_world' || !await travel(p => samePoint(p,{x:70,y:42}))) return;
                 for (let i = 0; i < 160 && active(); i++) {
                     if (!await send({type:'Move',direction:i%2 ? 'west' : 'east'})) return;
-                    await wait(MAP_MOVE_REPEAT_SECONDS * 1000);
+                    await wait(travelDelay() * 1000);
                 }
                 if (active()) throw new Error('这一带暂时没有发现敌人。');
             }

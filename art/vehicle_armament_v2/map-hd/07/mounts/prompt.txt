@@ -1,0 +1,1 @@
+Edit the exact wine-red tracked tank to remove only its roof machine gun while retaining its main cannon and vehicle features. Provide down, left, right and up views with matching elevated RPG camera, clean turret roof, 16-bit pixel art and transparent background.

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { GameWorld } = require('../.logic-build/simulation/GameWorld');
 const { GameApplication } = require('../.logic-build/application/GameApplication');
 const { findRoute } = require('../.logic-build/application/Navigation');
-const { passable, contains, portalAt } = require('../.logic-build/content/definitions/MapDefinition');
+const { passable, contains, portalAt, encounterRulesAt } = require('../.logic-build/content/definitions/MapDefinition');
 const { loadPresentation } = require('./helpers/presentation-loader.cjs');
 const { encounterStatus } = loadPresentation('presentation/shared/EncounterStatus.ts');
 const { build } = require('../tools/export-v1-content.cjs');
@@ -88,7 +88,7 @@ test('the former protected main road encounters before home, for walkers and tan
     const road=content.views.r01_world.layers.find(l=>l.name==='Roads');
     for(const mode of ['walk','drive']) {
         const w=legacySurfaceStart(content.maps,0x524f31,mode);
-        for(let i=0;i<24&&!w.snapshot().battle;i++) {
+        for(let i=0;i<map.encounterRoads.main.maxSteps&&!w.snapshot().battle;i++) {
             const result=send(w,{type:'Move',direction:i%2?'west':'east'});
             assert.ok(result.events.some(e=>e.type==='Moved'));
             const p=component(w,'position');
@@ -96,12 +96,30 @@ test('the former protected main road encounters before home, for walkers and tan
         }
         assert.equal(w.snapshot().flags.R01_HOME,undefined);
         assert.equal(w.snapshot().battle?.source,'random',mode+' must encounter on the road');
+        assert.ok(w.snapshot().map.movedDistance >= map.encounterRoads.branch.minSteps);
     }
     // Every passable overworld cell has an active encounter table, including expansion roads.
     for(let i=0;i<map.walk.length;i++)if(map.walk[i]||map.drive[i]) {
         const p={x:map.originX+i%map.width,y:map.originY+Math.floor(i/map.width)};
         assert.ok(map.encounterZones.some(z=>z.enabled&&!z.unlockFlag&&contains(z,p)));
     }
+});
+
+test('roads lower encounter frequency only outside authored hunting grounds',()=>{
+    const map=build().maps.r01_world;
+    const fallback=map.encounterZones.find(zone=>zone.id==='zone.r01.outer');
+    for(const [kind,expected] of [['0',map.encounterRoads.open],['1',map.encounterRoads.branch],['2',map.encounterRoads.main]]) {
+        const index=map.encounterRoads.cells.indexOf(kind);
+        assert.ok(index>=0);
+        const point={x:map.originX+index%map.width,y:map.originY+Math.floor(index/map.width)};
+        assert.equal(encounterRulesAt(map,point,fallback),expected);
+        assert.equal(encounterRulesAt(map,point,map.encounterZones[0]),map.encounterRules);
+    }
+    assert.ok(map.encounterRoads.open.minSteps > map.encounterRules.minSteps);
+    assert.ok(map.encounterRoads.branch.minSteps > map.encounterRoads.open.minSteps);
+    assert.ok(map.encounterRoads.main.minSteps > map.encounterRoads.branch.minSteps);
+    assert.equal(fallback.regions.find(region=>contains(region,{x:116,y:-51})).tableId,'encounter.r01.pine');
+    assert.equal(fallback.regions.find(region=>contains(region,{x:170,y:112})).tableId,'encounter.r01.dune');
 });
 
 test('current content encounters in wilderness before reporting home, on foot and in the tank',()=>{
@@ -178,15 +196,16 @@ test('SP absorbs hits, personal items work while boarded, and personal weapons r
 });
 
 test('vehicle weapons require their own installed slot; secondary fire preserves ammo and S-E consumes its own stock',()=>{
-    const empty=fixture().world;enter(empty);const targetOf=w=>w.snapshot().ecs.entities.find(e=>e.components.battleUnit?.side==='enemy').components.battleUnit.unitId;
+    const empty=fixture().world;enter(empty);const targetOf=w=>w.snapshot().ecs.entities.find(e=>
+        e.components.battleUnit?.side==='enemy' && e.components.battleUnit.hp>0).components.battleUnit.unitId;
     const before=empty.snapshot();
     for(const weapon of ['secondary','special']){assert.equal(act(empty,{type:'Attack',weapon,targetId:targetOf(empty)}).ok,false);assert.deepEqual(empty.snapshot(),before);}
-    const {world:w}=fixture({table:'encounter.r01.bounty',ammo:0,secondaryGun:'item.machine_gun',special:'item.missile',specialAmmo:1,battleSeed:2000});enter(w);
+    const {world:w}=fixture({table:'encounter.bounty.dry_pump',ammo:0,secondaryGun:'item.machine_gun',special:'item.missile',specialAmmo:1,battleSeed:2000});enter(w);
     let result=act(w,{type:'Attack',weapon:'secondary',targetId:targetOf(w)});assert.equal(result.ok,true);
     assert.ok(result.events.some(e=>e.data.weapon==='secondary'));assert.equal(component(w,'vehicle','vehicle.first').ammo,0);assert.equal(component(w,'vehicle','vehicle.first').specialAmmo,1);
     result=act(w,{type:'Attack',weapon:'special',targetId:targetOf(w)});assert.equal(result.ok,true);
     assert.ok(result.events.some(e=>e.data.weapon==='special'));assert.equal(component(w,'vehicle','vehicle.first').specialAmmo,0);
-    const spent=w.snapshot();assert.equal(act(w,{type:'Attack',weapon:'special',targetId:targetOf(w)}).ok,false);assert.deepEqual(w.snapshot(),spent);
+    const spent=w.snapshot();assert.match(act(w,{type:'Attack',weapon:'special',targetId:targetOf(w)}).error,/弹药已用完/);assert.deepEqual(w.snapshot(),spent);
     assert.equal(act(w,{type:'ChangeTravelMode',mode:'walk'}).ok,true);
     const foot=w.snapshot();for(const weapon of ['main','secondary','special']){assert.equal(act(w,{type:'Attack',weapon,targetId:targetOf(w)}).ok,false);assert.deepEqual(w.snapshot(),foot);}
     for(const specialAmmo of [-1,1.5,'1',null])assert.throws(()=>fixture({specialAmmo}),/S-E ammunition/);
@@ -201,7 +220,7 @@ test('battle boarding takes a turn, switches armor and weapons, and preserves th
     assert.equal(w.snapshot().battle.round,1);assert.equal(component(w,'driver').mode,'walk');
     assert.deepEqual(component(w,'position','vehicle.first'),position);
     assert.equal(component(w,'vehicle','vehicle.first').sp,sp);assert.ok(component(w,'actor').hp<80);
-    assert.equal(component(w,'battleUnit').defense,4);assert.equal(component(w,'battleUnit').speed,12);
+    assert.equal(component(w,'battleUnit').defense,6);assert.equal(component(w,'battleUnit').speed,12);
     assert.equal(component(w,'battleUnit').maxHp,80);assert.equal(component(w,'battleUnit').name,'主角');
     assert.equal(down.events.filter(e=>e.type==='BattleActionResolved'&&e.data.kind==='disembark').length,1);
     const onFoot=w.snapshot();
@@ -215,7 +234,7 @@ test('battle boarding takes a turn, switches armor and weapons, and preserves th
     assert.equal(act(w,{type:'ChangeTravelMode',mode:'drive'}).ok,true);
     assert.equal(component(w,'driver').mode,'drive');assert.equal(component(w,'actor').hp,hp);
     assert.equal(component(w,'battleUnit').maxHp,80+component(w,'vehicle','vehicle.first').maxSp);assert.equal(component(w,'battleUnit').speed,10);
-    assert.ok(component(w,'battleUnit').defense>4);assert.equal(component(w,'battleUnit').name,'归途与主角');
+    assert.equal(component(w,'battleUnit').defense,14);assert.equal(component(w,'battleUnit').name,'归途与主角');
     assert.equal(component(w,'battleUnit').hp,hp+sp);
     const before=w.snapshot();assert.equal(act(w,{type:'ChangeTravelMode',mode:'drive'}).ok,false);assert.deepEqual(w.snapshot(),before);
     assert.equal(act(w,{type:'Attack',weapon:'main',targetId:target}).ok,true);
@@ -299,7 +318,7 @@ test('latest 90-chunk content supports 2x2 home route, town rest, return and rea
         if(w.snapshot().battle){roadBattles++;win(w);send(w,{type:'FinishBattle',battleId:w.snapshot().battle.id});}
         assert.equal(send(w,{type:'Move',direction}).ok,true);
     }};
-    travel(p=>p.x===65&&p.y===51);assert.equal(w.snapshot().battle,null);assert.ok(w.snapshot().pending);
+    travel(p=>portalAt(map,p)?.targetMapId==='r01_town');assert.equal(w.snapshot().battle,null);assert.ok(w.snapshot().pending);
     assert.ok(roadBattles>0,'returning home must include road encounters');
     send(w,{type:'CommitTransition',transitionId:w.snapshot().pending.id});
     const home = content.maps.r01_town_room_father;

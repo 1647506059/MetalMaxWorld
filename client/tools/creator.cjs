@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const crypto = require('node:crypto');
+const { configureWindowsDebug, requireLocalDebugBuild } = require('./windows-local-debug.cjs');
 const root = process.env.MMW_CREATOR_PROJECT ? path.resolve(process.env.MMW_CREATOR_PROJECT) : path.resolve(__dirname, '..');
 const executable = process.env.MMW_CREATOR_EXE || 'D:\\Softwares\\CocosDashboard\\resources\\editors\\Creator\\3.8.8\\CocosCreator.exe';
 const engine = path.join(path.dirname(executable), 'resources/resources/3d/engine/package.json');
@@ -63,6 +64,7 @@ function verifyNativeResources() {
 }
 
 async function build(stage) {
+    if (stage === 'make') configureWindowsDebug(root);
     const log = path.join(output, `windows-${stage}.log`);
     const config = path.join(__dirname, 'creator/windows.json');
     fs.writeFileSync(log, '');
@@ -74,7 +76,11 @@ async function build(stage) {
     if (result.passed) {
         try {
             result.scenes = verifySceneBindings(path.join(root, 'build/windows/data'));
-            if (stage === 'make') result.resourcesMatchExport = verifyNativeResources();
+            if (stage === 'build') configureWindowsDebug(root);
+            if (stage === 'make') {
+                requireLocalDebugBuild(path.join(root,'build/windows/proj/Debug/MetalMaxWorld.exe'));
+                result.resourcesMatchExport = verifyNativeResources();
+            }
         } catch (error) { result.passed = false; result.validationError = error.message; }
     }
     fs.writeFileSync(path.join(output, `windows-${stage}.json`), JSON.stringify(result, null, 2) + '\n');

@@ -408,7 +408,7 @@
             {
               "name": "tableId",
               "type": "string",
-              "value": "encounter.r01.scrap"
+              "value": "encounter.r02.pump_guard"
             },
             {
               "name": "backgroundKey",
@@ -467,7 +467,7 @@
             {
               "name": "tableId",
               "type": "string",
-              "value": "encounter.r01.scrap"
+              "value": "encounter.r02.east"
             },
             {
               "name": "backgroundKey",
@@ -490,7 +490,7 @@
             {
               "name": "tableId",
               "type": "string",
-              "value": "encounter.r01.forest"
+              "value": "encounter.r02.reeds"
             },
             {
               "name": "backgroundKey",

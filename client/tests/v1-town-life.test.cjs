@@ -75,6 +75,10 @@ test('a tavern drink, a workshop lamp and a relief pledge have persistent outcom
     assert.equal(inventory(receipt.snapshot).money, 200 - townLifePrices.drink);
     assert.equal(receipt.snapshot.townLife.drinks, 1);
     assert.equal(receipt.events[0].data.townLifeAction, 'drink');
+    const change=room('r01_town_room_home-2','facility.r01.bar',{money:townLifePrices.drink+0.1});
+    const paid=send(GameWorld.restore(maps,change.save),change.command('drink'));
+    assert.ok(paid.ok,paid.error);
+    assert.equal(inventory(GameWorld.restore(maps,paid.snapshot).snapshot()).money,0.1);
 
     const father = room('r01_town_room_father', 'facility.r01.father');
     const home = GameWorld.restore(maps, father.save);

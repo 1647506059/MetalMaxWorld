@@ -15,7 +15,7 @@ const legacyActions = new Map([
     ['landmark.r01.foot_cache', 'foot-cache'],
     [scrapyardId, undefined],
     ['landmark.r01.abandoned_hamlet', 'salvage'],
-    ['landmark.r01.south_village', 'rest'],
+    ['landmark.r01.south_village', 'camp-entry'],
 ]);
 const fieldKinds = ['waystation', 'lumberyard', 'merchantCamp'];
 const targets = manifest.objectIndex.filter(site => fieldKinds.includes(site.kind) || legacyActions.has(site.id)
@@ -29,7 +29,8 @@ const cellIndex = (view, x, y) => (y - view.originY) * view.width + x - view.ori
 function originalAction(site) {
     if (legacyActions.has(site.id)) return legacyActions.get(site.id);
     if (site.kind === 'merchantCamp') return 'sign';
-    if (site.kind === 'waystation' || /村|绿洲|渡口/.test(site.label)) return 'rest';
+    if (site.kind === 'waystation') return 'rest';
+    if (/村|绿洲|渡口/.test(site.label)) return 'camp-entry';
     return 'salvage';
 }
 
@@ -89,6 +90,21 @@ test('the outpost art covers the authored field targets and confines added tiles
     const pad = maps.r01_town.spawns.transfer;
     exported.find(layer=>layer.name==='Decor').data[cellIndex(views.r01_town,pad.x,pad.y)] = 0;
     assert.deepEqual(exported, rustRiver.layers);
+
+    const sign = maps.r01_world.objects.find(o=>o.id==='landmark.r07.port');
+    assert.deepEqual([sign.x, sign.y, sign.fieldAction], [65, 101, 'sign']);
+    const index = cellIndex(world, sign.x, sign.y);
+    assert.ok(!patches.has(index));
+    assert.equal(layers.Decor[index], 2108);
+    patches.set(index,{gid:2108,clear:false});
+
+    const arches = [cellIndex(world,43,39),cellIndex(world,44,39)];
+    assert.deepEqual(world.decorUnlockFlags,Object.fromEntries(arches.map(i=>[i,'HUB_CLOSED'])));
+    for (const i of arches) {
+        assert.ok(!patches.has(i));
+        assert.equal(layers.Decor[i],2112);
+        patches.set(i,{gid:2112,clear:false});
+    }
 
     for (const entry of manifest.chunks) {
         const bytes = readFileSync(path.join(sourceDir, entry.file));
@@ -188,7 +204,7 @@ test('field sites retain the verified collision grid, existing interactions and 
 
     for (const site of targets) {
         const object = objects.get(site.id);
-        const anchor = Number.isInteger(site.entryX) ? [site.entryX, site.entryY, 1, 1] : bounds(site);
+        const anchor = originalAction(site)==='camp-entry' ? [site.x,site.y,3,1] : Number.isInteger(site.entryX) ? [site.entryX, site.entryY, 1, 1] : bounds(site);
         assert.ok(object, site.id);
         assert.deepEqual(bounds(object), anchor, site.label);
         assert.equal(object.fieldAction, originalAction(site), site.label);

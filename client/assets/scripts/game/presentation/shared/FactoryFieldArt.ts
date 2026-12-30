@@ -8,7 +8,7 @@ export const factoryLandingRise = 11 * MAP_PIXEL_SCALE;
 
 export function factoryFieldTheme(mapId: string): FieldTheme | undefined {
     if (mapId === 'r01_lab') return laboratory;
-    if (mapId === 'r01_factory') return assemblyFloor;
+    if (mapId === 'r01_factory' || mapId === 'r01_hidden_garage') return assemblyFloor;
     return undefined;
 }
 

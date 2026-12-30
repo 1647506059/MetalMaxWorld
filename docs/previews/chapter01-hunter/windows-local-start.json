@@ -1,0 +1,108 @@
+{
+  "engine": "3.8.8",
+  "target": "Windows x64",
+  "archive": "MetalMaxWorld-Hunter-Windows-x64.zip",
+  "sha256": "e637d268202cb0e4801c9b745d1a3ab69d8eb42231f4c8ecded4a42924856b98",
+  "bytes": 52139300,
+  "filesVerified": 1738,
+  "normalStartup": {
+    "executableSha256": "de73aecc0d8c521542be93b9832ab5107f2bc7b16cc1abcd985f8fd9e7bd79a1",
+    "inspectorOptIn": false,
+    "initializedDatabase": true,
+    "samples": [
+      {
+        "tcpSockets": 0
+      },
+      {
+        "tcpSockets": 0
+      },
+      {
+        "tcpSockets": 0
+      }
+    ]
+  },
+  "scriptChecksOnPriorExecutable": [
+    {
+      "nativeExecutableSha256": "e3434c813fb56bfc3e53818fab59447ebac8e5c158360184d9aacf671f4e74f0",
+      "startedAt": "2026-12-25T08:31:51.421Z",
+      "finishedAt": "2026-12-25T08:32:36.716Z",
+      "checks": [
+        "context-cursor",
+        "field-held-cursor",
+        "compact-status",
+        "guided-walk",
+        "command-target-back",
+        "main-gun",
+        "hunter-start",
+        "nine-sounds",
+        "father-dialogue",
+        "turn-in-place",
+        "grid-step",
+        "first-vehicle",
+        "save-reload",
+        "party-window",
+        "touch-shortcuts"
+      ],
+      "gameInputsVerifiedAgainstCurrentPackage": [
+        {
+          "file": "main.js",
+          "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365"
+        },
+        {
+          "file": "jsb-adapter/web-adapter.js",
+          "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1"
+        },
+        {
+          "file": "assets/main/index.js",
+          "sha256": "bd375ad72810a1fad4e23c5ae37de1dd30611cf5a7038d96bd1ad3996acbd542"
+        }
+      ],
+      "checkpoints": [
+        "hunter-home",
+        "hunter-town",
+        "hunter-boarded",
+        "hunter-restored",
+        "hunter-cannon"
+      ],
+      "runtimeExceptions": []
+    },
+    {
+      "nativeExecutableSha256": "e3434c813fb56bfc3e53818fab59447ebac8e5c158360184d9aacf671f4e74f0",
+      "startedAt": "2026-12-25T08:31:22.893Z",
+      "finishedAt": "2026-12-25T08:31:46.405Z",
+      "checks": [
+        "party-field",
+        "battle-held-cursor",
+        "queued-orders",
+        "nested-back",
+        "keyboard-undo",
+        "touch-undo",
+        "resource-invariance",
+        "stop-auto",
+        "single-round"
+      ],
+      "gameInputsVerifiedAgainstCurrentPackage": [
+        {
+          "file": "main.js",
+          "sha256": "fa2a018e9ec744c3ad3c322024d36510537247a11ab91c3271cb3ee38a537365"
+        },
+        {
+          "file": "jsb-adapter/web-adapter.js",
+          "sha256": "295c2d3196950496447ad51294bf669a5f1995ba1dfb34d0de66899d9c24aca1"
+        },
+        {
+          "file": "assets/main/index.js",
+          "sha256": "bd375ad72810a1fad4e23c5ae37de1dd30611cf5a7038d96bd1ad3996acbd542"
+        }
+      ],
+      "checkpoints": [
+        "crew-field",
+        "crew-queued",
+        "crew-revised",
+        "crew-volley"
+      ],
+      "runtimeExceptions": []
+    }
+  ],
+  "fullNativeWalkthroughOnCurrentExecutable": false
+}

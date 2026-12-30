@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归途 · 主炮命中对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1014;color:#eeeae1;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(100% - 32px,950px);margin:4vh auto}h1{font-size:clamp(24px,4vw,36px);letter-spacing:.09em;margin:4px 0 10px}
+header,.bar,.side,.choose{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #455360}
+small,output{font:14px/1.7 ui-monospace,monospace;color:#b1bfcd}strong{color:#ffc977;letter-spacing:.08em}
+.bar{margin:18px 0}button,select{font:inherit;padding:7px 11px;color:inherit;background:#1b2129;border:1px solid #515e6b;border-radius:3px}
+button{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{border-color:#ffc977;color:#ffc977}
+button.primary{background:#ffd68a;color:#211c14;border-color:#ffd68a;font-weight:700}
+label{display:inline-flex;gap:6px;align-items:center}input{accent-color:#ffc977}input[type=checkbox]{width:17px;height:17px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}article{border:1px solid #414c55;background:#131920;padding:14px}
+.side,.choose{justify-content:space-between}.choose{margin-bottom:12px}.choose select{flex:1;min-width:0;font-weight:700}
+canvas{display:block;width:100%;height:auto;background:#070910;image-rendering:pixelated}
+.grass canvas{background:#546538}.sand canvas{background:#bc8952}
+.check canvas{background:repeating-conic-gradient(#18212b 0 25%,#222c36 0 50%) 0 / 28px 28px}
+.side{margin-top:12px}.side button{color:#ffdb90}#line{display:flex;align-items:center;gap:18px}
+#scrub{flex:1;min-width:75px}#alert{color:#ffa390}p{color:#a4b1bb;font-size:14px}
+@media(max-width:590px){#cards{gap:6px}main{width:calc(100% - 16px)}article{padding:6px}.side,.choose{gap:5px}button,select{font-size:14px;padding:6px}strong{font-size:13px}.choose select{flex-basis:100%}#line{gap:6px}output{font-size:12px}}
+</style>
+<main>
+<header><h1>主炮命中对照</h1><strong>归途　/　火炮试射</strong></header>
+<div class="bar"><span>快速对照</span><button data-pair="53 54">205 与 220</button><button data-pair="50 53">195 与 205</button><button data-pair="41 54">45 与 220</button><button data-pair="41 42">45 与 55</button><button data-pair="48 49">125 加农与 T 型</button><button data-pair="4E 51">165 T 型与钢炮</button></div>
+<section id="cards" class="check">
+<article><div class="choose"><strong>甲</strong><select aria-label="甲炮"></select></div><canvas width="320" height="200"></canvas><div class="side"><output></output><button>试听甲炮</button></div></article>
+<article><div class="choose"><strong>乙</strong><select aria-label="乙炮"></select></div><canvas width="320" height="200"></canvas><div class="side"><output></output><button>试听乙炮</button></div></article>
+</section>
+<div class="bar"><button class="primary" id="play">暂停</button><button id="step">单步</button><button id="restart">从头播放</button>
+<label>动作<select id="kind"><option>命中</option><option>落空</option></select></label>
+<label>速度<select id="speed"><option value=".25">25%</option><option value=".5">50%</option><option value="1" selected>100%</option><option value="2">200%</option></select></label>
+<label>背景<select id="bg"><option value="check">棋盘</option><option value="night">深色</option><option value="grass">草地</option><option value="sand">沙地</option></select></label>
+<label><input type="checkbox" id="loop" checked>循环预览</label></div>
+<div id="line"><input id="scrub" aria-label="帧位置" type="range" min="0" max="32" value="0"><output id="counter"></output></div>
+<p>195、205、220 使用地爆 05 和命中声 2D。这里统一按三倍显示命中图集，<a style="color:#ffc977" href="../../vehicle_armament_v2/range/preview.html">去试射场看完整动作</a>。</p>
+<p>从炮弹接触目标开始播放。拖动进度条停在任意一帧。试听只响一次，始终使用原速。游戏内的每次命中只播放一轮。</p>
+<p id="alert" role="status">正在读取本地资源…</p>
+</main>
+<script src="runtime.generated.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const root='../../../client/assets/resources/gameplay/v1/';
+const atlas=new Image(), audio=new Audio();
+const warn=text=>$('alert').textContent=text;
+if(typeof book==='undefined'){warn('缺少同目录的 runtime.generated.js。');throw Error('Missing impact renderer')}
+const sides=Array.from(document.querySelectorAll('article'),node=>{
+  const select=node.querySelector('select'),ctx=node.querySelector('canvas').getContext('2d');
+  for(const gun of book.guns)select.add(new Option(gun.name,gun.id));
+  ctx.imageSmoothingEnabled=false;
+  select.onchange=restart;
+  node.querySelector('button').onclick=()=>{
+    restart();
+    if($('kind').value==='落空')return;
+    audio.src=root+book.guns[select.selectedIndex].audio;
+    audio.play().catch(error=>{if(error.name!=='AbortError')warn('音效无法播放，请检查本地音频文件或浏览器音频设置。')});
+  };
+  return {ctx,select,info:node.querySelector('output')};
+});
+let playing=true,time=0,previous=0,ready=false;
+let count=book.frameCount,duration=count*book.ms;
+function draw() {
+  if(!ready)return;
+  const index=Math.min(count-1,Math.floor(time/book.ms)), kind=$('kind').value;
+  for (const {ctx,select,info} of sides){
+    const gun=book.guns[select.selectedIndex],frame={sprites:[],over:[]};
+    const clip=gun.clip,miss=kind==='落空';
+    if(!miss)book.drawAtlasCannonImpact(frame,book.effects,{x:160,y:clip==='cannon-hit-ground'?133:100},(index+.01)*book.ms,clip,false,3);
+    ctx.clearRect(0,0,320,200);
+    for(const s of frame.sprites){const r=s.frame;ctx.globalAlpha=s.alpha;ctx.drawImage(atlas,r.x,r.y,r.w,r.h,s.x,s.y,s.w,s.h)}
+    ctx.globalAlpha=1;
+    info.textContent=miss?'无命中帧 · 静音':(clip==='cannon-hit-ground'?'地爆 05':clip.slice(-2))+' · '+gun.ticks+' 帧 · 音效 '+gun.soundId;
+  }
+  $('scrub').value=index;
+  $('counter').textContent=kind+'　'+(index+1)+' / '+count+' 帧　'+book.ms.toFixed(2)+' ms/帧';
+}
+function toggle(value){playing=value;previous=performance.now();$('play').textContent=value?'暂停':'播放'}
+function restart(){
+  audio.pause();time=0;
+  count=Math.max(...sides.map(s=>book.guns[s.select.selectedIndex].ticks));
+  duration=count*book.ms;$('scrub').max=count-1;toggle(true);draw();
+}
+function seek(index){toggle(false);time=(index+.01)*book.ms;draw()}
+function tick(now){
+  if(playing){
+    time+=Math.max(0,now-previous)*Number($('speed').value);
+    if(time>=duration){
+      if($('loop').checked)time%=duration;
+      else {time=duration;toggle(false)}
+    }
+    draw();
+  }
+  previous=now;requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{if(time>=duration)restart();else toggle(!playing)};
+$('step').onclick=()=>seek((Number($('scrub').value)+1)%count);
+$('scrub').oninput=()=>seek(Number($('scrub').value));
+$('bg').onchange=()=>$('cards').className=$('bg').value;
+$('restart').onclick=$('kind').onchange=restart;
+const pairs=document.querySelectorAll('[data-pair]');
+for(const button of pairs)button.onclick=()=>{
+  button.dataset.pair.split(' ').forEach((id,i)=>sides[i].select.value=book.guns.find(g=>g.id===({'41':'item.first_main_gun','42':'item.r01.long_cannon'}[id]||'item.fc.'+id.toLowerCase())).id);
+  restart();
+};
+pairs[0].click();
+atlas.onerror=()=>warn('找不到游戏图集，请保留项目中的 client/assets/resources/gameplay/v1 目录。');
+atlas.onload=()=>{warn('');ready=true;restart();requestAnimationFrame(tick)};
+atlas.src=root+'battle-effects.png';
+</script></html>

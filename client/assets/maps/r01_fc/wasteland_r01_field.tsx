@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<tileset version="1.4" tiledversion="1.4.3" name="wasteland_r01_field" tilewidth="32" tileheight="32" spacing="2" margin="1" columns="16" tilecount="873">
+<tileset version="1.4" tiledversion="1.4.3" name="wasteland_r01_field" tilewidth="32" tileheight="32" spacing="2" margin="1" columns="16" tilecount="874">
   <image source="wasteland_r01_field.png" width="544" height="1870" />
   <tile id="0" type="sand_0">
     <properties>
@@ -6684,6 +6684,14 @@
       <property name="originalProfileLTRB" type="string" value="1,8,2,16" />
       <property name="secondaryOriginalTileId" type="int" value="8" />
       <property name="secondaryProfileLTRB" type="string" value="8,0,9,8" />
+    </properties>
+  </tile>
+  <tile id="873" type="open_crate">
+    <properties>
+      <property name="walk" type="bool" value="false" />
+      <property name="drive" type="bool" value="false" />
+      <property name="collision" type="bool" value="true" />
+      <property name="originalTileId" type="int" value="551" />
     </properties>
   </tile>
 </tileset>

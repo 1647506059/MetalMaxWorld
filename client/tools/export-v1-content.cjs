@@ -10,6 +10,7 @@ const { addTownRooms } = require('./town-rooms.cjs');
 const { addRecruitmentMaps, recruitmentSources } = require('./recruitment-maps.cjs');
 const { chapterTableReader } = require('./read-chapter-table.cjs');
 const systemSites = 'config/chapter01/system-sites.tsv';
+const roomChests = 'config/chapter01/room-chests.tsv';
 const { publishChapterTables } = require('./export-chapter-tables.cjs');
 const previousTowns = [require('./pre-rebuild-town-layouts.json'), require('./pre-house-rebuild-town-layouts.json')];
 const outpostAtlas = 'art/world_r01_streamed/World_R01.chapter-outposts-atlas.png';
@@ -94,6 +95,18 @@ function build() {
         unlockFlag: o.showAfterFlag,
         encounterTableId: o.kind === 'visible-enemy' ? 'encounter.r01.bounty' : undefined,
     }));
+    const roads = layers.find(layer => layer.name === 'Roads').data;
+    // Wide, connected roads or bridges get longer encounter intervals and side lanes a smaller bonus.
+    const roadClasses = roads.map((gid, i) => {
+        if (!gid) return '0';
+        const x = i % bounds.width, y = Math.floor(i / bounds.width);
+        let laneTiles = 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            if (x + dx >= 0 && x + dx < bounds.width && y + dy >= 0 && y + dy < bounds.height &&
+                roads[(y + dy) * bounds.width + x + dx]) laneTiles++;
+        }
+        return laneTiles >= 6 ? '2' : '1';
+    }).join('');
     const world = { id: 'r01_world', sceneKey: 'World_R01', title: '锈河地区', width: bounds.width,
         height: bounds.height, tileSize: manifest.tileSize, chunkSize: manifest.chunkSize, originX: bounds.x, originY: bounds.y,
         vehicleFootprint: 1, contentVersion: manifest.version + '.playable.3',
@@ -102,11 +115,25 @@ function build() {
         // Retire the first-home road exemption. Future special areas must opt in explicitly.
         safeZones: (manifest.safeZones || []).filter(z => z.excludeRandomEncounters === true && z.reason !== 'first-home-route'),
         encounterRules: { minSteps: 8, maxSteps: 24, chance: 0.22, graceSteps: 6 },
+        encounterRoads: { cells: roadClasses,
+            open: { minSteps: 12, maxSteps: 32, chance: 0.15, graceSteps: 6 },
+            branch: { minSteps: 16, maxSteps: 38, chance: 0.12, graceSteps: 6 },
+            main: { minSteps: 26, maxSteps: 55, chance: 0.08, graceSteps: 6 },
+        },
         // Roads and wilderness share a world-wide fallback; specialized tables take priority.
         encounterZones: [...manifest.encounterZones.map(z => ({ ...z, enabled: true,
             unlockFlag: z.unlockFlag === 'R01_HOME' ? undefined : z.unlockFlag })),
             { id: 'zone.r01.outer', ...bounds, tableId: 'encounter.r01.wilderness',
-                backgroundKey: 'battle.bg.r01.wilderness', enabled: true }],
+                backgroundKey: 'battle.bg.r01.wilderness', enabled: true, regions: [
+                    // Keep the town, factory road and named hunting grounds at their original difficulty.
+                    { x: 45, y: 54, width: 31, height: 20, tableId: 'encounter.r01.scrub', backgroundKey: 'battle.bg.r01.forest' },
+                    { x: 38, y: 74, width: 42, height: 46, tableId: 'encounter.r01.bank', backgroundKey: 'battle.bg.r01.forest' },
+                    { x: 76, y: 24, width: 50, height: 41, tableId: 'encounter.r01.east', backgroundKey: 'battle.bg.r01.scrapyard' },
+                    { x: 80, y: bounds.y, width: bounds.x + bounds.width - 80, height: 24 - bounds.y,
+                        tableId: 'encounter.r01.pine', backgroundKey: 'battle.bg.r01.forest' },
+                    { x: 70, y: 65, width: bounds.x + bounds.width - 70, height: bounds.y + bounds.height - 65,
+                        tableId: 'encounter.r01.dune', backgroundKey: 'battle.bg.r01.wilderness' },
+                ] }],
     };
     const townDir = path.join(root, 'assets/maps/r01_fc');
     const town = read(path.join(townDir, 'r01_town.logic.json'));
@@ -115,8 +142,12 @@ function build() {
     const townView = read(path.join(townDir, 'r01_town.view.json'));
     const tileset = read(path.join(worldDir, 'overworld_fc.tsj'));
     const interiors = interiorFiles.map(file => readInterior(file, world.contentVersion));
+    interiors.push(require('./factory-garage.cjs').addFactoryGarage(interiors.find(({map})=>map.id==='r01_factory')));
     const rustRiverGate = world.portals.find(p => p.targetMapId === 'r01_town');
     rustRiverGate.trigger = { x:66, y:50, width:4, height:1 };
+    // A legacy sign position on the approach road is not an extra entrance.
+    rustRiverGate.x = rustRiverGate.trigger.x;
+    rustRiverGate.y = rustRiverGate.trigger.y;
     world.spawns.from_town = { x:68, y:51, facing:'south' };
     world.spawns.from_factory = { x:31, y:33, facing:'south' };
     town.spawns.south_gate = town.spawns.gate_safe = { x:20, y:26, facing:'north' };
@@ -131,28 +162,64 @@ function build() {
     const maps = { r01_world: world, r01_town: town, ...field.maps,...townRooms.maps, ...recruitment.maps,
         ...Object.fromEntries(interiors.map(({ map }) => [map.id, map])) };
     const readSiteTable = chapterTableReader(path.join(root, path.dirname(systemSites)));
-    for (const site of readSiteTable(path.basename(systemSites), ['mapId','id','kind','x','y','label','text','unlockFlag','decorGid'])) {
+    const worldView = { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers };
+    const southernViews = require('./southern-route.cjs').addSouthernRoute({world,maps,worldView,townAtlas,root});
+    const campViews = require('./camp-maps.cjs').addCamps({world,maps,townAtlas,layers,
+        rows:readSiteTable('camps.tsv',['code','landmarkId','x','y','label','floorGid','wallGid']),
+        layout:read(path.join(townDir,'Camp.tmj'))});
+    const items = new Set(readSiteTable('personal-items.tsv').filter(row=>row.category!=='quest').map(row=>row.id));
+    const chestItems = new Set([...items,...readSiteTable('vehicle-supplies.tsv').map(row=>row.id)]);
+    const chestViews = {r01_town:townView,...field.views,...townRooms.views,...southernViews,...campViews};
+    const chestGids = new Set(townAtlas.tiles.filter(t=>['crate','room_tools_bin','room_storage_crate'].includes(t.type)).map(t=>t.id+1));
+    const chestIds = new Set();
+    for (const row of readSiteTable(path.basename(roomChests), ['mapId','id','x','y','gid','label','itemId','text','note'])) {
+        const {mapId,id,label,itemId,text} = row;
+        const map = maps[mapId], x = Number(row.x), y = Number(row.y), gid = Number(row.gid);
+        const layers = chestViews[mapId]?.layers;
+        const index = y*(map?.width ?? 0)+x;
+        if (!map || !layers || !id.startsWith('chest.') || chestIds.has(id) || !label || !text || !chestItems.has(itemId)
+            || !row.x || !row.y || !Number.isInteger(x) || !Number.isInteger(y) || x<0 || x>=map.width || y<0 || y>=map.height
+            || !chestGids.has(gid) || !layers.some(l=>(l.name==='Structures'||l.name==='Decor') && l.data[index]===gid)
+            || map.walk[index] || map.objects.some(o=>o.id===id || o.x===x && o.y===y))
+            throw Error('Invalid field chest '+mapId+'/'+id);
+        chestIds.add(id);
+        map.objects.push({id,kind:'landmark',x,y,width:1,height:1,label,text,...(row.note ? {repeatText:row.note} : {}),flag:id,fieldAction:'chest',grantItems:[itemId],requiresMode:'walk'});
+    }
+    for (const site of readSiteTable(path.basename(systemSites), ['mapId','id','kind','x','y','label','text','unlockFlag','decorGid','itemId','lockItemId'])) {
         const {mapId,id,kind,label,text,unlockFlag} = site;
         const map = maps[mapId], x = Number(site.x), y = Number(site.y);
+        const col = x - (map?.originX ?? 0), row = y - (map?.originY ?? 0);
+        const index = row * (map?.width ?? 0) + col;
         if (!map || !id || !label || !text || !site.x || !site.y || !Number.isInteger(x) || !Number.isInteger(y)
-            || x < 0 || y < 0 || x >= map.width || y >= map.height || !map.walk[y*map.width+x]
+            || col < 0 || row < 0 || col >= map.width || row >= map.height || !map.walk[index]
             || map.objects.some(object => object.id === id || object.x === x && object.y === y))
             throw Error(`Invalid system site ${mapId}/${id}`);
         const properties = {
             transfer: { transferPad:true, requiresMode:'walk' }, memory: { memoryCenter:true, requiresMode:'walk' },
             buried: { buried:true, fieldAction:'salvage', requiresMode:'walk' }, discovery: { requiresMode:'walk' },
+            'buried-car': { buried:true, requiresMode:'walk', flag:id },
+            inspect: { requiresMode:'walk' }, cache: { requiresMode:'walk', fieldAction:'foot-cache' },
         }[kind];
-        if (!properties || kind === 'discovery' && !map.drive[y*map.width+x]) throw Error(`Invalid system site kind ${mapId}/${kind}`);
+        if (!properties || (kind === 'discovery' || kind === 'buried-car') && !map.drive[index]) throw Error(`Invalid system site kind ${mapId}/${kind}`);
+        if (site.itemId) {
+            if (kind !== 'buried' || !items.has(site.itemId)) throw Error('Invalid buried item '+mapId+'/'+id);
+            properties.grantItems = [site.itemId];
+        }
+        if (site.lockItemId) {
+            if (!site.itemId || !['item.fc.b6','item.fc.b7'].includes(site.lockItemId) || site.itemId===site.lockItemId)
+                throw Error('Invalid lock tool '+mapId+'/'+id);
+            properties.lockItemId = site.lockItemId;
+        }
         if (kind === 'transfer') {
             const view = mapId === 'r01_town' ? townView : field.views[mapId];
             const decor = view?.layers.find(layer => layer.name === 'Decor');
-            const gid = Number(site.decorGid), index = y * map.width + x;
+            const gid = Number(site.decorGid);
             if (!decor || decor.data[index] || map.spawns.transfer || !townAtlas.tiles.some(tile=>tile.id+1 === gid && tile.type === 'parking_bay'))
                 throw Error(`Invalid transfer platform ${mapId}/${id}`);
             decor.data[index] = gid;
             map.spawns.transfer = {x,y,facing:'south'};
         }
-        map.objects.push({id,kind:kind === 'discovery' || kind === 'buried' ? 'landmark' : 'facility',
+        map.objects.push({id,kind:kind === 'transfer' || kind === 'memory' ? 'facility' : 'landmark',
             x,y,width:1,height:1,label,text,unlockFlag,...properties});
     }
     for (const map of Object.values(maps)) {
@@ -181,8 +248,8 @@ function build() {
         }
     }
     return { version: 'r01.chapter.3', maps,
-        views: { ...field.views, ...townRooms.views, ...recruitment.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
-            r01_world: { ...bounds, originX: bounds.x, originY: bounds.y, atlas: 'world', firstGid: 2049, layers },
+        views: { ...southernViews, ...campViews, ...field.views, ...townRooms.views, ...recruitment.views, ...Object.fromEntries(interiors.map(({ map, view }) => [map.id, view])),
+            r01_world: worldView,
             r01_town: { width: town.width, height: town.height, originX: 0, originY: 0,
                 atlas: 'town', firstGid: 1, layers: townView.layers } },
         waterAnimations: tileset.tiles.filter(t => t.animation).map(t => ({ localId: t.id,
@@ -345,11 +412,11 @@ function publish() {
         'tank-map-atlas.png': 'art/region01_design/animations/tank_guitu_hd_v03/runtime-map-atlas.png',
         'tank-battle-atlas.png': 'art/region01_design/animations/tank_guitu_hd_v03/runtime-battle-atlas.png',
         'tank-animations.json': 'art/region01_design/animations/tank_guitu_hd_v03/runtime-tank-animations.json',
-        'monsters-atlas.png': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-atlas.png',
-        'monsters-animations.json': 'art/region01_design/animations/monsters_r01_v02/monsters-r01-v02-metadata.json',
+        'monsters-atlas.png': 'art/region01_design/animations/field_monsters_v03/monsters-atlas.png',
+        'monsters-animations.json': 'art/region01_design/animations/field_monsters_v03/monsters-animations.json',
         'battle-backgrounds.png': 'art/battle_r01_v01/battle-backgrounds.png',
         'battle-data.json': 'art/battle_r01_v01/battle-data.json',
-        'battle-effects.png': 'art/fc_combat/effects/fc-effects-atlas.png',
+        'battle-effects.png': 'art/battle_r01_v01/battle-effects.png',
         'battle-encounter.mp3': 'art/fc_combat/audio/encounter.mp3',
         'battle-cannon-original.wav': 'art/fc_combat/audio/cannon-fire-original.wav',
         'battle-cannon-impact-original.wav': 'art/fc_combat/audio/cannon-impact-original.wav',
@@ -358,7 +425,7 @@ function publish() {
         files[`battle-${name}.wav`] = `art/battle_r01_v01/battle-${name}.wav`;
     for (const [dest, src] of Object.entries(files)) {
         const file = path.join(output, dest), bytes = fs.readFileSync(path.join(project, src));
-        if (['world-atlas.png', 'town-atlas.png', 'interior-atlas.png', 'tank-map-atlas.png', 'tank-battle-atlas.png'].includes(dest))
+        if (['world-atlas.png', 'town-atlas.png', 'interior-atlas.png', 'tank-map-atlas.png', 'tank-battle-atlas.png', 'monsters-atlas.png', 'battle-effects.png'].includes(dest))
             resizeAtlasMeta(file, bytes);
         publishFile(file, bytes);
     }
@@ -372,6 +439,7 @@ function publish() {
         }),
         recruitment: recruitmentSources.map(file => ({ source: `client/${file}`,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex') })),
+        roomChests: { source: `client/${roomChests}`, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root,roomChests))).digest('hex') },
         systemSites: { source: `client/${systemSites}`, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, systemSites))).digest('hex') },
         assets: Object.entries(files).map(([file, source]) => ({ file, source,
             sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(output, file))).digest('hex') })) }, null, 2));

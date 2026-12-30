@@ -1,9 +1,10 @@
-﻿id	name	role	personalityId	requiresWalk	portraitKey
+id	name	role	personalityId	requiresWalk	portraitKey
 npc.r01.town.father	父亲	维修师、主角的父亲	personality.r01.town.father		speaker-father
 npc.r01.town.guild	公会办事员	猎人公会办事员	personality.r01.town.guild		speaker-guild
 npc.r01.town.equipment	装备店掌柜	人物装备店掌柜	personality.r01.town.equipment		speaker-town-equipment
 npc.r01.town.tools	工具店店员	工具店店员	personality.r01.town.tools		speaker-town-tools
 npc.r01.town.vehicle	战车店整备员	战车店整备员	personality.r01.town.vehicle		speaker-town-vehicle
+npc.r01.town.gunner	炮匠阿桐	锈河战车装备商	personality.r01.town.gunner
 npc.r01.pine.equipment	松原装备店掌柜	人物装备店掌柜	personality.r01.pine.equipment		speaker-pine-equipment
 npc.r01.pine.tools	松原工具店店员	工具店店员	personality.r01.pine.tools		speaker-pine-tools
 npc.r01.pine.vehicle	松原战车店整备员	战车店整备员	personality.r01.pine.vehicle		speaker-pine-vehicle
@@ -29,3 +30,67 @@ npc.r01.world.south_resident	南岸住户	南岸住户	personality.r01.world.sou
 npc.r01.world.ferryman	南河船工	南河船工	personality.r01.world.ferryman		speaker-world-ferryman
 npc.r01.world.oasis_resident	绿洲住户	绿洲住户	personality.r01.world.oasis_resident		speaker-world-oasis-resident
 npc.r01.town.bar	酒吧老板	东岸酒吧老板	personality.r01.town.bar	true
+npc.r02.mechanic.wen_lan	温缆	机械师	personality.r02.mechanic.wen_lan	true	speaker-wen-lan
+npc.r03.fighter.qiao_lin	乔临	格斗家	personality.r03.fighter.qiao_lin	true	speaker-qiao-lin
+npc.r01.camp.south.keeper	南岸掌事	南岸村落掌事	personality.r01.camp.south.keeper	true
+npc.r01.camp.south.inn	南岸旅店老板	南岸村落旅店老板	personality.r01.camp.south.inn	true
+npc.r01.camp.south.trader	南岸商人	南岸村落商人	personality.r01.camp.south.trader	true
+npc.r01.camp.lake.keeper	湖畔掌事	北岸湖畔村掌事	personality.r01.camp.lake.keeper	true
+npc.r01.camp.lake.inn	湖畔旅店老板	北岸湖畔村旅店老板	personality.r01.camp.lake.inn	true
+npc.r01.camp.lake.trader	湖畔商人	北岸湖畔村商人	personality.r01.camp.lake.trader	true
+npc.r01.camp.west.keeper	西河掌事	西河村落掌事	personality.r01.camp.west.keeper	true
+npc.r01.camp.west.inn	西河旅店老板	西河村落旅店老板	personality.r01.camp.west.inn	true
+npc.r01.camp.west.trader	西河商人	西河村落商人	personality.r01.camp.west.trader	true
+npc.r01.camp.ferry.keeper	渡口掌事	南河渡口掌事	personality.r01.camp.ferry.keeper	true
+npc.r01.camp.ferry.inn	渡口旅店老板	南河渡口旅店老板	personality.r01.camp.ferry.inn	true
+npc.r01.camp.ferry.trader	渡口商人	南河渡口商人	personality.r01.camp.ferry.trader	true
+npc.r01.camp.oasis.keeper	绿洲掌事	东南绿洲掌事	personality.r01.camp.oasis.keeper	true
+npc.r01.camp.oasis.inn	绿洲旅店老板	东南绿洲旅店老板	personality.r01.camp.oasis.inn	true
+npc.r01.camp.oasis.trader	绿洲商人	东南绿洲商人	personality.r01.camp.oasis.trader	true
+npc.r07.docker	老梁	锚湾码头搬运工	personality.r07.docker	true
+npc.r07.inspector	阿签	锚湾验货员	personality.r07.inspector	true
+npc.r08.nurse	林护士	白垒病院护士	personality.r08.nurse	true
+npc.r08.patient	老周	等待转运的病人	personality.r08.patient	true
+npc.r07.equipment	裘掌柜	锚湾人物装备商	personality.r07.equipment	true
+npc.r07.vehicle	洛师傅	锚湾战车装备商	personality.r07.vehicle
+npc.r08.equipment	严掌柜	白垒人物装备商	personality.r08.equipment	true
+npc.r08.vehicle	孟师傅	白垒战车装备商	personality.r08.vehicle
+npc.r09.lockman	罗闸工	旧船闸守闸人	personality.r09.lockman	true
+npc.r09.ferryman	桂嫂	盐渡摆渡人	personality.r09.ferryman	true
+npc.r09.master	陶站长	盐渡旧站站长	personality.r09.master	true
+npc.r09.inn	陈婶	候船旅店老板	personality.r09.inn	true
+npc.r09.equipment	小盛	盐渡武器商	personality.r09.equipment	true
+npc.r09.vehicle	管师傅	盐渡战车装备商	personality.r09.vehicle
+npc.r10.keeper	江尺	桥腹镇水尺看守	personality.r10.keeper	true
+npc.r10.bridge.inn	兰姨	桥下客店老板	personality.r10.bridge.inn	true
+npc.r10.bridge.equipment	小岑	桥腹镇装备商	personality.r10.bridge.equipment	true
+npc.r10.bridge.vehicle	丁铆	桥腹镇铆工	personality.r10.bridge.vehicle
+npc.r10.porter	沙禾	风井镇脚夫	personality.r10.porter	true
+npc.r10.wind.inn	常婆	风井旅店老板	personality.r10.wind.inn	true
+npc.r10.wind.equipment	谷青	风井镇配镜商	personality.r10.wind.equipment	true
+npc.r10.wind.vehicle	秦叔	风井镇车商	personality.r10.wind.vehicle
+npc.r11.crane	邹钩	吊车工	personality.r11.crane	true
+npc.r11.driver	闻岬	老驾驶员	personality.r11.driver	true
+npc.r11.falls.inn	石婶	鸣瀑旅店老板	personality.r11.falls.inn	true
+npc.r11.falls.equipment	曲背	鸣瀑兵器商	personality.r11.falls.equipment	true
+npc.r11.falls.vehicle	董绳	鸣瀑车行掌柜	personality.r11.falls.vehicle
+npc.r11.radio	程笛	报务员	personality.r11.radio	true
+npc.r11.wei	闻苇	驾驶员	personality.r11.wei	true
+npc.r11.tower.inn	焦叔	塔集旅店老板	personality.r11.tower.inn	true
+npc.r11.tower.equipment	阿闪	塔集武器商	personality.r11.tower.equipment	true
+npc.r11.tower.vehicle	老陆	塔集车行掌柜	personality.r11.tower.vehicle
+npc.r11.wheel	陆响	获救的司机	personality.r11.wheel	true
+npc.r11.medic	秦芦	押车的司机	personality.r11.medic	true
+npc.r12.fireman	岑灰	消防员	personality.r12.fireman	true
+npc.r12.forester	石杉	林场巡护员	personality.r12.forester	true
+npc.r12.scholar	顾苓	研究员	personality.r12.scholar	true
+npc.r12.coal.inn	姜婆婆	炭林旅店老板	personality.r12.coal.inn	true
+npc.r12.coal.equipment	阿绒	炭林防具商	personality.r12.coal.equipment	true
+npc.r12.coal.vehicle	大焊	炭林车行技师	personality.r12.coal.vehicle
+npc.r13.marshal	梁钳	整备员	personality.r13.marshal	true
+npc.r13.dispatch	许哨	调度员	personality.r13.dispatch	true
+npc.r13.wei	闻苇	药车驾驶员	personality.r13.wei	true
+npc.r13.gravel.inn	沈嫂	砾关旅店老板	personality.r13.gravel.inn	true
+npc.r13.gravel.equipment	瞿镜	磨镜匠	personality.r13.gravel.equipment	true
+npc.r13.gravel.vehicle	杜砧	砾关车行技师	personality.r13.gravel.vehicle
+npc.r13.yard.vehicle	田铆	货场检修工	personality.r13.yard.vehicle

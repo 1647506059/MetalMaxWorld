@@ -14,7 +14,7 @@ export const chapterProgressData: ChapterProgressData = {
     },
     "vehicle": {
       "sp": 20,
-      "maxSp": 120,
+      "maxSp": 405,
       "mainGun": "item.first_main_gun",
       "secondaryGun": null,
       "special": null,
@@ -97,6 +97,11 @@ export const chapterProgressData: ChapterProgressData = {
   "battleLoot": [
     {
       "templateId": "item.heal",
+      "salvage": true,
+      "until": 0.2
+    },
+    {
+      "templateId": "item.heal",
       "until": 0.4
     },
     {
@@ -108,6 +113,16 @@ export const chapterProgressData: ChapterProgressData = {
       "until": 1
     }
   ],
+  "enemySalvage": {
+    "bell_bloom": "item.fc.a6",
+    "auger_grub": "item.fc.a3",
+    "barrel_jay": "item.fc.a2",
+    "valve_turtle": "item.fc.aa",
+    "oil_walker": "item.fc.a5",
+    "reed_frog": "item.fc.a4",
+    "one_mortar": "item.fc.9f",
+    "magnet_crane": "item.r01.repair_kit"
+  },
   "partyMembers": {
     "mechanic": {
       "id": "actor.companion.mechanic",
@@ -153,15 +168,18 @@ export const chapterProgressData: ChapterProgressData = {
   "garageStock": [
     {
       "id": "vehicle.workshop.reed",
-      "name": "苇铃",
-      "unlockFlag": "R01_HOME",
-      "detail": "轻量侦察车 · 松原工坊回收型",
-      "price": 220,
-      "source": "purchase",
+      "name": "岬盾",
+      "unlockFlag": "R02_PUMP_REPAIRED",
+      "detail": "六轮巡逻车　45炮　前装甲低",
+      "price": 0,
+      "source": "discover",
+      "mapId": "r02_tideworks",
+      "objectId": "salvage.r02.capeshell",
+      "clue": "修好回潮堤站的旧泵，到泵房东面调查六轮车。",
       "vehicle": {
-        "name": "苇铃",
+        "name": "岬盾",
         "sp": 38,
-        "maxSp": 160,
+        "maxSp": 445,
         "ammo": 14,
         "chassis": "part.r01.reed_chassis",
         "engine": "part.first_engine",
@@ -177,15 +195,18 @@ export const chapterProgressData: ChapterProgressData = {
     },
     {
       "id": "vehicle.workshop.sluice",
-      "name": "堰巡",
-      "unlockFlag": "TIDEWORKS_PUMP_CLEAR",
-      "detail": "堤防抢险车 · 标配近距离副炮",
-      "price": 360,
-      "source": "purchase",
+      "name": "白栈",
+      "unlockFlag": "WARD_RESCUED",
+      "detail": "野战救护车　45炮与09机关炮",
+      "price": 0,
+      "source": "handover",
+      "mapId": "r08_clinic",
+      "objectId": "npc.r08.nurse",
+      "clue": "从白垒旧病区接出老周，找林护士领救护车。",
       "vehicle": {
-        "name": "堰巡",
+        "name": "白栈",
         "sp": 75,
-        "maxSp": 132,
+        "maxSp": 430,
         "ammo": 14,
         "chassis": "part.r01.works_chassis",
         "engine": "part.r01.cargo_engine",
@@ -202,17 +223,18 @@ export const chapterProgressData: ChapterProgressData = {
     },
     {
       "id": "vehicle.workshop.wayfarer",
-      "name": "过隘",
+      "name": "盐垒",
       "unlockFlag": "PARTY_MECHANIC",
-      "detail": "长途护送车 · 预留较多装甲",
+      "detail": "长途履带车　55炮　宽侧裙",
       "price": 0,
       "source": "handover",
       "mapId": "r01_pine_room_vehicle",
       "objectId": "facility.r01.vehicle",
+      "clue": "温缆入队后，在松原战车工棚的车库工坊交车。",
       "vehicle": {
-        "name": "过隘",
+        "name": "盐垒",
         "sp": 81,
-        "maxSp": 117,
+        "maxSp": 420,
         "ammo": 9,
         "chassis": "part.r01.works_chassis",
         "engine": "part.r01.cargo_engine",
@@ -228,15 +250,18 @@ export const chapterProgressData: ChapterProgressData = {
     },
     {
       "id": "vehicle.workshop.sandfin",
-      "name": "沙鳍",
+      "name": "暮铜",
       "unlockFlag": "PARTY_FIGHTER",
-      "detail": "鸣沙快速护路车 · 轻车重火力",
+      "detail": "高速履带车　55炮与09机关炮",
       "price": 480,
       "source": "purchase",
+      "mapId": "r01_dune_room_vehicle",
+      "objectId": "facility.r01.vehicle",
+      "clue": "乔临入队后，到鸣沙镇车库工坊出资收车。",
       "vehicle": {
-        "name": "沙鳍",
+        "name": "暮铜",
         "sp": 55,
-        "maxSp": 141,
+        "maxSp": 375,
         "ammo": 10,
         "chassis": "part.r01.reed_chassis",
         "engine": "part.first_engine",
@@ -253,17 +278,18 @@ export const chapterProgressData: ChapterProgressData = {
     },
     {
       "id": "vehicle.workshop.railskate",
-      "name": "轨燕",
+      "name": "弧阶",
       "unlockFlag": "WINDLOCK_PATROL_CLEAR",
-      "detail": "线检机车改装 · 预装特殊投射舱",
+      "detail": "中型履带车　45炮与喷火舱",
       "price": 0,
       "source": "discover",
       "mapId": "r03_windlock",
       "objectId": "salvage.r03.railskate",
+      "clue": "打倒风阀试跑道的巡逻机，调查跑道中央的旧车。",
       "vehicle": {
-        "name": "轨燕",
+        "name": "弧阶",
         "sp": 82,
-        "maxSp": 85,
+        "maxSp": 190,
         "ammo": 15,
         "chassis": "part.r01.freight_chassis",
         "engine": "part.r01.cargo_engine",
@@ -280,22 +306,84 @@ export const chapterProgressData: ChapterProgressData = {
     },
     {
       "id": "vehicle.workshop.stonework",
-      "name": "砧原",
-      "unlockFlag": "WINDLOCK_KEEPER_CLEAR",
-      "detail": "重装工程车 · 高防护与双武器座",
-      "price": 700,
-      "source": "purchase",
+      "name": "磐炉",
+      "unlockFlag": "COAL_FURNACE_DEFEATED",
+      "detail": "重型履带车　165T型炮与喷火舱",
+      "price": 0,
+      "source": "discover",
+      "mapId": "r12_town",
+      "objectId": "salvage.r12.stoneforge",
+      "clue": "炭林镇东南击破喷炉车，再调查旁边封存的重战车。",
       "vehicle": {
-        "name": "砧原",
-        "sp": 66,
-        "maxSp": 66,
-        "ammo": 12,
+        "name": "磐炉",
+        "sp": 950,
+        "maxSp": 2190,
+        "ammo": 18,
         "chassis": "part.r01.freight_chassis",
-        "engine": "part.r01.cargo_engine",
+        "engine": "item.fc.85",
         "control": "part.r02.aux_control",
-        "mainGun": "item.r01.long_cannon",
+        "mainGun": "item.fc.4e",
         "secondaryGun": "item.machine_gun",
         "special": "item.r01.impulse_bay",
+        "partDamage": {},
+        "mountSlots": [
+          "mainGun",
+          "secondaryGun",
+          "special"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.sandlark",
+      "name": "沙脊",
+      "unlockFlag": "R01_HOME",
+      "detail": "沙地越野车　45炮 6 发　尾置 ATM 导弹 2 发　装甲 24 SP",
+      "price": 0,
+      "source": "discover",
+      "mapId": "r01_world",
+      "objectId": "salvage.r01.sandlark",
+      "clue": "修理铺的木箱里有手绘图。按图到林边，下车调查脚下。",
+      "vehicle": {
+        "name": "沙脊",
+        "sp": 24,
+        "maxSp": 245,
+        "ammo": 6,
+        "specialAmmo": 2,
+        "chassis": "part.r01.sandlark_chassis",
+        "engine": "part.first_engine",
+        "control": "part.first_control",
+        "mainGun": "item.first_main_gun",
+        "secondaryGun": null,
+        "special": "item.missile",
+        "partDamage": {},
+        "mountSlots": [
+          "mainGun",
+          "secondaryGun",
+          "special"
+        ]
+      }
+    },
+    {
+      "id": "vehicle.workshop.redfang",
+      "name": "赤牙",
+      "unlockFlag": "R01_PLANS",
+      "detail": "赤红重战车　165T型炮、09机关炮与ATM导弹",
+      "price": 0,
+      "source": "discover",
+      "mapId": "r01_hidden_garage",
+      "objectId": "salvage.r01.redfang",
+      "clue": "城北工厂旧办公室的图纸上，藏着通往地下车库的机关。",
+      "vehicle": {
+        "name": "赤牙",
+        "sp": 500,
+        "maxSp": 2230,
+        "ammo": 12,
+        "chassis": "part.r01.freight_chassis",
+        "engine": "item.fc.85",
+        "control": "part.r02.aux_control",
+        "mainGun": "item.fc.4e",
+        "secondaryGun": "item.machine_gun",
+        "special": "item.missile",
         "partDamage": {},
         "mountSlots": [
           "mainGun",
@@ -390,6 +478,66 @@ export const chapterProgressData: ChapterProgressData = {
         "mapId": "r01_dune_room_inn",
         "objectId": "r01_dune.inn",
         "price": 12
+      },
+      {
+        "mapId": "r01_camp_south",
+        "objectId": "camp.south.inn",
+        "price": 4
+      },
+      {
+        "mapId": "r01_camp_lake",
+        "objectId": "camp.lake.inn",
+        "price": 6
+      },
+      {
+        "mapId": "r01_camp_west",
+        "objectId": "camp.west.inn",
+        "price": 6
+      },
+      {
+        "mapId": "r01_camp_ferry",
+        "objectId": "camp.ferry.inn",
+        "price": 8
+      },
+      {
+        "mapId": "r01_camp_oasis",
+        "objectId": "camp.oasis.inn",
+        "price": 10
+      },
+      {
+        "mapId": "r09_salt",
+        "objectId": "facility.r01.inn",
+        "price": 16
+      },
+      {
+        "mapId": "r10_bridge",
+        "objectId": "facility.r01.inn",
+        "price": 20
+      },
+      {
+        "mapId": "r10_wind",
+        "objectId": "facility.r01.inn",
+        "price": 24
+      },
+      {
+        "mapId": "r11_falls",
+        "objectId": "facility.r01.inn",
+        "price": 28
+      },
+      {
+        "mapId": "r11_tower",
+        "objectId": "facility.r01.inn",
+        "price": 32
+      },
+      {
+        "mapId": "r12_town",
+        "objectId": "facility.r01.inn",
+        "price": 36
+      },
+      {
+        "mapId": "r13_pass",
+        "objectId": "facility.r01.inn",
+        "price": 40
       }
     ]
   }

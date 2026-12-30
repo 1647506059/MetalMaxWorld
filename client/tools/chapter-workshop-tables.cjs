@@ -67,8 +67,8 @@ function compileGarageVehicles({ readTable, items, startingLoadout }) {
 
 function compileGarageStock({readTable, items, maps}) {
     const file = 'garage-stock.tsv';
-    const columns = ['id','name','price','unlockFlag','detail','chassis','engine','control','mainGun','secondaryGun','special','sp','ammo',
-        'source','mapId','objectId','mountSlots'];
+    const columns = ['id','name','price','unlockFlag','detail','chassis','engine','control','mainGun','secondaryGun','special','sp','ammo','specialAmmo',
+        'source','mapId','objectId','mountSlots','clue'];
     const parts = new Map(items.vehicleEquipment.map(part=>[part.id,part]));
     const seen = new Set(['vehicle.workshop.ranger','vehicle.workshop.loaner']);
     return readTable(file,columns).map(row=>{
@@ -90,16 +90,22 @@ function compileGarageStock({readTable, items, maps}) {
         const maxSp = Math.floor((engine.capacity-mass)/chassis.spWeightKg);
         const sp=nonnegativeInteger(row.sp,'sp',where), ammo=nonnegativeInteger(row.ammo,'ammo',where);
         if (maxSp<1 || sp>maxSp || ammo>mainGun.ammoCapacity) throw Error(where+': vehicle exceeds armor, ammunition or engine capacity');
+        const specialAmmo = row.specialAmmo ? nonnegativeInteger(row.specialAmmo, 'specialAmmo', where) : undefined;
+        if (specialAmmo !== undefined && (special?.ammo !== 'special' || specialAmmo > special.ammoCapacity))
+            throw Error(where+': initial S-E ammunition requires a compatible weapon and must fit its capacity');
         const price = nonnegativeInteger(row.price,'price',where);
-        if (source === 'purchase' ? mapId || objectId || !price :
-            !['discover','handover'].includes(source) || price || !maps[mapId]?.objects.some(object=>object.id===objectId))
+        const site=maps[mapId]?.objects.find(object=>object.id===objectId);
+        if (!site || !row.clue.trim() || !['purchase','discover','handover'].includes(source)
+            || (source==='purchase') !== (price>0) || (source==='purchase' && objectId!=='facility.r01.vehicle')
+            || (source==='discover' && site.unlockFlag!==unlockFlag))
             throw Error(where+': invalid acquisition source or location');
         const mountSlots = row.mountSlots.split('|');
         if (new Set(mountSlots).size !== mountSlots.length || mountSlots.some(slot=>!['mainGun','secondaryGun','special'].includes(slot)) ||
             !mountSlots.includes('mainGun') || secondaryGun && !mountSlots.includes('secondaryGun') || special && !mountSlots.includes('special'))
             throw Error(where+': invalid initial weapon mounts');
-        return {id,name,unlockFlag,detail,price,source,...(mapId ? {mapId,objectId} : {}),
-            vehicle:{name,sp,maxSp,ammo,chassis:chassis.id,engine:engine.id,control:control.id,mainGun:mainGun.id,
+        return {id,name,unlockFlag,detail,price,source,mapId,objectId,clue:row.clue,
+            vehicle:{name,sp,maxSp,ammo,...(specialAmmo === undefined ? {} : {specialAmmo}),
+                chassis:chassis.id,engine:engine.id,control:control.id,mainGun:mainGun.id,
                 secondaryGun:secondaryGun?.id??null,special:special?.id??null,partDamage:{},mountSlots}};
     });
 }

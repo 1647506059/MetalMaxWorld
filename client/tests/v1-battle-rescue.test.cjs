@@ -78,6 +78,8 @@ test('late total defeat retries both failed scene stages before leaving both veh
     const app = new GameApplication(maps,port,124,recruitedCheckpoint());
     try {
         assert.ok(await app.start());
+        const balance=s=>s.ecs.entities.find(e=>e.components.inventory).components.inventory.money;
+        const startingMoney=balance(app.snapshot);
         const opened=app.send({ type:'Interact',objectId:'enemy.r03.patrol' });
         assert.ok(opened.ok,opened.error);
         for (let i=0;i<18 && app.snapshot.battle.phase==='command';i++) {
@@ -87,6 +89,9 @@ test('late total defeat retries both failed scene stages before leaving both veh
         }
         const loss=app.snapshot;
         assert.equal(loss.battle.outcome,'defeat');
+        const fee=Math.floor(startingMoney*.1);
+        assert.equal(balance(loss),startingMoney-fee);
+        assert.ok(loss.battle.log.at(-1).includes('损失 '+fee+'G'));
         const finish={ type:'FinishBattle',battleId:loss.battle.id };
         for (const error of ['load','activation']) {
             const asked=app.send(finish);
@@ -124,6 +129,7 @@ test('late total defeat retries both failed scene stages before leaving both veh
             assert.equal(ally.driver.vehicleId,'');
         }
         assert.equal(recovered.townLife.battles.defeat,1);
+        assert.equal(balance(recovered),startingMoney-fee,'scene retries cannot apply another fee');
         assert.deepEqual(GameWorld.restore(maps,recovered).snapshot(),recovered);
         assert.equal(app.send(finish).ok,false);
     } finally { app.dispose(); }

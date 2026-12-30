@@ -1,5 +1,23 @@
-id	name	sell	useId	effect	amount	exploration	battle
-item.repair	装甲补充包	20	repair	restoreSp	35	nearVehicle	driving
+id	name	sell	useId	effect	amount	exploration	battle	sourceId	reusable	hint
+item.repair	PAG40	20	repair	restoreSp	40	nearVehicle	driving	CD		恢复单辆战车40点SP
 item.shells	备用炮弹箱	12	shells	restoreMainAmmo	4	nearVehicle
-item.r01.armor_rinse	装甲洗剂	11	cleanse_vehicle	cleanseVehicle	1	nearVehicle	driving
-item.r01.route_beacon	车载领航器
+item.r01.armor_rinse	石蜡	11	cleanse_vehicle	cleanseVehicle	1	nearVehicle	driving	D2		解除战车酸蚀，消耗品
+item.r01.route_beacon	传真							CB	true	传送至到访过的城镇，或脱离迷宫；可重复使用
+item.falls.line	双程救援索								true	野外驾驶时，沿同图车道拉回12格内失去动力的自有车。可重复使用。
+item.tower.tuner	短波校准盒								true	随车参战，识别拖锚锁车和封锁车道。自动作战时被锁的驾驶员会防御。
+item.fc.cc	迷彩条	24						CC		降低遇敌率
+item.fc.ce	PAG80	38	pag_eighty	restoreSp	80	nearVehicle	driving	CE		恢复单辆战车80点SP
+item.fc.cf	PAGL	92	pag_large	restoreSp	200	nearVehicle	driving	CF		恢复单辆战车200点SP
+item.fc.d0	PAGLL	180	pag_max	restoreSp	400	nearVehicle	driving	D0		恢复单辆战车400点SP
+item.fc.d1	药箱	600	medicine_kit	restoreHp	100	nearVehicle	driving	D1	true	恢复队员HP，可重复使用
+item.fc.d3	空调	2400						D3		战斗中提高火、冰、毒气耐性
+item.fc.d4	暖风机	1400						D4		战斗中提高冰耐性
+item.fc.d5	冷风机	1600						D5		战斗中提高火耐性
+item.fc.d6	气扇	900						D6		战斗中提高毒气耐性
+item.fc.d7	雷达	1100						D7		战斗中提高命中率
+item.fc.d8	护屏							D8		战斗中提高电击耐性
+item.fc.d9	灭火栓		vehicle_extinguisher	extinguishVehicle	1		driving	D9		扑灭本车火势。炭林消防队留存的旧型号。
+item.fc.da	卡通兔	20						DA		卡通兔，趣味道具
+item.fc.db	撞击板	280						DB		依守备力造成伤害
+item.fc.dc	鸟粪							DC		战车闲置时可能附着，洗车清除
+item.fc.dd	铅竹							DD		战车闲置时可能附着，洗车清除；重量0.1吨

@@ -1,12 +1,71 @@
-id	name	slot	attack	defense	defaultEquipment	sell	target
-item.r01.default_sidearm	随身短铳	weapon	16		true
-item.r01.default_workwear	工作服	armor		4	true
-item.r01.carbine	旧式卡宾枪	weapon	24			35
-item.r01.cluster_blaster	簇弹喷铳	weapon	22			56	group
-item.r01.vest	防护背心	armor		8		25
-item.r02.short_rifle	短管步枪	weapon	34			450
-item.r02.dust_coat	轻型防沙甲	armor		13		350
-item.r01.work_helmet	检修帽	head		2		18
-item.r01.work_gloves	帆布护手	arms		2		16
-item.r01.rubber_boots	厚底靴	legs		3		20
-item.r01.impact_pad	快拆护具	protector		4		25
+id	name	slot	attack	defense	defaultEquipment	sell	target	sourceId	roles
+item.r01.default_sidearm	弩	weapon	12		true		single	2A	驾驶员、机械师、格斗家
+item.r01.default_workwear	布衣	armor		6	true			09	驾驶员、机械师、格斗家
+item.r01.carbine	短枪	weapon	22			35	single	2B	驾驶员、机械师、格斗家
+item.r01.cluster_blaster	长枪	weapon	48			56	group	30	驾驶员、机械师、格斗家
+item.r01.vest	皮衣	armor		12		25		0A	驾驶员、机械师、格斗家
+item.r02.short_rifle	火枪	weapon	35			450	single	2D	驾驶员、机械师、格斗家
+item.r02.dust_coat	铁衣	armor		40		350		0C	驾驶员、机械师、格斗家
+item.r01.work_helmet	皮帽	head		2		18		01	驾驶员、机械师、格斗家
+item.r01.work_gloves	布手套	arms		2		16		1D	驾驶员、机械师、格斗家
+item.r01.rubber_boots	草鞋	legs		3		20		11	驾驶员、机械师、格斗家
+item.r01.impact_pad	背心	protector		30		25		18	驾驶员、机械师、格斗家
+item.pine.hunter_rifle	弹筒枪	weapon	70			310	single	32	驾驶员、机械师、格斗家
+item.pine.rivet_blaster	排炮	weapon	78			390	group	34	驾驶员、机械师、格斗家
+item.pine.hide_vest	披风	armor		28		210		0B	驾驶员、机械师、格斗家
+item.pine.felling_helm	布帽	head		7		115		02	驾驶员、机械师、格斗家
+item.dune.caravan_rifle	声纳枪	weapon	110			2400	single	36	驾驶员、机械师、格斗家
+item.dune.scattergun	火焰炮	weapon	115			3250	group	37	驾驶员、机械师、格斗家
+item.dune.plate	铜衣	armor		65		1700		0D	驾驶员、机械师、格斗家
+item.dune.goggles	铁盔	head		15		900		03	驾驶员、机械师、格斗家
+item.dune.rail_rifle	中子炮	weapon	135			16000	single	38	驾驶员、格斗家
+item.dune.guard	钢衣	armor		75		13000		0E	驾驶员、机械师、格斗家
+item.port.gloves	防潮手套	arms		9		375			驾驶员、机械师、格斗家
+item.clinic.harness	急救背带	armor		25		800			驾驶员、机械师、格斗家
+item.bridge.boots	绝缘靴	legs		18		1900			驾驶员、机械师、格斗家
+item.wind.goggles	风镜	head		16		1800			驾驶员、机械师、格斗家
+item.tower.flare	标灯枪	weapon	140			9000	single		驾驶员、机械师、格斗家
+item.coal.cloak	耐热斗篷	armor		58		11000			驾驶员、机械师、格斗家
+item.fc.29	弹弓	weapon	5			6	single	29	驾驶员、机械师、格斗家
+item.fc.2c	战斧	weapon	26			50	single	2C	驾驶员、格斗家
+item.fc.2e	回旋镖	weapon	40			160	single	2E	机械师
+item.fc.2f	钢刀	weapon	45			90	single	2F	驾驶员、格斗家
+item.fc.31	机枪	weapon	58			220	single	31	格斗家
+item.fc.33	来福枪	weapon	86			840	single	33	驾驶员、机械师、格斗家
+item.fc.35	军刀	weapon	95			1350	single	35	驾驶员、格斗家
+item.fc.3e	飞龙火	weapon	120			5600	all	3E	格斗家
+item.fc.39	弹筒	weapon	160			8400	single	39	驾驶员、机械师、格斗家
+item.fc.3a	音波枪	weapon	190			14200	group	3A	驾驶员、机械师、格斗家
+item.fc.23	激光炮200	weapon	200				all	23	驾驶员、机械师、格斗家
+item.fc.3b	宝刀	weapon	205			17500	single	3B	驾驶员、机械师、格斗家
+item.fc.3f	迫击炮	weapon	210			25000	all	3F	格斗家
+item.fc.40	首	weapon	210			19000	single	40	驾驶员、格斗家
+item.fc.3c	火箭炮	weapon	220			22000	single	3C	驾驶员、格斗家
+item.fc.3d	穿甲炮	weapon	250			29300	single	3D	驾驶员、格斗家
+item.fc.26	激光炮300	weapon	300				all	26	驾驶员、机械师、格斗家
+item.fc.25	激光炮320	weapon	320				single	25	驾驶员、机械师、格斗家
+item.fc.24	激光炮350	weapon	350				group	24	驾驶员、机械师、格斗家
+item.fc.27	激光炮380	weapon	380				group	27	驾驶员、机械师、格斗家
+item.fc.28	激光炮500	weapon	500				single	28	驾驶员、机械师、格斗家
+item.fc.07	草帽	head		1		4		07	驾驶员、机械师、格斗家
+item.fc.04	钢盔	head		22		1200		04	驾驶员、机械师、格斗家
+item.fc.05	银盔	head		36		4400		05	驾驶员、机械师、格斗家
+item.fc.08	头巾	head		40		9200		08	驾驶员、机械师、格斗家
+item.fc.06	金冠	head		45		13400		06	驾驶员、机械师、格斗家
+item.fc.0f	银衣	armor		99		16150		0F	格斗家
+item.fc.10	金衣	armor		110		22400		10	驾驶员、机械师、格斗家
+item.fc.1e	皮手套	arms		6		140		1E	驾驶员、机械师、格斗家
+item.fc.1f	铁爪	arms		11		420		1F	机械师
+item.fc.20	铜爪	arms		26		2200		20	驾驶员、机械师、格斗家
+item.fc.21	钢爪	arms		28		5100		21	驾驶员、格斗家
+item.fc.22	金爪	arms		35		10600		22	驾驶员、机械师、格斗家
+item.fc.12	布鞋	legs		8		160		12	驾驶员、机械师、格斗家
+item.fc.13	皮鞋	legs		16		600		13	驾驶员、机械师、格斗家
+item.fc.14	皮靴	legs		20		510		14	驾驶员、机械师、格斗家
+item.fc.15	铁靴	legs		32		2700		15	驾驶员、机械师、格斗家
+item.fc.16	钢靴	legs		40		7950		16	驾驶员、机械师、格斗家
+item.fc.17	金靴（护甲残骸）	protector		0		5		17	驾驶员、机械师、格斗家
+item.fc.19	皮甲	protector		60		1300		19	驾驶员、机械师、格斗家
+item.fc.1a	金甲	protector		80		4000		1A	驾驶员、机械师、格斗家
+item.fc.1c	铁甲	protector		100		4300		1C	驾驶员、机械师、格斗家
+item.fc.1b	钢甲	protector		140		8800		1B	驾驶员、机械师、格斗家

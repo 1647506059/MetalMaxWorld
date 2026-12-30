@@ -1,0 +1,19 @@
+{
+  "sprite": "09-v2/chassis.png",
+  "visibleBounds": [95, 105, 190, 62],
+  "anchor": [190, 166],
+  "mounts": {
+    "main": [155, 121],
+    "secondary": [240, 112],
+    "special": [268, 132]
+  },
+  "partSources": {
+    "main": "vehicle.workshop.reed",
+    "secondary": "vehicle.workshop.sandfin",
+    "special": "vehicle.workshop.stonework"
+  },
+  "overrides": {
+    "4E": ["09-v2/165t-candidate.png", [28, 112], [1, 9]],
+    "66": ["09-v2/09m-candidate.png", [214, 97], [1, 6]]
+  }
+}

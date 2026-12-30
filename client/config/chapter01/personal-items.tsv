@@ -1,12 +1,61 @@
-id	name	category	sell	useId	effect	amount	exploration	battle
-item.heal	应急包	consumable	10	heal	restoreHp	40	any	any
-item.r01.buffer_gel	缓蚀凝胶	consumable	8	cleanse_person	cleansePerson	1	any	any
+id	name	category	sell	useId	effect	amount	exploration	battle	sourceId	reusable	hint
+item.heal	参丸	consumable	10	heal	restoreHp	100	any	any	A9		恢复单人少量HP；资料称约100
+item.r01.buffer_gel	解药	consumable	8	cleanse_person	cleansePerson	1	any	any	C3		解除单人酸蚀
 item.scrap	可回收废料	material	15
 item.family_toolbag	父亲的工具包	quest
 item.parts_list	零件清单	quest
 item.experiment_tag	实验标签	quest
 item.transport_mark	运输标记	quest
+item.salt.pass	旧站路签	quest									记有两岸船费和盐滩绕行办法
 item.personal_notebook	旧记事本	quest
-item.r01.salvage_probe	物资探针	material	28
+item.r01.salvage_probe	探测仪	material	28						B4	true	探测周围7×7地面埋藏物，可重复使用
 item.r01.route_recorder	路签记录仪	quest
-item.r01.repair_kit	修理工具	material	50
+item.r01.repair_kit	花板	material	50						CA		修理战车破损部件，消耗品
+item.north.marker	北方路标	quest									记着桥腹、风井和盐渡的换班安排
+item.falls.key	旧车钥匙	quest									闻岬交给你的，能打开鸣瀑事故药车的记录匣
+item.coal.page	志愿签名页	quest									炭林研究所保留的第一批药车司机签名，页脚有闻苇的手写附注
+item.fc.99	毛巾	material							99	true	提高毒气耐性，可重复使用
+item.fc.9a	面具	material							9A	true	提高毒气耐性，可重复使用
+item.fc.9b	口罩	material							9B	true	提高毒气耐性，可重复使用
+item.fc.9c	军号	consumable	300	bugle	rally	20		any	9C	true	可重复使用；日文资料称播放音乐，中文资料称提升士气/战斗能力，效果待实机核对
+item.fc.9d	兴奋剂	consumable		stimulant	stimulant	25		any	9D		研究所封存品。本战一名队员的攻击提高25%。
+item.fc.9e	灭火器	consumable	90	extinguish	extinguish	1		any	9E		战斗中扑灭一名队员身上的火
+item.fc.9f	烟雾	consumable	25	smoke	smoke	40		any	9F		提高一名队员回避率
+item.fc.a0	消炎栓	quest							A0	true	扑灭火焰，可处理山火，可重复使用
+item.fc.a1	榴弹	material	17						A1		攻击敌人；攻击范围资料有单体与一组两种说法，待核实
+item.fc.a2	穿甲弹	material	12						A2		攻击敌方单体
+item.fc.a3	手雷	material	10						A3		攻击敌方单体
+item.fc.a4	导弹	material	40						A4		攻击敌方单体
+item.fc.a5	火瓶	material	15						A5		攻击敌方单体并使其燃烧
+item.fc.a6	酸瓶	material	21						A6		攻击敌方单体并使其燃烧
+item.fc.a7	石子	material	1						A7		攻击敌方单体
+item.fc.a8	钱包	material	6						A8	true	显示持有金钱；战斗中攻击敌方单体，可重复使用
+item.fc.aa	党参	consumable	35	dangshen	restoreHp	300	any	any	AA		恢复单人中量HP；资料称约300
+item.fc.ab	人参	consumable	100	ginseng	restoreHp	1000	any	any	AB		恢复单人大量HP；资料称约1000
+item.fc.ac	灵丹	consumable	240	elixir	restoreHp	4000	any	any	AC		恢复单人HP；资料称约4000，另一资料称恢复至最大
+item.fc.ad	喷雾剂	consumable	105	spray	cleansePerson	1	any	any	AD	true	解除单人酸蚀，可重复使用
+item.fc.ae	地图	material	90						AE	true	查看地图；战斗中可呼叫卫星攻击，可重复使用
+item.fc.b0	修理箱	material	300						B0	true	修理战车破损部件，可重复使用
+item.fc.b1	再生丸	consumable		revive_pill	revivePerson	50	any	any	B1		复活队员，持有数量有限
+item.fc.b2	古币	material	25						B2	true	投硬币，可重复使用
+item.fc.b3	探雷器	material	15						B3	true	探测周围3×3地面埋藏物，可重复使用
+item.fc.b5	酸药	consumable	15	paralysis_cure	cureParalysis	1		any	B5		解除单人麻痹
+item.fc.b6	钥匙	material							B6		打开特定门
+item.fc.b7	扳手	material	60						B7	true	打开锁住的门，可重复使用
+item.fc.b8	象牙	material	300						B8		象牙，可卖钱
+item.fc.b9	光镜	material							B9		激光炮组装镜片
+item.fc.ba	宝石镜	material							BA		激光炮组装镜片；用戒指交换
+item.fc.bb	太阳镜	material							BB		激光炮组装镜片
+item.fc.bc	眼镜	material							BC		激光炮组装镜片
+item.fc.bd	戒指	material							BD		可交换宝石镜
+item.fc.be	纹身	material	10						BE		纹身贴纸，趣味道具
+item.fc.bf	金棒	material	500						BF		金条，出售换钱
+item.fc.c0	游戏机	material	40						C0		可玩小游戏
+item.fc.c1	女内衣	material							C1		姐姐的内衣，趣味道具
+item.fc.c2	男内衣	material							C2		父亲的内衣，趣味道具
+item.fc.c4	药液	material	120						C4	true	攻击敌方单体，可重复使用
+item.fc.c5	银棒	material	200						C5		银条，出售换钱
+item.fc.c6	铜棒	material	100						C6		铜条，出售换钱
+item.fc.c7	笔记	material							C7		阅读研究记录
+item.fc.c8	日记	material							C8		阅读日记
+item.fc.c9	密码本	material							C9		阅读密码记录

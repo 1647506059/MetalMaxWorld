@@ -2,21 +2,32 @@ import type { EquipmentSlot, PersonalEquipmentSlot, VehicleWeaponSlot } from '..
 import { chapterItemsData } from '../registries/chapter-items.generated';
 import { chapterProgress } from './ChapterProgress';
 
+export const freightItems = ['c7','c6','c8','c5','c9','b8','b6','bf'].map(code=>'item.fc.'+code);
+export const readableItems = ['item.fc.c7','item.fc.c8','item.fc.c9','item.salt.pass','item.north.marker','item.falls.key','item.coal.page'];
+export const radarId = 'item.fc.d7';
+export const radarBonus = 6;
+export const protectorScrap = 'item.fc.17';
 export type ItemKind = 'vehicleEquipment' | 'vehicleSupply' | 'personalEquipment' | 'personalItem';
-export type SupplyEffect = 'restoreHp' | 'restoreSp' | 'restoreMainAmmo' | 'cleansePerson' | 'cleanseVehicle';
+export type SupplyEffect = 'restoreHp' | 'restoreSp' | 'restoreMainAmmo' | 'cleansePerson' | 'cleanseVehicle' | 'revivePerson' | 'cureParalysis' | 'extinguish' | 'extinguishVehicle' | 'stimulant' | 'rally' | 'smoke';
 export type SupplyScope = 'any' | 'nearVehicle' | 'driving';
 export type SupplyContext = 'exploration' | 'battle';
 export type VehicleAmmo = 'main' | 'special' | 'none';
-type ShopOperation = 'buy' | 'armor' | 'ammo' | 'specialShell' | 'specialAmmo' | 'upgrade' | 'repair' | 'tow' | 'sell';
+type ShopOperation = 'buy' | 'refill' | 'armor' | 'ammo' | 'specialShell' | 'specialAmmo' | 'upgrade' | 'repair' | 'tow' | 'sell';
 
 interface ItemRow {
     id: string;
     name: string;
     sell?: number;
+    sourceId?: string;
+    hint?: string;
+    reusable?: boolean;
 }
 export interface VehicleEquipmentRow extends ItemRow {
     slot: Exclude<EquipmentSlot, PersonalEquipmentSlot> | 'chassis';
+    /** FC mainCannonAnimationTable value, joined by sourceId during export. */
+    cannonEffectId?: 0x01 | 0x27 | 0x05;
     kg: number;
+    target?: 'single' | 'group' | 'all';
     attack?: number;
     defense?: number;
     capacity?: number;
@@ -33,7 +44,8 @@ export interface PersonalEquipmentRow extends ItemRow {
     attack?: number;
     defense?: number;
     defaultEquipment?: boolean;
-    target?: 'single' | 'group';
+    target?: 'single' | 'group' | 'all';
+    roles?: readonly string[];
 }
 export interface SupplyFields {
     useId: string;
@@ -58,8 +70,9 @@ export interface ShopRow {
     stock?: number;
     stockKey?: string;
     unlockFlag?: string;
+    ordersAfter?: number;
     sellKinds?: string;
-    scope?: 'rust-river' | 'other';
+    scope?: 'rust-river' | 'other' | 'pine' | 'dune' | 'port' | 'clinic' | 'salt' | 'bridge' | 'wind' | 'falls' | 'tower' | 'coal' | 'gravel' | 'yard';
 }
 export interface SpecialShellRow {
     id: string;
@@ -71,7 +84,9 @@ export interface SpecialShellRow {
     effectValue?: number;
     detail: string;
 }
+export interface LensRecipe { left: string; right: string; weapon: string; price: number }
 export interface ChapterItemsData {
+    lensRecipes: readonly LensRecipe[];
     vehicleEquipment: readonly VehicleEquipmentRow[];
     vehicleSupplies: readonly VehicleSupplyRow[];
     personalEquipment: readonly PersonalEquipmentRow[];
@@ -107,12 +122,23 @@ const supplies: readonly ChapterSupply[] = [
 ];
 const supplyLookup = new Map(supplies.flatMap(supply => [[supply.id, supply], [supply.useId, supply]] as const));
 export function chapterSupply(itemId: string): ChapterSupply | undefined { return supplyLookup.get(itemId); }
+/** Cargo access and effect targets differ. A vehicle's medicine kit heals a person. */
+export function supplyTargetsVehicle(supply: ChapterSupply | undefined): boolean {
+    return supply?.effect === 'restoreSp' || supply?.effect === 'restoreMainAmmo'
+        || supply?.effect === 'cleanseVehicle' || supply?.effect === 'extinguishVehicle';
+}
 export function chapterSupplies(context: SupplyContext): readonly ChapterSupply[] {
     return supplies.filter(supply => !!supply[context]);
 }
 
+export const shortwaveTuner = 'item.tower.tuner';
+export const rescueLine = { id:'item.falls.line', range:12 } as const;
+export const portGloves = { id:'item.port.gloves', shorterBy:1, detail:'人物新受酸蚀少 1 回合' } as const;
+export const aidHarness = { id:'item.clinic.harness', extraHp:20, detail:'穿戴者用人物回血药多恢复 20 HP' } as const;
+
+export const lensRecipes: readonly Readonly<LensRecipe>[] = chapterItemsData.lensRecipes;
 export const chapterShopRows: readonly Readonly<ShopRow>[] = chapterItemsData.shops;
-export const personalWeaponTarget = (weapon?: string | null): 'single' | 'group' =>
+export const personalWeaponTarget = (weapon?: string | null): 'single' | 'group' | 'all' =>
     chapterItems[weapon || '']?.target ?? 'single';
 
 export const chapterSpecialShells: readonly Readonly<SpecialShellRow>[] = chapterItemsData.specialShells;
@@ -135,6 +161,13 @@ export function validateSpecialShellLoad(vehicle: SpecialShellLoad): void {
 }
 
 export function supplyEffectText(supply: ChapterSupply, amount?: number): string {
+    if (supply.effect === 'revivePerson') return amount === undefined ? '救起倒地队员，恢复 '+supply.amount+'% HP' : '重新站起，恢复 '+amount+' HP';
+    if (supply.effect === 'rally') return '下次武器攻击威力提高 '+supply.amount+'%';
+    if (supply.effect === 'smoke') return '下次受击回避率提高 '+supply.amount+' 个百分点';
+    if (supply.effect === 'stimulant') return '本战一名队员攻击提高'+supply.amount+'%，与军号取高值';
+    if (supply.effect === 'extinguishVehicle') return '扑灭本车的火，使用后消耗';
+    if (supply.effect === 'extinguish') return '扑灭一名队员身上的火';
+    if (supply.effect === 'cureParalysis') return '解除人物麻痹';
     if (supply.effect === 'cleansePerson') return '清除人物酸蚀';
     if (supply.effect === 'cleanseVehicle') return '清除战车酸蚀';
     const value = amount ?? '至多' + supply.amount;
@@ -144,6 +177,7 @@ export function supplyEffectText(supply: ChapterSupply, amount?: number): string
 }
 
 export function battleSupplyCounts(items: readonly { templateId: string }[]): string {
-    return chapterSupplies('battle').filter(supply => supply.effect === 'restoreHp' || supply.effect === 'restoreSp')
+    return chapterSupplies('battle').filter(supply => (supply.effect === 'restoreHp' || supply.effect === 'restoreSp')
+        && (supply.useId==='heal' || supply.useId==='repair' || items.some(i=>i.templateId===supply.id)))
         .map(supply => supply.name + ' ' + items.filter(item => item.templateId === supply.id).length).join('　');
 }

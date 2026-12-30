@@ -7,6 +7,7 @@ clue.r01.rivetjaw.identity	npc.r01.town.guild	npc.r01.town.guild.clue	ask-bounty
 clue.r01.rivetjaw.fence_gap	npc.r01.town.equipment	npc.r01.town.equipment.clue	ask-bounty
 clue.r01.rivetjaw.tracks	npc.r01.town.tools	npc.r01.town.tools.clue	ask-bounty
 clue.r01.rivetjaw.claw	npc.r01.town.vehicle	npc.r01.town.vehicle.clue	ask-bounty
+clue.r01.rivetjaw.preparation	npc.r01.town.gunner	npc.r01.town.gunner.clue	ask-bounty
 clue.r01.rivetjaw.fence_gap	npc.r01.pine.equipment	npc.r01.pine.equipment.clue	ask-bounty
 clue.r01.rivetjaw.location	npc.r01.pine.tools	npc.r01.pine.tools.clue	ask-bounty
 clue.r01.rivetjaw.preparation	npc.r01.pine.vehicle	npc.r01.pine.vehicle.clue	ask-bounty

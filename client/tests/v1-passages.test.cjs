@@ -23,7 +23,13 @@ test('every arrival and return sits one tile from the paired physical door with 
             assert.equal(portalAt(map,spawn),undefined,portal.id);
             const heading = DIRECTIONS[spawn.facing];
             const doorstep = {x:spawn.x-heading.x,y:spawn.y-heading.y};
-            assert.equal(portalAt(map,doorstep)?.targetMapId,other.id,portal.id);
+            if (other.campCode) {
+                const tents = map.objects.find(o=>o.campMapId===other.id);
+                assert.equal(tents.fieldAction,'camp-entry');
+                assert.equal(doorstep.y,tents.y);
+                assert.ok([tents.x,tents.x+2].includes(doorstep.x));
+                assert.equal(portalAt(map,doorstep),undefined,'entering a tent requires a deliberate interaction');
+            } else assert.equal(portalAt(map,doorstep)?.targetMapId,other.id,portal.id);
         }
     }
 });

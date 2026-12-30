@@ -1,13 +1,13 @@
 {
-  "id": "monsters_r01_v02",
-  "source": "AI-redrawn from the approved region01 monster design board, preserving approved character identities and style cues.",
+  "id": "field_monsters_v03",
+  "source": "Original region 01 v02 poses plus wilds.png and scrapyard.png. See prompts.md.",
   "background": "transparent binary alpha; no baked paper, shadow, or projectile pixels",
   "direction": "right",
   "frameCell": {
     "width": 256,
     "height": 160
   },
-  "atlas": "monsters-r01-v02-atlas.png",
+  "atlas": "monsters-atlas.png",
   "monsters": [
     {
       "id": "r01_scrap_ant",
@@ -522,6 +522,734 @@
           "anchor": {
             "x": 68,
             "y": 128
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_bell_bloom",
+      "name": "烟囱花",
+      "attackPose": "flower thrust",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 60,
+            "y": 1008,
+            "width": 136,
+            "height": 104
+          },
+          "anchor": {
+            "x": 68,
+            "y": 104
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 316,
+            "y": 1008,
+            "width": 136,
+            "height": 104
+          },
+          "anchor": {
+            "x": 68,
+            "y": 104
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 572,
+            "y": 1008,
+            "width": 136,
+            "height": 104
+          },
+          "anchor": {
+            "x": 68,
+            "y": 104
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 828,
+            "y": 1008,
+            "width": 136,
+            "height": 104
+          },
+          "anchor": {
+            "x": 68,
+            "y": 104
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_auger_grub",
+      "name": "钻砂蠕虫",
+      "attackPose": "uncoil and drill",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1074,
+            "y": 52,
+            "width": 155,
+            "height": 100
+          },
+          "anchor": {
+            "x": 77,
+            "y": 100
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1330,
+            "y": 52,
+            "width": 155,
+            "height": 100
+          },
+          "anchor": {
+            "x": 77,
+            "y": 100
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1586,
+            "y": 52,
+            "width": 155,
+            "height": 100
+          },
+          "anchor": {
+            "x": 77,
+            "y": 100
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1842,
+            "y": 52,
+            "width": 155,
+            "height": 100
+          },
+          "anchor": {
+            "x": 77,
+            "y": 100
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_barrel_jay",
+      "name": "铳嘴翠鸟",
+      "attackPose": "raise wing and aim",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1089,
+            "y": 218,
+            "width": 125,
+            "height": 94
+          },
+          "anchor": {
+            "x": 62,
+            "y": 94
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1345,
+            "y": 218,
+            "width": 125,
+            "height": 94
+          },
+          "anchor": {
+            "x": 62,
+            "y": 94
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1601,
+            "y": 218,
+            "width": 125,
+            "height": 94
+          },
+          "anchor": {
+            "x": 62,
+            "y": 94
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1857,
+            "y": 218,
+            "width": 125,
+            "height": 94
+          },
+          "anchor": {
+            "x": 62,
+            "y": 94
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_valve_turtle",
+      "name": "汽阀甲龟",
+      "attackPose": "withdraw and snap",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1079,
+            "y": 359,
+            "width": 146,
+            "height": 113
+          },
+          "anchor": {
+            "x": 73,
+            "y": 113
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1335,
+            "y": 359,
+            "width": 146,
+            "height": 113
+          },
+          "anchor": {
+            "x": 73,
+            "y": 113
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1591,
+            "y": 359,
+            "width": 146,
+            "height": 113
+          },
+          "anchor": {
+            "x": 73,
+            "y": 113
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1847,
+            "y": 359,
+            "width": 146,
+            "height": 113
+          },
+          "anchor": {
+            "x": 73,
+            "y": 113
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_oil_walker",
+      "name": "跑腿油罐",
+      "attackPose": "kick and lean",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1090,
+            "y": 528,
+            "width": 124,
+            "height": 104
+          },
+          "anchor": {
+            "x": 62,
+            "y": 104
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1346,
+            "y": 528,
+            "width": 124,
+            "height": 104
+          },
+          "anchor": {
+            "x": 62,
+            "y": 104
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1602,
+            "y": 528,
+            "width": 124,
+            "height": 104
+          },
+          "anchor": {
+            "x": 62,
+            "y": 104
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1858,
+            "y": 528,
+            "width": 124,
+            "height": 104
+          },
+          "anchor": {
+            "x": 62,
+            "y": 104
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_reed_frog",
+      "name": "背筒泽蛙",
+      "attackPose": "crouch and leap",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1079,
+            "y": 690,
+            "width": 146,
+            "height": 102
+          },
+          "anchor": {
+            "x": 73,
+            "y": 102
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1335,
+            "y": 690,
+            "width": 146,
+            "height": 102
+          },
+          "anchor": {
+            "x": 73,
+            "y": 102
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1591,
+            "y": 690,
+            "width": 146,
+            "height": 102
+          },
+          "anchor": {
+            "x": 73,
+            "y": 102
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1847,
+            "y": 690,
+            "width": 146,
+            "height": 102
+          },
+          "anchor": {
+            "x": 73,
+            "y": 102
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_one_mortar",
+      "name": "独响臼炮",
+      "attackPose": "elevate and recoil",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1075,
+            "y": 837,
+            "width": 154,
+            "height": 115
+          },
+          "anchor": {
+            "x": 77,
+            "y": 115
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1331,
+            "y": 837,
+            "width": 154,
+            "height": 115
+          },
+          "anchor": {
+            "x": 77,
+            "y": 115
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1587,
+            "y": 837,
+            "width": 154,
+            "height": 115
+          },
+          "anchor": {
+            "x": 77,
+            "y": 115
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1843,
+            "y": 837,
+            "width": 154,
+            "height": 115
+          },
+          "anchor": {
+            "x": 77,
+            "y": 115
+          },
+          "sourcePoseColumn": 3
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            "idle_00",
+            "idle_01"
+          ],
+          "durationsMs": [
+            340,
+            340
+          ],
+          "loop": true
+        },
+        "attack": {
+          "frames": [
+            "idle_00",
+            "attack_00",
+            "attack_01",
+            "idle_01"
+          ],
+          "durationsMs": [
+            110,
+            110,
+            150,
+            180
+          ],
+          "loop": false
+        }
+      }
+    },
+    {
+      "id": "wild_magnet_crane",
+      "name": "吸铁吊机",
+      "attackPose": "swing magnet",
+      "frames": [
+        {
+          "id": "idle_00",
+          "rect": {
+            "x": 1072,
+            "y": 986,
+            "width": 160,
+            "height": 126
+          },
+          "anchor": {
+            "x": 80,
+            "y": 126
+          },
+          "sourcePoseColumn": 0
+        },
+        {
+          "id": "idle_01",
+          "rect": {
+            "x": 1328,
+            "y": 986,
+            "width": 160,
+            "height": 126
+          },
+          "anchor": {
+            "x": 80,
+            "y": 126
+          },
+          "sourcePoseColumn": 1
+        },
+        {
+          "id": "attack_00",
+          "rect": {
+            "x": 1584,
+            "y": 986,
+            "width": 160,
+            "height": 126
+          },
+          "anchor": {
+            "x": 80,
+            "y": 126
+          },
+          "sourcePoseColumn": 2
+        },
+        {
+          "id": "attack_01",
+          "rect": {
+            "x": 1840,
+            "y": 986,
+            "width": 160,
+            "height": 126
+          },
+          "anchor": {
+            "x": 80,
+            "y": 126
           },
           "sourcePoseColumn": 3
         }

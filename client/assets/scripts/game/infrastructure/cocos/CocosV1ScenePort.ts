@@ -13,7 +13,7 @@ export class CocosV1ScenePort implements ScenePort {
     readonly animatePassages = true;
     private serial = 0;
     constructor(private readonly application: () => GameApplication, private readonly assets: V1Resources,
-        private readonly viewport?: () => CreatorViewport) {}
+        private readonly viewport?: () => CreatorViewport, private readonly encounterVisible?: (id: string) => boolean) {}
     async prepare(map: ReadonlyData<MapDefinition>): Promise<SceneHandle> {
         const asset = await new Promise<SceneAsset>((resolve, reject) => resources.loadScene(map.sceneKey,
             (error, value) => error ? reject(error) : resolve(value)));
@@ -35,7 +35,7 @@ export class CocosV1ScenePort implements ScenePort {
                         if (!old) throw new Error('Map scene has no projection root');
                         const root = old.node; old.enabled = false;
                         const presenter = root.addComponent(V1MapPresenter);
-                        if (this.viewport) presenter.bind(map.id, this.application(), this.assets, this.viewport);
+                        if (this.viewport || this.encounterVisible) presenter.bind(map.id, this.application(), this.assets, this.viewport, this.encounterVisible);
                         else presenter.bind(map.id, this.application(), this.assets);
                         resolve();
                     } catch (e) { reject(e); }

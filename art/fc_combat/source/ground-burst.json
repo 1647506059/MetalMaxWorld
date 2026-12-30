@@ -1,0 +1,86 @@
+{
+  "source": "downloads/metal-max-attack-animation.png",
+  "sha256": "44b8d84c85a9df7a16fe9c6c455177ccf22f4959268a2f0f0da4ca76520054ee",
+  "description": "用户指定的右侧地爆组。上排五格、下排四格，余波按相对落点定位。图像取自用户所给图集，帧长按本地 05 号动作重放。",
+  "clip": "cannon-hit-ground",
+  "weapons": [
+    "item.fc.50",
+    "item.fc.53",
+    "item.fc.54"
+  ],
+  "impact": [48, 48],
+  "baseline": 64,
+  "frames": [
+    {
+      "source": [1296, 1346, 8, 14],
+      "ticks": 2,
+      "pixels": 39
+    },
+    {
+      "source": [1312, 1329, 8, 31],
+      "ticks": 3,
+      "pixels": 81
+    },
+    {
+      "source": [1334, 1345, 20, 15],
+      "ticks": 4,
+      "pixels": 143
+    },
+    {
+      "source": [1370, 1340, 29, 20],
+      "ticks": 5,
+      "pixels": 391
+    },
+    {
+      "source": [1408, 1320, 64, 40],
+      "ticks": 10,
+      "pixels": 867
+    },
+    {
+      "source": [1434, 1435, 67, 58],
+      "ticks": 3,
+      "pixels": 209,
+      "offsetX": -1
+    },
+    {
+      "source": [1301, 1506, 63, 36],
+      "ticks": 4,
+      "pixels": 38,
+      "baselineOffset": 10,
+      "offsetX": 2
+    },
+    {
+      "source": [1370, 1518, 55, 16],
+      "pixels": 24,
+      "ticks": 3,
+      "offsetX": -2,
+      "baselineOffset": 18
+    },
+    {
+      "source": [1449, 1530, 8, 8],
+      "pixels": 11,
+      "ticks": 2,
+      "offsetX": -15,
+      "baselineOffset": 14
+    }
+  ],
+  "clearTicks": 1,
+  "replay": {
+    "method": "本地输入重放，在第 12700 帧将首次攻击动作选择为 05。仅读取音效编号和精灵位置与时间，不使用重放中的错误纹理。帧号从零起。",
+    "selector": "05",
+    "contact": "1F",
+    "launchFrame": 12705,
+    "firstFrames": [12739, 12741, 12744, 12748, 12753, 12763, 12766, 12770, 12773],
+    "spriteCounts": [2, 4, 6, 10, 37, 14, 6, 3, 1],
+    "clearFrame": 12775,
+    "launchSound": "1B",
+    "impactSound": "2D"
+  },
+  "sound": {
+    "key": "groundImpact",
+    "file": "fc_combat/audio/sfx-19.mp3",
+    "sha256": "d1fb4cd807dc97aa9022fa607f9932d8281d2430f497a1969b09df2bce083cc5",
+    "durationMs": 2844,
+    "activeMs": 1820
+  }
+}

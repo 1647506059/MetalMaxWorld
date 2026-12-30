@@ -14,6 +14,11 @@ export interface Portal extends Point {
     targetMapId: string;
     targetSpawnId: string;
     returnSpawnId: string;
+    alternateSpawnIds?: string[];
+    /** Staging the map never consumes a ticket. The fare is paid on arrival. */
+    fareKind?: 'ferry';
+    /** The tile behaves as ordinary terrain until this entrance is revealed. */
+    unlockFlag?: string;
     requiresFlag?: string;
     requiresMode?: TravelMode;
     blockedText?: string;
@@ -24,7 +29,9 @@ export interface MapObject extends Bounds {
     memoryCenter?: true;
     recruitment?: 'mechanic' | 'fighter';
     recoveryPoint?: true;
-    fieldAction?: 'rest' | 'salvage' | 'foot-cache' | 'camp-talk' | 'sign' | 'breach' | 'disable-cannon';
+    campMapId?: string;
+    leaveFlag?: string;
+    fieldAction?: 'camp-entry' | 'rest' | 'chest' | 'salvage' | 'foot-cache' | 'camp-talk' | 'sign' | 'breach' | 'disable-cannon';
     id: string;
     kind: 'story' | 'facility' | 'visible-enemy' | 'direction' | 'landmark';
     label: string;
@@ -38,6 +45,7 @@ export interface MapObject extends Bounds {
     requiresFlag?: string;
     requiresMode?: TravelMode;
     grantItems?: string[];
+    lockItemId?: string;
     repeatText?: string;
     teleportSpawnId?: string;
     /** Anchor the caption below this tile, independent of the interaction bounds. */
@@ -45,13 +53,31 @@ export interface MapObject extends Bounds {
     /** Place the resident on their side of the counter while retaining a customer interaction point. */
     resident?: Point;
 }
+// Only these legacy supply sites are physical containers. Keep their original
+// approach rules and save keys, including the drive-up cabinet in the assembly hall.
+export const FACTORY_CABINET = 'chapter.r01.cabinet';
+export function fieldContainer(site: Pick<MapObject,'id' | 'fieldAction' | 'buried'>): 'cabinet' | 'chest' | undefined {
+    if (site.buried) return;
+    switch (site.id) {
+        case FACTORY_CABINET:
+        case 'cache.r06.depot_box': return 'cabinet';
+        case 'cache.r03.service':
+        case 'cache.r04.rack_box':
+        case 'cache.r05.sluice_box': return 'chest';
+    }
+    return site.fieldAction === 'chest' ? 'chest' : undefined;
+}
+
 export interface EncounterZone extends Bounds {
     id: string;
     tableId: string;
     backgroundKey: string;
     enabled: boolean;
     unlockFlag?: string;
+    /** Local variations share the bounty zone but retain their own surviving wild packs. */
+    regions?: Array<Bounds & { tableId: string; backgroundKey: string }>;
 }
+export interface EncounterRules { minSteps: number; maxSteps?: number; chance: number; graceSteps: number }
 export interface FieldCannonZone extends Bounds {
     id: string;
     label: string;
@@ -66,6 +92,7 @@ export interface MapDefinition {
     chunkSize?: number;
     sceneKey: string;
     title: string;
+    campCode?: string;
     parentTownId?: string;
     width: number;
     height: number;
@@ -79,8 +106,11 @@ export interface MapDefinition {
     vehicleFootprint?: number;
     safeZones?: SafeZone[];
     cannonZones?: FieldCannonZone[];
+    gasZone?: Bounds & {disabledFlag:string};
     evacuation?: { targetMapId: string; targetSpawnId: string; requiresFlag?: string };
-    encounterRules?: { minSteps: number; maxSteps?: number; chance: number; graceSteps: number };
+    encounterRules?: EncounterRules;
+    /** Authored road classes: 0 off road, 1 narrow lane, 2 wide main road. */
+    encounterRoads?: { cells: string; open: EncounterRules; branch: EncounterRules; main: EncounterRules };
     walk: number[];
     drive: number[];
     /** Compact regional navigation index. Four row-major cells per hexadecimal digit, lowest bit first. */
@@ -93,6 +123,16 @@ export interface MapDefinition {
     encounterZones: EncounterZone[];
 }
 export type MapRegistry = Record<string, MapDefinition>;
+export function encounterRulesAt(map: MapDefinition, point: Point, zone: EncounterZone): EncounterRules | undefined {
+    // Keep the hunting grounds' authored frequency so players can still locate their bounty targets.
+    if (!map.encounterRoads || zone.id !== 'zone.r01.outer') return map.encounterRules;
+    const x = point.x - (map.originX || 0), y = point.y - (map.originY || 0);
+    const road = map.encounterRoads.cells[y * map.width + x];
+    return road === '2' ? map.encounterRoads.main : road === '1' ? map.encounterRoads.branch : map.encounterRoads.open;
+}
+export function encounterZoneActive(zone: EncounterZone, p: Point, flags: Readonly<Record<string, boolean>>): boolean {
+    return zone.enabled && (!zone.unlockFlag || !!flags[zone.unlockFlag]) && contains(zone,p);
+}
 export function isEncounterSafe(map: MapDefinition, p: Point): boolean {
     return !!map.safeZones?.some(zone => zone.excludeRandomEncounters === true && contains(zone, p));
 }
@@ -104,6 +144,10 @@ type InteractionBounds = Bounds & Pick<MapObject, 'fieldAction' | 'resident'>;
 /** A staffed counter has separate positions for the customer and the resident. */
 export function residentPosition(object: Point & Pick<MapObject, 'fieldAction' | 'resident'>): Point | undefined {
     return object.resident ?? (object.fieldAction === 'camp-talk' ? {x:object.x,y:object.y} : undefined);
+}
+
+export function facesCampDoor(entrance: Bounds, p: Spawn): boolean {
+    return p.facing === 'north' && p.y === entrance.y+1 && (p.x === entrance.x || p.x === entrance.x+entrance.width-1);
 }
 
 export function interactionInReach(object: InteractionBounds, p: Point, footprint = 1): boolean {
@@ -120,13 +164,15 @@ export function residentBlocks(map: MapDefinition, p: Point, size: number, flags
     return map.objects?.some(object => {
         const resident = residentPosition(object);
         const joined=object.recruitment==='mechanic' ? flags.PARTY_MECHANIC : object.recruitment==='fighter' && flags.PARTY_FIGHTER;
-        return !!resident && !joined && (!object.unlockFlag || flags[object.unlockFlag]) &&
+        return !!resident && !joined && !(object.leaveFlag && flags[object.leaveFlag]) && (!object.unlockFlag || flags[object.unlockFlag]) &&
             contains(occupied,resident) &&
             !map.concealedAreas?.some(area => !flags[area.requiresFlag] && contains(area,resident));
     }) ?? false;
 }
-export function portalAt(map: MapDefinition, point: Point): Portal | undefined {
-    return map.portals.find(portal => (portal.x === point.x && portal.y === point.y) || (portal.trigger && contains(portal.trigger,point)));
+export function portalAt(map: MapDefinition, point: Point, flags?: Readonly<Record<string,boolean>>): Portal | undefined {
+    // Static layout checks intentionally omit flags to reserve all possible entrances.
+    return map.portals.find(portal => (!flags || !portal.unlockFlag || flags[portal.unlockFlag]) &&
+        (portal.trigger ? contains(portal.trigger,point) : portal.x === point.x && portal.y === point.y));
 }
 export interface LoadedCollision {
     canOccupy(x: number, y: number, mode: TravelMode, width?: number, height?: number): 'passable' | 'blocked' | 'unloaded';
@@ -155,14 +201,29 @@ export function passable(map: MapDefinition, p: Point, mode: TravelMode, collisi
     }
     return true;
 }
+export function ferryFare(mapId:string, mode:TravelMode, flags:Readonly<Record<string,boolean>>):number {
+    if (mapId==='r09_salt') return 0;
+    return mode==='walk' ? 8 : flags.LOCK_DRAINED ? 40 : 120;
+}
+export function portalAllowsMode(portal:Portal, mode:TravelMode, flags:Readonly<Record<string,boolean>>):boolean {
+    if (!portal.requiresMode || portal.requiresMode===mode) return true;
+    // The first departure needs the tank. Once the gate cycles, the player must
+    // be able to walk back to a tank left on the other side.
+    if (portal.id==='portal.r01.lab_transfer' && flags.R01_TRANSFER_OPEN) return true;
+    return !!(flags.R01_HUNTER_START && flags.R01_SURFACE
+        && (portal.id==='portal.r01.surface' || portal.id==='portal.r01.lab_transfer'));
+}
 export function movementBarrier(map:MapDefinition, p:Point, mode:TravelMode, flags:Readonly<Record<string,boolean>>,
-    portal:Portal|null = portalAt(map,p) || null, collision?: LoadedCollision): {kind:'entry'|'terrain';text:string} | undefined {
+    portal:Portal|null = portalAt(map,p,flags) || null, collision?: LoadedCollision): {kind:'entry'|'terrain';text:string} | undefined {
     const size = mode === 'drive' ? map.vehicleFootprint || 1 : 1;
     const gate = map.gates?.find(g => !flags[g.requiresFlag] && p.x < g.x+g.width && p.x+size > g.x &&
         p.y < g.y+g.height && p.y+size > g.y);
     if (gate) return {kind:'entry', text:gate.text};
-    if (portal && ((portal.requiresFlag && !flags[portal.requiresFlag]) || (portal.requiresMode && portal.requiresMode !== mode)))
-        return {kind:'entry', text:portal.blockedText || '入口还未开放，请先完成当前目标。'};
+    if (portal) {
+        if ((portal.requiresFlag && !flags[portal.requiresFlag]) || !portalAllowsMode(portal,mode,flags)) {
+            return {kind:'entry', text:portal.blockedText || '入口还未开放，请先完成当前目标。'};
+        }
+    }
     if (residentBlocks(map,p,size,flags)) return {kind:'terrain',text:'前面有人。按 E 交谈。'};
     if (passable(map,p,mode,collision)) return;
     if (mode === 'drive' && passable(map,p,'walk',collision)) {

@@ -14,13 +14,14 @@ export interface ChapterProgressData {
     startingItems: Record<'start.surface' | 'start.encounters', ItemInstance[]>;
     grants: Record<string, string[]>;
     h07Reward: ItemInstance;
-    battleLoot: Array<{ templateId: string | null; until: number }>;
+    battleLoot: Array<{ templateId: string | null; until: number; salvage?: boolean }>;
+    enemySalvage: Record<string, string>;
     partyMembers: Record<PartyRole, {
         id: string; flag: string; maxHp: number; drivingTalent: number; footTalent: number; levelBehind: number;
     }>;
     workshopServices: Record<WorkshopAction, { price: number; weightKg?: number; amount?: number }>;
     garageStock: Array<{ id: string; name: string; unlockFlag: string; detail: string; price: number;
-        source: GarageSource; mapId?: string; objectId?: string; vehicle: Components['vehicle'] }>;
+        source: GarageSource; mapId: string; objectId: string; clue: string; vehicle: Components['vehicle'] }>;
     garageVehicles: Record<'purchase' | 'rent', {
         name: string; engine: string; secondaryGun: string | null; sp: number; ammo: number;
     }>;
@@ -37,3 +38,20 @@ export interface ChapterProgressData {
 }
 
 export const chapterProgress = freeze(chapterProgressData);
+
+/** A regional encounter shares one salvage slot. The fraction inside that slot
+ * selects a participant, so extra enemies never advance the loot stream. */
+export function victoryLoot(roll: number, salvage: readonly string[]): string | undefined {
+    let lower = 0;
+    for (const drop of chapterProgress.battleLoot) {
+        if (roll < drop.until) {
+            if (drop.salvage && salvage.length) {
+                const index = Math.floor((roll-lower)*salvage.length/(drop.until-lower));
+                return salvage[Math.min(index,salvage.length-1)];
+            }
+            return drop.templateId ?? undefined;
+        }
+        lower = drop.until;
+    }
+    return undefined;
+}

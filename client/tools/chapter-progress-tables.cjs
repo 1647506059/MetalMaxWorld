@@ -63,17 +63,29 @@ function compileRewards(readTable, maps, items) {
     const startingItems = Object.fromEntries(starterSources.map(source => [source, []]));
     const fixed = [];
     const drops = [];
+    const enemySalvage = {};
     const instanceIds = new Set();
     for (const row of readTable(filename, rewardColumns)) {
         const where = `${filename}:${readTable.lineNumber(row)}`;
         const { sourceId, itemId, instanceId } = row;
-        const isRoll = sourceId === battle;
+        const salvage = sourceId === 'battle.salvage';
+        const isRoll = sourceId === battle || salvage;
         const quantity = integer(row.quantity, 'quantity', where, itemId ? 1 : 0);
         if (itemId ? !templates.has(itemId) : !isRoll || quantity !== 0) throw Error(`${where}: invalid item ${itemId || '(empty)'}`);
         if (quantity > 999) throw Error(`${where}: quantity exceeds 999`);
+        if (sourceId.startsWith('salvage.')) {
+            const id = sourceId.slice('salvage.'.length);
+            const item = items.personalItems.find(entry => entry.id === itemId);
+            if (!/^[a-z][a-z0-9_]*$/.test(id) || id in enemySalvage || quantity !== 1 || instanceId || row.weight
+                || !item || item.category === 'quest' || !item.sell || item.reusable)
+                throw Error(`${where}: expected one saleable, non-reusable personal item per enemy for ${sourceId}`);
+            enemySalvage[id] = itemId;
+            continue;
+        }
         if (isRoll) {
+            if (salvage && (!itemId || drops.some(drop=>drop.salvage))) throw Error(`${where}: expected one salvage slot with a fallback item`);
             if (quantity > 1 || instanceId) throw Error(`${where}: random loot can award one item per battle`);
-            drops.push({ templateId: itemId || null, weight: integer(row.weight, 'weight', where, 1) });
+            drops.push({ templateId: itemId || null, ...(salvage && {salvage:true}), weight: integer(row.weight, 'weight', where, 1) });
             continue;
         }
         if (row.weight) throw Error(`${where}: weight is only used for random loot`);
@@ -104,8 +116,9 @@ function compileRewards(readTable, maps, items) {
     const totalWeight = drops.reduce((sum, drop) => sum + drop.weight, 0);
     if (!totalWeight || !Number.isSafeInteger(totalWeight)) throw Error(`${filename}: invalid random loot weight total`);
     let accumulated = 0;
-    const battleLoot = drops.map(({ templateId, weight }) => ({ templateId, until: (accumulated += weight) / totalWeight }));
-    return { grants, startingItems, h07Reward: fixed[0], battleLoot };
+    if (Object.keys(enemySalvage).length && !drops.some(drop=>drop.salvage)) throw Error(filename+': missing battle.salvage');
+    const battleLoot = drops.map(({ weight, ...drop }) => ({ ...drop, until: (accumulated += weight) / totalWeight }));
+    return { grants, startingItems, h07Reward: fixed[0], battleLoot, enemySalvage };
 }
 
 function compileChapterProgress({ readTable, maps, items }) {

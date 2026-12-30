@@ -1,6 +1,8 @@
 # MetalMaxWorld
 重装机兵世界
 
+[阶段交接 · 已暂停在第 87 项](docs/归途阶段交接-2026-12-30.md) · [《归途》开发与验收大纲](docs/归途开发与验收大纲.md) · [第一章游玩说明](docs/第一章游玩说明.md)
+
 ## 开发入口
 
 - [项目资源与规则](docs/项目资源与规则.md)汇集地图、剧情源表、美术、运行资源和代理分工。
@@ -8,13 +10,54 @@
 
 ## 第一章 · 归途
 
-新游戏从北岸地下研究所开始。主角从回收准备室逃生，取回初车，与 H-07 交战，再穿过旧装配层驶入锈河地区。回到锈河镇与父亲团聚后，可以继续整备车辆、探索外围城镇和营地、挑战铆牙并到猎人公会领赏。
+**Creator 预览更新**　[工坊车辆辨识](docs/previews/chapter01-hunter/README.md#工坊车辆辨识)已加入[本机试玩](http://127.0.0.1:7457/?mmw=local)。归途保留绿色，巡路车为铜色，工坊备车为蓝色。多车停放时，靠近可登车的车辆会显示车名。[锈河战车店](docs/previews/chapter01-hunter/README.md#锈河战车店分柜与答疑)左柜补给维修，右柜找阿桐换炮，选「打听消息」能查看本镇车辆的弹仓和余重。战斗中可在「辅助 → 乘降」[和队友换驾](docs/previews/chapter01-hunter/README.md#战斗换驾)，先看双方主炮攻击，再决定是否各用一回合。同回合的[补甲与除酸](docs/previews/chapter01-hunter/README.md#换驾当回合的战斗补给)会留在选中的车上。锚湾和白垒的人物装备店新增[防潮手套与急救背带](docs/previews/chapter01-hunter/README.md#南线两件人物装备)。鸣瀑完成两趟救援后，可以向邹钩领[双程救援索](docs/previews/chapter01-hunter/README.md#鸣瀑双程救援索)，沿野外车道拖回故障车。塔集停掉假信标后找程笛装[短波校准盒](docs/previews/chapter01-hunter/README.md#塔集短波校准盒)，锁车前会提示车名和防御方法。以上改动尚未收入下方的 Windows 版。
 
-Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口仍是 `client/assets/scene/main.scene`。方向键或 WASD 移动，E 对话或调查，V 乘降，I 整备，M 地区地图，J 旅行手记。战斗支持点击指令、数字键选项、回车确认和空格跳过演出。[Windows 游戏包](exports/MetalMaxWorld-Chapter1-Windows-x64.zip) · [第一章游玩说明](docs/第一章游玩说明.md)
+**车队版 · Windows x64**　[完整压缩包](exports/MetalMaxWorld-Convoy-Windows-x64-20261229.zip) · [文件校验和版本说明](docs/previews/chapter01-hunter/README.md#车队版-windows-x64)
+
+完整解压车队版 ZIP 后运行 `MetalMaxWorld.exe`，保留同目录的 DLL 和 Resources。以下十项更新已收入车队版，也可在 [Creator 本机预览](http://127.0.0.1:7457/?mmw=local)中试玩。
+
+- **战车与战斗**　[父亲修理铺选车拖回](docs/previews/chapter01-hunter/README.md#父亲修理铺选车拖回)、[机械师野外维修](docs/previews/chapter01-hunter/README.md#机械师野外维修)、[自动作战与弹药选择](docs/previews/chapter01-hunter/README.md#自动作战与弹药选择)、[买前试装和换炮回执](docs/previews/chapter01-hunter/README.md#买前试装和换炮回执)、[等级与熟练度分栏](docs/previews/chapter01-hunter/README.md#等级与熟练度分栏)。
+- **探索与返乡**　[实验室轻点走格](docs/previews/chapter01-hunter/README.md#实验室轻点走格)、[实验室返乡路线](docs/previews/chapter01-hunter/README.md#路签记录仪带路回家)、[开闸与补给](docs/previews/chapter01-hunter/README.md#开闸与补给)、[工厂工具柜与南路补给箱](docs/previews/chapter01-hunter/README.md#工厂工具柜与南路补给箱)、[脚下埋藏物和锁具](docs/previews/chapter01-hunter/README.md#脚下埋藏物和锁具)。
+
+**战后成长**　胜利后按 M 查看[角色升级和三项职业熟练度](docs/previews/chapter01-hunter/README.md#战后成长)，左右切换队员。升级时结算会等你按 Z。
+
+**战斗乘降**　选「辅助 → 乘降」可预览[下车后的步战攻防和登车后的火力](docs/previews/chapter01-hunter/README.md#战斗乘降与战后存档)。队友步行打完战斗后，按 Z → 3 就能在原车旁重新登车。
+
+**交换驾驶**　按 Z → 3 选择开车的队友，预览[换人前后的主炮攻击](docs/previews/chapter01-hunter/README.md#车队原地登车与换车)。队员在原车位置登车，出发后再按车位跟随。已接入 Creator 预览。
+
+**车队换炮**　在「道具 → 查看背包」里选身边的自有战车，装上库存武器。按 T 查看[实装图、驾驶后攻击和开火实测](docs/previews/chapter01-hunter/README.md#车队换炮与驾驶攻击)。此项可在 Creator 预览中体验。
+
+**职业成长**　按 T 查看[角色等级和独立的驾驶、维修、战斗进度](docs/previews/chapter01-hunter/README.md#角色与职业独立成长)，按 J 查看上场战报。主角是驾驶员，温缆是机械师，乔临是格斗家。详见[成长规则](docs/归途系统与装备规划.md#人物成长和职业)。
+
+**探索和车队**　拿到探测仪后，按 J 进入「战车名册 → 02 沙脊」可重看[手绘图和找车路线](docs/previews/chapter01-hunter/README.md#手绘图与探测仪)。[同一格有多处可查](docs/previews/chapter01-hunter/README.md#前方和脚下)时可选前方或脚下，窄屏下的选项更容易点中。[同伴倒地](docs/previews/chapter01-hunter/README.md#鸣沙救援)后可按提示找人，旅店可免费救治。[三人车队实测](docs/previews/chapter01-hunter/README.md#三人车队实测)覆盖原车登乘、队尾补给和中枢战退选。两种开局的[三人车队行程](docs/归途下一阶段实施细则.md#三人车队返乡验收)均已跑到返乡。
+
+**上一版 · 返乡版更新 Windows x64**　[启动游戏](exports/MetalMaxWorld-Homecoming-Windows-x64-20261229/MetalMaxWorld.exe) · [完整压缩包](exports/MetalMaxWorld-Homecoming-Windows-x64-20261229.zip) · [文件校验和版本说明](docs/previews/chapter01-hunter/README.md#返乡版更新-windows-x64)
+
+从锈河或实验室开局，追查工钱簿上失踪者的新签名。两条路线都能走到北线中枢、送人回家。含 65 张地图、12 座主镇、5 处双帐篷营地、29 笔悬赏和[212 项物品的来源](docs/归途装备道具逐项对照.md)。[两条新档行程](docs/归途下一阶段实施细则.md#两种新档到返乡)
+
+[《荒野二十年》开场成片](art/intro_wasteland/years-of-dust.mp4) · [重录男声](art/intro_wasteland/years-of-dust-voice.mp3) · [开箱实机画面](docs/previews/chapter01-hunter/shot-chest-taken82.jpg) · [插图、字幕与配乐](art/intro_wasteland/README.md) · [Creator 本地试玩](http://127.0.0.1:7457/?mmw=local)。在标题页选「回看开场」即可观看，两个新档在命名后播放，读档直接回到原处。
+
+新游戏选择「锈河出发」，在修理铺听父亲交代验车地点。沿锈河镇南门外的旧路去北岸回收厂找回收工，领车后可以接赏金、整备车辆或招募同伴，沿南路前往风阀试车场救援。选择「实验室序章」仍可从地下研究所苏醒并经历 H-07 首战。已有记录从「冒险档案」继续。
+
+**砾关与北线货场已开放**　从炭林镇东北出口出发，去砾关西边的检修坡。断电走北门，或用扳手摇开重车道。两路都能去地下转运所救人，外站可以先去。新增履带闸刀 138000G、末班货列 180000G。[路线与装备](docs/第一章游玩说明.md#砾关与地下转运所creator-预览) · [两趟行程收支](docs/归途下一阶段实施细则.md#砾关与地下转运所验收) · [副炮选中两台调车机](docs/previews/chapter01-hunter/route-gravel-target.jpg)。
+
+**北线中枢与返乡已开放**　从外站北门直闯，或步行进检修道先切断继电器。击败总调度机以后，可以让真人接班，也可以先停机救人。沿运输隧道回锈河，东侧的留观室里还有两个人。[返乡玩法](docs/第一章游玩说明.md#北线中枢与返乡creator-预览) · [两种结局与存读档](docs/归途下一阶段实施细则.md#北线中枢与返乡验收) · [Creator 实机截图](docs/previews/chapter01-hunter/README.md)。
+
+**炭林和研究所已开放**　从鸣瀑或塔集到炭林南口，步行走西边废水渠，或找消防员接水开林道。喷炉车 92000G，玻璃蛹 110000G。镇上可换穿甲炮、耐热斗篷、155加农炮和 SIL1。找顾苓拿志愿签名页，查明第一批司机答应过什么。[进入炭林](docs/第一章游玩说明.md#炭林和研究所creator-预览) · [两路领赏与换装](docs/归途下一阶段实施细则.md#炭林与研究所验收) · [喷火预警](docs/previews/chapter01-hunter/route-coal-warning.jpg)。
+
+**鸣瀑和塔集已开放**　桥腹镇往西去鸣瀑救人和找药，风井镇往东到塔集查假签名。两条路可经炭林南口换道。新悬赏为悬索镰 60000G、伪报机 78000G。[两镇玩法](docs/第一章游玩说明.md#鸣瀑和塔集creator-预览) · [实机画面](docs/previews/chapter01-hunter/README.md) · [领赏与换装收支](docs/归途下一阶段实施细则.md#鸣瀑与塔集验收)。
+
+**北方两条路已可试玩**　盐渡西口通桥腹镇，东口通风井镇。先走哪边都可以。新悬赏为桥墩钉群 42000G、沙钟母虫 48000G。步行面对室内外木箱选「调查」可取物。见[北线玩法](docs/第一章游玩说明.md#盐渡到桥腹和风井creator-预览)和[两种走法的收支](docs/归途下一阶段实施细则.md#北方两路验收)。
+
+**船闸与盐渡**　从白垒东口进旧船闸，排水后搜废船舱，过河到盐渡镇查工钱簿。新增两笔地方赏金 28000G 和 36000G。见[过河、领赏和换装](docs/第一章游玩说明.md#旧船闸与盐渡creator-预览)。
+
+**开始游玩**　[返乡版 Windows x64 游戏包](exports/MetalMaxWorld-Homecoming-Windows-x64-20261229.zip) · [操作和路线](docs/第一章游玩说明.md) · [实机画面与验收](docs/previews/chapter01-hunter/README.md)
+
+解压后运行 `MetalMaxWorld.exe`。方向键移动，Z 打开指令和确认，X 返回。命名时可用左右键挑选名字。E 直接交互，V 乘降，I 整备，M 地图，J 手记。手柄可用十字键、左摇杆和主按钮。第一辆车的位置与步行引导在手记中查看。多人战斗中，最后一人确认以前，可在指令主菜单按 X 或点「重选」回到上一名队员。
 
 游戏开发与预览使用 Cocos Creator 3.8.8。打开 `client` 工程的 `assets/scene/main.scene`，点击 Creator 顶栏的预览按钮。可在编辑器内预览，也可用 Creator 生成的浏览器预览切换桌面或手机尺寸。在 Creator 的浏览器预览地址加上 `?town` 可直接进入锈河镇柜台。
 
-2026 年 12 月 2 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。实机也验证了贴墙移动、按住方向键关闭菜单，以及从背包返回整备时恢复原选项。131 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
+旧包验收记录。2026 年 12 月 2 日已从交付 ZIP 解压出的 Windows 程序完成第一章走查。13 个原生检查点覆盖苏醒、H-07、首车改装、回家、铆牙领奖、镇内买卖和存读档。实机也验证了贴墙移动、按住方向键关闭菜单，以及从背包返回整备时恢复原选项。131 项自动测试全部通过。[验收记录](docs/previews/chapter01/windows-verification.json) · [实机战斗](docs/previews/chapter01/windows-h07-cannon-hit.png) · [地区地图](docs/previews/chapter01/windows-rust-river-survey.png) · [车店](docs/previews/chapter01/windows-vehicle-shop.png) · [人物整备](docs/previews/chapter01/windows-equipped-protagonist.png)
 
 ## 第一版可玩闭环（历史版本）
 
@@ -28,11 +71,17 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 `npm run build:creator:windows` 调用本机 Creator 导入资源、构建并编译 Windows 原生程序，`npm run run:creator:windows` 启动生成的客户端。引擎路径可用环境变量 `MMW_CREATOR_EXE` 指定。
 
+日常改动可在已打开的 Creator 浏览器预览里[刷新本地试玩](docs/previews/chapter01-hunter/README.md#可刷新的本地试玩)。如需清理旧构建，在 `client/` 下运行 `npm run clean:validation`。它先按类别统计 `.validation` 内的旧 Windows 构建备份、隔离工程、测试运行目录、试打包副本和日志。确认范围后，执行终端给出的带清单摘要的命令。请避开构建和测试正在写文件的时间。内容有变化时先重新预览。要保留验收日志，可用 `npm run clean:validation -- --keep-logs`，再使用这一份预览打印出的命令。开场混音暂存目录需先核实音轨和成片都已发布、交付 ZIP 与验收记录一致，才能列入清理。
+
+[清理工具](client/tools/clean-validation.cjs)只处理指定的生成物，跳过目录链接指向的内容，保留现用的 `build/windows`、素材、源表、项目依赖、原声来源和存档。不会触碰 Creator 正在使用的 `library/` 与 `temp/`。
+
 ## 美术资源
 
 [FC 原版初始坦克](art/region01_design/animations/tank_fc_original/README.md)作为首车的像素造型参考，含地图四向、两帧履带与战斗侧视。[造型预览](art/region01_design/animations/tank_fc_original/tank-fc-original-review.png) · [资源包](exports/tank-fc-original.zip)
 
 [FC 战斗特效与音效素材 v3](art/fc_combat/README.md)：已下载[网上完整攻击图集](art/fc_combat/downloads/metal-max-attack-animation.png)（1600 × 2432 PNG），预览页可查看全部原图分组。已修正图块库读取和错序问题，普通爆炸与大型爆炸两组主炮命中效果共 33 帧，保留 66 个引擎帧的时序和固定锚点，附 53 个编号音效、[交互预览与试听](art/fc_combat/preview.html)、Cocos 使用说明及客户端副本。旧版错误组合及归档包已删除；第三类主炮动画、完整炮口与弹道、65 个 WAV 原包及人物和怪物音效对应表仍待补齐。
+
+[FC 重装机兵原版资源合集](art/fc_full_resources/README.md)：2026-12-29 已从 The Spriters Resource 收齐站内 12 张图集（怪物、NPC/地图角色、主角队战斗、战车、完整攻击动画及 7 张场景/其他图集），并从 The Sounds Resource 补齐 J-Sinn 的 65 个 WAV 原包；另有 53 个编号 MP3、96 入口 NSF 及已核对的两组主炮命中帧/原声。双击[离线预览与试听](art/fc_full_resources/index.html)查看。副炮、SE 的逐武器拆帧与音效编号对应仍未核实。
 
 游戏中的“归途”使用 2026-12-02 确认的高清车体与四向行驶图。战斗按当前配置装配炮管，开局使用 45炮。[定稿与生成规则](art/region01_design/animations/tank_guitu_hd_v03/README.md) · [战车换装预览](art/region01_design/animations/tank_guitu_hd_v03/preview.html) · [大世界行驶对照](art/region01_design/animations/tank_guitu_hd_v03/map-preview.html)
 
@@ -56,9 +105,11 @@ Windows x64 玩家可解压运行包并打开 `MetalMaxWorld.exe`。开发入口
 
 [瓦片大地图制作约定](docs/瓦片大地图制作约定.md)：由 Codex 完成地形与道路拼接、入口、通行、遇敌区域及可编辑地图交付。
 
+[全篇设计大纲](docs/归途全篇设计大纲.md) · [下一阶段实施细则](docs/归途下一阶段实施细则.md) · [系统与装备](docs/归途系统与装备规划.md) · [212 项对照](docs/归途装备道具逐项对照.md)
+
 [原创版设计基线](docs/原创版设计基线.md)：已确认的人物、战车、赏金、2D 探索及独立战斗场景方向。
 
-[世界观与主角设定](docs/世界观与主角设定.md)：初代事件六十年后，魂穿维修师之子、驾驶天赋及伙伴登场顺序。
+[世界观与主角设定](docs/世界观与主角设定.md)：初代事件二十年后，魂穿维修师之子、驾驶天赋及伙伴登场顺序。
 
 [首区主角美术设计 01](art/characters/hero_r01/README.md)：参考 FC 原版蓝衣小人，结合维修师家庭、实验室苏醒与回家流程的角色设定稿。
 

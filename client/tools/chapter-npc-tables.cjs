@@ -2,6 +2,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const phases = ['rumor','tracking','pending','aftermath'];
 const columns = {
     personalities: ['id', 'traits', 'voice'],
     profiles: ['id', 'name', 'role', 'personalityId', 'requiresWalk', 'portraitKey'],
@@ -13,23 +14,29 @@ const columns = {
     'clue-sources': ['clueId', 'npcId', 'lineId', 'trigger'],
     bounty: ['id', 'objectId', 'payout', 'landmarkId', 'routeClueId', 'collectionClueId'],
     'field-bounties': ['id', 'mapId', 'zoneId', 'tableId', 'payout', 'label', 'areaName', 'hint'],
+    'field-radio': ['bountyId', 'objectId', 'phase', 'observation', 'question', 'answer'],
+    'field-reports': ['bountyId', 'npcId', ...phases, ...phases.map(phase=>phase+'Question')],
 };
 
 const fixedLines = [
+    'field.radio.hint', 'field.radio.link', 'guild.full',
     'townsperson.first', 'townsperson.after-home', 'townsperson.revisit',
     'father.before-news', 'father.drive', 'father.rest', 'father.home', 'father.home-vehicle',
-    'father.homeless-vehicle', 'father.home-end', 'camp.drive', 'camp.shazhou.before-home',
-    'guild.before-home', 'guild.claimed', 'guild.pending', 'guild.wanted',
+    'father.homeless-vehicle', 'father.home-end', 'father.gun-mounted', 'father.gun-packed', 'father.gun-journal',
+    'camp.drive', 'camp.shazhou.before-home',
+    'guild.before-home', 'guild.claimed', 'guild.claimed-crew', 'guild.pending', 'guild.wanted',
     'scrapyard.before-home', 'scrapyard.wanted', 'scrapyard.pending', 'scrapyard.claimed',
     'bounty.label.wanted', 'bounty.label.pending', 'bounty.label.claimed', 'bounty.pending', 'bounty.aftermath',
     'bounty.journal.claimed', 'bounty.journal.pending', 'bounty.journal.wanted', 'bounty.journal.unseen',
-    'bounty.objective.claimed', 'bounty.objective.wanted', 'bounty.objective.unseen',
+    'bounty.objective.claimed', 'bounty.objective.wanted', 'bounty.objective.unseen', 'bounty.objective.guild',
+    'companion.mechanic.joined', 'side.experiment.fighter',
 ];
 
 const bountyPlaceholders = ['payout', 'route', 'collection'];
 const fatherSearchClue = 'clue.r01.father_search';
 const bountyRouteClue = 'clue.r01.rivetjaw.route';
-const interactionSequences = ['townsperson.first', 'father.home', 'father.home-end', 'father.rest'];
+const interactionSequences = ['townsperson.first', 'father.home', 'father.home-end', 'father.rest', 'father.gun-origin', 'side.north-relay',
+    'side.lift-people','side.lift-people.return','side.lift-medicine','side.lift-medicine.return','side.cut-signal'];
 const interactionArt = path.join(__dirname, '../assets/resources/gameplay/interaction');
 const heroPortrait = 'speaker-hero';
 
@@ -58,7 +65,14 @@ function interactionImage(key, files, where) {
 }
 
 function validatePlaceholders(text, id, kind, isBountyTopic, where) {
-    const allowed = id === 'father.home-vehicle' ? ['sp', 'maxSp', 'ammo'] :
+    const allowed = ['hunter.objective.board', 'hunter.journey.boarded', 'hunter.recycler-road'].includes(id) ? ['vehicle'] :
+        ['lab.switch.received','field.cabinet.take','field.supply.take'].includes(id) ? ['items'] :
+        ['lab.switch.full','field.cabinet.full'].includes(id) ? ['bin'] :
+        id === 'field.supply.full' ? ['bin','slots'] :
+        ['side.pump.full','side.pump.space'].includes(id) ? ['slots'] :
+        id === 'field.radio.link' ? ['speaker'] :
+        id === 'companion.mechanic.joined' ? ['repairLevel'] :
+        id === 'father.home-vehicle' ? ['vehicle', 'sp', 'maxSp', 'ammo'] :
         (isBountyTopic || kind === 'aftermath' || /^(?:guild\.|scrapyard\.|bounty\.(?:journal\.|pending$|aftermath$))/.test(id))
             ? bountyPlaceholders : [];
     const withoutPlaceholders = text.replace(/\{([a-z][a-zA-Z]*)\}/g, (_match, key) => {
@@ -84,8 +98,18 @@ function compileChapterNpcTables({ readTable, maps }) {
         .filter(entry => entry.isFile()).map(entry => entry.name));
     const portraitKeys = new Set([heroPortrait, 'speaker-npc']);
     const usedPortraits = new Map([[interactionImage(heroPortrait, imageFiles, 'protagonist'), heroPortrait]]);
-    const flags = new Set(['R01_WAKE', 'R01_FATHER_NEWS', 'R01_HOME', 'R01_BOUNTY_NOTICE', 'R01_H07_BATTLE', 'R01_EVIDENCE']);
+    const flags = new Set(['R01_WAKE', 'R01_FATHER_NEWS', 'R01_HOME', 'R01_BOUNTY_NOTICE', 'R01_H07_BATTLE', 'R01_EVIDENCE',
+        'PORT_KEY_RECEIVED','PORT_KEY_OPEN','PORT_WRENCH_OPEN','PORT_MANIFEST','PORT_CABLE','PORT_TUG_CLEAR','PORT_TUG_REWARDED',
+        'WARD_MASK','WARD_VENT_OFF','WARD_CLEAR','WARD_RESCUED','WARD_REWARDED',
+        'LOCK_VALVE','LOCK_DRAINED','LOCK_DRILL_CLEAR','LOCK_DRILL_REWARDED','SALT_WINCH',
+        'SALT_CHAIN','SALT_ANCHOR_CLEAR','SALT_ANCHOR_REWARDED','SALT_LEDGER',
+        'BRIDGE_DRAINED','WIND_STATION','BRIDGE_RIVETS_CLEAR','WIND_BROOD_CLEAR','NORTH_RELAY',
+        'FALLS_KEY','FALLS_RECORD','FALLS_SAVED','FALLS_SCYTHE_CLEAR','TOWER_ECHO_CLEAR','TOWER_SILENT',
+        'COAL_CLEARED','COAL_VALVE','COAL_FURNACE_DEFEATED','COAL_PUPA_DEFEATED','COAL_SHADE','COAL_PAGE','COAL_COOLANT','TOWER_CONTACT',
+        'GRAVEL_POWER','GRAVEL_FREIGHT','GRAVEL_SUPPORT','GRAVEL_CUTTER_DEFEATED','GRAVEL_TRAIN_DEFEATED',
+        'GRAVEL_AWAKE','GRAVEL_FREED','GRAVEL_PAGE_RETURNED']);
     for (const map of mapList) {
+        if (map.campCode) flags.add('CAMP_WEAPONS_'+map.campCode.toUpperCase());
         for (const object of map.objects) if (object.flag) flags.add(object.flag);
     }
 
@@ -245,6 +269,38 @@ function compileChapterNpcTables({ readTable, maps }) {
         throw Error(where + ': invalid bounty route or collection clue');
     }
 
+    const reports = new Map();
+    for (const [{bountyId,npcId,...text},location] of rows('field-reports')) {
+        requireId(bountyId,location);
+        if (!placed.has(npcId)) throw Error(location + ': unplaced bounty witness ' + npcId);
+        if (reports.has(bountyId)) throw Error(location + ': duplicate field report ' + bountyId);
+        for (const [key,line] of Object.entries(text)) {
+            requireText(line,key,location);
+            validatePlaceholders(line,'','',false,location);
+        }
+        const report = {npcId,questions:{}};
+        for (const phase of phases) {
+            report[phase] = text[phase];
+            report.questions[phase] = text[phase+'Question'];
+        }
+        reports.set(bountyId,report);
+    }
+    const radio = new Map(), stations = new Map();
+    for (const [{bountyId,objectId,phase,observation,question,answer},location] of rows('field-radio')) {
+        requireId(bountyId,location);
+        requireId(objectId,location);
+        if (!phases.includes(phase)) throw Error(location + ': invalid radio phase ' + phase);
+        for (const [key,line] of Object.entries({observation,question,answer})) {
+            requireText(line,key,location);
+            validatePlaceholders(line,'','',false,location);
+        }
+        const station = radio.get(bountyId) || {objectId,calls:{}};
+        if (station.objectId !== objectId || (stations.has(objectId) && stations.get(objectId) !== bountyId))
+            throw Error(location + ': inconsistent radio station ' + objectId);
+        insert(station.calls,phase,{observation,question,answer},location);
+        stations.set(objectId,bountyId);
+        radio.set(bountyId,station);
+    }
     const fieldIds = new Set([id]);
     const fieldBounties = rows('field-bounties').map(([row, location]) => {
         for (const ident of [row.id, row.zoneId, row.tableId]) requireId(ident, location);
@@ -256,8 +312,26 @@ function compileChapterNpcTables({ readTable, maps }) {
         requireText(row.label, 'label', location); requireText(row.areaName, 'areaName', location); requireText(row.hint, 'hint', location);
         const reward = Number(row.payout);
         if (!/^[1-9][0-9]*$/.test(row.payout) || !Number.isSafeInteger(reward)) throw Error(location + ': invalid bounty payout');
-        return { ...row, payout: reward };
+        const report = reports.get(row.id);
+        if (!report) throw Error(location + ': missing field report ' + row.id);
+        reports.delete(row.id);
+        const station = radio.get(row.id);
+        if (!station && map.objects.some(o=>o.kind==='direction' && o.id.endsWith('.guide')))
+            throw Error(location + ': missing field radio station ' + row.id);
+        if (station) {
+            const sign = map.objects.find(o=>o.id===station.objectId && o.kind==='direction');
+            const zone = map.encounterZones.find(z=>z.id===row.zoneId);
+            if (!sign || sign.id.endsWith('.guide') || sign.x<zone.x || sign.y<zone.y
+                || sign.x>=zone.x+zone.width || sign.y>=zone.y+zone.height)
+                throw Error(location + ': radio sign outside hunting area ' + station.objectId);
+            for (const phase of phases) if (!station.calls[phase])
+                throw Error(location + ': missing radio phase ' + phase + ' for ' + row.id);
+            radio.delete(row.id);
+        }
+        return { ...row, payout: reward, report, ...(station && {radio:station}) };
     });
+    if (radio.size) throw Error('npc-field-radio.tsv: unknown bounty ' + [...radio.keys()].join(', '));
+    if (reports.size) throw Error('npc-field-reports.tsv: unknown bounty ' + [...reports.keys()].join(', '));
     return { profiles, personalities, placements, lines, dialogue, clues, interactionLines, inspectionVisuals, fieldBounties,
         bounty: { id, objectId, payout, route: route.summary, collection: collection.summary, landmarkId } };
 }

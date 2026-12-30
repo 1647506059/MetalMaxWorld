@@ -17,6 +17,15 @@ chapter.r01.evidence	item.r01.route_recorder	1
 field.salvage	item.scrap	2		
 field.foot-cache	item.scrap	1		
 field.foot-cache	item.heal	1		
-battle.normal	item.heal	1		40
+salvage.bell_bloom	item.fc.a6	1
+salvage.auger_grub	item.fc.a3	1
+salvage.barrel_jay	item.fc.a2	1
+salvage.valve_turtle	item.fc.aa	1
+salvage.oil_walker	item.fc.a5	1
+salvage.reed_frog	item.fc.a4	1
+salvage.one_mortar	item.fc.9f	1
+salvage.magnet_crane	item.r01.repair_kit	1
+battle.salvage	item.heal	1		20
+battle.normal	item.heal	1		20
 battle.normal	item.scrap	1		30
 battle.normal		0		30

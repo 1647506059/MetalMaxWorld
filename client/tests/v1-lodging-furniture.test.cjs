@@ -98,10 +98,11 @@ test('an unaffordable stay is atomic, and lodging leaves remote and incapacitate
         const fighter = byId(save, FIGHTER);
         fighter.actor.hp = 0;
         fighter.partyMember.recovery = status;
-        const rested = send(GameWorld.restore(maps, save), option.action.command);
+        const party = GameWorld.restore(maps, save), beforeRest = party.snapshot();
+        assert.deepEqual(byId(beforeRest, MECHANIC).actor.proficiency, { driving: 12, repair: 12, combat: 0 });
+        const rested = send(party, option.action.command);
         assert.ok(rested.ok, rested.error);
-        assert.deepEqual(byId(rested.snapshot, MECHANIC), byId(save, MECHANIC));
-        assert.deepEqual(byId(rested.snapshot, FIGHTER), fighter);
+        for (const id of [MECHANIC, FIGHTER]) assert.deepEqual(byId(rested.snapshot, id), byId(beforeRest, id));
     }
 });
 

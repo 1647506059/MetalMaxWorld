@@ -1,7 +1,31 @@
-mapId	id	kind	x	y	label	text	unlockFlag	decorGid
+mapId	id	kind	x	y	label	text	unlockFlag	decorGid	itemId	lockItemId
 r01_town	transfer.r01.rust_river	transfer	23	24	锈河转送装置	终端仍可通电。选好目的地，再踏上装置。	R01_HOME	748
 r01_pine	transfer.r01.pine	transfer	20	19	松原转送装置	选好目的地，再踏上装置。	R01_HOME	748
 r01_dune	transfer.r01.dune	transfer	17	19	鸣沙转送装置	选好目的地，再踏上装置。	R01_HOME	748
 r01_town_room_guild	facility.r01.memory	memory	3	6	记忆中心	公会留有两栏冒险档案，可以在这里记录。	R01_HOME
 r02_tideworks	cache.r02.buried	buried	13	9	埋藏的物资	探针响过的泥地下面埋着一只工具箱。你捡出还能用的零件。	R01_HOME
-r03_windlock	salvage.r03.railskate	discovery	14	10	遗迹里的轨燕	这辆旧战车的钥匙还在，仪表亮着。	WINDLOCK_PATROL_CLEAR
+r01_world	salvage.r01.sandlark	buried-car	72	55	地下的金属信号	脚下传来一声闷响。掀开草皮，露出一扇舱盖。铭牌上刻着「沙脊」，里面还插着钥匙。	R01_HOME
+r03_windlock	salvage.r03.railskate	discovery	14	10	试跑道的弧阶	试车记录压在座位上。最后一行字写着「刹车修好，等人来开」。	WINDLOCK_PATROL_CLEAR
+r02_tideworks	salvage.r02.capeshell	discovery	14	5	泵房外的岬盾	泵房外的积水退了。你从第六只轮子底下踢掉木楔，车身轻轻晃了一下。	R02_PUMP_REPAIRED
+r12_town	salvage.r12.stoneforge	discovery	21	14	封存的磐炉	灰烬底下露出六角炮塔。你拧开封丝，仪表盘上依次亮起三盏灯。	COAL_FURNACE_DEFEATED
+r01_hidden_garage	salvage.r01.redfang	discovery	7	4	赤红战车	刮掉舱盖上的油泥，露出两个字，赤牙。你扳下电闸，仪表亮了。里程表上还差一格才满十万。	R01_PLANS
+r01_town_room_father	site.r01.bed	inspect	1	3	旧床铺	被角掖得严严实实。枕头底下还压着那本旧记事本留下的方印子。	R01_HOME
+r01_town_room_father	site.r01.photo	inspect	3	2	旧合照	照片上，你骑在父亲肩头，手里的扳手比胳膊还长。相框背面夹着一沓没发完的寻人启事。	R01_HOME
+r01_town_room_father	site.r01.model	inspect	2	5	战车模型	木头车身只装了一边履带。另一边的小轮子，父亲已经替你一个个打好了孔。	R01_HOME
+r02_tideworks	site.r02.pump	inspect	9	4	旧水泵	泵轴没卡死，法兰口却一直漏水。	R01_HOME
+r03_windlock	site.r03.rescue	inspect	26	14	被困救援车	车体压在倒下的护栏下。有人在里面敲着车门。	R01_HOME
+r01_world	cache.r01.fuel_shed	cache	100	40	废弃加油棚	油罐早空了，柜台下还有零件和药品。送货单上写着「松原南边，地库检修井」。	R01_HOME
+r01_world	cache.r01.service_shaft	cache	129	-37	地库检修井	井里浸满了水。你拉起井绳，绳头系着一包用油布裹好的零件和药品。	R01_HOME
+r01_world	cache.r01.overturned	cache	145	80	侧翻运输车	从驾驶室里找出了零件和药品。车门上的粉笔字还没褪色，「人已救走，往回潮堤站」。	R01_HOME
+r03_windlock	cache.optics.ring	buried	16	6	旧检修袋	帆布袋里缝着一个小圈。内侧刻了两粒并排的星星。	R01_HOME		item.fc.bd
+r04_oilworks	cache.optics.light	buried	4	9	罐底的镜匣	擦去油膜，镜片在手心里映出一排倒立的储罐。	R01_HOME		item.fc.b9
+r05_spillway	cache.optics.sun	buried	22	15	防水镜套	细沙里露出半截黑皮套，里面的镜片还没进水。	R01_HOME		item.fc.bb
+r06_freight	cache.optics.glass	buried	9	8	铁皮眼镜盒	铁盒上压着一张出库单，「交鸣沙装备店配镜」。	R01_HOME		item.fc.bc
+r02_tideworks	cache.freight.c7	buried	11	3	泵工的油布包	纸页里还夹着一小截铜线。	R01_HOME		item.fc.c7
+r02_tideworks	cache.freight.c6	buried	20	17	铜丝捆	铜线中间裹着一根沉甸甸的铜棒。	R01_HOME		item.fc.c6
+r04_oilworks	cache.freight.c8	buried	14	16	值班饭盒	饭盒里有张全班人的合影，背面没写名字。	R01_HOME		item.fc.c8
+r04_oilworks	cache.freight.c5	buried	25	9	铅封袋	一根银棒滑了出来，封条上写着「十九日停运」。	R01_HOME		item.fc.c5
+r05_spillway	cache.freight.c9	buried	15	8	防水文件筒	纸上的数字洇开了，末页的交接暗语还能读。	R01_HOME		item.fc.c9
+r05_spillway	cache.freight.b8	buried	17	8	锈死的货柜	你拧下柜门的螺帽。刨花里躺着一段旧象牙。	R01_HOME		item.fc.b8	item.fc.b7
+r06_freight	cache.freight.b6	buried	3	18	空心路钉	钥匙的铜牌上刻着「东桥头，南二」。	R01_HOME		item.fc.b6
+r06_freight	cache.freight.bf	buried	26	16	地下金库	钥匙转了半圈，折在锁里。库门开了，金棒还在。	R01_HOME		item.fc.bf	item.fc.b6

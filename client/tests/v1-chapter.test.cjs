@@ -110,14 +110,19 @@ test('chapter can be completed from the laboratory, including mandatory dismount
     r.travel(20,9); r.mode('walk'); r.travel(20,4); r.interact('chapter.r01.factory_switch');
     assert.ok(r.snapshot().flags.R01_FACTORY_OPEN); r.travel(20,9); r.mode('drive'); r.travel(34,13); r.commit();
     assert.equal(r.snapshot().map.mapId,'r01_world'); assert.ok(r.snapshot().flags.R01_SURFACE);
-    r.travel(30,35); assert.ok(r.snapshot().flags.R01_FATHER_NEWS); r.travel(65,51); r.commit();
+    r.travel(30,35); assert.ok(r.snapshot().flags.R01_FATHER_NEWS); const townGate=maps.r01_world.portals.find(p=>p.targetMapId==='r01_town').trigger;
+    r.travel(townGate.x,townGate.y); r.commit();
     const home = maps.r01_town_room_father;
     const door = maps.r01_town.portals.find(p => p.targetMapId === home.id);
     r.travel(door.x,door.y); r.commit(); assert.equal(r.snapshot().map.mapId,home.id);
     const father = home.objects.find(o => o.id === 'facility.r01.father');
     r.travelUntil(p => Math.abs(p.x-father.x)<=1 && Math.abs(p.y-father.y)<=1);
     r.interact(father.id); assert.equal(r.snapshot().flags.R01_HOME,undefined);
-    const vehicle=r.part('vehicle'); r.mode('walk'); r.interact(father.id);
+    const vehicle=r.part('vehicle'); r.mode('walk');
+    const reunion=r.interact(father.id).events.find(event=>event.type==='Rested').presentation.lines;
+    const talk=reunion.map(line=>line.text).join('\n');
+    assert.match(talk,/爸，我回来了。[\s\S]*副炮架[\s\S]*归途篇完成/);
+    assert.equal(r.snapshot().flags.R01_FATHER_GUN_CHECK,true);
     assert.ok(r.snapshot().flags.R01_HOME); assert.equal(r.part('actor').hp,r.part('actor').maxHp);
     assert.deepEqual(r.part('vehicle'),vehicle); r.reload(); assert.match(chapterObjective(r.snapshot()),/公会/);
     const exit = home.portals[0];
@@ -274,4 +279,179 @@ test('previous town saves keep legal coordinates and reject invalid old position
         hero.position = {...hero.position,x:-1};
         assert.throws(() => GameWorld.restore(maps,data),/Invalid saved map position/);
     }
+});
+
+test('the route recorder takes a new lab crew through the foot passage, back to the parked tank and home to father',()=>{
+    const {homecomingWaypoint}=loadPresentation('presentation/shared/FieldGuide.ts');
+    const {surveyRoute,paintRegionSurvey}=loadPresentation('presentation/shared/RegionSurvey.ts');
+    const r=chapterRun();
+    const leg=()=>{
+        const s=r.snapshot(),map=maps[s.map.mapId],id=homecomingWaypoint(maps,s);
+        const marker=fieldMarkers(map,s).find(m=>m.id===id);
+        assert.ok(marker,map.id+' lacks home marker '+id);
+        const path=surveyRoute(map,s,marker);
+        assert.ok(path,'cannot reach '+id);
+        assert.deepEqual(r.snapshot(),s);
+        return {id,...path};
+    };
+    const follow=(route,last=route.points.length-1)=>{
+        for(let i=1;i<=last;i++) {
+            const {x,y}=r.hero(),to=route.points[i];
+            assert.equal(Math.abs(to.x-x)+Math.abs(to.y-y),1);
+            const direction=to.x<x?'west':to.x>x?'east':to.y<y?'north':'south';
+            r.send({type:'Move',direction});
+            if(r.snapshot().battle) r.battle();
+            assert.deepEqual([r.hero().x,r.hero().y],[to.x,to.y],route.id+' step '+i);
+            if(i<last) assert.equal(r.snapshot().pending,null);
+        }
+        if(last===route.points.length-1 && route.facing) r.send({type:'Face',direction:route.facing});
+    };
+    reachFactory(r);
+    assert.equal(homecomingWaypoint(maps,r.snapshot()),undefined);
+    r.travel(12,13);r.battle();
+    r.send({type:'Equipment',action:'install20mm'});
+    const toSwitch=leg();
+    assert.equal(toSwitch.id,'chapter.r01.factory_switch');
+    assert.ok(toSwitch.dismountAt>0);
+    assert.deepEqual(toSwitch.points[toSwitch.dismountAt],{x:20,y:9});
+    assert.match(toSwitch.text,/驾车12格.*步行5格/);
+    const colors=new Set();
+    paintRegionSurvey({terrain:[],markers:[]},{x:0,y:0,width:38,height:22},undefined,
+        (color)=>colors.add(color),{width:650,height:340},undefined,toSwitch);
+    assert.ok(colors.has('#ffe560') && colors.has('#84faff'));
+    follow(toSwitch,toSwitch.dismountAt);
+    assert.equal(leg().dismountAt,0);
+    assert.match(leg().text,/按 V 下车/);
+    r.mode('walk');
+    const walking=leg();
+    assert.equal(walking.dismountAt,undefined);
+    assert.deepEqual(walking.points,toSwitch.points.slice(toSwitch.dismountAt));
+    follow(walking);
+    assert.match(chapterObjective(r.snapshot()),/手摇开关/);
+    assert.doesNotMatch(chapterObjective(r.snapshot()),/停车|下车/);
+    r.interact(walking.id);
+    assert.match(chapterObjective(r.snapshot()),/找车/);
+    r.travel(27,4);r.reload();
+    const parking=leg();
+    assert.equal(parking.id,r.part('driver').vehicleId);
+    assert.match(parking.arrival,/上车/);
+    follow(parking);r.mode('drive');
+    assert.doesNotMatch(chapterObjective(r.snapshot()),/回到战车|找车/);
+    const ramp=leg();assert.equal(ramp.id,'portal.r01.surface');
+    follow(ramp);r.commit();
+    const road=leg();assert.equal(road.id,'story.r01.townsperson');
+    assert.match(road.arrival,/回收工/);
+    follow(road);assert.ok(r.snapshot().flags.R01_FATHER_NEWS);
+    const world=maps.r01_world;
+    const onRoad=p=>world.encounterRoads.cells[(p.y-world.originY)*world.width+p.x-world.originX]==='2';
+    const toTown=leg();
+    assert.match(toTown.text,/沿路驾车/);
+    assert.ok(toTown.points.slice(0,-1).every(onRoad),'stay on the main road through the bridge until the gate');
+    const offRoad=structuredClone(r.snapshot());
+    for (const e of offRoad.ecs.entities) if (e.components.driver || e.components.vehicle)
+        Object.assign(e.components.position,{x:31,y:43});
+    const town=fieldMarkers(world,offRoad).find(m=>m.id===homecomingWaypoint(maps,offRoad));
+    const reroute=surveyRoute(world,offRoad,town);
+    assert.ok(!onRoad(reroute.points[0]));
+    assert.ok(reroute.points.slice(3,-1).every(onRoad),'an off-road vehicle can rejoin the road');
+    for(const destination of ['r01_town','r01_town_room_father']){
+        follow(leg());r.commit();
+        assert.equal(r.snapshot().map.mapId,destination);
+    }
+    const dad=leg();assert.equal(dad.id,'facility.r01.father');
+    assert.match(dad.arrival,/下车后.*交谈/);
+    follow(dad);r.mode('walk');
+    assert.doesNotMatch(chapterObjective(r.snapshot()),/下车/);
+    assert.doesNotMatch(leg().arrival,/下车/);
+    r.interact(dad.id);
+    assert.ok(r.snapshot().flags.R01_HOME);
+    assert.equal(homecomingWaypoint(maps,r.snapshot()),undefined);
+});
+
+test('a player who parks across the transfer gate can walk back before and after H-07, including a legacy save',()=>{
+    const {parkingWaypoint,homecomingWaypoint}=loadPresentation('presentation/shared/FieldGuide.ts');
+    const {surveyRoute}=loadPresentation('presentation/shared/RegionSurvey.ts');
+    for (const boss of [false,true]) {
+        const r=chapterRun();reachFactory(r);
+        if (boss) {r.travel(12,13);r.battle();}
+        const parked=r.hero();r.mode('walk');
+        r.travel(3,13);r.commit();
+        assert.equal(r.snapshot().map.mapId,'r01_lab');
+        assert.ok(r.snapshot().flags.R01_TRANSFER_OPEN);
+        assert.equal(parkingWaypoint(maps,r.snapshot()).id,'chapter.r01.transfer_sign');
+        r.travel(30,17);
+        const terminal=r.interact('chapter.r01.tank_terminal').events.find(e=>e.data.id==='chapter.r01.tank_terminal');
+        assert.match(terminal.data.text,/步行也能回装配层/);
+        assert.doesNotMatch(terminal.data.text,/仅供战车/);
+        if (boss) {
+            r.travel(24,16);r.interact('chapter.r01.lift_return');
+            const lower=r.snapshot(),lift=homecomingWaypoint(maps,lower);
+            assert.equal(lift,'chapter.r01.collapse');
+            const pin=fieldMarkers(maps.r01_lab,lower).find(m=>m.id===lift);
+            const route=surveyRoute(maps.r01_lab,lower,pin);
+            assert.match(route.text,/乘梯上楼/);
+            r.interact(lift);
+        } else {
+            assert.match(chapterObjective(r.snapshot()),/回装配层找车/);
+        }
+        const old=structuredClone(r.snapshot());delete old.flags.R01_TRANSFER_OPEN;
+        assert.ok(old.returnPoints.r01_lab);
+        const recovered=chapterRun(GameWorld.restore(maps,old));
+        assert.ok(recovered.snapshot().flags.R01_TRANSFER_OPEN);
+        assert.equal(old.flags.R01_TRANSFER_OPEN,undefined);
+        for(const run of [r,recovered]){
+            run.travel(35,15);run.commit();
+            assert.equal(run.snapshot().map.mapId,'r01_factory');
+            assert.equal(run.part('driver').mode,'walk');
+            assert.ok(!run.snapshot().flags.R01_SURFACE && !run.snapshot().flags.R01_FACTORY_OPEN);
+            run.travel(parked.x,parked.y);run.mode('drive');
+            assert.deepEqual([run.hero().x,run.hero().y],[parked.x,parked.y]);
+            assert.equal(!!run.snapshot().flags.R01_H07_BATTLE,boss);
+        }
+    }
+});
+
+test('the ramp opens with either inventory full and the entire switch bundle can be reclaimed once',()=>{
+    const {inventoryBinCapacity}=require('../.logic-build/simulation/InventoryOwnership');
+    const id='chapter.r01.factory_switch', start=chapterRun();
+    reachFactory(start);start.travel(12,13);start.battle();
+    start.travel(20,9);start.mode('walk');start.travel(20,4);
+    const operate=run=>run.interact(id).events.find(event=>event.data.id===id).data;
+    const stock=run=>run.part('inventory').items.filter(item=>item.instanceId.startsWith(id+'.')).map(item=>item.templateId);
+    for (const [templateId,bin] of [['item.repair','车载道具'],['item.heal','人物道具']]) {
+        const save=structuredClone(start.snapshot());
+        const bag=save.ecs.entities.find(e=>e.components.inventory).components.inventory;
+        bag.items=bag.items.filter(item=>item.templateId!==templateId);
+        for(let i=0;i<inventoryBinCapacity;i++)bag.items.push({templateId,instanceId:'full.'+i});
+        save.ecs.entities.find(e=>e.components.vehicle).components.vehicle.wear=18;
+        const run=chapterRun(GameWorld.restore(maps,save));
+        const original=run.part('inventory');
+        const first=operate(run);
+        assert.equal(first.operated,true);assert.equal(first.received,false);
+        assert.ok(first.text.includes(bin+'已满'));
+        assert.match(first.text,/磨损已修复/);
+        assert.equal(run.part('vehicle').wear,0);
+        assert.equal(run.snapshot().flags.R01_FACTORY_OPEN,true);
+        assert.equal(run.snapshot().flags.R01_FACTORY_SUPPLIES_WAITING,true);
+        assert.deepEqual(run.part('inventory'),original);
+        run.reload();
+        const again=operate(run);assert.equal(again.operated,false);assert.equal(again.received,false);
+        assert.deepEqual(run.part('inventory'),original);
+        const leave=chapterRun(GameWorld.restore(maps,run.snapshot()));
+        leave.travel(20,9);leave.mode('drive');leave.travel(34,13);leave.commit();
+        assert.equal(leave.snapshot().map.mapId,'r01_world');
+        assert.equal(leave.snapshot().flags.R01_FACTORY_SUPPLIES_WAITING,true);
+        if(templateId==='item.repair')run.travel(20,8);
+        run.send({type:'Party',action:'discardItem',instanceId:'full.0'});
+        if(templateId==='item.repair')run.travel(20,4);
+        const pickup=operate(run);
+        assert.equal(pickup.operated,false);assert.equal(pickup.received,true);
+        assert.match(pickup.text,/得到PAG40、参丸/);
+        assert.deepEqual(stock(run),['item.repair','item.heal']);
+        assert.equal(run.snapshot().flags.R01_FACTORY_SUPPLIES_WAITING,undefined);
+        run.reload();assert.ok(!operate(run).received);assert.deepEqual(stock(run),['item.repair','item.heal']);
+    }
+    const old=structuredClone(start.snapshot());old.flags.R01_FACTORY_OPEN=true;
+    const restored=chapterRun(GameWorld.restore(maps,old));
+    assert.ok(!operate(restored).received);assert.deepEqual(stock(restored),[]);
 });

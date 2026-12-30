@@ -2,14 +2,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chapterTableReader } = require('./read-chapter-table.cjs');
 
-const mapFiles = ['Tideworks.tmj', 'Windlock.tmj'].map(file => `assets/maps/recruitment/${file}`);
+const mapFiles = ['Tideworks.tmj', 'Windlock.tmj', 'Oilworks.tmj', 'Spillway.tmj', 'Freight.tmj']
+    .map(file => `assets/maps/recruitment/${file}`);
 const routeTable = 'config/chapter01/recruitment-routes.tsv';
 const recruitmentSources = [...mapFiles, routeTable];
 const properties = node => Object.fromEntries((node.properties ?? []).map(({ name, value }) => [name, value]));
 
 function readRecruitmentMap(file, lookup) {
     const source = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const { mapId, title, evacuationSpawn } = properties(source);
+    const { mapId, title, evacuationSpawn, worldEntranceX, worldEntranceY, worldReturnX, worldReturnY, worldFacing } = properties(source);
     const { width, height, tilewidth: tileSize } = source;
     const firstGid = source.tilesets[0].firstgid;
     const tileLayers = source.layers.filter(layer => layer.type === 'tilelayer');
@@ -62,7 +63,35 @@ function readRecruitmentMap(file, lookup) {
     }
     for (const zone of map.cannonZones ?? []) if (!map.objects.some(event => event.fieldAction === 'disable-cannon' && event.flag === zone.disabledFlag))
         throw Error(`Missing control for cannon zone ${mapId}/${zone.id}`);
-    return { map, view };
+    const worldEntrance = worldEntranceX === undefined ? undefined : {
+        entrance: { x: worldEntranceX, y: worldEntranceY }, returnPoint: { x: worldReturnX, y: worldReturnY, facing: worldFacing },
+    };
+    return { map, view, worldEntrance };
+}
+
+function addHuntingEntrance(world, map, { entrance, returnPoint }, lookup) {
+    const area = map.id.split('_')[1];
+    const row = lookup(world.id, 'portal.r01.to_' + area);
+    const sign = lookup(world.id, 'sign.r01.to_' + area);
+    const spawnId = map.evacuation?.targetSpawnId;
+    const onPortal = point => world.portals.some(({x,y,trigger}) => (point.x === x && point.y === y) || (trigger
+        && point.x >= trigger.x && point.x < trigger.x + trigger.width && point.y >= trigger.y && point.y < trigger.y + trigger.height));
+    const passable = point => {
+        const x = point.x - world.originX, y = point.y - world.originY;
+        const index = y * world.width + x;
+        return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < world.width && y < world.height
+            && world.walk[index] && world.drive[index] && !onPortal(point);
+    };
+    if (!row?.requiresFlag || !row.text || !sign?.label || !sign.text || !spawnId || world.spawns[spawnId]
+        || !map.spawns.from_world || !map.portals.some(portal=>portal.targetMapId===world.id && portal.targetSpawnId===spawnId)
+        || !passable(entrance) || !passable(returnPoint)
+        || Math.abs(entrance.x - returnPoint.x) + Math.abs(entrance.y - returnPoint.y) !== 1
+        || !['north','south','east','west'].includes(returnPoint.facing)) throw Error('Invalid hunting ground entrance ' + map.id);
+    world.spawns[spawnId] = returnPoint;
+    world.portals.push({ id: row.id, ...entrance, requiresFlag: row.requiresFlag, blockedText: row.text,
+        targetMapId: map.id, targetSpawnId: 'from_world', returnSpawnId: spawnId });
+    world.objects.push({ id: sign.id, kind: 'direction', ...entrance, width: 1, height: 1,
+        label: sign.label, text: sign.text, unlockFlag: row.requiresFlag });
 }
 
 function addRecruitmentMaps(world, towns, root) {
@@ -97,6 +126,7 @@ function addRecruitmentMaps(world, towns, root) {
             requiresMode: 'walk', requiresFlag: row.requiresFlag, label: row.label, text: row.text });
     }
     const authored = mapFiles.map(file => readRecruitmentMap(path.join(root, file), take));
+    for (const { map, worldEntrance } of authored) if (worldEntrance) addHuntingEntrance(world, map, worldEntrance, take);
     for (const { map } of authored) if (map.evacuation && !world.spawns[map.evacuation.targetSpawnId])
         throw Error(`Unknown evacuation spawn ${map.id}/${map.evacuation.targetSpawnId}`);
     if (entries.size) throw Error(`Unused recruitment route entries ${Array.from(entries.keys()).join(', ')}`);

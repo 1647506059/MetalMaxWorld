@@ -401,7 +401,7 @@ def world_source():
 
 
 def town_source():
-    m=Map('r01_town','Town_RustRiver','锈河镇 · 维修师的家',40,30,'concrete')
+    m=Map('r01_town','Town_RustRiver','锈河镇',40,30,'concrete')
     m.fence(1,1,38,28,lambda x,y:y==28 and 18<=x<=22)
     m.path([(20,27),(20,10)],width=3)
     m.path([(6,11),(33,11)])
@@ -523,7 +523,7 @@ def rust_rooms():
         ), (7, 12), 3, (3, 4), (3, 2)),
         room('tools', '人物道具店', 759, (
             'A-----Z',
-            '|uu.cp!',
+            '|uu.up!',
             '|...#.!',
             '|u....!',
             '|.tmm.!',
@@ -554,7 +554,7 @@ def rust_rooms():
         ), (8, 21), 5, (5, 5), (7, 4), vehicle=True),
         room('vehicle', '战车店', 761, (
             'A--------Z',
-            '|pm.z..zc!',
+            '|pm.z..zu!',
             '|...VV.s.!',
             '|...VV...!',
             '|u..vv...!',

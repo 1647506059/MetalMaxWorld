@@ -75,7 +75,8 @@ export class SceneCoordinator {
         const hero = source.ecs.entities.find(e => e.components.identity?.persistentId === HERO)!.components;
         const position = hero.position!, mode = hero.driver!.mode;
         const portal = request && this.maps[request.sourceMapId].portals.find(p => p.id === request.portalId);
-        const animated = !initial && !!portal?.animate && this.port.animatePassages;
+        const enteringCamp = request?.portalId.startsWith('camp.enter.');
+        const animated = !initial && (portal?.animate || enteringCamp) && this.port.animatePassages;
         const targetMapId = initial ? source.map.mapId : request!.targetMapId;
         const targetPoint = initial ? request?.returnPoint ?? position : this.maps[targetMapId].spawns[request!.targetSpawnId];
         let target: SceneHandle | null = null;
@@ -84,9 +85,11 @@ export class SceneCoordinator {
             if (animated) {
                 const direction = DIRECTIONS[position.facing];
                 const display = continuousPoint(position);
-                const from = display.x !== position.x || display.y !== position.y
+                // Entering a tent is an interaction from the doorstep. No preceding move to replay.
+                const from = enteringCamp || display.x !== position.x || display.y !== position.y
                     ? display : { x: position.x - direction.x * .5, y: position.y - direction.y * .5 };
-                const to = { x: position.x + direction.x * .2, y: position.y + direction.y * .2 };
+                const distance = enteringCamp ? .7 : .2;
+                const to = { x: position.x + direction.x * distance, y: position.y + direction.y * distance };
                 const departure = { mapId: source.map.mapId, from, to, facing: position.facing, mode };
                 await this.showPassage({ ...departure, phase: 'departure', durationMs: 240 });
                 if (token !== this.generation || this.disposed) throw new Error('Stale scene request');
